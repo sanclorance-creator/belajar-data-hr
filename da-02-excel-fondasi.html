@@ -130,14 +130,29 @@
     <p class="wb-callout__desc">20 contoh rumus siap pakai + 15 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
   </div>
   <div class="wb-callout__actions">
-    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-02-fondasi-excel.xlsx" download>Unduh .xlsx</a>
-    <a class="wb-callout__more" href="lembar-kerja.html#lk-da-02">Cara pakai</a>
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-02-fondasi-excel.xlsx" download aria-label="Unduh lembar kerja DA-02: Fondasi Excel (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
         <article class="prose">
           <h1>DA-02 · Fondasi Excel</h1>
 <p><strong>Tujuan modul:</strong> memahami cara Excel &quot;berpikir&quot; (sel, tipe data, referensi), menyusun data dengan rapi, dan bergerak cepat dengan keyboard. Bagian ini sering diremehkan, padahal sebagian besar error di modul-modul berikutnya berasal dari fondasi yang belum kuat.</p>
-<p><strong>Siapkan:</strong> buka <a href="latihan/latihan-people-analytics.xlsx">latihan-people-analytics.xlsx</a>, baca sheet <strong>Baca_Dulu</strong> dan <strong>Kamus_Data</strong>, lalu langsung <strong>File &gt; Save As</strong> dengan nama <code>latihan-kerja.xlsx</code>. Kerjakan semua latihan di file salinan itu.</p>
+<p><strong>Siapkan:</strong> buka <a href="latihan/latihan-people-analytics.xlsx">latihan-people-analytics.xlsx</a>, baca sheet <strong>Baca_Dulu</strong> dan <strong>Kamus_Data</strong>, lalu langsung <strong>File &gt; Save As</strong> dengan nama <code>latihan-kerja.xlsx</code>. Kerjakan semua latihan di file salinan itu, supaya file aslinya tetap bersih kalau kamu perlu mulai ulang.</p>
+<p><strong>Waktu:</strong> sekitar 2 jam. Praktikkan setiap bagian langsung di Excel; membaca saja tidak cukup.</p>
+<p><strong>Alur modul ini:</strong></p>
+<ol>
+<li>Anatomi Excel</li>
+<li>Empat tipe data, termasuk &quot;rahasia&quot; tanggal</li>
+<li>Data yang rapi (tidy data)</li>
+<li>Excel Table (Ctrl+T)</li>
+<li>Referensi relatif, absolut, dan campuran</li>
+<li>Operator dan urutan hitung</li>
+<li>Shortcut harian</li>
+<li>Membaca pesan error</li>
+<li>Sort, Filter, dan SUBTOTAL</li>
+<li>Kesalahan umum, cek pemahaman, ringkasan</li>
+<li>Latihan</li>
+</ol>
 <h2>1. Anatomi Excel</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -170,15 +185,21 @@
 <tr>
 <td><strong>Formula bar</strong></td>
 <td>Kolom di atas lembar kerja yang menampilkan <em>isi asli</em> sel</td>
-<td>Sel tampil <code>Rp 8,400,000</code>, isi aslinya <code>8400000</code></td>
+<td>Sel tampil <code>7,800,000</code>, isi aslinya <code>7800000</code></td>
 </tr>
 <tr>
 <td><strong>Name box</strong></td>
 <td>Kotak di kiri formula bar, menunjukkan alamat sel aktif</td>
 <td>Ketik <code>M150</code> lalu Enter untuk loncat ke sana</td>
 </tr>
+<tr>
+<td><strong>Fill handle</strong></td>
+<td>Kotak kecil di pojok kanan bawah sel aktif</td>
+<td>Ditarik atau diklik dua kali untuk menyalin rumus ke bawah</td>
+</tr>
 </tbody></table></div>
 <p><strong>Prinsip penting:</strong> yang <em>tampil</em> di sel belum tentu sama dengan yang <em>tersimpan</em>. Format tampilan (jumlah desimal, pemisah ribuan, format tanggal) hanya &quot;baju&quot;. Selalu cek isi asli di formula bar.</p>
+<p><strong>Coba sekarang:</strong> di sheet Karyawan, klik sel <code>M2</code>. Sel menampilkan gaji Ayu Santoso. Lihat formula bar: isinya angka polos <code>7800000</code>. Lalu ketik <code>M150</code> di Name box dan tekan Enter. Excel langsung loncat ke baris 150.</p>
 <h2>2. Empat tipe data</h2>
 <p>Excel memperlakukan isi sel sebagai salah satu tipe berikut.</p>
 <div class="table-wrap"><table>
@@ -194,7 +215,7 @@
 <td><strong>Angka (number)</strong></td>
 <td>Rata kanan</td>
 <td>Ya</td>
-<td><code>8400000</code>, <code>3.5</code></td>
+<td><code>7800000</code>, <code>3.5</code></td>
 </tr>
 <tr>
 <td><strong>Teks (text)</strong></td>
@@ -215,6 +236,36 @@
 <td><code>TRUE</code>, <code>FALSE</code></td>
 </tr>
 </tbody></table></div>
+<p>Cara mengecek tipe dengan rumus:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rumus</th>
+<th>Hasil untuk baris 2</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=ISNUMBER(M2)</code></td>
+<td>TRUE</td>
+<td>Gaji tersimpan sebagai angka</td>
+</tr>
+<tr>
+<td><code>=ISTEXT(A2)</code></td>
+<td>TRUE</td>
+<td>ID tersimpan sebagai teks</td>
+</tr>
+<tr>
+<td><code>=ISNUMBER(D2)</code></td>
+<td>TRUE</td>
+<td>Tanggal lahir adalah angka</td>
+</tr>
+<tr>
+<td><code>=M2&gt;8000000</code></td>
+<td>FALSE</td>
+<td>Hasil perbandingan selalu TRUE/FALSE</td>
+</tr>
+</tbody></table></div>
 <h3>Rahasia tanggal: tanggal itu angka</h3>
 <p>Excel menyimpan tanggal sebagai <strong>nomor urut hari sejak 1 Januari 1900</strong>. Coba ketik <code>2026-12-01</code> di sebuah sel, lalu ubah formatnya ke <em>General</em> (Home &gt; Number Format &gt; General). Hasilnya <code>46357</code>. Artinya 1 Desember 2026 adalah hari ke-46.357.</p>
 <p>Karena tanggal adalah angka, kamu bisa:</p>
@@ -223,6 +274,8 @@
 <li>Menambah hari: <code>=I2+90</code> (90 hari setelah tanggal masuk, misalnya akhir masa percobaan)</li>
 <li>Membandingkan: <code>=I2&lt;DATE(2026,1,1)</code></li>
 </ul>
+<p><strong>Contoh nyata di baris 2.</strong> Ayu Santoso lahir 10 Mei 1983 dan masuk kerja 26 Oktober 2017. Rumus <code>=I2-D2</code> menghasilkan <strong>12588</strong>, yaitu jumlah hari antara lahir dan hari pertama kerja (sekitar 34 setengah tahun). Di DA-04 kamu akan belajar mengubah selisih seperti ini menjadi tahun dengan DATEDIF.</p>
+<p><strong>Kenapa ini penting?</strong> Kalau tanggal tersimpan sebagai <strong>teks</strong> (misalnya hasil ekspor sistem: <code>&quot;27/06/2025&quot;</code>), semua perhitungan di atas gagal. Tanda paling mudah: tanggal tampil rata kiri.</p>
 <h3>Jebakan: angka yang disimpan sebagai teks</h3>
 <p>Kalau angka tampil <strong>rata kiri</strong> dan ada <strong>segitiga hijau kecil</strong> di pojok sel, kemungkinan besar itu teks yang <em>terlihat</em> seperti angka. <code>SUM</code> akan mengabaikannya tanpa peringatan, sehingga totalmu diam-diam salah. Ini sangat sering terjadi pada data hasil ekspor sistem. Cara memperbaikinya dibahas di DA-05.</p>
 <p><strong>Cek cepat:</strong> <code>=ISNUMBER(M2)</code> → TRUE kalau angka, FALSE kalau teks.</p>
@@ -311,21 +364,34 @@
 </tr>
 </tbody></table></div>
 <p>Format kedua terlihat lebih panjang, tapi bisa diolah apa saja: total per bulan, per departemen, per orang, rata-rata, grafik. Format pertama hanya bisa dibaca.</p>
+<p><strong>Kenapa merge cell dan baris subtotal merusak analisis?</strong></p>
+<ul>
+<li>Sel hasil merge hanya menyimpan nilai di sel pertamanya. Baris &quot;Budi&quot; sebenarnya tidak punya departemen, jadi filter Sales akan melewatkannya.</li>
+<li>Baris subtotal ikut terjumlah kalau kamu menjumlah seluruh kolom, sehingga totalnya dobel.</li>
+<li>Sort dan PivotTable sering menolak bekerja di area yang ada merge-nya.</li>
+</ul>
 <h2>4. Excel Table (Ctrl+T): kebiasaan terbaik yang jarang diajarkan</h2>
-<p>Klik sel mana saja di dalam data, tekan <strong>Ctrl+T</strong>, centang <em>My table has headers</em>, OK. Data berubah jadi <strong>Excel Table</strong>. Keuntungannya:</p>
+<p><strong>Langkah demi langkah:</strong></p>
+<ol>
+<li>Klik sel mana saja di dalam data sheet Karyawan (misalnya <code>B5</code>).</li>
+<li>Tekan <strong>Ctrl+T</strong>. Excel otomatis memblok seluruh data <code>A1:Q301</code>.</li>
+<li>Pastikan <strong>My table has headers</strong> dicentang, lalu klik OK.</li>
+<li>Di ribbon muncul tab <strong>Table Design</strong>. Di kotak <strong>Table Name</strong> paling kiri, ganti <code>Table1</code> dengan <code>tblKaryawan</code>, lalu tekan Enter.</li>
+</ol>
+<p>Keuntungannya:</p>
 <ul>
 <li><strong>Otomatis meluas.</strong> Tambah baris baru di bawahnya, tabel ikut membesar. Rumus dan PivotTable yang memakai tabel ikut ter-update.</li>
 <li><strong>Rumus otomatis terisi ke bawah.</strong> Ketik rumus di satu sel kolom baru, seluruh kolom langsung terisi.</li>
 <li><strong>Referensi terstruktur yang mudah dibaca.</strong> Bandingkan <code>=AVERAGE(Karyawan!M2:M301)</code> dengan <code>=AVERAGE(tblKaryawan[Gaji_Pokok])</code>.</li>
 <li><strong>Filter dan tampilan baris berselang-seling</strong> otomatis.</li>
 </ul>
-<p>Beri nama tabel di <strong>Table Design &gt; Table Name</strong>, misalnya <code>tblKaryawan</code>. Biasakan memberi awalan <code>tbl</code> supaya mudah dikenali.</p>
+<p>Biasakan memberi awalan <code>tbl</code> supaya nama tabel mudah dikenali di daftar saran rumus.</p>
 <blockquote>
 <p>Catatan: kunci jawaban memakai referensi biasa (<code>Karyawan!M:M</code>) supaya bisa dipakai siapa saja. Kalau kamu sudah membuat tabel, hasilnya akan sama.</p>
 </blockquote>
 <h2>5. Referensi relatif, absolut, dan campuran</h2>
 <p>Ini konsep yang paling sering membuat pemula bingung, jadi pelan-pelan saja.</p>
-<p>Waktu kamu menyalin rumus ke sel lain, Excel <strong>menggeser</strong> alamat di dalamnya.</p>
+<p>Waktu kamu menyalin rumus ke sel lain, Excel <strong>menggeser</strong> alamat di dalamnya. Excel sebenarnya tidak mengingat &quot;sel M2&quot;, melainkan &quot;sel yang berada di posisi sekian dari sini&quot;.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -360,12 +426,21 @@
 <td>jadi <code>B$1</code></td>
 </tr>
 </tbody></table></div>
-<p>Tekan <strong>F4</strong> saat kursor ada di alamat sel untuk berganti-ganti jenisnya.</p>
+<p>Cara mengingat: tanda <code>$</code> <strong>mengunci</strong> bagian yang ada tepat di belakangnya. <code>$A</code> mengunci kolom A, <code>$1</code> mengunci baris 1.</p>
+<p>Tekan <strong>F4</strong> saat kursor ada di alamat sel untuk berganti-ganti jenisnya: <code>A1</code> → <code>$A$1</code> → <code>A$1</code> → <code>$A1</code> → kembali ke <code>A1</code>.</p>
 <p><strong>Contoh nyata.</strong> Kamu ingin menghitung kenaikan gaji 5% untuk semua karyawan. Persentasenya ditulis di satu sel, misalnya <code>T1</code> berisi <code>5%</code>.</p>
 <ul>
-<li>Di <code>S2</code> kamu tulis <code>=M2*(1+T1)</code>, lalu salin ke bawah. Di S3 rumusnya jadi <code>=M3*(1+T2)</code>. <strong>Salah</strong>, karena T2 kosong.</li>
+<li>Di <code>S2</code> kamu tulis <code>=M2*(1+T1)</code>, lalu salin ke bawah. Di S3 rumusnya jadi <code>=M3*(1+T2)</code>. <strong>Salah</strong>, karena T2 kosong, sehingga gaji baris 3 dan seterusnya dikali 1 (tidak naik). Tidak ada error yang muncul; hasilnya diam-diam salah.</li>
 <li>Yang benar: <code>=M2*(1+$T$1)</code>. M2 boleh bergeser (gaji tiap orang), <code>$T$1</code> harus terkunci (persentasenya satu).</li>
 </ul>
+<p>Dengan rumus yang benar, gaji Ayu Santoso 7,800,000 menjadi <strong>8,190,000</strong> (naik 390,000).</p>
+<p><strong>Langkah praktik F4:</strong></p>
+<ol>
+<li>Klik <code>S2</code>, ketik <code>=M2*(1+T1</code>.</li>
+<li>Kursor masih menempel di <code>T1</code>. Tekan <strong>F4</strong> sekali. <code>T1</code> berubah jadi <code>$T$1</code>.</li>
+<li>Ketik <code>)</code> lalu Enter.</li>
+<li>Klik dua kali fill handle di <code>S2</code>. Cek sel <code>S3</code>: rumusnya harus <code>=M3*(1+$T$1)</code>.</li>
+</ol>
 <p><strong>Kenapa angka asumsi ditaruh di sel tersendiri?</strong> Supaya kalau atasan bertanya &quot;kalau naiknya 7% bagaimana?&quot;, kamu cukup mengubah satu sel. Ini kebiasaan analis yang baik: <strong>jangan pernah menulis angka asumsi langsung di dalam rumus.</strong></p>
 <h2>6. Urutan operasi &amp; operator</h2>
 <p>Excel mengikuti urutan matematika: kurung → pangkat → kali/bagi → tambah/kurang.</p>
@@ -380,7 +455,7 @@
 <tbody><tr>
 <td><code>+ - * /</code></td>
 <td>tambah, kurang, kali, bagi</td>
-<td><code>=M2*12</code> (gaji setahun)</td>
+<td><code>=M2*12</code> → 93,600,000 (gaji setahun baris 2)</td>
 </tr>
 <tr>
 <td><code>^</code></td>
@@ -390,14 +465,19 @@
 <tr>
 <td><code>&amp;</code></td>
 <td>menyambung teks</td>
-<td><code>=B2&amp;&quot; (&quot;&amp;F2&amp;&quot;)&quot;</code> → <code>Andi Pratama (Sales)</code></td>
+<td><code>=B2&amp;&quot; (&quot;&amp;F2&amp;&quot;)&quot;</code> → <code>Ayu Santoso (HR)</code></td>
 </tr>
 <tr>
 <td><code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code></td>
 <td>perbandingan, hasilnya TRUE/FALSE</td>
-<td><code>=N2&gt;=4</code></td>
+<td><code>=N2&gt;=4</code> → TRUE (rating Ayu 4)</td>
 </tr>
 </tbody></table></div>
+<p><strong>Kurung mengubah hasil.</strong> Gaji setahun kalau ditambah tunjangan tetap 500,000 per bulan:</p>
+<ul>
+<li><code>=M2+500000*12</code> → 13,800,000. Salah, karena Excel mengalikan dulu 500,000×12, baru menambah gaji sebulan.</li>
+<li><code>=(M2+500000)*12</code> → 99,600,000. Benar.</li>
+</ul>
 <h2>7. Shortcut yang benar-benar dipakai sehari-hari</h2>
 <p>Tidak perlu hafal semua. Kuasai ini dulu, dan kecepatanmu akan berlipat.</p>
 <div class="table-wrap"><table>
@@ -464,6 +544,7 @@
 <td>Salin rumus ke bawah sampai ujung data</td>
 </tr>
 </tbody></table></div>
+<p><strong>Latihan otot jari (2 menit):</strong> di sheet Karyawan, klik <code>A1</code>. Tekan Ctrl+Panah Bawah (ke baris 301), Ctrl+Panah Kanan (ke kolom Q), Ctrl+Home (kembali ke A1). Lalu Ctrl+Shift+Panah Bawah untuk memblok seluruh kolom ID. Lihat di pojok kanan bawah jendela Excel: <em>Count: 301</em>.</p>
 <h2>8. Membaca pesan error</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -496,7 +577,7 @@
 <tr>
 <td><code>#NAME?</code></td>
 <td>Nama fungsi tidak dikenal</td>
-<td>Salah ketik nama fungsi, teks tanpa tanda kutip</td>
+<td>Salah ketik nama fungsi, teks tanpa tanda kutip, atau fungsi baru di Excel lama</td>
 </tr>
 <tr>
 <td><code>#SPILL!</code></td>
@@ -509,15 +590,168 @@
 <td>Lebarkan kolom. Bukan error sungguhan</td>
 </tr>
 </tbody></table></div>
-<p>Error itu bukan musuh. Error adalah Excel yang memberitahumu ada yang tidak beres. Jauh lebih berbahaya rumus yang <strong>tidak error tapi hasilnya salah</strong>.</p>
+<p><strong>Coba bikin error dengan sengaja</strong> supaya kamu kenal bentuknya:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ketik</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=1/0</code></td>
+<td><code>#DIV/0!</code></td>
+</tr>
+<tr>
+<td><code>=&quot;abc&quot;+1</code></td>
+<td><code>#VALUE!</code></td>
+</tr>
+<tr>
+<td><code>=SUMM(M2:M10)</code></td>
+<td><code>#NAME?</code></td>
+</tr>
+<tr>
+<td><code>=IFERROR(1/0,&quot;tidak bisa dibagi&quot;)</code></td>
+<td><code>tidak bisa dibagi</code></td>
+</tr>
+</tbody></table></div>
+<p>Error itu bukan musuh. Error adalah Excel yang memberitahumu ada yang tidak beres. Jauh lebih berbahaya rumus yang <strong>tidak error tapi hasilnya salah</strong>, seperti contoh lupa <code>$</code> di bagian 5.</p>
 <h2>9. Sort &amp; Filter</h2>
 <ul>
 <li><strong>Filter:</strong> Ctrl+Shift+L, lalu klik panah di header. Bisa filter teks, angka (&gt; , &lt;, Top 10), dan tanggal (tahun, bulan).</li>
 <li><strong>Sort bertingkat:</strong> Data &gt; Sort &gt; Add Level. Misalnya urutkan Departemen A–Z, lalu Gaji dari besar ke kecil.</li>
-<li><strong>Hati-hati:</strong> saat filter aktif, baris yang tersembunyi tetap ikut dihitung oleh <code>SUM</code> biasa. Kalau mau menghitung yang terlihat saja, pakai <code>=SUBTOTAL(109,M2:M301)</code> (109 = SUM yang mengabaikan baris tersembunyi).</li>
+<li><strong>Hapus filter:</strong> Data &gt; Clear, atau klik panah header &gt; <em>Clear Filter From ...</em>. Biasakan mengecek apakah masih ada filter aktif sebelum menghitung; ikon corong kecil di header menandakannya.</li>
 </ul>
-<h2>10. Latihan DA-02</h2>
+<h3>SUBTOTAL: menghitung yang terlihat saja</h3>
+<p>Saat filter aktif, baris yang tersembunyi tetap ikut dihitung oleh <code>SUM</code> biasa. Kalau mau menghitung yang terlihat saja, pakai <code>SUBTOTAL</code>.</p>
+<p><strong>Coba sekarang:</strong></p>
+<ol>
+<li>Di sheet Karyawan, filter kolom Level = <strong>Manager</strong> dan Status = <strong>Aktif</strong>. Tersisa 10 baris.</li>
+<li>Di sel kosong di bawah data (misalnya <code>M303</code>), ketik <code>=SUM(M2:M301)</code>. Hasilnya tetap <strong>3,100,500,000</strong>, yaitu total semua 300 orang.</li>
+<li>Di <code>M304</code> ketik <code>=SUBTOTAL(109,M2:M301)</code>. Hasilnya <strong>297,400,000</strong>, yaitu total 10 Manager aktif yang terlihat.</li>
+<li>Di <code>M305</code> ketik <code>=SUBTOTAL(103,A2:A301)</code>. Hasilnya <strong>10</strong>, jumlah baris yang terlihat.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kode SUBTOTAL</th>
+<th>Fungsi</th>
+<th>Mengabaikan baris tersembunyi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>109</td>
+<td>SUM</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>101</td>
+<td>AVERAGE</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>103</td>
+<td>COUNTA</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SUM</td>
+<td>Hanya baris yang disembunyikan oleh filter</td>
+</tr>
+</tbody></table></div>
+<p>Untuk analisis yang hasilnya disimpan, rumus dengan syarat (COUNTIFS, SUMIFS di DA-03) lebih aman. SUBTOTAL berguna untuk eksplorasi cepat sambil memainkan filter.</p>
+<h2>10. Kesalahan umum dan cara memperbaikinya</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Total lebih kecil dari seharusnya, tanpa error</td>
+<td>Ada angka tersimpan sebagai teks</td>
+<td>Cek <code>=ISNUMBER(sel)</code>, perbaiki di DA-05</td>
+</tr>
+<tr>
+<td>Hasil benar di baris pertama, salah di bawahnya</td>
+<td>Lupa <code>$</code> pada sel asumsi</td>
+<td>Pakai F4: <code>$T$1</code></td>
+</tr>
+<tr>
+<td>Tanggal tidak bisa dikurangkan</td>
+<td>Tanggal tersimpan sebagai teks</td>
+<td>Ubah ke tanggal asli (DA-05)</td>
+</tr>
+<tr>
+<td>Hasil kalkulasi tidak masuk akal</td>
+<td>Urutan operasi, kurang kurung</td>
+<td>Tambahkan kurung: <code>=(M2+500000)*12</code></td>
+</tr>
+<tr>
+<td>Angka berubah jadi <code>####</code></td>
+<td>Kolom terlalu sempit</td>
+<td>Klik dua kali batas kanan header kolom</td>
+</tr>
+<tr>
+<td>Filter &quot;hilang&quot; sebagian data</td>
+<td>Ada baris kosong di tengah data</td>
+<td>Hapus baris kosong, atau ubah jadi Excel Table</td>
+</tr>
+<tr>
+<td>Jawaban berbeda dengan kunci</td>
+<td>Lupa menghapus filter sebelum menghitung SUBTOTAL</td>
+<td>Data &gt; Clear</td>
+</tr>
+</tbody></table></div>
+<h2>11. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Sel menampilkan <code>7,800,000</code>. Apa yang sebenarnya tersimpan?</strong></summary>
+
+<p>Angka <code>7800000</code>. Koma pemisah ribuan hanya format tampilan. Lihat di formula bar untuk memastikan.</p>
+</details>
+
+<details>
+<summary><strong>2. Rumus <code>=M2*(1+T1)</code> disalin ke baris 3. Jadi apa, dan kenapa salah?</strong></summary>
+
+<p>Jadi <code>=M3*(1+T2)</code>. T2 kosong, sehingga gaji baris 3 dikali 1 dan tidak naik. Seharusnya <code>=M2*(1+$T$1)</code>.</p>
+</details>
+
+<details>
+<summary><strong>3. Kenapa tanggal bisa dikurangkan, sedangkan "27/06/2025" yang rata kiri tidak bisa?</strong></summary>
+
+<p>Tanggal asli adalah angka (nomor urut hari), jadi bisa dihitung. &quot;27/06/2025&quot; yang rata kiri adalah teks yang hanya terlihat seperti tanggal. Excel tidak bisa menghitungnya sampai diubah jadi tanggal asli.</p>
+</details>
+
+<details>
+<summary><strong>4. Filter aktif menampilkan 10 baris, tapi SUM memberi total 300 orang. Rumus apa yang benar?</strong></summary>
+
+<p><code>=SUBTOTAL(109, range)</code>. SUM biasa tetap menghitung baris yang tersembunyi.</p>
+</details>
+
+<details>
+<summary><strong>5. Latihan 2.3: angka berapa yang muncul kalau Tanggal_Lahir di D2 diubah ke format General?</strong></summary>
+
+<p>30446, nomor urut hari untuk 10 Mei 1983.</p>
+</details>
+
+<h2>12. Ringkasan</h2>
+<ul>
+<li>Lihat <strong>formula bar</strong> untuk tahu isi asli sel.</li>
+<li>Angka rata kanan, teks rata kiri. Tanggal adalah angka.</li>
+<li>Data rapi: satu baris satu pengamatan, satu kolom satu variabel, tanpa merge dan subtotal.</li>
+<li><strong>Ctrl+T</strong> membuat Excel Table yang otomatis meluas.</li>
+<li><code>$</code> mengunci alamat saat rumus disalin. Tekan <strong>F4</strong>.</li>
+<li>Taruh angka asumsi di sel sendiri, jangan di dalam rumus.</li>
+<li>Filter aktif? Pakai <strong>SUBTOTAL</strong>, bukan SUM.</li>
+</ul>
+<h2>13. Latihan DA-02</h2>
 <p>Kerjakan di <code>latihan-kerja.xlsx</code>. Kunci tidak berupa angka; cek dengan daftar di bawah setiap soal.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel DA-02</strong> (kotak di atas halaman ini): tipe data, operator, referensi <code>$</code>, filter + SUBTOTAL, dan tabel simulasi kenaikan gaji.</p>
+</blockquote>
 <p><strong>2.1</strong> Di sheet Karyawan, ubah data jadi Excel Table bernama <code>tblKaryawan</code>. Lakukan juga untuk Rekrutmen (<code>tblRekrutmen</code>) dan Survei (<code>tblSurvei</code>).</p>
 <ul>
 <li>Cek: saat mengklik sel di data, muncul tab <em>Table Design</em> di ribbon.</li>
@@ -536,7 +770,7 @@
 </ul>
 <p><strong>2.5</strong> Buat sheet baru bernama <code>Simulasi</code>. Di <code>B1</code> tulis <code>Kenaikan</code>, di <code>C1</code> tulis <code>5%</code>. Di sheet Karyawan, tambahkan kolom <code>Gaji_Baru</code> berisi gaji pokok dinaikkan sesuai persentase di <code>Simulasi!C1</code>. Ubah <code>C1</code> jadi <code>7%</code> dan pastikan seluruh kolom ikut berubah.</p>
 <ul>
-<li>Cek: rumusmu kira-kira <code>=M2*(1+Simulasi!$C$1)</code>. Referensi ke sheet lain tetap ikut bergeser saat disalin, jadi <code>$</code> tetap wajib.</li>
+<li>Cek: rumusmu kira-kira <code>=M2*(1+Simulasi!$C$1)</code>. Referensi ke sheet lain tetap ikut bergeser saat disalin, jadi <code>$</code> tetap wajib. Dengan 5%, baris 2 harus 8,190,000.</li>
 </ul>
 <p><strong>2.6</strong> Tekan <strong>Ctrl + `</strong> di sheet Karyawan. Apa bedanya dengan tampilan biasa? Tekan lagi untuk kembali.</p>
 <p><strong>2.7 (refleksi)</strong> Data latihan ini sudah rapi. Bayangkan atasan mengirim laporan absensi dengan merge cell dan subtotal per departemen. Tulis 3 langkah pertama yang akan kamu lakukan sebelum menganalisisnya.</p>
