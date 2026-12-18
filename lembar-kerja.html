@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar kerja Excel · Belajar Data &amp; HR</title>
+  <meta name="description" content="File Excel per modul: contoh rumus yang sudah jalan, soal dengan sel kuning, cek otomatis, dan kunci tersembunyi.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="lembar-kerja">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link is-active" href="lembar-kerja.html" aria-current="page">Lembar kerja</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <div class="container wb-container">
+      <header class="page-header wb-header">
+        <p class="eyebrow">Lembar kerja Excel</p>
+        <h1 class="page-title">Latihan Excel yang tinggal kamu kerjakan</h1>
+        <p class="page-lead">
+          Satu file per modul. Isinya contoh rumus dari materi yang sudah jalan, soal dengan sel kuning untuk jawabanmu, dan cek otomatis yang langsung bilang benar atau belum. Kunci jawaban ada di dalam file, disembunyikan.
+        </p>
+
+        <dl class="stats wb-stats" aria-label="Ringkasan lembar kerja">
+          <div class="stats__item">
+            <dt>lembar kerja</dt>
+            <dd>3</dd>
+          </div>
+          <div class="stats__item">
+            <dt>soal dicek otomatis</dt>
+            <dd>54</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="page-section" aria-labelledby="wb-guide-title">
+        <div class="surface-card wb-guide">
+          <h2 class="section-subtitle wb-guide__title" id="wb-guide-title">Cara pakai</h2>
+          <ol class="wb-steps">
+            <li>Unduh file untuk modul yang sedang kamu pelajari.</li>
+            <li>Buka di Excel. Kalau muncul bar kuning Protected View, klik Enable Editing.</li>
+            <li>Lihat sheet Contoh dulu: klik sel biru, rumusnya tampil di Formula Bar.</li>
+            <li>Kerjakan sheet Latihan: ketik rumus di sel kuning. Kolom Cek berubah jadi ✓ Benar atau ✗ Belum tepat.</li>
+            <li>Mentok? Klik kanan nama sheet, pilih Unhide, lalu pilih Kunci.</li>
+          </ol>
+
+          <ul class="wb-legend" aria-label="Keterangan warna sel Excel">
+            <li class="wb-legend__item">
+              <span class="wb-swatch wb-swatch--yellow" aria-hidden="true"></span>
+              <span>Sel kuning = jawabanmu</span>
+            </li>
+            <li class="wb-legend__item">
+              <span class="wb-swatch wb-swatch--blue" aria-hidden="true"></span>
+              <span>Sel biru = contoh dari materi</span>
+            </li>
+            <li class="wb-legend__item">
+              <span class="wb-legend__ok">✓ Benar</span>
+              <span class="wb-legend__sep" aria-hidden="true">/</span>
+              <span class="wb-legend__bad">✗ Belum tepat</span>
+            </li>
+          </ul>
+
+          <p class="wb-note">
+            Paling pas di Excel 365 atau Excel 2021. Di versi lama, rumus seperti XLOOKUP dan FILTER tampil #NAME?; pakai rumus alternatif di sheet Kunci. Bisa juga dibuka di Google Sheets, tapi warna cek dan sheet tersembunyi bisa tampil berbeda.
+          </p>
+        </div>
+      </section>
+
+      <section class="page-section" aria-labelledby="wb-da-title">
+        <div class="section-head section-head--compact">
+          <h2 class="section-title wb-group-title" id="wb-da-title">Jalur Data Analyst</h2>
+        </div>
+        <ol class="wb-grid">
+  <li class="wb-card" id="lk-da-02">
+    <p class="wb-card__code">DA-02</p>
+    <h3 class="wb-card__title">Fondasi Excel</h3>
+    <p class="wb-card__summary">Tipe data, tanggal sebagai angka, operator dan urutan hitung, referensi absolut ($), filter + SUBTOTAL, dan membaca error. Cocok untuk pemanasan sebelum rumus yang lebih berat.</p>
+    <ul class="wb-card__topics" aria-label="Topik"><li>Tipe data</li><li>Tanggal = angka</li><li>Operator</li><li>Referensi $</li><li>Filter</li><li>SUBTOTAL</li><li>IFERROR</li></ul>
+    <p class="wb-card__meta">20 contoh · 15 soal · 4 checklist · 62 KB</p>
+    <div class="wb-card__actions">
+      <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-02-fondasi-excel.xlsx" download>Unduh .xlsx</a>
+      <a class="wb-card__module" href="da-02-excel-fondasi.html">Buka materi DA-02</a>
+    </div>
+  </li>
+  <li class="wb-card" id="lk-da-03">
+    <p class="wb-card__code">DA-03</p>
+    <h3 class="wb-card__title">Rumus inti: hitung, jumlah, rata-rata, IF</h3>
+    <p class="wb-card__summary">COUNTIFS, SUMIFS, AVERAGEIFS, MAXIFS, IF bertingkat, AND/OR, IFERROR, dan tabel ringkasan per departemen dengan referensi campuran.</p>
+    <ul class="wb-card__topics" aria-label="Topik"><li>COUNTIFS</li><li>SUMIFS</li><li>AVERAGEIFS</li><li>MAXIFS</li><li>MEDIAN</li><li>IF / IFS</li><li>AND / OR</li><li>IFERROR</li></ul>
+    <p class="wb-card__meta">21 contoh · 18 soal · 1 checklist · 66 KB</p>
+    <div class="wb-card__actions">
+      <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-03-rumus-inti.xlsx" download>Unduh .xlsx</a>
+      <a class="wb-card__module" href="da-03-excel-rumus-inti.html">Buka materi DA-03</a>
+    </div>
+  </li>
+  <li class="wb-card" id="lk-da-04">
+    <p class="wb-card__code">DA-04</p>
+    <h3 class="wb-card__title">Lookup, tanggal, dan teks</h3>
+    <p class="wb-card__summary">VLOOKUP, XLOOKUP, INDEX + MATCH, lookup kisaran, DATEDIF, dan rumus teks. Ada tabel lookup 8 karyawan yang tinggal kamu isi lalu tarik ke bawah.</p>
+    <ul class="wb-card__topics" aria-label="Topik"><li>VLOOKUP</li><li>XLOOKUP</li><li>INDEX + MATCH</li><li>Lookup kisaran</li><li>DATEDIF</li><li>EOMONTH</li><li>LEFT + FIND</li><li>UNIQUE / FILTER</li></ul>
+    <p class="wb-card__meta">25 contoh · 21 soal · 2 checklist · 66 KB</p>
+    <div class="wb-card__actions">
+      <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-04-lookup-tanggal-teks.xlsx" download>Unduh .xlsx</a>
+      <a class="wb-card__module" href="da-04-excel-lookup-tanggal-teks.html">Buka materi DA-04</a>
+    </div>
+  </li>
+</ol>
+      </section>
+
+      <section class="page-section" aria-labelledby="wb-hr-title">
+        <div class="section-head section-head--compact">
+          <h2 class="section-title wb-group-title" id="wb-hr-title">Jalur HR</h2>
+        </div>
+        <p class="wb-empty">Belum ada lembar kerja untuk jalur ini.</p>
+      </section>
+
+      <section class="page-section" aria-labelledby="wb-dataset-title">
+        <div class="surface-card wb-dataset">
+          <div class="wb-dataset__body">
+            <h2 class="wb-dataset__title" id="wb-dataset-title">File data lengkap</h2>
+            <p class="wb-dataset__desc">
+              Semua data latihan dalam satu file: Karyawan, Rekrutmen, Survei, Data_Kotor, plus kamus data. Dipakai di latihan tiap materi.
+            </p>
+          </div>
+          <div class="wb-dataset__actions">
+            <a class="btn btn--ghost" href="latihan/latihan-people-analytics.xlsx" download>Unduh file data</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="lembar-kerja.html">Lembar kerja</a>
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+</body>
+</html>

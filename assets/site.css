@@ -2730,3 +2730,419 @@ a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== Lembar kerja ===== */
+
+/* Penyesuaian navigasi 4 item, sidebar foot, dan aksi dataset */
+.site-nav__link {
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) and (max-width: 860px) {
+  .site-header__inner {
+    gap: 0.65rem;
+  }
+
+  .site-nav__link {
+    padding-inline: 0.55rem;
+    font-size: 0.875rem;
+  }
+}
+
+.sidebar__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dataset-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 420px) {
+  .dataset-card__actions .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Halaman Lembar kerja (downloads.html) */
+.wb-container {
+  max-width: var(--container);
+}
+
+.wb-header .page-title {
+  max-width: 24ch;
+}
+
+.wb-stats {
+  margin-top: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 460px;
+}
+
+.wb-guide {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.wb-guide__title {
+  margin: 0;
+}
+
+.wb-steps {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 70ch;
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.wb-steps li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--blue-ink);
+}
+
+.wb-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.wb-legend__item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.wb-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.wb-swatch--yellow {
+  background: #FFF2CC;
+  border: 1px solid #d4c082;
+}
+
+.wb-swatch--blue {
+  background: #DDEBFF;
+  border: 1px solid #8eb4e6;
+}
+
+.wb-legend__ok {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ok);
+}
+
+.wb-legend__sep {
+  color: var(--muted);
+}
+
+.wb-legend__bad {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--bad);
+}
+
+.wb-note {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  background: var(--bg);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+.wb-group-title {
+  margin-bottom: 0;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+}
+
+/* Grid & kartu lembar kerja ({{workbooks_da}}, {{workbooks_hr}}) */
+.wb-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 1039px) {
+  .wb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .wb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wb-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 1.25rem 1.3rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.wb-card:hover {
+  border-color: var(--line-2);
+}
+
+.wb-card:target {
+  border-color: var(--blue);
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--blue), 0 0 0 5px var(--blue-tint);
+}
+
+.wb-card__code {
+  margin: 0 0 0.65rem;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+  background: var(--blue-deep);
+  border: 1px solid rgba(63, 123, 255, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--blue-ink);
+}
+
+.wb-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.wb-card__summary {
+  margin: 0 0 0.9rem;
+  font-size: 0.925rem;
+  line-height: 1.58;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.wb-card__topics {
+  list-style: none;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wb-card__topics li {
+  padding: 0.16rem 0.48rem;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--blue-ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.wb-card:target .wb-card__topics li {
+  background: var(--surface);
+  border-color: var(--line-2);
+}
+
+.wb-card__meta {
+  margin: auto 0 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.95rem;
+}
+
+.wb-card__download {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 10px;
+}
+
+.wb-card__module {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.15rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--blue-ink);
+  text-decoration: none;
+  transition: color var(--ease);
+}
+
+.wb-card__module:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Kartu statis File data lengkap */
+.wb-dataset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem 2rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+}
+
+.wb-dataset__body {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.wb-dataset__title {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.wb-dataset__desc {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.wb-dataset__actions {
+  flex-shrink: 0;
+}
+
+/* Callout lembar kerja di halaman materi ({{workbook}}) */
+.wb-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  background: var(--surface);
+}
+
+.wb-callout__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wb-callout__title {
+  margin: 0 0 0.2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.wb-callout__desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.wb-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.85rem;
+  flex-shrink: 0;
+}
+
+.wb-callout__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.25rem 0.2rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: var(--blue-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--ease);
+}
+
+.wb-callout__more:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+@media (max-width: 639px) {
+  .wb-callout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+
+  .wb-callout__actions .btn--sm,
+  .wb-callout__more {
+    min-height: 44px;
+  }
+}
