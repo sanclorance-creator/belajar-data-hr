@@ -124,7 +124,16 @@
     <main id="main-content" class="lesson-main" tabindex="-1">
       <div class="lesson-content">
         <p class="article-meta"><span class="article-meta__code">HR-02</span><span>Jalur HR</span><span>~60 menit</span><span>10 soal kuis</span></p>
-        
+        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel HR-02</p>
+    <p class="wb-callout__desc">15 contoh rumus siap pakai + 12 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-hr-02-rekrutmen-dan-seleksi.xlsx" download aria-label="Unduh lembar kerja HR-02: Rekrutmen dan seleksi (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
         <article class="prose">
           <h1>HR-02 · Rekrutmen dan Seleksi</h1>
 <p><strong>Tujuan modul:</strong> memahami alur rekrutmen dari awal sampai karyawan masuk, metode seleksi mana yang benar-benar memprediksi kinerja, cara melakukan wawancara terstruktur, dan metrik rekrutmen yang bisa kamu hitung dari data.</p>
@@ -469,8 +478,170 @@
 </tr>
 </tbody></table></div>
 <p><em>Quality of hire</em> adalah metrik paling penting sekaligus paling sulit, karena butuh data yang menyambungkan rekrutmen dengan kinerja dan retensi beberapa bulan kemudian. Di sinilah analis dibutuhkan.</p>
-<h2>9. Latihan HR-02</h2>
+<h2>9. Contoh lengkap: metrik rekrutmen untuk satu posisi</h2>
+<p>Latihan nanti meminta angka untuk <strong>seluruh</strong> pelamar. Di sini kita kerjakan langkah yang sama untuk satu posisi saja, <strong>Sales Executive</strong>, supaya kamu melihat caranya tanpa melihat jawabannya.</p>
+<p>Kolom sheet Rekrutmen yang dipakai: B Posisi, D Sumber, E Tgl_Melamar, F Tahap_Terakhir, I Tgl_Offer, J Status_Akhir.</p>
+<h3>Langkah 1: dua kolom bantu</h3>
+<p>Di sheet Rekrutmen, tambahkan dua kolom di kanan data (misalnya L dan M):</p>
+<pre><code>L2  Nomor tahap:   =MATCH(F2,{&quot;Screening CV&quot;,&quot;Psikotes&quot;,&quot;Interview HR&quot;,&quot;Interview User&quot;,&quot;Offering&quot;},0)
+M2  Hari ke offer: =IF(I2=&quot;&quot;,&quot;&quot;,I2-E2)
+</code></pre>
+<p>Salin ke bawah sampai baris 241. Kolom L mengubah nama tahap jadi angka 1–5, sehingga &quot;mencapai tahap 3&quot; cukup ditulis <code>&gt;=3</code>. Kolom M kosong untuk kandidat yang tidak pernah mendapat offer.</p>
+<h3>Langkah 2: funnel</h3>
+<pre><code>Mencapai tahap n:  =COUNTIFS(Rekrutmen!$B$2:$B$241,&quot;Sales Executive&quot;,Rekrutmen!$L$2:$L$241,&quot;&gt;=&quot;&amp;n)
+Diterima:          =COUNTIFS(Rekrutmen!$B$2:$B$241,&quot;Sales Executive&quot;,Rekrutmen!$J$2:$J$241,&quot;Diterima&quot;)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th align="right">Mencapai</th>
+<th align="right">Dari tahap sebelumnya</th>
+<th align="right">Dari semua pelamar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Screening CV (melamar)</td>
+<td align="right">72</td>
+<td align="right"></td>
+<td align="right">100%</td>
+</tr>
+<tr>
+<td>Psikotes</td>
+<td align="right">50</td>
+<td align="right">69.4%</td>
+<td align="right">69.4%</td>
+</tr>
+<tr>
+<td>Interview HR</td>
+<td align="right">31</td>
+<td align="right">62.0%</td>
+<td align="right">43.1%</td>
+</tr>
+<tr>
+<td>Interview User</td>
+<td align="right">16</td>
+<td align="right">51.6%</td>
+<td align="right">22.2%</td>
+</tr>
+<tr>
+<td>Offering</td>
+<td align="right">7</td>
+<td align="right">43.8%</td>
+<td align="right">9.7%</td>
+</tr>
+<tr>
+<td>Diterima</td>
+<td align="right">6</td>
+<td align="right">85.7%</td>
+<td align="right">8.3%</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: penyusutan terbesar dalam persen terjadi di Interview User (hanya 43.8% yang lolos ke offering). Pertanyaan lanjutan untuk recruiter: apakah kandidat yang dikirim ke user memang belum cocok, atau kriteria user berbeda dari kriteria HR?</p>
+<h3>Langkah 3: offer acceptance rate dan time to hire</h3>
+<pre><code>Offer diberikan:  =COUNTIFS(B,&quot;Sales Executive&quot;,J,&quot;Diterima&quot;)+COUNTIFS(B,&quot;Sales Executive&quot;,J,&quot;Offer ditolak&quot;)   → 7
+Acceptance rate:  =6/7                                                                                          → 85.7%
+Time to hire:     =AVERAGEIFS(Rekrutmen!$M$2:$M$241,Rekrutmen!$B$2:$B$241,&quot;Sales Executive&quot;,Rekrutmen!$J$2:$J$241,&quot;Diterima&quot;)  → 26.0 hari
+</code></pre>
+<p>(Di rumus offer, B dan J disingkat; tulis lengkap dengan <code>Rekrutmen!$B$2:$B$241</code> dan seterusnya.)</p>
+<p>Bandingkan dengan <strong>Staff Operasional</strong>: 7 offer, hanya 4 yang menerima (57.1%). Tiga kandidat menolak tawaran. Ini sinyal untuk memeriksa paket gaji atau proses negosiasi posisi itu, bukan proses seleksinya.</p>
+<blockquote>
+<p>Hati-hati dengan posisi kecil. Data Analyst punya acceptance rate 100%, tapi itu dari <strong>1 offer</strong>. Selalu tulis n-nya.</p>
+</blockquote>
+<h2>10. Kesalahan umum</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Funnel tidak menurun (tahap berikut lebih besar)</td>
+<td>Menghitung &quot;berhenti di tahap&quot; bukan &quot;mencapai tahap&quot;</td>
+<td>Pakai nomor tahap dan <code>&quot;&gt;=&quot;&amp;n</code></td>
+</tr>
+<tr>
+<td>Time to hire negatif atau sangat besar</td>
+<td>Tanggal tertukar, atau sel kosong dianggap 0</td>
+<td><code>=IF(I2=&quot;&quot;,&quot;&quot;,I2-E2)</code></td>
+</tr>
+<tr>
+<td>Acceptance rate di atas 100%</td>
+<td>Pembagi hanya &quot;Offer ditolak&quot;</td>
+<td>Pembagi = Diterima + Offer ditolak</td>
+</tr>
+<tr>
+<td>COUNTIF &quot;Offer ditolak&quot; hasilnya 0</td>
+<td>Tulisan beda (huruf besar, spasi)</td>
+<td>Salin teks persis dari data, atau cek dengan filter</td>
+</tr>
+<tr>
+<td>Satu sumber terlihat terbaik padahal pelamarnya sedikit</td>
+<td>Persentase dari n kecil</td>
+<td>Tampilkan jumlah pelamar dan diterima di samping persen</td>
+</tr>
+</tbody></table></div>
+<h2>11. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Kenapa kandidat yang berhenti di Interview User dihitung juga di tahap Psikotes dan Interview HR?</strong></summary>
+
+<p>Karena untuk sampai ke Interview User, ia pasti sudah melewati Psikotes dan Interview HR. Funnel menghitung berapa orang yang <strong>mencapai</strong> setiap tahap, bukan di mana mereka berhenti.</p>
+</details>
+
+<details>
+<summary><strong>2. Pewawancara A memberi skor 4 untuk "Analisis masalah", pewawancara B memberi 2 untuk kandidat yang sama. Apa yang perlu diperbaiki?</strong></summary>
+
+<p>Rubriknya. Dengan BARS, setiap skor punya contoh perilaku yang jelas, sehingga dua pewawancara yang mendengar jawaban yang sama akan memberi skor yang dekat. Selisih besar menandakan rubrik terlalu umum atau pewawancara belum dikalibrasi bersama.</p>
+</details>
+
+<details>
+<summary><strong>3. Kandidat menjawab, "Saya orangnya teliti dan bisa kerja di bawah tekanan." Apa pertanyaan lanjutan yang tepat?</strong></summary>
+
+<p>Minta contoh perilaku nyata: &quot;Ceritakan satu kejadian saat ketelitianmu mencegah kesalahan. Situasinya apa, apa yang kamu lakukan, dan hasilnya apa?&quot; (pola STAR).</p>
+</details>
+
+<details>
+<summary><strong>4. Staff Operasional: 3 dari 7 kandidat menolak offer. Data apa yang perlu kamu lihat berikutnya?</strong></summary>
+
+<p>Alasan penolakan (gaji, lokasi, waktu tunggu), gaji yang ditawarkan dibanding pasar, dan berapa lama kandidat menunggu dari melamar sampai offer. Masalahnya ada di tahap penawaran, bukan di seleksi.</p>
+</details>
+
+<h2>12. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hal</th>
+<th>Intinya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Seleksi yang kuat</td>
+<td>Wawancara terstruktur + tes yang relevan; kombinasi beberapa metode</td>
+</tr>
+<tr>
+<td>Wawancara terstruktur</td>
+<td>Pertanyaan perilaku (STAR), rubrik BARS, lebih dari satu penilai</td>
+</tr>
+<tr>
+<td>Psikotes</td>
+<td>Interpretasi oleh psikolog; perhatikan validitas dan norma</td>
+</tr>
+<tr>
+<td>Funnel</td>
+<td>Hitung yang <strong>mencapai</strong> tiap tahap; lihat penyusutan terbesar</td>
+</tr>
+<tr>
+<td>Metrik</td>
+<td>Time to hire, offer acceptance rate, conversion per sumber; selalu sertakan n</td>
+</tr>
+</tbody></table></div>
+<h2>13. Latihan HR-02</h2>
 <p>Pakai sheet <strong>Rekrutmen</strong>. Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian Rekrutmen.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel HR-02</strong> (kotak di atas halaman ini): jumlah pelamar dan offer, acceptance rate, time to hire, tabel funnel, dan tabel per sumber langsung dinilai ✓/✗.</p>
+</blockquote>
 <p><strong>R.1</strong> Ada berapa pelamar di 2026?</p>
 <p><strong>R.2</strong> Berapa yang akhirnya diterima?</p>
 <p><strong>R.3</strong> Berapa <em>offer acceptance rate</em>?</p>

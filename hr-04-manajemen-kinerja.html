@@ -124,7 +124,16 @@
     <main id="main-content" class="lesson-main" tabindex="-1">
       <div class="lesson-content">
         <p class="article-meta"><span class="article-meta__code">HR-04</span><span>Jalur HR</span><span>~55 menit</span><span>10 soal kuis</span></p>
-        
+        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel HR-04</p>
+    <p class="wb-callout__desc">16 contoh rumus siap pakai + 12 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-hr-04-manajemen-kinerja.xlsx" download aria-label="Unduh lembar kerja HR-04: Manajemen kinerja (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
         <article class="prose">
           <h1>HR-04 · Manajemen Kinerja</h1>
 <p><strong>Tujuan modul:</strong> memahami siklus manajemen kinerja, cara menulis KPI yang baik, bias-bias penilaian (yang sangat dekat dengan psikologi), dan cara membaca data penilaian kinerja secara kritis.</p>
@@ -395,8 +404,203 @@ rendah      │ Risiko           │ Kontributor      │ Ahli yang andal  │
 <p>Bandingkan dengan &quot;Kamu itu tidak sopan.&quot; SBI fokus pada perilaku yang bisa diubah, bukan menyerang pribadi.</p>
 <h3>PIP (Performance Improvement Plan)</h3>
 <p>Untuk karyawan yang kinerjanya di bawah standar: rencana perbaikan tertulis berisi masalah yang spesifik, target yang jelas, dukungan yang diberikan, jangka waktu (biasanya 1–3 bulan), dan konsekuensinya. PIP yang baik benar-benar bertujuan membantu, bukan formalitas sebelum PHK. PIP juga menjadi dokumentasi penting kalau nanti berujung pada proses disiplin (HR-06).</p>
-<h2>6. Latihan HR-04</h2>
+<h2>6. Membaca data kinerja di Excel</h2>
+<h3>a. Dari realisasi ke skor 1–5 (VLOOKUP pencarian rentang)</h3>
+<p>Di lembar KPI Recruiter (bagian 2), skor 1–5 tidak muncul begitu saja. Biasanya perusahaan punya aturan konversi dari <strong>persentase pencapaian</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="right">Pencapaian minimal (kolom A)</th>
+<th align="right">Skor (kolom B)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0%</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">70%</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td align="right">90%</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">100%</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">110%</td>
+<td align="right">5</td>
+</tr>
+</tbody></table></div>
+<p>Simpan tabel ini di sheet <code>Aturan</code> A2:B6, lalu:</p>
+<pre><code>Pencapaian (makin besar makin baik):   =Realisasi/Target          → posisi terisi 36/40 = 90%
+Pencapaian (makin kecil makin baik):   =Target/Realisasi          → time to hire 30/28 = 107%
+Skor:                                   =VLOOKUP(pencapaian, Aturan!$A$2:$B$6, 2, TRUE)
+</code></pre>
+<p>Argumen terakhir <strong>TRUE</strong> (pencarian rentang) mencari batas terbesar yang <strong>tidak melebihi</strong> nilai yang dicari. 107% jatuh di antara 100% dan 110%, jadi skornya 4. Syaratnya: kolom A harus <strong>urut naik</strong>. Ini kebalikan dari lookup ID di DA-04, yang wajib memakai FALSE.</p>
+<p>Perhatikan metrik &quot;makin kecil makin baik&quot; seperti time to hire: pembaginya dibalik. Kalau tidak, time to hire yang lebih lama malah mendapat skor lebih tinggi.</p>
+<h3>b. Skor tertimbang dengan SUMPRODUCT</h3>
+<p>Contoh lain (bukan tabel Recruiter): KPI seorang HR Generalist dengan bobot 40%, 30%, 30% dan skor 4, 3, 5. Kalau bobot di B2:B4 dan skor di C2:C4:</p>
+<pre><code>=SUMPRODUCT(B2:B4, C2:C4)     → 0.4×4 + 0.3×3 + 0.3×5 = 4.0
+</code></pre>
+<p>SUMPRODUCT mengalikan pasangan sel yang sejajar, lalu menjumlahkan hasilnya. Cek juga bahwa total bobot = 100% (<code>=SUM(B2:B4)</code>). Kalau bobotnya 95%, skor akhirnya diam-diam terlalu rendah.</p>
+<h3>c. Distribusi rating: mencari tanda bias di data</h3>
+<p>PivotTable: Rows = Level, Columns = Rating_Kinerja, Values = Count of ID, Filter Status = Aktif. Tambahkan juga Average dan <strong>StdDev</strong> of Rating_Kinerja (Value Field Settings &gt; StdDev).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th align="right">n</th>
+<th align="right">1</th>
+<th align="right">2</th>
+<th align="right">3</th>
+<th align="right">4</th>
+<th align="right">5</th>
+<th align="right">Rata-rata</th>
+<th align="right">SD</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Staff</td>
+<td align="right">134</td>
+<td align="right">1</td>
+<td align="right">19</td>
+<td align="right">67</td>
+<td align="right">43</td>
+<td align="right">4</td>
+<td align="right">3.22</td>
+<td align="right">0.75</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td align="right">35</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">15</td>
+<td align="right">12</td>
+<td align="right">4</td>
+<td align="right">3.40</td>
+<td align="right">0.98</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td align="right">10</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">9</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">3.10</td>
+<td align="right">0.32</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca baris Manager: 9 dari 10 manajer mendapat 3, SD hanya 0.32. Ini pola yang <strong>cocok</strong> dengan <em>central tendency</em> (penilai memberi angka aman). Tapi ingat dua hal sebelum menyimpulkan:</p>
+<ol>
+<li><strong>n kecil.</strong> Sepuluh orang terlalu sedikit untuk yakin. Lihat data beberapa tahun.</li>
+<li><strong>Penjelasan lain.</strong> Mungkin para manajer memang setara kinerjanya, atau kriteria penilaian manajer kurang membedakan. Data apa yang membantu? Siapa penilainya (satu direktur menilai semua manajer?), dan apakah KPI manajer tercapai.</li>
+</ol>
+<p>Pertanyaan yang sama berlaku untuk perbandingan per departemen di H4.2: rating rata-rata yang tinggi bisa berarti atasannya murah hati, <strong>atau</strong> orangnya memang bagus. Untuk membedakannya, kamu butuh data objektif (pencapaian KPI) atau penilai kedua.</p>
+<h2>7. Kesalahan umum</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Skor VLOOKUP salah atau <code>#N/A</code></td>
+<td>Tabel aturan tidak urut naik, atau memakai FALSE</td>
+<td>Urutkan kolom batas, pakai TRUE</td>
+</tr>
+<tr>
+<td>Time to hire yang buruk dapat skor tinggi</td>
+<td>Pencapaian dihitung Realisasi/Target untuk metrik &quot;makin kecil makin baik&quot;</td>
+<td>Pakai Target/Realisasi</td>
+</tr>
+<tr>
+<td>Skor akhir terlalu rendah</td>
+<td>Total bobot tidak 100%</td>
+<td>Cek <code>=SUM(bobot)</code></td>
+</tr>
+<tr>
+<td>Rata-rata rating terlihat sama, padahal distribusinya beda</td>
+<td>Hanya melihat rata-rata</td>
+<td>Lihat distribusi dan SD</td>
+</tr>
+<tr>
+<td>Menuduh atasan &quot;murah hati&quot;</td>
+<td>Rata-rata tinggi dianggap bukti bias</td>
+<td>Bandingkan dengan data objektif dan n</td>
+</tr>
+</tbody></table></div>
+<h2>8. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Target posisi terisi 40, realisasi 30. Pakai tabel konversi di atas, skornya berapa?</strong></summary>
+
+<p>Pencapaian 30/40 = 75%. Batas terbesar yang tidak melebihi 75% adalah 70%, jadi skornya 2.</p>
+</details>
+
+<details>
+<summary><strong>2. Kenapa VLOOKUP untuk konversi skor memakai TRUE, sedangkan lookup ID karyawan memakai FALSE?</strong></summary>
+
+<p>Konversi skor mencari rentang (nilai 107% tidak ada persis di tabel, kita ingin batas di bawahnya). Lookup ID mencari kecocokan persis; kalau memakai TRUE, ID yang tidak ada bisa diam-diam diberi data orang lain.</p>
+</details>
+
+<details>
+<summary><strong>3. Satu atasan memberi semua 8 bawahannya nilai 4. Bias apa yang mungkin, dan apa yang kamu cek?</strong></summary>
+
+<p>Kemungkinan <em>leniency</em>. Cek pencapaian KPI objektif tim itu, bandingkan dengan tim lain yang targetnya serupa, dan bahas di rapat kalibrasi. Jangan langsung menyimpulkan: bisa jadi timnya memang bagus.</p>
+</details>
+
+<details>
+<summary><strong>4. Umpan balik "Kamu kurang teliti" diubah ke SBI. Bagian mana yang paling sering terlupa?</strong></summary>
+
+<p><strong>Behavior</strong> yang spesifik dan bisa diamati (misalnya &quot;tiga angka di tabel gaji salah ketik&quot;), bukan label sifat seperti &quot;kurang teliti&quot;.</p>
+</details>
+
+<h2>9. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hal</th>
+<th>Intinya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Manajemen kinerja</td>
+<td>Proses sepanjang tahun; tidak boleh ada kejutan di akhir</td>
+</tr>
+<tr>
+<td>KPI</td>
+<td>SMART; ada bobot; konversi pencapaian ke skor dengan aturan tertulis</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>VLOOKUP(...,TRUE)</code> untuk rentang, <code>SUMPRODUCT</code> untuk skor tertimbang</td>
+</tr>
+<tr>
+<td>Bias penilai</td>
+<td>Leniency, severity, central tendency, halo, recency, similar-to-me</td>
+</tr>
+<tr>
+<td>Membaca data rating</td>
+<td>Lihat distribusi + SD + n, cari data objektif sebelum menuduh bias</td>
+</tr>
+<tr>
+<td>Umpan balik</td>
+<td>SBI: situasi, perilaku, dampak</td>
+</tr>
+</tbody></table></div>
+<h2>10. Latihan HR-04</h2>
 <p>Pakai sheet <strong>Karyawan</strong>. Tidak ada kunci angka, kecuali yang sudah ada di DA-03 dan DA-08.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel HR-04</strong> (kotak di atas halaman ini): distribusi rating, tabel per departemen, dan SUMPRODUCT KPI langsung dinilai ✓/✗.</p>
+</blockquote>
 <p><strong>H4.1</strong> Buat distribusi Rating_Kinerja karyawan aktif: berapa orang dan berapa persen yang mendapat 1, 2, 3, 4, 5? (PivotTable: Rows Rating_Kinerja, Values Count of ID + % of Column Total.) Apakah distribusinya terlihat wajar? Ada tanda-tanda <em>central tendency</em> atau <em>leniency</em>?</p>
 <p><strong>H4.2</strong> Bandingkan distribusi rating per departemen (Rows: Departemen, Columns: Rating_Kinerja, Values: % of Row Total). Apakah ada departemen yang &quot;pelit&quot; atau &quot;murah hati&quot;? Dari data ini saja, bisakah kamu membedakan antara &quot;atasannya murah hati&quot; dan &quot;orangnya memang bagus&quot;? Data apa lagi yang kamu butuhkan?</p>
 <p><strong>H4.3</strong> Hitung skor akhir tertimbang dari tabel KPI Recruiter di bagian 2 dengan <code>SUMPRODUCT</code>. Pastikan hasilnya 3.65.</p>

@@ -124,7 +124,16 @@
     <main id="main-content" class="lesson-main" tabindex="-1">
       <div class="lesson-content">
         <p class="article-meta"><span class="article-meta__code">HR-05</span><span>Jalur HR</span><span>~70 menit</span><span>10 soal kuis</span></p>
-        
+        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel HR-05</p>
+    <p class="wb-callout__desc">18 contoh rumus siap pakai + 16 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-hr-05-kompensasi-dan-aturan-ketenagakerjaan.xlsx" download aria-label="Unduh lembar kerja HR-05: Kompensasi dan aturan ketenagakerjaan (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
         <article class="prose">
           <h1>HR-05 · Kompensasi dan Aturan Ketenagakerjaan</h1>
 <p><strong>Tujuan modul:</strong> memahami komponen kompensasi, cara perusahaan menyusun struktur gaji, aturan dasar ketenagakerjaan Indonesia yang paling sering muncul di pekerjaan HR, dan cara menghitung hal-hal sehari-hari seperti THR, lembur, dan potongan BPJS.</p>
@@ -213,6 +222,47 @@
 </tr>
 </tbody></table></div>
 <p>Contoh: gaji Rp6.750.000 di grade dengan midpoint Rp7.500.000 → compa-ratio 0.90.</p>
+<p><strong>Di Excel, dengan data latihan.</strong> Misalkan struktur gaji perusahaan latihan punya midpoint Staff Rp7.500.000, Supervisor Rp13.000.000, Manager Rp26.000.000 (angka yang sama dipakai di latihan H5.4). Simpan tabel kecil di sheet <code>Struktur</code> A2:B4 (Level, Midpoint), lalu di sheet Karyawan tambahkan dua kolom bantu:</p>
+<pre><code>R2  Midpoint:     =VLOOKUP(G2, Struktur!$A$2:$B$4, 2, FALSE)      (atau XLOOKUP di Excel 365)
+S2  Compa_Ratio:  =M2/R2
+</code></pre>
+<p>Contoh baris KRY-0007 (Andi Siregar, Supervisor, gaji Rp15.350.000): midpoint 13.000.000, compa-ratio = 15.350.000 ÷ 13.000.000 = <strong>1.18</strong>. Di atas midpoint, wajar untuk Supervisor yang sudah bekerja sejak 2020.</p>
+<p>Rata-rata compa-ratio karyawan aktif per <strong>kota</strong> (pakai <code>AVERAGEIFS(S:S, H:H, kota, K:K, &quot;Aktif&quot;)</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kota</th>
+<th align="right">n aktif</th>
+<th align="right">Rata-rata compa-ratio</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jakarta</td>
+<td align="right">84</td>
+<td align="right">1.17</td>
+</tr>
+<tr>
+<td>Surabaya</td>
+<td align="right">36</td>
+<td align="right">1.07</td>
+</tr>
+<tr>
+<td>Bandung</td>
+<td align="right">22</td>
+<td align="right">1.05</td>
+</tr>
+<tr>
+<td>Medan</td>
+<td align="right">20</td>
+<td align="right">0.98</td>
+</tr>
+<tr>
+<td>Makassar</td>
+<td align="right">17</td>
+<td align="right">0.96</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: karyawan Jakarta rata-rata dibayar 17% di atas midpoint, Makassar sedikit di bawahnya. Ini belum tentu tidak adil. Biaya hidup Jakarta lebih tinggi, dan banyak perusahaan memakai struktur gaji berbeda per lokasi. Tapi kalau perusahaan mengklaim &quot;satu struktur gaji untuk semua kota&quot;, data ini layak dibahas.</p>
 <h3>Kesetaraan upah (pay equity)</h3>
 <p>Analisis apakah ada perbedaan gaji yang <strong>tidak bisa dijelaskan</strong> oleh faktor yang sah (grade, pengalaman, kinerja, lokasi). Misalnya perbedaan berdasarkan gender di jabatan dan pengalaman yang sama. Ini contoh analisis people analytics yang sangat bernilai, tapi harus dilakukan hati-hati: bandingkan yang sebanding (<em>apple to apple</em>), bukan rata-rata kasar.</p>
 <h2>3. Aturan dasar ketenagakerjaan</h2>
@@ -306,6 +356,10 @@ Total lembur                          = Rp165.000
 <p>Di Excel, untuk <code>jam</code> lembur hari kerja dan <code>upah</code> bulanan:</p>
 <pre><code>=LET(per_jam, upah/173, IF(jam&lt;=0, 0, 1.5*per_jam + MAX(jam-1,0)*2*per_jam))
 </code></pre>
+<p>Versi tanpa LET (jalan di semua Excel), misalnya upah di B2 dan jam di C2:</p>
+<pre><code>=IF(C2&lt;=0, 0, 1.5*B2/173 + MAX(C2-1,0)*2*B2/173)
+</code></pre>
+<p><code>MAX(C2-1,0)</code> menjaga supaya lembur 1 jam tidak menghasilkan jam berikutnya negatif.</p>
 <h3>Cuti</h3>
 <ul>
 <li><strong>Cuti tahunan:</strong> paling sedikit <strong>12 hari kerja</strong> setelah bekerja 12 bulan terus-menerus.</li>
@@ -324,6 +378,13 @@ Total lembur                          = Rp165.000
 <p>Di Excel, dengan masa kerja bulan di kolom R dan upah di kolom M:</p>
 <pre><code>=IF(R2&gt;=12, M2, IF(R2&gt;=1, R2/12*M2, 0))
 </code></pre>
+<p>Masa kerja bulan penuh dihitung dengan DATEDIF (DA-04), dari tanggal masuk sampai hari raya. Misalkan hari raya 10 Maret 2027:</p>
+<pre><code>R2  Masa kerja (bulan):  =DATEDIF(I2, DATE(2027,3,10), &quot;m&quot;)
+</code></pre>
+<p>Contoh nyata dari data latihan: KRY-0226 (Teguh Purnomo) masuk 3 September 2026, gaji Rp8.650.000. Dari 3 September 2026 ke 10 Maret 2027 ada <strong>6 bulan penuh</strong>. THR = 6/12 × 8.650.000 = <strong>Rp4.325.000</strong>. Kalau hari rayanya jatuh 2 September 2027, masa kerjanya baru 11 bulan penuh (belum genap 12), jadi THR-nya masih proporsional: 11/12 × upah.</p>
+<blockquote>
+<p>DATEDIF &quot;m&quot; hanya menghitung bulan <strong>penuh</strong>. 3 September ke 2 Oktober belum 1 bulan; 3 September ke 3 Oktober sudah 1 bulan.</p>
+</blockquote>
 <h3>BPJS</h3>
 <p>Iuran yang paling sering dihitung (persentase dari upah; cek angka dan batas upah terbaru):</p>
 <div class="table-wrap"><table>
@@ -511,7 +572,108 @@ Total lembur                          = Rp165.000
 </tr>
 </tbody></table></div>
 <p>Besaran akhirnya <strong>dikalikan faktor sesuai alasan PHK</strong> (misalnya efisiensi, perusahaan pailit, pelanggaran berat, pensiun). Karyawan yang <strong>mengundurkan diri sendiri</strong> umumnya tidak mendapat UP dan UPMK, tapi mendapat UPH dan uang pisah sesuai PP/PKB. PHK punya prosedur ketat (pemberitahuan, perundingan bipartit, dan seterusnya). Ini wilayah IR/legal, bukan untuk diputuskan sendiri oleh staf HR junior.</p>
-<h2>4. Latihan HR-05</h2>
+<h2>4. Kesalahan umum</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Upah lembur terlalu kecil</td>
+<td>Dasar hitung hanya gaji pokok, tunjangan tetap terlupa</td>
+<td>Upah = pokok + tunjangan tetap (minimal 75% total upah)</td>
+</tr>
+<tr>
+<td>Semua jam lembur dikali 2</td>
+<td>Lupa jam pertama hanya 1.5×</td>
+<td><code>1.5×per_jam + (jam−1)×2×per_jam</code></td>
+</tr>
+<tr>
+<td>THR karyawan baru 1 bulan penuh</td>
+<td>Masa kerja dihitung tahun, bukan bulan</td>
+<td><code>DATEDIF(masuk, hari_raya, &quot;m&quot;)</code></td>
+</tr>
+<tr>
+<td>THR dihitung dari tanggal hari ini</td>
+<td>Tanggal akhir DATEDIF salah</td>
+<td>Pakai tanggal hari raya</td>
+</tr>
+<tr>
+<td>Compa-ratio <code>#N/A</code></td>
+<td>Nama level di data beda tulisan dengan tabel struktur</td>
+<td>Samakan tulisan, atau TRIM</td>
+</tr>
+<tr>
+<td>BPJS Kesehatan terlalu besar untuk gaji tinggi</td>
+<td>Lupa batas atas upah Rp12.000.000</td>
+<td><code>MIN(upah, 12000000)×4%</code></td>
+</tr>
+</tbody></table></div>
+<h2>5. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Upah Rp5.190.000, lembur 1 jam di hari kerja. Berapa upah lemburnya?</strong></summary>
+
+<p>Upah sejam 30.000. Hanya ada jam pertama: 1.5 × 30.000 = Rp45.000.</p>
+</details>
+
+<details>
+<summary><strong>2. Kenapa compa-ratio rata-rata Jakarta 1.17 belum tentu berarti karyawan Jakarta "dibayar berlebihan"?</strong></summary>
+
+<p>Karena midpoint di contoh ini sama untuk semua kota, padahal biaya hidup dan harga pasar tenaga kerja di Jakarta lebih tinggi. Compa-ratio hanya bermakna kalau midpoint-nya sesuai dengan pasar tempat orang itu bekerja.</p>
+</details>
+
+<details>
+<summary><strong>3. Gaji Rp15.000.000. Berapa iuran BPJS Kesehatan yang dibayar perusahaan?</strong></summary>
+
+<p>Upah dihitung sampai batas atas Rp12.000.000, jadi 4% × 12.000.000 = Rp480.000, bukan 4% × 15.000.000. (Cek batas atas terbaru sebelum dipakai.)</p>
+</details>
+
+<details>
+<summary><strong>4. Karyawan PKWT bekerja 9 bulan, kontraknya berakhir. Apa haknya?</strong></summary>
+
+<p>Uang kompensasi PKWT secara proporsional: 9/12 × 1 bulan upah. Kalau hari raya jatuh selama ia masih bekerja dan masa kerjanya sudah ≥ 1 bulan, ia juga berhak THR proporsional.</p>
+</details>
+
+<h2>6. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hal</th>
+<th>Rumus / aturan pokok</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Compa-ratio</td>
+<td>Gaji ÷ midpoint level; 0.90–1.10 wajar</td>
+</tr>
+<tr>
+<td>Lembur hari kerja</td>
+<td>Upah ÷ 173; jam 1 = 1.5×, berikutnya 2×</td>
+</tr>
+<tr>
+<td>THR</td>
+<td>≥ 12 bulan = 1× upah; 1–11 bulan = bulan/12 × upah; masa kerja dengan DATEDIF &quot;m&quot;</td>
+</tr>
+<tr>
+<td>BPJS</td>
+<td>Perusahaan dan karyawan punya porsi berbeda; perhatikan batas atas upah</td>
+</tr>
+<tr>
+<td>PKWT</td>
+<td>Tanpa masa percobaan; kompensasi saat berakhir</td>
+</tr>
+<tr>
+<td>Aturan</td>
+<td>Bisa berubah: selalu cek sumber resmi terbaru</td>
+</tr>
+</tbody></table></div>
+<h2>7. Latihan HR-05</h2>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel HR-05</strong> (kotak di atas halaman ini): THR, lembur, BPJS, compa-ratio per departemen, dan kalkulator THR seluruh karyawan aktif langsung dinilai ✓/✗.</p>
+</blockquote>
 <p>Tidak ada kunci di file kunci; jawaban hitungan ada di bagian bawah modul ini.</p>
 <p><strong>H5.1</strong> Hitung THR untuk: (a) upah Rp7.200.000, masa kerja 3 tahun; (b) upah Rp5.400.000, masa kerja 5 bulan; (c) upah Rp9.000.000, masa kerja 20 hari.</p>
 <p><strong>H5.2</strong> Upah pokok + tunjangan tetap Rp6.920.000. Hitung upah lembur 4 jam di hari kerja.</p>

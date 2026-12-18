@@ -124,10 +124,33 @@
     <main id="main-content" class="lesson-main" tabindex="-1">
       <div class="lesson-content">
         <p class="article-meta"><span class="article-meta__code">DA-08</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
-        
+        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel DA-08</p>
+    <p class="wb-callout__desc">18 contoh rumus siap pakai + 13 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-08-statistik-untuk-analis.xlsx" download aria-label="Unduh lembar kerja DA-08: Statistik untuk analis (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
         <article class="prose">
           <h1>DA-08 · Statistik untuk Analis</h1>
 <p><strong>Tujuan modul:</strong> menghubungkan statistik yang sudah kamu pelajari di kuliah (dan di JASP) dengan pertanyaan bisnis, tahu kapan cukup pakai Excel dan kapan pindah ke JASP, dan menghindari jebakan kesimpulan yang paling sering terjadi.</p>
+<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (sheet Karyawan dan Survei). JASP opsional untuk latihan T.5–T.7.</p>
+<p><strong>Waktu:</strong> sekitar 3 jam.</p>
+<p><strong>Alur modul ini:</strong></p>
+<ol>
+<li>Bedanya statistik di kuliah dan di kantor</li>
+<li>Statistik deskriptif, dengan contoh lengkap</li>
+<li>Korelasi: menghitung, membaca, dan menguji</li>
+<li>Uji beda dua kelompok: p-value, t, df, dan effect size di Excel</li>
+<li>Kapan pindah ke JASP</li>
+<li>Survei Likert</li>
+<li>Jebakan kesimpulan</li>
+<li>Kesalahan umum, cek pemahaman, ringkasan</li>
+<li>Latihan</li>
+</ol>
 <h2>1. Bedanya statistik di kuliah dan di kantor</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -205,6 +228,67 @@
 </tr>
 </tbody></table></div>
 <p><strong>Kebiasaan analis yang baik:</strong> setiap rata-rata disertai <strong>n</strong>. &quot;Rata-rata engagement HR 3.63 (n = 16)&quot; jauh lebih jujur daripada &quot;3.63&quot; saja.</p>
+<h3>Contoh lengkap: hari absen 2026, karyawan aktif</h3>
+<p>Supaya rumusnya pendek, salin dulu kolom Hari_Absen_2026 milik karyawan aktif ke sheet baru (filter Status = Aktif, blok kolom P yang terlihat, Ctrl+C, tempel di <code>A2</code> sheet baru). Hasilnya 179 angka di A2:A180.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ukuran</th>
+<th>Rumus</th>
+<th align="right">Hasil</th>
+<th>Cara membaca</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>n</td>
+<td><code>=COUNT(A2:A180)</code></td>
+<td align="right">179</td>
+<td>Jumlah orang</td>
+</tr>
+<tr>
+<td>Rata-rata</td>
+<td><code>=AVERAGE(A2:A180)</code></td>
+<td align="right">2.58</td>
+<td></td>
+</tr>
+<tr>
+<td>Median</td>
+<td><code>=MEDIAN(A2:A180)</code></td>
+<td align="right">2</td>
+<td>Separuh orang absen 2 hari atau kurang</td>
+</tr>
+<tr>
+<td>Modus</td>
+<td><code>=MODE.SNGL(A2:A180)</code></td>
+<td align="right">2</td>
+<td>Nilai yang paling sering (38 orang)</td>
+</tr>
+<tr>
+<td>SD</td>
+<td><code>=STDEV.S(A2:A180)</code></td>
+<td align="right">1.91</td>
+<td>Rata-rata jarak dari mean sekitar 2 hari</td>
+</tr>
+<tr>
+<td>Kuartil 1</td>
+<td><code>=QUARTILE.INC(A2:A180,1)</code></td>
+<td align="right">1</td>
+<td>25% orang absen ≤ 1 hari</td>
+</tr>
+<tr>
+<td>Kuartil 3</td>
+<td><code>=QUARTILE.INC(A2:A180,3)</code></td>
+<td align="right">4</td>
+<td>75% orang absen ≤ 4 hari</td>
+</tr>
+<tr>
+<td>Persentil 90</td>
+<td><code>=PERCENTILE.INC(A2:A180,0.9)</code></td>
+<td align="right">5</td>
+<td>Hanya 10% teratas yang absen lebih dari 5 hari</td>
+</tr>
+</tbody></table></div>
+<p>Kalimat untuk manajer: <em>&quot;Separuh karyawan aktif absen 2 hari atau kurang sepanjang 2026; hanya sekitar 1 dari 10 yang absen lebih dari 5 hari.&quot;</em> Perhatikan: kalimat ini memakai median dan persentil, bukan rata-rata, karena distribusinya condong ke kanan (mean 2.58 &gt; median 2, lihat histogram di DA-07).</p>
 <h3>Cara cepat: Analysis ToolPak</h3>
 <p>Excel punya add-in statistik bawaan:</p>
 <ol>
@@ -212,17 +296,46 @@
 <li>Centang <strong>Analysis ToolPak</strong> &gt; OK.</li>
 <li>Muncul tombol <strong>Data &gt; Data Analysis</strong>. Pilih <em>Descriptive Statistics</em>, pilih range, centang <em>Summary statistics</em>.</li>
 </ol>
-<p>Kamu langsung dapat mean, median, SD, skewness, kurtosis, min, max. Isinya mirip tabel Descriptives di JASP.</p>
+<p>Kamu langsung dapat mean, median, SD, skewness, kurtosis, min, max. Isinya mirip tabel Descriptives di JASP. Hasilnya berupa angka mati (bukan rumus): kalau data berubah, jalankan ulang.</p>
 <h2>3. Korelasi</h2>
 <pre><code>=CORREL(Karyawan!O2:O301, Karyawan!N2:N301)
 </code></pre>
 <p>Menghasilkan Pearson r antara engagement dan rating kinerja. Interpretasi besarnya (pedoman umum Cohen, bukan aturan mati):</p>
-<p>| |r| | Kekuatan |
-|---|---|
-| sekitar .10 | Lemah |
-| sekitar .30 | Sedang |
-| .50 ke atas | Kuat |</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>|r|</th>
+<th>Kekuatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>sekitar .10</td>
+<td>Lemah</td>
+</tr>
+<tr>
+<td>sekitar .30</td>
+<td>Sedang</td>
+</tr>
+<tr>
+<td>.50 ke atas</td>
+<td>Kuat</td>
+</tr>
+</tbody></table></div>
 <p>Di data HR nyata, korelasi .30 sudah termasuk temuan yang berarti. Perilaku manusia dipengaruhi banyak hal sekaligus, jadi korelasi .80 antar variabel HR justru patut dicurigai (jangan-jangan dua variabel itu sebenarnya mengukur hal yang sama).</p>
+<h3>Contoh lengkap: engagement dan jam pelatihan (karyawan aktif)</h3>
+<p>Pertanyaan: apakah karyawan yang lebih banyak ikut pelatihan cenderung lebih engaged?</p>
+<p><strong>Excel 365</strong> (FILTER mengambil baris aktif saja):</p>
+<pre><code>=CORREL(FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Aktif&quot;),
+        FILTER(Karyawan!Q2:Q301,Karyawan!K2:K301=&quot;Aktif&quot;))
+</code></pre>
+<p><strong>Excel 2016</strong> (tanpa FILTER): urutkan data Karyawan berdasarkan Status (Data &gt; Sort), sehingga semua baris Aktif berkumpul. Lalu pakai CORREL pada rentang baris Aktif saja. Cara lain: salin kolom O dan Q milik karyawan aktif ke sheet baru, seperti contoh deskriptif di atas.</p>
+<p>Hasil: <strong>r = .40</strong> (n = 179). Korelasi positif sedang: karyawan dengan jam pelatihan lebih banyak cenderung punya skor engagement lebih tinggi.</p>
+<p><strong>Menguji r di Excel.</strong> Excel tidak punya satu fungsi untuk p-value korelasi, tapi bisa dihitung dua langkah:</p>
+<pre><code>t = r × √((n − 2) ÷ (1 − r²))       → =B1*SQRT((179-2)/(1-B1^2))      → 5.74
+p = dua arah, df = n − 2             → =T.DIST.2T(ABS(B2),179-2)        → &lt; .001
+</code></pre>
+<p>(B1 berisi r, B2 berisi t.) Format APA: <em>r(177) = .40, p &lt; .001</em>. Angka dalam kurung adalah df = n − 2.</p>
+<p><strong>Sebagai pembanding:</strong> korelasi gaji pokok dengan rating kinerja (karyawan aktif) hanya <strong>r = .08</strong>, p = .27. Hampir tidak ada hubungan. Untuk HR, ini temuan yang menarik sendiri: gaji di perusahaan ini nyaris tidak terkait dengan kinerja (lihat juga HR-05 tentang struktur gaji).</p>
 <h3>Korelasi bukan sebab-akibat</h3>
 <p>Kamu pasti sudah sering mendengar kalimat ini. Ini contoh nyatanya di HR.</p>
 <p>Data latihan menunjukkan engagement berkorelasi positif dengan rating kinerja. Kesimpulan yang <strong>menggoda tapi belum tentu benar</strong>: &quot;Tingkatkan engagement, maka kinerja naik.&quot;</p>
@@ -234,24 +347,55 @@
 </ul>
 <p>Analis yang baik menyebut kemungkinan-kemungkinan ini di laporan, bukan menyembunyikannya.</p>
 <h2>4. Uji beda dua kelompok</h2>
-<p>Pertanyaan: apakah engagement karyawan yang keluar memang lebih rendah daripada yang bertahan?</p>
-<p>Di Excel:</p>
-<pre><code>Rata-rata tiap kelompok:
-=AVERAGEIF(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!O:O)
-=AVERAGEIF(Karyawan!K:K,&quot;Keluar&quot;,Karyawan!O:O)
-
-p-value uji-t Welch dua arah:
-=T.TEST(FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Aktif&quot;),
-        FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Keluar&quot;), 2, 3)
+<p>Pertanyaan di latihan: apakah engagement karyawan yang keluar memang lebih rendah daripada yang bertahan? Untuk belajar caranya, kita pakai pertanyaan lain dulu: <strong>apakah engagement Staff berbeda dengan Supervisor</strong> (karyawan aktif)?</p>
+<h3>Langkah 1: deskriptif tiap kelompok</h3>
+<pre><code>=AVERAGEIFS(Karyawan!$O$2:$O$301,Karyawan!$G$2:$G$301,&quot;Staff&quot;,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)
+=COUNTIFS(Karyawan!$G$2:$G$301,&quot;Staff&quot;,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)
 </code></pre>
-<p>Argumen <code>2</code> = dua arah, <code>3</code> = varians tidak diasumsikan sama (Welch). Excel hanya memberi <strong>p-value</strong>, tidak memberi nilai t, df, atau effect size. Untuk laporan lengkap, pakai JASP.</p>
+<p>SD per kelompok di Excel 365: <code>=STDEV.S(FILTER(Karyawan!O2:O301,(Karyawan!G2:G301=&quot;Staff&quot;)*(Karyawan!K2:K301=&quot;Aktif&quot;)))</code>. Di Excel 2016: urutkan data lalu STDEV.S pada rentang kelompok itu, atau pakai PivotTable (Values &gt; StdDev).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kelompok</th>
+<th align="right">n</th>
+<th align="right">Mean</th>
+<th align="right">SD</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Staff</td>
+<td align="right">134</td>
+<td align="right">3.70</td>
+<td align="right">0.59</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td align="right">35</td>
+<td align="right">3.51</td>
+<td align="right">0.58</td>
+</tr>
+</tbody></table></div>
+<p>Selisih mentah: 0.18 poin pada skala 1–5.</p>
+<h3>Langkah 2: p-value dengan T.TEST</h3>
+<pre><code>=T.TEST(rentang_Staff, rentang_Supervisor, 2, 3)
+</code></pre>
+<p>Argumen <code>2</code> = dua arah, <code>3</code> = varians tidak diasumsikan sama (Welch). Hasil: <strong>p = .10</strong>. Tidak signifikan pada α = .05.</p>
+<h3>Langkah 3: t dan df Welch (Excel tidak memberikannya, jadi dihitung sendiri)</h3>
+<p>Misalkan mean, SD, dan n kelompok 1 ada di B2, C2, D2, dan kelompok 2 di B3, C3, D3:</p>
+<pre><code>t Welch:  =(B2-B3)/SQRT(C2^2/D2+C3^2/D3)
+df Welch: =(C2^2/D2+C3^2/D3)^2/((C2^2/D2)^2/(D2-1)+(C3^2/D3)^2/(D3-1))
+Cohen d:  =(B2-B3)/SQRT(((D2-1)*C2^2+(D3-1)*C3^2)/(D2+D3-2))
+</code></pre>
+<p>Hasil untuk Staff vs Supervisor: t = 1.66, df = 54.3, d = 0.31.</p>
+<p>Format APA: <em>Engagement Staff (M = 3.70, SD = 0.59) tidak berbeda signifikan dengan Supervisor (M = 3.51, SD = 0.58), Welch t(54.3) = 1.66, p = .104, d = 0.31.</em></p>
+<p>Df Welch bukan bilangan bulat dan lebih kecil dari n1 + n2 − 2, karena kelompok Supervisor jauh lebih kecil. Ini wajar. JASP akan memberikan angka yang sama.</p>
 <h3>Effect size lebih penting dari p-value</h3>
-<p>Dengan data yang banyak, selisih yang sangat kecil pun bisa signifikan. Selalu laporkan <strong>besarnya</strong> perbedaan:</p>
+<p>Dengan data yang banyak, selisih yang sangat kecil pun bisa signifikan. Sebaliknya, dengan kelompok kecil, selisih yang cukup besar bisa tidak signifikan. Contoh: engagement karyawan aktif di Medan (M = 3.79, n = 20) vs Makassar (M = 3.51, n = 17): d = 0.49 (hampir sedang), tapi p = .14 karena n-nya kecil. Kesimpulan yang tepat bukan &quot;tidak ada beda&quot;, melainkan &quot;datanya belum cukup untuk yakin&quot;.</p>
+<p>Selalu laporkan <strong>besarnya</strong> perbedaan:</p>
 <ul>
-<li>Selisih mentah: &quot;Rata-rata engagement yang keluar 0.43 poin lebih rendah (skala 1–5).&quot;</li>
-<li>Cohen&#39;s d: d ≈ 0.2 kecil, 0.5 sedang, 0.8 besar.</li>
+<li>Selisih mentah dalam satuan aslinya: &quot;0.18 poin lebih tinggi (skala 1–5)&quot;. Ini yang paling mudah dipahami manajer.</li>
+<li>Cohen&#39;s d: d ≈ 0.2 kecil, 0.5 sedang, 0.8 besar. Sertakan untuk pembaca yang paham statistik.</li>
 </ul>
-<p>Manajer lebih mudah memahami selisih mentah dalam satuan aslinya. Sertakan d untuk pembaca yang paham statistik.</p>
 <h2>5. Kapan pindah ke JASP?</h2>
 <p>Excel cukup untuk deskriptif, korelasi sederhana, dan uji-t cepat. Pindah ke JASP (yang sudah kamu kenal) untuk:</p>
 <div class="table-wrap"><table>
@@ -295,6 +439,7 @@ p-value uji-t Welch dua arah:
 <li>Salin sheet yang mau dianalisis ke workbook baru (hanya data, header satu baris).</li>
 <li><strong>File &gt; Save As &gt; CSV UTF-8 (Comma delimited)</strong>.</li>
 <li>Buka CSV itu di JASP. Cek tipe setiap variabel (nominal/ordinal/scale) di JASP, terutama kolom Likert dan kolom kategori.</li>
+<li>Kolom tanggal biasanya terbaca sebagai teks di JASP. Kalau butuh masa kerja, hitung dulu di Excel (DATEDIF, DA-04) sebelum disimpan sebagai CSV.</li>
 </ol>
 <h2>6. Survei Likert: hal-hal yang sering terlewat</h2>
 <p>Ini wilayah yang sangat dekat dengan psikometri.</p>
@@ -302,9 +447,9 @@ p-value uji-t Welch dua arah:
 <li><strong>Item terbalik (reverse-scored).</strong> Q5 di data latihan (&quot;Saya sering berpikir untuk keluar&quot;) arahnya berlawanan dengan item lain. Sebelum dirata-rata, balik dulu: skor baru = (skor maksimum + skor minimum) − skor lama = <strong>6 − skor</strong> untuk skala 1–5. Lupa membalik item adalah kesalahan yang sangat umum dan membuat skor total kacau.</li>
 <li><strong>Data kosong.</strong> Rata-rata per responden dari item yang dijawab (AVERAGE otomatis mengabaikan sel kosong). Tetapkan aturan, misalnya skor hanya dihitung kalau minimal 5 dari 7 item terjawab.</li>
 <li><strong>Ordinal atau interval?</strong> Secara ketat, satu item Likert adalah data ordinal. Dalam praktik, rata-rata beberapa item (skor skala) umumnya diperlakukan sebagai interval. Untuk <strong>satu</strong> item, laporkan juga distribusinya (% setuju/sangat setuju), bukan hanya rata-rata.</li>
-<li><strong>Persentase favorable.</strong> Banyak perusahaan melaporkan &quot;% responden yang menjawab 4 atau 5&quot;. Ini lebih mudah dipahami manajer. Dari data latihan: &quot;Hanya 11% karyawan Sales (7 dari 62) merasa atasannya memberi umpan balik yang membantu, dibanding 39% di seluruh perusahaan.&quot;<pre><code>=COUNTIFS(Survei!B:B,&quot;Sales&quot;,Survei!G:G,&quot;&gt;=4&quot;)/COUNTIFS(Survei!B:B,&quot;Sales&quot;,Survei!G:G,&quot;&lt;&gt;&quot;)
+<li><strong>Persentase favorable.</strong> Banyak perusahaan melaporkan &quot;% responden yang menjawab 4 atau 5&quot;. Ini lebih mudah dipahami manajer. Contoh dari data latihan untuk Q6 (kesempatan belajar): &quot;Hanya 33% karyawan Sales (20 dari 60 yang menjawab) merasa punya kesempatan belajar, dibanding 47% di seluruh perusahaan.&quot;<pre><code>=COUNTIFS(Survei!$B$2:$B$251,&quot;Sales&quot;,Survei!$I$2:$I$251,&quot;&gt;=4&quot;)/COUNTIFS(Survei!$B$2:$B$251,&quot;Sales&quot;,Survei!$I$2:$I$251,&quot;&lt;&gt;&quot;)
 </code></pre>
-</li>
+Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&quot;</code> = tidak kosong). Sales punya 62 responden, tapi 2 orang melewati Q6.</li>
 <li><strong>Anonimitas.</strong> Jangan pernah melaporkan hasil kelompok yang terlalu kecil. Banyak perusahaan memakai batas minimal <strong>5 responden</strong> per kelompok. Di bawah itu, jawaban bisa ditebak milik siapa.</li>
 <li><strong>Reliabilitas.</strong> Sebelum menjumlahkan item jadi satu skor, cek Cronbach&#39;s α di JASP.</li>
 </ol>
@@ -348,13 +493,122 @@ p-value uji-t Welch dua arah:
 <td>Sebutkan penjelasan alternatif</td>
 </tr>
 <tr>
+<td><strong>&quot;Tidak signifikan&quot; = &quot;tidak ada beda&quot;</strong></td>
+<td>Medan vs Makassar: d = 0.49, p = .14</td>
+<td>Laporkan effect size; katakan &quot;belum cukup bukti&quot;</td>
+</tr>
+<tr>
 <td><strong>Jawaban aman di exit interview</strong></td>
 <td>Orang menulis &quot;gaji&quot; atau &quot;karier&quot; karena lebih sopan daripada &quot;atasan saya&quot;</td>
 <td>Triangulasi dengan survei anonim</td>
 </tr>
 </tbody></table></div>
-<h2>8. Latihan DA-08</h2>
+<h2>8. Kesalahan umum di Excel</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CORREL menghasilkan <code>#DIV/0!</code></td>
+<td>Salah satu rentang isinya sama semua, atau rentang kosong</td>
+<td>Cek rentang; pastikan keduanya berisi angka</td>
+</tr>
+<tr>
+<td>CORREL hasilnya aneh</td>
+<td>Dua rentang tidak sejajar (beda baris awal atau panjang)</td>
+<td>Pakai baris yang sama, misalnya O2:O301 dan N2:N301</td>
+</tr>
+<tr>
+<td>T.TEST hasilnya besar sekali padahal bedanya jelas</td>
+<td>Argumen type salah (1 = berpasangan)</td>
+<td>Untuk dua kelompok berbeda orang pakai type 3</td>
+</tr>
+<tr>
+<td>p-value tampil 0.00</td>
+<td>Angkanya sangat kecil dan dibulatkan</td>
+<td>Tulis &quot;p &lt; .001&quot;, jangan &quot;p = 0&quot;</td>
+</tr>
+<tr>
+<td>SD kelompok sama dengan SD semua data</td>
+<td>STDEV.S dihitung pada seluruh kolom, bukan kelompoknya</td>
+<td>Pakai FILTER, urutkan, atau PivotTable StdDev</td>
+</tr>
+<tr>
+<td>Skor engagement survei terlalu rendah</td>
+<td>Q5 belum dibalik</td>
+<td><code>=IF(H2=&quot;&quot;,&quot;&quot;,6-H2)</code> sebelum dirata-rata</td>
+</tr>
+<tr>
+<td>Favorable terlalu kecil</td>
+<td>Pembagi memakai semua responden, termasuk yang tidak menjawab</td>
+<td>Pembagi <code>COUNTIFS(...,&quot;&lt;&gt;&quot;)</code></td>
+</tr>
+</tbody></table></div>
+<h2>9. Cek pemahaman</h2>
+<details>
+<summary><strong>1. r = .40 antara jam pelatihan dan engagement. Bolehkah kamu menyimpulkan pelatihan meningkatkan engagement?</strong></summary>
+
+<p>Belum. Bisa jadi arahnya terbalik (orang yang engaged lebih rajin ikut pelatihan), atau ada variabel ketiga (atasan yang mendukung mendorong pelatihan dan juga engagement). Butuh desain lain (misalnya membandingkan sebelum dan sesudah program) untuk bicara sebab.</p>
+</details>
+
+<details>
+<summary><strong>2. T.TEST memberi p = .10 untuk Staff vs Supervisor. Apa kalimat yang tepat untuk manajer?</strong></summary>
+
+<p>&quot;Engagement Supervisor sedikit lebih rendah (0.18 poin), tapi dengan jumlah Supervisor yang ada, selisih ini belum bisa dibedakan dari variasi biasa.&quot; Hindari &quot;tidak ada perbedaan&quot;.</p>
+</details>
+
+<details>
+<summary><strong>3. Kenapa df Welch untuk Staff vs Supervisor (54.3) jauh lebih kecil dari 134 + 35 − 2?</strong></summary>
+
+<p>Rumus Welch memberi bobot lebih pada kelompok kecil yang estimasinya kurang pasti. Karena Supervisor hanya 35 orang, df efektifnya turun mendekati ukuran kelompok kecil itu.</p>
+</details>
+
+<details>
+<summary><strong>4. Engagement rata-rata Sales yang masih aktif tidak terlalu rendah. Apakah berarti Sales baik-baik saja?</strong></summary>
+
+<p>Belum tentu. Ini survivorship bias: orang Sales yang paling tidak engaged mungkin sudah keluar, sehingga yang tersisa terlihat lebih baik. Lihat juga turnover dan data karyawan yang keluar.</p>
+</details>
+
+<h2>10. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Excel</th>
+<th>Laporkan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gambaran data</td>
+<td>AVERAGE, MEDIAN, STDEV.S, PERCENTILE.INC</td>
+<td>n, mean atau median, SD</td>
+</tr>
+<tr>
+<td>Hubungan dua angka</td>
+<td>CORREL, lalu t dan T.DIST.2T</td>
+<td>r(df), p, penjelasan alternatif</td>
+</tr>
+<tr>
+<td>Beda dua kelompok</td>
+<td>T.TEST(…, 2, 3) + rumus t, df, d</td>
+<td>Selisih mentah, t(df), p, d</td>
+</tr>
+<tr>
+<td>Lebih dari dua kelompok, regresi, reliabilitas</td>
+<td>Pindah ke JASP</td>
+<td>Sesuai format APA</td>
+</tr>
+</tbody></table></div>
+<p>Kebiasaan analis: <strong>selalu sebut n, utamakan besar efek, dan tulis penjelasan alternatif.</strong></p>
+<h2>11. Latihan DA-08</h2>
 <p>Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-08.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel DA-08</strong> (kotak di atas halaman ini): korelasi, selisih rata-rata, p-value, t dan df Welch, Cohen&#39;s d, serta deskriptif gaji langsung dinilai ✓/✗. Bagian JASP tetap berupa checklist.</p>
+</blockquote>
 <p><strong>T.1</strong> Hitung korelasi Skor_Engagement dengan Rating_Kinerja (semua 300 baris). Seberapa kuat?</p>
 <p><strong>T.2</strong> Hitung korelasi Skor_Engagement dengan Hari_Absen_2026, hanya karyawan aktif. Arahnya positif atau negatif? Apa artinya dalam bahasa sehari-hari?</p>
 <p><strong>T.3</strong> Berapa selisih rata-rata engagement karyawan Aktif dan Keluar?</p>

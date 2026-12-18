@@ -269,8 +269,8 @@
 </ul>
 <p>Petunjuk singkat:</p>
 <ul>
-<li>Departemen: <code>=PROPER(TRIM(D2))</code> belum cukup, karena singkatan (Ops, Mkt, Finance, Human Resources, I.T.) harus dipetakan dulu ke nama baku. Paling rapi pakai tabel pemetaan + XLOOKUP, atau Power Query (Replace Values).</li>
-<li>Tanggal teks: ada 3 format (2021-03-05, 05/03/2021, 5 Mar 2021). Ingat Excel-mu en-US, jadi 05/03/2021 akan dibaca <strong>3 Mei</strong>, bukan 5 Maret. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
+<li>Departemen: <code>=PROPER(TRIM(D2))</code> belum cukup, karena singkatan dan sinonim (Mkt, Finance, Human Resources, keuangan) harus dipetakan dulu ke nama baku. Paling rapi pakai tabel pemetaan + XLOOKUP, atau Power Query (Replace Values).</li>
+<li>Tanggal teks: ada 3 format (2025-02-21, 27/06/2025, 17 Mei 2023). Ingat Excel-mu en-US, jadi teks hari/bulan/tahun seperti 05/03/2021 akan dibaca <strong>3 Mei</strong>, bukan 5 Maret, dan 27/06/2025 malah gagal. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
 <li>Gaji teks: <code>=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;))</code>. Gaji yang sudah berupa angka tinggal dipakai langsung (cek dengan <code>ISNUMBER</code>).</li>
 </ul>
 <h2>DA-06 · PivotTable (sheet Karyawan)</h2>
