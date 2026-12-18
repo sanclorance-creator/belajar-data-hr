@@ -1,0 +1,1071 @@
+/* ==========================================================================
+   Diagram materi (milik Lead). Markup ditulis langsung di ../materi/*.md sebagai
+   <figure class="diagram"> ... </figure> (tanpa baris kosong di dalamnya).
+   Memakai token warna dari site.css. Responsif lewat container query pada .diagram.
+   ========================================================================== */
+
+.diagram {
+  container-type: inline-size;
+  --arrow: var(--blue-ink);
+  --gap: 2rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl, 12px);
+  overflow-wrap: normal;
+  word-break: normal;
+  background: var(--surface);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.diagram figcaption {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.diagram b {
+  font-weight: 550;
+  color: var(--text);
+}
+
+/* netralkan gaya .prose (p/ol/ul/li, termasuk .prose li > ol) di dalam diagram */
+.prose .diagram :where(p, ol, ul, li),
+.diagram :where(p, ol, ul, li) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Kotak dasar ------------------------------------------------------- */
+.dg-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  height: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md, 8px);
+  background: var(--raised);
+}
+
+.dg-node > span {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.dg-node > .dg-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--blue-ink);
+}
+
+.dg-node--accent {
+  background: var(--blue-deep);
+  border-color: rgba(63, 123, 255, 0.55);
+}
+
+.dg-node--accent > span {
+  color: #d7dfed;
+}
+
+.dg-node--bad {
+  background: var(--bad-tint);
+  border-color: var(--bad-line);
+}
+
+.dg-node--bad > b {
+  color: #ffc9cd;
+}
+
+.dg-node--plain {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* --- Panah ------------------------------------------------------------- */
+.dg-arrow {
+  position: relative;
+  height: 1.5px;
+  margin-right: 7px;
+  background: var(--arrow);
+}
+
+.dg-arrow::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: -4px;
+  border-left: 7px solid var(--arrow);
+  border-top: 4.75px solid transparent;
+  border-bottom: 4.75px solid transparent;
+}
+
+/* --- Alur langkah (.flow) ----------------------------------------------- */
+.flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.flow > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.flow > li > .dg-node {
+  flex: 1 1 auto;
+}
+
+/* panah horizontal di celah antarlangkah */
+.flow > li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--gap) * -1 + 5px);
+  width: calc(var(--gap) - 16px);
+  height: 1.5px;
+  background: var(--arrow);
+}
+
+.flow > li + li::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  left: -11px;
+  border-left: 7px solid var(--arrow);
+  border-top: 4.75px solid transparent;
+  border-bottom: 4.75px solid transparent;
+}
+
+/* alur vertikal (dipakai juga otomatis saat ruang sempit) */
+.flow--vertical {
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  --gap: 1.75rem;
+}
+
+.flow--vertical > li + li::before {
+  top: calc(var(--gap) * -1 + 4px);
+  left: 1.4rem;
+  width: 1.5px;
+  height: calc(var(--gap) - 14px);
+}
+
+.flow--vertical > li + li::after {
+  top: -10px;
+  left: calc(1.4rem - 4px);
+  border-top: 7px solid var(--arrow);
+  border-left: 4.75px solid transparent;
+  border-right: 4.75px solid transparent;
+  border-bottom: 0;
+}
+
+.flow--long {
+  --gap: 1.45rem;
+}
+
+.flow--long .dg-node {
+  padding: 0.65rem;
+}
+
+.flow--long .dg-node > b {
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.prose figure.diagram:has(> .flow--narrow) {
+  max-width: 40rem;
+}
+
+/* label di panah, misalnya "gagal" */
+.flow__via {
+  position: absolute;
+  top: calc(var(--gap) * -1);
+  left: 2.25rem;
+  height: var(--gap);
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.flow--bad {
+  --arrow: var(--bad);
+}
+
+/* langkah bernomor */
+.flow--numbered {
+  counter-reset: dg-step;
+}
+
+.flow--numbered > li > .dg-node::before {
+  counter-increment: dg-step;
+  content: counter(dg-step);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue-ink);
+}
+
+/* garis kembali untuk siklus (langkah terakhir → langkah pertama) */
+.diagram .flow-return {
+  --n: 5;
+  position: relative;
+  margin: 0.55rem 0 0;
+  padding-top: 1.35rem;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.flow-return::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));
+  right: calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));
+  height: 0.85rem;
+  border: 1.5px dashed var(--arrow);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+.flow-return::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)) - 4px);
+  border-bottom: 7px solid var(--arrow);
+  border-left: 4.75px solid transparent;
+  border-right: 4.75px solid transparent;
+}
+
+/* dua alur berdampingan */
+.dg-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.diagram .dg-columns__head {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* --- Konvergensi: dua sumber → simpul → hasil (.converge) -------------------- */
+.converge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) 1.1rem 2rem minmax(0, 1fr) 2.6rem minmax(0, 1.05fr);
+  align-items: center;
+}
+
+.converge__sources {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 12px;
+}
+
+.converge__join {
+  position: relative;
+  align-self: stretch;
+}
+
+.converge__join::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 0;
+  top: calc(25% - 3px);
+  bottom: calc(25% - 3px);
+  border: 1.5px solid var(--arrow);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+}
+
+.converge > .dg-node {
+  justify-content: center;
+}
+
+.converge > .dg-node + .dg-arrow {
+  margin-left: 6px;
+}
+
+.converge > .dg-arrow + .dg-node {
+  margin-left: 8px;
+}
+
+/* --- Matriks 9-box (.ninebox) ---------------------------------------------- */
+.ninebox {
+  display: grid;
+  grid-template-columns: 1.6rem 4.6rem repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.diagram .ninebox__axis-y {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.diagram .ninebox__row {
+  grid-column: 2;
+  margin: 0;
+  align-self: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ninebox__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 4.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--raised);
+}
+
+.ninebox__cell > span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ninebox__cell[data-tone="0"] {
+  background: var(--bad-tint);
+  border-color: var(--bad-line);
+}
+
+.ninebox__cell[data-tone="0"] > b {
+  color: #ffc9cd;
+}
+
+.ninebox__cell[data-tone="1"] {
+  background: var(--surface);
+}
+
+.ninebox__cell[data-tone="3"] {
+  background: var(--blue-tint);
+  border-color: rgba(63, 123, 255, 0.35);
+}
+
+.ninebox__cell[data-tone="4"] {
+  background: var(--blue-deep);
+  border-color: rgba(63, 123, 255, 0.6);
+}
+
+.ninebox__cell[data-tone="4"] > span {
+  color: #d7dfed;
+}
+
+.diagram .ninebox__col {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ninebox__col--first {
+  grid-column-start: 3;
+}
+
+.diagram .ninebox__axis-x {
+  grid-column: 3 / -1;
+  margin: 0.1rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* --- Rentang gaji (.range) --------------------------------------------------- */
+.diagram .range__title {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.range__title > span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.range__track {
+  position: relative;
+  height: 12px;
+  margin: 0 0.5rem;
+  border: 1px solid rgba(63, 123, 255, 0.45);
+  border-radius: 6px;
+  background: var(--blue-tint);
+}
+
+.range__track > i {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: var(--at);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--blue-ink);
+}
+
+.range__track > i.is-mid {
+  width: 3px;
+  margin-left: -1.5px;
+  background: #ffffff;
+}
+
+.diagram .range__marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.range__marks > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.range__marks > li:nth-child(2) {
+  align-items: center;
+  text-align: center;
+}
+
+.range__marks > li:nth-child(3) {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.range__marks span {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.range__marks small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.range__zones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line-2);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.range__zones > span {
+  text-wrap: balance;
+}
+
+.range__zones > span:last-child {
+  text-align: right;
+}
+
+/* --- Pohon karier (.tree) ----------------------------------------------------- */
+.tree {
+  display: grid;
+  grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+  align-items: center;
+}
+
+.tree + .tree {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--line-2);
+}
+
+.tree__root {
+  position: relative;
+  height: auto;
+}
+
+.tree__root::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1px);
+  width: calc(0.9rem + 1px);
+  height: 1.5px;
+  background: var(--arrow);
+}
+
+.diagram .tree__branches {
+  display: grid;
+  gap: 8px;
+  padding-left: 2.1rem;
+}
+
+.tree__branches > li {
+  position: relative;
+}
+
+.tree__branches > li:not(.tree__stages)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.2rem;
+  width: 1.2rem;
+  height: 1.5px;
+  background: var(--arrow);
+}
+
+.tree__branches > li:not(.tree__stages)::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: -1.2rem;
+  width: 1.5px;
+  background: var(--arrow);
+}
+
+.tree__branches > li.is-first::after {
+  top: 50%;
+}
+
+.tree__branches > li.is-last::after {
+  bottom: 50%;
+}
+
+.tree__branches > li.is-first.is-last::after {
+  display: none;
+}
+
+.chain,
+.tree__stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.tree__stages > span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.chain > li {
+  position: relative;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--raised);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.chain > li:first-child {
+  border-color: var(--line-2);
+  font-weight: 600;
+}
+
+.chain > li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-1.6rem + 4px);
+  width: calc(1.6rem - 14px);
+  height: 1.5px;
+  background: var(--line-2);
+}
+
+.chain > li + li::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3.5px);
+  left: -9px;
+  border-left: 6px solid var(--line-2);
+  border-top: 4.25px solid transparent;
+  border-bottom: 4.25px solid transparent;
+}
+
+/* --- Sketsa dashboard (.dash) ------------------------------------------------- */
+.dash {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg);
+}
+
+.dash__head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dash__head > b {
+  font-size: 0.88rem;
+}
+
+.dash__slicers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dash__slicers > span {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.dash__kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface);
+}
+
+.dash__kpi > span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.dash__kpi > b {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash__kpi small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.dash__panel {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.65rem 0.75rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface);
+}
+
+.dash__panel > b {
+  font-size: 0.84rem;
+}
+
+.dash__panel > span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.dash__panel > svg {
+  width: 100%;
+  height: auto;
+  margin-top: 0.4rem;
+  color: var(--line-2);
+}
+
+.dash__panel > svg .hl {
+  color: var(--blue);
+}
+
+
+/* --- Anatomi rumus (.formula) ---------------------------------------------- */
+.diagram .formula__syntax {
+  margin: 0 0 0.9rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.diagram .formula__syntax code {
+  display: block;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.diagram .formula__line {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 1.5rem 1rem 0.9rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+.diagram .formula__line code,
+.formula__result {
+  flex-shrink: 0;
+}
+
+.diagram .formula__line code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.02rem;
+  line-height: 2.1;
+  color: var(--text);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.formula__line [data-n] {
+  position: relative;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--blue);
+  color: var(--blue-ink);
+}
+
+.formula__line [data-n]::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid rgba(63, 123, 255, 0.45);
+  border-radius: 4px;
+  background: var(--blue-deep);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--blue-ink);
+}
+
+.formula__result {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--ok);
+  white-space: nowrap;
+}
+
+.diagram .formula__legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.formula__legend > li {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr);
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.formula__legend > li::before {
+  content: attr(data-n);
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1px solid rgba(63, 123, 255, 0.45);
+  border-radius: 5px;
+  background: var(--blue-deep);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--blue-ink);
+}
+
+.formula__legend b {
+  display: block;
+  color: var(--text);
+}
+
+/* --- Layar sempit: semua diagram berubah jadi susunan vertikal ------------------ */
+@container (max-width: 860px) {
+  .flow--long + .flow-return {
+    padding-top: 0.25rem;
+  }
+
+  .flow--long {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    --gap: 1.75rem;
+  }
+
+  .flow--long > li + li::before {
+    top: calc(var(--gap) * -1 + 4px);
+    left: 1.4rem;
+    width: 1.5px;
+    height: calc(var(--gap) - 14px);
+  }
+
+  .flow--long > li + li::after {
+    top: -10px;
+    left: calc(1.4rem - 4px);
+    border-top: 7px solid var(--arrow);
+    border-left: 4.75px solid transparent;
+    border-right: 4.75px solid transparent;
+    border-bottom: 0;
+  }
+
+  .flow--long + .flow-return::before,
+  .flow--long + .flow-return::after {
+    display: none;
+  }
+
+}
+
+@container (max-width: 620px) {
+  .flow:not(.flow--vertical) {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    --gap: 1.75rem;
+  }
+
+  .flow:not(.flow--vertical) > li + li::before {
+    top: calc(var(--gap) * -1 + 4px);
+    left: 1.4rem;
+    width: 1.5px;
+    height: calc(var(--gap) - 14px);
+  }
+
+  .flow:not(.flow--vertical) > li + li::after {
+    top: -10px;
+    left: calc(1.4rem - 4px);
+    border-top: 7px solid var(--arrow);
+    border-left: 4.75px solid transparent;
+    border-right: 4.75px solid transparent;
+    border-bottom: 0;
+  }
+
+  .flow-return::before,
+  .flow-return::after {
+    display: none;
+  }
+
+  .diagram .flow-return {
+    padding-top: 0.25rem;
+  }
+
+  .dg-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .converge {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .converge__sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .converge__join {
+    display: none;
+  }
+
+  .converge > .dg-arrow {
+    justify-self: center;
+    width: 1.5px;
+    height: 1.4rem;
+    margin: 8px 0 14px;
+  }
+
+  .converge > .dg-arrow::after {
+    right: auto;
+    top: auto;
+    left: -4px;
+    bottom: -7px;
+    border-top: 7px solid var(--arrow);
+    border-left: 4.75px solid transparent;
+    border-right: 4.75px solid transparent;
+    border-bottom: 0;
+  }
+
+  .converge > .dg-arrow + .dg-node {
+    margin-left: 0;
+  }
+
+  .tree {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .tree__root::after {
+    display: none;
+  }
+
+  .diagram .tree__branches {
+    padding-left: 1.4rem;
+  }
+
+  .tree__branches > li:not(.tree__stages)::before {
+    top: 1.15rem;
+    left: -0.95rem;
+    width: 0.95rem;
+  }
+
+  .tree__branches > li:not(.tree__stages)::after {
+    left: -0.95rem;
+  }
+
+  .tree__branches > li.is-first::after {
+    top: -0.75rem;
+  }
+
+  .tree__branches > li.is-last::after {
+    bottom: auto;
+    height: calc(1.15rem + 4px);
+  }
+
+  .tree__branches > li.is-first.is-last::after {
+    display: block;
+    top: -0.75rem;
+    bottom: auto;
+    height: calc(1.9rem + 1px);
+  }
+
+  .tree__stages {
+    display: none;
+  }
+
+  .chain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .chain > li:nth-child(2) {
+    margin-left: 1.1rem;
+  }
+
+  .chain > li:nth-child(3) {
+    margin-left: 2.2rem;
+  }
+
+  .chain > li + li::before {
+    content: "↳";
+    top: 50%;
+    left: -1.15rem;
+    width: auto;
+    height: auto;
+    background: none;
+    transform: translateY(-52%);
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--muted);
+  }
+
+  .chain > li + li::after {
+    display: none;
+  }
+
+  .dash {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ninebox {
+    grid-template-columns: 1.3rem 3.6rem repeat(3, minmax(0, 1fr));
+  }
+
+  .ninebox__cell {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .range__zones {
+    grid-template-columns: 1fr;
+  }
+
+  .range__zones > span:last-child {
+    text-align: left;
+  }
+}
+
+@container (max-width: 420px) {
+  .converge__sources {
+    grid-template-columns: 1fr;
+  }
+
+  .dash__panel {
+    grid-column: 1 / -1;
+  }
+
+  .ninebox {
+    grid-template-columns: 1.1rem 1.1rem repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .diagram .ninebox__row {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    justify-self: center;
+    text-align: center;
+    font-size: 0.74rem;
+  }
+
+  .ninebox__cell {
+    padding: 0.45rem 0.35rem 0.45rem 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .ninebox__cell > span {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .diagram .range__marks span {
+    font-size: 0.74rem;
+  }
+
+  .diagram .formula__line code {
+    font-size: 0.88rem;
+  }
+
+  .formula__result {
+    font-size: 0.84rem;
+  }
+}

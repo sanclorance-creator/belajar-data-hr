@@ -73,6 +73,20 @@ function update(state) {
   const average = count ? (scores.reduce((a, b) => a + b, 0) / count).toFixed(1) + '/10' : '–'
   const exam = state.exam == null ? '–' : state.exam + '%'
   if (byId('nav-progress')) byId('nav-progress').textContent = summary
+  const trackNames = new Map([['da', 'Jalur Data Analyst'], ['hr', 'Jalur HR'], ['all', 'Semua halaman']])
+  for (const el of document.querySelectorAll('[data-count-for]')) {
+    const track = el.dataset.countFor
+    const modules = track === 'all' ? PAGES : PAGES.filter(p => p.track === track)
+    const total = modules.length
+    const done = modules.filter(p => state.done[p.slug]).length
+    el.textContent = done + '/' + total
+    el.style.setProperty('--done', total ? String(done / total) : '0')
+    el.dataset.done = String(done)
+    const name = trackNames.get(track) ?? track
+    el.setAttribute('role', 'img')
+    el.setAttribute('aria-label', name + ': ' + done + ' dari ' + total + ' modul selesai')
+    el.classList.toggle('is-complete', total > 0 && done === total)
+  }
   for (const el of document.querySelectorAll('.side-nav__link[data-slug], .module-card[data-slug]'))
     el.classList.toggle('is-done', !!state.done[el.dataset.slug])
   for (const el of document.querySelectorAll('.module-card__status[data-status-for]')) {

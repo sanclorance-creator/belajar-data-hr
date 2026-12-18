@@ -8,73 +8,64 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080b">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="hr-04-manajemen-kinerja">
+<body data-page="hr-04-manajemen-kinerja" data-track="hr" data-minutes="55">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
-
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <span class="brand__mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span class="brand__name">Belajar Data &amp; HR</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
-        <a class="site-nav__link" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="site-nav__link" href="ujian.html">Ujian</a>
-        <a class="site-nav__link" href="progres.html">Progres</a>
-        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
-        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="lesson-toolbar">
-    <div class="container lesson-toolbar__inner">
-      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>Daftar materi</span>
-      </button>
-      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
-    </div>
-  </div>
-
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
 
-  <div class="container lesson-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
-      <div class="sidebar__drawer-head">
-        <span class="sidebar__drawer-title">Daftar materi</span>
-        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+  <div class="app-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+      <div class="sidebar__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand__name">Belajar Data &amp; HR</span>
+        </a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
-      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+      <nav class="app-nav" aria-label="Navigasi utama">
+        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
+        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
+        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
+        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
+        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
+      </nav>
+
+      <div class="sidebar__search">
+        <label class="sr-only" for="module-filter">Cari modul</label>
+        <div class="search-field">
+          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="module-filter"
+            class="search-field__input"
+            placeholder="Cari modul"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Cari modul"
+          >
+          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
 
       <div class="sidebar__scroll">
         <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group">Mulai</p>
+  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
   </ul>
-  <p class="side-nav__group">Data Analyst</p>
+  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
     <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
@@ -86,7 +77,7 @@
     <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
     <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
   </ul>
-  <p class="side-nav__group">HR</p>
+  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
     <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
@@ -97,34 +88,84 @@
     <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
     <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
   </ul>
-  <p class="side-nav__group">Referensi</p>
+  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
   </ul>
 </nav>
+        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
       </div>
 
       <div class="sidebar__foot">
+        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
         <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Unduh file latihan</span>
         </a>
-        <a class="sidebar__download" href="lembar-kerja.html">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="1.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M2.25 6.5H13.75M2.25 10H13.75M6.5 2.75V13.25" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <span>Semua lembar kerja</span>
-        </a>
       </div>
     </aside>
 
-    <main id="main-content" class="lesson-main" tabindex="-1">
-      <div class="lesson-content">
-        <p class="article-meta"><span class="article-meta__code">HR-04</span><span>Jalur HR</span><span>~55 menit</span><span>10 soal kuis</span></p>
-        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur HR</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">HR-04 Manajemen kinerja</span></nav>
+        </div>
+
+        <div class="topbar__right">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+        </div>
+
+        <div class="read-progress" aria-hidden="true">
+          <div class="read-progress__bar" id="read-progress-bar"></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-main lesson-main" tabindex="-1">
+        <div class="lesson-grid">
+          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
+            <div class="lesson-rail__sticky">
+              <div class="toc-shell" id="toc-shell">
+                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
+                  <span class="toc-toggle__label">Di halaman ini</span>
+                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="toc-shell__body" id="toc-body">
+                  <nav class="toc" aria-labelledby="toc-title">
+  <p class="toc__title" id="toc-title">Di halaman ini</p>
+  <ol class="toc__list">
+    <li><a class="toc__link" href="#penilaian-kinerja-manajemen-kinerja">Penilaian kinerja ≠ manajemen kinerja</a></li>
+    <li><a class="toc__link" href="#menetapkan-target-kpi-dan-okr">Menetapkan target: KPI dan OKR</a></li>
+    <li><a class="toc__link" href="#menilai-skala-360-dan-bias">Menilai: skala, 360°, dan bias</a></li>
+    <li><a class="toc__link" href="#bagian-9-box-kinerja-potensi">9-box: kinerja × potensi</a></li>
+    <li><a class="toc__link" href="#percakapan-kinerja">Percakapan kinerja</a></li>
+    <li><a class="toc__link" href="#membaca-data-kinerja-di-excel">Membaca data kinerja di Excel</a></li>
+    <li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li>
+    <li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li>
+    <li><a class="toc__link" href="#ringkasan">Ringkasan</a></li>
+    <li><a class="toc__link" href="#latihan-hr-04">Latihan HR-04</a></li>
+    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
+  </ol>
+</nav>
+                </div>
+              </div>
+              <div class="rail-meta">
+                <p class="article-meta"><span class="article-meta__code">HR-04</span><span>Jalur HR</span><span>~55 menit</span><span>10 soal kuis</span></p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lesson-article-col">
+            <aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel HR-04</p>
     <p class="wb-callout__desc">16 contoh rumus siap pakai + 12 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -134,21 +175,26 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-        <article class="prose">
-          <h1>HR-04 · Manajemen Kinerja</h1>
+
+            <article class="prose">
+              <h1>HR-04 · Manajemen Kinerja</h1>
 <p><strong>Tujuan modul:</strong> memahami siklus manajemen kinerja, cara menulis KPI yang baik, bias-bias penilaian (yang sangat dekat dengan psikologi), dan cara membaca data penilaian kinerja secara kritis.</p>
-<h2>1. Penilaian kinerja ≠ manajemen kinerja</h2>
+<h2 id="penilaian-kinerja-manajemen-kinerja">1. Penilaian kinerja ≠ manajemen kinerja<a class="heading-anchor" href="#penilaian-kinerja-manajemen-kinerja" aria-label="Tautan ke bagian 1. Penilaian kinerja ≠ manajemen kinerja">#</a></h2>
 <p><strong>Penilaian kinerja</strong> adalah acara setahun sekali: atasan memberi nilai. <strong>Manajemen kinerja</strong> adalah proses sepanjang tahun:</p>
-<pre><code> Menetapkan   →   Memantau &amp;   →   Menilai   →   Kalibrasi   →   Konsekuensi
- target           coaching         (review)                      (bonus, kenaikan,
- (awal tahun)     (sepanjang                                      promosi, pengembangan,
-                   tahun)                                         atau perbaikan)
-       ↑                                                                   │
-       └───────────────────────────────────────────────────────────────────┘
-</code></pre>
+<figure class="diagram" aria-label="Siklus manajemen kinerja lima tahap yang berulang tiap tahun">
+<ol class="flow flow--numbered">
+<li><div class="dg-node"><b>Menetapkan target</b><span>awal tahun</span></div></li>
+<li><div class="dg-node"><b>Memantau &amp; coaching</b><span>sepanjang tahun</span></div></li>
+<li><div class="dg-node"><b>Menilai</b><span>review</span></div></li>
+<li><div class="dg-node"><b>Kalibrasi</b><span>menyamakan standar antar-atasan</span></div></li>
+<li><div class="dg-node dg-node--accent"><b>Konsekuensi</b><span>bonus, kenaikan, promosi, pengembangan, atau perbaikan</span></div></li>
+</ol>
+<p class="flow-return" style="--n:5">↺ Hasilnya jadi bahan target periode berikutnya</p>
+</figure>
+
 <p>Kalau karyawan baru tahu dirinya &quot;kurang&quot; saat penilaian akhir tahun, berarti tahap memantau dan coaching gagal. <strong>Tidak boleh ada kejutan di penilaian akhir.</strong></p>
-<h2>2. Menetapkan target: KPI dan OKR</h2>
-<h3>KPI (Key Performance Indicator)</h3>
+<h2 id="menetapkan-target-kpi-dan-okr">2. Menetapkan target: KPI dan OKR<a class="heading-anchor" href="#menetapkan-target-kpi-dan-okr" aria-label="Tautan ke bagian 2. Menetapkan target: KPI dan OKR">#</a></h2>
+<h3 id="kpi-key-performance-indicator">KPI (Key Performance Indicator)<a class="heading-anchor" href="#kpi-key-performance-indicator" aria-label="Tautan ke bagian KPI (Key Performance Indicator)">#</a></h3>
 <p>Indikator terukur yang menunjukkan apakah seseorang/tim mencapai hasil yang diharapkan. KPI yang baik memenuhi <strong>SMART</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -196,50 +242,50 @@
 <thead>
 <tr>
 <th>KPI</th>
-<th>Bobot</th>
-<th>Target</th>
-<th>Realisasi</th>
-<th>Skor (1–5)</th>
+<th class="num">Bobot</th>
+<th class="num">Target</th>
+<th class="num">Realisasi</th>
+<th class="num">Skor (1–5)</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Jumlah posisi terisi</td>
-<td>35%</td>
-<td>40</td>
-<td>36</td>
-<td>3</td>
+<td class="num">35%</td>
+<td class="num">40</td>
+<td class="num">36</td>
+<td class="num">3</td>
 </tr>
 <tr>
 <td>Rata-rata time to hire</td>
-<td>25%</td>
-<td>≤ 30 hari</td>
-<td>28 hari</td>
-<td>4</td>
+<td class="num">25%</td>
+<td class="num">≤ 30 hari</td>
+<td class="num">28 hari</td>
+<td class="num">4</td>
 </tr>
 <tr>
 <td>Offer acceptance rate</td>
-<td>20%</td>
-<td>≥ 80%</td>
-<td>85%</td>
-<td>4</td>
+<td class="num">20%</td>
+<td class="num">≥ 80%</td>
+<td class="num">85%</td>
+<td class="num">4</td>
 </tr>
 <tr>
 <td>Karyawan baru lolos probation</td>
-<td>20%</td>
-<td>≥ 90%</td>
-<td>92%</td>
-<td>4</td>
+<td class="num">20%</td>
+<td class="num">≥ 90%</td>
+<td class="num">92%</td>
+<td class="num">4</td>
 </tr>
 <tr>
 <td><strong>Skor akhir (tertimbang)</strong></td>
-<td>100%</td>
-<td></td>
-<td></td>
-<td><strong>3.65</strong></td>
+<td class="num">100%</td>
+<td class="num"></td>
+<td class="num"></td>
+<td class="num"><strong>3.65</strong></td>
 </tr>
 </tbody></table></div>
 <p>Skor akhir = 0.35×3 + 0.25×4 + 0.20×4 + 0.20×4 = 3.65. Di Excel: <code>=SUMPRODUCT(bobot, skor)</code>.</p>
-<h3>KPI vs OKR</h3>
+<h3 id="kpi-vs-okr">KPI vs OKR<a class="heading-anchor" href="#kpi-vs-okr" aria-label="Tautan ke bagian KPI vs OKR">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -269,49 +315,49 @@
 <td>Objective: &quot;Jadi tempat kerja impian lulusan IT&quot;. KR: &quot;Pelamar dari kampus naik 2×&quot;</td>
 </tr>
 </tbody></table></div>
-<h3>Jangan lupa perilaku</h3>
+<h3 id="jangan-lupa-perilaku">Jangan lupa perilaku<a class="heading-anchor" href="#jangan-lupa-perilaku" aria-label="Tautan ke bagian Jangan lupa perilaku">#</a></h3>
 <p>Hanya menilai <em>apa</em> yang dicapai bisa mendorong cara-cara yang merusak (target tercapai tapi tim terbakar). Banyak perusahaan menilai dua hal: <strong>hasil (KPI)</strong> dan <strong>perilaku/kompetensi</strong> (bagaimana cara mencapainya, sesuai nilai perusahaan).</p>
-<h2>3. Menilai: skala, 360°, dan bias</h2>
-<h3>Skala penilaian</h3>
+<h2 id="menilai-skala-360-dan-bias">3. Menilai: skala, 360°, dan bias<a class="heading-anchor" href="#menilai-skala-360-dan-bias" aria-label="Tautan ke bagian 3. Menilai: skala, 360°, dan bias">#</a></h2>
+<h3 id="skala-penilaian">Skala penilaian<a class="heading-anchor" href="#skala-penilaian" aria-label="Tautan ke bagian Skala penilaian">#</a></h3>
 <p>Data latihan memakai skala 1–5. Contoh definisinya:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Skor</th>
+<th class="num">Skor</th>
 <th>Label</th>
 <th>Makna</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>5</td>
+<td class="num">5</td>
 <td>Istimewa</td>
 <td>Jauh melampaui target, menjadi contoh</td>
 </tr>
 <tr>
-<td>4</td>
+<td class="num">4</td>
 <td>Melebihi</td>
 <td>Melampaui sebagian besar target</td>
 </tr>
 <tr>
-<td>3</td>
+<td class="num">3</td>
 <td>Memenuhi</td>
 <td>Mencapai target, kinerja solid</td>
 </tr>
 <tr>
-<td>2</td>
+<td class="num">2</td>
 <td>Perlu perbaikan</td>
 <td>Sebagian target tidak tercapai</td>
 </tr>
 <tr>
-<td>1</td>
+<td class="num">1</td>
 <td>Tidak memenuhi</td>
 <td>Jauh di bawah harapan</td>
 </tr>
 </tbody></table></div>
 <p>Sama seperti rubrik wawancara di HR-02, label yang dijangkar perilaku (BARS) membuat penilaian lebih konsisten antar-atasan.</p>
-<h3>Umpan balik 360°</h3>
+<h3 id="umpan-balik-360">Umpan balik 360°<a class="heading-anchor" href="#umpan-balik-360" aria-label="Tautan ke bagian Umpan balik 360°">#</a></h3>
 <p>Penilaian dari banyak arah: atasan, rekan setingkat, bawahan, diri sendiri, kadang pelanggan. Lebih kaya, tapi lebih cocok untuk <strong>pengembangan</strong> daripada untuk menentukan bonus. Kalau dipakai untuk bonus, orang cenderung saling memberi nilai bagus.</p>
-<h3>Bias penilai: wilayah psikologi</h3>
+<h3 id="bias-penilai-wilayah-psikologi">Bias penilai: wilayah psikologi<a class="heading-anchor" href="#bias-penilai-wilayah-psikologi" aria-label="Tautan ke bagian Bias penilai: wilayah psikologi">#</a></h3>
 <p>Penilaian kinerja adalah penilaian manusia, jadi kena semua bias kognitif. Ini yang paling sering:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -357,26 +403,37 @@
 <td>Rating berbeda antar tim dengan standar yang sama</td>
 </tr>
 </tbody></table></div>
-<h3>Kalibrasi</h3>
+<h3 id="kalibrasi">Kalibrasi<a class="heading-anchor" href="#kalibrasi" aria-label="Tautan ke bagian Kalibrasi">#</a></h3>
 <p>Rapat di mana para atasan membahas penilaian bersama, supaya &quot;4&quot; di satu tim sama artinya dengan &quot;4&quot; di tim lain. Biasanya ada panduan distribusi (misalnya maksimal sekian persen boleh 5), walaupun <strong>distribusi paksa</strong> (<em>forced ranking</em>) yang kaku banyak dikritik karena merusak kerja sama.</p>
 <p>Analis bisa sangat membantu kalibrasi dengan menyiapkan data: distribusi rating per atasan, per departemen, per kelompok demografis.</p>
-<h2>4. 9-box: kinerja × potensi</h2>
+<h2 id="bagian-9-box-kinerja-potensi">4. 9-box: kinerja × potensi<a class="heading-anchor" href="#bagian-9-box-kinerja-potensi" aria-label="Tautan ke bagian 4. 9-box: kinerja × potensi">#</a></h2>
 <p>Alat untuk perencanaan suksesi dan pengembangan talenta. Sumbu X: kinerja saat ini. Sumbu Y: potensi untuk peran yang lebih besar.</p>
-<pre><code>              Kinerja rendah      Kinerja sedang      Kinerja tinggi
-Potensi     ┌──────────────────┬──────────────────┬──────────────────┐
-tinggi      │ Teka-teki        │ Bintang yang     │ BINTANG          │
-            │ (salah tempat?)  │ sedang tumbuh    │ (siapkan suksesi)│
-            ├──────────────────┼──────────────────┼──────────────────┤
-sedang      │ Perlu perhatian  │ Pemain inti      │ Kinerja tinggi   │
-            │                  │ (tulang punggung)│ (kembangkan)     │
-            ├──────────────────┼──────────────────┼──────────────────┤
-rendah      │ Risiko           │ Kontributor      │ Ahli yang andal  │
-            │ (PIP / evaluasi) │ yang solid       │ (spesialis)      │
-            └──────────────────┴──────────────────┴──────────────────┘
-</code></pre>
+<figure class="diagram" aria-label="Matriks 9-box: kinerja saat ini (mendatar) dan potensi (tegak)">
+<div class="ninebox">
+<p class="ninebox__axis-y">Potensi →</p>
+<p class="ninebox__row">Tinggi</p>
+<div class="ninebox__cell" data-tone="2"><b>Teka-teki</b><span>salah tempat?</span></div>
+<div class="ninebox__cell" data-tone="3"><b>Bintang yang sedang tumbuh</b></div>
+<div class="ninebox__cell" data-tone="4"><b>Bintang</b><span>siapkan suksesi</span></div>
+<p class="ninebox__row">Sedang</p>
+<div class="ninebox__cell" data-tone="1"><b>Perlu perhatian</b></div>
+<div class="ninebox__cell" data-tone="2"><b>Pemain inti</b><span>tulang punggung</span></div>
+<div class="ninebox__cell" data-tone="3"><b>Kinerja tinggi</b><span>kembangkan</span></div>
+<p class="ninebox__row">Rendah</p>
+<div class="ninebox__cell" data-tone="0"><b>Risiko</b><span>PIP / evaluasi</span></div>
+<div class="ninebox__cell" data-tone="1"><b>Kontributor yang solid</b></div>
+<div class="ninebox__cell" data-tone="2"><b>Ahli yang andal</b><span>spesialis</span></div>
+<p class="ninebox__col ninebox__col--first">Rendah</p>
+<p class="ninebox__col">Sedang</p>
+<p class="ninebox__col">Tinggi</p>
+<p class="ninebox__axis-x">Kinerja saat ini →</p>
+</div>
+<figcaption>Makin ke kanan atas, makin biru: kandidat suksesi. Kotak kiri bawah (merah) butuh rencana perbaikan.</figcaption>
+</figure>
+
 <p>Catatan kritis: penilaian &quot;potensi&quot; sering sangat subjektif. Idealnya didukung asesmen (misalnya assessment center), bukan hanya pendapat atasan.</p>
-<h2>5. Percakapan kinerja</h2>
-<h3>Model SBI untuk memberi umpan balik</h3>
+<h2 id="percakapan-kinerja">5. Percakapan kinerja<a class="heading-anchor" href="#percakapan-kinerja" aria-label="Tautan ke bagian 5. Percakapan kinerja">#</a></h2>
+<h3 id="model-sbi-untuk-memberi-umpan-balik">Model SBI untuk memberi umpan balik<a class="heading-anchor" href="#model-sbi-untuk-memberi-umpan-balik" aria-label="Tautan ke bagian Model SBI untuk memberi umpan balik">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -402,37 +459,37 @@ rendah      │ Risiko           │ Kontributor      │ Ahli yang andal  │
 </tr>
 </tbody></table></div>
 <p>Bandingkan dengan &quot;Kamu itu tidak sopan.&quot; SBI fokus pada perilaku yang bisa diubah, bukan menyerang pribadi.</p>
-<h3>PIP (Performance Improvement Plan)</h3>
+<h3 id="pip-performance-improvement-plan">PIP (Performance Improvement Plan)<a class="heading-anchor" href="#pip-performance-improvement-plan" aria-label="Tautan ke bagian PIP (Performance Improvement Plan)">#</a></h3>
 <p>Untuk karyawan yang kinerjanya di bawah standar: rencana perbaikan tertulis berisi masalah yang spesifik, target yang jelas, dukungan yang diberikan, jangka waktu (biasanya 1–3 bulan), dan konsekuensinya. PIP yang baik benar-benar bertujuan membantu, bukan formalitas sebelum PHK. PIP juga menjadi dokumentasi penting kalau nanti berujung pada proses disiplin (HR-06).</p>
-<h2>6. Membaca data kinerja di Excel</h2>
-<h3>a. Dari realisasi ke skor 1–5 (VLOOKUP pencarian rentang)</h3>
+<h2 id="membaca-data-kinerja-di-excel">6. Membaca data kinerja di Excel<a class="heading-anchor" href="#membaca-data-kinerja-di-excel" aria-label="Tautan ke bagian 6. Membaca data kinerja di Excel">#</a></h2>
+<h3 id="a-dari-realisasi-ke-skor-1-5-vlookup-pencarian-rentang">a. Dari realisasi ke skor 1–5 (VLOOKUP pencarian rentang)<a class="heading-anchor" href="#a-dari-realisasi-ke-skor-1-5-vlookup-pencarian-rentang" aria-label="Tautan ke bagian a. Dari realisasi ke skor 1–5 (VLOOKUP pencarian rentang)">#</a></h3>
 <p>Di lembar KPI Recruiter (bagian 2), skor 1–5 tidak muncul begitu saja. Biasanya perusahaan punya aturan konversi dari <strong>persentase pencapaian</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th align="right">Pencapaian minimal (kolom A)</th>
-<th align="right">Skor (kolom B)</th>
+<th class="num">Pencapaian minimal (kolom A)</th>
+<th class="num">Skor (kolom B)</th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="right">0%</td>
-<td align="right">1</td>
+<td class="num">0%</td>
+<td class="num">1</td>
 </tr>
 <tr>
-<td align="right">70%</td>
-<td align="right">2</td>
+<td class="num">70%</td>
+<td class="num">2</td>
 </tr>
 <tr>
-<td align="right">90%</td>
-<td align="right">3</td>
+<td class="num">90%</td>
+<td class="num">3</td>
 </tr>
 <tr>
-<td align="right">100%</td>
-<td align="right">4</td>
+<td class="num">100%</td>
+<td class="num">4</td>
 </tr>
 <tr>
-<td align="right">110%</td>
-<td align="right">5</td>
+<td class="num">110%</td>
+<td class="num">5</td>
 </tr>
 </tbody></table></div>
 <p>Simpan tabel ini di sheet <code>Aturan</code> A2:B6, lalu:</p>
@@ -442,59 +499,59 @@ Skor:                                   =VLOOKUP(pencapaian, Aturan!$A$2:$B$6, 2
 </code></pre>
 <p>Argumen terakhir <strong>TRUE</strong> (pencarian rentang) mencari batas terbesar yang <strong>tidak melebihi</strong> nilai yang dicari. 107% jatuh di antara 100% dan 110%, jadi skornya 4. Syaratnya: kolom A harus <strong>urut naik</strong>. Ini kebalikan dari lookup ID di DA-04, yang wajib memakai FALSE.</p>
 <p>Perhatikan metrik &quot;makin kecil makin baik&quot; seperti time to hire: pembaginya dibalik. Kalau tidak, time to hire yang lebih lama malah mendapat skor lebih tinggi.</p>
-<h3>b. Skor tertimbang dengan SUMPRODUCT</h3>
+<h3 id="b-skor-tertimbang-dengan-sumproduct">b. Skor tertimbang dengan SUMPRODUCT<a class="heading-anchor" href="#b-skor-tertimbang-dengan-sumproduct" aria-label="Tautan ke bagian b. Skor tertimbang dengan SUMPRODUCT">#</a></h3>
 <p>Contoh lain (bukan tabel Recruiter): KPI seorang HR Generalist dengan bobot 40%, 30%, 30% dan skor 4, 3, 5. Kalau bobot di B2:B4 dan skor di C2:C4:</p>
 <pre><code>=SUMPRODUCT(B2:B4, C2:C4)     → 0.4×4 + 0.3×3 + 0.3×5 = 4.0
 </code></pre>
 <p>SUMPRODUCT mengalikan pasangan sel yang sejajar, lalu menjumlahkan hasilnya. Cek juga bahwa total bobot = 100% (<code>=SUM(B2:B4)</code>). Kalau bobotnya 95%, skor akhirnya diam-diam terlalu rendah.</p>
-<h3>c. Distribusi rating: mencari tanda bias di data</h3>
+<h3 id="c-distribusi-rating-mencari-tanda-bias-di-data">c. Distribusi rating: mencari tanda bias di data<a class="heading-anchor" href="#c-distribusi-rating-mencari-tanda-bias-di-data" aria-label="Tautan ke bagian c. Distribusi rating: mencari tanda bias di data">#</a></h3>
 <p>PivotTable: Rows = Level, Columns = Rating_Kinerja, Values = Count of ID, Filter Status = Aktif. Tambahkan juga Average dan <strong>StdDev</strong> of Rating_Kinerja (Value Field Settings &gt; StdDev).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Level</th>
-<th align="right">n</th>
-<th align="right">1</th>
-<th align="right">2</th>
-<th align="right">3</th>
-<th align="right">4</th>
-<th align="right">5</th>
-<th align="right">Rata-rata</th>
-<th align="right">SD</th>
+<th class="num">n</th>
+<th class="num">1</th>
+<th class="num">2</th>
+<th class="num">3</th>
+<th class="num">4</th>
+<th class="num">5</th>
+<th class="num">Rata-rata</th>
+<th class="num">SD</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Staff</td>
-<td align="right">134</td>
-<td align="right">1</td>
-<td align="right">19</td>
-<td align="right">67</td>
-<td align="right">43</td>
-<td align="right">4</td>
-<td align="right">3.22</td>
-<td align="right">0.75</td>
+<td class="num">134</td>
+<td class="num">1</td>
+<td class="num">19</td>
+<td class="num">67</td>
+<td class="num">43</td>
+<td class="num">4</td>
+<td class="num">3.22</td>
+<td class="num">0.75</td>
 </tr>
 <tr>
 <td>Supervisor</td>
-<td align="right">35</td>
-<td align="right">2</td>
-<td align="right">2</td>
-<td align="right">15</td>
-<td align="right">12</td>
-<td align="right">4</td>
-<td align="right">3.40</td>
-<td align="right">0.98</td>
+<td class="num">35</td>
+<td class="num">2</td>
+<td class="num">2</td>
+<td class="num">15</td>
+<td class="num">12</td>
+<td class="num">4</td>
+<td class="num">3.40</td>
+<td class="num">0.98</td>
 </tr>
 <tr>
 <td>Manager</td>
-<td align="right">10</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">9</td>
-<td align="right">1</td>
-<td align="right">0</td>
-<td align="right">3.10</td>
-<td align="right">0.32</td>
+<td class="num">10</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">9</td>
+<td class="num">1</td>
+<td class="num">0</td>
+<td class="num">3.10</td>
+<td class="num">0.32</td>
 </tr>
 </tbody></table></div>
 <p>Cara membaca baris Manager: 9 dari 10 manajer mendapat 3, SD hanya 0.32. Ini pola yang <strong>cocok</strong> dengan <em>central tendency</em> (penilai memberi angka aman). Tapi ingat dua hal sebelum menyimpulkan:</p>
@@ -503,7 +560,7 @@ Skor:                                   =VLOOKUP(pencapaian, Aturan!$A$2:$B$6, 2
 <li><strong>Penjelasan lain.</strong> Mungkin para manajer memang setara kinerjanya, atau kriteria penilaian manajer kurang membedakan. Data apa yang membantu? Siapa penilainya (satu direktur menilai semua manajer?), dan apakah KPI manajer tercapai.</li>
 </ol>
 <p>Pertanyaan yang sama berlaku untuk perbandingan per departemen di H4.2: rating rata-rata yang tinggi bisa berarti atasannya murah hati, <strong>atau</strong> orangnya memang bagus. Untuk membedakannya, kamu butuh data objektif (pencapaian KPI) atau penilai kedua.</p>
-<h2>7. Kesalahan umum</h2>
+<h2 id="kesalahan-umum">7. Kesalahan umum<a class="heading-anchor" href="#kesalahan-umum" aria-label="Tautan ke bagian 7. Kesalahan umum">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -538,7 +595,7 @@ Skor:                                   =VLOOKUP(pencapaian, Aturan!$A$2:$B$6, 2
 <td>Bandingkan dengan data objektif dan n</td>
 </tr>
 </tbody></table></div>
-<h2>8. Cek pemahaman</h2>
+<h2 id="cek-pemahaman">8. Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian 8. Cek pemahaman">#</a></h2>
 <details>
 <summary><strong>1. Target posisi terisi 40, realisasi 30. Pakai tabel konversi di atas, skornya berapa?</strong></summary>
 
@@ -563,7 +620,7 @@ Skor:                                   =VLOOKUP(pencapaian, Aturan!$A$2:$B$6, 2
 <p><strong>Behavior</strong> yang spesifik dan bisa diamati (misalnya &quot;tiga angka di tabel gaji salah ketik&quot;), bukan label sifat seperti &quot;kurang teliti&quot;.</p>
 </details>
 
-<h2>9. Ringkasan</h2>
+<h2 id="ringkasan">9. Ringkasan<a class="heading-anchor" href="#ringkasan" aria-label="Tautan ke bagian 9. Ringkasan">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -596,7 +653,7 @@ Skor:                                   =VLOOKUP(pencapaian, Aturan!$A$2:$B$6, 2
 <td>SBI: situasi, perilaku, dampak</td>
 </tr>
 </tbody></table></div>
-<h2>10. Latihan HR-04</h2>
+<h2 id="latihan-hr-04">10. Latihan HR-04<a class="heading-anchor" href="#latihan-hr-04" aria-label="Tautan ke bagian 10. Latihan HR-04">#</a></h2>
 <p>Pakai sheet <strong>Karyawan</strong>. Tidak ada kunci angka, kecuali yang sudah ada di DA-03 dan DA-08.</p>
 <blockquote>
 <p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel HR-04</strong> (kotak di atas halaman ini): distribusi rating, tabel per departemen, dan SUMPRODUCT KPI langsung dinilai ✓/✗.</p>
@@ -609,40 +666,38 @@ Skor:                                   =VLOOKUP(pencapaian, Aturan!$A$2:$B$6, 2
 <p><strong>H4.6 (berpikir)</strong> Di DA-08 kamu menemukan engagement berkorelasi dengan rating kinerja. Dengan pengetahuan tentang bias penilai di modul ini, sebutkan satu bias yang bisa membuat korelasi itu terlihat lebih kuat dari yang sebenarnya.</p>
 <p>Lanjut ke <strong><a href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html">HR-05 · Kompensasi dan Aturan Ketenagakerjaan</a></strong>.</p>
 
-        </article>
+            </article>
 
-        <div class="lesson-done">
-          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-        </div>
+            <div class="lesson-done">
+              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+            </div>
 
-        <section class="quiz" id="kuis" data-quiz-id="hr-04" data-mode="practice" aria-labelledby="kuis-title">
+            <section class="quiz" id="kuis" data-quiz-id="hr-04" data-mode="practice" aria-labelledby="kuis-title">
   <p class="eyebrow">Kuis HR-04</p>
   <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
   <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
   <script type="application/json" class="quiz__data">{"id":"hr-04","title":"Manajemen kinerja","questions":[{"id":"hr-04-01","q":"Apa beda penilaian kinerja dan manajemen kinerja?","options":["Tidak ada bedanya","Penilaian kinerja hanya untuk karyawan kontrak","Manajemen kinerja hanya dilakukan di akhir tahun","Penilaian adalah acara tahunan; manajemen kinerja adalah proses sepanjang tahun dari menetapkan target sampai konsekuensi"],"answer":3,"explain":"Kalau karyawan baru tahu dirinya \"kurang\" saat penilaian akhir tahun, tahap memantau dan coaching sudah gagal. Tidak boleh ada kejutan."},{"id":"hr-04-02","q":"KPI mana yang paling memenuhi kriteria SMART?","options":["\"Meningkatkan rekrutmen\"","\"Rekrutmen lebih cepat\"","\"Rata-rata time to hire ≤ 30 hari pada akhir Q2 2027\"","\"Melakukan yang terbaik\""],"answer":2,"explain":"Spesifik, terukur, realistis, relevan, dan punya tenggat."},{"id":"hr-04-03","q":"Teori yang menyatakan target spesifik dan menantang disertai umpan balik menghasilkan kinerja lebih tinggi adalah...","options":["Goal-Setting Theory (Locke & Latham)","Equity Theory (Adams)","Teori Hierarki Kebutuhan","Model JD-R"],"answer":0,"explain":"Goal-Setting Theory adalah dasar KPI yang baik: spesifik, menantang, dengan umpan balik dan komitmen."},{"id":"hr-04-04","q":"Apa ciri khas OKR dibanding KPI?","options":["OKR harus tercapai 100%","OKR sengaja ambisius; capaian sekitar 70% sudah dianggap bagus","OKR selalu langsung dikaitkan dengan bonus","OKR hanya dipakai di bagian keuangan"],"answer":1,"explain":"OKR mendorong terobosan dan sering dipisahkan dari bonus. KPI mengukur kinerja rutin yang diharapkan tercapai."},{"id":"hr-04-05","q":"Seorang atasan memberi semua bawahannya nilai 3 supaya aman. Di data terlihat hampir tidak ada nilai 1, 2, atau 5. Ini bias...","options":["Leniency","Halo","Recency","Central tendency"],"answer":3,"explain":"Central tendency membuat sebaran nilai sempit (SD sangat kecil). Leniency membuat rata-rata satu atasan jauh di atas yang lain."},{"id":"hr-04-06","q":"Bias recency dalam penilaian kinerja paling baik dicegah dengan...","options":["Distribusi paksa","Catatan kinerja sepanjang tahun","Menghapus penilaian tahunan","Hanya memakai penilaian diri sendiri"],"answer":1,"explain":"Recency berarti atasan hanya mengingat 2 bulan terakhir. Catatan rutin membuat penilaian mencakup seluruh periode."},{"id":"hr-04-07","q":"Apa tujuan rapat kalibrasi?","options":["Supaya nilai \"4\" di satu tim sama artinya dengan \"4\" di tim lain","Menentukan siapa yang di-PHK","Menghitung gaji karyawan","Memilih karyawan terbaik bulan ini"],"answer":0,"explain":"Para atasan membahas penilaian bersama. Analis membantu dengan menyiapkan distribusi rating per atasan, departemen, dan kelompok."},{"id":"hr-04-08","q":"Dalam 9-box, karyawan dengan kinerja tinggi dan potensi tinggi disebut...","options":["Teka-teki","Pemain inti","Bintang, yang disiapkan untuk suksesi","Ahli yang andal"],"answer":2,"explain":"Sumbu X kinerja saat ini, sumbu Y potensi. Penilaian potensi sering subjektif, jadi idealnya didukung asesmen."},{"id":"hr-04-09","q":"Kalimat umpan balik mana yang mengikuti model SBI?","options":["\"Kamu itu tidak sopan.\"","\"Kerjamu bagus.\"","\"Kamu kurang inisiatif.\"","\"Di rapat klien Selasa kemarin, kamu memotong pembicaraan klien tiga kali, sehingga klien jadi diam dan tidak menjelaskan kebutuhannya.\""],"answer":3,"explain":"Situation, Behavior, Impact. SBI fokus pada perilaku yang bisa diubah, bukan menyerang pribadi."},{"id":"hr-04-10","q":"Umpan balik 360° paling cocok dipakai untuk...","options":["Pengembangan karyawan","Menentukan besaran bonus","Memutuskan PHK","Menghitung lembur"],"answer":0,"explain":"Kalau 360° dipakai untuk bonus, orang cenderung saling memberi nilai bagus sehingga datanya kurang jujur."}]}</script>
 </section>
-        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-03-onboarding-dan-pengembangan.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-03 Onboarding &amp; pengembangan</span></a><a class="pager__link pager__link--next" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-05 Kompensasi &amp; aturan kerja</span></a></nav>
-      </div>
-    </main>
-  </div>
+            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-03-onboarding-dan-pengembangan.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-03 Onboarding &amp; pengembangan</span></a><a class="pager__link pager__link--next" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-05 Kompensasi &amp; aturan kerja</span></a></nav>
+          </div>
+        </div>
+      </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__meta">
-        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
-        <p class="site-footer__note">
-          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
-        </p>
-      </div>
-      <nav class="site-footer__links" aria-label="Tautan bawah">
-        <a href="lembar-kerja.html">Lembar kerja</a>
-        <a href="kunci-jawaban.html">Kunci jawaban</a>
-        <a href="ujian.html">Ujian akhir</a>
-        <a href="progres.html">Progres</a>
-      </nav>
+      <footer class="app-footer">
+        <div class="app-footer__meta">
+          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
+          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
+        </div>
+        <nav class="app-footer__links" aria-label="Tautan bawah">
+          <a href="lembar-kerja.html">Lembar kerja</a>
+          <a href="kunci-jawaban.html">Kunci jawaban</a>
+          <a href="ujian.html">Ujian akhir</a>
+          <a href="progres.html">Progres</a>
+        </nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>

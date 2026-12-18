@@ -8,73 +8,64 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080b">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="hr-06-engagement-dan-hubungan-karyawan">
+<body data-page="hr-06-engagement-dan-hubungan-karyawan" data-track="hr" data-minutes="60">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
-
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <span class="brand__mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span class="brand__name">Belajar Data &amp; HR</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
-        <a class="site-nav__link" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="site-nav__link" href="ujian.html">Ujian</a>
-        <a class="site-nav__link" href="progres.html">Progres</a>
-        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
-        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="lesson-toolbar">
-    <div class="container lesson-toolbar__inner">
-      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>Daftar materi</span>
-      </button>
-      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
-    </div>
-  </div>
-
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
 
-  <div class="container lesson-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
-      <div class="sidebar__drawer-head">
-        <span class="sidebar__drawer-title">Daftar materi</span>
-        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+  <div class="app-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+      <div class="sidebar__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand__name">Belajar Data &amp; HR</span>
+        </a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
-      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+      <nav class="app-nav" aria-label="Navigasi utama">
+        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
+        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
+        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
+        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
+        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
+      </nav>
+
+      <div class="sidebar__search">
+        <label class="sr-only" for="module-filter">Cari modul</label>
+        <div class="search-field">
+          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="module-filter"
+            class="search-field__input"
+            placeholder="Cari modul"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Cari modul"
+          >
+          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
 
       <div class="sidebar__scroll">
         <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group">Mulai</p>
+  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
   </ul>
-  <p class="side-nav__group">Data Analyst</p>
+  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
     <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
@@ -86,7 +77,7 @@
     <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
     <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
   </ul>
-  <p class="side-nav__group">HR</p>
+  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
     <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
@@ -97,34 +88,82 @@
     <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
     <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
   </ul>
-  <p class="side-nav__group">Referensi</p>
+  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
   </ul>
 </nav>
+        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
       </div>
 
       <div class="sidebar__foot">
+        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
         <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Unduh file latihan</span>
         </a>
-        <a class="sidebar__download" href="lembar-kerja.html">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="1.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M2.25 6.5H13.75M2.25 10H13.75M6.5 2.75V13.25" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <span>Semua lembar kerja</span>
-        </a>
       </div>
     </aside>
 
-    <main id="main-content" class="lesson-main" tabindex="-1">
-      <div class="lesson-content">
-        <p class="article-meta"><span class="article-meta__code">HR-06</span><span>Jalur HR</span><span>~60 menit</span><span>10 soal kuis</span></p>
-        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur HR</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">HR-06 Engagement &amp; hubungan karyawan</span></nav>
+        </div>
+
+        <div class="topbar__right">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+        </div>
+
+        <div class="read-progress" aria-hidden="true">
+          <div class="read-progress__bar" id="read-progress-bar"></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-main lesson-main" tabindex="-1">
+        <div class="lesson-grid">
+          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
+            <div class="lesson-rail__sticky">
+              <div class="toc-shell" id="toc-shell">
+                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
+                  <span class="toc-toggle__label">Di halaman ini</span>
+                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="toc-shell__body" id="toc-body">
+                  <nav class="toc" aria-labelledby="toc-title">
+  <p class="toc__title" id="toc-title">Di halaman ini</p>
+  <ol class="toc__list">
+    <li><a class="toc__link" href="#engagement-kepuasan-kebahagiaan-apa-bedanya">Engagement, kepuasan, kebahagiaan: apa bedanya?</a></li>
+    <li><a class="toc__link" href="#model-job-demands-resources-jd-r">Model Job Demands–Resources (JD-R)</a></li>
+    <li><a class="toc__link" href="#burnout">Burnout</a></li>
+    <li><a class="toc__link" href="#psychological-safety">Psychological safety</a></li>
+    <li><a class="toc__link" href="#kenapa-orang-keluar">Kenapa orang keluar?</a></li>
+    <li><a class="toc__link" href="#survei-karyawan-dari-merancang-sampai-bertindak">Survei karyawan: dari merancang sampai bertindak</a></li>
+    <li><a class="toc__link" href="#hubungan-karyawan-dan-hubungan-industrial">Hubungan karyawan dan hubungan industrial</a></li>
+    <li><a class="toc__link" href="#latihan-hr-06">Latihan HR-06</a></li>
+    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
+  </ol>
+</nav>
+                </div>
+              </div>
+              <div class="rail-meta">
+                <p class="article-meta"><span class="article-meta__code">HR-06</span><span>Jalur HR</span><span>~60 menit</span><span>10 soal kuis</span></p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lesson-article-col">
+            <aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel HR-06</p>
     <p class="wb-callout__desc">16 contoh rumus siap pakai + 12 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -134,10 +173,11 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-        <article class="prose">
-          <h1>HR-06 · Engagement dan Hubungan Karyawan</h1>
+
+            <article class="prose">
+              <h1>HR-06 · Engagement dan Hubungan Karyawan</h1>
 <p><strong>Tujuan modul:</strong> memahami apa itu employee engagement (dan bedanya dengan kepuasan kerja), model psikologi di baliknya, cara merancang dan menganalisis survei karyawan, serta dasar hubungan karyawan dan hubungan industrial.</p>
-<h2>1. Engagement, kepuasan, kebahagiaan: apa bedanya?</h2>
+<h2 id="engagement-kepuasan-kebahagiaan-apa-bedanya">1. Engagement, kepuasan, kebahagiaan: apa bedanya?<a class="heading-anchor" href="#engagement-kepuasan-kebahagiaan-apa-bedanya" aria-label="Tautan ke bagian 1. Engagement, kepuasan, kebahagiaan: apa bedanya?">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -169,19 +209,24 @@
 <li><strong>Absorption (penghayatan):</strong> larut dalam pekerjaan sampai lupa waktu</li>
 </ul>
 <p>Alat ukurnya yang terkenal adalah <strong>UWES</strong> (<em>Utrecht Work Engagement Scale</em>). Item Q1–Q3 di survei latihan dibuat meniru tiga aspek ini (tapi bukan item UWES asli).</p>
-<h2>2. Model Job Demands–Resources (JD-R)</h2>
+<h2 id="model-job-demands-resources-jd-r">2. Model Job Demands–Resources (JD-R)<a class="heading-anchor" href="#model-job-demands-resources-jd-r" aria-label="Tautan ke bagian 2. Model Job Demands–Resources (JD-R)">#</a></h2>
 <p>Model dari <strong>Bakker dan Demerouti</strong> ini sangat berguna untuk menjelaskan <strong>kenapa</strong> engagement tinggi atau rendah.</p>
-<pre><code>  Tuntutan kerja (job demands)           Sumber daya kerja (job resources)
-  beban kerja, tekanan waktu,            dukungan atasan, umpan balik,
-  konflik peran, tuntutan emosional      otonomi, kesempatan belajar, rekan kerja
-            │                                         │
-            ▼                                         ▼
-     Kelelahan / BURNOUT                         ENGAGEMENT
-            │                                         │
-            ▼                                         ▼
-   kesehatan turun, absen naik,          kinerja naik, betah,
-   niat keluar naik                      inisiatif
-</code></pre>
+<figure class="diagram" aria-label="Model Job Demands-Resources: tuntutan kerja menuju burnout, sumber daya kerja menuju engagement">
+<div class="dg-columns">
+<ol class="flow flow--vertical flow--bad">
+<li><div class="dg-node"><span class="dg-kicker">job demands</span><b>Tuntutan kerja</b><span>beban kerja, tekanan waktu, konflik peran, tuntutan emosional</span></div></li>
+<li><div class="dg-node dg-node--bad"><b>Kelelahan / burnout</b></div></li>
+<li><div class="dg-node"><span>kesehatan turun, absen naik, niat keluar naik</span></div></li>
+</ol>
+<ol class="flow flow--vertical">
+<li><div class="dg-node"><span class="dg-kicker">job resources</span><b>Sumber daya kerja</b><span>dukungan atasan, umpan balik, otonomi, kesempatan belajar, rekan kerja</span></div></li>
+<li><div class="dg-node dg-node--accent"><b>Engagement</b></div></li>
+<li><div class="dg-node"><span>kinerja naik, betah, inisiatif</span></div></li>
+</ol>
+</div>
+<figcaption>Dua jalur model JD-R. Jalur kiri menguras energi, jalur kanan menambah motivasi.</figcaption>
+</figure>
+
 <p>Pesan praktisnya:</p>
 <ul>
 <li>Menurunkan tuntutan yang berlebihan mencegah burnout.</li>
@@ -189,7 +234,7 @@
 <li>Sumber daya juga menjadi &quot;penyangga&quot;: tuntutan tinggi lebih bisa ditanggung kalau dukungannya kuat.</li>
 </ul>
 <p>Kaitkan dengan survei latihan: Q7 (beban kerja) mewakili <strong>tuntutan</strong>. Q4 (umpan balik atasan) dan Q6 (kesempatan belajar) mewakili <strong>sumber daya</strong>. Q5 (sering berpikir untuk keluar) adalah salah satu <strong>hasilnya</strong>.</p>
-<h2>3. Burnout</h2>
+<h2 id="burnout">3. Burnout<a class="heading-anchor" href="#burnout" aria-label="Tautan ke bagian 3. Burnout">#</a></h2>
 <p>WHO memasukkan burnout ke ICD-11 sebagai <strong>fenomena pekerjaan</strong> (bukan kondisi medis): akibat stres kerja kronis yang tidak berhasil dikelola. Tiga dimensinya (sejalan dengan model Maslach):</p>
 <ol>
 <li><strong>Kelelahan</strong> (<em>exhaustion</em>): energi terkuras</li>
@@ -197,11 +242,11 @@
 <li><strong>Penurunan efikasi profesional</strong>: merasa tidak efektif</li>
 </ol>
 <p>Sebagai calon praktisi HR berlatar psikologi, ingat batas peranmu: HR bertugas memperbaiki <strong>kondisi kerja</strong> (beban, atasan, sumber daya) dan menyediakan akses bantuan profesional (misalnya program konseling karyawan/EAP), bukan mendiagnosis karyawan.</p>
-<h2>4. Psychological safety</h2>
+<h2 id="psychological-safety">4. Psychological safety<a class="heading-anchor" href="#psychological-safety" aria-label="Tautan ke bagian 4. Psychological safety">#</a></h2>
 <p>Konsep dari <strong>Amy Edmondson</strong>: keyakinan bersama di sebuah tim bahwa aman untuk mengambil risiko interpersonal, seperti bertanya, mengakui kesalahan, atau menyampaikan ide berbeda, tanpa takut dipermalukan atau dihukum. Tim dengan psychological safety tinggi lebih banyak belajar dari kesalahan. Atasan punya peran terbesar dalam membentuknya.</p>
-<h2>5. Kenapa orang keluar?</h2>
+<h2 id="kenapa-orang-keluar">5. Kenapa orang keluar?<a class="heading-anchor" href="#kenapa-orang-keluar" aria-label="Tautan ke bagian 5. Kenapa orang keluar?">#</a></h2>
 <p>Kalimat populer &quot;<em>people leave managers, not companies</em>&quot; ada benarnya: atasan langsung sangat memengaruhi pengalaman kerja sehari-hari. Tapi jangan jadikan itu satu-satunya penjelasan. Penyebab umum lainnya: gaji yang dirasa tidak adil, tidak ada jalur karier, beban kerja, ketidakcocokan dengan budaya, alasan pribadi (pindah kota, keluarga), dan tawaran yang lebih baik.</p>
-<h3>Jenis turnover</h3>
+<h3 id="jenis-turnover">Jenis turnover<a class="heading-anchor" href="#jenis-turnover" aria-label="Tautan ke bagian Jenis turnover">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -232,13 +277,13 @@
 </tr>
 </tbody></table></div>
 <p>Turnover tidak selalu buruk. Yang paling perlu diwaspadai adalah <strong>regrettable voluntary turnover</strong>. Di data latihan, 7 dari 25 orang yang keluar di 2026 punya rating kinerja 4 atau 5.</p>
-<h3>Exit interview vs stay interview</h3>
+<h3 id="exit-interview-vs-stay-interview">Exit interview vs stay interview<a class="heading-anchor" href="#exit-interview-vs-stay-interview" aria-label="Tautan ke bagian Exit interview vs stay interview">#</a></h3>
 <ul>
 <li><strong>Exit interview:</strong> wawancara/survei saat karyawan keluar. Berguna, tapi hati-hati: orang yang akan pergi cenderung memberi <strong>jawaban aman</strong> (&quot;karier&quot;, &quot;gaji&quot;) daripada jawaban yang bisa merusak hubungan (&quot;atasan saya&quot;). Mereka mungkin masih butuh surat referensi.</li>
 <li><strong>Stay interview:</strong> bertanya kepada karyawan yang <strong>masih ada</strong>: &quot;Apa yang membuatmu bertahan? Apa yang bisa membuatmu pergi?&quot; Bisa mencegah, bukan hanya mencatat.</li>
 </ul>
-<h2>6. Survei karyawan: dari merancang sampai bertindak</h2>
-<h3>Merancang item yang baik</h3>
+<h2 id="survei-karyawan-dari-merancang-sampai-bertindak">6. Survei karyawan: dari merancang sampai bertindak<a class="heading-anchor" href="#survei-karyawan-dari-merancang-sampai-bertindak" aria-label="Tautan ke bagian 6. Survei karyawan: dari merancang sampai bertindak">#</a></h2>
+<h3 id="merancang-item-yang-baik">Merancang item yang baik<a class="heading-anchor" href="#merancang-item-yang-baik" aria-label="Tautan ke bagian Merancang item yang baik">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -269,7 +314,7 @@
 </tr>
 </tbody></table></div>
 <p>Sertakan beberapa <strong>item terbalik</strong> (seperti Q5) untuk mendeteksi responden yang menjawab asal sama semua, tapi ingat untuk <strong>membaliknya</strong> sebelum dianalisis (DA-08).</p>
-<h3>eNPS (employee Net Promoter Score)</h3>
+<h3 id="enps-employee-net-promoter-score">eNPS (employee Net Promoter Score)<a class="heading-anchor" href="#enps-employee-net-promoter-score" aria-label="Tautan ke bagian eNPS (employee Net Promoter Score)">#</a></h3>
 <p>Satu pertanyaan: <em>&quot;Seberapa mungkin Anda merekomendasikan perusahaan ini sebagai tempat kerja kepada teman? (0–10)&quot;</em></p>
 <pre><code>Promoter  = yang menjawab 9–10
 Passive   = 7–8
@@ -278,13 +323,13 @@ Detractor = 0–6
 eNPS = % Promoter − % Detractor     (rentangnya −100 sampai +100)
 </code></pre>
 <p>eNPS populer karena sederhana dan mudah dipantau. Kelemahannya: hanya satu item, tidak menjelaskan <strong>kenapa</strong>. Pakai bersama item lain.</p>
-<h3>Menjaga anonimitas dan kepercayaan</h3>
+<h3 id="menjaga-anonimitas-dan-kepercayaan">Menjaga anonimitas dan kepercayaan<a class="heading-anchor" href="#menjaga-anonimitas-dan-kepercayaan" aria-label="Tautan ke bagian Menjaga anonimitas dan kepercayaan">#</a></h3>
 <ul>
 <li>Jangan laporkan kelompok dengan <strong>kurang dari 5 responden</strong> (beberapa perusahaan memakai batas 10).</li>
 <li>Jangan pernah mencoba menebak siapa menjawab apa.</li>
 <li>Jelaskan di awal siapa yang akan melihat data dan bagaimana dipakai.</li>
 </ul>
-<h3>Dari hasil ke tindakan</h3>
+<h3 id="dari-hasil-ke-tindakan">Dari hasil ke tindakan<a class="heading-anchor" href="#dari-hasil-ke-tindakan" aria-label="Tautan ke bagian Dari hasil ke tindakan">#</a></h3>
 <p>Survei tanpa tindak lanjut lebih buruk daripada tidak survei sama sekali, karena karyawan belajar bahwa suaranya tidak didengar dan partisipasi survei berikutnya turun. Siklusnya:</p>
 <ol>
 <li><strong>Bagikan hasil</strong> kepada karyawan (secara agregat) dalam beberapa minggu.</li>
@@ -292,31 +337,31 @@ eNPS = % Promoter − % Detractor     (rentangnya −100 sampai +100)
 <li><strong>Pilih 1–3 tindakan</strong> yang konkret, punya penanggung jawab dan tenggat.</li>
 <li><strong>Ukur ulang</strong> di survei berikutnya atau dengan <em>pulse survey</em> singkat.</li>
 </ol>
-<h2>7. Hubungan karyawan dan hubungan industrial</h2>
-<h3>Aturan main tertulis</h3>
+<h2 id="hubungan-karyawan-dan-hubungan-industrial">7. Hubungan karyawan dan hubungan industrial<a class="heading-anchor" href="#hubungan-karyawan-dan-hubungan-industrial" aria-label="Tautan ke bagian 7. Hubungan karyawan dan hubungan industrial">#</a></h2>
+<h3 id="aturan-main-tertulis">Aturan main tertulis<a class="heading-anchor" href="#aturan-main-tertulis" aria-label="Tautan ke bagian Aturan main tertulis">#</a></h3>
 <ul>
 <li><strong>Perjanjian kerja</strong> (kontrak individu): PKWT atau PKWTT (HR-05).</li>
 <li><strong>Peraturan Perusahaan (PP):</strong> wajib bagi perusahaan dengan minimal 10 pekerja, berlaku paling lama 2 tahun lalu diperbarui, disahkan oleh Kemnaker/Disnaker.</li>
 <li><strong>Perjanjian Kerja Bersama (PKB):</strong> dirundingkan dengan serikat pekerja. Kalau ada PKB, PKB menggantikan PP.</li>
 </ul>
-<h3>Disiplin: Surat Peringatan</h3>
+<h3 id="disiplin-surat-peringatan">Disiplin: Surat Peringatan<a class="heading-anchor" href="#disiplin-surat-peringatan" aria-label="Tautan ke bagian Disiplin: Surat Peringatan">#</a></h3>
 <p>Pelanggaran ringan sampai sedang biasanya ditangani bertahap: teguran lisan → <strong>SP1</strong> → <strong>SP2</strong> → <strong>SP3</strong>. Masing-masing berlaku paling lama 6 bulan, kecuali diatur lain di PP/PKB. Prinsip penting: <strong>dokumentasi</strong>. Apa yang dilanggar, kapan, bukti apa, apakah karyawan sudah diberi kesempatan menjelaskan.</p>
-<h3>Penyelesaian perselisihan (UU 2/2004)</h3>
-<pre><code>Bipartit (perusahaan &amp; pekerja berunding langsung, maks. 30 hari kerja)
-        │ gagal
-        ▼
-Tripartit: mediasi (Disnaker) / konsiliasi / arbitrase
-        │ gagal
-        ▼
-Pengadilan Hubungan Industrial (PHI)
-</code></pre>
+<h3 id="penyelesaian-perselisihan-uu-2-2004">Penyelesaian perselisihan (UU 2/2004)<a class="heading-anchor" href="#penyelesaian-perselisihan-uu-2-2004" aria-label="Tautan ke bagian Penyelesaian perselisihan (UU 2/2004)">#</a></h3>
+<figure class="diagram" aria-label="Tahap penyelesaian perselisihan: bipartit, lalu tripartit, lalu Pengadilan Hubungan Industrial">
+<ol class="flow flow--vertical flow--narrow flow--numbered">
+<li><div class="dg-node"><b>Bipartit</b><span>perusahaan &amp; pekerja berunding langsung, maks. 30 hari kerja</span></div></li>
+<li><span class="flow__via">gagal</span><div class="dg-node"><b>Tripartit</b><span>mediasi (Disnaker) / konsiliasi / arbitrase</span></div></li>
+<li><span class="flow__via">gagal</span><div class="dg-node"><b>Pengadilan Hubungan Industrial (PHI)</b></div></li>
+</ol>
+</figure>
+
 <p>Sebagian besar masalah sebaiknya selesai di tahap bipartit, dan HR yang baik mencegahnya jauh sebelum itu lewat komunikasi yang terbuka.</p>
-<h3>Tempat kerja yang aman dan saling menghormati</h3>
+<h3 id="tempat-kerja-yang-aman-dan-saling-menghormati">Tempat kerja yang aman dan saling menghormati<a class="heading-anchor" href="#tempat-kerja-yang-aman-dan-saling-menghormati" aria-label="Tautan ke bagian Tempat kerja yang aman dan saling menghormati">#</a></h3>
 <ul>
 <li><strong>Kekerasan dan pelecehan seksual</strong> diatur dalam <strong>UU No. 12 Tahun 2022</strong> tentang Tindak Pidana Kekerasan Seksual (UU TPKS). Perusahaan sebaiknya punya kebijakan anti-pelecehan, saluran pelaporan yang aman dan rahasia, dan prosedur penanganan yang melindungi pelapor.</li>
 <li><strong>K3</strong> (keselamatan dan kesehatan kerja) adalah kewajiban perusahaan, termasuk aspek kesehatan mental yang semakin diperhatikan.</li>
 </ul>
-<h2>8. Latihan HR-06</h2>
+<h2 id="latihan-hr-06">8. Latihan HR-06<a class="heading-anchor" href="#latihan-hr-06" aria-label="Tautan ke bagian 8. Latihan HR-06">#</a></h2>
 <p>Pakai sheet <strong>Survei</strong> dan <strong>Kamus_Survei</strong>. Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian Survei.</p>
 <blockquote>
 <p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel HR-06</strong> (kotak di atas halaman ini): rata-rata item, Q5 yang dibalik, skor engagement, eNPS, favorable, dan tabel per departemen langsung dinilai ✓/✗.</p>
@@ -332,40 +377,38 @@ Pengadilan Hubungan Industrial (PHI)
 <p><strong>S.9 (praktik)</strong> Tulis 5 item survei baru untuk mengukur <strong>psychological safety</strong> di tim (termasuk 1 item terbalik). Cek dengan tabel prinsip di bagian 6.</p>
 <p>Lanjut ke <strong><a href="hr-07-people-analytics.html">HR-07 · People Analytics: Studi Kasus</a></strong>.</p>
 
-        </article>
+            </article>
 
-        <div class="lesson-done">
-          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-        </div>
+            <div class="lesson-done">
+              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+            </div>
 
-        <section class="quiz" id="kuis" data-quiz-id="hr-06" data-mode="practice" aria-labelledby="kuis-title">
+            <section class="quiz" id="kuis" data-quiz-id="hr-06" data-mode="practice" aria-labelledby="kuis-title">
   <p class="eyebrow">Kuis HR-06</p>
   <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
   <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
   <script type="application/json" class="quiz__data">{"id":"hr-06","title":"Engagement & hubungan karyawan","questions":[{"id":"hr-06-01","q":"Tiga ciri engagement menurut Schaufeli dan rekan adalah...","options":["Gaji, karier, atasan","Kepuasan, kebahagiaan, kesehatan","Vigor, dedication, absorption","Kelelahan, sinisme, efikasi"],"answer":2,"explain":"Vigor (semangat), dedication (dedikasi), absorption (penghayatan). Alat ukurnya yang terkenal adalah UWES."},{"id":"hr-06-02","q":"Menurut model JD-R, apa yang paling mendorong engagement?","options":["Menambah sumber daya kerja, seperti dukungan atasan, umpan balik, dan kesempatan belajar","Menambah beban kerja","Menaikkan target","Mengurangi jumlah rapat tim"],"answer":0,"explain":"Tuntutan berlebih memicu burnout, sedangkan sumber daya mendorong engagement dan menjadi penyangga saat tuntutan tinggi."},{"id":"hr-06-03","q":"Di survei latihan, Q7 (beban kerja) mewakili komponen JD-R yang mana?","options":["Sumber daya kerja","Hasil (outcome)","Engagement","Tuntutan kerja"],"answer":3,"explain":"Q7 adalah tuntutan. Q4 (umpan balik atasan) dan Q6 (kesempatan belajar) adalah sumber daya. Q5 (niat keluar) adalah hasil."},{"id":"hr-06-04","q":"Bagaimana WHO memasukkan burnout di ICD-11?","options":["Sebagai gangguan jiwa berat","Sebagai fenomena pekerjaan akibat stres kerja kronis yang tidak berhasil dikelola, bukan kondisi medis","Sebagai penyakit menular","Burnout tidak tercantum di ICD-11"],"answer":1,"explain":"Tiga dimensinya: kelelahan, sinisme/jarak mental, dan penurunan efikasi profesional. HR memperbaiki kondisi kerja, bukan mendiagnosis."},{"id":"hr-06-05","q":"Psychological safety (Amy Edmondson) adalah...","options":["Keamanan fisik di tempat kerja","Jaminan tidak akan di-PHK","Keyakinan bersama di tim bahwa aman untuk bertanya, mengakui kesalahan, atau berbeda pendapat tanpa dipermalukan","Program konseling karyawan"],"answer":2,"explain":"Tim dengan psychological safety tinggi lebih banyak belajar dari kesalahan. Atasan punya peran terbesar dalam membentuknya."},{"id":"hr-06-06","q":"Karyawan dengan rating 5 tiba-tiba resign. Jenis turnover apa ini?","options":["Regrettable voluntary turnover","Involuntary turnover","Non-regrettable turnover","Bukan turnover"],"answer":0,"explain":"Ini kehilangan yang paling perlu diwaspadai. Di data latihan, 7 dari 25 orang yang keluar di 2026 punya rating 4 atau 5."},{"id":"hr-06-07","q":"Survei mendapat 40 responden: 12 promoter (9–10), 18 passive (7–8), dan 10 detractor (0–6). Berapa eNPS-nya?","options":["+30","+5","−5","+25"],"answer":1,"explain":"% promoter = 30%, % detractor = 25%. eNPS = 30 − 25 = +5. Passive tidak dihitung, tapi tetap masuk penyebut."},{"id":"hr-06-08","q":"Item survei \"Atasan saya adil dan komunikatif\" melanggar prinsip apa?","options":["Bahasa sederhana","Tidak mengarahkan","Satu hal per item (item ini double-barreled)","Item terbalik"],"answer":2,"explain":"Responden bisa menilai atasannya adil tapi tidak komunikatif. Pecah menjadi dua item."},{"id":"hr-06-09","q":"Kenapa survei tanpa tindak lanjut bisa lebih buruk daripada tidak survei sama sekali?","options":["Karena biayanya terbuang","Karena data survei pasti bocor","Karena hasilnya selalu negatif","Karena karyawan belajar suaranya tidak didengar, dan partisipasi survei berikutnya turun"],"answer":3,"explain":"Bagikan hasil, diskusikan di tiap tim, pilih 1–3 tindakan konkret, lalu ukur ulang."},{"id":"hr-06-10","q":"Urutan penyelesaian perselisihan hubungan industrial menurut UU 2/2004 adalah...","options":["Pengadilan, mediasi, bipartit","Bipartit, lalu tripartit (mediasi/konsiliasi/arbitrase), lalu Pengadilan Hubungan Industrial","Tripartit, lalu bipartit, lalu pengadilan","Langsung ke Pengadilan Hubungan Industrial"],"answer":1,"explain":"Bipartit (berunding langsung, maksimal 30 hari kerja) adalah tahap pertama. Sebagian besar masalah sebaiknya selesai di sana."}]}</script>
 </section>
-        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-05 Kompensasi &amp; aturan kerja</span></a><a class="pager__link pager__link--next" href="hr-07-people-analytics.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-07 People analytics: studi kasus</span></a></nav>
-      </div>
-    </main>
-  </div>
+            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-05 Kompensasi &amp; aturan kerja</span></a><a class="pager__link pager__link--next" href="hr-07-people-analytics.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-07 People analytics: studi kasus</span></a></nav>
+          </div>
+        </div>
+      </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__meta">
-        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
-        <p class="site-footer__note">
-          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
-        </p>
-      </div>
-      <nav class="site-footer__links" aria-label="Tautan bawah">
-        <a href="lembar-kerja.html">Lembar kerja</a>
-        <a href="kunci-jawaban.html">Kunci jawaban</a>
-        <a href="ujian.html">Ujian akhir</a>
-        <a href="progres.html">Progres</a>
-      </nav>
+      <footer class="app-footer">
+        <div class="app-footer__meta">
+          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
+          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
+        </div>
+        <nav class="app-footer__links" aria-label="Tautan bawah">
+          <a href="lembar-kerja.html">Lembar kerja</a>
+          <a href="kunci-jawaban.html">Kunci jawaban</a>
+          <a href="ujian.html">Ujian akhir</a>
+          <a href="progres.html">Progres</a>
+        </nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>

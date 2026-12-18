@@ -12,136 +12,211 @@
 </head>
 <body data-page="progres">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <span class="brand__mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span class="brand__name">Belajar Data &amp; HR</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a class="site-nav__link" href="00-mulai-di-sini.html">Materi</a>
-        <a class="site-nav__link" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="site-nav__link" href="ujian.html">Ujian</a>
-        <a class="site-nav__link is-active" href="progres.html" aria-current="page">Progres</a>
-        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
-        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <div class="app-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+      <div class="sidebar__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand__name">Belajar Data &amp; HR</span>
+        </a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
-    </div>
-  </header>
 
-  <main id="main-content" class="page-main" tabindex="-1">
-    <div class="container page-container">
-      <header class="page-header">
-        <p class="eyebrow">PROGRES BELAJAR</p>
-        <h1 class="page-title">Progres belajarmu</h1>
-        <p class="page-lead">
-          Progres disimpan di browser perangkat ini. Untuk pindah ke perangkat lain, pakai Kunci Progres di bawah.
-        </p>
+      <nav class="app-nav" aria-label="Navigasi utama">
+        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
+        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
+        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
+        <a class="app-nav__link is-active" data-nav="progres" href="progres.html" aria-current="page">Progres</a>
+        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
+      </nav>
+
+      <div class="sidebar__search">
+        <label class="sr-only" for="module-filter">Cari modul</label>
+        <div class="search-field">
+          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="module-filter"
+            class="search-field__input"
+            placeholder="Cari modul"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Cari modul"
+          >
+          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
+      </div>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">Progres</span></nav>
+        </div>
+
+        <div class="topbar__right">
+          <a class="topbar__action" href="#sync-title">Kunci Progres</a>
+        </div>
       </header>
 
-      <section class="page-section" aria-label="Angka ringkasan progres">
-        <div id="progress-summary">
-          <p class="muted-note">Memuat ringkasan progres…</p>
-        </div>
-      </section>
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="workspace-content progress-page">
+          <header class="page-head">
+            <h1 class="page-head__title">Progres belajarmu</h1>
+            <p class="page-head__lead">
+              Progres disimpan di browser perangkat ini. Untuk pindah ke perangkat lain, pakai Kunci Progres.
+            </p>
+          </header>
 
-      <section class="page-section" aria-labelledby="progress-table-title">
-        <div class="section-head section-head--compact">
-          <h2 class="section-subtitle" id="progress-table-title">Daftar modul</h2>
-        </div>
-        <div id="progress-list">
-          <p class="muted-note">Memuat daftar modul…</p>
-        </div>
-      </section>
+          <section class="page-section" aria-label="Angka ringkasan progres">
+            <div id="progress-summary">
+              <p class="muted-note">Memuat ringkasan progres…</p>
+            </div>
+          </section>
 
-      <section class="page-section" aria-labelledby="sync-title">
-        <div class="surface-card sync-card">
-          <div class="sync-card__head">
-            <p class="eyebrow">KUNCI PROGRES</p>
-            <h2 class="section-title" id="sync-title">Pindahkan progres tanpa akun</h2>
-            <ol class="sync-steps">
-              <li>Di perangkat lama, salin kode di bawah.</li>
-              <li>Buka website ini di perangkat baru, masuk ke halaman Progres.</li>
-              <li>Tempel kodenya, lalu pilih Gabungkan.</li>
-            </ol>
-          </div>
+          <div class="progress-layout">
+            <section class="progress-layout__main" aria-labelledby="progress-table-title">
+              <h2 class="section-subtitle" id="progress-table-title">Daftar modul</h2>
+              <div id="progress-list">
+                <p class="muted-note">Memuat daftar modul…</p>
+              </div>
+            </section>
 
-          <div class="sync-box">
-            <p class="sync-box__label">Kode perangkat ini</p>
-            <div class="sync-box__row">
-              <output id="sync-code" class="sync-code" aria-label="Kunci Progres saat ini">Memuat…</output>
-              <button type="button" id="sync-copy" class="btn btn--ghost">Salin kode</button>
+            <div class="progress-layout__side">
+              <section class="surface-card sync-card" aria-labelledby="sync-title">
+                <div class="sync-card__head">
+                  <h2 class="section-subtitle" id="sync-title">Kunci Progres · pindah tanpa akun</h2>
+                  <ol class="sync-steps">
+                    <li>Di perangkat lama, salin kode di bawah.</li>
+                    <li>Buka website ini di perangkat baru, masuk ke halaman Progres.</li>
+                    <li>Tempel kodenya, lalu pilih Gabungkan.</li>
+                  </ol>
+                </div>
+
+                <div class="sync-box">
+                  <p class="sync-box__label">Kode perangkat ini</p>
+                  <div class="sync-box__row">
+                    <output id="sync-code" class="sync-code" aria-label="Kunci Progres saat ini">Memuat…</output>
+                    <button type="button" id="sync-copy" class="btn btn--ghost btn--sm">Salin kode</button>
+                  </div>
+                </div>
+
+                <div class="sync-form">
+                  <label class="field-label" for="sync-input">Punya kode dari perangkat lain?</label>
+                  <input
+                    id="sync-input"
+                    class="sync-input"
+                    type="text"
+                    placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"
+                    autocomplete="off"
+                    spellcheck="false"
+                    autocapitalize="characters"
+                    aria-describedby="sync-hint"
+                  >
+                  <div class="sync-form__actions">
+                    <button type="button" id="sync-merge" class="btn btn--primary">Gabungkan</button>
+                    <button type="button" id="sync-replace" class="btn btn--ghost">Timpa</button>
+                  </div>
+                  <p class="sync-hint" id="sync-hint">
+                    Gabungkan = ambil progres terbaik dari kedua perangkat (disarankan).
+                    Timpa = ganti progres di perangkat ini dengan isi kode.
+                  </p>
+                  <p id="sync-msg" class="sync-msg" role="status" aria-live="polite"></p>
+                </div>
+              </section>
+
+              <section class="danger-zone" aria-label="Pengaturan ulang progres">
+                <div class="danger-zone__text">
+                  <h2 class="danger-zone__title">Mulai ulang di perangkat ini</h2>
+                  <p class="danger-zone__desc">
+                    Menghapus semua tanda selesai dan skor kuis yang tersimpan di browser ini.
+                  </p>
+                </div>
+                <button type="button" id="progress-reset" class="btn btn--danger btn--sm">Hapus progres di perangkat ini</button>
+                <p id="reset-msg" class="sync-msg" role="status" aria-live="polite"></p>
+              </section>
             </div>
           </div>
-
-          <div class="sync-form">
-            <label class="field-label" for="sync-input">Punya kode dari perangkat lain?</label>
-            <input
-              id="sync-input"
-              class="sync-input"
-              type="text"
-              placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"
-              autocomplete="off"
-              spellcheck="false"
-              autocapitalize="characters"
-              aria-describedby="sync-hint"
-            >
-            <div class="sync-form__actions">
-              <button type="button" id="sync-merge" class="btn btn--primary">Gabungkan</button>
-              <button type="button" id="sync-replace" class="btn btn--ghost">Timpa</button>
-            </div>
-            <p class="sync-hint" id="sync-hint">
-              Gabungkan = ambil progres terbaik dari kedua perangkat (disarankan).
-              Timpa = ganti progres di perangkat ini dengan isi kode.
-            </p>
-            <p id="sync-msg" class="sync-msg" role="status" aria-live="polite"></p>
-          </div>
         </div>
-      </section>
+      </main>
 
-      <section class="page-section" aria-label="Pengaturan ulang progres">
-        <div class="danger-zone">
-          <div class="danger-zone__text">
-            <h2 class="danger-zone__title">Mulai ulang di perangkat ini</h2>
-            <p class="danger-zone__desc">
-              Menghapus semua tanda selesai dan skor kuis yang tersimpan di browser ini.
-            </p>
-          </div>
-          <button type="button" id="progress-reset" class="btn btn--danger">Hapus progres di perangkat ini</button>
-          <p id="reset-msg" class="sync-msg" role="status" aria-live="polite"></p>
+      <footer class="app-footer">
+        <div class="app-footer__meta">
+          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
+          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
         </div>
-      </section>
+        <nav class="app-footer__links" aria-label="Tautan bawah">
+          <a href="lembar-kerja.html">Lembar kerja</a>
+          <a href="kunci-jawaban.html">Kunci jawaban</a>
+          <a href="ujian.html">Ujian akhir</a>
+          <a href="progres.html">Progres</a>
+        </nav>
+      </footer>
     </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__meta">
-        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
-        <p class="site-footer__note">
-          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
-        </p>
-      </div>
-      <nav class="site-footer__links" aria-label="Tautan bawah">
-        <a href="lembar-kerja.html">Lembar kerja</a>
-        <a href="kunci-jawaban.html">Kunci jawaban</a>
-        <a href="ujian.html">Ujian akhir</a>
-        <a href="progres.html">Progres</a>
-      </nav>
-    </div>
-  </footer>
+  </div>
 
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>

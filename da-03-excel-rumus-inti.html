@@ -8,73 +8,64 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080b">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="da-03-excel-rumus-inti">
+<body data-page="da-03-excel-rumus-inti" data-track="da" data-minutes="75">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
-
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <span class="brand__mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span class="brand__name">Belajar Data &amp; HR</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
-        <a class="site-nav__link" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="site-nav__link" href="ujian.html">Ujian</a>
-        <a class="site-nav__link" href="progres.html">Progres</a>
-        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
-        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="lesson-toolbar">
-    <div class="container lesson-toolbar__inner">
-      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>Daftar materi</span>
-      </button>
-      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
-    </div>
-  </div>
-
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
 
-  <div class="container lesson-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
-      <div class="sidebar__drawer-head">
-        <span class="sidebar__drawer-title">Daftar materi</span>
-        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+  <div class="app-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+      <div class="sidebar__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand__name">Belajar Data &amp; HR</span>
+        </a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
-      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+      <nav class="app-nav" aria-label="Navigasi utama">
+        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
+        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
+        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
+        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
+        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
+      </nav>
+
+      <div class="sidebar__search">
+        <label class="sr-only" for="module-filter">Cari modul</label>
+        <div class="search-field">
+          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="module-filter"
+            class="search-field__input"
+            placeholder="Cari modul"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Cari modul"
+          >
+          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
 
       <div class="sidebar__scroll">
         <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group">Mulai</p>
+  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
   </ul>
-  <p class="side-nav__group">Data Analyst</p>
+  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
     <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
@@ -86,7 +77,7 @@
     <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
     <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
   </ul>
-  <p class="side-nav__group">HR</p>
+  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
     <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
@@ -97,34 +88,84 @@
     <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
     <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
   </ul>
-  <p class="side-nav__group">Referensi</p>
+  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
   </ul>
 </nav>
+        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
       </div>
 
       <div class="sidebar__foot">
+        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
         <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Unduh file latihan</span>
         </a>
-        <a class="sidebar__download" href="lembar-kerja.html">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="1.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M2.25 6.5H13.75M2.25 10H13.75M6.5 2.75V13.25" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <span>Semua lembar kerja</span>
-        </a>
       </div>
     </aside>
 
-    <main id="main-content" class="lesson-main" tabindex="-1">
-      <div class="lesson-content">
-        <p class="article-meta"><span class="article-meta__code">DA-03</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
-        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur Data Analyst</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">DA-03 Rumus inti</span></nav>
+        </div>
+
+        <div class="topbar__right">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+        </div>
+
+        <div class="read-progress" aria-hidden="true">
+          <div class="read-progress__bar" id="read-progress-bar"></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-main lesson-main" tabindex="-1">
+        <div class="lesson-grid">
+          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
+            <div class="lesson-rail__sticky">
+              <div class="toc-shell" id="toc-shell">
+                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
+                  <span class="toc-toggle__label">Di halaman ini</span>
+                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="toc-shell__body" id="toc-body">
+                  <nav class="toc" aria-labelledby="toc-title">
+  <p class="toc__title" id="toc-title">Di halaman ini</p>
+  <ol class="toc__list">
+    <li><a class="toc__link" href="#anatomi-rumus">Anatomi rumus</a></li>
+    <li><a class="toc__link" href="#fungsi-agregat-dasar">Fungsi agregat dasar</a></li>
+    <li><a class="toc__link" href="#fungsi-dengan-syarat-keluarga-ifs">Fungsi dengan syarat: keluarga IFS</a></li>
+    <li><a class="toc__link" href="#membuat-tabel-ringkasan-dengan-referensi-campuran">Membuat tabel ringkasan dengan referensi campuran</a></li>
+    <li><a class="toc__link" href="#logika-if-ifs-and-or">Logika: IF, IFS, AND, OR</a></li>
+    <li><a class="toc__link" href="#kolom-bantu-helper-column">Kolom bantu (helper column)</a></li>
+    <li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li>
+    <li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li>
+    <li><a class="toc__link" href="#ringkasan">Ringkasan</a></li>
+    <li><a class="toc__link" href="#latihan-da-03">Latihan DA-03</a></li>
+    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
+  </ol>
+</nav>
+                </div>
+              </div>
+              <div class="rail-meta">
+                <p class="article-meta"><span class="article-meta__code">DA-03</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lesson-article-col">
+            <aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel DA-03</p>
     <p class="wb-callout__desc">21 contoh rumus siap pakai + 18 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -134,8 +175,9 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-        <article class="prose">
-          <h1>DA-03 · Rumus Inti</h1>
+
+            <article class="prose">
+              <h1>DA-03 · Rumus Inti</h1>
 <p><strong>Tujuan modul:</strong> menguasai rumus yang dipakai di hampir setiap analisis: menghitung, menjumlah, merata-rata dengan syarat, dan membuat logika IF. Kalau kamu hanya sempat menguasai satu modul Excel, pilih modul ini.</p>
 <p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (salinan file latihan dari DA-02). Buat sheet baru bernama <strong>Jawaban</strong> untuk mengetik rumus-rumus soal.</p>
 <p><strong>Waktu:</strong> sekitar 2–3 jam kalau sambil praktik. Jangan buru-buru. Lebih baik satu rumus benar-benar paham daripada sepuluh rumus hasil salin.</p>
@@ -153,21 +195,25 @@
 <blockquote>
 <p>Semua angka contoh di modul ini dihitung langsung dari data latihan, jadi kamu bisa mencocokkan hasilmu. Angka jawaban <strong>latihan</strong> sengaja tidak ditulis di sini; cek di kunci jawaban atau di lembar kerja Excel.</p>
 </blockquote>
-<h2>1. Anatomi rumus</h2>
-<pre><code>=COUNTIFS(Karyawan!F:F, &quot;Sales&quot;, Karyawan!K:K, &quot;Aktif&quot;)
- │        │               │       │               │
- │        │               │       └─ pasangan kedua: range + kriteria
- │        │               └─ kriteria pertama
- │        └─ range pertama (sheet Karyawan, kolom F)
- └─ nama fungsi
-</code></pre>
+<h2 id="anatomi-rumus">1. Anatomi rumus<a class="heading-anchor" href="#anatomi-rumus" aria-label="Tautan ke bagian 1. Anatomi rumus">#</a></h2>
+<figure class="diagram" aria-label="Anatomi rumus COUNTIFS">
+<p class="formula__line"><code>=<span data-n="1">COUNTIFS</span>(<span data-n="2">Karyawan!F:F</span>, <span data-n="3">"Sales"</span>, <span data-n="4">Karyawan!K:K, "Aktif"</span>)</code></p>
+<ol class="formula__legend">
+<li data-n="1"><span><b>Nama fungsi</b>COUNTIFS menghitung baris yang memenuhi semua syarat.</span></li>
+<li data-n="2"><span><b>Range pertama</b>sheet Karyawan, kolom F (Departemen).</span></li>
+<li data-n="3"><span><b>Kriteria pertama</b>isi kolom F harus "Sales".</span></li>
+<li data-n="4"><span><b>Pasangan kedua</b>range + kriteria: kolom K (Status) harus "Aktif".</span></li>
+</ol>
+<figcaption>Syarat selalu datang berpasangan: range dulu, lalu kriterianya. Mau tiga syarat? Tambah satu pasangan lagi.</figcaption>
+</figure>
+
 <ul>
 <li>Rumus selalu diawali <code>=</code>.</li>
 <li>Argumen dipisah <strong>koma</strong> di laptopmu (setting en-US). Di komputer dengan setting Indonesia, pemisahnya <strong>titik koma</strong> <code>;</code>. Kalau rumus dari internet ditolak, cek dulu pemisahnya.</li>
 <li>Teks ditulis di dalam <strong>tanda kutip lurus</strong> <code>&quot;Sales&quot;</code>. Angka dan alamat sel tidak pakai kutip.</li>
 <li><code>Karyawan!F:F</code> artinya seluruh kolom F di sheet Karyawan. Header (teks) otomatis tidak ikut dihitung oleh fungsi angka.</li>
 </ul>
-<h3>Langkah demi langkah: mengetik rumus pertamamu</h3>
+<h3 id="langkah-demi-langkah-mengetik-rumus-pertamamu">Langkah demi langkah: mengetik rumus pertamamu<a class="heading-anchor" href="#langkah-demi-langkah-mengetik-rumus-pertamamu" aria-label="Tautan ke bagian Langkah demi langkah: mengetik rumus pertamamu">#</a></h3>
 <p>Kita hitung jumlah karyawan level <strong>Manager</strong> yang masih aktif.</p>
 <ol>
 <li>Di sheet <strong>Jawaban</strong>, klik sel <code>B2</code>.</li>
@@ -185,7 +231,7 @@
 <li><strong>Formulas &gt; Evaluate Formula</strong>: Excel menghitung rumusmu selangkah demi selangkah. Sangat membantu untuk rumus panjang.</li>
 </ul>
 <p>Trik tambahan: di formula bar, blok sebagian rumus lalu tekan <strong>F9</strong>. Excel menampilkan hasil bagian itu saja. Tekan <strong>Esc</strong> sesudahnya. Kalau kamu menekan Enter, bagian itu akan diganti angka permanen.</p>
-<h2>2. Fungsi agregat dasar</h2>
+<h2 id="fungsi-agregat-dasar">2. Fungsi agregat dasar<a class="heading-anchor" href="#fungsi-agregat-dasar" aria-label="Tautan ke bagian 2. Fungsi agregat dasar">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -251,7 +297,7 @@
 <li><code>COUNTA</code> menghitung semua yang tidak kosong, termasuk teks.</li>
 <li><code>COUNTBLANK</code> menghitung yang kosong. Di kolom Tanggal_Keluar, sel kosong berarti orangnya masih bekerja.</li>
 </ul>
-<h3>Mean atau median? Ini pertanyaan analis, bukan pertanyaan Excel</h3>
+<h3 id="mean-atau-median-ini-pertanyaan-analis-bukan-pertanyaan-exce">Mean atau median? Ini pertanyaan analis, bukan pertanyaan Excel<a class="heading-anchor" href="#mean-atau-median-ini-pertanyaan-analis-bukan-pertanyaan-exce" aria-label="Tautan ke bagian Mean atau median? Ini pertanyaan analis, bukan pertanyaan Excel">#</a></h3>
 <p>Gaji hampir selalu <strong>menceng ke kanan</strong> (<em>positively skewed</em>): banyak orang bergaji sedang, sedikit orang bergaji sangat tinggi. Di data latihan, rata-rata gaji semua karyawan <strong>10,335,000</strong>, sedangkan mediannya <strong>8,525,000</strong>. Selisihnya hampir 2 juta.</p>
 <p>Kenapa bisa begitu? Gaji tertinggi 42,750,000 dan beberapa manajer bergaji di atas 25 juta &quot;menarik&quot; rata-rata ke atas. Median tidak terpengaruh, karena hanya melihat orang di urutan tengah. Jadi kalau ada yang bertanya &quot;gaji karyawan di sini umumnya berapa?&quot;, median lebih jujur.</p>
 <p>Ini persis konsep <em>skewness</em> di statistik kuliahmu. Aturan praktis di laporan:</p>
@@ -259,7 +305,7 @@
 <li>Data simetris (misalnya skor engagement 1–5): mean aman dipakai.</li>
 <li>Data menceng (gaji, lama proses rekrutmen, jumlah absen): tampilkan <strong>median</strong>, atau sebutkan keduanya.</li>
 </ul>
-<h2>3. Fungsi dengan syarat: keluarga IFS</h2>
+<h2 id="fungsi-dengan-syarat-keluarga-ifs">3. Fungsi dengan syarat: keluarga IFS<a class="heading-anchor" href="#fungsi-dengan-syarat-keluarga-ifs" aria-label="Tautan ke bagian 3. Fungsi dengan syarat: keluarga IFS">#</a></h2>
 <p>Ini fungsi paling sering dipakai di analisis HR. Polanya selalu sama: <strong>hitung/jumlah/rata-rata, tapi hanya untuk baris yang memenuhi syarat.</strong></p>
 <div class="table-wrap"><table>
 <thead>
@@ -290,7 +336,7 @@
 </tr>
 </tbody></table></div>
 <p><strong>Saran:</strong> biasakan memakai versi <strong>-IFS</strong> (dengan S) walau syaratnya cuma satu. Urutan argumennya konsisten (range hasil di depan), jadi lebih jarang salah.</p>
-<h3>Cara Excel membaca COUNTIFS</h3>
+<h3 id="cara-excel-membaca-countifs">Cara Excel membaca COUNTIFS<a class="heading-anchor" href="#cara-excel-membaca-countifs" aria-label="Tautan ke bagian Cara Excel membaca COUNTIFS">#</a></h3>
 <p>Bayangkan Excel memeriksa data <strong>baris demi baris</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -329,7 +375,7 @@
 </tr>
 </tbody></table></div>
 <p>Sebuah baris hanya dihitung kalau <strong>semua</strong> syaratnya terpenuhi (DAN). Karena itu semua range di COUNTIFS harus <strong>sama panjang</strong>: <code>G2:G301</code> berpasangan dengan <code>K2:K301</code>, bukan <code>K2:K300</code>. Kalau panjangnya beda, hasilnya <code>#VALUE!</code>.</p>
-<h3>Cara menulis kriteria</h3>
+<h3 id="cara-menulis-kriteria">Cara menulis kriteria<a class="heading-anchor" href="#cara-menulis-kriteria" aria-label="Tautan ke bagian Cara menulis kriteria">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -385,7 +431,7 @@
 =COUNTIFS(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!M:M,&quot;&gt;=8000000&quot;)   → lebih banyak
 </code></pre>
 <p>Selisihnya adalah orang yang gajinya <strong>tepat</strong> 8,000,000. Saat membuat kategori, selalu putuskan dengan sadar: batasnya ikut ke kelompok atas atau bawah?</p>
-<h3>Contoh lengkap (dengan hasil)</h3>
+<h3 id="contoh-lengkap-dengan-hasil">Contoh lengkap (dengan hasil)<a class="heading-anchor" href="#contoh-lengkap-dengan-hasil" aria-label="Tautan ke bagian Contoh lengkap (dengan hasil)">#</a></h3>
 <pre><code>Jumlah Supervisor yang masih aktif
 =COUNTIFS(Karyawan!G:G,&quot;Supervisor&quot;,Karyawan!K:K,&quot;Aktif&quot;)          → 35
 
@@ -403,13 +449,13 @@ Rata-rata skor engagement Manager aktif
 </code></pre>
 <p>Perhatikan pola SUMIFS/AVERAGEIFS/MAXIFS: <strong>kolom yang dihitung selalu di depan</strong>, baru pasangan syarat.</p>
 <p><strong>Cek kewajaran.</strong> 297,400,000 dibagi 10 Manager = 29,740,000 per orang. Masuk akal untuk level Manager. Biasakan melakukan cek kecil seperti ini setiap kali dapat angka. Analis yang baik tidak langsung percaya pada hasil rumusnya sendiri.</p>
-<h3>COUNTIF vs COUNTIFS, SUMIF vs SUMIFS</h3>
+<h3 id="countif-vs-countifs-sumif-vs-sumifs">COUNTIF vs COUNTIFS, SUMIF vs SUMIFS<a class="heading-anchor" href="#countif-vs-countifs-sumif-vs-sumifs" aria-label="Tautan ke bagian COUNTIF vs COUNTIFS, SUMIF vs SUMIFS">#</a></h3>
 <p>Versi lama (tanpa S) masih banyak ditemui di file kantor:</p>
 <pre><code>=SUMIF(Karyawan!G:G,&quot;Manager&quot;,Karyawan!M:M)        ← range syarat dulu, range dijumlah TERAKHIR
 =SUMIFS(Karyawan!M:M,Karyawan!G:G,&quot;Manager&quot;)       ← range dijumlah PERTAMA
 </code></pre>
 <p>Hasil keduanya sama. Yang membingungkan hanya urutannya. Itulah kenapa disarankan selalu memakai versi -IFS.</p>
-<h2>4. Membuat tabel ringkasan dengan referensi campuran</h2>
+<h2 id="membuat-tabel-ringkasan-dengan-referensi-campuran">4. Membuat tabel ringkasan dengan referensi campuran<a class="heading-anchor" href="#membuat-tabel-ringkasan-dengan-referensi-campuran" aria-label="Tautan ke bagian 4. Membuat tabel ringkasan dengan referensi campuran">#</a></h2>
 <p>Daripada menulis rumus satu per satu untuk tiap kelompok, buat tabel kecil dan satu rumus yang disalin.</p>
 <p><strong>Langkah demi langkah</strong> (contoh per level):</p>
 <ol>
@@ -426,24 +472,24 @@ Rata-rata skor engagement Manager aktif
 <thead>
 <tr>
 <th>Level</th>
-<th>Headcount aktif</th>
-<th>Rata-rata gaji aktif</th>
+<th class="num">Headcount aktif</th>
+<th class="num">Rata-rata gaji aktif</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Staff</td>
-<td>134</td>
-<td>8,082,463</td>
+<td class="num">134</td>
+<td class="num">8,082,463</td>
 </tr>
 <tr>
 <td>Supervisor</td>
-<td>35</td>
-<td>14,700,000</td>
+<td class="num">35</td>
+<td class="num">14,700,000</td>
 </tr>
 <tr>
 <td>Manager</td>
-<td>10</td>
-<td>29,740,000</td>
+<td class="num">10</td>
+<td class="num">29,740,000</td>
 </tr>
 </tbody></table></div>
 <p><strong>Kenapa ada tanda <code>$</code> di mana-mana?</strong></p>
@@ -453,15 +499,15 @@ Rata-rata skor engagement Manager aktif
 </ul>
 <p><strong>Cek total.</strong> 134 + 35 + 10 = 179, sama dengan jumlah karyawan aktif. Kalau totalnya tidak cocok, ada yang salah: mungkin salah ketik level, ada spasi tersembunyi, atau ada kelompok yang terlewat.</p>
 <p><strong>Tips:</strong> daftar kelompok unik bisa dibuat otomatis dengan <code>=UNIQUE(Karyawan!G2:G301)</code> (dibahas di DA-04).</p>
-<h2>5. Logika: IF, IFS, AND, OR</h2>
-<h3>IF</h3>
+<h2 id="logika-if-ifs-and-or">5. Logika: IF, IFS, AND, OR<a class="heading-anchor" href="#logika-if-ifs-and-or" aria-label="Tautan ke bagian 5. Logika: IF, IFS, AND, OR">#</a></h2>
+<h3 id="if">IF<a class="heading-anchor" href="#if" aria-label="Tautan ke bagian IF">#</a></h3>
 <pre><code>=IF(syarat, nilai_kalau_benar, nilai_kalau_salah)
 
 =IF(N2&gt;=4,&quot;Kinerja tinggi&quot;,&quot;Lainnya&quot;)
 </code></pre>
 <p>Baca dalam bahasa sehari-hari: &quot;<strong>Kalau</strong> rating di N2 minimal 4, <strong>tulis</strong> Kinerja tinggi, <strong>kalau tidak</strong>, tulis Lainnya.&quot;</p>
 <p>Syarat bisa memakai semua operator perbandingan: <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. Teks dalam syarat juga pakai kutip: <code>=IF(K2=&quot;Aktif&quot;,&quot;Masih bekerja&quot;,&quot;Sudah keluar&quot;)</code>.</p>
-<h3>IF bertingkat dan IFS</h3>
+<h3 id="if-bertingkat-dan-ifs">IF bertingkat dan IFS<a class="heading-anchor" href="#if-bertingkat-dan-ifs" aria-label="Tautan ke bagian IF bertingkat dan IFS">#</a></h3>
 <p>Untuk lebih dari dua kategori, misalnya kategori gaji:</p>
 <pre><code>=IF(M2&gt;=15000000,&quot;Tinggi&quot;,IF(M2&gt;=8000000,&quot;Menengah&quot;,&quot;Standar&quot;))
 </code></pre>
@@ -471,26 +517,26 @@ Rata-rata skor engagement Manager aktif
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Gaji</th>
+<th class="num">Gaji</th>
 <th>Syarat ≥15 jt?</th>
 <th>Syarat ≥8 jt?</th>
 <th>Hasil</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>20,000,000</td>
+<td class="num">20,000,000</td>
 <td>ya, berhenti</td>
 <td>(tidak dicek)</td>
 <td>Tinggi</td>
 </tr>
 <tr>
-<td>8,000,000</td>
+<td class="num">8,000,000</td>
 <td>tidak</td>
 <td>ya, berhenti</td>
 <td>Menengah</td>
 </tr>
 <tr>
-<td>7,800,000</td>
+<td class="num">7,800,000</td>
 <td>tidak</td>
 <td>tidak</td>
 <td>Standar</td>
@@ -501,7 +547,7 @@ Rata-rata skor engagement Manager aktif
 </code></pre>
 <p><code>TRUE</code> di akhir berarti &quot;selain itu semua&quot;.</p>
 <p><strong>Hitung tanda kurungnya.</strong> IF bertingkat sering error karena kurung tutup kurang. Setiap <code>IF(</code> butuh satu <code>)</code>. Excel memberi warna berbeda pada tiap pasangan kurung saat kamu mengetik; perhatikan warnanya.</p>
-<h3>AND dan OR</h3>
+<h3 id="and-dan-or">AND dan OR<a class="heading-anchor" href="#and-dan-or" aria-label="Tautan ke bagian AND dan OR">#</a></h3>
 <p><code>AND(...)</code> bernilai TRUE kalau <strong>semua</strong> syaratnya benar. <code>OR(...)</code> bernilai TRUE kalau <strong>minimal satu</strong> benar.</p>
 <pre><code>Karyawan berisiko: engagement rendah DAN rating tinggi (orang bagus yang mulai tidak betah)
 =IF(AND(O2&lt;3,N2&gt;=4),&quot;Perlu perhatian&quot;,&quot;&quot;)
@@ -534,14 +580,14 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <td>FALSE</td>
 </tr>
 </tbody></table></div>
-<h3>IFERROR</h3>
+<h3 id="iferror">IFERROR<a class="heading-anchor" href="#iferror" aria-label="Tautan ke bagian IFERROR">#</a></h3>
 <p>Menangkap error dan menggantinya dengan sesuatu yang lebih bersih:</p>
 <pre><code>=IFERROR(SUMIFS(...)/COUNTIFS(...),0)
 =IFERROR(AVERAGEIFS(Karyawan!M:M,Karyawan!F:F,&quot;Legal&quot;),&quot;Tidak ada data&quot;)
 </code></pre>
 <p>Contoh kedua: tidak ada departemen Legal di data, jadi AVERAGEIFS menghasilkan <code>#DIV/0!</code> (rata-rata dari nol orang). IFERROR menggantinya dengan teks.</p>
 <p>Hati-hati: IFERROR menyembunyikan <strong>semua</strong> error, termasuk error yang seharusnya kamu ketahui, misalnya salah ketik nama sheet. Pakai hanya kalau kamu sudah paham kenapa error-nya muncul.</p>
-<h2>6. Kolom bantu (helper column)</h2>
+<h2 id="kolom-bantu-helper-column">6. Kolom bantu (helper column)<a class="heading-anchor" href="#kolom-bantu-helper-column" aria-label="Tautan ke bagian 6. Kolom bantu (helper column)">#</a></h2>
 <p>Analis berpengalaman sering menambah kolom baru di samping data untuk menyimpan hasil perhitungan per baris: usia, masa kerja, kategori gaji, flag &quot;keluar di 2026&quot;, dan sebagainya. Lalu kolom itu dipakai di COUNTIFS/PivotTable.</p>
 <p>Ini <strong>bukan</strong> cara amatir. Justru lebih mudah dicek daripada satu rumus raksasa. Beri nama header yang jelas dan, kalau perlu, warnai header kolom bantu supaya terlihat bedanya dengan data asli.</p>
 <p><strong>Langkah membuat kolom bantu Kategori_Gaji:</strong></p>
@@ -556,7 +602,7 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <blockquote>
 <p>Kunci jawaban memakai <strong>kolom R</strong> sebagai contoh kolom bantu. Kalau kolom R di file-mu sudah terpakai (misalnya untuk Gaji_Baru dari latihan DA-02), pakai kolom kosong berikutnya dan sesuaikan rumusnya.</p>
 </blockquote>
-<h2>7. Kesalahan umum dan cara memperbaikinya</h2>
+<h2 id="kesalahan-umum-dan-cara-memperbaikinya">7. Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian 7. Kesalahan umum dan cara memperbaikinya">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -606,7 +652,7 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <td>Urutkan dari batas tertinggi</td>
 </tr>
 </tbody></table></div>
-<h2>8. Cek pemahaman</h2>
+<h2 id="cek-pemahaman">8. Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian 8. Cek pemahaman">#</a></h2>
 <p>Jawab dulu di kepala, baru buka jawabannya.</p>
 <details>
 <summary><strong>1. Rata-rata gaji 10,3 juta, median 8,5 juta. Apa artinya?</strong></summary>
@@ -632,7 +678,7 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <p>Totalnya 178, padahal karyawan aktif 179. Ada satu orang yang tidak masuk kelompok mana pun. Cek ejaan level di tabelmu (misalnya &quot;Manajer&quot; vs &quot;Manager&quot;), atau spasi tersembunyi di sel kriteria.</p>
 </details>
 
-<h2>9. Ringkasan</h2>
+<h2 id="ringkasan">9. Ringkasan<a class="heading-anchor" href="#ringkasan" aria-label="Tautan ke bagian 9. Ringkasan">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -683,7 +729,7 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <li><strong>Cek total</strong>: apakah jumlah semua kelompok sama dengan totalnya?</li>
 <li><strong>Cek manual</strong>: hitung 2–3 baris sendiri dan bandingkan dengan hasil rumus.</li>
 </ol>
-<h2>10. Latihan DA-03</h2>
+<h2 id="latihan-da-03">10. Latihan DA-03<a class="heading-anchor" href="#latihan-da-03" aria-label="Tautan ke bagian 10. Latihan DA-03">#</a></h2>
 <p>Kerjakan di sheet <strong>Jawaban</strong>. Tulis nomor soal di kolom A, rumus di kolom B. Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-03.</p>
 <blockquote>
 <p>Mau versi yang langsung dicek otomatis? Unduh <strong>Lembar kerja Excel DA-03</strong> dari kotak di atas halaman ini. Soalnya mirip, dan setiap jawaban langsung diberi tanda ✓ atau ✗.</p>
@@ -703,40 +749,38 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <p><strong>3.13 (berpikir)</strong> Dari tabel 3.12, departemen mana yang rata-rata engagement-nya paling rendah? Apakah itu sudah cukup untuk menyimpulkan &quot;karyawan Sales paling tidak engaged&quot;? Tulis 2 alasan kenapa <em>belum tentu</em>. (Petunjuk: data ini hanya karyawan yang <em>masih</em> bertahan. Ke mana karyawan Sales yang engagement-nya rendah?)</p>
 <p>Lanjut ke <strong><a href="da-04-excel-lookup-tanggal-teks.html">DA-04 · Lookup, Tanggal, dan Teks</a></strong>.</p>
 
-        </article>
+            </article>
 
-        <div class="lesson-done">
-          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-        </div>
+            <div class="lesson-done">
+              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+            </div>
 
-        <section class="quiz" id="kuis" data-quiz-id="da-03" data-mode="practice" aria-labelledby="kuis-title">
+            <section class="quiz" id="kuis" data-quiz-id="da-03" data-mode="practice" aria-labelledby="kuis-title">
   <p class="eyebrow">Kuis DA-03</p>
   <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
   <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
   <script type="application/json" class="quiz__data">{"id":"da-03","title":"Rumus inti","questions":[{"id":"da-03-01","q":"Rumus mana yang menghitung jumlah karyawan AKTIF di departemen Sales?","options":["`=COUNTIF(Karyawan!F:F,\"Sales\")`","`=SUMIFS(Karyawan!F:F,\"Sales\",Karyawan!K:K,\"Aktif\")`","`=COUNTIFS(Karyawan!F:F,\"Sales\",Karyawan!K:K,\"Aktif\")`","`=COUNTA(Karyawan!F:F)`"],"answer":2,"explain":"COUNTIFS menghitung baris yang memenuhi semua syarat sekaligus: departemen Sales dan status Aktif."},{"id":"da-03-02","q":"Kamu ingin menghitung baris dengan nilai lebih besar atau sama dengan isi sel T1. Kriteria mana yang benar?","options":["`\">=T1\"`","`\">=\"&T1`","`>=T1`","`\"T1>=\"`"],"answer":1,"explain":"Operator ditulis dalam tanda kutip lalu disambung dengan `&` ke sel. `\">=T1\"` justru mencari teks \"T1\"."},{"id":"da-03-03","q":"Data gaji perusahaan biasanya menceng ke kanan (beberapa manajer bergaji sangat tinggi). Ukuran apa yang lebih menggambarkan gaji \"orang kebanyakan\"?","options":["Median","Rata-rata (mean)","Nilai maksimum","Jumlah total"],"answer":0,"explain":"Median adalah nilai tengah dan tidak mudah tertarik oleh nilai ekstrem. Di data menceng, laporkan median, atau median dan mean sekaligus."},{"id":"da-03-04","q":"Apa masalah rumus `=IF(M2>=8000000,\"Menengah\",IF(M2>=15000000,\"Tinggi\",\"Standar\"))`?","options":["Tidak ada masalah","Rumus IF tidak boleh bertingkat","Angka harus ditulis dengan titik ribuan","Gaji 20 juta akan masuk kategori \"Menengah\" karena syarat ≥ 8 juta dicek lebih dulu"],"answer":3,"explain":"IF bertingkat dicek berurutan. Syarat yang lebih ketat (≥ 15 juta) harus diletakkan lebih dulu."},{"id":"da-03-05","q":"Fungsi apa yang menghitung RATA-RATA dengan lebih dari satu syarat?","options":["`AVERAGEIFS`","`AVERAGE`","`SUMIF`","`COUNTIFS`"],"answer":0,"explain":"`AVERAGEIFS(range_dirata, range1, kriteria1, range2, kriteria2, …)` merata-rata hanya baris yang memenuhi semua syarat."},{"id":"da-03-06","q":"Dalam `SUMIFS`, argumen PERTAMA adalah...","options":["Kriteria pertama","Range yang ingin dijumlahkan","Range syarat pertama","Jumlah baris data"],"answer":1,"explain":"Keluarga -IFS selalu menaruh range hasil (yang dijumlah/dirata) di depan, lalu pasangan range-kriteria. Ini sebabnya versi -IFS lebih konsisten daripada SUMIF."},{"id":"da-03-07","q":"Apa beda `COUNT` dan `COUNTA`?","options":["Tidak ada bedanya","`COUNT` menghitung sel kosong, `COUNTA` tidak","`COUNT` hanya menghitung sel berisi angka, `COUNTA` menghitung semua sel yang tidak kosong termasuk teks","`COUNTA` hanya untuk tanggal"],"answer":2,"explain":"Untuk menghitung jumlah baris berdasarkan kolom ID (teks), pakai `COUNTA`, lalu kurangi 1 untuk header."},{"id":"da-03-08","q":"Kriteria `\"\u003c>\"` di COUNTIFS berarti...","options":["Sel yang kosong","Sel yang berisi angka nol","Sel yang berisi teks \"\u003c>\"","Sel yang tidak kosong"],"answer":3,"explain":"`\"\u003c>\"` artinya \"tidak sama dengan kosong\", jadi menghitung sel yang berisi apa pun. Kebalikannya, `\"\"` menghitung sel kosong."},{"id":"da-03-09","q":"Apa risiko memakai `IFERROR` sembarangan?","options":["Menyembunyikan semua jenis error, termasuk error yang seharusnya kamu ketahui","Membuat file lebih lambat dibuka","Mengubah angka menjadi teks","Tidak bisa dipakai bersama SUMIFS"],"answer":0,"explain":"IFERROR menangkap semua error. Pakai hanya setelah kamu paham kenapa error-nya muncul, supaya kesalahan data tidak ikut tersembunyi."},{"id":"da-03-10","q":"Rata-rata engagement karyawan Sales yang MASIH AKTIF ternyata tidak jauh beda dengan departemen lain. Kenapa ini belum cukup untuk menyimpulkan \"Sales baik-baik saja\"?","options":["Karena rata-rata tidak boleh dipakai untuk skor engagement","Karena data aktif saja tidak menangkap orang Sales yang engagement-nya rendah dan sudah keluar","Karena Sales punya karyawan paling banyak","Karena engagement harus dihitung dengan SUM"],"answer":1,"explain":"Ini survivorship bias: yang tersisa adalah yang bertahan. Lihat juga data karyawan yang keluar dan survei anonim."}]}</script>
 </section>
-        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-02-excel-fondasi.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-02 Fondasi Excel</span></a><a class="pager__link pager__link--next" href="da-04-excel-lookup-tanggal-teks.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-04 Lookup, tanggal, teks</span></a></nav>
-      </div>
-    </main>
-  </div>
+            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-02-excel-fondasi.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-02 Fondasi Excel</span></a><a class="pager__link pager__link--next" href="da-04-excel-lookup-tanggal-teks.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-04 Lookup, tanggal, teks</span></a></nav>
+          </div>
+        </div>
+      </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__meta">
-        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
-        <p class="site-footer__note">
-          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
-        </p>
-      </div>
-      <nav class="site-footer__links" aria-label="Tautan bawah">
-        <a href="lembar-kerja.html">Lembar kerja</a>
-        <a href="kunci-jawaban.html">Kunci jawaban</a>
-        <a href="ujian.html">Ujian akhir</a>
-        <a href="progres.html">Progres</a>
-      </nav>
+      <footer class="app-footer">
+        <div class="app-footer__meta">
+          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
+          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
+        </div>
+        <nav class="app-footer__links" aria-label="Tautan bawah">
+          <a href="lembar-kerja.html">Lembar kerja</a>
+          <a href="kunci-jawaban.html">Kunci jawaban</a>
+          <a href="ujian.html">Ujian akhir</a>
+          <a href="progres.html">Progres</a>
+        </nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>

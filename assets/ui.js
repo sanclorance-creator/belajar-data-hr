@@ -1,4 +1,4 @@
-// Perilaku UI ringan untuk Belajar Data & HR (vanilla ES module, tanpa library).
+// Perilaku UI untuk Belajar Data & HR (vanilla ES module, tanpa library).
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -21,7 +21,7 @@ async function copyText(text, restoreEl) {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // Lanjut ke fallback di bawah bila clipboard API ditolak (mis. file://)
+      // Lanjut ke fallback bila clipboard API ditolak (mis. file://)
     }
   }
 
@@ -52,71 +52,25 @@ async function copyText(text, restoreEl) {
 }
 
 /**
- * Menu navigasi utama di header untuk layar kecil (< 720px).
+ * Tandai tautan navigasi utama di sidebar sesuai data-page pada <body>
+ * (terutama untuk kunci-jawaban yang memakai layout.html).
  */
-function initSiteMenu() {
-  const toggle = document.getElementById('site-menu-toggle');
-  const nav = document.getElementById('site-nav');
-  if (!toggle || !nav) return;
-
-  const mq = window.matchMedia('(min-width: 720px)');
-
-  const open = () => {
-    if (nav.classList.contains('is-open') || mq.matches) return;
-    nav.classList.add('is-open');
-    toggle.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('is-menu-open');
-
-    const firstLink = nav.querySelector('a[href]');
-    if (firstLink) firstLink.focus();
-  };
-
-  const close = ({ restoreFocus = false } = {}) => {
-    if (!nav.classList.contains('is-open')) return;
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('is-menu-open');
-    if (restoreFocus) toggle.focus();
-  };
-
-  toggle.addEventListener('click', () => {
-    if (nav.classList.contains('is-open')) {
-      close();
-    } else {
-      open();
+function initActiveAppNav() {
+  const page = document.body.dataset.page;
+  if (!page) return;
+  const links = document.querySelectorAll('.app-nav__link[data-nav]');
+  links.forEach((link) => {
+    if (link.dataset.nav === page) {
+      link.classList.add('is-active');
+      link.setAttribute('aria-current', 'page');
     }
   });
-
-  nav.addEventListener('click', (event) => {
-    if (event.target.closest('a')) close();
-  });
-
-  document.addEventListener('click', (event) => {
-    if (!nav.classList.contains('is-open')) return;
-    if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-      close();
-    }
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-      event.preventDefault();
-      close({ restoreFocus: true });
-    }
-  });
-
-  const handleResize = (e) => {
-    if (e.matches) close();
-  };
-  if (typeof mq.addEventListener === 'function') {
-    mq.addEventListener('change', handleResize);
-  }
 }
 
 /**
- * Drawer daftar materi di halaman materi untuk layar < 1024px.
+ * Drawer navigasi di layar < 1024px untuk semua halaman.
  */
-function initLessonDrawer() {
+function initDrawer() {
   const toggle = document.getElementById('nav-toggle');
   const drawer = document.getElementById('course-drawer');
   const backdrop = document.getElementById('nav-backdrop');
@@ -126,12 +80,10 @@ function initLessonDrawer() {
   const mq = window.matchMedia('(min-width: 1024px)');
   let isOpen = false;
 
+  const workspace = document.querySelector('.app-workspace');
   const outsideElements = [
     document.querySelector('.skip-link'),
-    document.querySelector('.site-header'),
-    document.querySelector('.lesson-toolbar'),
-    document.querySelector('main'),
-    document.querySelector('.site-footer'),
+    workspace || document.querySelector('main'),
   ].filter((el) => el && !el.contains(drawer));
 
   const setOutsideInert = (active) => {
@@ -154,7 +106,11 @@ function initLessonDrawer() {
     document.body.classList.add('is-drawer-open');
     setOutsideInert(true);
 
-    const target = closeBtn || drawer.querySelector('.side-nav__link.is-current') || getFocusable(drawer)[0];
+    const target =
+      closeBtn ||
+      drawer.querySelector('.side-nav__link.is-current') ||
+      drawer.querySelector('.app-nav__link.is-active') ||
+      getFocusable(drawer)[0];
     if (target) target.focus();
   };
 
@@ -195,7 +151,7 @@ function initLessonDrawer() {
   document.addEventListener('keydown', (event) => {
     if (!isOpen) return;
 
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && !event.defaultPrevented) {
       event.preventDefault();
       close({ restoreFocus: true });
       return;
@@ -226,7 +182,323 @@ function initLessonDrawer() {
 }
 
 /**
- * Tombol Salin di setiap blok kode `.prose pre` (berguna untuk menyalin rumus Excel).
+ * Filter modul di sidebar dengan pintasan `/` dan bersihkan dengan `Escape`.
+ */
+function initModuleFilter() {
+  const input = document.getElementById('module-filter');
+  const sideNav = document.querySelector('#course-drawer .side-nav') || document.querySelector('.side-nav');
+  if (!input || !sideNav) return;
+
+  const emptyEl = document.getElementById('module-filter-empty');
+  const field = input.closest('.search-field');
+  const lists = Array.from(sideNav.querySelectorAll('.side-nav__list'));
+  const mqDesktop = window.matchMedia('(min-width: 1024px)');
+
+  const applyFilter = () => {
+    const q = input.value.trim().toLowerCase();
+    if (field) field.classList.toggle('has-value', q.length > 0);
+
+    let totalVisible = 0;
+    lists.forEach((list) => {
+      const items = Array.from(list.children).filter((el) => el.tagName === 'LI');
+      let groupVisible = 0;
+
+      items.forEach((li) => {
+        const link = li.querySelector('.side-nav__link');
+        const text = (link ? link.textContent : li.textContent || '').toLowerCase();
+        const match = !q || text.includes(q);
+        li.hidden = !match;
+        if (match) groupVisible += 1;
+      });
+
+      const prev = list.previousElementSibling;
+      const group = prev && prev.classList.contains('side-nav__group') ? prev : null;
+      list.hidden = groupVisible === 0;
+      if (group) group.hidden = groupVisible === 0;
+      totalVisible += groupVisible;
+    });
+
+    if (emptyEl) {
+      emptyEl.hidden = totalVisible > 0 || q === '';
+    }
+  };
+
+  input.addEventListener('input', applyFilter);
+  input.addEventListener('search', applyFilter);
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (input.value !== '') {
+      event.preventDefault();
+      event.stopPropagation();
+      input.value = '';
+      applyFilter();
+    } else if (mqDesktop.matches) {
+      event.preventDefault();
+      input.blur();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) {
+      return;
+    }
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable]')) {
+      return;
+    }
+    if (!mqDesktop.matches && !document.body.classList.contains('is-drawer-open')) {
+      return;
+    }
+    if (input.offsetParent === null) return;
+
+    event.preventDefault();
+    input.focus();
+    input.select();
+  });
+
+  // Pastikan tautan modul aktif terlihat di dalam area scroll sidebar
+  const scrollBox = document.querySelector('.sidebar__scroll');
+  const currentLink = sideNav.querySelector('.side-nav__link.is-current');
+  if (scrollBox && currentLink && mqDesktop.matches) {
+    const boxRect = scrollBox.getBoundingClientRect();
+    const linkRect = currentLink.getBoundingClientRect();
+    if (linkRect.top < boxRect.top || linkRect.bottom > boxRect.bottom) {
+      currentLink.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }
+  }
+}
+
+/**
+ * Bar progres baca 2px + sisa waktu baca + tautan cepat ke kuis (halaman materi).
+ */
+function initReadingProgress() {
+  const quizLink = document.getElementById('topbar-quiz-link');
+  if (quizLink) {
+    quizLink.hidden = !document.getElementById('kuis');
+  }
+
+  const prose = document.querySelector('.prose');
+  const bar = document.getElementById('read-progress-bar');
+  const readingEl = document.getElementById('reading-time');
+  if (!prose || (!bar && !readingEl)) return;
+
+  const rawMinutes = document.body.dataset.minutes;
+  const totalMinutes = rawMinutes ? Number(rawMinutes) : NaN;
+  const hasMinutes = Number.isFinite(totalMinutes) && totalMinutes > 0;
+
+  if (readingEl) {
+    readingEl.hidden = !hasMinutes;
+  }
+
+  const topbar = document.querySelector('.topbar');
+  let rafId = 0;
+
+  const update = () => {
+    rafId = 0;
+    const rect = prose.getBoundingClientRect();
+    const proseTop = rect.top + window.scrollY;
+    const proseHeight = prose.offsetHeight;
+    const topbarH = topbar ? topbar.offsetHeight : 54;
+
+    const start = Math.max(0, proseTop - topbarH - 16);
+    const end = Math.max(start + 1, proseTop + proseHeight - window.innerHeight * 0.8);
+    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+
+    if (bar) {
+      bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (readingEl && hasMinutes) {
+      const remaining = Math.max(1, Math.ceil(totalMinutes * (1 - progress)));
+      const label = `± ${remaining} menit lagi`;
+      if (readingEl.textContent !== label) {
+        readingEl.textContent = label;
+      }
+    }
+  };
+
+  const schedule = () => {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  update();
+}
+
+/**
+ * Daftar isi "Di halaman ini": lipat di < 1280px, sorot bagian aktif + indikator garis biru.
+ */
+function initToc() {
+  const shell = document.getElementById('toc-shell');
+  const toggle = document.getElementById('toc-toggle');
+  const toc = shell ? shell.querySelector('.toc') : document.querySelector('.toc');
+
+  if (shell && !toc) {
+    shell.hidden = true;
+    return;
+  }
+  if (!toc) return;
+
+  const mqWide = window.matchMedia('(min-width: 1280px)');
+  const list = toc.querySelector('.toc__list');
+  const links = Array.from(toc.querySelectorAll('.toc__link[href^="#"]'));
+
+  if (shell && toggle) {
+    shell.classList.add('is-collapsible');
+    toggle.setAttribute('aria-expanded', 'false');
+
+    const setOpen = (open) => {
+      shell.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        window.requestAnimationFrame(() => updateIndicator());
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(!shell.classList.contains('is-open'));
+    });
+
+    toc.addEventListener('click', (event) => {
+      if (!mqWide.matches && event.target.closest('.toc__link')) {
+        setOpen(false);
+      }
+    });
+  }
+
+  if (!list || !links.length) return;
+
+  const entries = links
+    .map((link) => {
+      const id = link.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      return target ? { id, link, target } : null;
+    })
+    .filter(Boolean);
+
+  if (!entries.length) return;
+
+  const indicator = document.createElement('span');
+  indicator.className = 'toc__indicator';
+  indicator.setAttribute('aria-hidden', 'true');
+  list.appendChild(indicator);
+
+  let activeId = '';
+  const rail = toc.closest('.lesson-rail');
+
+  const ensureActiveVisible = (link) => {
+    if (!rail || !link || !mqWide.matches) return;
+    if (rail.scrollHeight <= rail.clientHeight || link.offsetParent === null) return;
+    const pad = 12;
+    const railRect = rail.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    if (linkRect.top < railRect.top + pad) {
+      rail.scrollTop += linkRect.top - (railRect.top + pad);
+    } else if (linkRect.bottom > railRect.bottom - pad) {
+      rail.scrollTop += linkRect.bottom - (railRect.bottom - pad);
+    }
+  };
+
+  const updateIndicator = () => {
+    const activeEntry = entries.find((item) => item.id === activeId);
+    if (!activeEntry || list.offsetParent === null) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    const listRect = list.getBoundingClientRect();
+    const linkRect = activeEntry.link.getBoundingClientRect();
+    const top = Math.max(0, linkRect.top - listRect.top);
+    indicator.style.transform = `translateY(${Math.round(top)}px)`;
+    indicator.style.height = `${Math.round(linkRect.height)}px`;
+    indicator.style.opacity = '1';
+  };
+
+  const setActive = (id, forceIndicator = false) => {
+    if (!id) return;
+    if (id === activeId) {
+      if (forceIndicator) updateIndicator();
+      return;
+    }
+    activeId = id;
+    let activeLink = null;
+    entries.forEach((item) => {
+      const match = item.id === id;
+      item.link.classList.toggle('is-active', match);
+      if (match) {
+        item.link.setAttribute('aria-current', 'true');
+        activeLink = item.link;
+      } else {
+        item.link.removeAttribute('aria-current');
+      }
+    });
+    updateIndicator();
+    ensureActiveVisible(activeLink);
+  };
+
+  const topbar = document.querySelector('.topbar');
+  let rafId = 0;
+  let pendingForce = false;
+
+  const pickActiveFromScroll = (forceIndicator = false) => {
+    rafId = 0;
+    const force = pendingForce || forceIndicator;
+    pendingForce = false;
+    const topbarH = topbar ? topbar.offsetHeight : 54;
+    const threshold = topbarH + 44;
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const atBottom = maxScroll > 36 && window.scrollY >= maxScroll - 36;
+    if (atBottom) {
+      setActive(entries[entries.length - 1].id, force);
+      return;
+    }
+
+    let current = entries[0].id;
+    for (const item of entries) {
+      if (item.target.getBoundingClientRect().top <= threshold) {
+        current = item.id;
+      } else {
+        break;
+      }
+    }
+    setActive(current, force);
+  };
+
+  const schedulePick = (forceIndicator = false) => {
+    pendingForce = pendingForce || forceIndicator;
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(() => pickActiveFromScroll());
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      () => schedulePick(false),
+      { rootMargin: '-64px 0px -65% 0px', threshold: [0, 1] }
+    );
+    entries.forEach((item) => observer.observe(item.target));
+  }
+
+  window.addEventListener('scroll', () => schedulePick(false), { passive: true });
+  window.addEventListener('resize', () => schedulePick(true), { passive: true });
+  window.addEventListener('hashchange', () => schedulePick(true));
+
+  if (typeof mqWide.addEventListener === 'function') {
+    mqWide.addEventListener('change', () => schedulePick(true));
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => updateIndicator()).catch(() => {});
+  }
+
+  pickActiveFromScroll(true);
+}
+
+/**
+ * Header tipis + tombol Salin di setiap blok kode `.prose pre`.
  */
 function initCodeCopy() {
   const blocks = document.querySelectorAll('.prose pre');
@@ -261,23 +533,35 @@ function initCodeCopy() {
       return;
     }
 
+    const source = pre.querySelector('code') || pre;
+    const rawTrimmed = (source.textContent || '').trimStart();
+    const isFormula = rawTrimmed.startsWith('=');
+
     const wrapper = document.createElement('div');
     wrapper.className = 'code-block';
-    pre.parentNode.insertBefore(wrapper, pre);
-    wrapper.appendChild(pre);
+
+    const head = document.createElement('div');
+    head.className = 'code-block__head';
+
+    const label = document.createElement('span');
+    label.className = isFormula ? 'code-block__lang code-block__lang--formula' : 'code-block__lang';
+    label.textContent = isFormula ? 'Rumus' : 'Teks';
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'code-copy';
     btn.textContent = 'Salin';
-    btn.setAttribute('aria-label', 'Salin kode');
-    wrapper.appendChild(btn);
+    btn.setAttribute('aria-label', isFormula ? 'Salin rumus' : 'Salin kode');
+
+    head.append(label, btn);
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.append(head, pre);
 
     let resetTimer = 0;
 
     btn.addEventListener('click', async () => {
-      const source = pre.querySelector('code') || pre;
-      const raw = (source.textContent || '').replace(/\n$/, '');
+      const currentSource = pre.querySelector('code') || pre;
+      const raw = (currentSource.textContent || '').replace(/\n$/, '');
       const ok = await copyText(raw, btn);
 
       if (resetTimer) window.clearTimeout(resetTimer);
@@ -301,6 +585,9 @@ function initCodeCopy() {
   });
 }
 
-initSiteMenu();
-initLessonDrawer();
+initActiveAppNav();
+initDrawer();
+initModuleFilter();
+initReadingProgress();
+initToc();
 initCodeCopy();

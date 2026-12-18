@@ -8,73 +8,64 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080b">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="da-08-statistik-untuk-analis">
+<body data-page="da-08-statistik-untuk-analis" data-track="da" data-minutes="75">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
-
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <span class="brand__mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span class="brand__name">Belajar Data &amp; HR</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
-        <a class="site-nav__link" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="site-nav__link" href="ujian.html">Ujian</a>
-        <a class="site-nav__link" href="progres.html">Progres</a>
-        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
-        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="lesson-toolbar">
-    <div class="container lesson-toolbar__inner">
-      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>Daftar materi</span>
-      </button>
-      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
-    </div>
-  </div>
-
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
 
-  <div class="container lesson-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
-      <div class="sidebar__drawer-head">
-        <span class="sidebar__drawer-title">Daftar materi</span>
-        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+  <div class="app-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+      <div class="sidebar__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand__name">Belajar Data &amp; HR</span>
+        </a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
-      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+      <nav class="app-nav" aria-label="Navigasi utama">
+        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
+        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
+        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
+        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
+        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
+      </nav>
+
+      <div class="sidebar__search">
+        <label class="sr-only" for="module-filter">Cari modul</label>
+        <div class="search-field">
+          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="module-filter"
+            class="search-field__input"
+            placeholder="Cari modul"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Cari modul"
+          >
+          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
 
       <div class="sidebar__scroll">
         <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group">Mulai</p>
+  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
   </ul>
-  <p class="side-nav__group">Data Analyst</p>
+  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
     <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
@@ -86,7 +77,7 @@
     <li><a class="side-nav__link is-current" aria-current="page" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
     <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
   </ul>
-  <p class="side-nav__group">HR</p>
+  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
     <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
@@ -97,34 +88,85 @@
     <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
     <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
   </ul>
-  <p class="side-nav__group">Referensi</p>
+  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
   </ul>
 </nav>
+        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
       </div>
 
       <div class="sidebar__foot">
+        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
         <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Unduh file latihan</span>
         </a>
-        <a class="sidebar__download" href="lembar-kerja.html">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="1.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M2.25 6.5H13.75M2.25 10H13.75M6.5 2.75V13.25" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <span>Semua lembar kerja</span>
-        </a>
       </div>
     </aside>
 
-    <main id="main-content" class="lesson-main" tabindex="-1">
-      <div class="lesson-content">
-        <p class="article-meta"><span class="article-meta__code">DA-08</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
-        <aside class="wb-callout" aria-label="Lembar kerja Excel">
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur Data Analyst</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">DA-08 Statistik untuk analis</span></nav>
+        </div>
+
+        <div class="topbar__right">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+        </div>
+
+        <div class="read-progress" aria-hidden="true">
+          <div class="read-progress__bar" id="read-progress-bar"></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-main lesson-main" tabindex="-1">
+        <div class="lesson-grid">
+          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
+            <div class="lesson-rail__sticky">
+              <div class="toc-shell" id="toc-shell">
+                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
+                  <span class="toc-toggle__label">Di halaman ini</span>
+                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="toc-shell__body" id="toc-body">
+                  <nav class="toc" aria-labelledby="toc-title">
+  <p class="toc__title" id="toc-title">Di halaman ini</p>
+  <ol class="toc__list">
+    <li><a class="toc__link" href="#bedanya-statistik-di-kuliah-dan-di-kantor">Bedanya statistik di kuliah dan di kantor</a></li>
+    <li><a class="toc__link" href="#statistik-deskriptif-tetap-jadi-menu-utama">Statistik deskriptif: tetap jadi menu utama</a></li>
+    <li><a class="toc__link" href="#korelasi">Korelasi</a></li>
+    <li><a class="toc__link" href="#uji-beda-dua-kelompok">Uji beda dua kelompok</a></li>
+    <li><a class="toc__link" href="#kapan-pindah-ke-jasp">Kapan pindah ke JASP?</a></li>
+    <li><a class="toc__link" href="#survei-likert-hal-hal-yang-sering-terlewat">Survei Likert: hal-hal yang sering terlewat</a></li>
+    <li><a class="toc__link" href="#jebakan-kesimpulan-yang-paling-sering">Jebakan kesimpulan yang paling sering</a></li>
+    <li><a class="toc__link" href="#kesalahan-umum-di-excel">Kesalahan umum di Excel</a></li>
+    <li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li>
+    <li><a class="toc__link" href="#ringkasan">Ringkasan</a></li>
+    <li><a class="toc__link" href="#latihan-da-08">Latihan DA-08</a></li>
+    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
+  </ol>
+</nav>
+                </div>
+              </div>
+              <div class="rail-meta">
+                <p class="article-meta"><span class="article-meta__code">DA-08</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lesson-article-col">
+            <aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel DA-08</p>
     <p class="wb-callout__desc">18 contoh rumus siap pakai + 13 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -134,8 +176,9 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-        <article class="prose">
-          <h1>DA-08 · Statistik untuk Analis</h1>
+
+            <article class="prose">
+              <h1>DA-08 · Statistik untuk Analis</h1>
 <p><strong>Tujuan modul:</strong> menghubungkan statistik yang sudah kamu pelajari di kuliah (dan di JASP) dengan pertanyaan bisnis, tahu kapan cukup pakai Excel dan kapan pindah ke JASP, dan menghindari jebakan kesimpulan yang paling sering terjadi.</p>
 <p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (sheet Karyawan dan Survei). JASP opsional untuk latihan T.5–T.7.</p>
 <p><strong>Waktu:</strong> sekitar 3 jam.</p>
@@ -151,7 +194,7 @@
 <li>Kesalahan umum, cek pemahaman, ringkasan</li>
 <li>Latihan</li>
 </ol>
-<h2>1. Bedanya statistik di kuliah dan di kantor</h2>
+<h2 id="bedanya-statistik-di-kuliah-dan-di-kantor">1. Bedanya statistik di kuliah dan di kantor<a class="heading-anchor" href="#bedanya-statistik-di-kuliah-dan-di-kantor" aria-label="Tautan ke bagian 1. Bedanya statistik di kuliah dan di kantor">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -181,7 +224,7 @@
 </tr>
 </tbody></table></div>
 <p>Poin penting di baris ketiga: kalau kamu menganalisis <strong>semua</strong> 300 karyawan, kamu tidak sedang menebak populasi dari sampel. Rata-rata engagement Sales <em>memang</em> sekian. Uji signifikansi tetap berguna kalau kamu ingin tahu apakah pola itu kemungkinan akan bertahan (misalnya menganggap tahun ini sebagai sampel dari tahun-tahun lain), tapi jangan jadikan p-value satu-satunya dasar keputusan.</p>
-<h2>2. Statistik deskriptif: tetap jadi menu utama</h2>
+<h2 id="statistik-deskriptif-tetap-jadi-menu-utama">2. Statistik deskriptif: tetap jadi menu utama<a class="heading-anchor" href="#statistik-deskriptif-tetap-jadi-menu-utama" aria-label="Tautan ke bagian 2. Statistik deskriptif: tetap jadi menu utama">#</a></h2>
 <p>Sebagian besar pekerjaan analis adalah statistik deskriptif yang disajikan dengan baik.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -228,68 +271,68 @@
 </tr>
 </tbody></table></div>
 <p><strong>Kebiasaan analis yang baik:</strong> setiap rata-rata disertai <strong>n</strong>. &quot;Rata-rata engagement HR 3.63 (n = 16)&quot; jauh lebih jujur daripada &quot;3.63&quot; saja.</p>
-<h3>Contoh lengkap: hari absen 2026, karyawan aktif</h3>
+<h3 id="contoh-lengkap-hari-absen-2026-karyawan-aktif">Contoh lengkap: hari absen 2026, karyawan aktif<a class="heading-anchor" href="#contoh-lengkap-hari-absen-2026-karyawan-aktif" aria-label="Tautan ke bagian Contoh lengkap: hari absen 2026, karyawan aktif">#</a></h3>
 <p>Supaya rumusnya pendek, salin dulu kolom Hari_Absen_2026 milik karyawan aktif ke sheet baru (filter Status = Aktif, blok kolom P yang terlihat, Ctrl+C, tempel di <code>A2</code> sheet baru). Hasilnya 179 angka di A2:A180.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Ukuran</th>
 <th>Rumus</th>
-<th align="right">Hasil</th>
+<th class="num">Hasil</th>
 <th>Cara membaca</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>n</td>
 <td><code>=COUNT(A2:A180)</code></td>
-<td align="right">179</td>
+<td class="num">179</td>
 <td>Jumlah orang</td>
 </tr>
 <tr>
 <td>Rata-rata</td>
 <td><code>=AVERAGE(A2:A180)</code></td>
-<td align="right">2.58</td>
+<td class="num">2.58</td>
 <td></td>
 </tr>
 <tr>
 <td>Median</td>
 <td><code>=MEDIAN(A2:A180)</code></td>
-<td align="right">2</td>
+<td class="num">2</td>
 <td>Separuh orang absen 2 hari atau kurang</td>
 </tr>
 <tr>
 <td>Modus</td>
 <td><code>=MODE.SNGL(A2:A180)</code></td>
-<td align="right">2</td>
+<td class="num">2</td>
 <td>Nilai yang paling sering (38 orang)</td>
 </tr>
 <tr>
 <td>SD</td>
 <td><code>=STDEV.S(A2:A180)</code></td>
-<td align="right">1.91</td>
+<td class="num">1.91</td>
 <td>Rata-rata jarak dari mean sekitar 2 hari</td>
 </tr>
 <tr>
 <td>Kuartil 1</td>
 <td><code>=QUARTILE.INC(A2:A180,1)</code></td>
-<td align="right">1</td>
+<td class="num">1</td>
 <td>25% orang absen ≤ 1 hari</td>
 </tr>
 <tr>
 <td>Kuartil 3</td>
 <td><code>=QUARTILE.INC(A2:A180,3)</code></td>
-<td align="right">4</td>
+<td class="num">4</td>
 <td>75% orang absen ≤ 4 hari</td>
 </tr>
 <tr>
 <td>Persentil 90</td>
 <td><code>=PERCENTILE.INC(A2:A180,0.9)</code></td>
-<td align="right">5</td>
+<td class="num">5</td>
 <td>Hanya 10% teratas yang absen lebih dari 5 hari</td>
 </tr>
 </tbody></table></div>
 <p>Kalimat untuk manajer: <em>&quot;Separuh karyawan aktif absen 2 hari atau kurang sepanjang 2026; hanya sekitar 1 dari 10 yang absen lebih dari 5 hari.&quot;</em> Perhatikan: kalimat ini memakai median dan persentil, bukan rata-rata, karena distribusinya condong ke kanan (mean 2.58 &gt; median 2, lihat histogram di DA-07).</p>
-<h3>Cara cepat: Analysis ToolPak</h3>
+<h3 id="cara-cepat-analysis-toolpak">Cara cepat: Analysis ToolPak<a class="heading-anchor" href="#cara-cepat-analysis-toolpak" aria-label="Tautan ke bagian Cara cepat: Analysis ToolPak">#</a></h3>
 <p>Excel punya add-in statistik bawaan:</p>
 <ol>
 <li><strong>File &gt; Options &gt; Add-ins</strong> &gt; di bawah, <em>Manage: Excel Add-ins</em> &gt; <strong>Go</strong>.</li>
@@ -297,7 +340,7 @@
 <li>Muncul tombol <strong>Data &gt; Data Analysis</strong>. Pilih <em>Descriptive Statistics</em>, pilih range, centang <em>Summary statistics</em>.</li>
 </ol>
 <p>Kamu langsung dapat mean, median, SD, skewness, kurtosis, min, max. Isinya mirip tabel Descriptives di JASP. Hasilnya berupa angka mati (bukan rumus): kalau data berubah, jalankan ulang.</p>
-<h2>3. Korelasi</h2>
+<h2 id="korelasi">3. Korelasi<a class="heading-anchor" href="#korelasi" aria-label="Tautan ke bagian 3. Korelasi">#</a></h2>
 <pre><code>=CORREL(Karyawan!O2:O301, Karyawan!N2:N301)
 </code></pre>
 <p>Menghasilkan Pearson r antara engagement dan rating kinerja. Interpretasi besarnya (pedoman umum Cohen, bukan aturan mati):</p>
@@ -322,7 +365,7 @@
 </tr>
 </tbody></table></div>
 <p>Di data HR nyata, korelasi .30 sudah termasuk temuan yang berarti. Perilaku manusia dipengaruhi banyak hal sekaligus, jadi korelasi .80 antar variabel HR justru patut dicurigai (jangan-jangan dua variabel itu sebenarnya mengukur hal yang sama).</p>
-<h3>Contoh lengkap: engagement dan jam pelatihan (karyawan aktif)</h3>
+<h3 id="contoh-lengkap-engagement-dan-jam-pelatihan-karyawan-aktif">Contoh lengkap: engagement dan jam pelatihan (karyawan aktif)<a class="heading-anchor" href="#contoh-lengkap-engagement-dan-jam-pelatihan-karyawan-aktif" aria-label="Tautan ke bagian Contoh lengkap: engagement dan jam pelatihan (karyawan aktif)">#</a></h3>
 <p>Pertanyaan: apakah karyawan yang lebih banyak ikut pelatihan cenderung lebih engaged?</p>
 <p><strong>Excel 365</strong> (FILTER mengambil baris aktif saja):</p>
 <pre><code>=CORREL(FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Aktif&quot;),
@@ -336,7 +379,7 @@ p = dua arah, df = n − 2             → =T.DIST.2T(ABS(B2),179-2)        → 
 </code></pre>
 <p>(B1 berisi r, B2 berisi t.) Format APA: <em>r(177) = .40, p &lt; .001</em>. Angka dalam kurung adalah df = n − 2.</p>
 <p><strong>Sebagai pembanding:</strong> korelasi gaji pokok dengan rating kinerja (karyawan aktif) hanya <strong>r = .08</strong>, p = .27. Hampir tidak ada hubungan. Untuk HR, ini temuan yang menarik sendiri: gaji di perusahaan ini nyaris tidak terkait dengan kinerja (lihat juga HR-05 tentang struktur gaji).</p>
-<h3>Korelasi bukan sebab-akibat</h3>
+<h3 id="korelasi-bukan-sebab-akibat">Korelasi bukan sebab-akibat<a class="heading-anchor" href="#korelasi-bukan-sebab-akibat" aria-label="Tautan ke bagian Korelasi bukan sebab-akibat">#</a></h3>
 <p>Kamu pasti sudah sering mendengar kalimat ini. Ini contoh nyatanya di HR.</p>
 <p>Data latihan menunjukkan engagement berkorelasi positif dengan rating kinerja. Kesimpulan yang <strong>menggoda tapi belum tentu benar</strong>: &quot;Tingkatkan engagement, maka kinerja naik.&quot;</p>
 <p>Penjelasan lain yang sama masuk akalnya:</p>
@@ -346,9 +389,9 @@ p = dua arah, df = n − 2             → =T.DIST.2T(ABS(B2),179-2)        → 
 <li><strong>Bias penilai:</strong> atasan yang menilai kinerja mungkin terpengaruh oleh kesan &quot;anak ini semangat&quot;, sehingga rating ikut tinggi (efek halo, HR-04).</li>
 </ul>
 <p>Analis yang baik menyebut kemungkinan-kemungkinan ini di laporan, bukan menyembunyikannya.</p>
-<h2>4. Uji beda dua kelompok</h2>
+<h2 id="uji-beda-dua-kelompok">4. Uji beda dua kelompok<a class="heading-anchor" href="#uji-beda-dua-kelompok" aria-label="Tautan ke bagian 4. Uji beda dua kelompok">#</a></h2>
 <p>Pertanyaan di latihan: apakah engagement karyawan yang keluar memang lebih rendah daripada yang bertahan? Untuk belajar caranya, kita pakai pertanyaan lain dulu: <strong>apakah engagement Staff berbeda dengan Supervisor</strong> (karyawan aktif)?</p>
-<h3>Langkah 1: deskriptif tiap kelompok</h3>
+<h3 id="langkah-1-deskriptif-tiap-kelompok">Langkah 1: deskriptif tiap kelompok<a class="heading-anchor" href="#langkah-1-deskriptif-tiap-kelompok" aria-label="Tautan ke bagian Langkah 1: deskriptif tiap kelompok">#</a></h3>
 <pre><code>=AVERAGEIFS(Karyawan!$O$2:$O$301,Karyawan!$G$2:$G$301,&quot;Staff&quot;,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)
 =COUNTIFS(Karyawan!$G$2:$G$301,&quot;Staff&quot;,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)
 </code></pre>
@@ -357,30 +400,30 @@ p = dua arah, df = n − 2             → =T.DIST.2T(ABS(B2),179-2)        → 
 <thead>
 <tr>
 <th>Kelompok</th>
-<th align="right">n</th>
-<th align="right">Mean</th>
-<th align="right">SD</th>
+<th class="num">n</th>
+<th class="num">Mean</th>
+<th class="num">SD</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Staff</td>
-<td align="right">134</td>
-<td align="right">3.70</td>
-<td align="right">0.59</td>
+<td class="num">134</td>
+<td class="num">3.70</td>
+<td class="num">0.59</td>
 </tr>
 <tr>
 <td>Supervisor</td>
-<td align="right">35</td>
-<td align="right">3.51</td>
-<td align="right">0.58</td>
+<td class="num">35</td>
+<td class="num">3.51</td>
+<td class="num">0.58</td>
 </tr>
 </tbody></table></div>
 <p>Selisih mentah: 0.18 poin pada skala 1–5.</p>
-<h3>Langkah 2: p-value dengan T.TEST</h3>
+<h3 id="langkah-2-p-value-dengan-t-test">Langkah 2: p-value dengan T.TEST<a class="heading-anchor" href="#langkah-2-p-value-dengan-t-test" aria-label="Tautan ke bagian Langkah 2: p-value dengan T.TEST">#</a></h3>
 <pre><code>=T.TEST(rentang_Staff, rentang_Supervisor, 2, 3)
 </code></pre>
 <p>Argumen <code>2</code> = dua arah, <code>3</code> = varians tidak diasumsikan sama (Welch). Hasil: <strong>p = .10</strong>. Tidak signifikan pada α = .05.</p>
-<h3>Langkah 3: t dan df Welch (Excel tidak memberikannya, jadi dihitung sendiri)</h3>
+<h3 id="langkah-3-t-dan-df-welch-excel-tidak-memberikannya-jadi-dihi">Langkah 3: t dan df Welch (Excel tidak memberikannya, jadi dihitung sendiri)<a class="heading-anchor" href="#langkah-3-t-dan-df-welch-excel-tidak-memberikannya-jadi-dihi" aria-label="Tautan ke bagian Langkah 3: t dan df Welch (Excel tidak memberikannya, jadi dihitung sendiri)">#</a></h3>
 <p>Misalkan mean, SD, dan n kelompok 1 ada di B2, C2, D2, dan kelompok 2 di B3, C3, D3:</p>
 <pre><code>t Welch:  =(B2-B3)/SQRT(C2^2/D2+C3^2/D3)
 df Welch: =(C2^2/D2+C3^2/D3)^2/((C2^2/D2)^2/(D2-1)+(C3^2/D3)^2/(D3-1))
@@ -389,14 +432,14 @@ Cohen d:  =(B2-B3)/SQRT(((D2-1)*C2^2+(D3-1)*C3^2)/(D2+D3-2))
 <p>Hasil untuk Staff vs Supervisor: t = 1.66, df = 54.3, d = 0.31.</p>
 <p>Format APA: <em>Engagement Staff (M = 3.70, SD = 0.59) tidak berbeda signifikan dengan Supervisor (M = 3.51, SD = 0.58), Welch t(54.3) = 1.66, p = .104, d = 0.31.</em></p>
 <p>Df Welch bukan bilangan bulat dan lebih kecil dari n1 + n2 − 2, karena kelompok Supervisor jauh lebih kecil. Ini wajar. JASP akan memberikan angka yang sama.</p>
-<h3>Effect size lebih penting dari p-value</h3>
+<h3 id="effect-size-lebih-penting-dari-p-value">Effect size lebih penting dari p-value<a class="heading-anchor" href="#effect-size-lebih-penting-dari-p-value" aria-label="Tautan ke bagian Effect size lebih penting dari p-value">#</a></h3>
 <p>Dengan data yang banyak, selisih yang sangat kecil pun bisa signifikan. Sebaliknya, dengan kelompok kecil, selisih yang cukup besar bisa tidak signifikan. Contoh: engagement karyawan aktif di Medan (M = 3.79, n = 20) vs Makassar (M = 3.51, n = 17): d = 0.49 (hampir sedang), tapi p = .14 karena n-nya kecil. Kesimpulan yang tepat bukan &quot;tidak ada beda&quot;, melainkan &quot;datanya belum cukup untuk yakin&quot;.</p>
 <p>Selalu laporkan <strong>besarnya</strong> perbedaan:</p>
 <ul>
 <li>Selisih mentah dalam satuan aslinya: &quot;0.18 poin lebih tinggi (skala 1–5)&quot;. Ini yang paling mudah dipahami manajer.</li>
 <li>Cohen&#39;s d: d ≈ 0.2 kecil, 0.5 sedang, 0.8 besar. Sertakan untuk pembaca yang paham statistik.</li>
 </ul>
-<h2>5. Kapan pindah ke JASP?</h2>
+<h2 id="kapan-pindah-ke-jasp">5. Kapan pindah ke JASP?<a class="heading-anchor" href="#kapan-pindah-ke-jasp" aria-label="Tautan ke bagian 5. Kapan pindah ke JASP?">#</a></h2>
 <p>Excel cukup untuk deskriptif, korelasi sederhana, dan uji-t cepat. Pindah ke JASP (yang sudah kamu kenal) untuk:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -434,14 +477,14 @@ Cohen d:  =(B2-B3)/SQRT(((D2-1)*C2^2+(D3-1)*C3^2)/(D2+D3-2))
 <td>Apakah item survei benar-benar mengelompok sesuai aspek yang dimaksud?</td>
 </tr>
 </tbody></table></div>
-<h3>Memindahkan data Excel ke JASP</h3>
+<h3 id="memindahkan-data-excel-ke-jasp">Memindahkan data Excel ke JASP<a class="heading-anchor" href="#memindahkan-data-excel-ke-jasp" aria-label="Tautan ke bagian Memindahkan data Excel ke JASP">#</a></h3>
 <ol>
 <li>Salin sheet yang mau dianalisis ke workbook baru (hanya data, header satu baris).</li>
 <li><strong>File &gt; Save As &gt; CSV UTF-8 (Comma delimited)</strong>.</li>
 <li>Buka CSV itu di JASP. Cek tipe setiap variabel (nominal/ordinal/scale) di JASP, terutama kolom Likert dan kolom kategori.</li>
 <li>Kolom tanggal biasanya terbaca sebagai teks di JASP. Kalau butuh masa kerja, hitung dulu di Excel (DATEDIF, DA-04) sebelum disimpan sebagai CSV.</li>
 </ol>
-<h2>6. Survei Likert: hal-hal yang sering terlewat</h2>
+<h2 id="survei-likert-hal-hal-yang-sering-terlewat">6. Survei Likert: hal-hal yang sering terlewat<a class="heading-anchor" href="#survei-likert-hal-hal-yang-sering-terlewat" aria-label="Tautan ke bagian 6. Survei Likert: hal-hal yang sering terlewat">#</a></h2>
 <p>Ini wilayah yang sangat dekat dengan psikometri.</p>
 <ol>
 <li><strong>Item terbalik (reverse-scored).</strong> Q5 di data latihan (&quot;Saya sering berpikir untuk keluar&quot;) arahnya berlawanan dengan item lain. Sebelum dirata-rata, balik dulu: skor baru = (skor maksimum + skor minimum) − skor lama = <strong>6 − skor</strong> untuk skala 1–5. Lupa membalik item adalah kesalahan yang sangat umum dan membuat skor total kacau.</li>
@@ -453,7 +496,7 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 <li><strong>Anonimitas.</strong> Jangan pernah melaporkan hasil kelompok yang terlalu kecil. Banyak perusahaan memakai batas minimal <strong>5 responden</strong> per kelompok. Di bawah itu, jawaban bisa ditebak milik siapa.</li>
 <li><strong>Reliabilitas.</strong> Sebelum menjumlahkan item jadi satu skor, cek Cronbach&#39;s α di JASP.</li>
 </ol>
-<h2>7. Jebakan kesimpulan yang paling sering</h2>
+<h2 id="jebakan-kesimpulan-yang-paling-sering">7. Jebakan kesimpulan yang paling sering<a class="heading-anchor" href="#jebakan-kesimpulan-yang-paling-sering" aria-label="Tautan ke bagian 7. Jebakan kesimpulan yang paling sering">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -503,7 +546,7 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 <td>Triangulasi dengan survei anonim</td>
 </tr>
 </tbody></table></div>
-<h2>8. Kesalahan umum di Excel</h2>
+<h2 id="kesalahan-umum-di-excel">8. Kesalahan umum di Excel<a class="heading-anchor" href="#kesalahan-umum-di-excel" aria-label="Tautan ke bagian 8. Kesalahan umum di Excel">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -548,7 +591,7 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 <td>Pembagi <code>COUNTIFS(...,&quot;&lt;&gt;&quot;)</code></td>
 </tr>
 </tbody></table></div>
-<h2>9. Cek pemahaman</h2>
+<h2 id="cek-pemahaman">9. Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian 9. Cek pemahaman">#</a></h2>
 <details>
 <summary><strong>1. r = .40 antara jam pelatihan dan engagement. Bolehkah kamu menyimpulkan pelatihan meningkatkan engagement?</strong></summary>
 
@@ -573,7 +616,7 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 <p>Belum tentu. Ini survivorship bias: orang Sales yang paling tidak engaged mungkin sudah keluar, sehingga yang tersisa terlihat lebih baik. Lihat juga turnover dan data karyawan yang keluar.</p>
 </details>
 
-<h2>10. Ringkasan</h2>
+<h2 id="ringkasan">10. Ringkasan<a class="heading-anchor" href="#ringkasan" aria-label="Tautan ke bagian 10. Ringkasan">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -604,7 +647,7 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 </tr>
 </tbody></table></div>
 <p>Kebiasaan analis: <strong>selalu sebut n, utamakan besar efek, dan tulis penjelasan alternatif.</strong></p>
-<h2>11. Latihan DA-08</h2>
+<h2 id="latihan-da-08">11. Latihan DA-08<a class="heading-anchor" href="#latihan-da-08" aria-label="Tautan ke bagian 11. Latihan DA-08">#</a></h2>
 <p>Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-08.</p>
 <blockquote>
 <p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel DA-08</strong> (kotak di atas halaman ini): korelasi, selisih rata-rata, p-value, t dan df Welch, Cohen&#39;s d, serta deskriptif gaji langsung dinilai ✓/✗. Bagian JASP tetap berupa checklist.</p>
@@ -619,40 +662,38 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 <p><strong>T.8 (berpikir)</strong> Tulis 3 penjelasan alternatif untuk temuan &quot;karyawan yang keluar punya engagement lebih rendah&quot;, selain &quot;engagement rendah membuat orang keluar&quot;.</p>
 <p>Lanjut ke <strong><a href="da-09-langkah-berikutnya.html">DA-09 · Langkah Berikutnya</a></strong>.</p>
 
-        </article>
+            </article>
 
-        <div class="lesson-done">
-          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-        </div>
+            <div class="lesson-done">
+              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+            </div>
 
-        <section class="quiz" id="kuis" data-quiz-id="da-08" data-mode="practice" aria-labelledby="kuis-title">
+            <section class="quiz" id="kuis" data-quiz-id="da-08" data-mode="practice" aria-labelledby="kuis-title">
   <p class="eyebrow">Kuis DA-08</p>
   <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
   <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
   <script type="application/json" class="quiz__data">{"id":"da-08","title":"Statistik untuk analis","questions":[{"id":"da-08-01","q":"Kamu menganalisis data SEMUA 300 karyawan (bukan sampel). Pernyataan mana yang paling tepat?","options":["Uji signifikansi wajib supaya angka deskriptif bisa dipercaya","Data populasi tidak boleh dianalisis","Angka deskriptifnya sudah menggambarkan populasi itu; p-value jangan jadi satu-satunya dasar keputusan","Harus diambil sampel acak dulu"],"answer":2,"explain":"Kalau seluruh populasi dianalisis, rata-rata Sales memang sekian. Uji statistik masih bisa membantu, tapi besarnya perbedaan lebih penting untuk keputusan."},{"id":"da-08-02","q":"Saat melaporkan rata-rata sebuah kelompok, apa yang SELALU perlu disertakan?","options":["Nama analisnya","Jumlah data (n)","Warna grafik","Rumus Excel yang dipakai"],"answer":1,"explain":"\"Rata-rata engagement HR 3.63 (n = 16)\" jauh lebih jujur daripada \"3.63\" saja, karena pembaca tahu seberapa besar kelompoknya."},{"id":"da-08-03","q":"Korelasi engagement dengan rating kinerja r = .41. Interpretasi yang paling tepat adalah...","options":["Hubungan positif dengan kekuatan sedang","Engagement menyebabkan kinerja naik 41%","Tidak ada hubungan","Hubungan negatif yang kuat"],"answer":0,"explain":"Menurut pedoman umum, sekitar .30 sedang dan .50 kuat. Korelasi tidak menunjukkan sebab-akibat atau persentase kenaikan."},{"id":"da-08-04","q":"Mana yang termasuk penjelasan \"variabel ketiga\" untuk korelasi engagement dan rating kinerja?","options":["Rating tinggi membuat orang lebih engaged","Engagement membuat kinerja naik","Korelasinya kebetulan","Atasan yang baik membuat bawahan engaged sekaligus membantu kinerjanya naik"],"answer":3,"explain":"Variabel ketiga memengaruhi kedua variabel sehingga keduanya terlihat berhubungan. Pilihan lain adalah arah langsung atau arah terbalik."},{"id":"da-08-05","q":"Pada `=T.TEST(range1,range2,2,3)`, angka 2 dan 3 berarti...","options":["2 kelompok dan 3 desimal","Uji dua arah dan varians tidak diasumsikan sama (Welch)","Uji satu arah dan sampel berpasangan","Alpha 0.02 dan 3 kali pengulangan"],"answer":1,"explain":"Argumen ketiga = jumlah arah (2 = dua arah). Argumen keempat = jenis uji (3 = dua sampel dengan varians berbeda, alias Welch)."},{"id":"da-08-06","q":"Kenapa effect size (misalnya Cohen's d atau selisih mentah) perlu dilaporkan selain p-value?","options":["Karena p-value tidak bisa dihitung di Excel","Karena effect size selalu lebih kecil","Karena dengan data banyak, selisih yang sangat kecil pun bisa signifikan; besarnya perbedaan yang menentukan perlu bertindak atau tidak","Karena JASP tidak menampilkan p-value"],"answer":2,"explain":"Signifikan belum tentu penting. Effect size menunjukkan seberapa besar bedanya."},{"id":"da-08-07","q":"Pada skala Likert 1–5, item terbalik dibalik dengan rumus...","options":["skor baru = 6 − skor lama","skor baru = 5 − skor lama","skor baru = skor lama × −1","skor baru = skor lama ÷ 5"],"answer":0,"explain":"Rumus umumnya (maksimum + minimum) − skor = (5 + 1) − skor. Skor 5 jadi 1, skor 4 jadi 2, skor 3 tetap 3."},{"id":"da-08-08","q":"Untuk menjaga anonimitas survei, banyak perusahaan TIDAK melaporkan hasil kelompok yang jumlah respondennya kurang dari...","options":["50","100","2","5"],"answer":3,"explain":"Batas yang umum dipakai minimal 5 responden (sebagian memakai 10). Di bawah itu, jawaban bisa ditebak milik siapa."},{"id":"da-08-09","q":"Di exit interview orang menulis \"gaji\" atau \"karier\", tapi survei anonim menunjukkan skor atasan sangat rendah. Kemungkinan penjelasannya adalah...","options":["Survei anonim selalu salah","Orang yang akan keluar cenderung memberi jawaban aman, jadi perlu triangulasi dengan sumber lain","Exit interview selalu benar","Kedua data harus dibuang"],"answer":1,"explain":"Menulis \"atasan saya\" bisa merusak hubungan dan surat referensi. Bandingkan beberapa sumber sebelum menyimpulkan."},{"id":"da-08-10","q":"Kapan sebaiknya pindah dari Excel ke JASP?","options":["Saat ingin menghitung rata-rata satu kolom","Saat ingin membuat grafik bar sederhana","Saat butuh uji asumsi, ANOVA dengan post hoc, reliabilitas (Cronbach's α), atau regresi","Saat data kurang dari 10 baris"],"answer":2,"explain":"Excel cukup untuk deskriptif, korelasi, dan uji-t cepat. Analisis inferensial yang lebih lengkap lebih nyaman di JASP."}]}</script>
 </section>
-        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-07-excel-visualisasi-dashboard.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-07 Visualisasi &amp; dashboard</span></a><a class="pager__link pager__link--next" href="da-09-langkah-berikutnya.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-09 Langkah berikutnya</span></a></nav>
-      </div>
-    </main>
-  </div>
+            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-07-excel-visualisasi-dashboard.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-07 Visualisasi &amp; dashboard</span></a><a class="pager__link pager__link--next" href="da-09-langkah-berikutnya.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-09 Langkah berikutnya</span></a></nav>
+          </div>
+        </div>
+      </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__meta">
-        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
-        <p class="site-footer__note">
-          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
-        </p>
-      </div>
-      <nav class="site-footer__links" aria-label="Tautan bawah">
-        <a href="lembar-kerja.html">Lembar kerja</a>
-        <a href="kunci-jawaban.html">Kunci jawaban</a>
-        <a href="ujian.html">Ujian akhir</a>
-        <a href="progres.html">Progres</a>
-      </nav>
+      <footer class="app-footer">
+        <div class="app-footer__meta">
+          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
+          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
+        </div>
+        <nav class="app-footer__links" aria-label="Tautan bawah">
+          <a href="lembar-kerja.html">Lembar kerja</a>
+          <a href="kunci-jawaban.html">Kunci jawaban</a>
+          <a href="ujian.html">Ujian akhir</a>
+          <a href="progres.html">Progres</a>
+        </nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>

@@ -8,73 +8,64 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080b">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="kunci-jawaban">
+<body data-page="kunci-jawaban" data-track="ref" data-minutes="0">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
-
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <span class="brand__mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span class="brand__name">Belajar Data &amp; HR</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
-        <a class="site-nav__link" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="site-nav__link" href="ujian.html">Ujian</a>
-        <a class="site-nav__link" href="progres.html">Progres</a>
-        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
-        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="lesson-toolbar">
-    <div class="container lesson-toolbar__inner">
-      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>Daftar materi</span>
-      </button>
-      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
-    </div>
-  </div>
-
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
 
-  <div class="container lesson-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
-      <div class="sidebar__drawer-head">
-        <span class="sidebar__drawer-title">Daftar materi</span>
-        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+  <div class="app-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+      <div class="sidebar__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand__name">Belajar Data &amp; HR</span>
+        </a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
-      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+      <nav class="app-nav" aria-label="Navigasi utama">
+        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
+        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
+        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
+        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
+        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
+      </nav>
+
+      <div class="sidebar__search">
+        <label class="sr-only" for="module-filter">Cari modul</label>
+        <div class="search-field">
+          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="module-filter"
+            class="search-field__input"
+            placeholder="Cari modul"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Cari modul"
+          >
+          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
 
       <div class="sidebar__scroll">
         <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group">Mulai</p>
+  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
   </ul>
-  <p class="side-nav__group">Data Analyst</p>
+  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
     <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
@@ -86,7 +77,7 @@
     <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
     <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
   </ul>
-  <p class="side-nav__group">HR</p>
+  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
     <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
@@ -97,42 +88,89 @@
     <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
     <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
   </ul>
-  <p class="side-nav__group">Referensi</p>
+  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
   <ul class="side-nav__list">
     <li><a class="side-nav__link is-current" aria-current="page" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
   </ul>
 </nav>
+        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
       </div>
 
       <div class="sidebar__foot">
+        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
         <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Unduh file latihan</span>
         </a>
-        <a class="sidebar__download" href="lembar-kerja.html">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="1.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M2.25 6.5H13.75M2.25 10H13.75M6.5 2.75V13.25" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <span>Semua lembar kerja</span>
-        </a>
       </div>
     </aside>
 
-    <main id="main-content" class="lesson-main" tabindex="-1">
-      <div class="lesson-content">
-        <p class="article-meta"><span class="article-meta__code">Kunci</span><span>Referensi</span></p>
-        
-        <article class="prose">
-          <h1>Kunci Jawaban</h1>
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Referensi</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">Kunci jawaban</span></nav>
+        </div>
+
+        <div class="topbar__right">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+        </div>
+
+        <div class="read-progress" aria-hidden="true">
+          <div class="read-progress__bar" id="read-progress-bar"></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="app-main lesson-main" tabindex="-1">
+        <div class="lesson-grid">
+          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
+            <div class="lesson-rail__sticky">
+              <div class="toc-shell" id="toc-shell">
+                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
+                  <span class="toc-toggle__label">Di halaman ini</span>
+                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="toc-shell__body" id="toc-body">
+                  <nav class="toc" aria-labelledby="toc-title">
+  <p class="toc__title" id="toc-title">Di halaman ini</p>
+  <ol class="toc__list">
+    <li><a class="toc__link" href="#da-03-rumus-inti-sheet-karyawan">DA-03 · Rumus inti (sheet Karyawan)</a></li>
+    <li><a class="toc__link" href="#da-04-lookup-tanggal-teks">DA-04 · Lookup, tanggal, teks</a></li>
+    <li><a class="toc__link" href="#da-05-data-cleaning-sheet-data-kotor">DA-05 · Data cleaning (sheet Data_Kotor)</a></li>
+    <li><a class="toc__link" href="#da-06-pivottable-sheet-karyawan">DA-06 · PivotTable (sheet Karyawan)</a></li>
+    <li><a class="toc__link" href="#hr-02-hr-07-rekrutmen-sheet-rekrutmen">HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)</a></li>
+    <li><a class="toc__link" href="#hr-06-hr-07-survei-engagement-sheet-survei">HR-06 &amp; HR-07 · Survei engagement (sheet Survei)</a></li>
+    <li><a class="toc__link" href="#da-08-statistik">DA-08 · Statistik</a></li>
+  </ol>
+</nav>
+                </div>
+              </div>
+              <div class="rail-meta">
+                <p class="article-meta"><span class="article-meta__code">Kunci</span><span>Referensi</span></p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lesson-article-col">
+            
+
+            <article class="prose">
+              <h1>Kunci Jawaban</h1>
 <blockquote>
 <p>File ini dibuat otomatis dari data latihan, lalu dicek ulang dengan Excel. Kalau jawabanmu beda, cek dulu: (1) filternya sudah benar? (2) ada sel kosong atau teks yang ikut terhitung? (3) tanggal acuannya 1 Des 2026?</p>
 <p>Angka ditulis seperti tampilan Excel di laptopmu (setting en-US): koma = pemisah ribuan, titik = desimal. Rp 8,123,456 = delapan juta seratus dua puluh tiga ribu.</p>
 <p>Rumus di sini bisa diketik di sheet baru (misalnya sheet &quot;Jawaban&quot;). Satu soal sering bisa dijawab dengan lebih dari satu cara; yang penting angkanya sama.</p>
 </blockquote>
-<h2>DA-03 · Rumus inti (sheet Karyawan)</h2>
+<h2 id="da-03-rumus-inti-sheet-karyawan">DA-03 · Rumus inti (sheet Karyawan)<a class="heading-anchor" href="#da-03-rumus-inti-sheet-karyawan" aria-label="Tautan ke bagian DA-03 · Rumus inti (sheet Karyawan)">#</a></h2>
 <p><strong>3.1</strong> Ada berapa baris data karyawan?</p>
 <ul>
 <li>Jawaban: <strong>300</strong></li>
@@ -189,7 +227,7 @@
 <li>Jawaban: <strong>3.74</strong></li>
 <li>Contoh rumus: <code>=AVERAGEIFS(Karyawan!O:O,Karyawan!F:F,&quot;IT&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
 </ul>
-<h2>DA-04 · Lookup, tanggal, teks</h2>
+<h2 id="da-04-lookup-tanggal-teks">DA-04 · Lookup, tanggal, teks<a class="heading-anchor" href="#da-04-lookup-tanggal-teks" aria-label="Tautan ke bagian DA-04 · Lookup, tanggal, teks">#</a></h2>
 <p><strong>4.1</strong> Berapa gaji pokok KRY-0150?</p>
 <ul>
 <li>Jawaban: <strong>Rp 8,400,000</strong></li>
@@ -242,7 +280,7 @@
 <li>Jawaban: <strong>Andi</strong></li>
 <li>Contoh rumus: <code>=LEFT(XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B),FIND(&quot; &quot;,XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B))-1)</code></li>
 </ul>
-<h2>DA-05 · Data cleaning (sheet Data_Kotor)</h2>
+<h2 id="da-05-data-cleaning-sheet-data-kotor">DA-05 · Data cleaning (sheet Data_Kotor)<a class="heading-anchor" href="#da-05-data-cleaning-sheet-data-kotor" aria-label="Tautan ke bagian DA-05 · Data cleaning (sheet Data_Kotor)">#</a></h2>
 <p><strong>5.1</strong> Ada berapa baris di Data_Kotor (tanpa header)?</p>
 <ul>
 <li>Jawaban: <strong>45</strong></li>
@@ -273,52 +311,52 @@
 <li>Tanggal teks: ada 3 format (2025-02-21, 27/06/2025, 17 Mei 2023). Ingat Excel-mu en-US, jadi teks hari/bulan/tahun seperti 05/03/2021 akan dibaca <strong>3 Mei</strong>, bukan 5 Maret, dan 27/06/2025 malah gagal. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
 <li>Gaji teks: <code>=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;))</code>. Gaji yang sudah berupa angka tinggal dipakai langsung (cek dengan <code>ISNUMBER</code>).</li>
 </ul>
-<h2>DA-06 · PivotTable (sheet Karyawan)</h2>
+<h2 id="da-06-pivottable-sheet-karyawan">DA-06 · PivotTable (sheet Karyawan)<a class="heading-anchor" href="#da-06-pivottable-sheet-karyawan" aria-label="Tautan ke bagian DA-06 · PivotTable (sheet Karyawan)">#</a></h2>
 <p><strong>6.A</strong> Karyawan aktif per departemen (Rows: Departemen; Values: Count of ID, Average of Skor_Engagement, Average of Gaji_Pokok; Filter: Status = Aktif)</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Departemen</th>
-<th>Headcount aktif</th>
-<th>Rata-rata engagement</th>
-<th>Rata-rata gaji</th>
+<th class="num">Headcount aktif</th>
+<th class="num">Rata-rata engagement</th>
+<th class="num">Rata-rata gaji</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Sales</td>
-<td>28</td>
-<td>3.44</td>
-<td>Rp 9,703,571</td>
+<td class="num">28</td>
+<td class="num">3.44</td>
+<td class="num">Rp 9,703,571</td>
 </tr>
 <tr>
 <td>Operasional</td>
-<td>53</td>
-<td>3.45</td>
-<td>Rp 9,041,509</td>
+<td class="num">53</td>
+<td class="num">3.45</td>
+<td class="num">Rp 9,041,509</td>
 </tr>
 <tr>
 <td>Keuangan</td>
-<td>21</td>
-<td>3.99</td>
-<td>Rp 11,921,429</td>
+<td class="num">21</td>
+<td class="num">3.99</td>
+<td class="num">Rp 11,921,429</td>
 </tr>
 <tr>
 <td>HR</td>
-<td>20</td>
-<td>3.78</td>
-<td>Rp 9,495,000</td>
+<td class="num">20</td>
+<td class="num">3.78</td>
+<td class="num">Rp 9,495,000</td>
 </tr>
 <tr>
 <td>IT</td>
-<td>23</td>
-<td>3.74</td>
-<td>Rp 11,889,130</td>
+<td class="num">23</td>
+<td class="num">3.74</td>
+<td class="num">Rp 11,889,130</td>
 </tr>
 <tr>
 <td>Marketing</td>
-<td>34</td>
-<td>3.84</td>
-<td>Rp 12,657,353</td>
+<td class="num">34</td>
+<td class="num">3.84</td>
+<td class="num">Rp 12,657,353</td>
 </tr>
 </tbody></table></div>
 <p><strong>6.B</strong> Alasan keluar (Filter: Status = Keluar; Rows: Alasan_Keluar; Values: Count of ID, % of Column Total). Kolom terakhir = yang keluar di 2026 saja.</p>
@@ -326,46 +364,46 @@
 <thead>
 <tr>
 <th>Alasan</th>
-<th>Jumlah (semua tahun)</th>
-<th>% dari total keluar</th>
-<th>Keluar di 2026</th>
+<th class="num">Jumlah (semua tahun)</th>
+<th class="num">% dari total keluar</th>
+<th class="num">Keluar di 2026</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Karier</td>
-<td>28</td>
-<td>23.1%</td>
-<td>7</td>
+<td class="num">28</td>
+<td class="num">23.1%</td>
+<td class="num">7</td>
 </tr>
 <tr>
 <td>Gaji</td>
-<td>28</td>
-<td>23.1%</td>
-<td>7</td>
+<td class="num">28</td>
+<td class="num">23.1%</td>
+<td class="num">7</td>
 </tr>
 <tr>
 <td>Atasan</td>
-<td>19</td>
-<td>15.7%</td>
-<td>5</td>
+<td class="num">19</td>
+<td class="num">15.7%</td>
+<td class="num">5</td>
 </tr>
 <tr>
 <td>Pindah kota</td>
-<td>17</td>
-<td>14.0%</td>
-<td>3</td>
+<td class="num">17</td>
+<td class="num">14.0%</td>
+<td class="num">3</td>
 </tr>
 <tr>
 <td>Work-life balance</td>
-<td>15</td>
-<td>12.4%</td>
-<td>3</td>
+<td class="num">15</td>
+<td class="num">12.4%</td>
+<td class="num">3</td>
 </tr>
 <tr>
 <td>Diberhentikan</td>
-<td>14</td>
-<td>11.6%</td>
-<td>0</td>
+<td class="num">14</td>
+<td class="num">11.6%</td>
+<td class="num">0</td>
 </tr>
 </tbody></table></div>
 <p><strong>6.C</strong> Aktif vs Keluar (Rows: Status; Values: Count, Average of Skor_Engagement, Average of Rating_Kinerja)</p>
@@ -373,22 +411,22 @@
 <thead>
 <tr>
 <th>Status</th>
-<th>Jumlah</th>
-<th>Rata-rata engagement</th>
-<th>Rata-rata rating</th>
+<th class="num">Jumlah</th>
+<th class="num">Rata-rata engagement</th>
+<th class="num">Rata-rata rating</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Aktif</td>
-<td>179</td>
-<td>3.66</td>
-<td>3.25</td>
+<td class="num">179</td>
+<td class="num">3.66</td>
+<td class="num">3.25</td>
 </tr>
 <tr>
 <td>Keluar</td>
-<td>121</td>
-<td>3.23</td>
-<td>2.94</td>
+<td class="num">121</td>
+<td class="num">3.23</td>
+<td class="num">2.94</td>
 </tr>
 </tbody></table></div>
 <p><strong>6.1</strong> Turnover rate 2026 seluruh perusahaan: keluar 2026 / rata-rata (headcount 1 Jan 2026 + headcount 1 Des 2026).</p>
@@ -401,56 +439,56 @@
 <thead>
 <tr>
 <th>Departemen</th>
-<th>HC awal</th>
-<th>HC akhir</th>
-<th>Keluar 2026</th>
-<th>Turnover 2026</th>
+<th class="num">HC awal</th>
+<th class="num">HC akhir</th>
+<th class="num">Keluar 2026</th>
+<th class="num">Turnover 2026</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Sales</td>
-<td>32</td>
-<td>28</td>
-<td>12</td>
-<td>40.0%</td>
+<td class="num">32</td>
+<td class="num">28</td>
+<td class="num">12</td>
+<td class="num">40.0%</td>
 </tr>
 <tr>
 <td>Operasional</td>
-<td>47</td>
-<td>53</td>
-<td>4</td>
-<td>8.0%</td>
+<td class="num">47</td>
+<td class="num">53</td>
+<td class="num">4</td>
+<td class="num">8.0%</td>
 </tr>
 <tr>
 <td>Keuangan</td>
-<td>19</td>
-<td>21</td>
-<td>2</td>
-<td>10.0%</td>
+<td class="num">19</td>
+<td class="num">21</td>
+<td class="num">2</td>
+<td class="num">10.0%</td>
 </tr>
 <tr>
 <td>HR</td>
-<td>18</td>
-<td>20</td>
-<td>1</td>
-<td>5.3%</td>
+<td class="num">18</td>
+<td class="num">20</td>
+<td class="num">1</td>
+<td class="num">5.3%</td>
 </tr>
 <tr>
 <td>IT</td>
-<td>18</td>
-<td>23</td>
-<td>1</td>
-<td>4.9%</td>
+<td class="num">18</td>
+<td class="num">23</td>
+<td class="num">1</td>
+<td class="num">4.9%</td>
 </tr>
 <tr>
 <td>Marketing</td>
-<td>31</td>
-<td>34</td>
-<td>5</td>
-<td>15.4%</td>
+<td class="num">31</td>
+<td class="num">34</td>
+<td class="num">5</td>
+<td class="num">15.4%</td>
 </tr>
 </tbody></table></div>
-<h2>HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)</h2>
+<h2 id="hr-02-hr-07-rekrutmen-sheet-rekrutmen">HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)<a class="heading-anchor" href="#hr-02-hr-07-rekrutmen-sheet-rekrutmen" aria-label="Tautan ke bagian HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)">#</a></h2>
 <p><strong>R.1</strong> Ada berapa pelamar di 2026?</p>
 <ul>
 <li>Jawaban: <strong>240</strong></li>
@@ -476,39 +514,39 @@
 <thead>
 <tr>
 <th>Tahap</th>
-<th>Jumlah kandidat</th>
-<th>% dari semua pelamar</th>
+<th class="num">Jumlah kandidat</th>
+<th class="num">% dari semua pelamar</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Screening CV</td>
-<td>240</td>
-<td>100.0%</td>
+<td class="num">240</td>
+<td class="num">100.0%</td>
 </tr>
 <tr>
 <td>Psikotes</td>
-<td>144</td>
-<td>60.0%</td>
+<td class="num">144</td>
+<td class="num">60.0%</td>
 </tr>
 <tr>
 <td>Interview HR</td>
-<td>88</td>
-<td>36.7%</td>
+<td class="num">88</td>
+<td class="num">36.7%</td>
 </tr>
 <tr>
 <td>Interview User</td>
-<td>56</td>
-<td>23.3%</td>
+<td class="num">56</td>
+<td class="num">23.3%</td>
 </tr>
 <tr>
 <td>Offering</td>
-<td>33</td>
-<td>13.8%</td>
+<td class="num">33</td>
+<td class="num">13.8%</td>
 </tr>
 <tr>
 <td>Diterima</td>
-<td>26</td>
-<td>10.8%</td>
+<td class="num">26</td>
+<td class="num">10.8%</td>
 </tr>
 </tbody></table></div>
 <p><strong>R.6</strong> Efektivitas sumber kandidat</p>
@@ -516,49 +554,49 @@
 <thead>
 <tr>
 <th>Sumber</th>
-<th>Pelamar</th>
-<th>Diterima</th>
-<th>Conversion rate</th>
-<th>Rata-rata time-to-hire (hari)</th>
+<th class="num">Pelamar</th>
+<th class="num">Diterima</th>
+<th class="num">Conversion rate</th>
+<th class="num">Rata-rata time-to-hire (hari)</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Jobstreet</td>
-<td>73</td>
-<td>8</td>
-<td>11.0%</td>
-<td>35.1</td>
+<td class="num">73</td>
+<td class="num">8</td>
+<td class="num">11.0%</td>
+<td class="num">35.1</td>
 </tr>
 <tr>
 <td>LinkedIn</td>
-<td>71</td>
-<td>6</td>
-<td>8.5%</td>
-<td>42.7</td>
+<td class="num">71</td>
+<td class="num">6</td>
+<td class="num">8.5%</td>
+<td class="num">42.7</td>
 </tr>
 <tr>
 <td>Website</td>
-<td>32</td>
-<td>1</td>
-<td>3.1%</td>
-<td>19.0</td>
+<td class="num">32</td>
+<td class="num">1</td>
+<td class="num">3.1%</td>
+<td class="num">19.0</td>
 </tr>
 <tr>
 <td>Kampus</td>
-<td>35</td>
-<td>3</td>
-<td>8.6%</td>
-<td>29.3</td>
+<td class="num">35</td>
+<td class="num">3</td>
+<td class="num">8.6%</td>
+<td class="num">29.3</td>
 </tr>
 <tr>
 <td>Referral</td>
-<td>29</td>
-<td>8</td>
-<td>27.6%</td>
-<td>22.9</td>
+<td class="num">29</td>
+<td class="num">8</td>
+<td class="num">27.6%</td>
+<td class="num">22.9</td>
 </tr>
 </tbody></table></div>
-<h2>HR-06 &amp; HR-07 · Survei engagement (sheet Survei)</h2>
+<h2 id="hr-06-hr-07-survei-engagement-sheet-survei">HR-06 &amp; HR-07 · Survei engagement (sheet Survei)<a class="heading-anchor" href="#hr-06-hr-07-survei-engagement-sheet-survei" aria-label="Tautan ke bagian HR-06 &amp; HR-07 · Survei engagement (sheet Survei)">#</a></h2>
 <p><strong>S.1</strong> Ada berapa responden?</p>
 <ul>
 <li>Jawaban: <strong>250</strong></li>
@@ -591,63 +629,63 @@
 <thead>
 <tr>
 <th>Departemen</th>
-<th>Responden</th>
-<th>Engagement</th>
-<th>Q4 Atasan</th>
-<th>Q7 Beban kerja</th>
-<th>eNPS</th>
+<th class="num">Responden</th>
+<th class="num">Engagement</th>
+<th class="num">Q4 Atasan</th>
+<th class="num">Q7 Beban kerja</th>
+<th class="num">eNPS</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Sales</td>
-<td>62</td>
-<td>2.92</td>
-<td>2.31</td>
-<td>2.67</td>
-<td>-21.0</td>
+<td class="num">62</td>
+<td class="num">2.92</td>
+<td class="num">2.31</td>
+<td class="num">2.67</td>
+<td class="num">-21.0</td>
 </tr>
 <tr>
 <td>Operasional</td>
-<td>75</td>
-<td>3.29</td>
-<td>3.42</td>
-<td>2.69</td>
-<td>2.7</td>
+<td class="num">75</td>
+<td class="num">3.29</td>
+<td class="num">3.42</td>
+<td class="num">2.69</td>
+<td class="num">2.7</td>
 </tr>
 <tr>
 <td>Keuangan</td>
-<td>22</td>
-<td>3.45</td>
-<td>3.27</td>
-<td>3.09</td>
-<td>27.3</td>
+<td class="num">22</td>
+<td class="num">3.45</td>
+<td class="num">3.27</td>
+<td class="num">3.09</td>
+<td class="num">27.3</td>
 </tr>
 <tr>
 <td>HR</td>
-<td>16</td>
-<td>3.63</td>
-<td>3.40</td>
-<td>3.38</td>
-<td>25.0</td>
+<td class="num">16</td>
+<td class="num">3.63</td>
+<td class="num">3.40</td>
+<td class="num">3.38</td>
+<td class="num">25.0</td>
 </tr>
 <tr>
 <td>IT</td>
-<td>36</td>
-<td>3.60</td>
-<td>3.58</td>
-<td>3.25</td>
-<td>11.1</td>
+<td class="num">36</td>
+<td class="num">3.60</td>
+<td class="num">3.58</td>
+<td class="num">3.25</td>
+<td class="num">11.1</td>
 </tr>
 <tr>
 <td>Marketing</td>
-<td>39</td>
-<td>3.22</td>
-<td>2.92</td>
-<td>3.10</td>
-<td>-2.6</td>
+<td class="num">39</td>
+<td class="num">3.22</td>
+<td class="num">2.92</td>
+<td class="num">3.10</td>
+<td class="num">-2.6</td>
 </tr>
 </tbody></table></div>
-<h2>DA-08 · Statistik</h2>
+<h2 id="da-08-statistik">DA-08 · Statistik<a class="heading-anchor" href="#da-08-statistik" aria-label="Tautan ke bagian DA-08 · Statistik">#</a></h2>
 <p><strong>T.1</strong> Korelasi (Pearson r) Skor_Engagement dengan Rating_Kinerja, semua 300 baris?</p>
 <ul>
 <li>Jawaban: <strong>0.412</strong></li>
@@ -675,35 +713,33 @@
 <li>Engagement karyawan aktif (M = 3.66) lebih tinggi daripada yang keluar (M = 3.23), Welch t(249.3) = 5.97, p &lt; .001, d = 0.71.</li>
 </ul>
 
-        </article>
+            </article>
 
-        <div class="lesson-done">
-          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+            <div class="lesson-done">
+              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+            </div>
+
+            
+            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-08-karier-dan-portofolio.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-08 Karier &amp; portofolio</span></a></nav>
+          </div>
         </div>
+      </main>
 
-        
-        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-08-karier-dan-portofolio.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-08 Karier &amp; portofolio</span></a></nav>
-      </div>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__meta">
-        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
-        <p class="site-footer__note">
-          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
-        </p>
-      </div>
-      <nav class="site-footer__links" aria-label="Tautan bawah">
-        <a href="lembar-kerja.html">Lembar kerja</a>
-        <a href="kunci-jawaban.html">Kunci jawaban</a>
-        <a href="ujian.html">Ujian akhir</a>
-        <a href="progres.html">Progres</a>
-      </nav>
+      <footer class="app-footer">
+        <div class="app-footer__meta">
+          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
+          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
+        </div>
+        <nav class="app-footer__links" aria-label="Tautan bawah">
+          <a href="lembar-kerja.html">Lembar kerja</a>
+          <a href="kunci-jawaban.html">Kunci jawaban</a>
+          <a href="ujian.html">Ujian akhir</a>
+          <a href="progres.html">Progres</a>
+        </nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
