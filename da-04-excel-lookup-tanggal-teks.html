@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-04 · Lookup, Tanggal, dan Teks · Belajar Data &amp; HR</title>
+  <meta name="description" content="Tujuan modul: mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-04-excel-lookup-tanggal-teks">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link is-current" aria-current="page" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">DA-04</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
+        <article class="prose">
+          <h1>DA-04 · Lookup, Tanggal, dan Teks</h1>
+<p><strong>Tujuan modul:</strong> mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).</p>
+<h2>1. Lookup: mencari data berdasarkan kunci</h2>
+<p>Bayangkan kamu punya daftar 20 ID karyawan yang ikut pelatihan, dan kamu butuh departemen serta gaji mereka dari data induk. Mencari manual satu per satu itu lambat dan rawan salah. Lookup melakukannya otomatis.</p>
+<p>Syarat utamanya: ada <strong>kunci</strong> yang sama di kedua tempat, biasanya ID. Itu sebabnya setiap data karyawan yang baik punya ID unik. Nama bukan kunci yang baik, karena bisa ada dua &quot;Andi Pratama&quot;.</p>
+<h3>XLOOKUP (cara modern, pakai ini)</h3>
+<pre><code>=XLOOKUP(yang_dicari, kolom_tempat_mencari, kolom_hasil, [kalau_tidak_ketemu], [mode_cocok])
+
+=XLOOKUP(&quot;KRY-0150&quot;, Karyawan!A:A, Karyawan!M:M)
+         └ cari ini   └ di kolom ID   └ ambil gajinya
+</code></pre>
+<p>Biasanya <code>yang_dicari</code> berupa referensi sel, bukan teks yang diketik:</p>
+<pre><code>=XLOOKUP(A2, Karyawan!A:A, Karyawan!F:F, &quot;Tidak ada&quot;)
+</code></pre>
+<p>Kelebihan XLOOKUP:</p>
+<ul>
+<li>Kolom hasil boleh di <strong>kiri</strong> kolom pencarian.</li>
+<li>Defaultnya <strong>cocok persis</strong>, jadi lebih aman.</li>
+<li>Ada argumen &quot;kalau tidak ketemu&quot;, tidak perlu IFERROR.</li>
+<li>Bisa mengembalikan beberapa kolom sekaligus: <code>=XLOOKUP(A2,Karyawan!A:A,Karyawan!F:H)</code> mengambil Departemen, Level, dan Kota.</li>
+</ul>
+<h3>VLOOKUP (cara lama, tetap wajib paham)</h3>
+<p>Masih sangat banyak dipakai di file perusahaan dan <strong>sering muncul di tes Excel saat rekrutmen</strong>.</p>
+<pre><code>=VLOOKUP(yang_dicari, tabel, nomor_kolom, FALSE)
+
+=VLOOKUP(&quot;KRY-0042&quot;, Karyawan!A:Q, 6, FALSE)
+                     └ tabel A sampai Q
+                                    └ ambil kolom ke-6 dari kiri tabel (F = Departemen)
+                                       └ FALSE = cocok persis
+</code></pre>
+<p>Kelemahan yang harus kamu ingat:</p>
+<ol>
+<li>Kolom yang dicari <strong>harus paling kiri</strong> di tabel.</li>
+<li>Nomor kolom ditulis manual. Kalau ada kolom baru disisipkan, hasilnya bisa diam-diam salah.</li>
+<li><strong>Lupa menulis <code>FALSE</code></strong> adalah kesalahan klasik. Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error.</li>
+</ol>
+<h3>INDEX + MATCH</h3>
+<p>Kombinasi lama yang fleksibel, sering ditemui di file lama:</p>
+<pre><code>=INDEX(Karyawan!M:M, MATCH(&quot;KRY-0150&quot;, Karyawan!A:A, 0))
+</code></pre>
+<p><code>MATCH</code> mencari posisi baris, <code>INDEX</code> mengambil isi di posisi itu. Cukup pahami cara membacanya.</p>
+<h3>Lookup perkiraan untuk tabel rentang</h3>
+<p>Ada satu kasus di mana pencocokan perkiraan justru yang kita mau, yaitu tabel rentang. Contoh: menentukan grade berdasarkan gaji.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Batas bawah (kolom V)</th>
+<th>Grade (kolom W)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>G1</td>
+</tr>
+<tr>
+<td>8,000,000</td>
+<td>G2</td>
+</tr>
+<tr>
+<td>15,000,000</td>
+<td>G3</td>
+</tr>
+<tr>
+<td>25,000,000</td>
+<td>G4</td>
+</tr>
+</tbody></table></div>
+<pre><code>=XLOOKUP(M2, $V$2:$V$5, $W$2:$W$5, , -1)
+</code></pre>
+<p>Argumen terakhir <code>-1</code> artinya &quot;kalau tidak ada yang persis sama, ambil yang lebih kecil terdekat&quot;. Gaji 9,5 juta → batas 8 juta → G2. Ini lebih rapi daripada IF bertingkat kalau kategorinya banyak.</p>
+<h2>2. Tanggal</h2>
+<p>Ingat dari DA-02: tanggal adalah angka. Semua fungsi tanggal berangkat dari situ.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DATE(th,bl,tgl)</code></td>
+<td>Membuat tanggal</td>
+<td><code>=DATE(2026,12,1)</code></td>
+</tr>
+<tr>
+<td><code>TODAY()</code></td>
+<td>Tanggal hari ini (berubah setiap hari)</td>
+<td><code>=TODAY()</code></td>
+</tr>
+<tr>
+<td><code>YEAR</code>, <code>MONTH</code>, <code>DAY</code></td>
+<td>Mengambil bagian tanggal</td>
+<td><code>=YEAR(I2)</code> → tahun masuk</td>
+</tr>
+<tr>
+<td><code>DATEDIF(awal,akhir,&quot;y&quot;)</code></td>
+<td>Selisih tahun penuh</td>
+<td>Usia, masa kerja</td>
+</tr>
+<tr>
+<td><code>DATEDIF(awal,akhir,&quot;m&quot;)</code></td>
+<td>Selisih bulan penuh</td>
+<td>Masa kerja dalam bulan</td>
+</tr>
+<tr>
+<td><code>EOMONTH(tgl,0)</code></td>
+<td>Akhir bulan</td>
+<td>Tanggal cut-off payroll</td>
+</tr>
+<tr>
+<td><code>NETWORKDAYS(awal,akhir,[libur])</code></td>
+<td>Jumlah hari kerja (Senin–Jumat), bisa dikurangi daftar libur</td>
+<td>Menghitung hari kerja untuk gaji prorata</td>
+</tr>
+<tr>
+<td><code>TEXT(tgl,&quot;mmmm yyyy&quot;)</code></td>
+<td>Tanggal jadi teks</td>
+<td><code>December 2026</code></td>
+</tr>
+<tr>
+<td><code>WEEKDAY(tgl,2)</code></td>
+<td>Hari ke berapa (1 = Senin)</td>
+<td>Analisis absen per hari</td>
+</tr>
+</tbody></table></div>
+<h3>DATEDIF: fungsi tersembunyi</h3>
+<p><code>DATEDIF</code> tidak muncul di daftar saran saat diketik, tapi berfungsi. Ini peninggalan versi lama yang tetap dipertahankan.</p>
+<pre><code>Usia per 1 Desember 2026
+=DATEDIF(D2, DATE(2026,12,1), &quot;y&quot;)
+
+Masa kerja dalam tahun (dengan desimal), untuk karyawan aktif
+=DATEDIF(I2, DATE(2026,12,1), &quot;m&quot;)/12
+</code></pre>
+<h3>Kenapa memakai tanggal acuan, bukan TODAY()?</h3>
+<p><code>TODAY()</code> berubah setiap hari. Laporan yang kamu buat hari ini akan menunjukkan angka berbeda kalau dibuka bulan depan. Di laporan resmi, biasanya ada <strong>tanggal cut-off</strong> (&quot;data per 1 Desember 2026&quot;). Taruh tanggal itu di satu sel, misalnya <code>Simulasi!C2</code>, dan rujuk dengan <code>$</code>. Semua soal di materi ini memakai 1 Desember 2026.</p>
+<h3>Masa kerja untuk yang sudah keluar</h3>
+<p>Karyawan yang sudah keluar masa kerjanya dihitung sampai tanggal keluar, bukan sampai hari ini:</p>
+<pre><code>=DATEDIF(I2, IF(J2=&quot;&quot;, DATE(2026,12,1), J2), &quot;m&quot;)/12
+</code></pre>
+<h2>3. Teks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TRIM</code></td>
+<td>Hapus spasi berlebih</td>
+<td><code>&quot;  Andi   Pratama &quot;</code> → <code>&quot;Andi Pratama&quot;</code></td>
+</tr>
+<tr>
+<td><code>PROPER</code> / <code>UPPER</code> / <code>LOWER</code></td>
+<td>Ubah huruf besar-kecil</td>
+<td><code>PROPER(&quot;andi pratama&quot;)</code> → <code>Andi Pratama</code></td>
+</tr>
+<tr>
+<td><code>LEN</code></td>
+<td>Panjang teks</td>
+<td>Cek ID yang panjangnya tidak wajar</td>
+</tr>
+<tr>
+<td><code>LEFT</code> / <code>RIGHT</code> / <code>MID</code></td>
+<td>Ambil sebagian teks</td>
+<td><code>RIGHT(&quot;KRY-0150&quot;,4)</code> → <code>0150</code></td>
+</tr>
+<tr>
+<td><code>FIND</code> / <code>SEARCH</code></td>
+<td>Posisi suatu karakter (SEARCH tidak peduli huruf besar-kecil)</td>
+<td><code>FIND(&quot; &quot;,B2)</code> → posisi spasi pertama</td>
+</tr>
+<tr>
+<td><code>TEXTBEFORE</code> / <code>TEXTAFTER</code></td>
+<td>Ambil teks sebelum/sesudah pemisah</td>
+<td><code>TEXTBEFORE(B2,&quot; &quot;)</code> → nama depan</td>
+</tr>
+<tr>
+<td><code>SUBSTITUTE</code></td>
+<td>Ganti teks</td>
+<td><code>SUBSTITUTE(&quot;Rp 7.500.000&quot;,&quot;.&quot;,&quot;&quot;)</code></td>
+</tr>
+<tr>
+<td><code>&amp;</code> / <code>CONCAT</code> / <code>TEXTJOIN</code></td>
+<td>Sambung teks</td>
+<td><code>=B2&amp;&quot; - &quot;&amp;F2</code></td>
+</tr>
+<tr>
+<td><code>VALUE</code></td>
+<td>Teks angka jadi angka</td>
+<td><code>VALUE(&quot;7500000&quot;)</code></td>
+</tr>
+</tbody></table></div>
+<p>Contoh cara lama mengambil nama depan (masih sering ditemui):</p>
+<pre><code>=LEFT(B2, FIND(&quot; &quot;,B2)-1)
+</code></pre>
+<p><code>FIND</code> mencari posisi spasi (misalnya posisi 5 pada &quot;Andi Pratama&quot;), lalu <code>LEFT</code> mengambil 5−1 = 4 karakter pertama: &quot;Andi&quot;.</p>
+<h2>4. Rumus dinamis: UNIQUE, SORT, FILTER</h2>
+<p>Excel 365 punya rumus yang hasilnya <strong>&quot;tumpah&quot;</strong> (<em>spill</em>) ke banyak sel sekaligus. Cukup tulis di satu sel.</p>
+<pre><code>Daftar departemen unik:
+=UNIQUE(Karyawan!F2:F301)
+
+Daftar departemen unik, urut abjad:
+=SORT(UNIQUE(Karyawan!F2:F301))
+
+Semua karyawan aktif di IT (seluruh kolom):
+=FILTER(Karyawan!A2:Q301, (Karyawan!F2:F301=&quot;IT&quot;)*(Karyawan!K2:K301=&quot;Aktif&quot;))
+
+Median gaji karyawan aktif:
+=MEDIAN(FILTER(Karyawan!M2:M301, Karyawan!K2:K301=&quot;Aktif&quot;))
+</code></pre>
+<p>Catatan:</p>
+<ul>
+<li>Di FILTER, tanda <code>*</code> berarti <strong>DAN</strong>, tanda <code>+</code> berarti <strong>ATAU</strong>.</li>
+<li>Kalau muncul <code>#SPILL!</code>, ada sel di area tumpahan yang sudah terisi. Kosongkan area di bawah/kanan rumus.</li>
+<li>Rumus dinamis lebih aman memakai range yang jelas (<code>F2:F301</code>) daripada satu kolom penuh (<code>F:F</code>), supaya tidak memproses sejuta baris kosong.</li>
+</ul>
+<h2>5. Latihan DA-04</h2>
+<p>Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-04.</p>
+<p><strong>4.1</strong> Berapa gaji pokok KRY-0150? (XLOOKUP)</p>
+<p><strong>4.2</strong> KRY-0042 bekerja di departemen apa? (XLOOKUP)</p>
+<p><strong>4.3</strong> Kerjakan 4.2 dengan VLOOKUP. Kolom ke berapa yang harus kamu tulis?</p>
+<p><strong>4.4</strong> Berapa usia KRY-0001 per 1 Desember 2026?</p>
+<p><strong>4.5</strong> Buat kolom bantu <code>Usia</code>. Berapa rata-rata usia karyawan aktif?</p>
+<p><strong>4.6</strong> Buat kolom bantu <code>Masa_Kerja</code> (tahun, pakai DATEDIF bulan dibagi 12). Berapa rata-rata masa kerja karyawan aktif?</p>
+<p><strong>4.7</strong> Berapa orang yang masuk (direkrut) sepanjang 2025?</p>
+<p><strong>4.8</strong> Berapa orang yang keluar sepanjang 2026 (sampai 30 November)?</p>
+<p><strong>4.9</strong> Ambil nama depan KRY-0007 dengan TEXTBEFORE.</p>
+<p><strong>4.10</strong> Kerjakan 4.9 dengan LEFT + FIND.</p>
+<p><strong>4.11 (tanpa kunci angka)</strong> Di sheet baru, buat daftar 5 ID: KRY-0010, KRY-0020, KRY-0030, KRY-0040, KRY-9999. Ambil nama, departemen, dan status mereka dengan <strong>satu</strong> XLOOKUP per baris yang mengembalikan beberapa kolom sekaligus. Apa yang terjadi pada KRY-9999? Buat supaya tampil &quot;ID tidak ditemukan&quot;.</p>
+<p><strong>4.12 (tanpa kunci angka)</strong> Pakai <code>FILTER</code> untuk menampilkan semua karyawan aktif yang engagement-nya di bawah 3 <strong>dan</strong> rating kinerjanya 4 ke atas. Ini kelompok yang di HR sering disebut &quot;<em>talent at risk</em>&quot;: berkinerja bagus tapi mulai tidak betah. Ada berapa orang? Dari departemen mana saja?</p>
+<p><strong>4.13 (refleksi)</strong> Kenapa nama karyawan bukan kunci lookup yang baik? Tuliskan satu kejadian nyata yang bisa terjadi kalau kamu memakai nama sebagai kunci.</p>
+<p>Lanjut ke <strong><a href="da-05-excel-data-cleaning.html">DA-05 · Data Cleaning</a></strong>.</p>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        <section class="quiz" id="kuis" data-quiz-id="da-04" data-mode="practice" aria-labelledby="kuis-title">
+  <p class="eyebrow">Kuis DA-04</p>
+  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
+  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
+  <script type="application/json" class="quiz__data">{"id":"da-04","title":"Lookup, tanggal, teks","questions":[{"id":"da-04-01","q":"Kelebihan XLOOKUP dibanding VLOOKUP adalah...","options":["XLOOKUP hanya bisa mencari angka","XLOOKUP lebih cepat diketik karena argumennya lebih sedikit","XLOOKUP otomatis membersihkan spasi","Kolom hasil boleh di kiri kolom pencarian dan defaultnya mencari yang cocok persis"],"answer":3,"explain":"VLOOKUP mewajibkan kolom yang dicari di paling kiri dan rawan salah kalau lupa FALSE. XLOOKUP lebih fleksibel dan lebih aman."},{"id":"da-04-02","q":"Pada `=VLOOKUP(\"KRY-0042\",Karyawan!A:Q,6,FALSE)`, angka 6 artinya...","options":["Ambil kolom ke-6 dari kiri tabel A:Q","Cari di baris ke-6","Ambil 6 hasil sekaligus","Ambil kolom F dari sheet mana pun"],"answer":0,"explain":"Nomor kolom dihitung dari kolom pertama tabel. Kolom ke-6 dari A adalah F (Departemen)."},{"id":"da-04-03","q":"Apa yang terjadi kalau argumen `FALSE` di VLOOKUP lupa ditulis?","options":["Selalu muncul error #N/A","VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error","Excel otomatis menambahkan FALSE","Hasilnya selalu nol"],"answer":1,"explain":"Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan. Ini kesalahan klasik yang berbahaya karena hasilnya terlihat wajar."},{"id":"da-04-04","q":"Rumus mana yang menghitung usia per 1 Desember 2026 dari tanggal lahir di D2?","options":["`=YEAR(D2)-2026`","`=DATEDIF(DATE(2026,12,1),D2,\"y\")`","`=DATEDIF(D2,DATE(2026,12,1),\"y\")`","`=D2-DATE(2026,12,1)`"],"answer":2,"explain":"DATEDIF menerima tanggal awal dulu, lalu tanggal akhir, lalu satuan. \"y\" = tahun penuh."},{"id":"da-04-05","q":"Kenapa laporan resmi sebaiknya memakai tanggal acuan (cut-off) seperti 1 Des 2026 daripada `TODAY()`?","options":["Karena TODAY() tidak ada di Excel 365","Karena TODAY() lebih lambat","Karena DATEDIF tidak bisa dipakai bersama TODAY()","Supaya angka di laporan tidak berubah setiap kali file dibuka di hari berbeda"],"answer":3,"explain":"TODAY() berubah setiap hari, jadi usia dan masa kerja di laporan ikut berubah. Tanggal cut-off membuat laporan konsisten."},{"id":"da-04-06","q":"Rumus mana yang mengambil nama depan dari \"Andi Pratama\" di sel B2?","options":["`=TEXTBEFORE(B2,\" \")`","`=TEXTAFTER(B2,\" \")`","`=RIGHT(B2,4)`","`=TRIM(B2)`"],"answer":0,"explain":"TEXTBEFORE mengambil teks sebelum pemisah pertama (spasi). Cara lama: `=LEFT(B2,FIND(\" \",B2)-1)`."},{"id":"da-04-07","q":"Muncul error `#SPILL!` pada rumus `=UNIQUE(Karyawan!F2:F301)`. Penyebab paling mungkin adalah...","options":["Data departemen terlalu sedikit","Area tempat hasil \"tumpah\" terhalang sel yang sudah berisi","UNIQUE hanya bisa dipakai di sheet yang sama","Ada departemen yang namanya sama"],"answer":1,"explain":"Rumus dinamis menuliskan hasil ke banyak sel. Kosongkan sel di bawah/kanan rumus supaya hasilnya bisa tumpah."},{"id":"da-04-08","q":"Pada `FILTER(data,(F2:F301=\"IT\")*(K2:K301=\"Aktif\"))`, tanda `*` antara dua syarat berarti...","options":["ATAU","Kalikan gaji","Wildcard","DAN"],"answer":3,"explain":"Di FILTER, `*` berarti kedua syarat harus benar (DAN). Tanda `+` berarti salah satu benar (ATAU)."},{"id":"da-04-09","q":"Tabel grade: batas bawah 0 = G1, 8 juta = G2, 15 juta = G3, 25 juta = G4. Dengan `XLOOKUP(M2,batas,grade,,-1)`, gaji 9.5 juta masuk grade apa?","options":["G1","G2","G3","#N/A"],"answer":1,"explain":"Mode -1 mengambil nilai persis atau yang lebih kecil terdekat. Batas terdekat di bawah 9.5 juta adalah 8 juta, yaitu G2."},{"id":"da-04-10","q":"Kenapa nama karyawan bukan kunci lookup yang baik?","options":["Karena nama terlalu panjang untuk Excel","Karena XLOOKUP tidak bisa mencari teks","Karena bisa ada dua orang bernama sama dan penulisan nama sering berbeda-beda","Karena nama selalu huruf kapital"],"answer":2,"explain":"Kunci lookup harus unik dan konsisten. ID karyawan memenuhi syarat itu; nama tidak."}]}</script>
+</section>
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-03-excel-rumus-inti.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-03 Rumus inti</span></a><a class="pager__link pager__link--next" href="da-05-excel-data-cleaning.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-05 Data cleaning</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

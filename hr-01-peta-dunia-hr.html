@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR-01 · Peta Dunia HR · Belajar Data &amp; HR</title>
+  <meta name="description" content="Tujuan modul: memahami apa yang dikerjakan HR, fungsi-fungsi di dalamnya, istilah yang pasti kamu dengar di kantor, dan di mana lulusan psikologi biasanya berperan.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="hr-01-peta-dunia-hr">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link is-current" aria-current="page" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">HR-01</span><span>Jalur HR</span><span>~40 menit</span><span>10 soal kuis</span></p>
+        <article class="prose">
+          <h1>HR-01 · Peta Dunia HR</h1>
+<p><strong>Tujuan modul:</strong> memahami apa yang dikerjakan HR, fungsi-fungsi di dalamnya, istilah yang pasti kamu dengar di kantor, dan di mana lulusan psikologi biasanya berperan.</p>
+<h2>1. HR itu sebenarnya mengurus apa?</h2>
+<p>HR (<em>Human Resources</em>, di Indonesia sering disebut <strong>SDM</strong>, Sumber Daya Manusia, atau <strong>HCM</strong>, <em>Human Capital Management</em>) bertanggung jawab atas satu hal: <strong>memastikan perusahaan punya orang yang tepat, yang mampu dan mau bekerja dengan baik, dengan cara yang adil dan sesuai hukum.</strong></p>
+<p>Kalimat itu memuat empat tugas besar:</p>
+<ol>
+<li><strong>Orang yang tepat:</strong> merekrut dan menempatkan (rekrutmen, seleksi, penempatan).</li>
+<li><strong>Mampu:</strong> mengembangkan kemampuan (pelatihan, pengembangan karier).</li>
+<li><strong>Mau:</strong> menjaga motivasi dan keterikatan (engagement, kompensasi, budaya, kesejahteraan).</li>
+<li><strong>Adil dan sesuai hukum:</strong> aturan perusahaan, kontrak kerja, upah, BPJS, hubungan industrial.</li>
+</ol>
+<p>Kesalahpahaman umum: HR hanya &quot;bagian administrasi&quot; yang mengurus absen dan slip gaji. Administrasi memang bagian dari HR, tapi HR modern juga diharapkan menjadi <strong>mitra strategis</strong>: membantu pimpinan menjawab pertanyaan seperti &quot;Kita butuh berapa orang tahun depan?&quot;, &quot;Kenapa tim ini performanya turun?&quot;, &quot;Bagaimana kita tidak kehilangan talenta terbaik?&quot;</p>
+<h2>2. Siklus hidup karyawan (employee lifecycle)</h2>
+<p>Hampir semua pekerjaan HR bisa dipetakan ke perjalanan seorang karyawan, dari sebelum masuk sampai sesudah keluar:</p>
+<pre><code> Menarik     Merekrut     Orientasi    Mengembangkan   Mempertahankan    Berpisah
+(Attract) → (Recruit) → (Onboard) →  (Develop)    →  (Retain)       → (Separate)
+    │           │            │             │                │                │
+ employer    sourcing,   hari pertama,  pelatihan,     kompensasi,     resign/PHK,
+ branding    psikotes,   probation,     kinerja,       engagement,     exit interview,
+             interview   buddy          karier         kesejahteraan   alumni
+</code></pre>
+<p>Setiap tahap punya data dan metrik sendiri. Itulah yang dianalisis di people analytics (HR-07).</p>
+<h2>3. Fungsi-fungsi di dalam HR</h2>
+<p>Di perusahaan besar, setiap fungsi bisa jadi satu tim. Di perusahaan kecil, satu orang <strong>HR Generalist</strong> mengerjakan hampir semuanya.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Yang dikerjakan</th>
+<th>Contoh jabatan</th>
+<th>Kedekatan dengan psikologi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Talent Acquisition / Rekrutmen</strong></td>
+<td>Mencari, menyeleksi, merekrut kandidat</td>
+<td>Recruiter, TA Specialist</td>
+<td>★★★ (asesmen, wawancara)</td>
+</tr>
+<tr>
+<td><strong>Learning &amp; Development (L&amp;D)</strong></td>
+<td>Analisis kebutuhan pelatihan, merancang &amp; mengevaluasi pelatihan</td>
+<td>L&amp;D Officer, Trainer</td>
+<td>★★★ (psikologi belajar, motivasi)</td>
+</tr>
+<tr>
+<td><strong>Performance Management</strong></td>
+<td>Sistem KPI, penilaian kinerja, kalibrasi</td>
+<td>Performance Specialist</td>
+<td>★★ (bias penilaian, goal setting)</td>
+</tr>
+<tr>
+<td><strong>Compensation &amp; Benefits (C&amp;B)</strong></td>
+<td>Struktur gaji, insentif, tunjangan, benchmark gaji</td>
+<td>C&amp;B Analyst</td>
+<td>★ (persepsi keadilan)</td>
+</tr>
+<tr>
+<td><strong>Payroll &amp; HR Operations</strong></td>
+<td>Penggajian, BPJS, pajak, administrasi kontrak, absensi</td>
+<td>Payroll Officer, HR Admin</td>
+<td>★</td>
+</tr>
+<tr>
+<td><strong>Industrial / Employee Relations (IR/ER)</strong></td>
+<td>Peraturan perusahaan, PKB, serikat pekerja, disiplin, perselisihan</td>
+<td>IR Specialist</td>
+<td>★★ (konflik, negosiasi)</td>
+</tr>
+<tr>
+<td><strong>Organization Development (OD)</strong></td>
+<td>Struktur organisasi, budaya, manajemen perubahan, engagement</td>
+<td>OD Specialist</td>
+<td>★★★ (psikologi organisasi)</td>
+</tr>
+<tr>
+<td><strong>HR Business Partner (HRBP)</strong></td>
+<td>&quot;HR-nya&quot; satu divisi; jembatan antara HR dan pimpinan bisnis</td>
+<td>HRBP</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><strong>HRIS</strong></td>
+<td>Sistem informasi HR, data master karyawan</td>
+<td>HRIS Officer</td>
+<td>★ (tapi dekat ke data)</td>
+</tr>
+<tr>
+<td><strong>People Analytics</strong></td>
+<td>Analisis data karyawan untuk keputusan</td>
+<td>People Analyst</td>
+<td>★★★ (statistik, survei, perilaku)</td>
+</tr>
+<tr>
+<td><strong>Assessment Center</strong></td>
+<td>Asesmen untuk seleksi &amp; promosi</td>
+<td>Assessor</td>
+<td>★★★</td>
+</tr>
+</tbody></table></div>
+<p>Bintang menunjukkan seberapa langsung ilmu psikologi terpakai, bukan seberapa penting fungsinya. Semua fungsi saling bergantung.</p>
+<h2>4. Peran lulusan psikologi dan batas kewenangannya</h2>
+<p>Lulusan psikologi sering masuk lewat <strong>rekrutmen</strong>, <strong>L&amp;D</strong>, <strong>OD</strong>, atau <strong>assessment</strong>. Satu hal yang perlu kamu pahami sejak awal:</p>
+<blockquote>
+<p>Di Indonesia, menurut <strong>Kode Etik Psikologi HIMPSI</strong>, penggunaan alat tes psikologi untuk menegakkan kesimpulan (interpretasi dan diagnosis psikologis) adalah kewenangan <strong>psikolog</strong>, yaitu lulusan pendidikan profesi psikologi yang memiliki izin praktik. Lulusan S1 Psikologi umumnya boleh membantu administrasi dan skoring tes di bawah supervisi psikolog, tapi tidak menandatangani kesimpulan hasil psikotes.</p>
+</blockquote>
+<p>Artinya, kalau kamu bekerja di rekrutmen dengan gelar S1, kamu tetap bisa melakukan wawancara berbasis kompetensi, mengelola proses seleksi, dan menganalisis data. Tapi laporan psikologis harus disupervisi atau dikeluarkan oleh psikolog. Cek aturan terbaru HIMPSI dan kebijakan tempat kerjamu, karena ketentuan teknisnya bisa diperbarui.</p>
+<p>Banyak lulusan psikologi juga sukses di jalur yang tidak terkait alat tes sama sekali: HRBP, people analytics, L&amp;D, C&amp;B, bahkan data analyst di luar HR.</p>
+<h2>5. HR di perusahaan kecil vs besar</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Startup / perusahaan kecil</th>
+<th>Perusahaan besar / multinasional</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Struktur</td>
+<td>1–3 orang HR Generalist</td>
+<td>Tim per fungsi, ada HRBP</td>
+</tr>
+<tr>
+<td>Pekerjaan</td>
+<td>Semua hal, cepat, kurang prosedur</td>
+<td>Spesialis, banyak SOP</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Excel/Google Sheets</td>
+<td>HRIS (SAP SuccessFactors, Workday, Talenta, dll.)</td>
+</tr>
+<tr>
+<td>Belajar</td>
+<td>Luas, cepat, sering tanpa mentor</td>
+<td>Dalam, terstruktur, ada program MT</td>
+</tr>
+<tr>
+<td>Peluang data</td>
+<td>Kamu bisa jadi orang pertama yang merapikan data HR</td>
+<td>Ada tim people analytics atau HRIS</td>
+</tr>
+</tbody></table></div>
+<p>Keduanya bagus untuk awal karier, dengan pelajaran yang berbeda.</p>
+<h2>6. Kamus istilah HR Indonesia</h2>
+<p>Istilah-istilah ini akan sering kamu dengar di kantor:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti singkat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>PKWT</strong></td>
+<td>Perjanjian Kerja Waktu Tertentu, alias <strong>karyawan kontrak</strong></td>
+</tr>
+<tr>
+<td><strong>PKWTT</strong></td>
+<td>Perjanjian Kerja Waktu Tidak Tertentu, alias <strong>karyawan tetap</strong></td>
+</tr>
+<tr>
+<td><strong>Probation / masa percobaan</strong></td>
+<td>Masa uji coba (maks. 3 bulan), hanya untuk PKWTT</td>
+</tr>
+<tr>
+<td><strong>Alih daya / outsourcing</strong></td>
+<td>Pekerja yang dipekerjakan perusahaan penyedia jasa, ditempatkan di perusahaanmu</td>
+</tr>
+<tr>
+<td><strong>PP (Peraturan Perusahaan)</strong></td>
+<td>Aturan kerja yang dibuat perusahaan, disahkan Disnaker/Kemnaker</td>
+</tr>
+<tr>
+<td><strong>PKB (Perjanjian Kerja Bersama)</strong></td>
+<td>Aturan kerja hasil perundingan perusahaan dan serikat pekerja</td>
+</tr>
+<tr>
+<td><strong>Disnaker / Kemnaker</strong></td>
+<td>Dinas Tenaga Kerja (daerah) / Kementerian Ketenagakerjaan (pusat)</td>
+</tr>
+<tr>
+<td><strong>UMP / UMK</strong></td>
+<td>Upah minimum provinsi / kabupaten-kota, ditetapkan tiap tahun</td>
+</tr>
+<tr>
+<td><strong>THR</strong></td>
+<td>Tunjangan Hari Raya keagamaan, wajib dibayar</td>
+</tr>
+<tr>
+<td><strong>BPJS Kesehatan / BPJS Ketenagakerjaan</strong></td>
+<td>Jaminan sosial wajib (dibahas di HR-05)</td>
+</tr>
+<tr>
+<td><strong>PPh 21</strong></td>
+<td>Pajak penghasilan karyawan, dipotong dari gaji</td>
+</tr>
+<tr>
+<td><strong>SP1 / SP2 / SP3</strong></td>
+<td>Surat Peringatan bertingkat untuk pelanggaran disiplin</td>
+</tr>
+<tr>
+<td><strong>PHK</strong></td>
+<td>Pemutusan Hubungan Kerja</td>
+</tr>
+<tr>
+<td><strong>Pesangon</strong></td>
+<td>Uang yang wajib dibayar saat PHK, besarnya tergantung masa kerja dan alasan PHK</td>
+</tr>
+<tr>
+<td><strong>MPP (Manpower Planning)</strong></td>
+<td>Rencana kebutuhan jumlah karyawan</td>
+</tr>
+<tr>
+<td><strong>FPK / requisition</strong></td>
+<td>Formulir permintaan karyawan baru dari user</td>
+</tr>
+<tr>
+<td><strong>User</strong></td>
+<td>Atasan langsung calon karyawan (yang &quot;memakai&quot; karyawan itu)</td>
+</tr>
+<tr>
+<td><strong>Headcount (HC)</strong></td>
+<td>Jumlah karyawan</td>
+</tr>
+<tr>
+<td><strong>Job description (JD)</strong></td>
+<td>Uraian tugas dan tanggung jawab suatu jabatan</td>
+</tr>
+<tr>
+<td><strong>Grade / golongan</strong></td>
+<td>Tingkat jabatan untuk struktur gaji</td>
+</tr>
+<tr>
+<td><strong>KPI</strong></td>
+<td>Key Performance Indicator, indikator kinerja</td>
+</tr>
+<tr>
+<td><strong>MCU</strong></td>
+<td>Medical check-up, pemeriksaan kesehatan sebelum masuk kerja</td>
+</tr>
+<tr>
+<td><strong>Turnover</strong></td>
+<td>Perputaran karyawan (orang keluar)</td>
+</tr>
+<tr>
+<td><strong>Attrition</strong></td>
+<td>Sering dipakai sama dengan turnover; kadang khusus untuk keluar sukarela</td>
+</tr>
+</tbody></table></div>
+<h2>7. Latihan HR-01</h2>
+<p>Tidak ada kunci angka; ini untuk membangun peta mental.</p>
+<p><strong>H1.1</strong> Buka file latihan, sheet <strong>Karyawan</strong>. Untuk setiap kolom (Gaji_Pokok, Rating_Kinerja, Skor_Engagement, Jam_Pelatihan_2026, Alasan_Keluar, dst.), tulis fungsi HR mana yang <strong>menghasilkan</strong> data itu dan fungsi mana yang <strong>memakainya</strong>.</p>
+<p><strong>H1.2</strong> Petakan data latihan ke siklus hidup karyawan. Sheet mana yang mewakili tahap mana? Tahap apa yang <strong>tidak</strong> ada datanya di file ini?</p>
+<p><strong>H1.3</strong> Dari tabel fungsi HR di bagian 3, pilih 2 fungsi yang paling menarik bagimu. Cari 1 lowongan nyata untuk masing-masing. Apa saja persyaratannya? Mana yang sudah kamu punya?</p>
+<p><strong>H1.4 (refleksi)</strong> Kalau besok kamu diterima sebagai HR Generalist di perusahaan 80 orang yang belum punya data HR rapi, apa 3 hal pertama yang akan kamu lakukan? Simpan jawabanmu dan baca lagi setelah selesai HR-08.</p>
+<p>Lanjut ke <strong><a href="hr-02-rekrutmen-dan-seleksi.html">HR-02 · Rekrutmen dan Seleksi</a></strong>.</p>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        <section class="quiz" id="kuis" data-quiz-id="hr-01" data-mode="practice" aria-labelledby="kuis-title">
+  <p class="eyebrow">Kuis HR-01</p>
+  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
+  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
+  <script type="application/json" class="quiz__data">{"id":"hr-01","title":"Peta dunia HR","questions":[{"id":"hr-01-01","q":"Urutan siklus hidup karyawan (employee lifecycle) yang tepat adalah...","options":["Merekrut, menarik, mengembangkan, orientasi, berpisah, mempertahankan","Menarik, merekrut, orientasi, mengembangkan, mempertahankan, berpisah","Orientasi, menarik, merekrut, mempertahankan, mengembangkan, berpisah","Mengembangkan, merekrut, menarik, orientasi, mempertahankan, berpisah"],"answer":1,"explain":"Attract → Recruit → Onboard → Develop → Retain → Separate. Setiap tahap punya data dan metriknya sendiri."},{"id":"hr-01-02","q":"Di Indonesia, siapa yang berwenang menandatangani kesimpulan (interpretasi) hasil psikotes?","options":["Psikolog, yaitu lulusan pendidikan profesi psikologi yang punya izin praktik","Semua lulusan S1 Psikologi","Recruiter senior mana pun","Atasan langsung kandidat (user)"],"answer":0,"explain":"Menurut Kode Etik Psikologi HIMPSI, interpretasi dan kesimpulan alat tes psikologi adalah kewenangan psikolog. Lulusan S1 boleh membantu administrasi dan skoring di bawah supervisi."},{"id":"hr-01-03","q":"Fungsi HR yang tugasnya menjadi \"HR-nya\" satu divisi dan jembatan antara HR dengan pimpinan bisnis disebut...","options":["HRIS","Payroll","HR Business Partner (HRBP)","Industrial Relations"],"answer":2,"explain":"HRBP mendampingi satu divisi dan menerjemahkan kebutuhan bisnis menjadi program HR."},{"id":"hr-01-04","q":"Dalam istilah HR Indonesia, PKWT adalah...","options":["Karyawan tetap","Pekerja alih daya","Peraturan perusahaan","Karyawan kontrak (Perjanjian Kerja Waktu Tertentu)"],"answer":3,"explain":"PKWT = kontrak dengan jangka waktu tertentu. PKWTT = karyawan tetap."},{"id":"hr-01-05","q":"Apa beda Peraturan Perusahaan (PP) dan Perjanjian Kerja Bersama (PKB)?","options":["PP dibuat perusahaan dan disahkan Disnaker/Kemnaker; PKB hasil perundingan perusahaan dengan serikat pekerja","PP untuk karyawan kontrak, PKB untuk karyawan tetap","PP dibuat serikat pekerja, PKB dibuat perusahaan","Keduanya sama, hanya beda nama"],"answer":0,"explain":"Kalau perusahaan punya PKB, PKB menggantikan PP. Pembahasan lebih lanjut ada di HR-06."},{"id":"hr-01-06","q":"Di perusahaan kecil, biasanya siapa yang mengerjakan hampir semua fungsi HR?","options":["Tim people analytics","Satu sampai tiga orang HR Generalist","Konsultan dari luar negeri","Direktur keuangan"],"answer":1,"explain":"Di perusahaan kecil, HR Generalist mengerjakan banyak hal sekaligus. Di perusahaan besar, setiap fungsi bisa menjadi satu tim spesialis."},{"id":"hr-01-07","q":"Dalam rekrutmen, istilah \"user\" berarti...","options":["Kandidat yang melamar","Pengguna sistem HRIS","Atasan langsung calon karyawan yang nanti \"memakai\" karyawan itu","Petugas payroll"],"answer":2,"explain":"User biasanya ikut mewawancarai dan memutuskan karena dialah yang paling tahu kebutuhan posisinya."},{"id":"hr-01-08","q":"Fungsi HR mana yang PALING langsung memakai ilmu statistik, survei, dan perilaku dari kuliah psikologi?","options":["Payroll & HR Operations","Compensation & Benefits","HRIS","People Analytics"],"answer":3,"explain":"People analytics memakai statistik, desain survei, dan pemahaman perilaku untuk menjawab pertanyaan tentang karyawan."},{"id":"hr-01-09","q":"Masa percobaan (probation) paling lama berapa, dan berlaku untuk siapa?","options":["6 bulan, untuk semua karyawan","3 bulan, hanya untuk karyawan tetap (PKWTT)","1 bulan, hanya untuk karyawan kontrak","1 tahun, untuk karyawan magang"],"answer":1,"explain":"Probation maksimal 3 bulan dan hanya untuk PKWTT. Masa percobaan di PKWT batal demi hukum."},{"id":"hr-01-10","q":"Inti tanggung jawab HR menurut materi ini adalah memastikan perusahaan punya orang yang...","options":["Paling murah gajinya","Paling lama masa kerjanya","Tepat, mampu dan mau bekerja baik, dengan cara yang adil dan sesuai hukum","Paling banyak sertifikatnya"],"answer":2,"explain":"Empat kata kunci: orang yang tepat, mampu, mau, serta adil dan sesuai hukum. Hampir semua fungsi HR bisa dipetakan ke empat hal ini."}]}</script>
+</section>
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-09-langkah-berikutnya.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-09 Langkah berikutnya</span></a><a class="pager__link pager__link--next" href="hr-02-rekrutmen-dan-seleksi.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-02 Rekrutmen &amp; seleksi</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

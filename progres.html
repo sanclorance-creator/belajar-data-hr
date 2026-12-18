@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progres · Belajar Data &amp; HR</title>
+  <meta name="description" content="Ringkasan progres belajar dan Kunci Progres untuk memindahkan progres ke perangkat lain.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="progres">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link is-active" href="progres.html" aria-current="page">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <div class="container page-container">
+      <header class="page-header">
+        <p class="eyebrow">PROGRES BELAJAR</p>
+        <h1 class="page-title">Progres belajarmu</h1>
+        <p class="page-lead">
+          Progres disimpan di browser perangkat ini. Untuk pindah ke perangkat lain, pakai Kunci Progres di bawah.
+        </p>
+      </header>
+
+      <section class="page-section" aria-label="Angka ringkasan progres">
+        <div id="progress-summary">
+          <p class="muted-note">Memuat ringkasan progres…</p>
+        </div>
+      </section>
+
+      <section class="page-section" aria-labelledby="progress-table-title">
+        <div class="section-head section-head--compact">
+          <h2 class="section-subtitle" id="progress-table-title">Daftar modul</h2>
+        </div>
+        <div id="progress-list">
+          <p class="muted-note">Memuat daftar modul…</p>
+        </div>
+      </section>
+
+      <section class="page-section" aria-labelledby="sync-title">
+        <div class="surface-card sync-card">
+          <div class="sync-card__head">
+            <p class="eyebrow">KUNCI PROGRES</p>
+            <h2 class="section-title" id="sync-title">Pindahkan progres tanpa akun</h2>
+            <ol class="sync-steps">
+              <li>Di perangkat lama, salin kode di bawah.</li>
+              <li>Buka website ini di perangkat baru, masuk ke halaman Progres.</li>
+              <li>Tempel kodenya, lalu pilih Gabungkan.</li>
+            </ol>
+          </div>
+
+          <div class="sync-box">
+            <p class="sync-box__label">Kode perangkat ini</p>
+            <div class="sync-box__row">
+              <output id="sync-code" class="sync-code" aria-label="Kunci Progres saat ini">Memuat…</output>
+              <button type="button" id="sync-copy" class="btn btn--ghost">Salin kode</button>
+            </div>
+          </div>
+
+          <div class="sync-form">
+            <label class="field-label" for="sync-input">Punya kode dari perangkat lain?</label>
+            <input
+              id="sync-input"
+              class="sync-input"
+              type="text"
+              placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="characters"
+              aria-describedby="sync-hint"
+            >
+            <div class="sync-form__actions">
+              <button type="button" id="sync-merge" class="btn btn--primary">Gabungkan</button>
+              <button type="button" id="sync-replace" class="btn btn--ghost">Timpa</button>
+            </div>
+            <p class="sync-hint" id="sync-hint">
+              Gabungkan = ambil progres terbaik dari kedua perangkat (disarankan).
+              Timpa = ganti progres di perangkat ini dengan isi kode.
+            </p>
+            <p id="sync-msg" class="sync-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" aria-label="Pengaturan ulang progres">
+        <div class="danger-zone">
+          <div class="danger-zone__text">
+            <h2 class="danger-zone__title">Mulai ulang di perangkat ini</h2>
+            <p class="danger-zone__desc">
+              Menghapus semua tanda selesai dan skor kuis yang tersimpan di browser ini.
+            </p>
+          </div>
+          <button type="button" id="progress-reset" class="btn btn--danger">Hapus progres di perangkat ini</button>
+          <p id="reset-msg" class="sync-msg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+</body>
+</html>

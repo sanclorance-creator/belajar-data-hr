@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR-05 · Kompensasi dan Aturan Ketenagakerjaan · Belajar Data &amp; HR</title>
+  <meta name="description" content="Tujuan modul: memahami komponen kompensasi, cara perusahaan menyusun struktur gaji, aturan dasar ketenagakerjaan Indonesia yang paling sering muncul di pekerjaan HR, dan cara menghitung hal-hal sehari-hari seperti THR, lembur, dan potongan BPJS.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="hr-05-kompensasi-dan-aturan-ketenagakerjaan">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link is-current" aria-current="page" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">HR-05</span><span>Jalur HR</span><span>~70 menit</span><span>10 soal kuis</span></p>
+        <article class="prose">
+          <h1>HR-05 · Kompensasi dan Aturan Ketenagakerjaan</h1>
+<p><strong>Tujuan modul:</strong> memahami komponen kompensasi, cara perusahaan menyusun struktur gaji, aturan dasar ketenagakerjaan Indonesia yang paling sering muncul di pekerjaan HR, dan cara menghitung hal-hal sehari-hari seperti THR, lembur, dan potongan BPJS.</p>
+<blockquote>
+<p><strong>Penting: aturan bisa berubah.</strong> Bagian aturan di modul ini disusun berdasarkan peraturan yang diketahui sampai <strong>pertengahan 2026</strong>. Hukum ketenagakerjaan Indonesia sedang dalam masa perubahan: Mahkamah Konstitusi lewat <strong>Putusan No. 168/PUU-XXI/2023</strong> (diucapkan 31 Oktober 2024) memerintahkan pembentuk undang-undang membuat <strong>UU Ketenagakerjaan baru</strong> paling lama dua tahun, sekaligus mengubah tafsir beberapa pasal. Sebelum memakai angka atau aturan di sini untuk keputusan nyata, <strong>cek sumber resmi terbaru</strong>: JDIH Kemnaker (jdih.kemnaker.go.id), JDIH BPK (peraturan.bpk.go.id), situs BPJS, dan DJP (pajak.go.id). Untuk kasus nyata, konsultasikan dengan tim legal/IR.</p>
+</blockquote>
+<h2>1. Total rewards: kompensasi lebih dari gaji</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Contoh</th>
+<th>Sifat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gaji pokok</strong></td>
+<td>Rp8.000.000/bulan</td>
+<td>Tetap, dasar banyak perhitungan</td>
+</tr>
+<tr>
+<td><strong>Tunjangan tetap</strong></td>
+<td>Tunjangan jabatan, tunjangan keluarga (dibayar tetap tiap bulan)</td>
+<td>Tetap, tidak tergantung kehadiran</td>
+</tr>
+<tr>
+<td><strong>Tunjangan tidak tetap</strong></td>
+<td>Uang makan &amp; transport per hari hadir</td>
+<td>Tergantung kehadiran/kondisi</td>
+</tr>
+<tr>
+<td><strong>Insentif / bonus</strong></td>
+<td>Komisi sales, bonus tahunan berdasarkan kinerja</td>
+<td>Variabel</td>
+</tr>
+<tr>
+<td><strong>Benefit</strong></td>
+<td>BPJS, asuransi kesehatan tambahan, cuti, dana pensiun</td>
+<td>Perlindungan</td>
+</tr>
+<tr>
+<td><strong>Non-finansial</strong></td>
+<td>Fleksibilitas kerja, pengembangan, lingkungan kerja, pengakuan</td>
+<td>Sering diremehkan, padahal berpengaruh besar</td>
+</tr>
+</tbody></table></div>
+<p>Pembedaan <strong>tunjangan tetap</strong> dan <strong>tidak tetap</strong> penting, karena beberapa perhitungan (lembur, THR, pesangon) hanya memakai gaji pokok + tunjangan tetap.</p>
+<h2>2. Menyusun struktur gaji</h2>
+<h3>Keadilan internal dan eksternal</h3>
+<p>Dari psikologi, kamu mungkin kenal <strong>Equity Theory</strong> (Adams): orang membandingkan rasio <em>usaha : imbalan</em> miliknya dengan orang lain. Kalau merasa tidak adil, motivasi turun dan niat keluar naik. Di kompensasi ada dua jenis perbandingan:</p>
+<ul>
+<li><strong>Keadilan internal:</strong> &quot;Apakah gajiku adil dibanding rekan di perusahaan yang sama?&quot; Dijawab dengan <strong>evaluasi jabatan</strong> dan <strong>grading</strong>: jabatan dinilai bobotnya (tanggung jawab, kompleksitas, dampak), lalu dikelompokkan ke grade.</li>
+<li><strong>Keadilan eksternal:</strong> &quot;Apakah gajiku bersaing dengan perusahaan lain?&quot; Dijawab dengan <strong>survei gaji</strong> (<em>salary benchmark</em>) dari konsultan atau data pasar.</li>
+</ul>
+<h3>Rentang gaji (salary range)</h3>
+<p>Setiap grade punya rentang:</p>
+<pre><code>Grade Staff:     Minimum ──────── Midpoint ──────── Maksimum
+                 Rp5.600.000     Rp7.500.000      Rp9.400.000
+</code></pre>
+<ul>
+<li><strong>Midpoint</strong> biasanya diselaraskan dengan pasar (misalnya median pasar).</li>
+<li>Karyawan baru/belum berpengalaman di dekat minimum; karyawan senior yang sangat kompeten mendekati maksimum.</li>
+</ul>
+<h3>Compa-ratio</h3>
+<p>Alat analisis kompensasi yang paling sering dipakai:</p>
+<pre><code>Compa-ratio = Gaji aktual ÷ Midpoint grade
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Compa-ratio</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt; 0.90</td>
+<td>Di bawah pasar/posisi. Risiko keluar, atau memang masih baru</td>
+</tr>
+<tr>
+<td>0.90 – 1.10</td>
+<td>Wajar</td>
+</tr>
+<tr>
+<td>&gt; 1.10</td>
+<td>Di atas midpoint. Biasanya karyawan senior; kenaikan berikutnya mungkin dibatasi</td>
+</tr>
+</tbody></table></div>
+<p>Contoh: gaji Rp6.750.000 di grade dengan midpoint Rp7.500.000 → compa-ratio 0.90.</p>
+<h3>Kesetaraan upah (pay equity)</h3>
+<p>Analisis apakah ada perbedaan gaji yang <strong>tidak bisa dijelaskan</strong> oleh faktor yang sah (grade, pengalaman, kinerja, lokasi). Misalnya perbedaan berdasarkan gender di jabatan dan pengalaman yang sama. Ini contoh analisis people analytics yang sangat bernilai, tapi harus dilakukan hati-hati: bandingkan yang sebanding (<em>apple to apple</em>), bukan rata-rata kasar.</p>
+<h2>3. Aturan dasar ketenagakerjaan</h2>
+<h3>Dasar hukum utama</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aturan</th>
+<th>Isi pokok</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>UU No. 13 Tahun 2003</strong> tentang Ketenagakerjaan</td>
+<td>Undang-undang induk</td>
+</tr>
+<tr>
+<td><strong>UU No. 6 Tahun 2023</strong> (Penetapan Perppu Cipta Kerja)</td>
+<td>Mengubah sebagian UU 13/2003</td>
+</tr>
+<tr>
+<td><strong>PP No. 35 Tahun 2021</strong></td>
+<td>PKWT, alih daya, waktu kerja &amp; istirahat, PHK</td>
+</tr>
+<tr>
+<td><strong>PP No. 36 Tahun 2021</strong>, diubah <strong>PP No. 51 Tahun 2023</strong></td>
+<td>Pengupahan, termasuk formula upah minimum</td>
+</tr>
+<tr>
+<td><strong>Permenaker No. 6 Tahun 2016</strong></td>
+<td>THR keagamaan</td>
+</tr>
+<tr>
+<td><strong>UU No. 2 Tahun 2004</strong></td>
+<td>Penyelesaian perselisihan hubungan industrial</td>
+</tr>
+<tr>
+<td><strong>UU No. 4 Tahun 2024</strong> (UU KIA)</td>
+<td>Kesejahteraan ibu dan anak, termasuk cuti melahirkan</td>
+</tr>
+<tr>
+<td><strong>Putusan MK No. 168/PUU-XXI/2023</strong></td>
+<td>Mengubah tafsir sejumlah pasal &amp; memerintahkan UU Ketenagakerjaan baru</td>
+</tr>
+</tbody></table></div>
+<h3>PKWT (kontrak) vs PKWTT (tetap)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>PKWT (kontrak)</th>
+<th>PKWTT (tetap)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Untuk pekerjaan</td>
+<td>Yang sifatnya sementara/selesai dalam waktu tertentu</td>
+<td>Yang bersifat tetap</td>
+</tr>
+<tr>
+<td>Jangka waktu</td>
+<td>Total paling lama 5 tahun (termasuk perpanjangan)</td>
+<td>Tidak ditentukan</td>
+</tr>
+<tr>
+<td>Masa percobaan</td>
+<td><strong>Tidak boleh.</strong> Kalau ada, batal demi hukum</td>
+<td>Boleh, paling lama 3 bulan</td>
+</tr>
+<tr>
+<td>Saat berakhir</td>
+<td>Wajib <strong>uang kompensasi</strong>: 1 bulan upah untuk 12 bulan kerja, proporsional kalau kurang</td>
+<td>Pesangon dll. kalau PHK</td>
+</tr>
+</tbody></table></div>
+<p>Contoh kompensasi PKWT: kontrak 6 bulan, upah Rp6.000.000 → kompensasi = 6/12 × Rp6.000.000 = <strong>Rp3.000.000</strong>.</p>
+<h3>Waktu kerja dan lembur</h3>
+<ul>
+<li>Waktu kerja normal: <strong>7 jam/hari &amp; 40 jam/minggu</strong> (6 hari kerja), atau <strong>8 jam/hari &amp; 40 jam/minggu</strong> (5 hari kerja).</li>
+<li>Lembur paling lama <strong>4 jam per hari dan 18 jam per minggu</strong>, harus ada perintah dan persetujuan.</li>
+<li><strong>Upah sejam = 1/173 × upah sebulan.</strong></li>
+<li>Lembur di <strong>hari kerja</strong>: jam pertama <strong>1.5 ×</strong> upah sejam, jam berikutnya <strong>2 ×</strong> upah sejam.</li>
+<li>Lembur di hari istirahat/libur resmi punya tarif lebih tinggi dan bertingkat (lihat PP 35/2021).</li>
+<li>Dasar perhitungan: upah pokok + tunjangan tetap. Kalau upah pokok + tunjangan tetap kurang dari 75% total upah, dasarnya 75% dari total upah.</li>
+</ul>
+<p><strong>Contoh:</strong> upah pokok + tunjangan tetap Rp5.190.000/bulan. Lembur 3 jam di hari kerja.</p>
+<pre><code>Upah sejam  = 5,190,000 ÷ 173        = Rp30.000
+Jam ke-1    = 1.5 × 30,000            = Rp45.000
+Jam ke-2, 3 = 2 × 30,000 × 2 jam      = Rp120.000
+Total lembur                          = Rp165.000
+</code></pre>
+<p>Di Excel, untuk <code>jam</code> lembur hari kerja dan <code>upah</code> bulanan:</p>
+<pre><code>=LET(per_jam, upah/173, IF(jam&lt;=0, 0, 1.5*per_jam + MAX(jam-1,0)*2*per_jam))
+</code></pre>
+<h3>Cuti</h3>
+<ul>
+<li><strong>Cuti tahunan:</strong> paling sedikit <strong>12 hari kerja</strong> setelah bekerja 12 bulan terus-menerus.</li>
+<li><strong>Cuti melahirkan:</strong> UU 13/2003 mengatur 1.5 bulan sebelum dan 1.5 bulan sesudah melahirkan. <strong>UU KIA (UU 4/2024)</strong> mengatur cuti melahirkan paling singkat 3 bulan pertama dan dapat ditambah paling lama 3 bulan berikutnya untuk kondisi khusus yang dibuktikan surat dokter, dengan ketentuan upah tertentu. Cek aturan pelaksanaannya.</li>
+<li>Cuti lain (haid, menikah, keluarga meninggal, ibadah) diatur di UU dan PP/PKB perusahaan.</li>
+</ul>
+<h3>THR keagamaan</h3>
+<ul>
+<li>Masa kerja <strong>≥ 12 bulan:</strong> 1 bulan upah.</li>
+<li>Masa kerja <strong>≥ 1 bulan tapi &lt; 12 bulan:</strong> proporsional = (masa kerja bulan ÷ 12) × 1 bulan upah.</li>
+<li>Upah = upah pokok + tunjangan tetap (atau <em>upah bersih</em> kalau tanpa tunjangan).</li>
+<li>Dibayar paling lambat <strong>7 hari sebelum</strong> hari raya keagamaan.</li>
+<li>Karyawan PKWT juga berhak sesuai masa kerjanya.</li>
+</ul>
+<p><strong>Contoh:</strong> upah Rp6.000.000, masa kerja 8 bulan → THR = 8/12 × 6.000.000 = <strong>Rp4.000.000</strong>.</p>
+<p>Di Excel, dengan masa kerja bulan di kolom R dan upah di kolom M:</p>
+<pre><code>=IF(R2&gt;=12, M2, IF(R2&gt;=1, R2/12*M2, 0))
+</code></pre>
+<h3>BPJS</h3>
+<p>Iuran yang paling sering dihitung (persentase dari upah; cek angka dan batas upah terbaru):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Total</th>
+<th>Dibayar perusahaan</th>
+<th>Dipotong dari karyawan</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BPJS Kesehatan</strong></td>
+<td>5%</td>
+<td>4%</td>
+<td>1%</td>
+<td>Batas atas upah perhitungan <strong>Rp12.000.000</strong></td>
+</tr>
+<tr>
+<td><strong>JHT</strong> (Jaminan Hari Tua)</td>
+<td>5.7%</td>
+<td>3.7%</td>
+<td>2%</td>
+<td>Tabungan yang bisa dicairkan dengan syarat</td>
+</tr>
+<tr>
+<td><strong>JP</strong> (Jaminan Pensiun)</td>
+<td>3%</td>
+<td>2%</td>
+<td>1%</td>
+<td>Ada batas atas upah yang <strong>diperbarui setiap tahun</strong></td>
+</tr>
+<tr>
+<td><strong>JKK</strong> (Kecelakaan Kerja)</td>
+<td>0.24%–1.74%</td>
+<td>100% perusahaan</td>
+<td>–</td>
+<td>Tergantung tingkat risiko pekerjaan</td>
+</tr>
+<tr>
+<td><strong>JKM</strong> (Kematian)</td>
+<td>0.30%</td>
+<td>100% perusahaan</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>JKP</strong> (Kehilangan Pekerjaan)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Dari rekomposisi iuran/pemerintah, tidak ada potongan tambahan</td>
+</tr>
+</tbody></table></div>
+<p><strong>Contoh:</strong> upah Rp8.000.000 (di bawah semua batas atas), JKK 0.24%.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Perusahaan</th>
+<th>Karyawan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BPJS Kesehatan</td>
+<td>320.000</td>
+<td>80.000</td>
+</tr>
+<tr>
+<td>JHT</td>
+<td>296.000</td>
+<td>160.000</td>
+</tr>
+<tr>
+<td>JP</td>
+<td>160.000</td>
+<td>80.000</td>
+</tr>
+<tr>
+<td>JKK</td>
+<td>19.200</td>
+<td>–</td>
+</tr>
+<tr>
+<td>JKM</td>
+<td>24.000</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>819.200</strong></td>
+<td><strong>320.000</strong></td>
+</tr>
+</tbody></table></div>
+<p>Jadi selain gaji Rp8 juta, biaya perusahaan untuk orang ini bertambah sekitar Rp819 ribu/bulan untuk BPJS saja. Ini sebabnya biaya karyawan selalu lebih besar dari gaji pokoknya, hal yang penting saat menghitung anggaran rekrutmen.</p>
+<h3>PPh 21 (pajak penghasilan karyawan)</h3>
+<p>Gambaran besarnya saja; perhitungan detail biasanya dikerjakan sistem payroll:</p>
+<ul>
+<li>Sejak <strong>Januari 2024</strong>, potongan PPh 21 bulanan (Januari–November) memakai <strong>Tarif Efektif Rata-rata (TER)</strong> yang dikalikan dengan penghasilan bruto bulanan, sesuai kategori status PTKP (PP 58/2023).</li>
+<li>Di <strong>Desember</strong> (atau bulan terakhir bekerja), pajak setahun dihitung ulang dengan tarif progresif Pasal 17 UU PPh (5% / 15% / 25% / 30% / 35%), lalu dikurangi yang sudah dipotong.</li>
+<li><strong>PTKP</strong> (penghasilan tidak kena pajak) untuk wajib pajak sendiri tanpa tanggungan (TK/0): Rp54.000.000 setahun.</li>
+</ul>
+<h3>PHK dan pesangon (gambaran)</h3>
+<p>Saat terjadi PHK, hak karyawan bisa terdiri dari:</p>
+<ul>
+<li><strong>Uang Pesangon (UP)</strong> — tergantung masa kerja</li>
+<li><strong>Uang Penghargaan Masa Kerja (UPMK)</strong> — untuk masa kerja ≥ 3 tahun</li>
+<li><strong>Uang Penggantian Hak (UPH)</strong> — misalnya cuti tahunan yang belum diambil, ongkos pulang</li>
+<li><strong>Uang pisah</strong> — untuk alasan tertentu, besarnya diatur di PP/PKB</li>
+</ul>
+<p>Besaran dasar menurut PP 35/2021:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Masa kerja</th>
+<th>Uang Pesangon</th>
+<th></th>
+<th>Masa kerja</th>
+<th>UPMK</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt; 1 tahun</td>
+<td>1 bulan upah</td>
+<td></td>
+<td>3 – &lt; 6 tahun</td>
+<td>2 bulan</td>
+</tr>
+<tr>
+<td>1 – &lt; 2 tahun</td>
+<td>2 bulan</td>
+<td></td>
+<td>6 – &lt; 9 tahun</td>
+<td>3 bulan</td>
+</tr>
+<tr>
+<td>2 – &lt; 3 tahun</td>
+<td>3 bulan</td>
+<td></td>
+<td>9 – &lt; 12 tahun</td>
+<td>4 bulan</td>
+</tr>
+<tr>
+<td>3 – &lt; 4 tahun</td>
+<td>4 bulan</td>
+<td></td>
+<td>12 – &lt; 15 tahun</td>
+<td>5 bulan</td>
+</tr>
+<tr>
+<td>4 – &lt; 5 tahun</td>
+<td>5 bulan</td>
+<td></td>
+<td>15 – &lt; 18 tahun</td>
+<td>6 bulan</td>
+</tr>
+<tr>
+<td>5 – &lt; 6 tahun</td>
+<td>6 bulan</td>
+<td></td>
+<td>18 – &lt; 21 tahun</td>
+<td>7 bulan</td>
+</tr>
+<tr>
+<td>6 – &lt; 7 tahun</td>
+<td>7 bulan</td>
+<td></td>
+<td>21 – &lt; 24 tahun</td>
+<td>8 bulan</td>
+</tr>
+<tr>
+<td>7 – &lt; 8 tahun</td>
+<td>8 bulan</td>
+<td></td>
+<td>≥ 24 tahun</td>
+<td>10 bulan</td>
+</tr>
+<tr>
+<td>≥ 8 tahun</td>
+<td>9 bulan</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Besaran akhirnya <strong>dikalikan faktor sesuai alasan PHK</strong> (misalnya efisiensi, perusahaan pailit, pelanggaran berat, pensiun). Karyawan yang <strong>mengundurkan diri sendiri</strong> umumnya tidak mendapat UP dan UPMK, tapi mendapat UPH dan uang pisah sesuai PP/PKB. PHK punya prosedur ketat (pemberitahuan, perundingan bipartit, dan seterusnya). Ini wilayah IR/legal, bukan untuk diputuskan sendiri oleh staf HR junior.</p>
+<h2>4. Latihan HR-05</h2>
+<p>Tidak ada kunci di file kunci; jawaban hitungan ada di bagian bawah modul ini.</p>
+<p><strong>H5.1</strong> Hitung THR untuk: (a) upah Rp7.200.000, masa kerja 3 tahun; (b) upah Rp5.400.000, masa kerja 5 bulan; (c) upah Rp9.000.000, masa kerja 20 hari.</p>
+<p><strong>H5.2</strong> Upah pokok + tunjangan tetap Rp6.920.000. Hitung upah lembur 4 jam di hari kerja.</p>
+<p><strong>H5.3</strong> Hitung iuran BPJS (perusahaan dan karyawan) untuk upah Rp6.000.000 dengan JKK 0.24%.</p>
+<p><strong>H5.4 (Excel)</strong> Di sheet Karyawan, misalkan struktur gaji perusahaan punya midpoint: Staff Rp7.500.000, Supervisor Rp13.000.000, Manager Rp26.000.000. Buat kolom bantu Midpoint (XLOOKUP dari tabel kecil) dan Compa_Ratio. Lalu:</p>
+<ul>
+<li>Berapa rata-rata compa-ratio karyawan aktif per departemen?</li>
+<li>Berapa orang aktif dengan compa-ratio &lt; 0.85?</li>
+<li>Bandingkan rata-rata compa-ratio karyawan yang <strong>keluar karena alasan Gaji</strong> dengan karyawan aktif. Apa yang kamu lihat? Apakah itu mendukung atau tidak mendukung alasan mereka?</li>
+</ul>
+<p><strong>H5.5 (Excel)</strong> Buat kalkulator THR untuk semua karyawan <strong>aktif</strong>, dengan asumsi hari raya jatuh pada 10 Maret 2027 dan upah = Gaji_Pokok. Masa kerja dihitung dalam bulan penuh sampai tanggal itu. Berapa total THR yang harus disiapkan perusahaan?</p>
+<p><strong>H5.6 (berpikir)</strong> Seorang karyawan PKWT bertanya, &quot;Aku kontrak, apa dapat THR?&quot; dan &quot;Kontrakku sudah diperpanjang dua kali, total 4 tahun, apa nanti bisa jadi tetap?&quot; Jawab dengan bahasa yang mudah dipahami dan sebutkan apa yang perlu dicek di aturan terbaru.</p>
+<h3>Jawaban hitungan</h3>
+<ul>
+<li><strong>H5.1</strong> (a) Rp7.200.000 (≥ 12 bulan = 1 bulan upah). (b) 5/12 × 5.400.000 = <strong>Rp2.250.000</strong>. (c) Masa kerja belum 1 bulan → <strong>tidak berhak</strong> THR menurut Permenaker 6/2016.</li>
+<li><strong>H5.2</strong> Upah sejam = 6.920.000 ÷ 173 = Rp40.000. Jam 1: 1.5 × 40.000 = 60.000. Jam 2–4: 3 × 2 × 40.000 = 240.000. Total <strong>Rp300.000</strong>.</li>
+<li><strong>H5.3</strong> Perusahaan: Kesehatan 240.000 + JHT 222.000 + JP 120.000 + JKK 14.400 + JKM 18.000 = <strong>Rp614.400</strong>. Karyawan: Kesehatan 60.000 + JHT 120.000 + JP 60.000 = <strong>Rp240.000</strong>.</li>
+</ul>
+<p>Lanjut ke <strong><a href="hr-06-engagement-dan-hubungan-karyawan.html">HR-06 · Engagement dan Hubungan Karyawan</a></strong>.</p>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        <section class="quiz" id="kuis" data-quiz-id="hr-05" data-mode="practice" aria-labelledby="kuis-title">
+  <p class="eyebrow">Kuis HR-05</p>
+  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
+  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
+  <script type="application/json" class="quiz__data">{"id":"hr-05","title":"Kompensasi & aturan kerja","questions":[{"id":"hr-05-01","q":"Gaji Rp6.750.000 di grade dengan midpoint Rp7.500.000. Berapa compa-ratio-nya?","options":["1.11","0.90","0.75","1.00"],"answer":1,"explain":"Compa-ratio = gaji aktual ÷ midpoint = 6.750.000 ÷ 7.500.000 = 0.90. Rentang 0.90–1.10 dianggap wajar."},{"id":"hr-05-02","q":"Pernyataan mana yang benar tentang PKWT (karyawan kontrak)?","options":["Boleh ada masa percobaan 3 bulan","Tidak ada batas waktu kontrak","Total paling lama 5 tahun termasuk perpanjangan, dan saat berakhir wajib ada uang kompensasi","Tidak berhak atas THR"],"answer":2,"explain":"Masa percobaan di PKWT batal demi hukum. Uang kompensasi = 1 bulan upah per 12 bulan kerja, proporsional kalau kurang. Karyawan PKWT juga berhak THR."},{"id":"hr-05-03","q":"Upah pokok + tunjangan tetap Rp5.190.000. Karyawan lembur 3 jam di hari kerja. Berapa upah lemburnya?","options":["Rp90.000","Rp135.000","Rp180.000","Rp165.000"],"answer":3,"explain":"Upah sejam = 5.190.000 ÷ 173 = Rp30.000. Jam ke-1: 1.5 × 30.000 = 45.000. Jam ke-2 dan ke-3: 2 × 30.000 × 2 = 120.000. Total Rp165.000."},{"id":"hr-05-04","q":"Karyawan dengan upah Rp6.000.000 dan masa kerja 8 bulan berhak atas THR sebesar...","options":["Rp4.000.000","Rp6.000.000","Rp3.000.000","Tidak berhak karena belum 12 bulan"],"answer":0,"explain":"Masa kerja ≥ 1 bulan tapi \u003c 12 bulan dihitung proporsional: 8/12 × 6.000.000 = Rp4.000.000."},{"id":"hr-05-05","q":"THR keagamaan wajib dibayar paling lambat...","options":["Pada hari raya","7 hari sebelum hari raya keagamaan","30 hari sebelum hari raya","Bersama gaji bulan berikutnya"],"answer":1,"explain":"Ketentuan THR diatur dalam Permenaker No. 6 Tahun 2016."},{"id":"hr-05-06","q":"Cuti tahunan paling sedikit berapa hari, dan kapan haknya muncul?","options":["12 hari kerja, setelah bekerja 12 bulan terus-menerus","6 hari kerja, sejak hari pertama","14 hari kerja, setelah 6 bulan","30 hari kalender, setelah 2 tahun"],"answer":0,"explain":"Cuti lain seperti haid, menikah, dan keluarga meninggal diatur di UU dan PP/PKB perusahaan."},{"id":"hr-05-07","q":"Iuran BPJS Kesehatan sebesar 5% dari upah dibagi menjadi...","options":["2.5% perusahaan, 2.5% karyawan","5% ditanggung karyawan seluruhnya","5% ditanggung perusahaan seluruhnya","4% perusahaan, 1% dipotong dari karyawan"],"answer":3,"explain":"Untuk upah Rp8 juta: perusahaan Rp320.000, karyawan Rp80.000. Ada batas atas upah perhitungan Rp12.000.000."},{"id":"hr-05-08","q":"Kenapa membedakan tunjangan tetap dan tidak tetap itu penting?","options":["Karena tunjangan tidak tetap tidak kena pajak","Karena tunjangan tetap hanya untuk manajer","Karena perhitungan lembur, THR, dan pesangon memakai upah pokok + tunjangan tetap","Karena tunjangan tidak tetap wajib dibayar tunai"],"answer":2,"explain":"Uang makan dan transport per hari hadir termasuk tidak tetap, sehingga tidak masuk dasar perhitungan lembur dan THR."},{"id":"hr-05-09","q":"Konsep psikologi yang menjelaskan kenapa orang membandingkan rasio usaha : imbalan miliknya dengan orang lain adalah...","options":["Goal-Setting Theory","Equity Theory (Adams)","Model 70-20-10","Model Kirkpatrick"],"answer":1,"explain":"Kalau merasa tidak adil, motivasi turun dan niat keluar naik. Karena itu struktur gaji perlu keadilan internal dan eksternal."},{"id":"hr-05-10","q":"Kenapa aturan ketenagakerjaan di materi HR-05 perlu dicek ulang ke sumber resmi sebelum dipakai?","options":["Karena materi ini fiktif","Karena aturan hanya berlaku di Jakarta","Karena perusahaan bebas tidak mengikuti aturan","Karena aturan bisa berubah, dan Putusan MK 168/PUU-XXI/2023 memerintahkan dibuatnya UU Ketenagakerjaan baru"],"answer":3,"explain":"Cek JDIH Kemnaker, JDIH BPK, situs BPJS, dan DJP untuk aturan terbaru. Untuk kasus nyata, libatkan tim legal/IR."}]}</script>
+</section>
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-04-manajemen-kinerja.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-04 Manajemen kinerja</span></a><a class="pager__link pager__link--next" href="hr-06-engagement-dan-hubungan-karyawan.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-06 Engagement &amp; hubungan karyawan</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

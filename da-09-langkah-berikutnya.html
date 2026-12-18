@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-09 · Langkah Berikutnya Setelah Excel · Belajar Data &amp; HR</title>
+  <meta name="description" content="Tujuan modul: tahu apa yang perlu dipelajari setelah Excel, dalam urutan yang masuk akal, dan bagaimana memakai AI dengan benar sebagai calon analis.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-09-langkah-berikutnya">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link is-current" aria-current="page" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">DA-09</span><span>Jalur Data Analyst</span><span>~40 menit</span><span>10 soal kuis</span></p>
+        <article class="prose">
+          <h1>DA-09 · Langkah Berikutnya Setelah Excel</h1>
+<p><strong>Tujuan modul:</strong> tahu apa yang perlu dipelajari setelah Excel, dalam urutan yang masuk akal, dan bagaimana memakai AI dengan benar sebagai calon analis.</p>
+<h2>1. Peta keterampilan</h2>
+<pre><code>Sekarang          1–3 bulan            3–6 bulan               Nanti (opsional)
+─────────         ──────────           ──────────              ─────────────────
+Excel ──────────► SQL ───────────────► Power BI / Looker ────► Python (pandas)
+JASP              (wajib di hampir     Studio / Tableau        atau R
+                   semua lowongan)     (dashboard)             (otomasi, model)
+</code></pre>
+<p>Jangan belajar semuanya sekaligus. Excel yang kuat + SQL dasar + satu alat dashboard sudah cukup untuk melamar posisi junior.</p>
+<h2>2. SQL: bahasa untuk bertanya ke database</h2>
+<p>Di perusahaan, data tidak tersimpan di file Excel, tapi di <strong>database</strong>: ribuan sampai jutaan baris di banyak tabel. SQL (<em>Structured Query Language</em>) adalah cara mengambil data dari sana.</p>
+<p>Kabar baiknya, konsep SQL sudah kamu kenal dari Excel:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Yang ingin dilakukan</th>
+<th>Di Excel</th>
+<th>Di SQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pilih kolom tertentu</td>
+<td>Sembunyikan kolom lain</td>
+<td><code>SELECT nama, departemen, gaji_pokok</code></td>
+</tr>
+<tr>
+<td>Dari tabel mana</td>
+<td>Pilih sheet</td>
+<td><code>FROM karyawan</code></td>
+</tr>
+<tr>
+<td>Saring baris</td>
+<td>Filter</td>
+<td><code>WHERE status = &#39;Aktif&#39;</code></td>
+</tr>
+<tr>
+<td>Ringkas per kelompok</td>
+<td>PivotTable</td>
+<td><code>GROUP BY departemen</code></td>
+</tr>
+<tr>
+<td>Hitung/rata-rata</td>
+<td>COUNT, AVERAGE</td>
+<td><code>COUNT(*)</code>, <code>AVG(gaji_pokok)</code></td>
+</tr>
+<tr>
+<td>Saring hasil ringkasan</td>
+<td>Filter di Pivot</td>
+<td><code>HAVING COUNT(*) &gt; 20</code></td>
+</tr>
+<tr>
+<td>Urutkan</td>
+<td>Sort</td>
+<td><code>ORDER BY rata_gaji DESC</code></td>
+</tr>
+<tr>
+<td>Gabungkan dua tabel</td>
+<td>XLOOKUP</td>
+<td><code>JOIN ... ON</code></td>
+</tr>
+</tbody></table></div>
+<p>Contoh: jumlah karyawan aktif dan rata-rata gaji per departemen (persis tabel 6.A di DA-06).</p>
+<pre><code class="language-sql">SELECT   departemen,
+         COUNT(*)          AS headcount,
+         AVG(gaji_pokok)   AS rata_gaji
+FROM     karyawan
+WHERE    status = &#39;Aktif&#39;
+GROUP BY departemen
+ORDER BY headcount DESC;
+</code></pre>
+<p>Bacanya hampir seperti kalimat bahasa Inggris. Kebanyakan orang bisa menguasai SQL dasar dalam 3–4 minggu latihan rutin.</p>
+<p><strong>Tempat belajar gratis:</strong> SQLBolt (sqlbolt.com, interaktif di browser), Kaggle Learn &quot;Intro to SQL&quot;, W3Schools SQL. Latihan soal: HackerRank SQL, LeetCode Database (mulai dari Easy).</p>
+<p><strong>Latihan pertama:</strong> setelah paham dasar, coba tulis query SQL untuk soal 3.2, 3.5, dan 3.6 dari DA-03 di atas kertas. Ini jembatan yang bagus dari Excel ke SQL.</p>
+<h2>3. Alat dashboard (BI)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alat</th>
+<th>Kelebihan</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Power BI</strong></td>
+<td>Paling banyak diminta di lowongan Indonesia, nyambung dengan Excel (Power Query sama persis)</td>
+<td>Power BI Desktop gratis untuk Windows</td>
+</tr>
+<tr>
+<td><strong>Looker Studio</strong> (Google)</td>
+<td>Gratis, berbasis web, mudah dibagikan, nyambung dengan Google Sheets</td>
+<td>Fitur lebih sederhana</td>
+</tr>
+<tr>
+<td><strong>Tableau</strong></td>
+<td>Visualisasi sangat bagus, populer di perusahaan multinasional</td>
+<td>Tableau Public gratis, tapi dashboard-nya publik</td>
+</tr>
+</tbody></table></div>
+<p><strong>Saran:</strong> mulai dengan <strong>Power BI</strong>. Power Query yang kamu pelajari di DA-05 dipakai juga di Power BI, jadi sebagian ilmunya langsung terpakai. Proyek pertama: buat ulang Dashboard SDM dari DA-07 di Power BI.</p>
+<p>Sumber resmi: Microsoft Learn punya jalur belajar Power BI gratis. Kalau ingin sertifikat, ada ujian <strong>PL-300 (Power BI Data Analyst)</strong>.</p>
+<h2>4. Python atau R: nanti saja</h2>
+<p>Berguna untuk otomasi, data sangat besar, dan model prediksi. Tapi untuk posisi junior data analyst dan people analyst di banyak perusahaan Indonesia, Excel + SQL + Power BI sudah memenuhi sebagian besar kebutuhan.</p>
+<p>Kalau suatu saat mau mulai, pilih <strong>Python</strong> dengan library <strong>pandas</strong> (pengolahan tabel, mirip Excel versi kode). R juga bagus, apalagi kalau kamu nyaman dengan statistik. JASP sendiri dibangun di atas R.</p>
+<h2>5. Memakai AI sebagai analis</h2>
+<p>AI (seperti Claude, ChatGPT, Gemini) sangat membantu analis, asal dipakai dengan benar.</p>
+<h3>Yang bagus dilakukan AI</h3>
+<ul>
+<li><strong>Menjelaskan rumus atau error.</strong> &quot;Kenapa rumus ini hasilnya #N/A?&quot;</li>
+<li><strong>Menulis draf rumus/SQL</strong> yang lalu kamu <strong>pahami dan uji</strong> sendiri.</li>
+<li><strong>Menjadi teman berpikir.</strong> &quot;Aku menemukan X. Penjelasan alternatif apa yang harus kucek?&quot;</li>
+<li><strong>Merapikan tulisan</strong> laporan supaya lebih ringkas.</li>
+<li><strong>Membuat soal latihan</strong> tambahan.</li>
+</ul>
+<h3>Yang berbahaya</h3>
+<ul>
+<li><strong>Percaya angka dari AI tanpa cek.</strong> AI bisa salah hitung dan terdengar sangat yakin. Angka di laporanmu harus berasal dari rumus/alat yang bisa kamu tunjukkan.</li>
+<li><strong>Menempelkan data pribadi karyawan ke AI publik.</strong> Nama, gaji, penilaian kinerja, data kesehatan adalah <strong>data pribadi</strong> yang dilindungi UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022). Ikuti kebijakan perusahaan. Kalau perlu bantuan AI, pakai data contoh atau data yang sudah dianonimkan, atau hanya kirim struktur kolomnya.</li>
+<li><strong>Tidak paham apa yang dikerjakan.</strong> Kalau AI menulis rumus dan kamu tidak bisa menjelaskannya, kamu tidak bisa membela hasilnya di depan atasan.</li>
+</ul>
+<h3>Template prompt untuk analis</h3>
+<pre><code>Konteks: Aku data analyst junior di tim HR. Aku punya tabel karyawan dengan kolom:
+ID, Departemen, Level, Tanggal_Masuk, Tanggal_Keluar, Status, Gaji_Pokok, Skor_Engagement.
+(Jangan sertakan data asli; cukup nama kolom dan contoh 2 baris palsu.)
+
+Tugas: Aku ingin menghitung turnover per departemen untuk tahun 2026 di Excel 365.
+
+Batasan: Jelaskan langkahnya dan alasan tiap langkah. Aku akan mengetik rumusnya sendiri.
+Kalau ada beberapa definisi turnover, sebutkan bedanya.
+</code></pre>
+<p>Pola ini: <strong>konteks → tugas → batasan</strong>. Semakin jelas konteksnya, semakin berguna jawabannya.</p>
+<h2>6. Rencana 12 minggu setelah materi ini</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Minggu</th>
+<th>Fokus</th>
+<th>Hasil yang bisa ditunjukkan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–2</td>
+<td>Rapikan Dashboard SDM (DA-07), tulis laporan studi kasus HR-07</td>
+<td>Portofolio #1 (PDF + screenshot)</td>
+</tr>
+<tr>
+<td>3–6</td>
+<td>SQL dasar sampai JOIN dan GROUP BY</td>
+<td>30+ soal latihan selesai, catatan pribadi</td>
+</tr>
+<tr>
+<td>7–9</td>
+<td>Power BI: buat ulang dashboard SDM, lalu satu dashboard dengan data publik</td>
+<td>Portofolio #2</td>
+</tr>
+<tr>
+<td>10–11</td>
+<td>Proyek dengan data skripsi/penelitianmu sendiri atau data publik</td>
+<td>Portofolio #3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Rapikan CV, LinkedIn, dan portofolio (lihat HR-08)</td>
+<td>Siap melamar magang/junior</td>
+</tr>
+</tbody></table></div>
+<h2>7. Latihan DA-09</h2>
+<p><strong>9.1</strong> Tulis query SQL (di kertas atau di catatan) untuk menjawab soal 3.2, 3.5, 3.6, dan 3.10. Setelah belajar di SQLBolt, cek apakah query-mu benar.</p>
+<p><strong>9.2</strong> Ambil satu pertanyaan dari HR-07 yang menurutmu paling menarik. Tulis prompt dengan pola konteks → tugas → batasan untuk meminta AI membantumu merencanakan analisisnya (bukan mengerjakannya).</p>
+<p><strong>9.3</strong> Cari 3 lowongan &quot;Data Analyst&quot; atau &quot;People Analyst&quot; terbaru. Dari alat yang diminta, mana yang sudah kamu kuasai setelah materi ini? Mana yang belum? Susun prioritas belajarmu.</p>
+<p>Kembali ke <strong><a href="00-mulai-di-sini.html">Mulai di Sini</a></strong> atau lanjut jalur HR: <strong><a href="hr-01-peta-dunia-hr.html">HR-01 · Peta Dunia HR</a></strong>.</p>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        <section class="quiz" id="kuis" data-quiz-id="da-09" data-mode="practice" aria-labelledby="kuis-title">
+  <p class="eyebrow">Kuis DA-09</p>
+  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
+  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
+  <script type="application/json" class="quiz__data">{"id":"da-09","title":"Langkah berikutnya","questions":[{"id":"da-09-01","q":"Bagian SQL yang setara dengan fitur Filter di Excel adalah...","options":["`SELECT`","`ORDER BY`","`GROUP BY`","`WHERE`"],"answer":3,"explain":"`WHERE` menyaring baris yang memenuhi syarat, misalnya `WHERE status = 'Aktif'`."},{"id":"da-09-02","q":"`GROUP BY` di SQL paling mirip dengan fitur Excel apa?","options":["Conditional Formatting","PivotTable (meringkas per kelompok)","Flash Fill","Freeze Panes"],"answer":1,"explain":"GROUP BY meringkas data per kelompok, persis seperti menaruh field di area Rows pada PivotTable."},{"id":"da-09-03","q":"`JOIN` di SQL dipakai untuk...","options":["Menggabungkan dua tabel berdasarkan kolom kunci, mirip XLOOKUP","Mengurutkan data","Menghapus duplikat","Membuat grafik"],"answer":0,"explain":"JOIN menyambungkan baris dari dua tabel lewat kunci yang sama, misalnya ID karyawan."},{"id":"da-09-04","q":"Urutan belajar yang disarankan setelah Excel untuk calon data analyst junior adalah...","options":["Python dulu, baru Excel","Machine learning, lalu SQL","SQL, lalu satu alat dashboard; Python nanti","Langsung data engineering"],"answer":2,"explain":"Excel yang kuat + SQL + satu alat dashboard sudah cukup untuk banyak posisi junior. Python berguna, tapi bisa menyusul."},{"id":"da-09-05","q":"Kenapa Power BI disarankan sebagai alat dashboard pertama di materi ini?","options":["Karena satu-satunya yang gratis","Karena tidak perlu belajar sama sekali","Karena hanya bisa dipakai di HP","Karena paling banyak diminta di lowongan Indonesia dan memakai Power Query yang sama dengan Excel"],"answer":3,"explain":"Ilmu Power Query dari DA-05 langsung terpakai di Power BI, dan Power BI Desktop gratis untuk Windows."},{"id":"da-09-06","q":"Mana yang BERBAHAYA dilakukan saat memakai AI untuk pekerjaan analisis HR?","options":["Meminta AI menjelaskan arti sebuah error","Menempelkan data gaji dan penilaian kinerja karyawan asli ke AI publik","Meminta AI membuat soal latihan","Meminta AI memberi petunjuk tanpa jawaban"],"answer":1,"explain":"Itu data pribadi yang dilindungi. Pakai data contoh atau data yang sudah dianonimkan, atau cukup kirim nama kolomnya."},{"id":"da-09-07","q":"Undang-undang yang mengatur pelindungan data pribadi di Indonesia adalah...","options":["UU No. 27 Tahun 2022","UU No. 13 Tahun 2003","UU No. 2 Tahun 2004","UU No. 12 Tahun 2022"],"answer":0,"explain":"UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Nama, gaji, dan penilaian kinerja termasuk data pribadi."},{"id":"da-09-08","q":"Pola prompt yang disarankan untuk meminta bantuan AI sebagai analis adalah...","options":["Langsung tempel semua data","Konteks, tugas, batasan","Satu kata kunci saja","Minta jawaban akhir tanpa penjelasan"],"answer":1,"explain":"Semakin jelas konteksnya (peran, kolom data, versi Excel), tugasnya, dan batasannya, semakin berguna jawaban AI."},{"id":"da-09-09","q":"AI memberi angka total gaji untuk laporanmu. Apa yang harus kamu lakukan?","options":["Langsung pakai karena AI tidak pernah salah hitung","Bulatkan saja angkanya","Minta AI lain mengecek","Hitung ulang dengan rumus atau alat yang bisa kamu tunjukkan sendiri"],"answer":3,"explain":"AI bisa salah hitung dengan nada yakin. Angka di laporan harus bisa kamu pertanggungjawabkan."},{"id":"da-09-10","q":"Query SQL mana yang menghitung karyawan aktif per departemen?","options":["`SELECT departemen, COUNT(*) FROM karyawan WHERE status = 'Aktif' GROUP BY departemen;`","`SELECT * FROM karyawan ORDER BY departemen;`","`SELECT COUNT(*) FROM karyawan;`","`SELECT departemen FROM karyawan WHERE COUNT(*) > 0;`"],"answer":0,"explain":"WHERE menyaring yang aktif, GROUP BY mengelompokkan per departemen, COUNT(*) menghitung barisnya."}]}</script>
+</section>
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-08-statistik-untuk-analis.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-08 Statistik untuk analis</span></a><a class="pager__link pager__link--next" href="hr-01-peta-dunia-hr.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-01 Peta dunia HR</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

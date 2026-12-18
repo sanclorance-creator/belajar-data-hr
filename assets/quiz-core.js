@@ -1,0 +1,57 @@
+export function shuffle(array, rng = Math.random) {
+  const copy = [...array]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+export function prepareQuestion(q, rng) {
+  const order = shuffle(q.options.map((_, i) => i), rng)
+  return { ...q, options: order.map(i => q.options[i]), answer: order.indexOf(q.answer) }
+}
+
+export function sampleExam(allQuestions, count = 30, perQuizMax = 2, rng = Math.random) {
+  const seen = new Set()
+  const counts = new Map()
+  const selected = []
+  const reserve = []
+  for (const question of shuffle(allQuestions, rng)) {
+    if (seen.has(question.id)) continue
+    seen.add(question.id)
+    const n = counts.get(question.quiz) ?? 0
+    if (n < perQuizMax) selected.push(question)
+    else reserve.push(question)
+    counts.set(question.quiz, n + 1)
+  }
+  return shuffle(selected.concat(reserve).slice(0, count), rng)
+}
+
+export function scorePractice(answers) {
+  return { correct: answers.filter(a => a.correct).length, total: answers.length }
+}
+
+export function percent(correct, total) {
+  return total ? Math.round(correct * 100 / total) : 0
+}
+
+export function messageFor(correct, total, mode = 'practice') {
+  const pct = percent(correct, total)
+  if (mode === 'exam') {
+    if (pct >= 90) return 'Mantap, pemahamanmu sudah menyeluruh.'
+    if (pct >= 70) return 'Bagus. Buka lagi modul dari soal yang masih salah.'
+    if (pct >= 50) return 'Lumayan. Ulangi kuis per modul yang banyak salahnya, lalu coba ujian lagi.'
+    return 'Tidak apa-apa. Kerjakan dulu kuis per modul, lalu coba ujian lagi.'
+  }
+  if (pct >= 90) return 'Mantap, kamu sudah menguasai modul ini.'
+  if (pct >= 70) return 'Bagus. Cek lagi pembahasan soal yang masih salah.'
+  if (pct >= 50) return 'Lumayan. Baca ulang bagian yang terkait, lalu coba lagi.'
+  return 'Tidak apa-apa. Baca lagi modulnya pelan-pelan, lalu coba lagi.'
+}
+
+export function parseInline(text) {
+  return text.split(/`([^`]+)`/).map((value, i) => ({
+    type: i % 2 ? 'code' : 'text', value
+  })).filter(part => part.value)
+}

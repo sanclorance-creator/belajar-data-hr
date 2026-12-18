@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-07 · Visualisasi dan Dashboard · Belajar Data &amp; HR</title>
+  <meta name="description" content="Tujuan modul: memilih grafik yang tepat untuk pertanyaan yang tepat, membuat grafik yang jujur dan mudah dibaca, lalu menyusunnya jadi dashboard satu halaman.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-07-excel-visualisasi-dashboard">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link is-current" aria-current="page" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">DA-07</span><span>Jalur Data Analyst</span><span>~90 menit</span><span>10 soal kuis</span></p>
+        <article class="prose">
+          <h1>DA-07 · Visualisasi dan Dashboard</h1>
+<p><strong>Tujuan modul:</strong> memilih grafik yang tepat untuk pertanyaan yang tepat, membuat grafik yang jujur dan mudah dibaca, lalu menyusunnya jadi dashboard satu halaman.</p>
+<h2>1. Grafik itu untuk menjawab, bukan menghias</h2>
+<p>Sebelum membuat grafik, tulis dulu <strong>satu kalimat</strong> yang ingin kamu sampaikan. Grafik yang baik membuat pembaca menangkap kalimat itu dalam 5 detik.</p>
+<ul>
+<li>Kalimat: <em>&quot;Sales kehilangan 40% karyawannya di 2026, jauh di atas departemen lain.&quot;</em></li>
+<li>Grafik yang tepat: bar horizontal turnover per departemen, diurutkan, bar Sales diberi warna mencolok, yang lain abu-abu.</li>
+</ul>
+<p>Kalau kamu belum bisa menulis kalimatnya, berarti analisisnya belum selesai. Kembali ke data dulu.</p>
+<h2>2. Memilih jenis grafik</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Grafik</th>
+<th>Contoh dari data latihan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Membandingkan</strong> kategori</td>
+<td><strong>Bar</strong> (horizontal kalau nama kategorinya panjang)</td>
+<td>Headcount per departemen, turnover per departemen</td>
+</tr>
+<tr>
+<td><strong>Tren</strong> dari waktu ke waktu</td>
+<td><strong>Line</strong></td>
+<td>Jumlah karyawan keluar per tahun 2017–2026</td>
+</tr>
+<tr>
+<td><strong>Komposisi</strong> (bagian dari keseluruhan)</td>
+<td><strong>Stacked bar / 100% stacked bar</strong>; pie hanya kalau ≤ 4 bagian</td>
+<td>Proporsi alasan keluar</td>
+</tr>
+<tr>
+<td><strong>Distribusi</strong> (sebaran nilai)</td>
+<td><strong>Histogram</strong> atau <strong>box plot</strong></td>
+<td>Sebaran gaji, sebaran skor engagement</td>
+</tr>
+<tr>
+<td><strong>Hubungan</strong> dua variabel angka</td>
+<td><strong>Scatter</strong></td>
+<td>Engagement vs rating kinerja</td>
+</tr>
+<tr>
+<td><strong>Tahapan</strong> yang menyusut</td>
+<td><strong>Funnel</strong> (atau bar yang diurutkan)</td>
+<td>Funnel rekrutmen: pelamar → psikotes → ... → diterima</td>
+</tr>
+<tr>
+<td><strong>Satu angka penting</strong></td>
+<td><strong>Kartu KPI</strong> (angka besar + pembanding)</td>
+<td>Turnover 2026: 14.5%</td>
+</tr>
+</tbody></table></div>
+<p>Di Excel: blok data atau klik Pivot &gt; <strong>Insert &gt; Recommended Charts</strong>, atau pilih langsung dari grup Charts. Histogram, Box &amp; Whisker, dan Funnel ada di <strong>Insert &gt; Insert Statistic Chart</strong> dan <strong>Insert Waterfall/Funnel</strong>.</p>
+<h3>Kenapa pie chart sering dihindari analis</h3>
+<p>Mata manusia sulit membandingkan sudut dan luas. Coba bedakan irisan 23% dan 28% di pie, lalu di bar. Di bar jauh lebih mudah. Ini persepsi visual yang dibahas juga di psikologi kognitif. Pie masih boleh untuk 2–3 bagian dengan perbedaan jelas (misalnya Aktif vs Keluar).</p>
+<h2>3. Prinsip grafik yang jujur dan jelas</h2>
+<ol>
+<li><strong>Judul = temuan.</strong> Bukan &quot;Turnover per Departemen&quot;, tapi &quot;Turnover Sales 40%, tertinggi di perusahaan&quot;.</li>
+<li><strong>Urutkan bar</strong> dari besar ke kecil (kecuali kategorinya punya urutan alami, seperti bulan atau tahap rekrutmen).</li>
+<li><strong>Sumbu bar mulai dari nol.</strong> Bar yang sumbunya dimulai dari 3.0 membuat selisih 3.2 vs 3.6 terlihat seperti dua kali lipat. Ini cara klasik grafik menipu.</li>
+<li><strong>Satu warna sorotan.</strong> Semua abu-abu, satu yang penting diberi warna. Kalau semua berwarna, tidak ada yang menonjol.</li>
+<li><strong>Buang yang tidak perlu.</strong> Gridline berlebih, efek 3D, bayangan, legenda yang bisa diganti label langsung. Klik elemen &gt; Delete.</li>
+<li><strong>Label langsung di data</strong> (Chart Elements &gt; Data Labels) lebih mudah dibaca daripada menebak dari sumbu.</li>
+<li><strong>Sebutkan sumber dan periode</strong> di bawah grafik: &quot;Sumber: HRIS, data per 1 Des 2026.&quot;</li>
+<li><strong>Hati-hati dengan kelompok kecil.</strong> Kalau satu bar mewakili 3 orang, tulis n-nya.</li>
+</ol>
+<h2>4. Conditional Formatting: grafik di dalam tabel</h2>
+<p>Kadang tabel lebih tepat daripada grafik, terutama kalau pembaca butuh angka persis. Conditional Formatting membuat tabel tetap mudah dipindai:</p>
+<ul>
+<li><strong>Data Bars:</strong> bar kecil di dalam sel. Bagus untuk kolom headcount atau gaji.</li>
+<li><strong>Color Scales:</strong> gradasi warna. Bagus untuk tabel skor survei per departemen × item (<em>heatmap</em>). Pilih skala 2 warna yang searah (misalnya putih → hijau tua), jangan merah-kuning-hijau kalau tidak perlu.</li>
+<li><strong>Highlight Cells Rules:</strong> tandai otomatis, misalnya engagement &lt; 3 jadi merah muda.</li>
+<li><strong>Icon Sets:</strong> panah naik/turun. Pakai secukupnya.</li>
+</ul>
+<p><strong>Latihan cepat:</strong> buat tabel rata-rata Q1–Q7 per departemen dari sheet Survei (Pivot: Rows Departemen, Values Average Q1..Q7), lalu beri Color Scale. Sel mana yang paling mencolok?</p>
+<h2>5. Sparkline</h2>
+<p>Grafik mini di dalam satu sel. <strong>Insert &gt; Sparklines &gt; Line</strong>. Cocok untuk tren kecil di samping tabel, misalnya tren jumlah keluar per tahun untuk tiap departemen.</p>
+<h2>6. Merancang dashboard satu halaman</h2>
+<p>Dashboard adalah <strong>satu layar</strong> yang menjawab pertanyaan rutin pembacanya. Untuk direktur HR, pertanyaannya biasanya: <em>berapa orang kita, berapa yang keluar, kenapa, dan bagaimana rekrutmen berjalan?</em></p>
+<h3>Tata letak yang terbukti mudah dibaca</h3>
+<p>Orang membaca layar dari kiri atas ke kanan bawah. Taruh yang paling penting di kiri atas.</p>
+<pre><code>┌───────────────────────────────────────────────────────────────┐
+│  DASHBOARD SDM 2026 · PT Kantor Maju Bersama · per 1 Des 2026 │
+│  [Slicer Departemen]   [Slicer Level]                         │
+├──────────────┬──────────────┬──────────────┬──────────────────┤
+│ Headcount    │ Turnover     │ Diterima     │ Engagement       │
+│ 179          │ 14.5%        │ 26           │ 3.27 / 5         │   ← kartu KPI
+├──────────────┴──────────────┼──────────────┴──────────────────┤
+│ Turnover 2026 per departemen│ Karyawan keluar per tahun       │
+│ (bar, diurutkan)            │ (line 2017–2026)                │
+├─────────────────────────────┼─────────────────────────────────┤
+│ Alasan keluar (bar)         │ Funnel rekrutmen (bar/funnel)   │
+└─────────────────────────────┴─────────────────────────────────┘
+</code></pre>
+<h3>Langkah membuat di Excel</h3>
+<ol>
+<li><strong>Sheet perhitungan terpisah.</strong> Buat sheet <code>Calc</code> berisi semua PivotTable dan rumus. Sheet <code>Dashboard</code> hanya berisi grafik, kartu, dan slicer. Pembaca tidak perlu melihat dapurnya.</li>
+<li><strong>Kartu KPI:</strong> di sheet Dashboard, buat sel besar (gabungkan tampilan dengan lebar kolom, bukan merge di area data) yang merujuk ke hasil di Calc, misalnya <code>=Calc!B3</code>. Perbesar font (28–36), tambahkan label kecil di atasnya.</li>
+<li><strong>Grafik dari Pivot:</strong> klik Pivot &gt; PivotTable Analyze &gt; <strong>PivotChart</strong>. Pindahkan grafik ke sheet Dashboard (klik kanan &gt; Move Chart). Sembunyikan tombol field: PivotChart Analyze &gt; Field Buttons &gt; Hide All.</li>
+<li><strong>Slicer:</strong> buat slicer dari satu Pivot, lalu <strong>Report Connections</strong> ke semua Pivot yang relevan, supaya satu klik mengubah semua grafik.</li>
+<li><strong>Rapikan:</strong> View &gt; hilangkan centang <strong>Gridlines</strong>. Samakan ukuran grafik (Format &gt; Size). Pakai satu jenis font dan 1–2 warna.</li>
+<li><strong>Uji ke orang lain.</strong> Tunjukkan ke teman tanpa penjelasan. Tanyakan: &quot;Apa yang kamu tangkap dalam 10 detik?&quot; Kalau jawabannya beda dari yang kamu maksud, perbaiki.</li>
+</ol>
+<blockquote>
+<p>Kartu KPI yang dihitung dengan rumus COUNTIFS biasa <strong>tidak ikut berubah</strong> saat slicer diklik, karena slicer hanya mengendalikan PivotTable. Kalau ingin kartu ikut berubah, ambil angkanya dari Pivot yang terhubung dengan slicer.</p>
+</blockquote>
+<h2>7. Latihan DA-07</h2>
+<p>Tidak ada kunci angka. Nilai sendiri hasilmu dengan daftar periksa di bagian 3.</p>
+<p><strong>7.1</strong> Buat grafik bar turnover 2026 per departemen (dari 6.D). Terapkan semua prinsip di bagian 3: judul berupa temuan, diurutkan, satu warna sorotan, label langsung, sumber di bawah.</p>
+<p><strong>7.2</strong> Buat grafik line jumlah karyawan keluar per tahun (dari 6.E). Apa judul yang tepat?</p>
+<p><strong>7.3</strong> Buat histogram Gaji_Pokok karyawan aktif. Bentuk distribusinya seperti apa? Hubungkan dengan perbandingan mean vs median di DA-03.</p>
+<p><strong>7.4</strong> Buat scatter Skor_Engagement (sumbu X) vs Rating_Kinerja (sumbu Y). Tambahkan trendline (Chart Elements &gt; Trendline). Apa yang terlihat? (Rating hanya 1–5, jadi titik-titiknya bertumpuk. Bagaimana cara mengatasinya? Petunjuk: coba rata-rata engagement per nilai rating.)</p>
+<p><strong>7.5</strong> Buat funnel rekrutmen dari sheet Rekrutmen (jumlah kandidat yang <em>mencapai</em> tiap tahap; lihat tabel R.5 di kunci untuk mencocokkan).</p>
+<p><strong>7.6 (proyek mini)</strong> Susun <strong>Dashboard SDM 2026</strong> sesuai tata letak di bagian 6, dengan minimal 4 kartu KPI, 4 grafik, dan 1 slicer yang terhubung ke semua Pivot. Simpan screenshot-nya. Ini bisa jadi bagian pertama portofoliomu (lihat HR-08).</p>
+<p>Lanjut ke <strong><a href="da-08-statistik-untuk-analis.html">DA-08 · Statistik untuk Analis</a></strong>.</p>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        <section class="quiz" id="kuis" data-quiz-id="da-07" data-mode="practice" aria-labelledby="kuis-title">
+  <p class="eyebrow">Kuis DA-07</p>
+  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
+  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
+  <script type="application/json" class="quiz__data">{"id":"da-07","title":"Visualisasi & dashboard","questions":[{"id":"da-07-01","q":"Grafik paling tepat untuk membandingkan headcount antar departemen adalah...","options":["Pie chart","Line chart","Bar chart","Scatter plot"],"answer":2,"explain":"Bar memudahkan perbandingan panjang antar kategori. Urutkan dari besar ke kecil supaya lebih mudah dibaca."},{"id":"da-07-02","q":"Grafik paling tepat untuk menunjukkan jumlah karyawan keluar per tahun dari 2017 sampai 2026 adalah...","options":["Line chart","Pie chart","Histogram","Tabel tanpa grafik"],"answer":0,"explain":"Line chart menunjukkan tren dari waktu ke waktu dan memudahkan melihat lonjakan di tahun tertentu."},{"id":"da-07-03","q":"Judul grafik mana yang paling baik?","options":["Grafik 1","Turnover per Departemen","Data HR 2026","Turnover Sales 40%, tertinggi di perusahaan"],"answer":3,"explain":"Judul yang baik langsung menyampaikan temuan, sehingga pembaca menangkap pesannya dalam beberapa detik."},{"id":"da-07-04","q":"Bar chart skor engagement dengan sumbu yang dimulai dari 3.0 (bukan 0) berisiko...","options":["Membuat grafik lebih jujur","Membesar-besarkan selisih kecil sehingga terlihat dramatis","Membuat grafik tidak bisa dicetak","Tidak ada risiko"],"answer":1,"explain":"Panjang bar dibaca sebagai besaran. Sumbu yang tidak dimulai dari nol membuat selisih 3.2 vs 3.6 terlihat seperti dua kali lipat."},{"id":"da-07-05","q":"Kenapa analis sering menghindari pie chart?","options":["Karena pie tidak bisa dibuat di Excel","Karena pie hanya untuk data uang","Karena mata manusia sulit membandingkan sudut dan luas, terutama kalau irisannya banyak dan mirip","Karena pie selalu berwarna-warni"],"answer":2,"explain":"Bar jauh lebih mudah dibandingkan. Pie masih boleh untuk 2–3 bagian dengan perbedaan yang jelas."},{"id":"da-07-06","q":"Untuk melihat hubungan antara skor engagement dan rating kinerja, grafik yang tepat adalah...","options":["Scatter plot","Pie chart","Funnel","Kartu KPI"],"answer":0,"explain":"Scatter menampilkan dua variabel angka sekaligus. Trendline membantu melihat arah hubungannya."},{"id":"da-07-07","q":"Untuk melihat bentuk sebaran gaji (menceng atau tidak), grafik yang tepat adalah...","options":["Line chart","Histogram","Pie chart","Stacked bar"],"answer":1,"explain":"Histogram mengelompokkan nilai ke rentang dan menunjukkan berapa banyak data di tiap rentang, sehingga bentuk distribusinya terlihat."},{"id":"da-07-08","q":"Prinsip warna yang baik untuk grafik temuan adalah...","options":["Setiap bar diberi warna berbeda supaya menarik","Pakai efek 3D dan bayangan","Gunakan warna pelangi untuk semua grafik","Bar lain abu-abu, satu bar yang penting diberi warna sorotan"],"answer":3,"explain":"Kalau semua berwarna, tidak ada yang menonjol. Satu warna sorotan mengarahkan mata ke temuan utama."},{"id":"da-07-09","q":"Kartu KPI di dashboard dihitung dengan COUNTIFS dan tidak berubah saat slicer diklik. Kenapa?","options":["Slicer hanya mengendalikan PivotTable yang terhubung, bukan rumus biasa","COUNTIFS rusak","Kartu KPI harus berupa gambar","Slicer hanya berfungsi di Google Sheets"],"answer":0,"explain":"Kalau kartu harus ikut berubah, ambil angkanya dari PivotTable yang terhubung ke slicer."},{"id":"da-07-10","q":"Di tata letak dashboard, informasi paling penting sebaiknya diletakkan di...","options":["Pojok kanan bawah","Sheet tersembunyi","Kiri atas","Paling bawah setelah semua grafik"],"answer":2,"explain":"Orang membaca layar dari kiri atas. Taruh kartu KPI utama di sana, lalu tren dan rincian di bawahnya."}]}</script>
+</section>
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-06-excel-pivottable.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-06 PivotTable</span></a><a class="pager__link pager__link--next" href="da-08-statistik-untuk-analis.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-08 Statistik untuk analis</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

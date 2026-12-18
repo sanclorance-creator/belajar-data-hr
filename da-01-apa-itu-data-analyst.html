@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-01 · Apa Itu Data Analyst? · Belajar Data &amp; HR</title>
+  <meta name="description" content="Tujuan modul: setelah ini kamu bisa menjelaskan dengan kata-katamu sendiri apa yang dikerjakan data analyst, bedanya dengan peran data lain, dan kenapa latar belakang psikologi cocok untuk jalur ini.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-01-apa-itu-data-analyst">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link is-current" aria-current="page" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">DA-01</span><span>Jalur Data Analyst</span><span>~35 menit</span><span>10 soal kuis</span></p>
+        <article class="prose">
+          <h1>DA-01 · Apa Itu Data Analyst?</h1>
+<p><strong>Tujuan modul:</strong> setelah ini kamu bisa menjelaskan dengan kata-katamu sendiri apa yang dikerjakan data analyst, bedanya dengan peran data lain, dan kenapa latar belakang psikologi cocok untuk jalur ini.</p>
+<h2>1. Definisi paling sederhana</h2>
+<blockquote>
+<p><strong>Data analyst adalah orang yang mengubah data menjadi jawaban, supaya orang lain bisa mengambil keputusan yang lebih baik.</strong></p>
+</blockquote>
+<p>Ada tiga kata kunci di kalimat itu.</p>
+<ul>
+<li><strong>Data:</strong> catatan tentang sesuatu yang terjadi, misalnya transaksi, absensi, jawaban survei, atau klik di aplikasi.</li>
+<li><strong>Jawaban:</strong> bukan sekadar angka, tapi jawaban atas <em>pertanyaan</em>. &quot;Turnover 14.5%&quot; itu angka. &quot;Turnover naik karena Sales kehilangan 40% orangnya, dan polanya mengarah ke masalah atasan&quot; itu jawaban.</li>
+<li><strong>Keputusan:</strong> hasil analisis harus bisa dipakai. Kalau tidak ada yang berubah setelah laporanmu dibaca, analisisnya belum selesai.</li>
+</ul>
+<p>Kesalahpahaman paling umum: data analyst dikira &quot;orang yang jago Excel&quot; atau &quot;orang yang jago coding&quot;. Excel dan coding hanyalah alat. Inti pekerjaannya adalah <strong>berpikir</strong>: pertanyaan apa yang tepat, data mana yang relevan, apakah kesimpulannya masuk akal, dan bagaimana menyampaikannya ke orang yang bukan analis.</p>
+<p>Kamu sebenarnya sudah pernah melakukan ini. Waktu mengerjakan tugas statistik di JASP, kamu punya pertanyaan penelitian, data, uji statistik, lalu interpretasi. Data analyst melakukan hal yang sama, tapi pertanyaannya datang dari bisnis, bukan dari dosen.</p>
+<h2>2. Alur kerja data analyst</h2>
+<p>Hampir semua pekerjaan analisis mengikuti enam langkah ini (kerangka yang populer dipakai di banyak kursus data analytics):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Pertanyaan yang dijawab</th>
+<th>Contoh di HR</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Tanya (Ask)</strong></td>
+<td>Masalahnya apa? Siapa yang butuh jawaban? Keputusan apa yang akan diambil?</td>
+<td>Direktur bertanya: &quot;Kenapa tahun ini banyak yang resign?&quot;</td>
+</tr>
+<tr>
+<td><strong>2. Siapkan (Prepare)</strong></td>
+<td>Data apa yang dibutuhkan? Ada di mana? Bisa dipercaya?</td>
+<td>Ekspor data karyawan dari HRIS, data exit interview, hasil survei engagement</td>
+</tr>
+<tr>
+<td><strong>3. Bersihkan (Process)</strong></td>
+<td>Datanya rapi? Ada duplikat, salah ketik, data kosong?</td>
+<td>Nama departemen ditulis &quot;Sales&quot;, &quot;sales&quot;, &quot;SALES&quot; → disamakan</td>
+</tr>
+<tr>
+<td><strong>4. Analisis (Analyze)</strong></td>
+<td>Polanya apa? Apa yang berbeda antar kelompok?</td>
+<td>Turnover per departemen, per masa kerja, dihubungkan dengan skor survei</td>
+</tr>
+<tr>
+<td><strong>5. Sampaikan (Share)</strong></td>
+<td>Bagaimana supaya orang paham dalam 2 menit?</td>
+<td>Satu halaman ringkasan + 3 grafik + rekomendasi</td>
+</tr>
+<tr>
+<td><strong>6. Tindak lanjut (Act)</strong></td>
+<td>Apa yang harus dilakukan? Bagaimana mengukur hasilnya?</td>
+<td>Pelatihan kepemimpinan untuk supervisor Sales, ukur ulang 6 bulan lagi</td>
+</tr>
+</tbody></table></div>
+<p>Di dunia nyata, langkah 3 (membersihkan data) sering memakan <strong>lebih dari separuh waktu</strong>. Karena itu modul DA-05 khusus membahasnya.</p>
+<h2>3. Empat jenis analisis</h2>
+<p>Dari yang paling sederhana ke yang paling rumit:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Pertanyaan</th>
+<th>Contoh</th>
+<th>Alat yang biasa dipakai</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Deskriptif</strong></td>
+<td>Apa yang terjadi?</td>
+<td>&quot;Ada 25 orang resign di 2026.&quot;</td>
+<td>Excel, PivotTable, dashboard</td>
+</tr>
+<tr>
+<td><strong>Diagnostik</strong></td>
+<td>Kenapa terjadi?</td>
+<td>&quot;Resign terkonsentrasi di Sales, dan skor atasan di Sales paling rendah.&quot;</td>
+<td>Excel, statistik (korelasi, uji beda)</td>
+</tr>
+<tr>
+<td><strong>Prediktif</strong></td>
+<td>Apa yang mungkin terjadi?</td>
+<td>&quot;Karyawan dengan profil X punya risiko resign tinggi tahun depan.&quot;</td>
+<td>Statistik lanjut, machine learning (Python/R)</td>
+</tr>
+<tr>
+<td><strong>Preskriptif</strong></td>
+<td>Apa yang sebaiknya dilakukan?</td>
+<td>&quot;Kalau supervisor Sales ikut coaching, turnover diperkirakan turun.&quot;</td>
+<td>Eksperimen, simulasi, penilaian bisnis</td>
+</tr>
+</tbody></table></div>
+<p>Data analyst junior paling banyak mengerjakan <strong>deskriptif dan diagnostik</strong>. Itu bukan hal remeh: perusahaan yang bisa menjawab &quot;apa yang terjadi&quot; dan &quot;kenapa&quot; dengan rapi dan cepat sudah jauh di atas rata-rata.</p>
+<h2>4. Beda data analyst dengan peran lain</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Peran</th>
+<th>Fokus</th>
+<th>Alat utama</th>
+<th>Analogi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Data Analyst</strong></td>
+<td>Menjawab pertanyaan bisnis dari data yang ada</td>
+<td>Excel, SQL, Power BI/Tableau, sedikit Python</td>
+<td>Dokter umum: mendiagnosis dari hasil pemeriksaan</td>
+</tr>
+<tr>
+<td><strong>Business Analyst</strong></td>
+<td>Memahami proses bisnis &amp; kebutuhan, menjembatani bisnis dan tim teknis</td>
+<td>Excel, diagram proses, dokumen kebutuhan</td>
+<td>Penerjemah antara dua bahasa</td>
+</tr>
+<tr>
+<td><strong>BI Analyst / BI Developer</strong></td>
+<td>Membuat dashboard &amp; laporan rutin yang otomatis</td>
+<td>Power BI, Tableau, SQL</td>
+<td>Pembuat panel instrumen mobil</td>
+</tr>
+<tr>
+<td><strong>Data Scientist</strong></td>
+<td>Model prediksi, eksperimen, statistik lanjut</td>
+<td>Python/R, machine learning</td>
+<td>Peneliti di laboratorium</td>
+</tr>
+<tr>
+<td><strong>Data Engineer</strong></td>
+<td>Membangun &quot;pipa&quot; agar data mengalir rapi ke tempat yang benar</td>
+<td>SQL, Python, cloud, ETL</td>
+<td>Tukang ledeng dan arsitek saluran air</td>
+</tr>
+<tr>
+<td><strong>People/HR Analyst</strong></td>
+<td>Data analyst yang khusus di data karyawan</td>
+<td>Excel, HRIS, survei, Power BI</td>
+<td>Data analyst + pemahaman HR &amp; psikologi</td>
+</tr>
+</tbody></table></div>
+<p>Untuk pemula, jalur yang paling realistis adalah <strong>Data Analyst umum</strong> atau <strong>People/HR Analyst</strong>. Yang kedua sangat cocok dengan latar psikologi.</p>
+<h2>5. Sehari-hari seperti apa?</h2>
+<p>Contoh hari kerja seorang people analyst junior:</p>
+<ul>
+<li><strong>09.00</strong> Mengecek dashboard headcount mingguan. Ada angka aneh: departemen IT tiba-tiba bertambah 15 orang. Ternyata salah input di HRIS. Kirim pesan ke tim HR Ops untuk diperbaiki.</li>
+<li><strong>10.00</strong> Rapat dengan HR Business Partner. Mereka ingin tahu kenapa banyak karyawan baru di gudang keluar sebelum 3 bulan.</li>
+<li><strong>11.00</strong> Menarik data karyawan baru 12 bulan terakhir, membersihkan, menghitung <em>new hire turnover</em> per lokasi dan per sumber rekrutmen.</li>
+<li><strong>13.00</strong> Menemukan pola: karyawan dari agen penyalur tertentu jauh lebih cepat keluar. Mengecek apakah jumlah datanya cukup besar untuk disimpulkan.</li>
+<li><strong>15.00</strong> Membuat 2 grafik dan 5 poin ringkasan. Menulis judul grafik dalam bentuk kalimat temuan, bukan sekadar &quot;Turnover per sumber&quot;.</li>
+<li><strong>16.30</strong> Mengirim draf ke atasan untuk dicek sebelum dipresentasikan.</li>
+</ul>
+<p>Perhatikan: porsi &quot;mengetik rumus&quot; hanya sebagian kecil. Sisanya adalah memahami masalah, mengecek data, berpikir kritis, dan berkomunikasi.</p>
+<h2>6. Kemampuan yang dibutuhkan</h2>
+<p><strong>Kemampuan teknis (bisa dipelajari bertahap):</strong></p>
+<ol>
+<li><strong>Excel/Google Sheets:</strong> wajib, dan tetap dipakai walau nanti sudah bisa alat lain. Modul DA-02 s.d. DA-07.</li>
+<li><strong>SQL:</strong> bahasa untuk mengambil data dari database. Hampir selalu ditanyakan di lowongan data analyst. DA-09.</li>
+<li><strong>Alat visualisasi/BI:</strong> Power BI, Tableau, atau Looker Studio. DA-09.</li>
+<li><strong>Statistik dasar:</strong> kamu sudah punya modal dari kuliah. DA-08.</li>
+<li><strong>Python atau R:</strong> berguna, tapi tidak wajib untuk posisi junior di banyak perusahaan. Pelajari setelah Excel dan SQL lancar.</li>
+</ol>
+<p><strong>Kemampuan non-teknis (sering jadi pembeda):</strong></p>
+<ul>
+<li><strong>Bertanya yang tepat:</strong> memecah pertanyaan kabur (&quot;kenapa banyak yang resign?&quot;) jadi pertanyaan yang bisa dijawab data.</li>
+<li><strong>Skeptis terhadap data:</strong> &quot;Angka ini masuk akal tidak? Sumbernya dari mana? Ada yang kelewat?&quot;</li>
+<li><strong>Memahami bisnis:</strong> tahu apa yang penting bagi perusahaan.</li>
+<li><strong>Bercerita dengan data (data storytelling):</strong> menyampaikan temuan sesuai pendengar.</li>
+<li><strong>Etika:</strong> data karyawan itu data pribadi. Harus dijaga.</li>
+</ul>
+<h2>7. Kenapa psikologi adalah modal, bukan hambatan</h2>
+<p>Banyak mahasiswa psikologi merasa &quot;kalah&quot; dari anak statistik atau informatika. Padahal kamu sudah membawa beberapa hal yang justru sulit diajarkan:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Yang kamu pelajari di psikologi</th>
+<th>Dipakai sebagai data analyst untuk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Metodologi penelitian (variabel, operasionalisasi, desain)</td>
+<td>Menerjemahkan pertanyaan bisnis jadi pertanyaan yang bisa diukur</td>
+</tr>
+<tr>
+<td>Statistik &amp; JASP (deskriptif, korelasi, uji-t, ANOVA, regresi)</td>
+<td>Analisis diagnostik, menguji apakah perbedaan itu nyata</td>
+</tr>
+<tr>
+<td>Psikometri (validitas, reliabilitas, skala Likert)</td>
+<td>Merancang &amp; menganalisis survei karyawan dengan benar</td>
+</tr>
+<tr>
+<td>Bias kognitif</td>
+<td>Sadar bahwa analis dan pembaca laporan bisa bias</td>
+</tr>
+<tr>
+<td>Psikologi industri &amp; organisasi</td>
+<td>Memahami motivasi, kepuasan kerja, kepemimpinan, budaya</td>
+</tr>
+<tr>
+<td>Menulis laporan penelitian</td>
+<td>Menulis temuan dengan runtut dan berbasis bukti</td>
+</tr>
+</tbody></table></div>
+<p>Yang perlu kamu kejar hanya sisi <strong>alat</strong>: Excel yang lebih dalam, SQL, dan satu alat visualisasi. Itu jauh lebih mudah dipelajari daripada cara berpikir penelitian yang sudah kamu punya.</p>
+<h2>8. Di mana data analyst bekerja?</h2>
+<p>Hampir di semua industri: e-commerce, bank dan fintech, telekomunikasi, FMCG (produk konsumen), rumah sakit, konsultan, startup, dan instansi pemerintah. Contoh judul lowongan yang bisa kamu cari di LinkedIn/Jobstreet/Glints:</p>
+<ul>
+<li>Data Analyst, Junior Data Analyst, Business Intelligence Analyst</li>
+<li><strong>HR Data Analyst, People Analyst, HRIS &amp; Analytics Officer</strong></li>
+<li>Research Analyst, Consumer Insight Analyst (cocok untuk psikologi juga)</li>
+<li>Management Trainee jalur data</li>
+</ul>
+<p><strong>Tugas kecil:</strong> buka 5 lowongan dengan judul-judul di atas. Catat di Excel: nama perusahaan, judul, alat yang diminta, dan kemampuan non-teknis yang disebut. Ini sekaligus latihan mengumpulkan data pertamamu.</p>
+<h2>9. Latihan refleksi</h2>
+<p>Jawab di jurnalmu (tidak ada kunci, ini untuk dirimu sendiri):</p>
+<ol>
+<li>Dalam satu kalimat, apa beda &quot;angka&quot; dan &quot;jawaban&quot;?</li>
+<li>Ambil satu pertanyaan kabur dari kehidupanmu, misalnya &quot;Kenapa uang jajanku cepat habis?&quot; Pecah jadi 3 pertanyaan yang bisa dijawab dengan data. Data apa yang kamu butuhkan?</li>
+<li>Dari tabel di bagian 7, mana yang paling kamu kuasai? Mana yang paling perlu kamu kejar?</li>
+</ol>
+<p>Lanjut ke <strong><a href="da-02-excel-fondasi.html">DA-02 · Fondasi Excel</a></strong>.</p>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        <section class="quiz" id="kuis" data-quiz-id="da-01" data-mode="practice" aria-labelledby="kuis-title">
+  <p class="eyebrow">Kuis DA-01</p>
+  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
+  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
+  <script type="application/json" class="quiz__data">{"id":"da-01","title":"Apa itu data analyst","questions":[{"id":"da-01-01","q":"Definisi mana yang paling tepat menggambarkan pekerjaan data analyst?","options":["Orang yang paling cepat mengetik rumus Excel di kantor","Orang yang mengubah data menjadi jawaban supaya orang lain bisa mengambil keputusan lebih baik","Programmer yang membangun dan merawat database perusahaan","Orang yang tugasnya hanya mengumpulkan data survei"],"answer":1,"explain":"Excel dan coding hanyalah alat. Inti pekerjaan data analyst adalah menjawab pertanyaan dari data supaya keputusan jadi lebih baik."},{"id":"da-01-02","q":"Dalam alur kerja analisis (tanya, siapkan, bersihkan, analisis, sampaikan, tindak lanjut), langkah mana yang di dunia nyata sering memakan lebih dari separuh waktu?","options":["Menyampaikan hasil ke atasan","Membuat grafik","Membersihkan data","Menentukan pertanyaan"],"answer":2,"explain":"Data dari sistem atau formulir hampir selalu berantakan: duplikat, salah ketik, format campur. Membersihkannya sering memakan waktu paling banyak."},{"id":"da-01-03","q":"Kalimat \"Ada 25 orang resign sepanjang 2026\" adalah contoh analisis jenis apa?","options":["Deskriptif","Diagnostik","Prediktif","Preskriptif"],"answer":0,"explain":"Analisis deskriptif menjawab \"apa yang terjadi\". Belum ada penjelasan kenapa, prediksi, atau saran tindakan."},{"id":"da-01-04","q":"Kalimat \"Resign terkonsentrasi di Sales, dan skor umpan balik atasan di Sales paling rendah\" paling tepat disebut analisis jenis apa?","options":["Deskriptif","Diagnostik","Prediktif","Preskriptif"],"answer":1,"explain":"Analisis diagnostik mencari penjelasan \"kenapa terjadi\" dengan menghubungkan beberapa data."},{"id":"da-01-05","q":"Peran yang tugas utamanya membangun \"pipa\" agar data mengalir rapi dari sistem ke tempat analisis adalah...","options":["Business analyst","Data scientist","BI analyst","Data engineer"],"answer":3,"explain":"Data engineer membangun dan merawat aliran data (ETL, database, cloud). Data analyst memakai data yang sudah tersedia untuk menjawab pertanyaan."},{"id":"da-01-06","q":"Mana yang termasuk \"jawaban\", bukan sekadar \"angka\"?","options":["Turnover 14.5%","Headcount aktif 179 orang","Turnover naik terutama karena Sales kehilangan 40% orangnya, dan polanya mengarah ke masalah atasan","Rata-rata engagement 3.27"],"answer":2,"explain":"Jawaban menjelaskan apa artinya dan mengarah ke keputusan. Tiga pilihan lain hanya angka tanpa makna tambahan."},{"id":"da-01-07","q":"Ilmu dari kuliah psikologi yang paling langsung membantu saat merancang dan menganalisis survei karyawan adalah...","options":["Psikometri: validitas, reliabilitas, dan skala Likert","Psikologi perkembangan anak","Neuropsikologi","Sejarah aliran psikologi"],"answer":0,"explain":"Survei karyawan adalah alat ukur. Psikometri membantu memastikan item mengukur hal yang benar secara konsisten."},{"id":"da-01-08","q":"Apa langkah PERTAMA yang sebaiknya dilakukan saat direktur bertanya \"Kenapa tahun ini banyak yang resign?\"","options":["Langsung membuat dashboard","Memahami masalahnya dan keputusan apa yang ingin diambil, lalu memecahnya jadi pertanyaan yang bisa dijawab data","Mengirim survei baru ke semua karyawan","Mencari rumus Excel yang paling canggih"],"answer":1,"explain":"Langkah pertama adalah \"Tanya\": memahami masalah dan memecah pertanyaan kabur menjadi pertanyaan yang bisa diukur."},{"id":"da-01-09","q":"Setelah Excel, keterampilan teknis apa yang hampir selalu diminta di lowongan data analyst?","options":["Desain grafis","Akuntansi pajak","SQL","Bahasa pemrograman game"],"answer":2,"explain":"SQL dipakai untuk mengambil data dari database dan muncul di hampir semua lowongan data analyst."},{"id":"da-01-10","q":"Kapan sebuah analisis dianggap belum selesai?","options":["Kalau belum memakai Python","Kalau grafiknya kurang berwarna","Kalau datanya kurang dari 1.000 baris","Kalau setelah laporan dibaca tidak ada keputusan atau tindakan yang bisa diambil"],"answer":3,"explain":"Tujuan analisis adalah membantu keputusan. Kalau hasilnya tidak bisa dipakai, pekerjaannya belum tuntas."}]}</script>
+</section>
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="00-mulai-di-sini.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">Panduan belajar</span></a><a class="pager__link pager__link--next" href="da-02-excel-fondasi.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-02 Fondasi Excel</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

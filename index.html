@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belajar Data &amp; HR · Materi data analyst &amp; HR untuk mahasiswa psikologi</title>
+  <meta name="description" content="Belajar data analyst dari Excel sampai statistik, plus dunia HR dan people analytics. Ada kuis, ujian, dan Kunci Progres untuk pindah perangkat.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow">PSIKOLOGI × DATA × HR</p>
+        <h1 class="hero__title">Dari sel Excel pertama sampai laporan untuk direktur.</h1>
+        <p class="hero__lead">
+          Materi belajar data analyst dan HR yang disusun khusus untuk mahasiswa psikologi.
+          Belajar pelan-pelan, sendiri, sesuai ritmemu. Progres tersimpan di perangkat ini
+          dan bisa dipindah dengan Kunci Progres.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="00-mulai-di-sini.html">Mulai dari panduan</a>
+          <a class="btn btn--ghost" id="continue-link" href="00-mulai-di-sini.html" hidden>
+            <span>Lanjutkan: <span id="continue-label"></span></span>
+          </a>
+        </div>
+
+        <p class="hero__facts" aria-label="Ringkasan isi materi">
+          <span>19 halaman materi</span>
+          <span aria-hidden="true">·</span>
+          <span>170 soal kuis</span>
+          <span aria-hidden="true">·</span>
+          <span>30 soal ujian</span>
+          <span aria-hidden="true">·</span>
+          <span>4 sheet data</span>
+        </p>
+
+        <div class="sheet-mock" aria-hidden="true">
+          <div class="sheet-mock__bar">
+            <div class="sheet-mock__namebox">B2</div>
+            <div class="sheet-mock__fx">fx</div>
+            <div class="sheet-mock__formula">
+              <code>=COUNTIFS(Karyawan!F:F,"Sales",Karyawan!K:K,"Aktif")</code>
+            </div>
+          </div>
+
+          <div class="sheet-mock__grid">
+            <div class="sheet-mock__corner"></div>
+            <div class="sheet-mock__col">A</div>
+            <div class="sheet-mock__col is-active-header">B</div>
+            <div class="sheet-mock__col">C</div>
+            <div class="sheet-mock__col sheet-mock__col--opt">D</div>
+
+            <div class="sheet-mock__row">1</div>
+            <div class="sheet-mock__cell sheet-mock__cell--th">Departemen</div>
+            <div class="sheet-mock__cell sheet-mock__cell--th sheet-mock__cell--num">Headcount aktif</div>
+            <div class="sheet-mock__cell sheet-mock__cell--pixel"></div>
+            <div class="sheet-mock__cell sheet-mock__cell--opt"></div>
+
+            <div class="sheet-mock__row is-active-header">2</div>
+            <div class="sheet-mock__cell">Sales</div>
+            <div class="sheet-mock__cell sheet-mock__cell--num sheet-mock__cell--active">28</div>
+            <div class="sheet-mock__cell"></div>
+            <div class="sheet-mock__cell sheet-mock__cell--opt sheet-mock__cell--pixel-soft"></div>
+
+            <div class="sheet-mock__row">3</div>
+            <div class="sheet-mock__cell">Operasional</div>
+            <div class="sheet-mock__cell sheet-mock__cell--num">53</div>
+            <div class="sheet-mock__cell sheet-mock__cell--pixel-soft"></div>
+            <div class="sheet-mock__cell sheet-mock__cell--opt sheet-mock__cell--pixel"></div>
+
+            <div class="sheet-mock__row">4</div>
+            <div class="sheet-mock__cell">Keuangan</div>
+            <div class="sheet-mock__cell sheet-mock__cell--num">21</div>
+            <div class="sheet-mock__cell"></div>
+            <div class="sheet-mock__cell sheet-mock__cell--opt"></div>
+
+            <div class="sheet-mock__row">5</div>
+            <div class="sheet-mock__cell">HR</div>
+            <div class="sheet-mock__cell sheet-mock__cell--num">20</div>
+            <div class="sheet-mock__cell sheet-mock__cell--pixel"></div>
+            <div class="sheet-mock__cell sheet-mock__cell--opt sheet-mock__cell--pixel-soft"></div>
+
+            <div class="sheet-mock__row">6</div>
+            <div class="sheet-mock__cell">IT</div>
+            <div class="sheet-mock__cell sheet-mock__cell--num">23</div>
+            <div class="sheet-mock__cell"></div>
+            <div class="sheet-mock__cell sheet-mock__cell--opt"></div>
+
+            <div class="sheet-mock__row">7</div>
+            <div class="sheet-mock__cell">Marketing</div>
+            <div class="sheet-mock__cell sheet-mock__cell--num">34</div>
+            <div class="sheet-mock__cell sheet-mock__cell--pixel-soft"></div>
+            <div class="sheet-mock__cell sheet-mock__cell--opt sheet-mock__cell--pixel"></div>
+          </div>
+
+          <div class="sheet-mock__tabs">
+            <span class="sheet-mock__tab is-active">Ringkasan</span>
+            <span class="sheet-mock__tab">Karyawan</span>
+            <span class="sheet-mock__tab">Rekrutmen</span>
+            <span class="sheet-mock__tab">Survei</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress-strip" aria-label="Ringkasan progres">
+      <div class="container">
+        <div class="progress-strip__box">
+          <div class="progress-strip__content" id="home-progress">
+            Belum ada progres. Mulai dari panduan, lalu tandai halaman yang sudah kamu baca.
+          </div>
+          <a class="progress-strip__link" href="progres.html">Detail progres →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="track-da-title">
+      <div class="container">
+        <div class="surface-card track-card">
+          <div class="track-card__head">
+            <div class="track-card__intro">
+              <p class="eyebrow">JALUR 01 · DATA ANALYST</p>
+              <h2 class="section-title" id="track-da-title">Excel sampai statistik terapan</h2>
+              <p class="section-lead">
+                Sembilan modul: apa itu data analyst, fondasi Excel, rumus inti, lookup, data cleaning,
+                PivotTable, dashboard, statistik untuk analis, dan langkah setelah Excel.
+              </p>
+            </div>
+            <div class="cell-mosaic" aria-hidden="true">
+              <span class="is-dim"></span><span></span><span class="is-lit"></span><span></span>
+              <span></span><span class="is-lit"></span><span class="is-dim"></span><span></span>
+              <span class="is-dim"></span><span></span><span></span><span class="is-lit"></span>
+            </div>
+          </div>
+          <ol class="module-grid">
+  <li class="module-card" data-slug="da-01-apa-itu-data-analyst">
+    <a class="module-card__link" href="da-01-apa-itu-data-analyst.html">
+      <span class="module-card__code">DA-01</span>
+      <span class="module-card__title">Apa itu data analyst</span>
+      <span class="module-card__meta">~35 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-01-apa-itu-data-analyst"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-02-excel-fondasi">
+    <a class="module-card__link" href="da-02-excel-fondasi.html">
+      <span class="module-card__code">DA-02</span>
+      <span class="module-card__title">Fondasi Excel</span>
+      <span class="module-card__meta">~60 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-02-excel-fondasi"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-03-excel-rumus-inti">
+    <a class="module-card__link" href="da-03-excel-rumus-inti.html">
+      <span class="module-card__code">DA-03</span>
+      <span class="module-card__title">Rumus inti</span>
+      <span class="module-card__meta">~75 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-03-excel-rumus-inti"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-04-excel-lookup-tanggal-teks">
+    <a class="module-card__link" href="da-04-excel-lookup-tanggal-teks.html">
+      <span class="module-card__code">DA-04</span>
+      <span class="module-card__title">Lookup, tanggal, teks</span>
+      <span class="module-card__meta">~75 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-04-excel-lookup-tanggal-teks"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-05-excel-data-cleaning">
+    <a class="module-card__link" href="da-05-excel-data-cleaning.html">
+      <span class="module-card__code">DA-05</span>
+      <span class="module-card__title">Data cleaning</span>
+      <span class="module-card__meta">~90 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-05-excel-data-cleaning"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-06-excel-pivottable">
+    <a class="module-card__link" href="da-06-excel-pivottable.html">
+      <span class="module-card__code">DA-06</span>
+      <span class="module-card__title">PivotTable</span>
+      <span class="module-card__meta">~75 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-06-excel-pivottable"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-07-excel-visualisasi-dashboard">
+    <a class="module-card__link" href="da-07-excel-visualisasi-dashboard.html">
+      <span class="module-card__code">DA-07</span>
+      <span class="module-card__title">Visualisasi &amp; dashboard</span>
+      <span class="module-card__meta">~90 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-07-excel-visualisasi-dashboard"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-08-statistik-untuk-analis">
+    <a class="module-card__link" href="da-08-statistik-untuk-analis.html">
+      <span class="module-card__code">DA-08</span>
+      <span class="module-card__title">Statistik untuk analis</span>
+      <span class="module-card__meta">~75 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-08-statistik-untuk-analis"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="da-09-langkah-berikutnya">
+    <a class="module-card__link" href="da-09-langkah-berikutnya.html">
+      <span class="module-card__code">DA-09</span>
+      <span class="module-card__title">Langkah berikutnya</span>
+      <span class="module-card__meta">~40 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="da-09-langkah-berikutnya"></span>
+    </a>
+  </li>
+</ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="track-hr-title">
+      <div class="container">
+        <div class="surface-card track-card">
+          <div class="track-card__head">
+            <div class="track-card__intro">
+              <p class="eyebrow">JALUR 02 · HR</p>
+              <h2 class="section-title" id="track-hr-title">Cara kerja HR dari rekrutmen sampai people analytics</h2>
+              <p class="section-lead">
+                Delapan modul: peta dunia HR, rekrutmen &amp; psikotes, onboarding, kinerja,
+                kompensasi &amp; aturan kerja Indonesia, engagement, studi kasus people analytics, dan karier.
+              </p>
+            </div>
+            <div class="cell-mosaic" aria-hidden="true">
+              <span></span><span class="is-dim"></span><span></span><span class="is-lit"></span>
+              <span class="is-lit"></span><span></span><span class="is-dim"></span><span></span>
+              <span></span><span class="is-lit"></span><span></span><span class="is-dim"></span>
+            </div>
+          </div>
+          <ol class="module-grid">
+  <li class="module-card" data-slug="hr-01-peta-dunia-hr">
+    <a class="module-card__link" href="hr-01-peta-dunia-hr.html">
+      <span class="module-card__code">HR-01</span>
+      <span class="module-card__title">Peta dunia HR</span>
+      <span class="module-card__meta">~40 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-01-peta-dunia-hr"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="hr-02-rekrutmen-dan-seleksi">
+    <a class="module-card__link" href="hr-02-rekrutmen-dan-seleksi.html">
+      <span class="module-card__code">HR-02</span>
+      <span class="module-card__title">Rekrutmen &amp; seleksi</span>
+      <span class="module-card__meta">~60 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-02-rekrutmen-dan-seleksi"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="hr-03-onboarding-dan-pengembangan">
+    <a class="module-card__link" href="hr-03-onboarding-dan-pengembangan.html">
+      <span class="module-card__code">HR-03</span>
+      <span class="module-card__title">Onboarding &amp; pengembangan</span>
+      <span class="module-card__meta">~50 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-03-onboarding-dan-pengembangan"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="hr-04-manajemen-kinerja">
+    <a class="module-card__link" href="hr-04-manajemen-kinerja.html">
+      <span class="module-card__code">HR-04</span>
+      <span class="module-card__title">Manajemen kinerja</span>
+      <span class="module-card__meta">~55 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-04-manajemen-kinerja"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan">
+    <a class="module-card__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html">
+      <span class="module-card__code">HR-05</span>
+      <span class="module-card__title">Kompensasi &amp; aturan kerja</span>
+      <span class="module-card__meta">~70 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-05-kompensasi-dan-aturan-ketenagakerjaan"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="hr-06-engagement-dan-hubungan-karyawan">
+    <a class="module-card__link" href="hr-06-engagement-dan-hubungan-karyawan.html">
+      <span class="module-card__code">HR-06</span>
+      <span class="module-card__title">Engagement &amp; hubungan karyawan</span>
+      <span class="module-card__meta">~60 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-06-engagement-dan-hubungan-karyawan"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="hr-07-people-analytics">
+    <a class="module-card__link" href="hr-07-people-analytics.html">
+      <span class="module-card__code">HR-07</span>
+      <span class="module-card__title">People analytics: studi kasus</span>
+      <span class="module-card__meta">~120 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-07-people-analytics"></span>
+    </a>
+  </li>
+  <li class="module-card" data-slug="hr-08-karier-dan-portofolio">
+    <a class="module-card__link" href="hr-08-karier-dan-portofolio.html">
+      <span class="module-card__code">HR-08</span>
+      <span class="module-card__title">Karier &amp; portofolio</span>
+      <span class="module-card__meta">~45 menit · 10 soal</span>
+      <span class="module-card__status" data-status-for="hr-08-karier-dan-portofolio"></span>
+    </a>
+  </li>
+</ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">CARA BELAJAR</p>
+          <h2 class="section-title" id="how-title">Pelan, terstruktur, dan bisa diulang kapan saja</h2>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M3.5 4.5C3.5 3.95 3.95 3.5 4.5 3.5H8.5C9.33 3.5 10 4.17 10 5V16.5C10 15.67 9.33 15 8.5 15H4.5C3.95 15 3.5 14.55 3.5 14V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M16.5 4.5C16.5 3.95 16.05 3.5 15.5 3.5H11.5C10.67 3.5 10 4.17 10 5V16.5C10 15.67 10.67 15 11.5 15H15.5C16.05 15 16.5 14.55 16.5 14V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Baca</h3>
+              <p class="feature-item__desc">Satu modul per sesi. Tidak perlu terburu-buru.</p>
+            </div>
+          </li>
+
+          <li class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="3.5" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 8H17M3 12.25H17M8.25 3.5V16.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Kerjakan di Excel</h3>
+              <p class="feature-item__desc">Setiap modul punya latihan dengan file data perusahaan fiktif.</p>
+            </div>
+          </li>
+
+          <li class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 6L5.5 7.5L8.25 4.75M10.5 6H16.5M4 10.5L5.5 12L8.25 9.25M10.5 10.5H16.5M10.5 15H16.5M4.5 15H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Kuis 10 soal</h3>
+              <p class="feature-item__desc">Pilihan ganda dengan pembahasan, bisa diulang sampai paham.</p>
+            </div>
+          </li>
+
+          <li class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="7" cy="10" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.25 10H17M14.5 10V12.5M17 10V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Pindahkan progres</h3>
+              <p class="feature-item__desc">Salin Kunci Progres, tempel di perangkat lain. Tanpa akun.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dataset-title">
+      <div class="container">
+        <div class="surface-card dataset-card">
+          <div class="dataset-card__info">
+            <p class="eyebrow">FILE LATIHAN</p>
+            <h2 class="section-title" id="dataset-title">PT Kantor Maju Bersama</h2>
+            <p class="section-lead">
+              Data fiktif untuk dipakai di semua modul. Tidak ada data orang sungguhan.
+            </p>
+            <div class="dataset-card__actions">
+              <a class="btn btn--primary" href="latihan/latihan-people-analytics.xlsx" download>Unduh file Excel</a>
+            </div>
+          </div>
+
+          <div class="sheet-list" aria-label="Daftar sheet di file latihan">
+            <p class="sheet-list__head">latihan-people-analytics.xlsx · 4 sheet data + panduan &amp; kamus</p>
+            <ul class="sheet-list__items">
+              <li class="sheet-list__item">
+                <span class="sheet-list__name">Karyawan</span>
+                <span class="sheet-list__meta">300 baris</span>
+              </li>
+              <li class="sheet-list__item">
+                <span class="sheet-list__name">Rekrutmen</span>
+                <span class="sheet-list__meta">240 baris</span>
+              </li>
+              <li class="sheet-list__item">
+                <span class="sheet-list__name">Survei</span>
+                <span class="sheet-list__meta">250 responden</span>
+              </li>
+              <li class="sheet-list__item">
+                <span class="sheet-list__name">Data_Kotor</span>
+                <span class="sheet-list__meta">45 baris untuk latihan cleaning</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--last" aria-label="Langkah lanjutan">
+      <div class="container">
+        <div class="cta-pair">
+          <div class="surface-card cta-card">
+            <h2 class="cta-card__title">Ujian akhir</h2>
+            <p class="cta-card__desc">
+              30 soal acak dari semua modul. Cocok untuk menguji pemahaman menyeluruh setelah menyelesaikan materi.
+            </p>
+            <a class="btn btn--ghost" href="ujian.html">Buka ujian akhir</a>
+          </div>
+
+          <div class="surface-card cta-card">
+            <h2 class="cta-card__title">Kunci Progres</h2>
+            <p class="cta-card__desc">
+              Lihat ringkasan belajarmu dan pindahkan progres antar laptop dan HP dengan satu kode singkat.
+            </p>
+            <a class="btn btn--ghost" href="progres.html">Buka halaman Progres</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+</body>
+</html>

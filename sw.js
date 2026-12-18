@@ -1,0 +1,40 @@
+const nameCache = 'bdh-3600b13809'
+const paths = ["./","00-mulai-di-sini.html","assets/catalog.js","assets/favicon.svg","assets/fonts/geist-latin-wght-normal.woff2","assets/fonts/geist-mono-latin-wght-normal.woff2","assets/page.js","assets/progress-core.js","assets/quiz-core.js","assets/quiz.js","assets/site.css","assets/store.js","assets/ui.js","da-01-apa-itu-data-analyst.html","da-02-excel-fondasi.html","da-03-excel-rumus-inti.html","da-04-excel-lookup-tanggal-teks.html","da-05-excel-data-cleaning.html","da-06-excel-pivottable.html","da-07-excel-visualisasi-dashboard.html","da-08-statistik-untuk-analis.html","da-09-langkah-berikutnya.html","hr-01-peta-dunia-hr.html","hr-02-rekrutmen-dan-seleksi.html","hr-03-onboarding-dan-pengembangan.html","hr-04-manajemen-kinerja.html","hr-05-kompensasi-dan-aturan-ketenagakerjaan.html","hr-06-engagement-dan-hubungan-karyawan.html","hr-07-people-analytics.html","hr-08-karier-dan-portofolio.html","index.html","kunci-jawaban.html","latihan/latihan-people-analytics.xlsx","progres.html","ujian.html"]
+
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(nameCache)
+  try { await cache.addAll(paths) }
+  catch { await Promise.allSettled(paths.map(path => cache.add(path))) }
+  await self.skipWaiting()
+})()))
+
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const keys = await caches.keys()
+  await Promise.all(keys.filter(key => key.startsWith('bdh-') && key !== nameCache).map(key => caches.delete(key)))
+  await self.clients.claim()
+})()))
+
+async function serve(request, html) {
+  const cache = await caches.open(nameCache).catch(() => null)
+  const cached = () => cache?.match(request).catch(() => undefined)
+  if (!html) {
+    const hit = await cached()
+    if (hit) return hit
+  }
+  try {
+    const response = await fetch(request)
+    if (response.ok && cache) await cache.put(request, response.clone()).catch(() => {})
+    return response
+  } catch {
+    if (html) return await cached() || await cache?.match('index.html') || Response.error()
+    return Response.error()
+  }
+}
+
+self.addEventListener('fetch', event => {
+  const req = event.request
+  const url = new URL(req.url)
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return
+  event.respondWith(serve(req, req.mode === 'navigate' || url.pathname.endsWith('.html') ||
+    req.headers.get('accept')?.includes('text/html')))
+})

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-05 · Data Cleaning · Belajar Data &amp; HR</title>
+  <meta name="description" content="Tujuan modul: mengenali dan memperbaiki masalah data yang paling sering ditemui di dunia kerja, dengan tiga cara: rumus, fitur bawaan Excel, dan Power Query.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-05-excel-data-cleaning">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link is-current" aria-current="page" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">DA-05</span><span>Jalur Data Analyst</span><span>~90 menit</span><span>10 soal kuis</span></p>
+        <article class="prose">
+          <h1>DA-05 · Data Cleaning</h1>
+<p><strong>Tujuan modul:</strong> mengenali dan memperbaiki masalah data yang paling sering ditemui di dunia kerja, dengan tiga cara: rumus, fitur bawaan Excel, dan Power Query.</p>
+<p><strong>Siapkan:</strong> sheet <strong>Data_Kotor</strong> di <code>latihan-kerja.xlsx</code>. Isinya 45 baris data karyawan yang sengaja dibuat berantakan, mirip data yang dikumpulkan dari beberapa cabang lewat Google Form atau diketik manual oleh beberapa orang berbeda.</p>
+<h2>1. Kenapa ini penting</h2>
+<p>Prinsip lama di dunia data: <strong>garbage in, garbage out.</strong> Analisis secanggih apa pun akan salah kalau datanya kotor. Contoh nyata dari data latihan ini:</p>
+<ul>
+<li>Kalau &quot;Sales&quot;, &quot;sales&quot;, &quot;SALES&quot;, dan &quot; Sales &quot; tidak disamakan, PivotTable akan menampilkan <strong>4 departemen Sales</strong> dengan jumlah yang terpecah.</li>
+<li>Kalau gaji tersimpan sebagai teks &quot;Rp 7.500.000&quot;, <code>SUM</code> akan <strong>mengabaikannya tanpa peringatan</strong>. Total gajimu kurang, dan tidak ada yang sadar.</li>
+<li>Kalau ada baris duplikat, headcount jadi lebih besar dari kenyataan.</li>
+</ul>
+<p>Analis yang baik <strong>curiga dulu, percaya kemudian</strong>.</p>
+<h2>2. Aturan emas</h2>
+<ol>
+<li><strong>Jangan pernah mengedit data mentah.</strong> Salin dulu, atau buat kolom baru hasil pembersihan di sebelahnya. Kalau salah, kamu masih bisa kembali.</li>
+<li><strong>Catat setiap langkah.</strong> Di sheet terpisah atau di catatan: &quot;Baris 12 &amp; 30 duplikat, dihapus. &#39;Ops&#39; diubah jadi &#39;Operasional&#39;.&quot; Kalau ditanya atasan, kamu bisa menjelaskan.</li>
+<li><strong>Hitung sebelum dan sesudah.</strong> Jumlah baris awal 45, setelah hapus duplikat 40. Selisihnya harus bisa dijelaskan.</li>
+<li><strong>Perbaiki di sumbernya kalau bisa.</strong> Kalau data datang dari Google Form, ganti isian bebas dengan pilihan (dropdown), supaya bulan depan tidak kotor lagi.</li>
+</ol>
+<h2>3. Daftar periksa masalah data</h2>
+<p>Setiap menerima data baru, cek satu per satu:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Masalah</th>
+<th>Cara mendeteksi</th>
+<th>Contoh di Data_Kotor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Duplikat</strong></td>
+<td>Conditional Formatting &gt; Highlight Cells Rules &gt; Duplicate Values (pada kolom ID); atau <code>=COUNTIF(A:A,A2)&gt;1</code></td>
+<td>Ada ID yang muncul dua kali</td>
+</tr>
+<tr>
+<td><strong>Spasi berlebih</strong></td>
+<td><code>=LEN(B2)&lt;&gt;LEN(TRIM(B2))</code></td>
+<td><code>&quot;  Andi   Pratama &quot;</code></td>
+</tr>
+<tr>
+<td><strong>Huruf besar-kecil tidak konsisten</strong></td>
+<td>Filter kolom, lihat daftar nilai unik</td>
+<td><code>sales</code>, <code>SALES</code>, <code>Sales</code></td>
+</tr>
+<tr>
+<td><strong>Singkatan / sinonim</strong></td>
+<td>Filter kolom, lihat daftar nilai unik</td>
+<td><code>Ops</code>, <code>Mkt</code>, <code>Finance</code>, <code>JKT</code>, <code>SBY</code></td>
+</tr>
+<tr>
+<td><strong>Salah ketik</strong></td>
+<td>Filter kolom, lihat daftar nilai unik</td>
+<td><code>makasar</code></td>
+</tr>
+<tr>
+<td><strong>Kategori tidak seragam</strong></td>
+<td>Filter kolom</td>
+<td>Gender: <code>L</code>, <code>Laki-laki</code>, <code>laki laki</code>, <code>Pria</code></td>
+</tr>
+<tr>
+<td><strong>Angka sebagai teks</strong></td>
+<td><code>=ISNUMBER(G2)</code> → FALSE; rata kiri; segitiga hijau</td>
+<td>Gaji <code>Rp 7.500.000</code>, <code>&quot;7500000&quot;</code></td>
+</tr>
+<tr>
+<td><strong>Tanggal sebagai teks / format campur</strong></td>
+<td><code>=ISNUMBER(F2)</code> → FALSE</td>
+<td><code>2021-03-05</code>, <code>05/03/2021</code>, <code>5 Mar 2021</code></td>
+</tr>
+<tr>
+<td><strong>Data kosong</strong></td>
+<td>Ctrl+G &gt; Special &gt; Blanks; <code>COUNTBLANK</code></td>
+<td>Kota kosong</td>
+</tr>
+<tr>
+<td><strong>Nilai tidak masuk akal (outlier)</strong></td>
+<td>Sort terkecil/terbesar, <code>MIN</code>/<code>MAX</code></td>
+<td>Gaji 750 ribu atau 750 juta, usia 15 tahun</td>
+</tr>
+</tbody></table></div>
+<p><strong>Trik paling berguna:</strong> klik panah filter di header kolom. Daftar centang yang muncul adalah <strong>daftar semua nilai unik</strong> di kolom itu. Dalam 5 detik kamu bisa melihat semua variasi penulisan.</p>
+<h2>4. Alat-alat pembersih</h2>
+<h3>a. Remove Duplicates</h3>
+<p>Blok data &gt; <strong>Data &gt; Remove Duplicates</strong> &gt; pilih kolom yang menentukan duplikat. Untuk duplikat persis, centang semua kolom. Excel memberi tahu berapa baris yang dihapus. Catat angkanya.</p>
+<p>Hati-hati: kalau dua baris punya ID sama tapi isinya berbeda (misalnya gaji beda), itu <strong>bukan</strong> duplikat biasa. Itu konflik data yang harus diselidiki: mana yang benar?</p>
+<h3>b. Rumus pembersih teks</h3>
+<pre><code>Rapikan spasi dan huruf:              =PROPER(TRIM(B2))
+Teks rupiah jadi angka:               =VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;))
+Aman untuk campuran angka &amp; teks:     =IF(ISNUMBER(G2),G2,VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;)))
+</code></pre>
+<p>Urutan SUBSTITUTE di rumus gaji: buang &quot;Rp&quot;, buang titik ribuan, buang spasi, lalu VALUE mengubah teks &quot;7500000&quot; jadi angka 7500000.</p>
+<h3>c. Tabel pemetaan + XLOOKUP (cara paling rapi untuk kategori)</h3>
+<p>Untuk menyamakan variasi seperti <code>Ops</code>, <code>Mkt</code>, <code>Finance</code>, buat tabel kecil di sheet baru bernama <strong>Peta</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variasi (kolom A)</th>
+<th>Baku (kolom B)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>sales</td>
+<td>Sales</td>
+</tr>
+<tr>
+<td>ops</td>
+<td>Operasional</td>
+</tr>
+<tr>
+<td>operasional</td>
+<td>Operasional</td>
+</tr>
+<tr>
+<td>finance</td>
+<td>Keuangan</td>
+</tr>
+<tr>
+<td>keuangan</td>
+<td>Keuangan</td>
+</tr>
+<tr>
+<td>hr</td>
+<td>HR</td>
+</tr>
+<tr>
+<td>human resources</td>
+<td>HR</td>
+</tr>
+<tr>
+<td>it</td>
+<td>IT</td>
+</tr>
+<tr>
+<td>i.t.</td>
+<td>IT</td>
+</tr>
+<tr>
+<td>mkt</td>
+<td>Marketing</td>
+</tr>
+<tr>
+<td>marketing</td>
+<td>Marketing</td>
+</tr>
+</tbody></table></div>
+<p>Lalu di kolom baru Data_Kotor:</p>
+<pre><code>=XLOOKUP(LOWER(TRIM(D2)), Peta!$A:$A, Peta!$B:$B, &quot;CEK: &quot;&amp;D2)
+</code></pre>
+<p><code>LOWER(TRIM(...))</code> menyeragamkan dulu jadi huruf kecil tanpa spasi berlebih, jadi <code>SALES</code>, <code>Sales</code>, dan <code>sales</code> semuanya cocok dengan satu baris &quot;sales&quot;. Kalau ada variasi baru yang belum ada di tabel, hasilnya &quot;CEK: ...&quot; supaya mudah ditemukan, bukan diam-diam salah.</p>
+<p>Kelebihan tabel pemetaan: bisa dipakai ulang bulan depan, dan orang lain bisa melihat aturan pembersihanmu.</p>
+<p>Alternatif tanpa tabel (cocok untuk sekali pakai):</p>
+<pre><code>=LET(d,LOWER(TRIM(D2)),
+  IFS(OR(d=&quot;ops&quot;,d=&quot;operasional&quot;),&quot;Operasional&quot;,
+      OR(d=&quot;finance&quot;,d=&quot;keuangan&quot;),&quot;Keuangan&quot;,
+      OR(d=&quot;hr&quot;,d=&quot;human resources&quot;),&quot;HR&quot;,
+      OR(d=&quot;it&quot;,d=&quot;i.t.&quot;),&quot;IT&quot;,
+      OR(d=&quot;mkt&quot;,d=&quot;marketing&quot;),&quot;Marketing&quot;,
+      d=&quot;sales&quot;,&quot;Sales&quot;,
+      TRUE,&quot;CEK: &quot;&amp;D2))
+</code></pre>
+<p><code>LET</code> memberi nama sementara (<code>d</code>) supaya <code>LOWER(TRIM(D2))</code> tidak perlu ditulis berulang.</p>
+<h3>d. Tanggal dengan format campur, dan jebakan DD/MM</h3>
+<p>Ini jebakan yang sangat sering terjadi di Indonesia. Kita menulis tanggal <strong>hari/bulan/tahun</strong> (05/03/2021 = 5 Maret). Excel di laptopmu memakai setting <strong>Amerika (en-US)</strong>, yang membaca <strong>bulan/hari/tahun</strong>. Jadi kalau teks &quot;05/03/2021&quot; dikonversi otomatis, Excel menganggapnya <strong>3 Mei 2021</strong>. Tidak ada error, tanggalnya diam-diam salah. Yang lebih parah, &quot;25/03/2021&quot; akan gagal dikonversi (tidak ada bulan ke-25), jadi dalam satu kolom sebagian tanggal salah dan sebagian error.</p>
+<p>Solusinya: jangan biarkan Excel menebak. Pecah sendiri dengan <code>DATE(tahun, bulan, hari)</code>:</p>
+<pre><code>Format 05/03/2021:   =DATE(RIGHT(F2,4), MID(F2,4,2), LEFT(F2,2))
+Format 2021-03-05:   =DATE(LEFT(F2,4), MID(F2,6,2), RIGHT(F2,2))
+</code></pre>
+<p>Untuk kolom yang isinya campuran tiga format (seperti di Data_Kotor), satu rumus yang menangani semuanya:</p>
+<pre><code>=LET(t,TRIM(F2),
+  IF(ISNUMBER(FIND(&quot;-&quot;,t)), DATE(LEFT(t,4),MID(t,6,2),RIGHT(t,2)),
+  IF(ISNUMBER(FIND(&quot;/&quot;,t)), DATE(RIGHT(t,4),MID(t,4,2),LEFT(t,2)),
+  DATE(RIGHT(t,4),
+       MATCH(TEXTBEFORE(TEXTAFTER(t,&quot; &quot;),&quot; &quot;),{&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;,&quot;Apr&quot;,&quot;Mei&quot;,&quot;Jun&quot;,&quot;Jul&quot;,&quot;Agu&quot;,&quot;Sep&quot;,&quot;Okt&quot;,&quot;Nov&quot;,&quot;Des&quot;},0),
+       TEXTBEFORE(t,&quot; &quot;)))))
+</code></pre>
+<p>Cara membacanya: kalau ada tanda &quot;-&quot; → format tahun-bulan-hari. Kalau ada &quot;/&quot; → hari/bulan/tahun. Selain itu → &quot;5 Mar 2021&quot;: tahun dari 4 karakter terakhir, bulan dicari posisinya di daftar nama bulan Indonesia, hari dari teks sebelum spasi pertama.</p>
+<p>Setelah itu, format kolomnya sebagai tanggal (Ctrl+1 &gt; Date) supaya tampil sebagai tanggal, bukan angka.</p>
+<blockquote>
+<p>Kebiasaan baik: di laporan, tulis tanggal dengan format <strong>yyyy-mm-dd</strong> (2026-12-01). Format ini tidak ambigu di negara mana pun.</p>
+</blockquote>
+<h3>e. Flash Fill (Ctrl+E)</h3>
+<p>Untuk pola sederhana, Excel bisa menebak dari contoh. Di kolom kosong sebelah nama, ketik nama yang sudah rapi untuk baris pertama (&quot;Andi Pratama&quot;), pindah ke baris kedua, tekan <strong>Ctrl+E</strong>. Excel mengisi sisanya mengikuti pola.</p>
+<p>Cepat, tapi <strong>hasilnya berupa nilai, bukan rumus</strong>. Kalau data sumber berubah, hasilnya tidak ikut berubah. Selalu cek beberapa baris secara acak.</p>
+<h3>f. Text to Columns</h3>
+<p><strong>Data &gt; Text to Columns</strong> memecah satu kolom jadi beberapa kolom berdasarkan pemisah (spasi, koma, titik koma). Berguna untuk data CSV yang terbuka dalam satu kolom, atau memisahkan &quot;Sales - Jakarta&quot;. Di langkah ketiga wizard ini kamu juga bisa memilih format tanggal kolom (misalnya DMY), cara lain mengatasi jebakan DD/MM.</p>
+<h3>g. Mengganti hasil rumus jadi nilai</h3>
+<p>Setelah kolom bersih jadi, kadang kamu ingin membuang rumusnya: blok kolom &gt; Ctrl+C &gt; klik kanan &gt; <strong>Paste Values</strong> (ikon clipboard dengan &quot;123&quot;). Lakukan ini hanya di salinan, setelah yakin hasilnya benar.</p>
+<h2>5. Power Query: pembersihan yang bisa diulang</h2>
+<p>Kalau data yang sama datang setiap bulan (misalnya ekspor absensi), membersihkannya manual setiap bulan itu buang waktu. <strong>Power Query</strong> merekam langkah-langkah pembersihanmu, lalu bulan depan cukup tekan <strong>Refresh</strong>.</p>
+<p>Langkah dasar:</p>
+<ol>
+<li>Klik di dalam data Data_Kotor &gt; <strong>Data &gt; From Table/Range</strong> (centang <em>My table has headers</em>). Jendela Power Query Editor terbuka.</li>
+<li>Pilih kolom Nama &gt; <strong>Transform &gt; Format &gt; Trim</strong>, lalu <strong>Format &gt; Capitalize Each Word</strong>.<ul>
+<li>Catatan: Trim di Power Query hanya membuang spasi di awal dan akhir. Spasi ganda di tengah (&quot;Andi   Pratama&quot;) perlu <strong>Replace Values</strong> (ganti dua spasi jadi satu, ulangi sampai bersih).</li>
+</ul>
+</li>
+<li>Pilih kolom Departemen &gt; Format &gt; Lowercase, lalu klik kanan &gt; <strong>Replace Values</strong> untuk tiap variasi (<code>ops</code> → <code>Operasional</code>, dst.).</li>
+<li>Pilih kolom Tanggal_Masuk yang formatnya hari/bulan/tahun &gt; klik kanan &gt; <strong>Change Type &gt; Using Locale</strong> &gt; Data Type: <em>Date</em>, Locale: <em>Indonesian (Indonesia)</em>. Ini cara resmi memberi tahu &quot;teks ini memakai format Indonesia&quot;.</li>
+<li><strong>Home &gt; Remove Rows &gt; Remove Duplicates</strong> (setelah memilih semua kolom).</li>
+<li>Lihat panel <strong>Applied Steps</strong> di kanan: semua langkahmu tercatat dan bisa dihapus atau diubah urutannya.</li>
+<li><strong>Home &gt; Close &amp; Load</strong>. Hasilnya muncul sebagai sheet baru yang bersih.</li>
+</ol>
+<p>Power Query layak dipelajari lebih dalam setelah materi ini selesai. Banyak analis menganggapnya fitur Excel paling berguna setelah PivotTable.</p>
+<h2>6. Mencegah lebih baik daripada membersihkan</h2>
+<p>Kalau kamu yang membuat formulir pengumpulan data:</p>
+<ul>
+<li><strong>Data &gt; Data Validation &gt; List</strong> untuk kolom kategori (Departemen, Kota, Gender), jadi orang memilih dari dropdown, bukan mengetik bebas.</li>
+<li>Validasi angka: gaji harus antara 1 juta dan 100 juta, tanggal harus antara 2000 dan 2030.</li>
+<li>Di Google Form: pakai pilihan ganda/dropdown, bukan jawaban singkat, untuk kategori.</li>
+<li>Sediakan kolom ID yang wajib diisi.</li>
+</ul>
+<h2>7. Latihan DA-05</h2>
+<p>Kerjakan pada <strong>salinan</strong> sheet Data_Kotor (klik kanan tab &gt; Move or Copy &gt; centang Create a copy). Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-05.</p>
+<p><strong>5.1</strong> Ada berapa baris di Data_Kotor (tanpa header)?</p>
+<p><strong>5.2</strong> Tandai duplikat dengan Conditional Formatting pada kolom ID. Ada berapa baris duplikat persis? Hapus dengan Remove Duplicates. Sisa berapa baris?</p>
+<p><strong>5.3</strong> Rapikan kolom Departemen (tabel pemetaan + XLOOKUP). Berapa orang di Sales?</p>
+<p><strong>5.4</strong> Ubah kolom Gaji jadi angka. Berapa total gajinya (setelah duplikat dihapus)? Cek dengan <code>=SUM(...)</code> dan pastikan <code>=COUNT(...)</code> kolom barumu sama dengan jumlah baris.</p>
+<p><strong>5.5</strong> Berapa baris yang Kota-nya kosong (setelah duplikat dihapus)? Apa yang sebaiknya dilakukan dengan baris ini: dihapus, diisi, atau dibiarkan? (Tidak ada jawaban tunggal; tulis alasanmu.)</p>
+<p><strong>5.6</strong> Rapikan Kota (<code>JKT</code>, <code>DKI Jakarta</code>, <code>jakarta</code> = Jakarta, <code>makasar</code> = Makassar, dst.). Berapa orang di Jakarta?</p>
+<p><strong>5.7 (tanpa kunci angka)</strong> Rapikan Gender jadi hanya <code>L</code> atau <code>P</code>.</p>
+<p><strong>5.8 (tanpa kunci angka)</strong> Ubah kolom Tanggal_Masuk jadi tanggal asli. Cek hasilnya: ambil 3 ID secara acak, cari tanggal masuk mereka di sheet <strong>Karyawan</strong> (yang bersih) dengan XLOOKUP, dan pastikan sama. Ini cara analis memverifikasi pembersihan: <strong>bandingkan dengan sumber yang dipercaya.</strong></p>
+<p><strong>5.9 (tantangan)</strong> Ulangi 5.2–5.6 dengan Power Query. Bandingkan hasilnya dengan cara rumus. Mana yang lebih cepat kalau data seperti ini datang setiap bulan?</p>
+<p><strong>5.10 (refleksi)</strong> Tulis log pembersihan (5–8 baris) seolah-olah akan dikirim ke atasan: apa yang ditemukan, apa yang diubah, berapa baris sebelum dan sesudah.</p>
+<p>Lanjut ke <strong><a href="da-06-excel-pivottable.html">DA-06 · PivotTable</a></strong>.</p>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        <section class="quiz" id="kuis" data-quiz-id="da-05" data-mode="practice" aria-labelledby="kuis-title">
+  <p class="eyebrow">Kuis DA-05</p>
+  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
+  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
+  <script type="application/json" class="quiz__data">{"id":"da-05","title":"Data cleaning","questions":[{"id":"da-05-01","q":"Aturan emas pertama dalam data cleaning adalah...","options":["Langsung hapus semua baris yang ada sel kosong","Jangan pernah mengedit data mentah; kerjakan di salinan atau kolom baru","Ubah semua teks jadi huruf kapital","Kirim data ke atasan sebelum dibersihkan"],"answer":1,"explain":"Kalau langkah pembersihan salah, kamu masih bisa kembali ke data asli. Catat juga setiap langkah yang kamu lakukan."},{"id":"da-05-02","q":"Kalau \"Sales\", \"sales\", dan \" SALES \" tidak disamakan, apa yang terjadi di PivotTable?","options":["Excel otomatis menyatukannya","PivotTable menolak dibuat","Muncul error #VALUE!","Variasi penulisan bisa muncul sebagai baris terpisah sehingga jumlahnya terpecah"],"answer":3,"explain":"Spasi dan variasi penulisan membuat satu kategori terpecah jadi beberapa. Rapikan dulu dengan TRIM, tabel pemetaan, atau Power Query."},{"id":"da-05-03","q":"Rumus mana yang merapikan spasi berlebih sekaligus membuat huruf awal kapital?","options":["`=PROPER(TRIM(B2))`","`=UPPER(B2)`","`=LEN(B2)`","`=VALUE(B2)`"],"answer":0,"explain":"TRIM membuang spasi berlebih, lalu PROPER membuat huruf awal tiap kata kapital: \"  andi   pratama \" jadi \"Andi Pratama\"."},{"id":"da-05-04","q":"Di Excel dengan setting en-US, teks \"05/03/2021\" (maksudnya 5 Maret) akan dibaca sebagai tanggal...","options":["5 Maret 2021","Error","3 Mei 2021","1 Januari 2021"],"answer":2,"explain":"Setting Amerika membaca bulan/hari/tahun. Tanggal Indonesia (hari/bulan/tahun) harus dipecah manual dengan DATE supaya tidak tertukar."},{"id":"da-05-05","q":"Cara aman mengubah teks tanggal \"05/03/2021\" (hari/bulan/tahun) di F2 menjadi tanggal asli adalah...","options":["`=VALUE(F2)`","`=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))`","`=TEXT(F2,\"dd/mm/yyyy\")`","`=DATEVALUE(F2)`"],"answer":1,"explain":"DATE(tahun, bulan, hari) tidak menebak format. Tahun dari 4 karakter terakhir, bulan dari karakter ke-4 dan ke-5, hari dari 2 karakter pertama."},{"id":"da-05-06","q":"Apa kelebihan memakai tabel pemetaan + XLOOKUP untuk menyamakan kategori (Ops, Mkt, Finance, dan lain-lain)?","options":["Aturannya terlihat, bisa dipakai ulang bulan depan, dan variasi baru yang belum terdaftar bisa ditandai \"CEK\"","Lebih cepat daripada semua cara lain dalam segala kondisi","Tidak butuh kolom tambahan","Otomatis memperbaiki salah ketik apa pun"],"answer":0,"explain":"Tabel pemetaan membuat aturan pembersihan transparan dan bisa dipakai lagi. Nilai yang tidak ada di tabel tidak diam-diam salah."},{"id":"da-05-07","q":"Apa kelemahan Flash Fill (Ctrl+E)?","options":["Hanya bisa dipakai untuk angka","Membutuhkan koneksi internet","Menghapus data asli","Hasilnya berupa nilai biasa, jadi tidak ikut berubah kalau data sumbernya berubah"],"answer":3,"explain":"Flash Fill menebak pola dan mengisi nilai, bukan rumus. Selalu cek beberapa baris secara acak."},{"id":"da-05-08","q":"Kenapa Power Query cocok untuk data yang datang setiap bulan dengan masalah yang sama?","options":["Karena Power Query bisa mengetik ulang data","Karena langkah pembersihannya terekam, jadi bulan depan cukup tekan Refresh","Karena Power Query otomatis membuat grafik","Karena Power Query tidak bisa salah"],"answer":1,"explain":"Setiap langkah tercatat di Applied Steps. Data baru dengan format yang sama bisa dibersihkan ulang dengan satu klik Refresh."},{"id":"da-05-09","q":"Dua baris punya ID yang sama tapi gajinya berbeda. Apa yang sebaiknya dilakukan?","options":["Hapus salah satu secara acak","Ambil rata-rata kedua gaji","Selidiki dulu: ini konflik data, bukan duplikat biasa","Abaikan saja karena jumlahnya sedikit"],"answer":2,"explain":"Duplikat persis boleh dihapus. ID sama dengan isi berbeda berarti ada data yang salah. Cari tahu mana yang benar dari sumbernya."},{"id":"da-05-10","q":"Cara terbaik MENCEGAH data kategori kotor di formulir pengumpulan data adalah...","options":["Memakai dropdown/pilihan (Data Validation atau pilihan ganda di Google Form), bukan isian bebas","Meminta semua orang mengetik huruf kapital","Membersihkan data setiap hari secara manual","Membatasi jumlah responden"],"answer":0,"explain":"Kalau orang memilih dari daftar, variasi seperti \"Ops\", \"ops\", \"Operasional\" tidak akan muncul sejak awal."}]}</script>
+</section>
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-04-excel-lookup-tanggal-teks.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-04 Lookup, tanggal, teks</span></a><a class="pager__link pager__link--next" href="da-06-excel-pivottable.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-06 PivotTable</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

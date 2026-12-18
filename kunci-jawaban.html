@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kunci Jawaban · Belajar Data &amp; HR</title>
+  <meta name="description" content="Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psikologi.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080b">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="kunci-jawaban">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand__name">Belajar Data &amp; HR</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a class="site-nav__link is-active" href="00-mulai-di-sini.html">Materi</a>
+        <a class="site-nav__link" href="ujian.html">Ujian</a>
+        <a class="site-nav__link" href="progres.html">Progres</a>
+        <a class="btn btn--primary btn--sm site-nav__cta-mobile" href="00-mulai-di-sini.html">Mulai belajar</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm site-header__cta" href="00-mulai-di-sini.html">Mulai belajar</a>
+        <button type="button" class="menu-toggle" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-toolbar">
+    <div class="container lesson-toolbar__inner">
+      <button type="button" class="btn btn--ghost btn--sm drawer-trigger" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4H13.5M2.5 8H10.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Daftar materi</span>
+      </button>
+      <a class="lesson-toolbar__dl" href="latihan/latihan-people-analytics.xlsx" download>Unduh file latihan</a>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+
+  <div class="container lesson-shell">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi materi">
+      <div class="sidebar__drawer-head">
+        <span class="sidebar__drawer-title">Daftar materi</span>
+        <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
+
+      <div class="sidebar__scroll">
+        <nav class="side-nav" aria-label="Daftar materi">
+  <p class="side-nav__group">Mulai</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
+  </ul>
+  <p class="side-nav__group">Data Analyst</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
+    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
+    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
+    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
+    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
+    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
+    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
+    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
+    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
+  </ul>
+  <p class="side-nav__group">HR</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
+    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
+    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
+    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
+    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
+    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
+    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
+  </ul>
+  <p class="side-nav__group">Referensi</p>
+  <ul class="side-nav__list">
+    <li><a class="side-nav__link is-current" aria-current="page" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
+  </ul>
+</nav>
+      </div>
+
+      <div class="sidebar__foot">
+        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unduh file latihan</span>
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="lesson-main" tabindex="-1">
+      <div class="lesson-content">
+        <p class="article-meta"><span class="article-meta__code">Kunci</span><span>Referensi</span></p>
+        <article class="prose">
+          <h1>Kunci Jawaban</h1>
+<blockquote>
+<p>File ini dibuat otomatis dari data latihan, lalu dicek ulang dengan Excel. Kalau jawabanmu beda, cek dulu: (1) filternya sudah benar? (2) ada sel kosong atau teks yang ikut terhitung? (3) tanggal acuannya 1 Des 2026?</p>
+<p>Angka ditulis seperti tampilan Excel di laptopmu (setting en-US): koma = pemisah ribuan, titik = desimal. Rp 8,123,456 = delapan juta seratus dua puluh tiga ribu.</p>
+<p>Rumus di sini bisa diketik di sheet baru (misalnya sheet &quot;Jawaban&quot;). Satu soal sering bisa dijawab dengan lebih dari satu cara; yang penting angkanya sama.</p>
+</blockquote>
+<h2>DA-03 · Rumus inti (sheet Karyawan)</h2>
+<p><strong>3.1</strong> Ada berapa baris data karyawan?</p>
+<ul>
+<li>Jawaban: <strong>300</strong></li>
+<li>Contoh rumus: <code>=COUNTA(Karyawan!A:A)-1</code></li>
+</ul>
+<p><strong>3.2</strong> Berapa karyawan yang masih aktif?</p>
+<ul>
+<li>Jawaban: <strong>179</strong></li>
+<li>Contoh rumus: <code>=COUNTIF(Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+</ul>
+<p><strong>3.3</strong> Berapa karyawan yang sudah keluar (sepanjang data)?</p>
+<ul>
+<li>Jawaban: <strong>121</strong></li>
+<li>Contoh rumus: <code>=COUNTIF(Karyawan!K:K,&quot;Keluar&quot;)</code></li>
+</ul>
+<p><strong>3.4</strong> Rata-rata gaji pokok karyawan aktif?</p>
+<ul>
+<li>Jawaban: <strong>Rp 10,586,313</strong></li>
+<li>Contoh rumus: <code>=AVERAGEIF(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!M:M)</code></li>
+</ul>
+<p><strong>3.5</strong> Berapa karyawan aktif di departemen Sales?</p>
+<ul>
+<li>Jawaban: <strong>28</strong></li>
+<li>Contoh rumus: <code>=COUNTIFS(Karyawan!F:F,&quot;Sales&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+</ul>
+<p><strong>3.6</strong> Total gaji pokok per bulan untuk karyawan aktif IT?</p>
+<ul>
+<li>Jawaban: <strong>Rp 273,450,000</strong></li>
+<li>Contoh rumus: <code>=SUMIFS(Karyawan!M:M,Karyawan!F:F,&quot;IT&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+</ul>
+<p><strong>3.7</strong> Gaji pokok tertinggi di antara karyawan aktif level Staff?</p>
+<ul>
+<li>Jawaban: <strong>Rp 12,550,000</strong></li>
+<li>Contoh rumus: <code>=MAXIFS(Karyawan!M:M,Karyawan!G:G,&quot;Staff&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+</ul>
+<p><strong>3.8</strong> Berapa karyawan aktif dengan rating kinerja 4 atau 5?</p>
+<ul>
+<li>Jawaban: <strong>64</strong></li>
+<li>Contoh rumus: <code>=COUNTIFS(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!N:N,&quot;&gt;=4&quot;)</code></li>
+</ul>
+<p><strong>3.9</strong> Buat kolom Kategori_Gaji (&gt;= 15 jt &quot;Tinggi&quot;, &gt;= 8 jt &quot;Menengah&quot;, sisanya &quot;Standar&quot;). Berapa karyawan aktif yang &quot;Menengah&quot;?</p>
+<ul>
+<li>Jawaban: <strong>88</strong></li>
+<li>Contoh rumus: <code>=COUNTIFS(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!R:R,&quot;Menengah&quot;)</code></li>
+<li>Kolom bantu R2 (lalu tarik ke bawah): <code>=IF(M2&gt;=15000000,&quot;Tinggi&quot;,IF(M2&gt;=8000000,&quot;Menengah&quot;,&quot;Standar&quot;))</code></li>
+</ul>
+<p><strong>3.10</strong> Rata-rata skor engagement karyawan aktif Sales?</p>
+<ul>
+<li>Jawaban: <strong>3.44</strong></li>
+<li>Contoh rumus: <code>=AVERAGEIFS(Karyawan!O:O,Karyawan!F:F,&quot;Sales&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+</ul>
+<p><strong>3.11</strong> Rata-rata skor engagement karyawan aktif IT?</p>
+<ul>
+<li>Jawaban: <strong>3.74</strong></li>
+<li>Contoh rumus: <code>=AVERAGEIFS(Karyawan!O:O,Karyawan!F:F,&quot;IT&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+</ul>
+<h2>DA-04 · Lookup, tanggal, teks</h2>
+<p><strong>4.1</strong> Berapa gaji pokok KRY-0150?</p>
+<ul>
+<li>Jawaban: <strong>Rp 8,400,000</strong></li>
+<li>Contoh rumus: <code>=XLOOKUP(&quot;KRY-0150&quot;,Karyawan!A:A,Karyawan!M:M)</code></li>
+</ul>
+<p><strong>4.2</strong> KRY-0042 bekerja di departemen apa?</p>
+<ul>
+<li>Jawaban: <strong>Operasional</strong></li>
+<li>Contoh rumus: <code>=XLOOKUP(&quot;KRY-0042&quot;,Karyawan!A:A,Karyawan!F:F)</code></li>
+</ul>
+<p><strong>4.3</strong> Sama seperti 4.2, tapi pakai VLOOKUP.</p>
+<ul>
+<li>Jawaban: <strong>Operasional</strong></li>
+<li>Contoh rumus: <code>=VLOOKUP(&quot;KRY-0042&quot;,Karyawan!A:Q,6,FALSE)</code></li>
+</ul>
+<p><strong>4.4</strong> Berapa usia KRY-0001 per 1 Des 2026?</p>
+<ul>
+<li>Jawaban: <strong>43 tahun</strong></li>
+<li>Contoh rumus: <code>=DATEDIF(XLOOKUP(&quot;KRY-0001&quot;,Karyawan!A:A,Karyawan!D:D),DATE(2026,12,1),&quot;y&quot;)</code></li>
+</ul>
+<p><strong>4.5</strong> Buat kolom Usia. Berapa rata-rata usia karyawan aktif?</p>
+<ul>
+<li>Jawaban: <strong>32.7 tahun</strong></li>
+<li>Contoh rumus: <code>=AVERAGEIFS(Karyawan!R:R,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+<li>Kolom bantu R2: <code>=DATEDIF(D2,DATE(2026,12,1),&quot;y&quot;)</code></li>
+</ul>
+<p><strong>4.6</strong> Buat kolom Masa_Kerja (tahun). Berapa rata-rata masa kerja karyawan aktif?</p>
+<ul>
+<li>Jawaban: <strong>3.6 tahun</strong></li>
+<li>Contoh rumus: <code>=AVERAGEIFS(Karyawan!R:R,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
+<li>Kolom bantu R2: <code>=DATEDIF(I2,DATE(2026,12,1),&quot;m&quot;)/12</code> (bulan penuh dibagi 12)</li>
+</ul>
+<p><strong>4.7</strong> Berapa orang yang masuk (direkrut) sepanjang 2025?</p>
+<ul>
+<li>Jawaban: <strong>31</strong></li>
+<li>Contoh rumus: <code>=COUNTIFS(Karyawan!I:I,&quot;&gt;=&quot;&amp;DATE(2025,1,1),Karyawan!I:I,&quot;&lt;&quot;&amp;DATE(2026,1,1))</code></li>
+</ul>
+<p><strong>4.8</strong> Berapa orang yang keluar sepanjang 2026 (s.d. 30 Nov)?</p>
+<ul>
+<li>Jawaban: <strong>25</strong></li>
+<li>Contoh rumus: <code>=COUNTIFS(Karyawan!J:J,&quot;&gt;=&quot;&amp;DATE(2026,1,1))</code></li>
+</ul>
+<p><strong>4.9</strong> Ambil nama depan KRY-0007.</p>
+<ul>
+<li>Jawaban: <strong>Andi</strong></li>
+<li>Contoh rumus: <code>=TEXTBEFORE(XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B),&quot; &quot;)</code></li>
+</ul>
+<p><strong>4.10</strong> Sama seperti 4.9, tapi dengan LEFT + FIND (cara lama).</p>
+<ul>
+<li>Jawaban: <strong>Andi</strong></li>
+<li>Contoh rumus: <code>=LEFT(XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B),FIND(&quot; &quot;,XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B))-1)</code></li>
+</ul>
+<h2>DA-05 · Data cleaning (sheet Data_Kotor)</h2>
+<p><strong>5.1</strong> Ada berapa baris di Data_Kotor (tanpa header)?</p>
+<ul>
+<li>Jawaban: <strong>45</strong></li>
+</ul>
+<p><strong>5.2</strong> Ada berapa baris duplikat persis? Setelah Remove Duplicates sisa berapa?</p>
+<ul>
+<li>Jawaban: <strong>5 duplikat, sisa 40 baris</strong></li>
+</ul>
+<p><strong>5.3</strong> Setelah departemen dirapikan, berapa orang di Sales?</p>
+<ul>
+<li>Jawaban: <strong>11</strong></li>
+</ul>
+<p><strong>5.4</strong> Setelah gaji diubah jadi angka, berapa total gajinya (tanpa duplikat)?</p>
+<ul>
+<li>Jawaban: <strong>Rp 384,900,000</strong></li>
+</ul>
+<p><strong>5.5</strong> Berapa baris yang Kota-nya kosong (tanpa duplikat)?</p>
+<ul>
+<li>Jawaban: <strong>2</strong></li>
+</ul>
+<p><strong>5.6</strong> Setelah kota dirapikan, berapa orang di Jakarta (JKT, DKI Jakarta, jakarta = Jakarta)?</p>
+<ul>
+<li>Jawaban: <strong>23</strong></li>
+</ul>
+<p>Petunjuk singkat:</p>
+<ul>
+<li>Departemen: <code>=PROPER(TRIM(D2))</code> belum cukup, karena singkatan (Ops, Mkt, Finance, Human Resources, I.T.) harus dipetakan dulu ke nama baku. Paling rapi pakai tabel pemetaan + XLOOKUP, atau Power Query (Replace Values).</li>
+<li>Tanggal teks: ada 3 format (2021-03-05, 05/03/2021, 5 Mar 2021). Ingat Excel-mu en-US, jadi 05/03/2021 akan dibaca <strong>3 Mei</strong>, bukan 5 Maret. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
+<li>Gaji teks: <code>=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;))</code>. Gaji yang sudah berupa angka tinggal dipakai langsung (cek dengan <code>ISNUMBER</code>).</li>
+</ul>
+<h2>DA-06 · PivotTable (sheet Karyawan)</h2>
+<p><strong>6.A</strong> Karyawan aktif per departemen (Rows: Departemen; Values: Count of ID, Average of Skor_Engagement, Average of Gaji_Pokok; Filter: Status = Aktif)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th>Headcount aktif</th>
+<th>Rata-rata engagement</th>
+<th>Rata-rata gaji</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sales</td>
+<td>28</td>
+<td>3.44</td>
+<td>Rp 9,703,571</td>
+</tr>
+<tr>
+<td>Operasional</td>
+<td>53</td>
+<td>3.45</td>
+<td>Rp 9,041,509</td>
+</tr>
+<tr>
+<td>Keuangan</td>
+<td>21</td>
+<td>3.99</td>
+<td>Rp 11,921,429</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>20</td>
+<td>3.78</td>
+<td>Rp 9,495,000</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>23</td>
+<td>3.74</td>
+<td>Rp 11,889,130</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>34</td>
+<td>3.84</td>
+<td>Rp 12,657,353</td>
+</tr>
+</tbody></table></div>
+<p><strong>6.B</strong> Alasan keluar (Filter: Status = Keluar; Rows: Alasan_Keluar; Values: Count of ID, % of Column Total). Kolom terakhir = yang keluar di 2026 saja.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alasan</th>
+<th>Jumlah (semua tahun)</th>
+<th>% dari total keluar</th>
+<th>Keluar di 2026</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Karier</td>
+<td>28</td>
+<td>23.1%</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Gaji</td>
+<td>28</td>
+<td>23.1%</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Atasan</td>
+<td>19</td>
+<td>15.7%</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Pindah kota</td>
+<td>17</td>
+<td>14.0%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Work-life balance</td>
+<td>15</td>
+<td>12.4%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Diberhentikan</td>
+<td>14</td>
+<td>11.6%</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p><strong>6.C</strong> Aktif vs Keluar (Rows: Status; Values: Count, Average of Skor_Engagement, Average of Rating_Kinerja)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Jumlah</th>
+<th>Rata-rata engagement</th>
+<th>Rata-rata rating</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aktif</td>
+<td>179</td>
+<td>3.66</td>
+<td>3.25</td>
+</tr>
+<tr>
+<td>Keluar</td>
+<td>121</td>
+<td>3.23</td>
+<td>2.94</td>
+</tr>
+</tbody></table></div>
+<p><strong>6.1</strong> Turnover rate 2026 seluruh perusahaan: keluar 2026 / rata-rata (headcount 1 Jan 2026 + headcount 1 Des 2026).</p>
+<ul>
+<li>Jawaban: <strong>14.5%</strong></li>
+<li>Contoh rumus: <code>=COUNTIFS(Karyawan!J:J,&quot;&gt;=&quot;&amp;DATE(2026,1,1))/((COUNTIFS(Karyawan!I:I,&quot;&lt;&quot;&amp;DATE(2026,1,1),Karyawan!J:J,&quot;&quot;)+COUNTIFS(Karyawan!I:I,&quot;&lt;&quot;&amp;DATE(2026,1,1),Karyawan!J:J,&quot;&gt;=&quot;&amp;DATE(2026,1,1))+COUNTIF(Karyawan!K:K,&quot;Aktif&quot;))/2)</code></li>
+</ul>
+<p><strong>6.D</strong> Turnover 2026 per departemen. Headcount awal = masuk sebelum 1 Jan 2026 dan belum keluar sebelum 1 Jan 2026. Headcount akhir = Status Aktif.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th>HC awal</th>
+<th>HC akhir</th>
+<th>Keluar 2026</th>
+<th>Turnover 2026</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sales</td>
+<td>32</td>
+<td>28</td>
+<td>12</td>
+<td>40.0%</td>
+</tr>
+<tr>
+<td>Operasional</td>
+<td>47</td>
+<td>53</td>
+<td>4</td>
+<td>8.0%</td>
+</tr>
+<tr>
+<td>Keuangan</td>
+<td>19</td>
+<td>21</td>
+<td>2</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>18</td>
+<td>20</td>
+<td>1</td>
+<td>5.3%</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>18</td>
+<td>23</td>
+<td>1</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>31</td>
+<td>34</td>
+<td>5</td>
+<td>15.4%</td>
+</tr>
+</tbody></table></div>
+<h2>HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)</h2>
+<p><strong>R.1</strong> Ada berapa pelamar di 2026?</p>
+<ul>
+<li>Jawaban: <strong>240</strong></li>
+<li>Contoh rumus: <code>=COUNTA(Rekrutmen!A:A)-1</code></li>
+</ul>
+<p><strong>R.2</strong> Berapa yang akhirnya diterima?</p>
+<ul>
+<li>Jawaban: <strong>26</strong></li>
+<li>Contoh rumus: <code>=COUNTIF(Rekrutmen!J:J,&quot;Diterima&quot;)</code></li>
+</ul>
+<p><strong>R.3</strong> Offer acceptance rate = diterima / (diterima + offer ditolak)?</p>
+<ul>
+<li>Jawaban: <strong>78.8%</strong></li>
+<li>Contoh rumus: <code>=COUNTIF(Rekrutmen!J:J,&quot;Diterima&quot;)/(COUNTIF(Rekrutmen!J:J,&quot;Diterima&quot;)+COUNTIF(Rekrutmen!J:J,&quot;Offer ditolak&quot;))</code></li>
+</ul>
+<p><strong>R.4</strong> Rata-rata time-to-hire (hari dari melamar sampai offer) untuk yang diterima?</p>
+<ul>
+<li>Jawaban: <strong>31.8 hari</strong></li>
+<li>Contoh rumus: <code>=SUMPRODUCT((Rekrutmen!J2:J241=&quot;Diterima&quot;)*(Rekrutmen!I2:I241-Rekrutmen!E2:E241))/COUNTIF(Rekrutmen!J:J,&quot;Diterima&quot;)</code></li>
+</ul>
+<p><strong>R.5</strong> Funnel rekrutmen: berapa kandidat yang <em>mencapai</em> tiap tahap</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Jumlah kandidat</th>
+<th>% dari semua pelamar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Screening CV</td>
+<td>240</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>Psikotes</td>
+<td>144</td>
+<td>60.0%</td>
+</tr>
+<tr>
+<td>Interview HR</td>
+<td>88</td>
+<td>36.7%</td>
+</tr>
+<tr>
+<td>Interview User</td>
+<td>56</td>
+<td>23.3%</td>
+</tr>
+<tr>
+<td>Offering</td>
+<td>33</td>
+<td>13.8%</td>
+</tr>
+<tr>
+<td>Diterima</td>
+<td>26</td>
+<td>10.8%</td>
+</tr>
+</tbody></table></div>
+<p><strong>R.6</strong> Efektivitas sumber kandidat</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sumber</th>
+<th>Pelamar</th>
+<th>Diterima</th>
+<th>Conversion rate</th>
+<th>Rata-rata time-to-hire (hari)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jobstreet</td>
+<td>73</td>
+<td>8</td>
+<td>11.0%</td>
+<td>35.1</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>71</td>
+<td>6</td>
+<td>8.5%</td>
+<td>42.7</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>32</td>
+<td>1</td>
+<td>3.1%</td>
+<td>19.0</td>
+</tr>
+<tr>
+<td>Kampus</td>
+<td>35</td>
+<td>3</td>
+<td>8.6%</td>
+<td>29.3</td>
+</tr>
+<tr>
+<td>Referral</td>
+<td>29</td>
+<td>8</td>
+<td>27.6%</td>
+<td>22.9</td>
+</tr>
+</tbody></table></div>
+<h2>HR-06 &amp; HR-07 · Survei engagement (sheet Survei)</h2>
+<p><strong>S.1</strong> Ada berapa responden?</p>
+<ul>
+<li>Jawaban: <strong>250</strong></li>
+<li>Contoh rumus: <code>=COUNTA(Survei!A:A)-1</code></li>
+</ul>
+<p><strong>S.2</strong> Rata-rata Q4 (umpan balik atasan) seluruh responden? (sel kosong diabaikan)</p>
+<ul>
+<li>Jawaban: <strong>3.06</strong></li>
+<li>Contoh rumus: <code>=AVERAGE(Survei!G:G)</code></li>
+</ul>
+<p><strong>S.3</strong> Balik Q5 (6 - skor). Rata-rata Q5 setelah dibalik?</p>
+<ul>
+<li>Jawaban: <strong>3.30</strong></li>
+<li>Contoh rumus: <code>=AVERAGE(Survei!L:L)</code></li>
+<li>Kolom bantu L2: <code>=IF(H2=&quot;&quot;,&quot;&quot;,6-H2)</code></li>
+</ul>
+<p><strong>S.4</strong> Skor engagement per responden = rata-rata Q1-Q7 (Q5 sudah dibalik). Rata-rata seluruh responden?</p>
+<ul>
+<li>Jawaban: <strong>3.27</strong></li>
+<li>Contoh rumus: <code>=AVERAGE(Survei!M:M)</code></li>
+<li>Kolom bantu L2: <code>=IF(H2=&quot;&quot;,&quot;&quot;,6-H2)</code> lalu M2: <code>=AVERAGE(D2:G2,L2,I2:J2)</code></li>
+</ul>
+<p><strong>S.5</strong> eNPS = % promoter (9-10) dikurangi % detractor (0-6)?</p>
+<ul>
+<li>Jawaban: <strong>0.8</strong></li>
+<li>Contoh rumus: <code>=(COUNTIF(Survei!K:K,&quot;&gt;=9&quot;)-COUNTIF(Survei!K:K,&quot;&lt;=6&quot;))/COUNT(Survei!K:K)*100</code></li>
+</ul>
+<p><strong>S.6</strong> Per departemen (skor engagement = rata-rata Q1-Q7 dengan Q5 dibalik)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th>Responden</th>
+<th>Engagement</th>
+<th>Q4 Atasan</th>
+<th>Q7 Beban kerja</th>
+<th>eNPS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sales</td>
+<td>62</td>
+<td>2.92</td>
+<td>2.31</td>
+<td>2.67</td>
+<td>-21.0</td>
+</tr>
+<tr>
+<td>Operasional</td>
+<td>75</td>
+<td>3.29</td>
+<td>3.42</td>
+<td>2.69</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td>Keuangan</td>
+<td>22</td>
+<td>3.45</td>
+<td>3.27</td>
+<td>3.09</td>
+<td>27.3</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>16</td>
+<td>3.63</td>
+<td>3.40</td>
+<td>3.38</td>
+<td>25.0</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>36</td>
+<td>3.60</td>
+<td>3.58</td>
+<td>3.25</td>
+<td>11.1</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>39</td>
+<td>3.22</td>
+<td>2.92</td>
+<td>3.10</td>
+<td>-2.6</td>
+</tr>
+</tbody></table></div>
+<h2>DA-08 · Statistik</h2>
+<p><strong>T.1</strong> Korelasi (Pearson r) Skor_Engagement dengan Rating_Kinerja, semua 300 baris?</p>
+<ul>
+<li>Jawaban: <strong>0.412</strong></li>
+<li>Contoh rumus: <code>=CORREL(Karyawan!O2:O301,Karyawan!N2:N301)</code></li>
+</ul>
+<p><strong>T.2</strong> Korelasi Skor_Engagement dengan Hari_Absen_2026, hanya karyawan aktif?</p>
+<ul>
+<li>Jawaban: <strong>-0.312</strong></li>
+<li>Contoh rumus: <code>=CORREL(FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Aktif&quot;),FILTER(Karyawan!P2:P301,Karyawan!K2:K301=&quot;Aktif&quot;))</code></li>
+</ul>
+<p><strong>T.3</strong> Rata-rata engagement Aktif dikurangi Keluar?</p>
+<ul>
+<li>Jawaban: <strong>0.43</strong></li>
+<li>Contoh rumus: <code>=AVERAGEIF(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!O:O)-AVERAGEIF(Karyawan!K:K,&quot;Keluar&quot;,Karyawan!O:O)</code></li>
+</ul>
+<p><strong>T.4</strong> p-value uji-t Welch (dua arah) engagement Aktif vs Keluar?</p>
+<ul>
+<li>Jawaban: <strong>&lt; .001</strong></li>
+<li>Contoh rumus: <code>=T.TEST(FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Aktif&quot;),FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Keluar&quot;),2,3)</code></li>
+</ul>
+<p>Ringkasan untuk laporan (gaya APA, seperti di JASP; r dan p ditulis tanpa nol di depan):</p>
+<ul>
+<li>Engagement dan rating kinerja: r(298) = .41, p &lt; .001.</li>
+<li>Engagement dan hari absen (karyawan aktif): r(177) = -.31, p &lt; .001.</li>
+<li>Engagement karyawan aktif (M = 3.66) lebih tinggi daripada yang keluar (M = 3.23), Welch t(249.3) = 5.97, p &lt; .001, d = 0.71.</li>
+</ul>
+
+        </article>
+
+        <div class="lesson-done">
+          <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
+          <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
+        </div>
+
+        
+        <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-08-karier-dan-portofolio.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-08 Karier &amp; portofolio</span></a></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Materi belajar pribadi · 2026</p>
+        <p class="site-footer__note">
+          Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.
+        </p>
+      </div>
+      <nav class="site-footer__links" aria-label="Tautan bawah">
+        <a href="kunci-jawaban.html">Kunci jawaban</a>
+        <a href="ujian.html">Ujian akhir</a>
+        <a href="progres.html">Progres</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>
