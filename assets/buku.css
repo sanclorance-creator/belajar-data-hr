@@ -126,8 +126,6 @@ h1, h2, h3, .quiz__title, .page-head__title, .section-subtitle { font-family: va
 #continue-link:not([hidden]) ~ .resume-panel__start { border-width: 1.5px; }
 .buku { display: grid; grid-template-columns: minmax(230px, 25%) minmax(0, 1fr); border-bottom: 1.5px solid var(--text); }
 .buku__sampul { padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter); background: var(--sampul); color: var(--di-sampul); }
-/* Seluruh isi menempel sebagai satu blok, supaya tidak saling tumpuk saat digulir. */
-.buku__tempel { position: sticky; top: calc(var(--topbar-h) + 1.5rem); }
 .buku__sampul h2 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 800; line-height: 1.05; }
 .buku__sampul p { margin: 0 0 1.25rem; line-height: 1.5; }
 .buku__sampul p.buku__maju { position: relative; padding-top: 0.6rem; border-top: 3px solid color-mix(in srgb, var(--di-sampul) 35%, transparent); font-weight: 650; }
@@ -153,7 +151,7 @@ h1, h2, h3, .quiz__title, .page-head__title, .section-subtitle { font-family: va
 @media (max-width: 760px) {
   .sambut, .buku, .bekal__grid { grid-template-columns: minmax(0, 1fr); }
   .sambut__gbr { order: -1; padding: 1.25rem; } .sambut__gbr .sampul-gbr { max-width: 150px; }
-  .buku__tempel { position: static; }
+  
   .buku__sampul p { margin-bottom: 0.9rem; } .buku__sampul p.buku__maju { margin: 0; }
   .buku__isi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; }
 }
