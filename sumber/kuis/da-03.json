@@ -1,0 +1,126 @@
+{
+ "id": "da-03",
+ "title": "Rumus inti",
+ "questions": [
+  {
+   "id": "da-03-01",
+   "q": "Rumus mana yang menghitung jumlah karyawan AKTIF di departemen Sales?",
+   "options": [
+    "`=COUNTIF(Karyawan!F:F,\"Sales\")`",
+    "`=SUMIFS(Karyawan!F:F,\"Sales\",Karyawan!K:K,\"Aktif\")`",
+    "`=COUNTIFS(Karyawan!F:F,\"Sales\",Karyawan!K:K,\"Aktif\")`",
+    "`=COUNTA(Karyawan!F:F)`"
+   ],
+   "answer": 2,
+   "explain": "COUNTIFS menghitung baris yang memenuhi semua syarat sekaligus: departemen Sales dan status Aktif."
+  },
+  {
+   "id": "da-03-02",
+   "q": "Kamu ingin menghitung baris dengan nilai lebih besar atau sama dengan isi sel T1. Kriteria mana yang benar?",
+   "options": [
+    "`\">=T1\"`",
+    "`\">=\"&T1`",
+    "`>=T1`",
+    "`\"T1>=\"`"
+   ],
+   "answer": 1,
+   "explain": "Operator ditulis dalam tanda kutip lalu disambung dengan `&` ke sel. `\">=T1\"` justru mencari teks \"T1\"."
+  },
+  {
+   "id": "da-03-03",
+   "q": "Data gaji perusahaan biasanya menceng ke kanan (beberapa manajer bergaji sangat tinggi). Ukuran apa yang lebih menggambarkan gaji \"orang kebanyakan\"?",
+   "options": [
+    "Median",
+    "Rata-rata (mean)",
+    "Nilai maksimum",
+    "Jumlah total"
+   ],
+   "answer": 0,
+   "explain": "Median adalah nilai tengah dan tidak mudah tertarik oleh nilai ekstrem. Di data menceng, laporkan median, atau median dan mean sekaligus."
+  },
+  {
+   "id": "da-03-04",
+   "q": "Apa masalah rumus `=IF(M2>=8000000,\"Menengah\",IF(M2>=15000000,\"Tinggi\",\"Standar\"))`?",
+   "options": [
+    "Tidak ada masalah",
+    "Rumus IF tidak boleh bertingkat",
+    "Angka harus ditulis dengan titik ribuan",
+    "Gaji 20 juta akan masuk kategori \"Menengah\" karena syarat ≥ 8 juta dicek lebih dulu"
+   ],
+   "answer": 3,
+   "explain": "IF bertingkat dicek berurutan. Syarat yang lebih ketat (≥ 15 juta) harus diletakkan lebih dulu."
+  },
+  {
+   "id": "da-03-05",
+   "q": "Fungsi apa yang menghitung RATA-RATA dengan lebih dari satu syarat?",
+   "options": [
+    "`AVERAGEIFS`",
+    "`AVERAGE`",
+    "`SUMIF`",
+    "`COUNTIFS`"
+   ],
+   "answer": 0,
+   "explain": "`AVERAGEIFS(range_dirata, range1, kriteria1, range2, kriteria2, …)` merata-rata hanya baris yang memenuhi semua syarat."
+  },
+  {
+   "id": "da-03-06",
+   "q": "Dalam `SUMIFS`, argumen PERTAMA adalah...",
+   "options": [
+    "Kriteria pertama",
+    "Range yang ingin dijumlahkan",
+    "Range syarat pertama",
+    "Jumlah baris data"
+   ],
+   "answer": 1,
+   "explain": "Keluarga -IFS selalu menaruh range hasil (yang dijumlah/dirata) di depan, lalu pasangan range-kriteria. Ini sebabnya versi -IFS lebih konsisten daripada SUMIF."
+  },
+  {
+   "id": "da-03-07",
+   "q": "Apa beda `COUNT` dan `COUNTA`?",
+   "options": [
+    "Tidak ada bedanya",
+    "`COUNT` menghitung sel kosong, `COUNTA` tidak",
+    "`COUNT` hanya menghitung sel berisi angka, `COUNTA` menghitung semua sel yang tidak kosong termasuk teks",
+    "`COUNTA` hanya untuk tanggal"
+   ],
+   "answer": 2,
+   "explain": "Untuk menghitung jumlah baris berdasarkan kolom ID (teks), pakai `COUNTA`, lalu kurangi 1 untuk header."
+  },
+  {
+   "id": "da-03-08",
+   "q": "Kriteria `\"<>\"` di COUNTIFS berarti...",
+   "options": [
+    "Sel yang kosong",
+    "Sel yang berisi angka nol",
+    "Sel yang berisi teks \"<>\"",
+    "Sel yang tidak kosong"
+   ],
+   "answer": 3,
+   "explain": "`\"<>\"` artinya \"tidak sama dengan kosong\", jadi menghitung sel yang berisi apa pun. Kebalikannya, `\"\"` menghitung sel kosong."
+  },
+  {
+   "id": "da-03-09",
+   "q": "Apa risiko memakai `IFERROR` sembarangan?",
+   "options": [
+    "Menyembunyikan semua jenis error, termasuk error yang seharusnya kamu ketahui",
+    "Membuat file lebih lambat dibuka",
+    "Mengubah angka menjadi teks",
+    "Tidak bisa dipakai bersama SUMIFS"
+   ],
+   "answer": 0,
+   "explain": "IFERROR menangkap semua error. Pakai hanya setelah kamu paham kenapa error-nya muncul, supaya kesalahan data tidak ikut tersembunyi."
+  },
+  {
+   "id": "da-03-10",
+   "q": "Rata-rata engagement karyawan Sales yang MASIH AKTIF ternyata tidak jauh beda dengan departemen lain. Kenapa ini belum cukup untuk menyimpulkan \"Sales baik-baik saja\"?",
+   "options": [
+    "Karena rata-rata tidak boleh dipakai untuk skor engagement",
+    "Karena data aktif saja tidak menangkap orang Sales yang engagement-nya rendah dan sudah keluar",
+    "Karena Sales punya karyawan paling banyak",
+    "Karena engagement harus dihitung dengan SUM"
+   ],
+   "answer": 1,
+   "explain": "Ini survivorship bias: yang tersisa adalah yang bertahan. Lihat juga data karyawan yang keluar dan survei anonim."
+  }
+ ]
+}

@@ -3,172 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HR-02 · Rekrutmen dan Seleksi · Belajar Data &amp; HR</title>
+  <title>HR-02 Rekrutmen dan Seleksi | Belajar Data &amp; HR</title>
   <meta name="description" content="Tujuan modul: memahami alur rekrutmen dari awal sampai karyawan masuk, metode seleksi mana yang benar-benar memprediksi kinerja, cara melakukan wawancara terstruktur, dan metrik rekrutmen yang bisa kamu hitung dari data.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="light dark">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/buku.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="hr-02-rekrutmen-dan-seleksi" data-track="hr" data-minutes="60">
+<body data-page="hr-02-rekrutmen-dan-seleksi" data-jenis="materi" data-jalur="hr" data-minutes="60">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
-
   <div class="app-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi dan daftar materi">
       <div class="sidebar__head">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="brand__name">Belajar Data &amp; HR</span>
-        </a>
-        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
       </div>
-
-      <nav class="app-nav" aria-label="Navigasi utama">
-        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
-        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
-        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
-        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
-      </nav>
-
-      <div class="sidebar__search">
-        <label class="sr-only" for="module-filter">Cari modul</label>
-        <div class="search-field">
-          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="module-filter"
-            class="search-field__input"
-            placeholder="Cari modul"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="Cari modul"
-          >
-          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
-        </div>
-      </div>
-
-      <div class="sidebar__scroll">
-        <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
-    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
-    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
-    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
-    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
-    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
-    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
-    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
-    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
-    <li><a class="side-nav__link is-current" aria-current="page" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
-    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
-    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
-    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
-    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
-  </ul>
-</nav>
-        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
-      </div>
-
-      <div class="sidebar__foot">
-        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
-        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Unduh file latihan</span>
-        </a>
-      </div>
+      <nav class="app-nav" aria-label="Navigasi utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
+      <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.7"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false" aria-label="Cari modul"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+      <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p><ul class="side-nav__list" data-jalur="mulai"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li></ul><p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li></ul><p class="side-nav__group" data-track="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">SQL-01</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">SQL-02</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">SQL-03</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">SQL-04</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li></ul><p class="side-nav__group" data-track="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">PY-01</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">PY-02</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">PY-03</span><span class="side-nav__label">Meringkas &amp; membersihkan data</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">PY-04</span><span class="side-nav__label">Grafik, statistik &amp; laporan</span></a></li></ul><p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul><p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p><ul class="side-nav__list" data-jalur="ref"><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+      <div class="sidebar__foot"><div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div></div>
     </aside>
-
     <div class="app-workspace">
       <header class="topbar">
         <div class="topbar__left">
-          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur HR</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">HR-02 Rekrutmen &amp; seleksi</span></nav>
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <a class="brand brand--atas" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+          <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
         </div>
-
         <div class="topbar__right">
           <span class="topbar__reading" id="reading-time" hidden></span>
           <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+          <button type="button" class="icon-btn tema-btn" id="tema" aria-pressed="false" aria-label="Mode gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
         </div>
-
-        <div class="read-progress" aria-hidden="true">
-          <div class="read-progress__bar" id="read-progress-bar"></div>
-        </div>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
       </header>
-
-      <main id="main-content" class="app-main lesson-main" tabindex="-1">
-        <div class="lesson-grid">
-          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
-            <div class="lesson-rail__sticky">
-              <div class="toc-shell" id="toc-shell">
-                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
-                  <span class="toc-toggle__label">Di halaman ini</span>
-                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <div class="toc-shell__body" id="toc-body">
-                  <nav class="toc" aria-labelledby="toc-title">
-  <p class="toc__title" id="toc-title">Di halaman ini</p>
-  <ol class="toc__list">
-    <li><a class="toc__link" href="#alur-rekrutmen">Alur rekrutmen</a></li>
-    <li><a class="toc__link" href="#analisis-jabatan-fondasi-yang-sering-dilewati">Analisis jabatan: fondasi yang sering dilewati</a></li>
-    <li><a class="toc__link" href="#metode-seleksi-mana-yang-benar-benar-memprediksi-kinerja">Metode seleksi: mana yang benar-benar memprediksi kinerja?</a></li>
-    <li><a class="toc__link" href="#psikotes-di-indonesia">Psikotes di Indonesia</a></li>
-    <li><a class="toc__link" href="#assessment-center">Assessment center</a></li>
-    <li><a class="toc__link" href="#wawancara-terstruktur-cara-melakukannya">Wawancara terstruktur: cara melakukannya</a></li>
-    <li><a class="toc__link" href="#keadilan-dan-pengalaman-kandidat">Keadilan dan pengalaman kandidat</a></li>
-    <li><a class="toc__link" href="#metrik-rekrutmen">Metrik rekrutmen</a></li>
-    <li><a class="toc__link" href="#contoh-lengkap-metrik-rekrutmen-untuk-satu-posisi">Contoh lengkap: metrik rekrutmen untuk satu posisi</a></li>
-    <li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li>
-    <li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li>
-    <li><a class="toc__link" href="#ringkasan">Ringkasan</a></li>
-    <li><a class="toc__link" href="#latihan-hr-02">Latihan HR-02</a></li>
-    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
-  </ol>
-</nav>
-                </div>
-              </div>
-              <div class="rail-meta">
-                <p class="article-meta"><span class="article-meta__code">HR-02</span><span>Jalur HR</span><span>~60 menit</span><span>10 soal kuis</span></p>
-              </div>
-            </div>
-          </aside>
-
-          <div class="lesson-article-col">
-            <aside class="wb-callout" aria-label="Lembar kerja Excel">
+      <main id="main-content" class="app-main" tabindex="-1">
+<header class="bab"><div class="bab__dalam"><div class="bab__teks"><p class="bab__kode">HR-02 <span>dari jalur HR</span></p><h1>Rekrutmen dan Seleksi</h1><p class="bab__lead">Memahami alur rekrutmen dari awal sampai karyawan masuk, metode seleksi mana yang benar-benar memprediksi kinerja, cara melakukan wawancara terstruktur, dan metrik rekrutmen yang bisa kamu hitung dari data.</p><ul class="bab__info"><li>60 menit belajar</li><li>10 soal kuis</li></ul></div><div class="bab__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="s" cx="15" cy="20" r="3.5"/><path class="s" d="M9 32.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="30" cy="20" r="3.5"/><path class="s" d="M24 32.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="45" cy="20" r="3.5"/><path class="s" d="M39 32.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="60" cy="20" r="3.5"/><path class="s" d="M54 32.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="75" cy="20" r="3.5"/><path class="s" d="M69 32.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="90" cy="20" r="3.5"/><path class="s" d="M84 32.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="105" cy="20" r="3.5"/><path class="s" d="M99 32.5a6 7.5 0 0 1 12 0z"/><circle class="p" cx="30" cy="44" r="3.5"/><path class="p" d="M24 56.5a6 7.5 0 0 1 12 0z"/><circle class="p" cx="45" cy="44" r="3.5"/><path class="p" d="M39 56.5a6 7.5 0 0 1 12 0z"/><circle class="p" cx="60" cy="44" r="3.5"/><path class="p" d="M54 56.5a6 7.5 0 0 1 12 0z"/><circle class="p" cx="75" cy="44" r="3.5"/><path class="p" d="M69 56.5a6 7.5 0 0 1 12 0z"/><circle class="p" cx="90" cy="44" r="3.5"/><path class="p" d="M84 56.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="45" cy="68" r="3.5"/><path class="s" d="M39 80.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="60" cy="68" r="3.5"/><path class="s" d="M54 80.5a6 7.5 0 0 1 12 0z"/><circle class="s" cx="75" cy="68" r="3.5"/><path class="s" d="M69 80.5a6 7.5 0 0 1 12 0z"/><circle class="a" cx="60" cy="92" r="3.5"/><path class="a" d="M54 104.5a6 7.5 0 0 1 12 0z"/></svg></div></div></header>
+<div class="lesson-main"><div class="lesson-grid"><aside class="lesson-rail" aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span class="toc-toggle__label">Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="toc-shell__body" id="toc-body"><nav class="toc" aria-labelledby="toc-title"><p class="toc__title" id="toc-title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#alur-rekrutmen">Alur rekrutmen</a></li><li><a class="toc__link" href="#analisis-jabatan-fondasi-yang-sering-dilewati">Analisis jabatan: fondasi yang sering dilewati</a></li><li><a class="toc__link" href="#metode-seleksi-mana-yang-benar-benar-memprediksi-kinerja">Metode seleksi: mana yang benar-benar memprediksi kinerja?</a></li><li><a class="toc__link" href="#psikotes-di-indonesia">Psikotes di Indonesia</a></li><li><a class="toc__link" href="#assessment-center">Assessment center</a></li><li><a class="toc__link" href="#wawancara-terstruktur-cara-melakukannya">Wawancara terstruktur: cara melakukannya</a></li><li><a class="toc__link" href="#keadilan-dan-pengalaman-kandidat">Keadilan dan pengalaman kandidat</a></li><li><a class="toc__link" href="#metrik-rekrutmen">Metrik rekrutmen</a></li><li><a class="toc__link" href="#contoh-lengkap-metrik-rekrutmen-untuk-satu-posisi">Contoh lengkap: metrik rekrutmen untuk satu posisi</a></li><li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-hr-02">Latihan HR-02</a></li><li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li></ol></nav></div></div></aside><div class="lesson-article-col"><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel HR-02</p>
     <p class="wb-callout__desc">15 contoh rumus siap pakai + 12 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -178,10 +53,6 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-
-            <article class="prose">
-              <h1>HR-02 · Rekrutmen dan Seleksi</h1>
-<p><strong>Tujuan modul:</strong> memahami alur rekrutmen dari awal sampai karyawan masuk, metode seleksi mana yang benar-benar memprediksi kinerja, cara melakukan wawancara terstruktur, dan metrik rekrutmen yang bisa kamu hitung dari data.</p>
 <h2 id="alur-rekrutmen">1. Alur rekrutmen<a class="heading-anchor" href="#alur-rekrutmen" aria-label="Tautan ke bagian 1. Alur rekrutmen">#</a></h2>
 <figure class="diagram" aria-label="Alur rekrutmen tujuh langkah dari kebutuhan sampai onboarding">
 <ol class="flow flow--long flow--numbered">
@@ -382,8 +253,8 @@
 <h3 id="pertanyaan-perilaku-dan-metode-star">Pertanyaan perilaku dan metode STAR<a class="heading-anchor" href="#pertanyaan-perilaku-dan-metode-star" aria-label="Tautan ke bagian Pertanyaan perilaku dan metode STAR">#</a></h3>
 <p>Prinsip dasarnya: <strong>perilaku masa lalu adalah prediktor terbaik perilaku masa depan.</strong> Jadi tanyakan apa yang pernah <em>dilakukan</em>, bukan apa yang <em>akan</em> dilakukan.</p>
 <ul>
-<li>❌ &quot;Kamu orangnya bisa kerja di bawah tekanan?&quot; (semua orang akan menjawab &quot;bisa&quot;)</li>
-<li>✅ &quot;Ceritakan saat kamu harus menyelesaikan beberapa tugas penting dengan tenggat yang sama. Apa yang kamu lakukan?&quot;</li>
+<li>&quot;Kamu orangnya bisa kerja di bawah tekanan?&quot; (semua orang akan menjawab &quot;bisa&quot;)</li>
+<li>&quot;Ceritakan saat kamu harus menyelesaikan beberapa tugas penting dengan tenggat yang sama. Apa yang kamu lakukan?&quot;</li>
 </ul>
 <p>Jawaban yang baik mengikuti pola <strong>STAR</strong>:</p>
 <div class="table-wrap"><table>
@@ -706,40 +577,13 @@ Time to hire:     =AVERAGEIFS(Rekrutmen!$M$2:$M$241,Rekrutmen!$B$2:$B$241,&quot;
 <p><strong>R.8 (praktik)</strong> Pilih satu posisi dari sheet Rekrutmen (misalnya <em>Data Analyst</em> atau <em>Recruiter</em>). Tulis 3 kompetensi utamanya, lalu untuk masing-masing buat 1 pertanyaan perilaku (STAR) dan rubrik skor 1–5.</p>
 <p><strong>R.9 (praktik)</strong> Latih jawaban STAR-mu sendiri untuk pertanyaan: &quot;Ceritakan saat kamu harus menganalisis data untuk mengambil keputusan.&quot; (Tugas JASP di kuliah boleh dipakai.)</p>
 <p>Lanjut ke <strong><a href="hr-03-onboarding-dan-pengembangan.html">HR-03 · Onboarding dan Pengembangan</a></strong>.</p>
-
-            </article>
-
-            <div class="lesson-done">
-              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-            </div>
-
-            <section class="quiz" id="kuis" data-quiz-id="hr-02" data-mode="practice" aria-labelledby="kuis-title">
-  <p class="eyebrow">Kuis HR-02</p>
-  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
-  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
-  <script type="application/json" class="quiz__data">{"id":"hr-02","title":"Rekrutmen & seleksi","questions":[{"id":"hr-02-01","q":"Menurut meta-analisis Sackett dan rekan (2022), metode seleksi mana yang termasuk paling kuat memprediksi kinerja?","options":["Wawancara tidak terstruktur","Tes grafis","Wawancara terstruktur","Kesan pertama pewawancara"],"answer":2,"explain":"Wawancara terstruktur sekitar r = .42, lebih dari dua kali kekuatan wawancara tidak terstruktur (sekitar .19)."},{"id":"hr-02-02","q":"Pertanyaan wawancara mana yang termasuk pertanyaan perilaku yang baik?","options":["\"Kamu orangnya bisa kerja di bawah tekanan?\"","\"Ceritakan saat kamu harus menyelesaikan beberapa tugas penting dengan tenggat yang sama. Apa yang kamu lakukan?\"","\"Apa kelebihan dan kekuranganmu?\"","\"Kalau diterima, apa yang akan kamu lakukan?\""],"answer":1,"explain":"Perilaku masa lalu adalah prediktor terbaik perilaku masa depan. Tanyakan apa yang pernah dilakukan, bukan apa yang akan dilakukan."},{"id":"hr-02-03","q":"Huruf \"A\" dalam metode STAR berarti...","options":["Action: apa yang kandidat lakukan sendiri","Attitude: sikap kandidat","Answer: jawaban akhir","Assessment: hasil tes"],"answer":0,"explain":"Situation, Task, Action, Result. Saat kandidat terus berkata \"kami\", tanyakan apa peran dia sendiri."},{"id":"hr-02-04","q":"Kandidat lulusan kampus ternama, lalu semua jawabannya dianggap bagus. Ini contoh bias...","options":["Kontras","Recency","Similar-to-me","Halo"],"answer":3,"explain":"Efek halo: satu hal positif yang menonjol mewarnai penilaian semua aspek lain."},{"id":"hr-02-05","q":"Apa tujuan utama rubrik BARS (Behaviorally Anchored Rating Scale) dalam wawancara?","options":["Supaya wawancara lebih cepat selesai","Supaya skor yang sama dari pewawancara berbeda punya arti yang sama (reliabilitas antar-penilai)","Supaya kandidat tahu nilainya","Supaya tidak perlu mencatat jawaban"],"answer":1,"explain":"Setiap angka dijangkar dengan contoh perilaku, sehingga skor 3 dari pewawancara A berarti hal yang sama dengan skor 3 dari pewawancara B."},{"id":"hr-02-06","q":"Assessment center adalah...","options":["Gedung khusus tempat psikotes","Aplikasi tes online","Metode: beberapa asesor menilai kandidat lewat beberapa simulasi kerja dengan rubrik yang sama","Bagian HR yang mengurus administrasi tes"],"answer":2,"explain":"Simulasinya antara lain in-tray, LGD, role play, dan presentasi kasus. Penilaian didasarkan pada perilaku yang diamati."},{"id":"hr-02-07","q":"Rumus offer acceptance rate adalah...","options":["Offer diterima ÷ offer yang diberikan","Jumlah diterima ÷ jumlah pelamar","Total biaya rekrutmen ÷ jumlah direkrut","Tanggal offer diterima − tanggal melamar"],"answer":0,"explain":"Metrik ini menjawab \"apakah tawaran kita menarik?\". Di data latihan hasilnya 78.8%."},{"id":"hr-02-08","q":"Metrik rekrutmen apa yang disebut paling penting sekaligus paling sulit diukur?","options":["Time to hire","Cost per hire","Jumlah pelamar","Quality of hire"],"answer":3,"explain":"Quality of hire butuh data yang menyambungkan rekrutmen dengan kinerja dan retensi beberapa bulan kemudian. Di sinilah analis dibutuhkan."},{"id":"hr-02-09","q":"Kenapa MBTI tidak direkomendasikan sebagai alat seleksi karyawan?","options":["Karena MBTI terlalu mahal","Karena MBTI adalah tipologi yang dirancang untuk pengembangan, bukan untuk seleksi","Karena MBTI hanya tersedia dalam bahasa Inggris","Karena MBTI dilarang undang-undang"],"answer":1,"explain":"MBTI populer untuk pengembangan tim, tapi tidak dirancang dan tidak direkomendasikan untuk seleksi."},{"id":"hr-02-10","q":"Referral punya conversion rate tertinggi di data latihan. Risiko apa yang perlu dipertimbangkan sebelum hanya merekrut lewat referral?","options":["Referral selalu lebih mahal","Referral membuat time to hire lebih lama","Keragaman tenaga kerja bisa berkurang karena orang cenderung merekomendasikan yang mirip dirinya","Referral melanggar UU Ketenagakerjaan"],"answer":2,"explain":"Referral cepat dan efektif (8 dari 29 diterima, rata-rata 22.9 hari), tapi rawan bias similar-to-me dan mengurangi keragaman."}]}</script>
-</section>
-            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-01-peta-dunia-hr.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-01 Peta dunia HR</span></a><a class="pager__link pager__link--next" href="hr-03-onboarding-dan-pengembangan.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-03 Onboarding &amp; pengembangan</span></a></nav>
-          </div>
-        </div>
+</article>
+<div class="lesson-done"><button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button><p class="lesson-done__hint">Tersimpan otomatis di perangkat ini.</p></div>
+<section class="quiz" id="kuis" data-quiz-id="hr-02" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis: cek pemahamanmu</h2><div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "hr-02", "title": "Rekrutmen & seleksi", "questions": [{"id": "hr-02-01", "q": "Menurut meta-analisis Sackett dan rekan (2022), metode seleksi mana yang termasuk paling kuat memprediksi kinerja?", "options": ["Wawancara tidak terstruktur", "Tes grafis", "Wawancara terstruktur", "Kesan pertama pewawancara"], "answer": 2, "explain": "Wawancara terstruktur sekitar r = .42, lebih dari dua kali kekuatan wawancara tidak terstruktur (sekitar .19)."}, {"id": "hr-02-02", "q": "Pertanyaan wawancara mana yang termasuk pertanyaan perilaku yang baik?", "options": ["\"Kamu orangnya bisa kerja di bawah tekanan?\"", "\"Ceritakan saat kamu harus menyelesaikan beberapa tugas penting dengan tenggat yang sama. Apa yang kamu lakukan?\"", "\"Apa kelebihan dan kekuranganmu?\"", "\"Kalau diterima, apa yang akan kamu lakukan?\""], "answer": 1, "explain": "Perilaku masa lalu adalah prediktor terbaik perilaku masa depan. Tanyakan apa yang pernah dilakukan, bukan apa yang akan dilakukan."}, {"id": "hr-02-03", "q": "Huruf \"A\" dalam metode STAR berarti...", "options": ["Action: apa yang kandidat lakukan sendiri", "Attitude: sikap kandidat", "Answer: jawaban akhir", "Assessment: hasil tes"], "answer": 0, "explain": "Situation, Task, Action, Result. Saat kandidat terus berkata \"kami\", tanyakan apa peran dia sendiri."}, {"id": "hr-02-04", "q": "Kandidat lulusan kampus ternama, lalu semua jawabannya dianggap bagus. Ini contoh bias...", "options": ["Kontras", "Recency", "Similar-to-me", "Halo"], "answer": 3, "explain": "Efek halo: satu hal positif yang menonjol mewarnai penilaian semua aspek lain."}, {"id": "hr-02-05", "q": "Apa tujuan utama rubrik BARS (Behaviorally Anchored Rating Scale) dalam wawancara?", "options": ["Supaya wawancara lebih cepat selesai", "Supaya skor yang sama dari pewawancara berbeda punya arti yang sama (reliabilitas antar-penilai)", "Supaya kandidat tahu nilainya", "Supaya tidak perlu mencatat jawaban"], "answer": 1, "explain": "Setiap angka dijangkar dengan contoh perilaku, sehingga skor 3 dari pewawancara A berarti hal yang sama dengan skor 3 dari pewawancara B."}, {"id": "hr-02-06", "q": "Assessment center adalah...", "options": ["Gedung khusus tempat psikotes", "Aplikasi tes online", "Metode: beberapa asesor menilai kandidat lewat beberapa simulasi kerja dengan rubrik yang sama", "Bagian HR yang mengurus administrasi tes"], "answer": 2, "explain": "Simulasinya antara lain in-tray, LGD, role play, dan presentasi kasus. Penilaian didasarkan pada perilaku yang diamati."}, {"id": "hr-02-07", "q": "Rumus offer acceptance rate adalah...", "options": ["Offer diterima ÷ offer yang diberikan", "Jumlah diterima ÷ jumlah pelamar", "Total biaya rekrutmen ÷ jumlah direkrut", "Tanggal offer diterima − tanggal melamar"], "answer": 0, "explain": "Metrik ini menjawab \"apakah tawaran kita menarik?\". Di data latihan hasilnya 78.8%."}, {"id": "hr-02-08", "q": "Metrik rekrutmen apa yang disebut paling penting sekaligus paling sulit diukur?", "options": ["Time to hire", "Cost per hire", "Jumlah pelamar", "Quality of hire"], "answer": 3, "explain": "Quality of hire butuh data yang menyambungkan rekrutmen dengan kinerja dan retensi beberapa bulan kemudian. Di sinilah analis dibutuhkan."}, {"id": "hr-02-09", "q": "Kenapa MBTI tidak direkomendasikan sebagai alat seleksi karyawan?", "options": ["Karena MBTI terlalu mahal", "Karena MBTI adalah tipologi yang dirancang untuk pengembangan, bukan untuk seleksi", "Karena MBTI hanya tersedia dalam bahasa Inggris", "Karena MBTI dilarang undang-undang"], "answer": 1, "explain": "MBTI populer untuk pengembangan tim, tapi tidak dirancang dan tidak direkomendasikan untuk seleksi."}, {"id": "hr-02-10", "q": "Referral punya conversion rate tertinggi di data latihan. Risiko apa yang perlu dipertimbangkan sebelum hanya merekrut lewat referral?", "options": ["Referral selalu lebih mahal", "Referral membuat time to hire lebih lama", "Keragaman tenaga kerja bisa berkurang karena orang cenderung merekomendasikan yang mirip dirinya", "Referral melanggar UU Ketenagakerjaan"], "answer": 2, "explain": "Referral cepat dan efektif (8 dari 29 diterima, rata-rata 22.9 hari), tapi rawan bias similar-to-me dan mengurangi keragaman."}]}</script></section><nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" data-jalur="hr" href="hr-01-peta-dunia-hr.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="gp" d="M60 40v18M24 74v-16h72v16M60 58v16" style="stroke-width:3.5"/><circle class="a" cx="60" cy="18" r="5.95"/><path class="a" d="M49.8 39.25a10.2 12.75 0 0 1 20.4 0z"/><circle class="p" cx="24" cy="78" r="5.95"/><path class="p" d="M13.8 99.25a10.2 12.75 0 0 1 20.4 0z"/><circle class="p" cx="60" cy="78" r="5.95"/><path class="p" d="M49.8 99.25a10.2 12.75 0 0 1 20.4 0z"/><circle class="p" cx="96" cy="78" r="5.95"/><path class="p" d="M85.8 99.25a10.2 12.75 0 0 1 20.4 0z"/></svg></span><span><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-01 Peta dunia HR</span></span></a><a class="pager__link pager__link--next" data-jalur="hr" href="hr-03-onboarding-dan-pengembangan.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="p" x="38" y="86" width="44" height="8"/><path class="p" d="M42 94h36l-5 18h-26z"/><path class="gs" d="M60 86V34" style="stroke-width:5"/><path class="p" d="M60 62C36 62 30 46 28 34 48 34 60 44 60 62z"/><path class="a" d="M60 46C82 46 90 30 92 16 72 16 60 28 60 46z"/></svg></span><span><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-03 Onboarding &amp; pengembangan</span></span></a></nav></div></div></div>
       </main>
-
-      <footer class="app-footer">
-        <div class="app-footer__meta">
-          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
-          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
-        </div>
-        <nav class="app-footer__links" aria-label="Tautan bawah">
-          <a href="lembar-kerja.html">Lembar kerja</a>
-          <a href="kunci-jawaban.html">Kunci jawaban</a>
-          <a href="ujian.html">Ujian akhir</a>
-          <a href="progres.html">Progres</a>
-        </nav>
-      </footer>
+      <footer class="app-footer"><p>Materi belajar pribadi, 2026. Semua data latihan fiktif. Aturan ketenagakerjaan bisa berubah, jadi cek sumber resmi sebelum dipakai untuk keputusan nyata.</p></footer>
     </div>
   </div>
-
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
   <script type="module" src="assets/quiz.js"></script>

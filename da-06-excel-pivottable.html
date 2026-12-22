@@ -3,171 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DA-06 · PivotTable · Belajar Data &amp; HR</title>
+  <title>DA-06 PivotTable | Belajar Data &amp; HR</title>
   <meta name="description" content="Tujuan modul: meringkas ratusan sampai ribuan baris data menjadi tabel jawaban dalam hitungan detik, tanpa menulis rumus.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="light dark">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/buku.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="da-06-excel-pivottable" data-track="da" data-minutes="75">
+<body data-page="da-06-excel-pivottable" data-jenis="materi" data-jalur="da" data-minutes="75">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
-
   <div class="app-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi dan daftar materi">
       <div class="sidebar__head">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="brand__name">Belajar Data &amp; HR</span>
-        </a>
-        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
       </div>
-
-      <nav class="app-nav" aria-label="Navigasi utama">
-        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
-        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
-        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
-        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
-      </nav>
-
-      <div class="sidebar__search">
-        <label class="sr-only" for="module-filter">Cari modul</label>
-        <div class="search-field">
-          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="module-filter"
-            class="search-field__input"
-            placeholder="Cari modul"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="Cari modul"
-          >
-          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
-        </div>
-      </div>
-
-      <div class="sidebar__scroll">
-        <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
-    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
-    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
-    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
-    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
-    <li><a class="side-nav__link is-current" aria-current="page" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
-    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
-    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
-    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
-    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
-    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
-    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
-    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
-    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
-  </ul>
-</nav>
-        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
-      </div>
-
-      <div class="sidebar__foot">
-        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
-        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Unduh file latihan</span>
-        </a>
-      </div>
+      <nav class="app-nav" aria-label="Navigasi utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
+      <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.7"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false" aria-label="Cari modul"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+      <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p><ul class="side-nav__list" data-jalur="mulai"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li></ul><p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li></ul><p class="side-nav__group" data-track="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">SQL-01</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">SQL-02</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">SQL-03</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">SQL-04</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li></ul><p class="side-nav__group" data-track="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">PY-01</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">PY-02</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">PY-03</span><span class="side-nav__label">Meringkas &amp; membersihkan data</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">PY-04</span><span class="side-nav__label">Grafik, statistik &amp; laporan</span></a></li></ul><p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul><p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p><ul class="side-nav__list" data-jalur="ref"><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+      <div class="sidebar__foot"><div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div></div>
     </aside>
-
     <div class="app-workspace">
       <header class="topbar">
         <div class="topbar__left">
-          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur Data Analyst</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">DA-06 PivotTable</span></nav>
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <a class="brand brand--atas" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+          <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
         </div>
-
         <div class="topbar__right">
           <span class="topbar__reading" id="reading-time" hidden></span>
           <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+          <button type="button" class="icon-btn tema-btn" id="tema" aria-pressed="false" aria-label="Mode gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
         </div>
-
-        <div class="read-progress" aria-hidden="true">
-          <div class="read-progress__bar" id="read-progress-bar"></div>
-        </div>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
       </header>
-
-      <main id="main-content" class="app-main lesson-main" tabindex="-1">
-        <div class="lesson-grid">
-          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
-            <div class="lesson-rail__sticky">
-              <div class="toc-shell" id="toc-shell">
-                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
-                  <span class="toc-toggle__label">Di halaman ini</span>
-                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <div class="toc-shell__body" id="toc-body">
-                  <nav class="toc" aria-labelledby="toc-title">
-  <p class="toc__title" id="toc-title">Di halaman ini</p>
-  <ol class="toc__list">
-    <li><a class="toc__link" href="#apa-itu-pivottable">Apa itu PivotTable?</a></li>
-    <li><a class="toc__link" href="#membuat-pivottable-pertama-langkah-demi-langkah">Membuat PivotTable pertama, langkah demi langkah</a></li>
-    <li><a class="toc__link" href="#mengatur-values-count-sum-average">Mengatur Values: Count, Sum, Average</a></li>
-    <li><a class="toc__link" href="#show-values-as-persentase">Show Values As: persentase</a></li>
-    <li><a class="toc__link" href="#grouping-tanggal-dan-angka">Grouping: tanggal dan angka</a></li>
-    <li><a class="toc__link" href="#slicer-dan-timeline-filter-yang-bisa-diklik">Slicer dan Timeline: filter yang bisa diklik</a></li>
-    <li><a class="toc__link" href="#refresh-hal-yang-paling-sering-terlupa">Refresh: hal yang paling sering terlupa</a></li>
-    <li><a class="toc__link" href="#turnover-rate-metrik-hr-yang-butuh-lebih-dari-pivot">Turnover rate: metrik HR yang butuh lebih dari Pivot</a></li>
-    <li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li>
-    <li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li>
-    <li><a class="toc__link" href="#ringkasan">Ringkasan</a></li>
-    <li><a class="toc__link" href="#latihan-da-06">Latihan DA-06</a></li>
-    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
-  </ol>
-</nav>
-                </div>
-              </div>
-              <div class="rail-meta">
-                <p class="article-meta"><span class="article-meta__code">DA-06</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
-              </div>
-            </div>
-          </aside>
-
-          <div class="lesson-article-col">
-            <aside class="wb-callout" aria-label="Lembar kerja Excel">
+      <main id="main-content" class="app-main" tabindex="-1">
+<header class="bab"><div class="bab__dalam"><div class="bab__teks"><p class="bab__kode">DA-06 <span>dari jalur Data Analyst</span></p><h1>PivotTable</h1><p class="bab__lead">Meringkas ratusan sampai ribuan baris data menjadi tabel jawaban dalam hitungan detik, tanpa menulis rumus.</p><ul class="bab__info"><li>75 menit belajar</li><li>10 soal kuis</li></ul></div><div class="bab__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="s" x="14" y="14" width="24" height="18"/><rect class="p" x="42" y="14" width="19" height="18"/><rect class="p" x="64" y="14" width="19" height="18"/><rect class="p" x="86" y="14" width="19" height="18"/><rect class="p" x="14" y="36" width="24" height="20"/><rect class="p" x="14" y="60" width="24" height="20"/><rect class="p" x="14" y="84" width="24" height="20"/><circle class="s2" cx="51.5" cy="46" r="4"/><circle class="s2" cx="51.5" cy="70" r="9"/><circle class="s2" cx="51.5" cy="94" r="3"/><circle class="s2" cx="73.5" cy="46" r="7"/><circle class="s2" cx="73.5" cy="70" r="5"/><circle class="a" cx="73.5" cy="94" r="10"/><circle class="s2" cx="95.5" cy="46" r="3"/><circle class="s2" cx="95.5" cy="70" r="8"/><circle class="s2" cx="95.5" cy="94" r="6"/></svg></div></div></header>
+<div class="lesson-main"><div class="lesson-grid"><aside class="lesson-rail" aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span class="toc-toggle__label">Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="toc-shell__body" id="toc-body"><nav class="toc" aria-labelledby="toc-title"><p class="toc__title" id="toc-title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#apa-itu-pivottable">Apa itu PivotTable?</a></li><li><a class="toc__link" href="#membuat-pivottable-pertama-langkah-demi-langkah">Membuat PivotTable pertama, langkah demi langkah</a></li><li><a class="toc__link" href="#mengatur-values-count-sum-average">Mengatur Values: Count, Sum, Average</a></li><li><a class="toc__link" href="#show-values-as-persentase">Show Values As: persentase</a></li><li><a class="toc__link" href="#grouping-tanggal-dan-angka">Grouping: tanggal dan angka</a></li><li><a class="toc__link" href="#slicer-dan-timeline-filter-yang-bisa-diklik">Slicer dan Timeline: filter yang bisa diklik</a></li><li><a class="toc__link" href="#refresh-hal-yang-paling-sering-terlupa">Refresh: hal yang paling sering terlupa</a></li><li><a class="toc__link" href="#turnover-rate-metrik-hr-yang-butuh-lebih-dari-pivot">Turnover rate: metrik HR yang butuh lebih dari Pivot</a></li><li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-06">Latihan DA-06</a></li><li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li></ol></nav></div></div></aside><div class="lesson-article-col"><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel DA-06</p>
     <p class="wb-callout__desc">16 contoh rumus siap pakai + 8 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -177,10 +53,6 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-
-            <article class="prose">
-              <h1>DA-06 · PivotTable</h1>
-<p><strong>Tujuan modul:</strong> meringkas ratusan sampai ribuan baris data menjadi tabel jawaban dalam hitungan detik, tanpa menulis rumus.</p>
 <p><strong>Siapkan:</strong> sheet <strong>Karyawan</strong> di <code>latihan-kerja.xlsx</code> (300 baris). Sebaiknya sudah dijadikan Excel Table (Ctrl+T) di DA-02.</p>
 <p><strong>Waktu:</strong> sekitar 2–3 jam.</p>
 <p><strong>Alur modul ini:</strong></p>
@@ -207,6 +79,7 @@
 <p><strong>Syarat:</strong> data harus rapi (DA-02): satu baris header, tidak ada baris kosong, tidak ada merge cell, satu kolom satu jenis isi. Ini salah satu alasan data cleaning (DA-05) wajib dilakukan dulu.</p>
 <h2 id="membuat-pivottable-pertama-langkah-demi-langkah">2. Membuat PivotTable pertama, langkah demi langkah<a class="heading-anchor" href="#membuat-pivottable-pertama-langkah-demi-langkah" aria-label="Tautan ke bagian 2. Membuat PivotTable pertama, langkah demi langkah">#</a></h2>
 <p>Pertanyaan: <strong>berapa karyawan aktif di tiap kota?</strong></p>
+<figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 530 212" role="img" aria-label="Field Kota di Rows, Count of ID di Values, dan Status di Filters menghasilkan tabel karyawan aktif per kota dengan total 179."><defs><marker id="pn20" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><text class="g-tb" x="0" y="16" text-anchor="start">Panel PivotTable Fields</text><rect class="g-sel" x="0" y="28" width="118" height="70" rx="3"/><text class="g-ts" x="10" y="48" text-anchor="start">Filters</text><rect class="g-w3" x="8" y="60" width="102" height="26" rx="2"/><text class="g-tm" x="17" y="77" text-anchor="start">Status</text><rect class="g-sel" x="124" y="28" width="118" height="70" rx="3"/><text class="g-ts" x="134" y="48" text-anchor="start">Columns</text><rect class="g-sel" x="0" y="104" width="118" height="70" rx="3"/><text class="g-ts" x="10" y="124" text-anchor="start">Rows</text><rect class="g-w1" x="8" y="136" width="102" height="26" rx="2"/><text class="g-tm" x="17" y="153" text-anchor="start">Kota</text><rect class="g-sel" x="124" y="104" width="118" height="70" rx="3"/><text class="g-ts" x="134" y="124" text-anchor="start">Values</text><rect class="g-pil" x="132" y="136" width="102" height="26" rx="2"/><text class="g-tm" x="141" y="153" text-anchor="start">Count of ID</text><path class="g-pan" d="M250 100H306" marker-end="url(#pn20)"/><text class="g-tb" x="320" y="16" text-anchor="start">Hasil di sheet</text><rect class="g-w3" x="320" y="28" width="98" height="24" rx="2"/><text class="g-tm" x="328" y="44" text-anchor="start">Status</text><rect class="g-w3" x="420" y="28" width="98" height="24" rx="2"/><text class="g-tm" x="428" y="44" text-anchor="start">Aktif</text><rect class="g-w1" x="320" y="62" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="77.5" text-anchor="start">Bandung</text><rect class="g-pil" x="420" y="62" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="77.5" text-anchor="end">22</text><rect class="g-w1" x="320" y="86" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="101.5" text-anchor="start">Jakarta</text><rect class="g-pil" x="420" y="86" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="101.5" text-anchor="end">84</text><rect class="g-w1" x="320" y="110" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="125.5" text-anchor="start">Makassar</text><rect class="g-pil" x="420" y="110" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="125.5" text-anchor="end">17</text><rect class="g-w1" x="320" y="134" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="149.5" text-anchor="start">Medan</text><rect class="g-pil" x="420" y="134" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="149.5" text-anchor="end">20</text><rect class="g-w1" x="320" y="158" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="173.5" text-anchor="start">Surabaya</text><rect class="g-pil" x="420" y="158" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="173.5" text-anchor="end">36</text><rect class="g-kep" x="320" y="184" width="98" height="22" rx="2"/><text class="g-tk" x="328" y="199" text-anchor="start">Grand Total</text><rect class="g-kep" x="420" y="184" width="98" height="22" rx="2"/><text class="g-tk" x="508" y="199" text-anchor="end">179</text></svg></div><figcaption>Warna yang sama menunjukkan field mana menjadi bagian mana di hasilnya. Ini PivotTable dari contoh di bawah.</figcaption></figure>
 <ol>
 <li>Klik satu sel mana saja di dalam data Karyawan (atau tabel <code>tblKaryawan</code>).</li>
 <li><strong>Insert &gt; PivotTable</strong>. Di Excel 365 pilih <strong>From Table/Range</strong>; di Excel 2016 langsung muncul jendela <em>Create PivotTable</em>.</li>
@@ -627,40 +500,13 @@ Keluar 2026:
 <p><strong>6.F (tanpa kunci angka)</strong> Rows: Departemen, Columns: Level, Values: Average of Gaji_Pokok, hanya karyawan aktif. Lalu tambahkan slicer Kota. Apakah gaji manajer di Jakarta jauh berbeda dengan kota lain?</p>
 <p><strong>6.G (berpikir)</strong> Di 6.D, turnover HR 5.3% dan IT 4.9%. Lihat kolom &quot;Keluar 2026&quot;: berapa orang sebenarnya? Apa bahayanya membandingkan <strong>persentase</strong> dari kelompok yang sangat kecil? Bagaimana cara melaporkannya dengan jujur?</p>
 <p>Lanjut ke <strong><a href="da-07-excel-visualisasi-dashboard.html">DA-07 · Visualisasi dan Dashboard</a></strong>.</p>
-
-            </article>
-
-            <div class="lesson-done">
-              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-            </div>
-
-            <section class="quiz" id="kuis" data-quiz-id="da-06" data-mode="practice" aria-labelledby="kuis-title">
-  <p class="eyebrow">Kuis DA-06</p>
-  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
-  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
-  <script type="application/json" class="quiz__data">{"id":"da-06","title":"PivotTable","questions":[{"id":"da-06-01","q":"PivotTable paling cocok untuk menjawab pertanyaan berbentuk...","options":["\"Siapa nama karyawan dengan ID tertentu?\"","\"Berapa [ukuran] per [kelompok]?\", misalnya headcount per departemen","\"Bagaimana cara membersihkan spasi?\"","\"Berapa usia satu karyawan?\""],"answer":1,"explain":"PivotTable meringkas banyak baris menjadi tabel per kelompok: jumlah, total, atau rata-rata per departemen, level, tahun, dan sebagainya."},{"id":"da-06-02","q":"Saat kolom ID (teks) diseret ke area Values, Excel otomatis memakai...","options":["Sum","Average","Max","Count"],"answer":3,"explain":"Kolom teks tidak bisa dijumlahkan, jadi Excel menghitung banyaknya (Count). Ini berguna untuk headcount."},{"id":"da-06-03","q":"Kamu ingin melihat persentase tiap alasan keluar terhadap TOTAL orang yang keluar. Pilihan yang tepat adalah...","options":["Show Values As: % of Column Total","Value Field Settings: Sum","Group by Years","Insert Slicer"],"answer":0,"explain":"% of Column Total membagi setiap angka dengan total kolomnya, sehingga terlihat porsi tiap alasan."},{"id":"da-06-04","q":"Kamu sudah mengubah data sumber, tapi angka di PivotTable tidak berubah. Kenapa?","options":["PivotTable rusak dan harus dibuat ulang","Excel hanya ter-update saat file disimpan","PivotTable belum di-Refresh","Data harus diurutkan dulu"],"answer":2,"explain":"PivotTable tidak otomatis mengikuti perubahan data. Klik kanan > Refresh, atau Data > Refresh All."},{"id":"da-06-05","q":"Apa masalahnya kalau kolom Rating_Kinerja diringkas dengan Sum di PivotTable?","options":["Total rating tidak bermakna; yang bermakna adalah rata-ratanya","Sum tidak bisa dipakai untuk angka","Hasilnya selalu nol","Tidak ada masalah"],"answer":0,"explain":"Menjumlahkan skor rating tidak menggambarkan apa pun. Gunakan Average lewat Value Field Settings."},{"id":"da-06-06","q":"Bagaimana membuat satu slicer mengendalikan beberapa PivotTable sekaligus?","options":["Menyalin slicer ke setiap PivotTable","Klik kanan slicer > Report Connections, lalu centang PivotTable lainnya","Membuat semua PivotTable di sheet yang sama","Tidak bisa dilakukan di Excel"],"answer":1,"explain":"Report Connections menghubungkan satu slicer ke banyak Pivot. Ini dasar dashboard yang interaktif."},{"id":"da-06-07","q":"Rumus turnover rate yang umum dipakai adalah...","options":["Jumlah karyawan aktif ÷ jumlah karyawan keluar","Jumlah keluar ÷ jumlah pelamar","Jumlah keluar dalam periode ÷ rata-rata headcount periode itu × 100%","Jumlah masuk − jumlah keluar"],"answer":2,"explain":"Rata-rata headcount biasanya (headcount awal + headcount akhir) ÷ 2. Tulis definisinya di laporan supaya konsisten."},{"id":"da-06-08","q":"Headcount per 1 Januari 2026 dihitung dari karyawan yang masuk sebelum 1 Jan 2026 dan...","options":["Rating kinerjanya minimal 3","Status saat ini Aktif","Masuk di tahun 2025","Tanggal keluarnya kosong ATAU tanggal keluarnya pada/sesudah 1 Jan 2026"],"answer":3,"explain":"Orang yang keluar di 2026 masih bekerja pada 1 Januari 2026, jadi tetap dihitung di headcount awal."},{"id":"da-06-09","q":"Turnover HR tercatat 5.3%, tapi itu hanya 1 orang. Sikap analis yang tepat adalah...","options":["Menyembunyikan angka HR dari laporan","Menyebut jumlah orangnya, karena persentase dari kelompok kecil tidak stabil","Membulatkan jadi 10% supaya terlihat jelas","Menganggap HR departemen terbaik"],"answer":1,"explain":"Satu orang tambahan bisa mengubah persentase kelompok kecil secara drastis. Laporkan angka absolut dan n."},{"id":"da-06-10","q":"Kenapa data sebaiknya dijadikan Excel Table sebelum membuat PivotTable?","options":["Supaya baris baru otomatis ikut terbaca setelah Refresh","Supaya PivotTable berwarna","Karena PivotTable tidak bisa dibuat dari range biasa","Supaya data tidak bisa difilter"],"answer":0,"explain":"Kalau sumbernya range biasa, baris baru di bawah tidak ikut masuk kecuali sumber data diubah manual."}]}</script>
-</section>
-            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-05-excel-data-cleaning.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-05 Data cleaning</span></a><a class="pager__link pager__link--next" href="da-07-excel-visualisasi-dashboard.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-07 Visualisasi &amp; dashboard</span></a></nav>
-          </div>
-        </div>
+</article>
+<div class="lesson-done"><button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button><p class="lesson-done__hint">Tersimpan otomatis di perangkat ini.</p></div>
+<section class="quiz" id="kuis" data-quiz-id="da-06" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis: cek pemahamanmu</h2><div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-06", "title": "PivotTable", "questions": [{"id": "da-06-01", "q": "PivotTable paling cocok untuk menjawab pertanyaan berbentuk...", "options": ["\"Siapa nama karyawan dengan ID tertentu?\"", "\"Berapa [ukuran] per [kelompok]?\", misalnya headcount per departemen", "\"Bagaimana cara membersihkan spasi?\"", "\"Berapa usia satu karyawan?\""], "answer": 1, "explain": "PivotTable meringkas banyak baris menjadi tabel per kelompok: jumlah, total, atau rata-rata per departemen, level, tahun, dan sebagainya."}, {"id": "da-06-02", "q": "Saat kolom ID (teks) diseret ke area Values, Excel otomatis memakai...", "options": ["Sum", "Average", "Max", "Count"], "answer": 3, "explain": "Kolom teks tidak bisa dijumlahkan, jadi Excel menghitung banyaknya (Count). Ini berguna untuk headcount."}, {"id": "da-06-03", "q": "Kamu ingin melihat persentase tiap alasan keluar terhadap TOTAL orang yang keluar. Pilihan yang tepat adalah...", "options": ["Show Values As: % of Column Total", "Value Field Settings: Sum", "Group by Years", "Insert Slicer"], "answer": 0, "explain": "% of Column Total membagi setiap angka dengan total kolomnya, sehingga terlihat porsi tiap alasan."}, {"id": "da-06-04", "q": "Kamu sudah mengubah data sumber, tapi angka di PivotTable tidak berubah. Kenapa?", "options": ["PivotTable rusak dan harus dibuat ulang", "Excel hanya ter-update saat file disimpan", "PivotTable belum di-Refresh", "Data harus diurutkan dulu"], "answer": 2, "explain": "PivotTable tidak otomatis mengikuti perubahan data. Klik kanan > Refresh, atau Data > Refresh All."}, {"id": "da-06-05", "q": "Apa masalahnya kalau kolom Rating_Kinerja diringkas dengan Sum di PivotTable?", "options": ["Total rating tidak bermakna; yang bermakna adalah rata-ratanya", "Sum tidak bisa dipakai untuk angka", "Hasilnya selalu nol", "Tidak ada masalah"], "answer": 0, "explain": "Menjumlahkan skor rating tidak menggambarkan apa pun. Gunakan Average lewat Value Field Settings."}, {"id": "da-06-06", "q": "Bagaimana membuat satu slicer mengendalikan beberapa PivotTable sekaligus?", "options": ["Menyalin slicer ke setiap PivotTable", "Klik kanan slicer > Report Connections, lalu centang PivotTable lainnya", "Membuat semua PivotTable di sheet yang sama", "Tidak bisa dilakukan di Excel"], "answer": 1, "explain": "Report Connections menghubungkan satu slicer ke banyak Pivot. Ini dasar dashboard yang interaktif."}, {"id": "da-06-07", "q": "Rumus turnover rate yang umum dipakai adalah...", "options": ["Jumlah karyawan aktif ÷ jumlah karyawan keluar", "Jumlah keluar ÷ jumlah pelamar", "Jumlah keluar dalam periode ÷ rata-rata headcount periode itu × 100%", "Jumlah masuk − jumlah keluar"], "answer": 2, "explain": "Rata-rata headcount biasanya (headcount awal + headcount akhir) ÷ 2. Tulis definisinya di laporan supaya konsisten."}, {"id": "da-06-08", "q": "Headcount per 1 Januari 2026 dihitung dari karyawan yang masuk sebelum 1 Jan 2026 dan...", "options": ["Rating kinerjanya minimal 3", "Status saat ini Aktif", "Masuk di tahun 2025", "Tanggal keluarnya kosong ATAU tanggal keluarnya pada/sesudah 1 Jan 2026"], "answer": 3, "explain": "Orang yang keluar di 2026 masih bekerja pada 1 Januari 2026, jadi tetap dihitung di headcount awal."}, {"id": "da-06-09", "q": "Turnover HR tercatat 5.3%, tapi itu hanya 1 orang. Sikap analis yang tepat adalah...", "options": ["Menyembunyikan angka HR dari laporan", "Menyebut jumlah orangnya, karena persentase dari kelompok kecil tidak stabil", "Membulatkan jadi 10% supaya terlihat jelas", "Menganggap HR departemen terbaik"], "answer": 1, "explain": "Satu orang tambahan bisa mengubah persentase kelompok kecil secara drastis. Laporkan angka absolut dan n."}, {"id": "da-06-10", "q": "Kenapa data sebaiknya dijadikan Excel Table sebelum membuat PivotTable?", "options": ["Supaya baris baru otomatis ikut terbaca setelah Refresh", "Supaya PivotTable berwarna", "Karena PivotTable tidak bisa dibuat dari range biasa", "Supaya data tidak bisa difilter"], "answer": 0, "explain": "Kalau sumbernya range biasa, baris baru di bawah tidak ikut masuk kecuali sumber data diubah manual."}]}</script></section><nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" data-jalur="da" href="da-05-excel-data-cleaning.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="s" x="12" y="16" width="17" height="17" transform="rotate(18 20 24)"/><rect class="s" x="33" y="30" width="17" height="17" transform="rotate(-24 41 38)"/><rect class="s" x="14" y="46" width="17" height="17" transform="rotate(40 22 54)"/><rect class="s" x="36" y="60" width="17" height="17" transform="rotate(12 44 68)"/><rect class="s" x="10" y="76" width="17" height="17" transform="rotate(-15 18 84)"/><rect class="s" x="34" y="88" width="17" height="17" transform="rotate(30 42 96)"/><rect class="a" x="68" y="18" width="18" height="18"/><rect class="p" x="68" y="39" width="18" height="18"/><rect class="p" x="68" y="60" width="18" height="18"/><rect class="p" x="68" y="81" width="18" height="18"/><rect class="p" x="89" y="18" width="18" height="18"/><rect class="p" x="89" y="39" width="18" height="18"/><rect class="p" x="89" y="60" width="18" height="18"/><rect class="p" x="89" y="81" width="18" height="18"/></svg></span><span><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-05 Data cleaning</span></span></a><a class="pager__link pager__link--next" data-jalur="da" href="da-07-excel-visualisasi-dashboard.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="s" x="16" y="70" width="13" height="30"/><rect class="s" x="34" y="54" width="13" height="46"/><rect class="s" x="52" y="62" width="13" height="38"/><rect class="s" x="70" y="40" width="13" height="60"/><rect class="s" x="88" y="48" width="13" height="52"/><path class="gp" d="M22 58L40 44L58 52L76 26L94 32" style="stroke-width:5"/><circle class="a" cx="76" cy="26" r="7"/><rect class="p" x="12" y="102" width="96" height="4"/></svg></span><span><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-07 Visualisasi &amp; dashboard</span></span></a></nav></div></div></div>
       </main>
-
-      <footer class="app-footer">
-        <div class="app-footer__meta">
-          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
-          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
-        </div>
-        <nav class="app-footer__links" aria-label="Tautan bawah">
-          <a href="lembar-kerja.html">Lembar kerja</a>
-          <a href="kunci-jawaban.html">Kunci jawaban</a>
-          <a href="ujian.html">Ujian akhir</a>
-          <a href="progres.html">Progres</a>
-        </nav>
-      </footer>
+      <footer class="app-footer"><p>Materi belajar pribadi, 2026. Semua data latihan fiktif. Aturan ketenagakerjaan bisa berubah, jadi cek sumber resmi sebelum dipakai untuk keputusan nyata.</p></footer>
     </div>
   </div>
-
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
   <script type="module" src="assets/quiz.js"></script>

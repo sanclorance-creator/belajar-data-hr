@@ -1,6 +1,6 @@
 import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
-import { PAGES, QUIZZES } from './catalog.js'
+import { PAGES, QUIZZES, TRACKS, DISPLAY_ORDER } from './catalog.js'
 
 const byId = id => document.getElementById(id)
 const slug = document.body.dataset.page
@@ -35,10 +35,11 @@ function renderProgress(state, stats) {
     header.append(th)
   }
   const body = table.createTBody()
-  for (const { slug, title, code } of PAGES) {
+  for (const { slug, title, code, track } of DISPLAY_ORDER.map(s => PAGES.find(p => p.slug === s))) {
     const row = body.insertRow()
     const done = !!state.done[slug]
     row.classList.toggle('is-done', done)
+    row.dataset.jalur = track
     const link = element('a', title)
     link.href = slug + '.html'
     const quiz = QUIZZES.find(q => q.slug === slug)
@@ -73,7 +74,7 @@ function update(state) {
   const average = count ? (scores.reduce((a, b) => a + b, 0) / count).toFixed(1) + '/10' : '–'
   const exam = state.exam == null ? '–' : state.exam + '%'
   if (byId('nav-progress')) byId('nav-progress').textContent = summary
-  const trackNames = new Map([['da', 'Jalur Data Analyst'], ['hr', 'Jalur HR'], ['all', 'Semua halaman']])
+  const trackNames = new Map([...Object.entries(TRACKS).map(([k, v]) => [k, 'Jalur ' + v]), ['all', 'Semua halaman']])
   for (const el of document.querySelectorAll('[data-count-for]')) {
     const track = el.dataset.countFor
     const modules = track === 'all' ? PAGES : PAGES.filter(p => p.track === track)
@@ -92,7 +93,7 @@ function update(state) {
   for (const el of document.querySelectorAll('.module-card__status[data-status-for]')) {
     const key = el.dataset.statusFor
     const score = state.quiz[QUIZZES.find(q => q.slug === key)?.id]
-    el.textContent = [state.done[key] && 'Selesai', score != null && 'Kuis ' + score + '/10'].filter(Boolean).join(' · ')
+    el.textContent = [state.done[key] && 'Selesai', score != null && 'kuis ' + score + '/10'].filter(Boolean).join(', ')
   }
   if (mark) {
     mark.setAttribute('aria-pressed', String(!!state.done[slug]))
@@ -109,12 +110,19 @@ function update(state) {
     link.hidden = !last
     if (last) {
       link.href = last.slug + '.html'
-      byId('continue-label').textContent = ['da', 'hr'].includes(last.track) ? last.code + ' ' + last.title : last.title
+      byId('continue-label').textContent = 'ke ' + last.title
+      const gambar = document.querySelector('.module-card[data-slug="' + last.slug + '"] svg')
+      const bingkai = byId('gbr-lanjut')
+      if (gambar && bingkai && bingkai.dataset.slug !== last.slug) {
+        bingkai.dataset.slug = last.slug
+        bingkai.dataset.jalur = last.track
+        bingkai.replaceChildren(gambar.cloneNode(true))
+      }
     }
     const parts = [summary]
     if (count) parts.push(count + ' kuis dikerjakan', 'rata-rata ' + average)
     if (state.exam != null) parts.push('ujian terbaik ' + exam)
-    home.textContent = parts.join(' · ')
+    home.textContent = pages || count || state.exam != null ? parts.join(', ') : 'Belum ada halaman yang ditandai selesai di perangkat ini.'
   }
   if (slug === 'progres') renderProgress(state, {
     'Halaman selesai': pages + '/' + PAGES.length,

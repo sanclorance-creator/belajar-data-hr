@@ -1,0 +1,126 @@
+{
+ "id": "da-05",
+ "title": "Data cleaning",
+ "questions": [
+  {
+   "id": "da-05-01",
+   "q": "Aturan emas pertama dalam data cleaning adalah...",
+   "options": [
+    "Langsung hapus semua baris yang ada sel kosong",
+    "Jangan pernah mengedit data mentah; kerjakan di salinan atau kolom baru",
+    "Ubah semua teks jadi huruf kapital",
+    "Kirim data ke atasan sebelum dibersihkan"
+   ],
+   "answer": 1,
+   "explain": "Kalau langkah pembersihan salah, kamu masih bisa kembali ke data asli. Catat juga setiap langkah yang kamu lakukan."
+  },
+  {
+   "id": "da-05-02",
+   "q": "Kalau \"Sales\", \"sales\", dan \" SALES \" tidak disamakan, apa yang terjadi di PivotTable?",
+   "options": [
+    "Excel otomatis menyatukannya",
+    "PivotTable menolak dibuat",
+    "Muncul error #VALUE!",
+    "Variasi penulisan bisa muncul sebagai baris terpisah sehingga jumlahnya terpecah"
+   ],
+   "answer": 3,
+   "explain": "Spasi dan variasi penulisan membuat satu kategori terpecah jadi beberapa. Rapikan dulu dengan TRIM, tabel pemetaan, atau Power Query."
+  },
+  {
+   "id": "da-05-03",
+   "q": "Rumus mana yang merapikan spasi berlebih sekaligus membuat huruf awal kapital?",
+   "options": [
+    "`=PROPER(TRIM(B2))`",
+    "`=UPPER(B2)`",
+    "`=LEN(B2)`",
+    "`=VALUE(B2)`"
+   ],
+   "answer": 0,
+   "explain": "TRIM membuang spasi berlebih, lalu PROPER membuat huruf awal tiap kata kapital: \"  andi   pratama \" jadi \"Andi Pratama\"."
+  },
+  {
+   "id": "da-05-04",
+   "q": "Di Excel dengan setting en-US, teks \"05/03/2021\" (maksudnya 5 Maret) akan dibaca sebagai tanggal...",
+   "options": [
+    "5 Maret 2021",
+    "Error",
+    "3 Mei 2021",
+    "1 Januari 2021"
+   ],
+   "answer": 2,
+   "explain": "Setting Amerika membaca bulan/hari/tahun. Tanggal Indonesia (hari/bulan/tahun) harus dipecah manual dengan DATE supaya tidak tertukar."
+  },
+  {
+   "id": "da-05-05",
+   "q": "Cara aman mengubah teks tanggal \"05/03/2021\" (hari/bulan/tahun) di F2 menjadi tanggal asli adalah...",
+   "options": [
+    "`=VALUE(F2)`",
+    "`=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))`",
+    "`=TEXT(F2,\"dd/mm/yyyy\")`",
+    "`=DATEVALUE(F2)`"
+   ],
+   "answer": 1,
+   "explain": "DATE(tahun, bulan, hari) tidak menebak format. Tahun dari 4 karakter terakhir, bulan dari karakter ke-4 dan ke-5, hari dari 2 karakter pertama."
+  },
+  {
+   "id": "da-05-06",
+   "q": "Apa kelebihan memakai tabel pemetaan + XLOOKUP untuk menyamakan kategori (Ops, Mkt, Finance, dan lain-lain)?",
+   "options": [
+    "Aturannya terlihat, bisa dipakai ulang bulan depan, dan variasi baru yang belum terdaftar bisa ditandai \"CEK\"",
+    "Lebih cepat daripada semua cara lain dalam segala kondisi",
+    "Tidak butuh kolom tambahan",
+    "Otomatis memperbaiki salah ketik apa pun"
+   ],
+   "answer": 0,
+   "explain": "Tabel pemetaan membuat aturan pembersihan transparan dan bisa dipakai lagi. Nilai yang tidak ada di tabel tidak diam-diam salah."
+  },
+  {
+   "id": "da-05-07",
+   "q": "Apa kelemahan Flash Fill (Ctrl+E)?",
+   "options": [
+    "Hanya bisa dipakai untuk angka",
+    "Membutuhkan koneksi internet",
+    "Menghapus data asli",
+    "Hasilnya berupa nilai biasa, jadi tidak ikut berubah kalau data sumbernya berubah"
+   ],
+   "answer": 3,
+   "explain": "Flash Fill menebak pola dan mengisi nilai, bukan rumus. Selalu cek beberapa baris secara acak."
+  },
+  {
+   "id": "da-05-08",
+   "q": "Kenapa Power Query cocok untuk data yang datang setiap bulan dengan masalah yang sama?",
+   "options": [
+    "Karena Power Query bisa mengetik ulang data",
+    "Karena langkah pembersihannya terekam, jadi bulan depan cukup tekan Refresh",
+    "Karena Power Query otomatis membuat grafik",
+    "Karena Power Query tidak bisa salah"
+   ],
+   "answer": 1,
+   "explain": "Setiap langkah tercatat di Applied Steps. Data baru dengan format yang sama bisa dibersihkan ulang dengan satu klik Refresh."
+  },
+  {
+   "id": "da-05-09",
+   "q": "Dua baris punya ID yang sama tapi gajinya berbeda. Apa yang sebaiknya dilakukan?",
+   "options": [
+    "Hapus salah satu secara acak",
+    "Ambil rata-rata kedua gaji",
+    "Selidiki dulu: ini konflik data, bukan duplikat biasa",
+    "Abaikan saja karena jumlahnya sedikit"
+   ],
+   "answer": 2,
+   "explain": "Duplikat persis boleh dihapus. ID sama dengan isi berbeda berarti ada data yang salah. Cari tahu mana yang benar dari sumbernya."
+  },
+  {
+   "id": "da-05-10",
+   "q": "Cara terbaik MENCEGAH data kategori kotor di formulir pengumpulan data adalah...",
+   "options": [
+    "Memakai dropdown/pilihan (Data Validation atau pilihan ganda di Google Form), bukan isian bebas",
+    "Meminta semua orang mengetik huruf kapital",
+    "Membersihkan data setiap hari secara manual",
+    "Membatasi jumlah responden"
+   ],
+   "answer": 0,
+   "explain": "Kalau orang memilih dari daftar, variasi seperti \"Ops\", \"ops\", \"Operasional\" tidak akan muncul sejak awal."
+  }
+ ]
+}

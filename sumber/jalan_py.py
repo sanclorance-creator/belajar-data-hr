@@ -1,0 +1,43 @@
+"""Menjalankan potongan Python di materi secara berurutan (seperti notebook) dan mengubah hasilnya jadi HTML."""
+import ast, shutil, tempfile, io, contextlib, html, traceback, os, warnings, base64
+import pandas as pd
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+E = html.escape
+plt.rcParams.update({'figure.dpi':150,'savefig.bbox':'tight','font.size':11})
+
+class Sesi:
+    nomor = 0
+    def __init__(s, akar):
+        s.ns = {'__name__':'__main__'}; s.akar = akar; s.catatan = []
+        s.kerja = tempfile.mkdtemp(); shutil.copy(akar/'latihan/latihan-people-analytics.xlsx', s.kerja)
+    def html(s, kode, galat=False):
+        """galat=True: potongan ini memang sengaja error."""
+        s.catatan.append(kode)
+        pohon = ast.parse(kode); akhir = None
+        if pohon.body and isinstance(pohon.body[-1], ast.Expr): akhir = ast.Expression(pohon.body.pop().value)
+        buf, nilai, err = io.StringIO(), None, None
+        lama = os.getcwd(); os.chdir(s.kerja)
+        try:
+            with contextlib.redirect_stdout(buf), warnings.catch_warnings():
+                warnings.simplefilter('ignore')
+                exec(compile(pohon,'<sel>','exec'), s.ns)
+                if akhir is not None: nilai = eval(compile(akhir,'<sel>','eval'), s.ns)
+        except Exception as e:
+            if not galat: raise
+            err = f'{type(e).__name__}: {e}'
+        finally: os.chdir(lama)
+        if galat and err is None: raise AssertionError('seharusnya error: '+kode)
+        out = f'<pre class="py__teks">{E(buf.getvalue().rstrip())}</pre>' if buf.getvalue().strip() else ''
+        if err: out += f'<pre class="py__teks py__galat">{E(err)}</pre>'
+        for n in plt.get_fignums():
+            Sesi.nomor += 1; d = s.akar/'assets/gambar'; d.mkdir(exist_ok=True); f = d/f'grafik-{Sesi.nomor}.png'
+            fig = plt.figure(n); w,h = fig.get_size_inches(); alt = fig.axes[0].get_title(loc='left') or fig.axes[0].get_title() or 'Grafik'
+            fig.savefig(f, facecolor='white', metadata={'Software':None}); plt.close(fig)
+            out += f'<img class="py__grafik" src="assets/gambar/{f.name}" width="{int(w*100)}" height="{int(h*100)}" alt="{E(alt)}" loading="lazy">'
+            nilai = None
+        if isinstance(nilai, pd.DataFrame): out += f'<div class="lab__tabel">{nilai.to_html(border=0, max_rows=10, justify="left")}</div>'
+        elif nilai is not None:
+            t = repr(nilai) if not isinstance(nilai, pd.Series) else nilai.to_string(max_rows=10)+f'\nName: {nilai.name}, dtype: {nilai.dtype}'.replace('Name: None, ','')
+            out += f'<pre class="py__teks">{E(t)}</pre>'
+        return f'<div class="py__hasil">{out}</div>' if out else ''

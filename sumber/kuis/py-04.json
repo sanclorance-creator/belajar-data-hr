@@ -1,0 +1,126 @@
+{
+ "id": "py-04",
+ "title": "Grafik, statistik & laporan",
+ "questions": [
+  {
+   "id": "py-04-01",
+   "q": "Untuk membandingkan turnover antar departemen, grafik yang paling pas adalah...",
+   "options": [
+    "histogram",
+    "grafik batang",
+    "grafik garis",
+    "scatter"
+   ],
+   "answer": 1,
+   "explain": "Departemen adalah kategori tanpa urutan waktu, dan panjang batang mudah dibandingkan."
+  },
+  {
+   "id": "py-04-02",
+   "q": "Histogram dipakai untuk melihat...",
+   "options": [
+    "persentase tiap kategori",
+    "sebaran satu variabel angka",
+    "perubahan dari bulan ke bulan",
+    "hubungan dua variabel angka"
+   ],
+   "answer": 1,
+   "explain": "Histogram membagi angka ke dalam kotak lalu menghitung isinya."
+  },
+  {
+   "id": "py-04-03",
+   "q": "Judul grafik mana yang paling membantu pembaca?",
+   "options": [
+    "Grafik Batang Turnover 2026 per Departemen",
+    "Turnover Sales jauh di atas departemen lain",
+    "Visualisasi HR Bagian 3",
+    "Data Turnover 2026"
+   ],
+   "answer": 1,
+   "explain": "Judul yang berisi kesimpulan langsung memberi tahu apa yang perlu dilihat."
+  },
+  {
+   "id": "py-04-04",
+   "q": "Hasil `p = 4e-08` di laporan gaya APA ditulis...",
+   "options": [
+    "p < .001",
+    "p > .05",
+    "p = 4",
+    "p = .48"
+   ],
+   "answer": 0,
+   "explain": "`4e-08` berarti 0,00000004. APA menuliskan nilai sekecil itu sebagai p < .001."
+  },
+  {
+   "id": "py-04-05",
+   "q": "`equal_var=False` di `stats.ttest_ind` berarti...",
+   "options": [
+    "membandingkan median kedua kelompok, bukan rata-rata",
+    "mengabaikan data yang kosong",
+    "memakai uji Welch yang tidak menganggap varians sama",
+    "memakai uji satu arah"
+   ],
+   "answer": 2,
+   "explain": "Sama dengan tipe 3 pada `T.TEST` di Excel."
+  },
+  {
+   "id": "py-04-06",
+   "q": "Korelasi jam pelatihan dan engagement r = .40. Pernyataan yang tepat?",
+   "options": [
+    "Tidak ada hubungan karena r tidak mencapai 1",
+    "Sebanyak 40% karyawan menjadi engaged setelah ikut pelatihan",
+    "Pelatihan terbukti menaikkan engagement sebesar 40%",
+    "Keduanya cenderung naik bersama, tapi sebabnya belum diketahui"
+   ],
+   "answer": 3,
+   "explain": "Bisa saja orang yang sudah engaged lebih rajin ikut pelatihan, atau ada faktor ketiga."
+  },
+  {
+   "id": "py-04-07",
+   "q": "Kenapa hanya batang Sales yang diberi warna mencolok di contoh grafik?",
+   "options": [
+    "Supaya mata pembaca langsung ke temuan utamanya",
+    "Supaya grafiknya bisa dicetak hitam putih",
+    "Karena data Sales belum selesai dibersihkan",
+    "Karena matplotlib hanya bisa memberi satu warna"
+   ],
+   "answer": 0,
+   "explain": "Warna adalah penunjuk. Kalau semua batang berwarna, tidak ada yang menonjol."
+  },
+  {
+   "id": "py-04-08",
+   "q": "Kotak pada boxplot menggambarkan...",
+   "options": [
+    "data yang dianggap salah input",
+    "50% data yang ada di tengah",
+    "rata-rata dan simpangan baku",
+    "seluruh data dari terkecil sampai terbesar"
+   ],
+   "answer": 1,
+   "explain": "Tepi kotak adalah kuartil 1 dan kuartil 3, dan garis di dalamnya median."
+  },
+  {
+   "id": "py-04-09",
+   "q": "Keuntungan utama membungkus laporan dalam satu fungsi adalah...",
+   "options": [
+    "orang lain tidak bisa melihat isi kodenya",
+    "laporannya otomatis bebas dari semua kesalahan di data sumber",
+    "file Excel yang dihasilkan jadi lebih kecil",
+    "laporan bulan depan bisa dibuat dengan mengganti file sumbernya"
+   ],
+   "answer": 3,
+   "explain": "Langkahnya sama setiap bulan dan tidak ada yang terlewat. Datanya tetap harus dicek."
+  },
+  {
+   "id": "py-04-10",
+   "q": "Laporan memuat daftar nama karyawan berkinerja bagus dengan engagement rendah. Sikap yang tepat?",
+   "options": [
+    "Kirim ke grup kantor supaya semua orang waspada",
+    "Unggah ke AI publik supaya dianalisis lebih dalam",
+    "Berikan hanya ke yang berwenang dan pakai sebagai awal percakapan",
+    "Pakai langsung sebagai dasar untuk memindahkan orang-orang di daftar"
+   ],
+   "answer": 2,
+   "explain": "Ini data pribadi, dan skor rendah bukan bukti bahwa seseorang akan pergi."
+  }
+ ]
+}

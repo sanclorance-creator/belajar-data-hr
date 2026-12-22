@@ -1,0 +1,126 @@
+{
+ "id": "hr-06",
+ "title": "Engagement & hubungan karyawan",
+ "questions": [
+  {
+   "id": "hr-06-01",
+   "q": "Tiga ciri engagement menurut Schaufeli dan rekan adalah...",
+   "options": [
+    "Gaji, karier, atasan",
+    "Kepuasan, kebahagiaan, kesehatan",
+    "Vigor, dedication, absorption",
+    "Kelelahan, sinisme, efikasi"
+   ],
+   "answer": 2,
+   "explain": "Vigor (semangat), dedication (dedikasi), absorption (penghayatan). Alat ukurnya yang terkenal adalah UWES."
+  },
+  {
+   "id": "hr-06-02",
+   "q": "Menurut model JD-R, apa yang paling mendorong engagement?",
+   "options": [
+    "Menambah sumber daya kerja, seperti dukungan atasan, umpan balik, dan kesempatan belajar",
+    "Menambah beban kerja",
+    "Menaikkan target",
+    "Mengurangi jumlah rapat tim"
+   ],
+   "answer": 0,
+   "explain": "Tuntutan berlebih memicu burnout, sedangkan sumber daya mendorong engagement dan menjadi penyangga saat tuntutan tinggi."
+  },
+  {
+   "id": "hr-06-03",
+   "q": "Di survei latihan, Q7 (beban kerja) mewakili komponen JD-R yang mana?",
+   "options": [
+    "Sumber daya kerja",
+    "Hasil (outcome)",
+    "Engagement",
+    "Tuntutan kerja"
+   ],
+   "answer": 3,
+   "explain": "Q7 adalah tuntutan. Q4 (umpan balik atasan) dan Q6 (kesempatan belajar) adalah sumber daya. Q5 (niat keluar) adalah hasil."
+  },
+  {
+   "id": "hr-06-04",
+   "q": "Bagaimana WHO memasukkan burnout di ICD-11?",
+   "options": [
+    "Sebagai gangguan jiwa berat",
+    "Sebagai fenomena pekerjaan akibat stres kerja kronis yang tidak berhasil dikelola, bukan kondisi medis",
+    "Sebagai penyakit menular",
+    "Burnout tidak tercantum di ICD-11"
+   ],
+   "answer": 1,
+   "explain": "Tiga dimensinya: kelelahan, sinisme/jarak mental, dan penurunan efikasi profesional. HR memperbaiki kondisi kerja, bukan mendiagnosis."
+  },
+  {
+   "id": "hr-06-05",
+   "q": "Psychological safety (Amy Edmondson) adalah...",
+   "options": [
+    "Keamanan fisik di tempat kerja",
+    "Jaminan tidak akan di-PHK",
+    "Keyakinan bersama di tim bahwa aman untuk bertanya, mengakui kesalahan, atau berbeda pendapat tanpa dipermalukan",
+    "Program konseling karyawan"
+   ],
+   "answer": 2,
+   "explain": "Tim dengan psychological safety tinggi lebih banyak belajar dari kesalahan. Atasan punya peran terbesar dalam membentuknya."
+  },
+  {
+   "id": "hr-06-06",
+   "q": "Karyawan dengan rating 5 tiba-tiba resign. Jenis turnover apa ini?",
+   "options": [
+    "Regrettable voluntary turnover",
+    "Involuntary turnover",
+    "Non-regrettable turnover",
+    "Bukan turnover"
+   ],
+   "answer": 0,
+   "explain": "Ini kehilangan yang paling perlu diwaspadai. Di data latihan, 7 dari 25 orang yang keluar di 2026 punya rating 4 atau 5."
+  },
+  {
+   "id": "hr-06-07",
+   "q": "Survei mendapat 40 responden: 12 promoter (9–10), 18 passive (7–8), dan 10 detractor (0–6). Berapa eNPS-nya?",
+   "options": [
+    "+30",
+    "+5",
+    "−5",
+    "+25"
+   ],
+   "answer": 1,
+   "explain": "% promoter = 30%, % detractor = 25%. eNPS = 30 − 25 = +5. Passive tidak dihitung, tapi tetap masuk penyebut."
+  },
+  {
+   "id": "hr-06-08",
+   "q": "Item survei \"Atasan saya adil dan komunikatif\" melanggar prinsip apa?",
+   "options": [
+    "Bahasa sederhana",
+    "Tidak mengarahkan",
+    "Satu hal per item (item ini double-barreled)",
+    "Item terbalik"
+   ],
+   "answer": 2,
+   "explain": "Responden bisa menilai atasannya adil tapi tidak komunikatif. Pecah menjadi dua item."
+  },
+  {
+   "id": "hr-06-09",
+   "q": "Kenapa survei tanpa tindak lanjut bisa lebih buruk daripada tidak survei sama sekali?",
+   "options": [
+    "Karena biayanya terbuang",
+    "Karena data survei pasti bocor",
+    "Karena hasilnya selalu negatif",
+    "Karena karyawan belajar suaranya tidak didengar, dan partisipasi survei berikutnya turun"
+   ],
+   "answer": 3,
+   "explain": "Bagikan hasil, diskusikan di tiap tim, pilih 1–3 tindakan konkret, lalu ukur ulang."
+  },
+  {
+   "id": "hr-06-10",
+   "q": "Urutan penyelesaian perselisihan hubungan industrial menurut UU 2/2004 adalah...",
+   "options": [
+    "Pengadilan, mediasi, bipartit",
+    "Bipartit, lalu tripartit (mediasi/konsiliasi/arbitrase), lalu Pengadilan Hubungan Industrial",
+    "Tripartit, lalu bipartit, lalu pengadilan",
+    "Langsung ke Pengadilan Hubungan Industrial"
+   ],
+   "answer": 1,
+   "explain": "Bipartit (berunding langsung, maksimal 30 hari kerja) adalah tahap pertama. Sebagian besar masalah sebaiknya selesai di sana."
+  }
+ ]
+}

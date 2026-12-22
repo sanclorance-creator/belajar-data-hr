@@ -1,0 +1,126 @@
+{
+ "id": "hr-08",
+ "title": "Karier & portofolio",
+ "questions": [
+  {
+   "id": "hr-08-01",
+   "q": "Menurut materi, portofolio yang baik adalah...",
+   "options": [
+    "Daftar klaim keterampilan sepanjang mungkin",
+    "Kumpulan sertifikat",
+    "Bukti nyata, misalnya link ke dashboard dan laporan analisis yang kamu buat sendiri",
+    "Foto profesional"
+   ],
+   "answer": 2,
+   "explain": "\"Mahir Excel\" di CV tidak berarti banyak. Dashboard yang bisa dibuka jauh lebih meyakinkan."
+  },
+  {
+   "id": "hr-08-02",
+   "q": "Saat memasukkan studi kasus PT Kantor Maju Bersama ke portofolio, apa yang WAJIB disebutkan?",
+   "options": [
+    "Bahwa datanya fiktif/latihan",
+    "Nama dosen pembimbing",
+    "Jumlah jam belajar",
+    "Nama semua karyawan dalam data"
+   ],
+   "answer": 0,
+   "explain": "Jujur soal sumber data menjaga kredibilitasmu. Pewawancara menghargai proses dan cara berpikir, bukan data asli."
+  },
+  {
+   "id": "hr-08-03",
+   "q": "Poin pengalaman CV mana yang paling kuat?",
+   "options": [
+    "\"Bertanggung jawab atas rekap data kegiatan.\"",
+    "\"Mahir Excel dan bekerja keras.\"",
+    "\"Membantu panitia.\"",
+    "\"Merapikan dan menganalisis data 300 peserta dengan Excel; menyusun dashboard kehadiran yang dipakai panitia untuk evaluasi.\""
+   ],
+   "answer": 3,
+   "explain": "Pola yang disarankan: kata kerja + apa + hasil/angka."
+  },
+  {
+   "id": "hr-08-04",
+   "q": "Bagaimana cara terbaik menceritakan skripsi psikologi di portofolio atau wawancara kerja?",
+   "options": [
+    "\"H1 diterima, p < .05.\"",
+    "Dalam bahasa bisnis: apa yang ditemukan dan apa artinya bagi organisasi",
+    "Tidak perlu diceritakan karena bukan pengalaman kerja",
+    "Tempelkan seluruh output SPSS/JASP"
+   ],
+   "answer": 1,
+   "explain": "Skripsi adalah proyek data: ada pertanyaan, pengumpulan data, cleaning, analisis, dan kesimpulan."
+  },
+  {
+   "id": "hr-08-05",
+   "q": "Format CV yang disarankan untuk pelamar baru adalah...",
+   "options": [
+    "Tiga halaman dengan banyak ikon dan tabel",
+    "Desain infografis penuh warna",
+    "Satu halaman, format sederhana yang bisa dibaca ATS",
+    "Video perkenalan saja"
+   ],
+   "answer": 2,
+   "explain": "ATS (sistem pelacak pelamar) sering gagal membaca tabel rumit, ikon, dan desain grafis."
+  },
+  {
+   "id": "hr-08-06",
+   "q": "Sertifikasi mana yang diakui secara nasional untuk bidang HR di Indonesia?",
+   "options": [
+    "Microsoft PL-300",
+    "Google Data Analytics Professional Certificate",
+    "MOS Excel",
+    "Sertifikasi kompetensi BNSP bidang MSDM"
+   ],
+   "answer": 3,
+   "explain": "BNSP lewat LSP terkait. Sertifikat membantu lolos penyaringan awal, tapi bukan pengganti portofolio."
+  },
+  {
+   "id": "hr-08-07",
+   "q": "Saat magang di tim HR, langkah apa yang disarankan untuk menonjol?",
+   "options": [
+    "Menawarkan diri merapikan data seperti rekap rekrutmen, pelatihan, atau absensi",
+    "Menunggu diberi tugas",
+    "Hanya mengerjakan tugas administrasi",
+    "Meminta langsung jadi HR Manager"
+   ],
+   "answer": 0,
+   "explain": "Hampir semua tim HR punya data yang berantakan dan sedikit orang yang mau mengurusnya. Itu peluangmu."
+  },
+  {
+   "id": "hr-08-08",
+   "q": "Pewawancara bertanya, \"Kamu menemukan korelasi antara X dan Y. Apa artinya?\" Hal penting yang perlu disebut adalah...",
+   "options": [
+    "Korelasi selalu berarti X menyebabkan Y",
+    "Korelasi bukan sebab-akibat; bisa ada arah terbalik atau variabel ketiga",
+    "Korelasi hanya berlaku untuk data besar",
+    "Korelasi tidak berguna"
+   ],
+   "answer": 1,
+   "explain": "Ini pertanyaan yang sering dipakai untuk menguji cara berpikir analis (lihat DA-08)."
+  },
+  {
+   "id": "hr-08-09",
+   "q": "Tes yang sering muncul di proses rekrutmen data analyst di Indonesia adalah tes Excel langsung. Materi apa yang biasanya diuji?",
+   "options": [
+    "Makro VBA tingkat lanjut",
+    "Desain grafis di Excel",
+    "VLOOKUP/XLOOKUP, SUMIFS/COUNTIFS, PivotTable, IF bertingkat, dan cleaning sederhana",
+    "Rumus akuntansi pajak"
+   ],
+   "answer": 2,
+   "explain": "Semuanya sudah dibahas di DA-03 sampai DA-06."
+  },
+  {
+   "id": "hr-08-10",
+   "q": "Jalur mana yang paling cocok untuk orang yang paling menikmati Excel, mencari pola, statistik, dan menulis temuan?",
+   "options": [
+    "Recruiter / TA",
+    "HR Generalist",
+    "L&D / OD",
+    "People Analyst / Data Analyst"
+   ],
+   "answer": 3,
+   "explain": "Jalur karier tidak terkunci. Banyak orang mulai di satu jalur lalu pindah setelah menambah keterampilan yang bisa dibuktikan."
+  }
+ ]
+}

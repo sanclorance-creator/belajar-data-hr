@@ -1,0 +1,126 @@
+{
+ "id": "da-04",
+ "title": "Lookup, tanggal, teks",
+ "questions": [
+  {
+   "id": "da-04-01",
+   "q": "Kelebihan XLOOKUP dibanding VLOOKUP adalah...",
+   "options": [
+    "XLOOKUP hanya bisa mencari angka",
+    "XLOOKUP lebih cepat diketik karena argumennya lebih sedikit",
+    "XLOOKUP otomatis membersihkan spasi",
+    "Kolom hasil boleh di kiri kolom pencarian dan defaultnya mencari yang cocok persis"
+   ],
+   "answer": 3,
+   "explain": "VLOOKUP mewajibkan kolom yang dicari di paling kiri dan rawan salah kalau lupa FALSE. XLOOKUP lebih fleksibel dan lebih aman."
+  },
+  {
+   "id": "da-04-02",
+   "q": "Pada `=VLOOKUP(\"KRY-0042\",Karyawan!A:Q,6,FALSE)`, angka 6 artinya...",
+   "options": [
+    "Ambil kolom ke-6 dari kiri tabel A:Q",
+    "Cari di baris ke-6",
+    "Ambil 6 hasil sekaligus",
+    "Ambil kolom F dari sheet mana pun"
+   ],
+   "answer": 0,
+   "explain": "Nomor kolom dihitung dari kolom pertama tabel. Kolom ke-6 dari A adalah F (Departemen)."
+  },
+  {
+   "id": "da-04-03",
+   "q": "Apa yang terjadi kalau argumen `FALSE` di VLOOKUP lupa ditulis?",
+   "options": [
+    "Selalu muncul error #N/A",
+    "VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error",
+    "Excel otomatis menambahkan FALSE",
+    "Hasilnya selalu nol"
+   ],
+   "answer": 1,
+   "explain": "Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan. Ini kesalahan klasik yang berbahaya karena hasilnya terlihat wajar."
+  },
+  {
+   "id": "da-04-04",
+   "q": "Rumus mana yang menghitung usia per 1 Desember 2026 dari tanggal lahir di D2?",
+   "options": [
+    "`=YEAR(D2)-2026`",
+    "`=DATEDIF(DATE(2026,12,1),D2,\"y\")`",
+    "`=DATEDIF(D2,DATE(2026,12,1),\"y\")`",
+    "`=D2-DATE(2026,12,1)`"
+   ],
+   "answer": 2,
+   "explain": "DATEDIF menerima tanggal awal dulu, lalu tanggal akhir, lalu satuan. \"y\" = tahun penuh."
+  },
+  {
+   "id": "da-04-05",
+   "q": "Kenapa laporan resmi sebaiknya memakai tanggal acuan (cut-off) seperti 1 Des 2026 daripada `TODAY()`?",
+   "options": [
+    "Karena TODAY() tidak ada di Excel 365",
+    "Karena TODAY() lebih lambat",
+    "Karena DATEDIF tidak bisa dipakai bersama TODAY()",
+    "Supaya angka di laporan tidak berubah setiap kali file dibuka di hari berbeda"
+   ],
+   "answer": 3,
+   "explain": "TODAY() berubah setiap hari, jadi usia dan masa kerja di laporan ikut berubah. Tanggal cut-off membuat laporan konsisten."
+  },
+  {
+   "id": "da-04-06",
+   "q": "Rumus mana yang mengambil nama depan dari \"Andi Pratama\" di sel B2?",
+   "options": [
+    "`=TEXTBEFORE(B2,\" \")`",
+    "`=TEXTAFTER(B2,\" \")`",
+    "`=RIGHT(B2,4)`",
+    "`=TRIM(B2)`"
+   ],
+   "answer": 0,
+   "explain": "TEXTBEFORE mengambil teks sebelum pemisah pertama (spasi). Cara lama: `=LEFT(B2,FIND(\" \",B2)-1)`."
+  },
+  {
+   "id": "da-04-07",
+   "q": "Muncul error `#SPILL!` pada rumus `=UNIQUE(Karyawan!F2:F301)`. Penyebab paling mungkin adalah...",
+   "options": [
+    "Data departemen terlalu sedikit",
+    "Area tempat hasil \"tumpah\" terhalang sel yang sudah berisi",
+    "UNIQUE hanya bisa dipakai di sheet yang sama",
+    "Ada departemen yang namanya sama"
+   ],
+   "answer": 1,
+   "explain": "Rumus dinamis menuliskan hasil ke banyak sel. Kosongkan sel di bawah/kanan rumus supaya hasilnya bisa tumpah."
+  },
+  {
+   "id": "da-04-08",
+   "q": "Pada `FILTER(data,(F2:F301=\"IT\")*(K2:K301=\"Aktif\"))`, tanda `*` antara dua syarat berarti...",
+   "options": [
+    "ATAU",
+    "Kalikan gaji",
+    "Wildcard",
+    "DAN"
+   ],
+   "answer": 3,
+   "explain": "Di FILTER, `*` berarti kedua syarat harus benar (DAN). Tanda `+` berarti salah satu benar (ATAU)."
+  },
+  {
+   "id": "da-04-09",
+   "q": "Tabel grade: batas bawah 0 = G1, 8 juta = G2, 15 juta = G3, 25 juta = G4. Dengan `XLOOKUP(M2,batas,grade,,-1)`, gaji 9.5 juta masuk grade apa?",
+   "options": [
+    "G1",
+    "G2",
+    "G3",
+    "#N/A"
+   ],
+   "answer": 1,
+   "explain": "Mode -1 mengambil nilai persis atau yang lebih kecil terdekat. Batas terdekat di bawah 9.5 juta adalah 8 juta, yaitu G2."
+  },
+  {
+   "id": "da-04-10",
+   "q": "Kenapa nama karyawan bukan kunci lookup yang baik?",
+   "options": [
+    "Karena nama terlalu panjang untuk Excel",
+    "Karena XLOOKUP tidak bisa mencari teks",
+    "Karena bisa ada dua orang bernama sama dan penulisan nama sering berbeda-beda",
+    "Karena nama selalu huruf kapital"
+   ],
+   "answer": 2,
+   "explain": "Kunci lookup harus unik dan konsisten. ID karyawan memenuhi syarat itu; nama tidak."
+  }
+ ]
+}

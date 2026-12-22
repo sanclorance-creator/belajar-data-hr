@@ -1,0 +1,126 @@
+{
+ "id": "sq-04",
+ "title": "Query bertingkat & studi kasus",
+ "questions": [
+  {
+   "id": "sq-04-01",
+   "q": "Apa yang dikerjakan lebih dulu di `WHERE gaji_pokok > (SELECT AVG(gaji_pokok) FROM karyawan)`?",
+   "options": [
+    "Keduanya bersamaan untuk setiap baris tanpa urutan",
+    "Perbandingan `>`, lalu rata-ratanya dihitung",
+    "Query di dalam kurung, yang menghasilkan satu angka",
+    "Query di luar, lalu hasilnya dirata-ratakan"
+   ],
+   "answer": 2,
+   "explain": "Subquery menghasilkan rata-ratanya dulu, lalu setiap gaji dibandingkan dengan angka itu."
+  },
+  {
+   "id": "sq-04-02",
+   "q": "Manfaat utama `WITH` (CTE) adalah...",
+   "options": [
+    "memecah query panjang jadi langkah bernama yang bisa dicek satu-satu",
+    "mengizinkan query mengubah data di tabel asli",
+    "menyimpan hasil query secara permanen sebagai tabel baru di database",
+    "membuat query selalu berjalan lebih cepat dari biasanya"
+   ],
+   "answer": 0,
+   "explain": "CTE hanya hidup selama query itu berjalan. Keunggulannya ada pada keterbacaan dan kemudahan pengecekan."
+  },
+  {
+   "id": "sq-04-03",
+   "q": "Di SQLite, selisih hari antara dua tanggal dihitung dengan...",
+   "options": [
+    "`strftime('%Y', b) - strftime('%Y', a)`",
+    "`julianday(b) - julianday(a)`",
+    "`DATEDIF(a, b, \"d\")`",
+    "`b - a`"
+   ],
+   "answer": 1,
+   "explain": "`julianday` mengubah tanggal menjadi nomor hari. DATEDIF adalah fungsi Excel, dan `strftime('%Y')` hanya mengambil tahunnya."
+  },
+  {
+   "id": "sq-04-04",
+   "q": "Beda window function dengan `GROUP BY`?",
+   "options": [
+    "Window function mempertahankan semua baris, `GROUP BY` meleburkannya",
+    "Window function meleburkan baris, `GROUP BY` mempertahankan semuanya",
+    "Window function wajib memakai `HAVING`, `GROUP BY` tidak",
+    "Window function hanya untuk tanggal, `GROUP BY` untuk teks"
+   ],
+   "answer": 0,
+   "explain": "Karena barisnya tetap ada, tiap orang bisa ditampilkan bersama angka kelompoknya."
+  },
+  {
+   "id": "sq-04-05",
+   "q": "Apa tugas `PARTITION BY departemen` di dalam `OVER`?",
+   "options": [
+    "Mengurutkan departemen sesuai abjad",
+    "Membagi tabel jadi beberapa file",
+    "Memulai ulang hitungan di setiap departemen",
+    "Membuang departemen yang semua datanya kosong"
+   ],
+   "answer": 2,
+   "explain": "Peringkatnya dimulai lagi dari 1 setiap kali departemennya berganti."
+  },
+  {
+   "id": "sq-04-06",
+   "q": "Kenapa `WHERE peringkat <= 2` ditulis di query luar, bukan di query yang menghitung `RANK()`?",
+   "options": [
+    "Karena peringkat harus disimpan ke tabel lebih dulu",
+    "Karena `RANK()` hanya menghasilkan teks, bukan angka",
+    "Karena `WHERE` tidak boleh dipakai bersama `ORDER BY`",
+    "Karena `WHERE` bekerja sebelum window function dihitung"
+   ],
+   "answer": 3,
+   "explain": "Saat `WHERE` berjalan, kolom peringkat belum ada. Bungkus dengan `WITH`, lalu saring di luar."
+  },
+  {
+   "id": "sq-04-07",
+   "q": "Dua orang seri di gaji tertinggi. Dengan `RANK()`, peringkat mereka dan orang berikutnya adalah...",
+   "options": [
+    "2, 2, 3",
+    "1, 1, 3",
+    "1, 2, 3",
+    "1, 1, 2"
+   ],
+   "answer": 1,
+   "explain": "`RANK()` memberi angka sama untuk yang seri, lalu melompati nomor berikutnya."
+  },
+  {
+   "id": "sq-04-08",
+   "q": "Kenapa turnover dihitung sebagai rasio, bukan jumlah orang yang keluar saja?",
+   "options": [
+    "Karena ukuran departemen dan perusahaan berbeda-beda dan bisa berubah",
+    "Karena SQL tidak bisa menjumlahkan orang secara langsung",
+    "Karena rasio selalu lebih kecil angkanya sehingga lebih mudah dibaca orang",
+    "Karena jumlah orang yang keluar termasuk data rahasia"
+   ],
+   "answer": 0,
+   "explain": "Kehilangan 4 orang dari 50 berbeda artinya dengan kehilangan 4 dari 10."
+  },
+  {
+   "id": "sq-04-09",
+   "q": "Data menunjukkan Sales punya turnover tertinggi dan skor atasan terendah. Kesimpulan yang tepat?",
+   "options": [
+    "Semua supervisor Sales harus segera diganti",
+    "Survei di Sales tidak valid karena skornya paling rendah dari semuanya",
+    "Atasan di Sales terbukti menyebabkan karyawannya resign",
+    "Keduanya terjadi bersamaan dan perlu diselidiki lebih lanjut"
+   ],
+   "answer": 3,
+   "explain": "Data ini belum membuktikan sebab-akibat. Alasan yang paling banyak disebut di exit interview Sales justru karier dan gaji."
+  },
+  {
+   "id": "sq-04-10",
+   "q": "Tabel hasil menunjukkan rata-rata 19 hari untuk sumber Website, dari 1 orang. Sikap yang tepat?",
+   "options": [
+    "Laporkan bersama jumlah orangnya dan jangan menarik kesimpulan besar",
+    "Rekomendasikan Website ke atasan karena terbukti sebagai yang paling cepat",
+    "Hapus baris Website supaya tabelnya rapi",
+    "Ganti angkanya dengan rata-rata semua sumber"
+   ],
+   "answer": 0,
+   "explain": "Satu orang tidak cukup untuk menggambarkan sebuah sumber. Menampilkan n membuat pembaca bisa menilai sendiri."
+  }
+ ]
+}

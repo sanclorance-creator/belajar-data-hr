@@ -1,0 +1,463 @@
+<!--
+judul: DA-06 · PivotTable
+ringkas: Tujuan modul: meringkas ratusan sampai ribuan baris data menjadi tabel jawaban dalam hitungan detik, tanpa menulis rumus.
+-->
+<h1>DA-06 · PivotTable</h1>
+<aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel DA-06</p>
+    <p class="wb-callout__desc">16 contoh rumus siap pakai + 8 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-06-excel-pivottable.xlsx" download aria-label="Unduh lembar kerja DA-06: PivotTable (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
+<p><strong>Tujuan modul:</strong> meringkas ratusan sampai ribuan baris data menjadi tabel jawaban dalam hitungan detik, tanpa menulis rumus.</p>
+<p><strong>Siapkan:</strong> sheet <strong>Karyawan</strong> di <code>latihan-kerja.xlsx</code> (300 baris). Sebaiknya sudah dijadikan Excel Table (Ctrl+T) di DA-02.</p>
+<p><strong>Waktu:</strong> sekitar 2–3 jam.</p>
+<p><strong>Alur modul ini:</strong></p>
+<ol>
+<li>Apa itu PivotTable</li>
+<li>Membuat PivotTable pertama, langkah demi langkah</li>
+<li>Mengatur Values: Count, Sum, Average</li>
+<li>Show Values As: persentase</li>
+<li>Grouping tanggal dan angka</li>
+<li>Slicer dan Timeline</li>
+<li>Refresh</li>
+<li>Turnover rate: Pivot + COUNTIFS</li>
+<li>Kesalahan umum, cek pemahaman, ringkasan</li>
+<li>Latihan</li>
+</ol>
+<h2 id="apa-itu-pivottable">1. Apa itu PivotTable?</h2>
+<p>PivotTable menjawab pertanyaan berbentuk <strong>&quot;[ukuran] per [kelompok]&quot;</strong>:</p>
+<ul>
+<li>Jumlah karyawan aktif <strong>per departemen</strong></li>
+<li>Rata-rata gaji <strong>per level dan per kota</strong></li>
+<li>Jumlah yang keluar <strong>per alasan, per tahun</strong></li>
+</ul>
+<p>Di DA-03 kamu menjawab pertanyaan seperti ini dengan COUNTIFS yang disalin ke bawah. PivotTable melakukan hal yang sama dengan seret-lepas (<em>drag and drop</em>). Kalau kamu pernah memakai <em>Descriptives</em> dengan <em>split by</em> di JASP, idenya mirip.</p>
+<p><strong>Syarat:</strong> data harus rapi (DA-02): satu baris header, tidak ada baris kosong, tidak ada merge cell, satu kolom satu jenis isi. Ini salah satu alasan data cleaning (DA-05) wajib dilakukan dulu.</p>
+<h2 id="membuat-pivottable-pertama-langkah-demi-langkah">2. Membuat PivotTable pertama, langkah demi langkah</h2>
+<p>Pertanyaan: <strong>berapa karyawan aktif di tiap kota?</strong></p>
+{{gambar:da_pivot}}
+<ol>
+<li>Klik satu sel mana saja di dalam data Karyawan (atau tabel <code>tblKaryawan</code>).</li>
+<li><strong>Insert &gt; PivotTable</strong>. Di Excel 365 pilih <strong>From Table/Range</strong>; di Excel 2016 langsung muncul jendela <em>Create PivotTable</em>.</li>
+<li>Pastikan <em>Table/Range</em> berisi seluruh data (misalnya <code>Karyawan!$A$1:$Q$301</code> atau <code>tblKaryawan</code>), pilih <strong>New Worksheet</strong>, klik OK.</li>
+<li>Sheet baru muncul. Di kanan ada panel <strong>PivotTable Fields</strong>: daftar kolom di atas, empat area di bawah.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Fungsinya</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Rows</strong></td>
+<td>Kelompok di sisi kiri (baris)</td>
+<td>Kota</td>
+</tr>
+<tr>
+<td><strong>Columns</strong></td>
+<td>Kelompok di sisi atas (kolom)</td>
+<td>Level</td>
+</tr>
+<tr>
+<td><strong>Values</strong></td>
+<td>Yang dihitung</td>
+<td>Count of ID, Average of Gaji_Pokok</td>
+</tr>
+<tr>
+<td><strong>Filters</strong></td>
+<td>Saringan untuk seluruh tabel</td>
+<td>Status = Aktif</td>
+</tr>
+</tbody></table></div>
+<ol start="5">
+<li>Seret <strong>Kota</strong> ke Rows. Muncul daftar 5 kota.</li>
+<li>Seret <strong>ID</strong> ke Values. Karena ID berupa teks, Excel otomatis memakai <strong>Count of ID</strong>.</li>
+<li>Seret <strong>Status</strong> ke Filters. Di atas tabel (sel B1) muncul filter &quot;(All)&quot;. Klik panahnya, pilih <strong>Aktif</strong>, OK.</li>
+</ol>
+<p>Hasilnya:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Row Labels</th>
+<th class="num">Count of ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bandung</td>
+<td class="num">22</td>
+</tr>
+<tr>
+<td>Jakarta</td>
+<td class="num">84</td>
+</tr>
+<tr>
+<td>Makassar</td>
+<td class="num">17</td>
+</tr>
+<tr>
+<td>Medan</td>
+<td class="num">20</td>
+</tr>
+<tr>
+<td>Surabaya</td>
+<td class="num">36</td>
+</tr>
+<tr>
+<td><strong>Grand Total</strong></td>
+<td class="num"><strong>179</strong></td>
+</tr>
+</tbody></table></div>
+<p>Grand Total 179 sama dengan jumlah karyawan aktif yang kamu hitung dengan <code>COUNTIF</code> di DA-03. <strong>Selalu cocokkan Grand Total dengan angka yang sudah kamu tahu.</strong> Ini cara tercepat mendeteksi filter yang lupa dipasang.</p>
+<p>Sekarang coba ganti Kota dengan Departemen di Rows (seret Kota keluar dari panel, seret Departemen masuk). Hasilnya harus sama persis dengan tabel 3.12 yang kamu buat dengan rumus di DA-03.</p>
+<p><strong>Mengurutkan:</strong> klik kanan salah satu angka &gt; <strong>Sort &gt; Sort Largest to Smallest</strong>. Jakarta naik ke atas.</p>
+<p><strong>Melihat isi angka (drill down):</strong> klik dua kali angka 17 di baris Makassar. Excel membuat sheet baru berisi 17 baris karyawan aktif di Makassar. Berguna untuk mengecek &quot;siapa saja sih orangnya&quot;. Hapus sheet itu setelah selesai.</p>
+<h2 id="mengatur-values-count-sum-average">3. Mengatur Values: Count, Sum, Average</h2>
+<p>Saat kolom teks (seperti ID) diseret ke Values, Excel otomatis memakai <strong>Count</strong>. Kolom angka otomatis memakai <strong>Sum</strong>. Seringnya itu bukan yang kamu mau.</p>
+<p>Klik panah di field Values &gt; <strong>Value Field Settings</strong> &gt; pilih <em>Summarize value field by</em>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pilihan</th>
+<th>Pakai untuk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Count</strong></td>
+<td>Jumlah orang/baris</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td>Total biaya gaji, total jam pelatihan</td>
+</tr>
+<tr>
+<td><strong>Average</strong></td>
+<td>Rata-rata gaji, engagement, rating</td>
+</tr>
+<tr>
+<td><strong>Max / Min</strong></td>
+<td>Gaji tertinggi/terendah per kelompok</td>
+</tr>
+</tbody></table></div>
+<p>Di jendela yang sama ada tombol <strong>Number Format</strong>. Atur di situ (misalnya 2 desimal untuk engagement, pemisah ribuan untuk gaji), supaya formatnya tidak hilang saat Pivot di-refresh.</p>
+<p><strong>Kesalahan klasik: Sum untuk skor.</strong> Seret Rating_Kinerja ke Values (karyawan aktif, Departemen di Rows). Excel memakai Sum:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th class="num">Sum of Rating_Kinerja</th>
+<th class="num">Average of Rating_Kinerja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Operasional</td>
+<td class="num">153</td>
+<td class="num">2.89</td>
+</tr>
+<tr>
+<td>Keuangan</td>
+<td class="num">71</td>
+<td class="num">3.38</td>
+</tr>
+</tbody></table></div>
+<p>Kalau membaca Sum, Operasional terlihat &quot;dua kali lebih baik&quot; dari Keuangan. Padahal angka 153 besar karena Operasional punya karyawan paling banyak. Rata-ratanya justru paling rendah. Untuk skor (rating, engagement, skala Likert), yang bermakna hampir selalu <strong>Average</strong>.</p>
+<p><strong>Tips nama kolom:</strong> klik sel &quot;Sum of Rating_Kinerja&quot; dan ketik nama baru, misalnya &quot;Rata-rata rating &quot;. Excel tidak mengizinkan nama yang persis sama dengan nama kolom asli; tambahkan spasi di akhir kalau perlu.</p>
+<h2 id="show-values-as-persentase">4. Show Values As: persentase</h2>
+<p>Klik kanan angka di Pivot &gt; <strong>Show Values As</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pilihan</th>
+<th>Artinya</th>
+<th>Contoh dari data latihan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>% of Grand Total</strong></td>
+<td>Bagian dari total keseluruhan</td>
+<td>Karyawan aktif di Jakarta: 84 dari 179 = <strong>46.9%</strong></td>
+</tr>
+<tr>
+<td><strong>% of Column Total</strong></td>
+<td>Bagian dari total kolomnya</td>
+<td>Dari 121 orang yang pernah keluar, <strong>77.7%</strong> level Staff</td>
+</tr>
+<tr>
+<td><strong>% of Row Total</strong></td>
+<td>Bagian dari total barisnya</td>
+<td>Di Marketing (aktif), <strong>29.4%</strong> adalah Supervisor</td>
+</tr>
+<tr>
+<td><strong>Difference From</strong></td>
+<td>Selisih dengan item lain</td>
+<td>Berapa selisih keluar tahun ini dibanding tahun lalu?</td>
+</tr>
+</tbody></table></div>
+<p>Perhatikan bedanya: <strong>pembagi</strong>. % of Grand Total membagi dengan total seluruh tabel. % of Column Total membagi dengan total kolomnya sendiri. % of Row Total membagi dengan total barisnya sendiri. Kalau tabelmu hanya punya satu kolom angka, % of Grand Total dan % of Column Total hasilnya sama.</p>
+<p>Tips: seret field yang sama <strong>dua kali</strong> ke Values. Satu tampilkan sebagai Count, satu lagi sebagai % of Column Total. Kamu dapat jumlah dan persentase berdampingan, cara yang jujur karena pembaca bisa melihat &quot;berapa orang&quot; sekaligus &quot;berapa persen&quot;.</p>
+<h2 id="grouping-tanggal-dan-angka">5. Grouping: tanggal dan angka</h2>
+<h3 id="tanggal">Tanggal</h3>
+<p>Seret <strong>Tanggal_Keluar</strong> ke Rows. Excel 365 biasanya otomatis mengelompokkan per tahun/kuartal/bulan. Kalau belum: klik kanan salah satu tanggal &gt; <strong>Group</strong> &gt; pilih <em>Years</em> (dan <em>Months</em> kalau perlu) &gt; OK.</p>
+<p>Hasilnya tabel jumlah karyawan yang keluar per tahun. Kamu akan melihat sesuatu yang menarik di 2026.</p>
+<blockquote>
+<p>Baris berisi <strong>(blank)</strong> muncul untuk karyawan yang belum keluar (Tanggal_Keluar kosong). Filter Status = Keluar untuk menghilangkannya. Kalau Group menolak dengan pesan <em>Cannot group that selection</em>, biasanya ada sel kosong atau teks di kolom tanggal. Salin hanya baris Keluar ke sheet baru, lalu buat Pivot dari situ.</p>
+</blockquote>
+<h3 id="angka-membuat-kelompok-usia-rentang-gaji">Angka (membuat kelompok usia, rentang gaji)</h3>
+<p>Kalau kamu sudah punya kolom Usia (DA-04, usia per 1 Desember 2026), seret ke Rows &gt; klik kanan &gt; <strong>Group</strong> &gt; Starting at 20, Ending at 60, By 5.</p>
+<p>Hasil untuk karyawan aktif:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kelompok usia</th>
+<th class="num">Jumlah aktif</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20–24</td>
+<td class="num">13</td>
+</tr>
+<tr>
+<td>25–29</td>
+<td class="num">47</td>
+</tr>
+<tr>
+<td>30–34</td>
+<td class="num">62</td>
+</tr>
+<tr>
+<td>35–39</td>
+<td class="num">29</td>
+</tr>
+<tr>
+<td>40–44</td>
+<td class="num">21</td>
+</tr>
+<tr>
+<td>45–49</td>
+<td class="num">4</td>
+</tr>
+<tr>
+<td>50–54</td>
+<td class="num">3</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>179</strong></td>
+</tr>
+</tbody></table></div>
+<p>Bacaan cepat: tenaga kerja di perusahaan ini muda. Lebih dari separuhnya (109 dari 179) berusia 25–34. Untuk HR ini bisa berarti fokus pada jalur karier dan pengembangan, karena kelompok ini paling sering pindah kerja demi karier.</p>
+<p>Cara yang sama bisa dipakai untuk gaji (By 2000000).</p>
+<h2 id="slicer-dan-timeline-filter-yang-bisa-diklik">6. Slicer dan Timeline: filter yang bisa diklik</h2>
+<p>Klik di Pivot &gt; <strong>PivotTable Analyze &gt; Insert Slicer</strong> (di Excel 2016: <strong>Analyze &gt; Insert Slicer</strong>) &gt; centang Departemen dan Status &gt; OK. Muncul tombol-tombol filter yang bisa diklik:</p>
+<ul>
+<li>Klik satu tombol untuk memilih satu item.</li>
+<li>Tahan Ctrl untuk memilih beberapa item.</li>
+<li>Klik ikon corong bersilang di pojok slicer untuk menghapus pilihan.</li>
+</ul>
+<p>Jauh lebih ramah untuk orang yang membaca laporanmu daripada filter di sel B1.</p>
+<p>Untuk kolom tanggal, ada <strong>Insert Timeline</strong>: penggeser waktu per tahun/kuartal/bulan.</p>
+<p>Satu slicer bisa mengendalikan beberapa Pivot sekaligus: klik kanan slicer &gt; <strong>Report Connections</strong> &gt; centang Pivot lainnya. Ini dasar dashboard di DA-07.</p>
+<h2 id="refresh-hal-yang-paling-sering-terlupa">7. Refresh: hal yang paling sering terlupa</h2>
+<p>PivotTable <strong>tidak otomatis berubah</strong> saat data sumber berubah. Setelah mengubah data, klik kanan Pivot &gt; <strong>Refresh</strong> (atau <strong>Data &gt; Refresh All</strong>, Ctrl+Alt+F5).</p>
+<p>Coba sendiri (di salinan file):</p>
+<ol>
+<li>Buat Pivot jumlah aktif per kota (bagian 2). Jakarta = 84.</li>
+<li>Di sheet Karyawan, ubah Kota satu karyawan aktif dari Jakarta jadi Bandung.</li>
+<li>Lihat Pivot: Jakarta masih 84.</li>
+<li>Klik kanan Pivot &gt; Refresh. Jakarta jadi 83, Bandung 23.</li>
+<li>Kembalikan datanya (Ctrl+Z di sheet Karyawan) lalu Refresh lagi.</li>
+</ol>
+<p>Kalau datamu berupa Excel Table (Ctrl+T), baris baru otomatis masuk setelah Refresh. Kalau bukan Table dan kamu menambah baris di bawah, baris itu <strong>tidak</strong> ikut, kecuali kamu mengubah sumbernya lewat <em>Change Data Source</em>. Satu lagi alasan untuk selalu memakai Ctrl+T.</p>
+<h2 id="turnover-rate-metrik-hr-yang-butuh-lebih-dari-pivot">8. Turnover rate: metrik HR yang butuh lebih dari Pivot</h2>
+<p>Turnover rate adalah metrik HR yang paling sering diminta. Rumus yang umum dipakai:</p>
+<pre><code>Turnover rate (periode) = Jumlah karyawan keluar dalam periode
+                          ÷ Rata-rata headcount periode itu
+                          × 100%
+
+Rata-rata headcount = (Headcount awal periode + Headcount akhir periode) ÷ 2
+</code></pre>
+<p>Untuk tahun 2026 di data latihan (per 1 Desember 2026):</p>
+<ul>
+<li><strong>Headcount awal</strong> = karyawan yang masuk sebelum 1 Jan 2026 dan belum keluar sebelum 1 Jan 2026.</li>
+<li><strong>Headcount akhir</strong> = karyawan dengan Status Aktif.</li>
+<li><strong>Keluar</strong> = karyawan dengan Tanggal_Keluar di 2026.</li>
+</ul>
+<p>PivotTable bisa menghitung jumlah keluar per departemen dengan mudah, tapi headcount awal butuh syarat tanggal yang lebih rumit. Di sini kombinasi Pivot + COUNTIFS berguna. Contoh untuk satu departemen (departemen ditulis di sel A2):</p>
+<pre><code>Headcount awal:
+=COUNTIFS(Karyawan!$F:$F,$A2,Karyawan!$I:$I,&quot;&lt;&quot;&amp;DATE(2026,1,1),Karyawan!$J:$J,&quot;&quot;)
++COUNTIFS(Karyawan!$F:$F,$A2,Karyawan!$I:$I,&quot;&lt;&quot;&amp;DATE(2026,1,1),Karyawan!$J:$J,&quot;&gt;=&quot;&amp;DATE(2026,1,1))
+
+Headcount akhir:
+=COUNTIFS(Karyawan!$F:$F,$A2,Karyawan!$K:$K,&quot;Aktif&quot;)
+
+Keluar 2026:
+=COUNTIFS(Karyawan!$F:$F,$A2,Karyawan!$J:$J,&quot;&gt;=&quot;&amp;DATE(2026,1,1))
+</code></pre>
+<p>Headcount awal ditulis sebagai dua COUNTIFS yang dijumlahkan: yang <strong>belum pernah keluar</strong> (Tanggal_Keluar kosong) + yang <strong>keluarnya di 2026</strong> (berarti pada 1 Januari masih bekerja). Orang yang keluar sebelum 2026 tidak masuk ke dua kelompok itu, jadi otomatis tidak terhitung.</p>
+<p><strong>Contoh lengkap: turnover per kota.</strong> Rumusnya sama, hanya kolom F (Departemen) diganti kolom H (Kota):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kota</th>
+<th class="num">HC awal</th>
+<th class="num">HC akhir</th>
+<th class="num">Rata-rata HC</th>
+<th class="num">Keluar 2026</th>
+<th class="num">Turnover</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jakarta</td>
+<td class="num">77</td>
+<td class="num">84</td>
+<td class="num">80.5</td>
+<td class="num">10</td>
+<td class="num">12.4%</td>
+</tr>
+<tr>
+<td>Medan</td>
+<td class="num">20</td>
+<td class="num">20</td>
+<td class="num">20.0</td>
+<td class="num">5</td>
+<td class="num">25.0%</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca baris Medan: rata-rata headcount (20 + 20) ÷ 2 = 20. Keluar 5 orang. 5 ÷ 20 = 25.0%. Artinya, sepanjang 2026 sampai 1 Desember, kira-kira satu dari empat karyawan Medan pergi. Jakarta kehilangan lebih banyak orang (10), tapi persentasenya lebih kecil karena basisnya lebih besar.</p>
+<p>Kerjakan kota lain sendiri sebagai pemanasan, lalu lanjut ke 6.D (per departemen).</p>
+<blockquote>
+<p>Definisi turnover berbeda-beda antar perusahaan: ada yang memakai headcount rata-rata bulanan, ada yang hanya menghitung resign sukarela (<em>voluntary</em>). Yang penting: <strong>tulis definisimu di laporan</strong> dan konsisten dari waktu ke waktu.</p>
+</blockquote>
+<h2 id="kesalahan-umum">9. Kesalahan umum</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Solusi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Angka tidak berubah setelah data diedit</td>
+<td>Belum Refresh</td>
+<td>Data &gt; Refresh All</td>
+</tr>
+<tr>
+<td>Ada &quot;Sales&quot; dan &quot;sales&quot; sebagai baris terpisah</td>
+<td>Data belum dibersihkan</td>
+<td>Kembali ke DA-05</td>
+</tr>
+<tr>
+<td>Muncul baris &quot;(blank)&quot;</td>
+<td>Ada sel kosong di kolom itu</td>
+<td>Filter, atau isi datanya</td>
+</tr>
+<tr>
+<td>Rata-rata terlihat aneh</td>
+<td>Pakai Sum, bukan Average</td>
+<td>Value Field Settings</td>
+</tr>
+<tr>
+<td>Grand Total tidak sama dengan angka yang kamu tahu</td>
+<td>Filter lupa dipasang, atau sumber data tidak mencakup semua baris</td>
+<td>Cek filter di B1 dan <em>Change Data Source</em></td>
+</tr>
+<tr>
+<td>Format angka hilang setelah Refresh</td>
+<td>Format diatur lewat Home, bukan Number Format di Value Field Settings</td>
+<td>Atur ulang lewat Value Field Settings</td>
+</tr>
+<tr>
+<td>Group tanggal menolak (<em>Cannot group that selection</em>)</td>
+<td>Ada sel kosong atau teks di kolom tanggal</td>
+<td>Filter dulu, atau buat Pivot dari baris yang tanggalnya terisi</td>
+</tr>
+<tr>
+<td>Rumus yang merujuk ke Pivot berubah jadi GETPIVOTDATA</td>
+<td>Fitur bawaan Excel saat mengklik sel Pivot</td>
+<td>Ketik alamat sel manual, atau matikan di PivotTable Analyze &gt; Options &gt; Generate GetPivotData</td>
+</tr>
+</tbody></table></div>
+<h2 id="cek-pemahaman">10. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Atasan minta "rating rata-rata tiap departemen". Pivot-mu menampilkan Operasional 153. Apa yang salah?</strong></summary>
+
+<p>Values masih memakai Sum. 153 adalah total rating semua karyawan aktif Operasional. Ganti ke Average lewat Value Field Settings; hasilnya 2.89.</p>
+</details>
+
+<details>
+<summary><strong>2. Kapan % of Grand Total dan % of Column Total hasilnya berbeda?</strong></summary>
+
+<p>Saat Pivot punya lebih dari satu kolom angka (misalnya Level di Columns). % of Grand Total membagi dengan total seluruh tabel; % of Column Total membagi dengan total kolomnya masing-masing. Kalau hanya ada satu kolom, keduanya sama.</p>
+</details>
+
+<details>
+<summary><strong>3. Kenapa headcount awal tidak cukup dengan COUNTIF Tanggal_Masuk &lt; 1 Jan 2026?</strong></summary>
+
+<p>Karena angka itu ikut menghitung orang yang sudah keluar sebelum 2026, misalnya yang keluar di 2023. Pada 1 Januari 2026 mereka sudah tidak bekerja. Makanya dibatasi: yang belum pernah keluar ditambah yang keluarnya di 2026.</p>
+</details>
+
+<details>
+<summary><strong>4. Turnover Manager 2026 = 31.6%, Staff 14.7%. Apakah Manager punya masalah retensi dua kali lipat?</strong></summary>
+
+<p>Belum tentu. Rata-rata headcount Manager hanya (9 + 10) ÷ 2 = 9.5 orang, dan yang keluar 3 orang. Satu orang saja sudah menggeser turnover lebih dari 10 poin persen. Laporkan persentase bersama jumlah orangnya (&quot;3 dari sekitar 10 manajer&quot;), dan lihat tren beberapa tahun sebelum menyimpulkan.</p>
+</details>
+
+<h2 id="ringkasan">11. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Caranya di Pivot</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jumlah orang per kelompok</td>
+<td>Kelompok ke Rows, ID ke Values (Count)</td>
+</tr>
+<tr>
+<td>Rata-rata skor atau gaji</td>
+<td>Value Field Settings &gt; Average</td>
+</tr>
+<tr>
+<td>Persentase</td>
+<td>Show Values As &gt; % of Grand/Column/Row Total</td>
+</tr>
+<tr>
+<td>Per tahun atau per kelompok usia</td>
+<td>Klik kanan &gt; Group</td>
+</tr>
+<tr>
+<td>Filter yang mudah diklik</td>
+<td>Insert Slicer / Timeline</td>
+</tr>
+<tr>
+<td>Data sumber berubah</td>
+<td>Refresh (Ctrl+Alt+F5)</td>
+</tr>
+<tr>
+<td>Metrik dengan syarat tanggal (turnover)</td>
+<td>Pivot untuk eksplorasi, COUNTIFS untuk angka akhir</td>
+</tr>
+</tbody></table></div>
+<p>Kebiasaan analis: <strong>cocokkan Grand Total, pilih Average untuk skor, tampilkan jumlah di samping persen.</strong></p>
+<h2 id="latihan-da-06">12. Latihan DA-06</h2>
+<p>Buat setiap Pivot di sheet baru. Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-06.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel DA-06</strong> (kotak di atas halaman ini): tabel 6.A–6.D dan turnover 6.1 langsung dinilai ✓/✗, plus checklist untuk Pivot, Group, Slicer, dan grafik.</p>
+</blockquote>
+<p><strong>6.A</strong> Headcount aktif per departemen, ditambah rata-rata Skor_Engagement dan rata-rata Gaji_Pokok. (Filter: Status = Aktif)</p>
+<p><strong>6.B</strong> Alasan keluar: jumlah dan persentase dari total yang keluar. Lalu tambahkan Timeline/filter tahun untuk melihat 2026 saja.</p>
+<p><strong>6.C</strong> Bandingkan Aktif vs Keluar: jumlah, rata-rata engagement, rata-rata rating kinerja. Apa yang kamu perhatikan?</p>
+<p><strong>6.D</strong> Turnover 2026 per departemen dengan rumus di bagian 8. Departemen mana yang paling tinggi?</p>
+<p><strong>6.1</strong> Turnover rate 2026 seluruh perusahaan.</p>
+<p><strong>6.E (tanpa kunci angka)</strong> Jumlah karyawan yang keluar per <strong>tahun</strong> (group Tanggal_Keluar per tahun). Tahun berapa paling banyak? Apakah 2026 terlihat tidak biasa?</p>
+<p><strong>6.F (tanpa kunci angka)</strong> Rows: Departemen, Columns: Level, Values: Average of Gaji_Pokok, hanya karyawan aktif. Lalu tambahkan slicer Kota. Apakah gaji manajer di Jakarta jauh berbeda dengan kota lain?</p>
+<p><strong>6.G (berpikir)</strong> Di 6.D, turnover HR 5.3% dan IT 4.9%. Lihat kolom &quot;Keluar 2026&quot;: berapa orang sebenarnya? Apa bahayanya membandingkan <strong>persentase</strong> dari kelompok yang sangat kecil? Bagaimana cara melaporkannya dengan jujur?</p>
+<p>Lanjut ke <strong><a href="da-07-excel-visualisasi-dashboard.html">DA-07 · Visualisasi dan Dashboard</a></strong>.</p>

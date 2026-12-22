@@ -1,0 +1,540 @@
+<!--
+judul: HR-02 · Rekrutmen dan Seleksi
+ringkas: Tujuan modul: memahami alur rekrutmen dari awal sampai karyawan masuk, metode seleksi mana yang benar-benar memprediksi kinerja, cara melakukan wawancara terstruktur, dan metrik rekrutmen yang bisa kamu hitung dari data.
+-->
+<h1>HR-02 · Rekrutmen dan Seleksi</h1>
+<aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel HR-02</p>
+    <p class="wb-callout__desc">15 contoh rumus siap pakai + 12 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-hr-02-rekrutmen-dan-seleksi.xlsx" download aria-label="Unduh lembar kerja HR-02: Rekrutmen dan seleksi (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
+<p><strong>Tujuan modul:</strong> memahami alur rekrutmen dari awal sampai karyawan masuk, metode seleksi mana yang benar-benar memprediksi kinerja, cara melakukan wawancara terstruktur, dan metrik rekrutmen yang bisa kamu hitung dari data.</p>
+<h2 id="alur-rekrutmen">1. Alur rekrutmen</h2>
+<figure class="diagram" aria-label="Alur rekrutmen tujuh langkah dari kebutuhan sampai onboarding">
+<ol class="flow flow--long flow--numbered">
+<li><div class="dg-node"><b>Kebutuhan</b><span>MPP / FPK</span></div></li>
+<li><div class="dg-node"><b>Analisis jabatan</b><span>JD, JS</span></div></li>
+<li><div class="dg-node"><b>Mencari kandidat</b><span>sourcing</span></div></li>
+<li><div class="dg-node"><b>Menyaring</b><span>screening</span></div></li>
+<li><div class="dg-node"><b>Asesmen &amp; wawancara</b></div></li>
+<li><div class="dg-node"><b>Keputusan &amp; offering</b></div></li>
+<li><div class="dg-node dg-node--accent"><b>Masuk</b><span>onboarding</span></div></li>
+</ol>
+<figcaption>Alur rekrutmen. Tiap panah adalah titik ukur: berapa kandidat yang lolos ke langkah berikutnya dan berapa hari yang dibutuhkan.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Isi</th>
+<th>Siapa yang terlibat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Kebutuhan</strong></td>
+<td>User mengajukan FPK: posisi apa, berapa orang, kapan, kenapa (pengganti atau tambahan)</td>
+<td>User, HRBP, keuangan (anggaran)</td>
+</tr>
+<tr>
+<td><strong>2. Analisis jabatan</strong></td>
+<td>Menyusun <em>job description</em> (tugas) dan <em>job specification</em> (kualifikasi &amp; kompetensi)</td>
+<td>Recruiter + user</td>
+</tr>
+<tr>
+<td><strong>3. Sourcing</strong></td>
+<td>Pasang lowongan, cari di LinkedIn, kampus, referral, headhunter</td>
+<td>Recruiter</td>
+</tr>
+<tr>
+<td><strong>4. Screening</strong></td>
+<td>Saring CV sesuai syarat minimum, kadang telepon singkat</td>
+<td>Recruiter, kadang ATS (sistem otomatis)</td>
+</tr>
+<tr>
+<td><strong>5. Asesmen</strong></td>
+<td>Psikotes, tes kemampuan teknis, <em>assessment center</em>, wawancara HR, wawancara user</td>
+<td>Recruiter, psikolog, user</td>
+</tr>
+<tr>
+<td><strong>6. Keputusan &amp; offering</strong></td>
+<td>Memilih kandidat, cek referensi, menawarkan gaji, negosiasi, MCU</td>
+<td>Recruiter, user, C&amp;B</td>
+</tr>
+<tr>
+<td><strong>7. Masuk kerja</strong></td>
+<td>Kontrak ditandatangani, onboarding dimulai (HR-03)</td>
+<td>HR, user</td>
+</tr>
+</tbody></table></div>
+<p>Sheet <strong>Rekrutmen</strong> di file latihan mengikuti alur ini: Screening CV → Psikotes → Interview HR → Interview User → Offering.</p>
+<h2 id="analisis-jabatan-fondasi-yang-sering-dilewati">2. Analisis jabatan: fondasi yang sering dilewati</h2>
+<p>Seleksi yang baik dimulai dari pertanyaan: <strong>&quot;Orang seperti apa yang berhasil di posisi ini, dan bagaimana kita tahu?&quot;</strong></p>
+<ul>
+<li><strong>Job description (JD):</strong> apa yang dikerjakan. Contoh untuk Recruiter: &quot;Mengelola 10–15 lowongan aktif, melakukan screening dan wawancara, berkoordinasi dengan user.&quot;</li>
+<li><strong>Job specification (JS):</strong> syarat orangnya. Pendidikan, pengalaman, dan <strong>kompetensi</strong>.</li>
+<li><strong>Kompetensi:</strong> kombinasi pengetahuan, keterampilan, dan perilaku yang bisa diamati. Contoh: <em>Komunikasi</em>, <em>Orientasi pada pelanggan</em>, <em>Analisis masalah</em>. Setiap kompetensi sebaiknya punya <strong>indikator perilaku</strong>, misalnya untuk <em>Analisis masalah</em>: &quot;Mengumpulkan data sebelum menyimpulkan&quot;, &quot;Mengidentifikasi akar masalah, bukan hanya gejala&quot;.</li>
+</ul>
+<p>Kompetensi inilah yang nanti diukur di tahap asesmen. Kalau kompetensinya tidak jelas, wawancara jadi obrolan bebas yang hasilnya tergantung selera pewawancara.</p>
+<h2 id="metode-seleksi-mana-yang-benar-benar-memprediksi-kinerja">3. Metode seleksi: mana yang benar-benar memprediksi kinerja?</h2>
+<p>Ini area di mana psikologi industri-organisasi punya penelitian puluhan tahun. Pertanyaannya adalah <strong>validitas prediktif</strong>: seberapa kuat skor seleksi berkorelasi dengan kinerja kerja nanti?</p>
+<p>Meta-analisis besar oleh <strong>Sackett dan rekan (2022)</strong> menghitung ulang temuan klasik dan menyimpulkan kira-kira seperti ini:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Perkiraan validitas (r)</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Wawancara terstruktur</strong></td>
+<td>sekitar .42</td>
+<td>Salah satu yang paling kuat</td>
+</tr>
+<tr>
+<td>Tes pengetahuan kerja</td>
+<td>sekitar .40</td>
+<td>Untuk posisi yang butuh keahlian spesifik</td>
+</tr>
+<tr>
+<td>Biodata yang disusun secara empiris</td>
+<td>sekitar .38</td>
+<td></td>
+</tr>
+<tr>
+<td>Tes sampel kerja (<em>work sample</em>)</td>
+<td>sekitar .33</td>
+<td>Contoh: kandidat analis diminta menganalisis data</td>
+</tr>
+<tr>
+<td>Tes kemampuan kognitif</td>
+<td>sekitar .31</td>
+<td>Sebelumnya dianggap paling kuat; nilainya direvisi turun</td>
+</tr>
+<tr>
+<td><em>Assessment center</em></td>
+<td>sekitar .29</td>
+<td>Mahal, tapi juga berguna untuk pengembangan</td>
+</tr>
+<tr>
+<td>Kepribadian: <em>conscientiousness</em></td>
+<td>sekitar .19</td>
+<td>Paling konsisten di antara Big Five</td>
+</tr>
+<tr>
+<td><strong>Wawancara tidak terstruktur</strong></td>
+<td>sekitar .19</td>
+<td>Ngobrol bebas, kurang dari separuh kekuatan versi terstruktur</td>
+</tr>
+</tbody></table></div>
+<p>Pelajaran praktisnya:</p>
+<ol>
+<li><strong>Struktur adalah segalanya.</strong> Wawancara yang sama, kalau dibuat terstruktur, kekuatannya naik lebih dari dua kali lipat.</li>
+<li><strong>Kombinasi beberapa metode</strong> lebih baik daripada satu.</li>
+<li>Kesan &quot;aku punya feeling soal kandidat ini&quot; adalah salah satu prediktor yang <strong>paling lemah</strong>.</li>
+</ol>
+<h2 id="psikotes-di-indonesia">4. Psikotes di Indonesia</h2>
+<p>Psikotes sangat umum di proses rekrutmen Indonesia. Beberapa jenis yang sering dipakai:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kelompok</th>
+<th>Contoh alat</th>
+<th>Yang diukur</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kemampuan umum / inteligensi</td>
+<td>IST, CFIT, TIKI</td>
+<td>Penalaran verbal, numerik, spasial, logika</td>
+</tr>
+<tr>
+<td>Sikap kerja</td>
+<td>Kraepelin / Pauli</td>
+<td>Kecepatan, ketelitian, ketahanan kerja</td>
+</tr>
+<tr>
+<td>Kepribadian (inventori)</td>
+<td>EPPS, PAPI Kostick, DISC</td>
+<td>Kebutuhan, gaya kerja, preferensi perilaku</td>
+</tr>
+<tr>
+<td>Grafis / proyektif</td>
+<td>DAP, BAUM, HTP, Wartegg</td>
+<td>Gambaran kepribadian menurut interpretasi psikolog</td>
+</tr>
+</tbody></table></div>
+<p>Beberapa catatan kritis yang sebaiknya kamu pegang sebagai lulusan psikologi:</p>
+<ul>
+<li><strong>Kewenangan:</strong> interpretasi dan kesimpulan psikotes adalah kewenangan <strong>psikolog</strong> (lihat HR-01).</li>
+<li><strong>Bukti validitas berbeda-beda.</strong> Tes kemampuan kognitif punya bukti validitas prediktif yang kuat. Tes grafis/proyektif jauh lebih lemah bukti validitasnya untuk memprediksi kinerja kerja, walau masih sering dipakai.</li>
+<li><strong>Tipologi seperti MBTI</strong> populer untuk pengembangan tim, tapi tidak dirancang dan tidak direkomendasikan sebagai alat seleksi.</li>
+<li><strong>Norma:</strong> hasil tes dibandingkan dengan kelompok pembanding (norma). Norma yang tidak sesuai (misalnya norma lama atau dari negara lain) bisa membuat hasil bias.</li>
+</ul>
+<h2 id="assessment-center">5. Assessment center</h2>
+<p>Bukan tempat, tapi <strong>metode</strong>: beberapa asesor menilai beberapa kandidat lewat beberapa simulasi yang meniru pekerjaan nyata. Biasanya untuk posisi supervisor ke atas atau <em>management trainee</em>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Simulasi</th>
+<th>Contoh</th>
+<th>Kompetensi yang terlihat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>In-tray / in-basket</strong></td>
+<td>Menangani 15 email dan memo dalam 60 menit</td>
+<td>Prioritas, perencanaan, pengambilan keputusan</td>
+</tr>
+<tr>
+<td><strong>LGD</strong> (<em>Leaderless Group Discussion</em>)</td>
+<td>Diskusi kelompok tanpa ketua untuk memecahkan kasus</td>
+<td>Komunikasi, kerja sama, pengaruh</td>
+</tr>
+<tr>
+<td><strong>Role play</strong></td>
+<td>Berperan sebagai atasan yang harus menegur bawahan</td>
+<td>Kepemimpinan, empati, ketegasan</td>
+</tr>
+<tr>
+<td><strong>Presentasi / analisis kasus</strong></td>
+<td>Menganalisis data penjualan dan mempresentasikan rekomendasi</td>
+<td>Analisis, komunikasi</td>
+</tr>
+</tbody></table></div>
+<p>Kekuatannya: penilaian didasarkan pada <strong>perilaku yang diamati</strong>, oleh beberapa asesor, dengan rubrik yang sama.</p>
+<h2 id="wawancara-terstruktur-cara-melakukannya">6. Wawancara terstruktur: cara melakukannya</h2>
+<p>Wawancara terstruktur berarti: <strong>pertanyaan sama untuk semua kandidat, berdasarkan kompetensi, dinilai dengan rubrik yang sama.</strong></p>
+<h3 id="pertanyaan-perilaku-dan-metode-star">Pertanyaan perilaku dan metode STAR</h3>
+<p>Prinsip dasarnya: <strong>perilaku masa lalu adalah prediktor terbaik perilaku masa depan.</strong> Jadi tanyakan apa yang pernah <em>dilakukan</em>, bukan apa yang <em>akan</em> dilakukan.</p>
+<ul>
+<li>&quot;Kamu orangnya bisa kerja di bawah tekanan?&quot; (semua orang akan menjawab &quot;bisa&quot;)</li>
+<li>&quot;Ceritakan saat kamu harus menyelesaikan beberapa tugas penting dengan tenggat yang sama. Apa yang kamu lakukan?&quot;</li>
+</ul>
+<p>Jawaban yang baik mengikuti pola <strong>STAR</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Huruf</th>
+<th>Arti</th>
+<th>Pertanyaan lanjutan (<em>probing</em>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>S</strong>ituation</td>
+<td>Situasinya apa?</td>
+<td>&quot;Itu di mana, kapan?&quot;</td>
+</tr>
+<tr>
+<td><strong>T</strong>ask</td>
+<td>Tugas/tantanganmu apa?</td>
+<td>&quot;Apa tanggung jawabmu persisnya?&quot;</td>
+</tr>
+<tr>
+<td><strong>A</strong>ction</td>
+<td>Apa yang <strong>kamu</strong> lakukan?</td>
+<td>&quot;Kamu sendiri melakukan apa? Kenapa memilih cara itu?&quot;</td>
+</tr>
+<tr>
+<td><strong>R</strong>esult</td>
+<td>Hasilnya apa?</td>
+<td>&quot;Bagaimana hasilnya? Apa yang kamu pelajari?&quot;</td>
+</tr>
+</tbody></table></div>
+<p>Waspadai jawaban yang memakai &quot;kami&quot; terus-menerus. Tanyakan, &quot;Kalau kamu sendiri, perannya apa?&quot;</p>
+<blockquote>
+<p>STAR juga berguna untukmu sebagai <strong>kandidat</strong>. Siapkan 5–6 cerita STAR dari pengalaman kuliah, organisasi, atau magang.</p>
+</blockquote>
+<h3 id="rubrik-penilaian-bars-sederhana">Rubrik penilaian (BARS sederhana)</h3>
+<p>Contoh untuk kompetensi <strong>Analisis Masalah</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="num">Skor</th>
+<th>Indikator perilaku</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num">1</td>
+<td>Langsung menyimpulkan tanpa data; tidak bisa menjelaskan alasan</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td>Mengumpulkan sedikit informasi; solusi menyentuh gejala saja</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td>Mengumpulkan data yang relevan, menemukan penyebab utama, solusinya masuk akal</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td>Seperti 3, ditambah mempertimbangkan beberapa alternatif dan risikonya</td>
+</tr>
+<tr>
+<td class="num">5</td>
+<td>Seperti 4, ditambah memverifikasi hasil dan mencegah masalah berulang</td>
+</tr>
+</tbody></table></div>
+<p>Rubrik seperti ini disebut <strong>BARS</strong> (<em>Behaviorally Anchored Rating Scale</em>): setiap angka &quot;dijangkar&quot; dengan contoh perilaku, sehingga skor 3 dari pewawancara A berarti hal yang sama dengan skor 3 dari pewawancara B. Ini prinsip reliabilitas antar-penilai (<em>inter-rater reliability</em>) yang kamu pelajari di psikometri.</p>
+<h3 id="bias-pewawancara">Bias pewawancara</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bias</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Kesan pertama</strong></td>
+<td>Kandidat telat 5 menit, sisa wawancara dinilai negatif</td>
+</tr>
+<tr>
+<td><strong>Halo / horn</strong></td>
+<td>Kandidat lulusan kampus ternama, semua jawabannya dianggap bagus</td>
+</tr>
+<tr>
+<td><strong>Similar-to-me</strong></td>
+<td>Pewawancara lebih suka kandidat yang hobinya sama</td>
+</tr>
+<tr>
+<td><strong>Kontras</strong></td>
+<td>Kandidat biasa terlihat hebat karena kandidat sebelumnya sangat buruk</td>
+</tr>
+<tr>
+<td><strong>Konfirmasi</strong></td>
+<td>Sudah suka dari CV, lalu hanya mencari bukti yang mendukung</td>
+</tr>
+</tbody></table></div>
+<p>Cara menguranginya: pertanyaan dan rubrik yang sama, mencatat jawaban selama wawancara, menilai setiap kompetensi segera setelah wawancara, dan lebih dari satu penilai.</p>
+<h2 id="keadilan-dan-pengalaman-kandidat">7. Keadilan dan pengalaman kandidat</h2>
+<ul>
+<li><strong>Kesetaraan kesempatan:</strong> UU Ketenagakerjaan menyatakan setiap tenaga kerja berhak memperoleh kesempatan yang sama tanpa diskriminasi. Hindari syarat yang tidak berhubungan dengan pekerjaan. Batasan usia dan &quot;berpenampilan menarik&quot; di lowongan semakin banyak dikritik dan sudah mulai diatur. Cek ketentuan terbaru.</li>
+<li><strong>Pengalaman kandidat</strong> (<em>candidate experience</em>): beri kabar di setiap tahap, termasuk kalau tidak lolos. Kandidat yang kecewa bisa jadi calon pelanggan yang kecewa, dan cerita buruk cepat menyebar di media sosial.</li>
+<li><strong>Data kandidat adalah data pribadi.</strong> Simpan dengan aman, jangan dibagikan sembarangan, hapus sesuai kebijakan retensi.</li>
+</ul>
+<h2 id="metrik-rekrutmen">8. Metrik rekrutmen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>Rumus</th>
+<th>Pertanyaan yang dijawab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Time to fill</strong></td>
+<td>Tanggal offer diterima − tanggal FPK disetujui</td>
+<td>Berapa lama posisi kosong?</td>
+</tr>
+<tr>
+<td><strong>Time to hire</strong></td>
+<td>Tanggal offer diterima − tanggal kandidat melamar</td>
+<td>Seberapa cepat kita memproses kandidat?</td>
+</tr>
+<tr>
+<td><strong>Cost per hire</strong></td>
+<td>Total biaya rekrutmen ÷ jumlah yang direkrut</td>
+<td>Seberapa mahal satu karyawan baru?</td>
+</tr>
+<tr>
+<td><strong>Offer acceptance rate</strong></td>
+<td>Offer diterima ÷ offer yang diberikan</td>
+<td>Apakah tawaran kita menarik?</td>
+</tr>
+<tr>
+<td><strong>Conversion rate per tahap</strong></td>
+<td>Kandidat lolos ke tahap berikut ÷ kandidat di tahap itu</td>
+<td>Di tahap mana paling banyak yang gugur?</td>
+</tr>
+<tr>
+<td><strong>Source of hire</strong></td>
+<td>Diterima per sumber ÷ total diterima</td>
+<td>Sumber mana yang paling menghasilkan?</td>
+</tr>
+<tr>
+<td><strong>Quality of hire</strong></td>
+<td>Misalnya % karyawan baru yang lolos probation dengan rating ≥ 3, atau bertahan &gt; 1 tahun</td>
+<td>Apakah yang kita rekrut benar-benar bagus?</td>
+</tr>
+</tbody></table></div>
+<p><em>Quality of hire</em> adalah metrik paling penting sekaligus paling sulit, karena butuh data yang menyambungkan rekrutmen dengan kinerja dan retensi beberapa bulan kemudian. Di sinilah analis dibutuhkan.</p>
+<h2 id="contoh-lengkap-metrik-rekrutmen-untuk-satu-posisi">9. Contoh lengkap: metrik rekrutmen untuk satu posisi</h2>
+<p>Latihan nanti meminta angka untuk <strong>seluruh</strong> pelamar. Di sini kita kerjakan langkah yang sama untuk satu posisi saja, <strong>Sales Executive</strong>, supaya kamu melihat caranya tanpa melihat jawabannya.</p>
+<p>Kolom sheet Rekrutmen yang dipakai: B Posisi, D Sumber, E Tgl_Melamar, F Tahap_Terakhir, I Tgl_Offer, J Status_Akhir.</p>
+<h3 id="langkah-1-dua-kolom-bantu">Langkah 1: dua kolom bantu</h3>
+<p>Di sheet Rekrutmen, tambahkan dua kolom di kanan data (misalnya L dan M):</p>
+<pre><code>L2  Nomor tahap:   =MATCH(F2,{&quot;Screening CV&quot;,&quot;Psikotes&quot;,&quot;Interview HR&quot;,&quot;Interview User&quot;,&quot;Offering&quot;},0)
+M2  Hari ke offer: =IF(I2=&quot;&quot;,&quot;&quot;,I2-E2)
+</code></pre>
+<p>Salin ke bawah sampai baris 241. Kolom L mengubah nama tahap jadi angka 1–5, sehingga &quot;mencapai tahap 3&quot; cukup ditulis <code>&gt;=3</code>. Kolom M kosong untuk kandidat yang tidak pernah mendapat offer.</p>
+<h3 id="langkah-2-funnel">Langkah 2: funnel</h3>
+<pre><code>Mencapai tahap n:  =COUNTIFS(Rekrutmen!$B$2:$B$241,&quot;Sales Executive&quot;,Rekrutmen!$L$2:$L$241,&quot;&gt;=&quot;&amp;n)
+Diterima:          =COUNTIFS(Rekrutmen!$B$2:$B$241,&quot;Sales Executive&quot;,Rekrutmen!$J$2:$J$241,&quot;Diterima&quot;)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th class="num">Mencapai</th>
+<th class="num">Dari tahap sebelumnya</th>
+<th class="num">Dari semua pelamar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Screening CV (melamar)</td>
+<td class="num">72</td>
+<td class="num"></td>
+<td class="num">100%</td>
+</tr>
+<tr>
+<td>Psikotes</td>
+<td class="num">50</td>
+<td class="num">69.4%</td>
+<td class="num">69.4%</td>
+</tr>
+<tr>
+<td>Interview HR</td>
+<td class="num">31</td>
+<td class="num">62.0%</td>
+<td class="num">43.1%</td>
+</tr>
+<tr>
+<td>Interview User</td>
+<td class="num">16</td>
+<td class="num">51.6%</td>
+<td class="num">22.2%</td>
+</tr>
+<tr>
+<td>Offering</td>
+<td class="num">7</td>
+<td class="num">43.8%</td>
+<td class="num">9.7%</td>
+</tr>
+<tr>
+<td>Diterima</td>
+<td class="num">6</td>
+<td class="num">85.7%</td>
+<td class="num">8.3%</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: penyusutan terbesar dalam persen terjadi di Interview User (hanya 43.8% yang lolos ke offering). Pertanyaan lanjutan untuk recruiter: apakah kandidat yang dikirim ke user memang belum cocok, atau kriteria user berbeda dari kriteria HR?</p>
+<h3 id="langkah-3-offer-acceptance-rate-dan-time-to-hire">Langkah 3: offer acceptance rate dan time to hire</h3>
+<pre><code>Offer diberikan:  =COUNTIFS(B,&quot;Sales Executive&quot;,J,&quot;Diterima&quot;)+COUNTIFS(B,&quot;Sales Executive&quot;,J,&quot;Offer ditolak&quot;)   → 7
+Acceptance rate:  =6/7                                                                                          → 85.7%
+Time to hire:     =AVERAGEIFS(Rekrutmen!$M$2:$M$241,Rekrutmen!$B$2:$B$241,&quot;Sales Executive&quot;,Rekrutmen!$J$2:$J$241,&quot;Diterima&quot;)  → 26.0 hari
+</code></pre>
+<p>(Di rumus offer, B dan J disingkat; tulis lengkap dengan <code>Rekrutmen!$B$2:$B$241</code> dan seterusnya.)</p>
+<p>Bandingkan dengan <strong>Staff Operasional</strong>: 7 offer, hanya 4 yang menerima (57.1%). Tiga kandidat menolak tawaran. Ini sinyal untuk memeriksa paket gaji atau proses negosiasi posisi itu, bukan proses seleksinya.</p>
+<blockquote>
+<p>Hati-hati dengan posisi kecil. Data Analyst punya acceptance rate 100%, tapi itu dari <strong>1 offer</strong>. Selalu tulis n-nya.</p>
+</blockquote>
+<h2 id="kesalahan-umum">10. Kesalahan umum</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Funnel tidak menurun (tahap berikut lebih besar)</td>
+<td>Menghitung &quot;berhenti di tahap&quot; bukan &quot;mencapai tahap&quot;</td>
+<td>Pakai nomor tahap dan <code>&quot;&gt;=&quot;&amp;n</code></td>
+</tr>
+<tr>
+<td>Time to hire negatif atau sangat besar</td>
+<td>Tanggal tertukar, atau sel kosong dianggap 0</td>
+<td><code>=IF(I2=&quot;&quot;,&quot;&quot;,I2-E2)</code></td>
+</tr>
+<tr>
+<td>Acceptance rate di atas 100%</td>
+<td>Pembagi hanya &quot;Offer ditolak&quot;</td>
+<td>Pembagi = Diterima + Offer ditolak</td>
+</tr>
+<tr>
+<td>COUNTIF &quot;Offer ditolak&quot; hasilnya 0</td>
+<td>Tulisan beda (huruf besar, spasi)</td>
+<td>Salin teks persis dari data, atau cek dengan filter</td>
+</tr>
+<tr>
+<td>Satu sumber terlihat terbaik padahal pelamarnya sedikit</td>
+<td>Persentase dari n kecil</td>
+<td>Tampilkan jumlah pelamar dan diterima di samping persen</td>
+</tr>
+</tbody></table></div>
+<h2 id="cek-pemahaman">11. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Kenapa kandidat yang berhenti di Interview User dihitung juga di tahap Psikotes dan Interview HR?</strong></summary>
+
+<p>Karena untuk sampai ke Interview User, ia pasti sudah melewati Psikotes dan Interview HR. Funnel menghitung berapa orang yang <strong>mencapai</strong> setiap tahap, bukan di mana mereka berhenti.</p>
+</details>
+
+<details>
+<summary><strong>2. Pewawancara A memberi skor 4 untuk "Analisis masalah", pewawancara B memberi 2 untuk kandidat yang sama. Apa yang perlu diperbaiki?</strong></summary>
+
+<p>Rubriknya. Dengan BARS, setiap skor punya contoh perilaku yang jelas, sehingga dua pewawancara yang mendengar jawaban yang sama akan memberi skor yang dekat. Selisih besar menandakan rubrik terlalu umum atau pewawancara belum dikalibrasi bersama.</p>
+</details>
+
+<details>
+<summary><strong>3. Kandidat menjawab, "Saya orangnya teliti dan bisa kerja di bawah tekanan." Apa pertanyaan lanjutan yang tepat?</strong></summary>
+
+<p>Minta contoh perilaku nyata: &quot;Ceritakan satu kejadian saat ketelitianmu mencegah kesalahan. Situasinya apa, apa yang kamu lakukan, dan hasilnya apa?&quot; (pola STAR).</p>
+</details>
+
+<details>
+<summary><strong>4. Staff Operasional: 3 dari 7 kandidat menolak offer. Data apa yang perlu kamu lihat berikutnya?</strong></summary>
+
+<p>Alasan penolakan (gaji, lokasi, waktu tunggu), gaji yang ditawarkan dibanding pasar, dan berapa lama kandidat menunggu dari melamar sampai offer. Masalahnya ada di tahap penawaran, bukan di seleksi.</p>
+</details>
+
+<h2 id="ringkasan">12. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hal</th>
+<th>Intinya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Seleksi yang kuat</td>
+<td>Wawancara terstruktur + tes yang relevan; kombinasi beberapa metode</td>
+</tr>
+<tr>
+<td>Wawancara terstruktur</td>
+<td>Pertanyaan perilaku (STAR), rubrik BARS, lebih dari satu penilai</td>
+</tr>
+<tr>
+<td>Psikotes</td>
+<td>Interpretasi oleh psikolog; perhatikan validitas dan norma</td>
+</tr>
+<tr>
+<td>Funnel</td>
+<td>Hitung yang <strong>mencapai</strong> tiap tahap; lihat penyusutan terbesar</td>
+</tr>
+<tr>
+<td>Metrik</td>
+<td>Time to hire, offer acceptance rate, conversion per sumber; selalu sertakan n</td>
+</tr>
+</tbody></table></div>
+<h2 id="latihan-hr-02">13. Latihan HR-02</h2>
+<p>Pakai sheet <strong>Rekrutmen</strong>. Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian Rekrutmen.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel HR-02</strong> (kotak di atas halaman ini): jumlah pelamar dan offer, acceptance rate, time to hire, tabel funnel, dan tabel per sumber langsung dinilai ✓/✗.</p>
+</blockquote>
+<p><strong>R.1</strong> Ada berapa pelamar di 2026?</p>
+<p><strong>R.2</strong> Berapa yang akhirnya diterima?</p>
+<p><strong>R.3</strong> Berapa <em>offer acceptance rate</em>?</p>
+<p><strong>R.4</strong> Berapa rata-rata <em>time to hire</em> (hari dari melamar sampai offer) untuk yang diterima? (Petunjuk: buat kolom bantu <code>=I2-E2</code>, lalu AVERAGEIFS dengan syarat Status_Akhir = Diterima. Atau pakai SUMPRODUCT seperti di kunci.)</p>
+<p><strong>R.5</strong> Buat tabel funnel: berapa kandidat yang <strong>mencapai</strong> setiap tahap? (Petunjuk: kandidat yang Tahap_Terakhir-nya &quot;Interview User&quot; juga sudah melewati Psikotes dan Interview HR. Buat kolom bantu nomor tahap dengan <code>=MATCH(F2,{&quot;Screening CV&quot;,&quot;Psikotes&quot;,&quot;Interview HR&quot;,&quot;Interview User&quot;,&quot;Offering&quot;},0)</code>, lalu hitung <code>COUNTIFS(kolom_bantu,&quot;&gt;=&quot;&amp;n)</code>.)</p>
+<p><strong>R.6</strong> Buat tabel per sumber kandidat: jumlah pelamar, jumlah diterima, <em>conversion rate</em>, dan rata-rata <em>time to hire</em>. Sumber mana yang paling efektif?</p>
+<p><strong>R.7 (berpikir)</strong> Dari R.6, Referral punya <em>conversion rate</em> paling tinggi. Apakah itu berarti perusahaan sebaiknya hanya merekrut lewat referral? Tulis satu keuntungan dan dua risiko (petunjuk: keragaman dan &quot;<em>similar-to-me</em>&quot;).</p>
+<p><strong>R.8 (praktik)</strong> Pilih satu posisi dari sheet Rekrutmen (misalnya <em>Data Analyst</em> atau <em>Recruiter</em>). Tulis 3 kompetensi utamanya, lalu untuk masing-masing buat 1 pertanyaan perilaku (STAR) dan rubrik skor 1–5.</p>
+<p><strong>R.9 (praktik)</strong> Latih jawaban STAR-mu sendiri untuk pertanyaan: &quot;Ceritakan saat kamu harus menganalisis data untuk mengambil keputusan.&quot; (Tugas JASP di kuliah boleh dipakai.)</p>
+<p>Lanjut ke <strong><a href="hr-03-onboarding-dan-pengembangan.html">HR-03 · Onboarding dan Pengembangan</a></strong>.</p>

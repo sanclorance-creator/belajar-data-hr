@@ -1,0 +1,585 @@
+<!--
+judul: DA-03 · Rumus Inti
+ringkas: Tujuan modul: menguasai rumus yang dipakai di hampir setiap analisis: menghitung, menjumlah, merata-rata dengan syarat, dan membuat logika IF. Kalau kamu hanya sempat menguasai satu modul Excel, pilih modul ini.
+-->
+<h1>DA-03 · Rumus Inti</h1>
+<aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel DA-03</p>
+    <p class="wb-callout__desc">21 contoh rumus siap pakai + 18 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-03-rumus-inti.xlsx" download aria-label="Unduh lembar kerja DA-03: Rumus inti: hitung, jumlah, rata-rata, IF (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
+<p><strong>Tujuan modul:</strong> menguasai rumus yang dipakai di hampir setiap analisis: menghitung, menjumlah, merata-rata dengan syarat, dan membuat logika IF. Kalau kamu hanya sempat menguasai satu modul Excel, pilih modul ini.</p>
+<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (salinan file latihan dari DA-02). Buat sheet baru bernama <strong>Jawaban</strong> untuk mengetik rumus-rumus soal.</p>
+<p><strong>Waktu:</strong> sekitar 2–3 jam kalau sambil praktik. Jangan buru-buru. Lebih baik satu rumus benar-benar paham daripada sepuluh rumus hasil salin.</p>
+<p><strong>Alur modul ini:</strong></p>
+<ol>
+<li>Cara mengetik dan membaca rumus</li>
+<li>Fungsi agregat: SUM, AVERAGE, MEDIAN, COUNT, dan kawan-kawan</li>
+<li>Fungsi dengan syarat: COUNTIFS, SUMIFS, AVERAGEIFS, MAXIFS</li>
+<li>Tabel ringkasan dengan referensi campuran</li>
+<li>Logika: IF, IFS, AND, OR, IFERROR</li>
+<li>Kolom bantu</li>
+<li>Kesalahan umum dan cara mengeceknya</li>
+<li>Latihan</li>
+</ol>
+<blockquote>
+<p>Semua angka contoh di modul ini dihitung langsung dari data latihan, jadi kamu bisa mencocokkan hasilmu. Angka jawaban <strong>latihan</strong> sengaja tidak ditulis di sini; cek di kunci jawaban atau di lembar kerja Excel.</p>
+</blockquote>
+<h2 id="anatomi-rumus">1. Anatomi rumus</h2>
+<figure class="diagram" aria-label="Anatomi rumus COUNTIFS">
+<p class="formula__line"><code>=<span data-n="1">COUNTIFS</span>(<span data-n="2">Karyawan!F:F</span>, <span data-n="3">"Sales"</span>, <span data-n="4">Karyawan!K:K, "Aktif"</span>)</code></p>
+<ol class="formula__legend">
+<li data-n="1"><span><b>Nama fungsi</b>COUNTIFS menghitung baris yang memenuhi semua syarat.</span></li>
+<li data-n="2"><span><b>Range pertama</b>sheet Karyawan, kolom F (Departemen).</span></li>
+<li data-n="3"><span><b>Kriteria pertama</b>isi kolom F harus "Sales".</span></li>
+<li data-n="4"><span><b>Pasangan kedua</b>range + kriteria: kolom K (Status) harus "Aktif".</span></li>
+</ol>
+<figcaption>Syarat selalu datang berpasangan: range dulu, lalu kriterianya. Mau tiga syarat? Tambah satu pasangan lagi.</figcaption>
+</figure>
+
+<ul>
+<li>Rumus selalu diawali <code>=</code>.</li>
+<li>Argumen dipisah <strong>koma</strong> di laptopmu (setting en-US). Di komputer dengan setting Indonesia, pemisahnya <strong>titik koma</strong> <code>;</code>. Kalau rumus dari internet ditolak, cek dulu pemisahnya.</li>
+<li>Teks ditulis di dalam <strong>tanda kutip lurus</strong> <code>&quot;Sales&quot;</code>. Angka dan alamat sel tidak pakai kutip.</li>
+<li><code>Karyawan!F:F</code> artinya seluruh kolom F di sheet Karyawan. Header (teks) otomatis tidak ikut dihitung oleh fungsi angka.</li>
+</ul>
+<h3 id="langkah-demi-langkah-mengetik-rumus-pertamamu">Langkah demi langkah: mengetik rumus pertamamu</h3>
+<p>Kita hitung jumlah karyawan level <strong>Manager</strong> yang masih aktif.</p>
+<ol>
+<li>Di sheet <strong>Jawaban</strong>, klik sel <code>B2</code>.</li>
+<li>Ketik <code>=COUNTIFS(</code>. Excel menampilkan petunjuk kecil <code>COUNTIFS(criteria_range1, criteria1, ...)</code>. Bagian yang <strong>tebal</strong> adalah argumen yang sedang kamu isi.</li>
+<li>Klik tab sheet <strong>Karyawan</strong>, lalu klik huruf kolom <strong>G</strong> (Level). Formula bar sekarang berisi <code>=COUNTIFS(Karyawan!G:G</code>.</li>
+<li>Ketik <code>,&quot;Manager&quot;,</code> (koma, teks dalam kutip, koma).</li>
+<li>Klik huruf kolom <strong>K</strong> (Status), lalu ketik <code>,&quot;Aktif&quot;)</code>.</li>
+<li>Tekan <strong>Enter</strong>. Excel otomatis kembali ke sheet Jawaban.</li>
+</ol>
+<p>Hasilnya <strong>10</strong>. Rumus lengkapnya: <code>=COUNTIFS(Karyawan!G:G,&quot;Manager&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code>.</p>
+<p><strong>Tiga cara memeriksa rumus:</strong></p>
+<ul>
+<li>Klik selnya, lalu baca di <strong>formula bar</strong>.</li>
+<li>Tekan <strong>F2</strong> untuk mengedit langsung di sel. Setiap range diberi warna, dan kotak berwarna yang sama muncul di data. Tekan <strong>Esc</strong> untuk keluar tanpa mengubah.</li>
+<li><strong>Formulas &gt; Evaluate Formula</strong>: Excel menghitung rumusmu selangkah demi selangkah. Sangat membantu untuk rumus panjang.</li>
+</ul>
+<p>Trik tambahan: di formula bar, blok sebagian rumus lalu tekan <strong>F9</strong>. Excel menampilkan hasil bagian itu saja. Tekan <strong>Esc</strong> sesudahnya. Kalau kamu menekan Enter, bagian itu akan diganti angka permanen.</p>
+<h2 id="fungsi-agregat-dasar">2. Fungsi agregat dasar</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Menghitung</th>
+<th>Contoh</th>
+<th>Hasil di data latihan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SUM</code></td>
+<td>Jumlah</td>
+<td><code>=SUM(Karyawan!M:M)</code></td>
+<td>3,100,500,000 (total gaji pokok 300 baris)</td>
+</tr>
+<tr>
+<td><code>AVERAGE</code></td>
+<td>Rata-rata (mean)</td>
+<td><code>=AVERAGE(Karyawan!M:M)</code></td>
+<td>10,335,000</td>
+</tr>
+<tr>
+<td><code>MEDIAN</code></td>
+<td>Nilai tengah</td>
+<td><code>=MEDIAN(Karyawan!M:M)</code></td>
+<td>8,525,000</td>
+</tr>
+<tr>
+<td><code>MIN</code> / <code>MAX</code></td>
+<td>Terkecil / terbesar</td>
+<td><code>=MAX(Karyawan!M:M)</code></td>
+<td>4,450,000 / 42,750,000</td>
+</tr>
+<tr>
+<td><code>COUNT</code></td>
+<td>Banyaknya sel berisi <strong>angka</strong></td>
+<td><code>=COUNT(Karyawan!M:M)</code></td>
+<td>Teks tidak dihitung</td>
+</tr>
+<tr>
+<td><code>COUNTA</code></td>
+<td>Banyaknya sel <strong>tidak kosong</strong></td>
+<td><code>=COUNTA(Karyawan!A:A)</code></td>
+<td>Header ikut terhitung, jadi kurangi 1</td>
+</tr>
+<tr>
+<td><code>COUNTBLANK</code></td>
+<td>Banyaknya sel kosong</td>
+<td><code>=COUNTBLANK(Karyawan!J2:J301)</code></td>
+<td>Butuh range yang jelas batasnya</td>
+</tr>
+<tr>
+<td><code>ROUND</code></td>
+<td>Membulatkan</td>
+<td><code>=ROUND(AVERAGE(Karyawan!M:M),0)</code></td>
+<td>Mengubah nilainya, bukan cuma tampilannya</td>
+</tr>
+</tbody></table></div>
+<p><strong>ROUND vs format angka.</strong> Tombol <em>Decrease Decimal</em> hanya mengubah <em>tampilan</em>. Nilai aslinya tetap 10.3350... dan seterusnya. <code>ROUND</code> benar-benar mengubah nilainya. Di laporan, biasanya cukup format tampilan. Pakai <code>ROUND</code> kalau hasil pembulatan dipakai lagi di perhitungan lain, misalnya nominal rupiah yang harus bulat.</p>
+<p><strong>COUNT vs COUNTA vs COUNTBLANK.</strong> Ketiganya sering tertukar:</p>
+<ul>
+<li><code>COUNT</code> hanya menghitung angka (dan tanggal, karena tanggal itu angka).</li>
+<li><code>COUNTA</code> menghitung semua yang tidak kosong, termasuk teks.</li>
+<li><code>COUNTBLANK</code> menghitung yang kosong. Di kolom Tanggal_Keluar, sel kosong berarti orangnya masih bekerja.</li>
+</ul>
+<h3 id="mean-atau-median-ini-pertanyaan-analis-bukan-pertanyaan-exce">Mean atau median? Ini pertanyaan analis, bukan pertanyaan Excel</h3>
+<p>Gaji hampir selalu <strong>menceng ke kanan</strong> (<em>positively skewed</em>): banyak orang bergaji sedang, sedikit orang bergaji sangat tinggi. Di data latihan, rata-rata gaji semua karyawan <strong>10,335,000</strong>, sedangkan mediannya <strong>8,525,000</strong>. Selisihnya hampir 2 juta.</p>
+<p>Kenapa bisa begitu? Gaji tertinggi 42,750,000 dan beberapa manajer bergaji di atas 25 juta &quot;menarik&quot; rata-rata ke atas. Median tidak terpengaruh, karena hanya melihat orang di urutan tengah. Jadi kalau ada yang bertanya &quot;gaji karyawan di sini umumnya berapa?&quot;, median lebih jujur.</p>
+<p>Ini persis konsep <em>skewness</em> di statistik kuliahmu. Aturan praktis di laporan:</p>
+<ul>
+<li>Data simetris (misalnya skor engagement 1–5): mean aman dipakai.</li>
+<li>Data menceng (gaji, lama proses rekrutmen, jumlah absen): tampilkan <strong>median</strong>, atau sebutkan keduanya.</li>
+</ul>
+<h2 id="fungsi-dengan-syarat-keluarga-ifs">3. Fungsi dengan syarat: keluarga IFS</h2>
+<p>Ini fungsi paling sering dipakai di analisis HR. Polanya selalu sama: <strong>hitung/jumlah/rata-rata, tapi hanya untuk baris yang memenuhi syarat.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Pola</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>COUNTIFS(range1, kriteria1, range2, kriteria2, ...)</code></td>
+<td>Hitung baris yang memenuhi <strong>semua</strong> syarat</td>
+</tr>
+<tr>
+<td><code>SUMIFS(range_dijumlah, range1, kriteria1, ...)</code></td>
+<td>Jumlahkan, dengan syarat</td>
+</tr>
+<tr>
+<td><code>AVERAGEIFS(range_dirata, range1, kriteria1, ...)</code></td>
+<td>Rata-rata, dengan syarat</td>
+</tr>
+<tr>
+<td><code>MAXIFS</code> / <code>MINIFS</code></td>
+<td>Terbesar/terkecil, dengan syarat</td>
+</tr>
+<tr>
+<td><code>COUNTIF</code> / <code>SUMIF</code> / <code>AVERAGEIF</code></td>
+<td>Versi satu syarat (urutan argumen SUMIF &amp; AVERAGEIF berbeda, hati-hati)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Saran:</strong> biasakan memakai versi <strong>-IFS</strong> (dengan S) walau syaratnya cuma satu. Urutan argumennya konsisten (range hasil di depan), jadi lebih jarang salah.</p>
+<h3 id="cara-excel-membaca-countifs">Cara Excel membaca COUNTIFS</h3>
+<p>Bayangkan Excel memeriksa data <strong>baris demi baris</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baris</th>
+<th>Level (G)</th>
+<th>Status (K)</th>
+<th>Syarat 1: Level = Manager?</th>
+<th>Syarat 2: Status = Aktif?</th>
+<th>Dihitung?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>Staff</td>
+<td>Keluar</td>
+<td>tidak</td>
+<td>tidak</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>...</td>
+<td>Manager</td>
+<td>Aktif</td>
+<td>ya</td>
+<td>ya</td>
+<td><strong>ya</strong></td>
+</tr>
+<tr>
+<td>...</td>
+<td>Manager</td>
+<td>Keluar</td>
+<td>ya</td>
+<td>tidak</td>
+<td>tidak</td>
+</tr>
+</tbody></table></div>
+<p>Sebuah baris hanya dihitung kalau <strong>semua</strong> syaratnya terpenuhi (DAN). Karena itu semua range di COUNTIFS harus <strong>sama panjang</strong>: <code>G2:G301</code> berpasangan dengan <code>K2:K301</code>, bukan <code>K2:K300</code>. Kalau panjangnya beda, hasilnya <code>#VALUE!</code>.</p>
+<h3 id="cara-menulis-kriteria">Cara menulis kriteria</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Maksud</th>
+<th>Kriteria</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sama dengan teks</td>
+<td><code>&quot;Sales&quot;</code></td>
+<td><code>=COUNTIFS(Karyawan!F:F,&quot;Sales&quot;)</code></td>
+</tr>
+<tr>
+<td>Tidak sama dengan</td>
+<td><code>&quot;&lt;&gt;Sales&quot;</code></td>
+<td>Semua kecuali Sales (di data: 227 orang)</td>
+</tr>
+<tr>
+<td>Lebih dari / kurang dari</td>
+<td><code>&quot;&gt;=4&quot;</code>, <code>&quot;&lt;8000000&quot;</code></td>
+<td>Rating 4 ke atas</td>
+</tr>
+<tr>
+<td>Mengandung kata</td>
+<td><code>&quot;*Putri*&quot;</code></td>
+<td>Tanda <code>*</code> = huruf apa saja. Nama yang mengandung &quot;Putri&quot;: 11 orang</td>
+</tr>
+<tr>
+<td>Diawali kata</td>
+<td><code>&quot;Andi *&quot;</code></td>
+<td>Nama depan Andi: 9 orang</td>
+</tr>
+<tr>
+<td>Kosong / tidak kosong</td>
+<td><code>&quot;&quot;</code> / <code>&quot;&lt;&gt;&quot;</code></td>
+<td>Belum keluar / sudah keluar</td>
+</tr>
+<tr>
+<td>Dibandingkan dengan isi sel</td>
+<td><code>&quot;&gt;=&quot;&amp;T1</code></td>
+<td>Operator dalam kutip, disambung <code>&amp;</code> dengan sel</td>
+</tr>
+<tr>
+<td>Dibandingkan dengan tanggal</td>
+<td><code>&quot;&gt;=&quot;&amp;DATE(2026,1,1)</code></td>
+<td>Keluar sejak awal 2026</td>
+</tr>
+</tbody></table></div>
+<p>Kesalahan paling umum: menulis <code>&quot;&gt;=T1&quot;</code>. Excel akan mencari teks &quot;T1&quot;, bukan isi sel T1. Yang benar <code>&quot;&gt;=&quot;&amp;T1</code>.</p>
+<p><strong><code>&gt;</code> dan <code>&gt;=</code> itu beda.</strong> Coba hitung karyawan aktif bergaji di atas 8 juta:</p>
+<pre><code>=COUNTIFS(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!M:M,&quot;&gt;8000000&quot;)    → 110
+=COUNTIFS(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!M:M,&quot;&gt;=8000000&quot;)   → lebih banyak
+</code></pre>
+<p>Selisihnya adalah orang yang gajinya <strong>tepat</strong> 8,000,000. Saat membuat kategori, selalu putuskan dengan sadar: batasnya ikut ke kelompok atas atau bawah?</p>
+<h3 id="contoh-lengkap-dengan-hasil">Contoh lengkap (dengan hasil)</h3>
+<pre><code>Jumlah Supervisor yang masih aktif
+=COUNTIFS(Karyawan!G:G,&quot;Supervisor&quot;,Karyawan!K:K,&quot;Aktif&quot;)          → 35
+
+Total gaji pokok per bulan semua Manager aktif
+=SUMIFS(Karyawan!M:M,Karyawan!G:G,&quot;Manager&quot;,Karyawan!K:K,&quot;Aktif&quot;)  → 297,400,000
+
+Rata-rata gaji Supervisor aktif
+=AVERAGEIFS(Karyawan!M:M,Karyawan!G:G,&quot;Supervisor&quot;,Karyawan!K:K,&quot;Aktif&quot;)  → 14,700,000
+
+Gaji tertinggi di antara Supervisor aktif
+=MAXIFS(Karyawan!M:M,Karyawan!G:G,&quot;Supervisor&quot;,Karyawan!K:K,&quot;Aktif&quot;)      → 20,000,000
+
+Rata-rata skor engagement Manager aktif
+=AVERAGEIFS(Karyawan!O:O,Karyawan!G:G,&quot;Manager&quot;,Karyawan!K:K,&quot;Aktif&quot;)     → 3.69
+</code></pre>
+<p>Perhatikan pola SUMIFS/AVERAGEIFS/MAXIFS: <strong>kolom yang dihitung selalu di depan</strong>, baru pasangan syarat.</p>
+<p><strong>Cek kewajaran.</strong> 297,400,000 dibagi 10 Manager = 29,740,000 per orang. Masuk akal untuk level Manager. Biasakan melakukan cek kecil seperti ini setiap kali dapat angka. Analis yang baik tidak langsung percaya pada hasil rumusnya sendiri.</p>
+<h3 id="countif-vs-countifs-sumif-vs-sumifs">COUNTIF vs COUNTIFS, SUMIF vs SUMIFS</h3>
+<p>Versi lama (tanpa S) masih banyak ditemui di file kantor:</p>
+<pre><code>=SUMIF(Karyawan!G:G,&quot;Manager&quot;,Karyawan!M:M)        ← range syarat dulu, range dijumlah TERAKHIR
+=SUMIFS(Karyawan!M:M,Karyawan!G:G,&quot;Manager&quot;)       ← range dijumlah PERTAMA
+</code></pre>
+<p>Hasil keduanya sama. Yang membingungkan hanya urutannya. Itulah kenapa disarankan selalu memakai versi -IFS.</p>
+<h2 id="membuat-tabel-ringkasan-dengan-referensi-campuran">4. Membuat tabel ringkasan dengan referensi campuran</h2>
+<p>Daripada menulis rumus satu per satu untuk tiap kelompok, buat tabel kecil dan satu rumus yang disalin.</p>
+<p><strong>Langkah demi langkah</strong> (contoh per level):</p>
+<ol>
+<li>Di sheet Jawaban, ketik <code>Level</code> di <code>D1</code>, <code>Headcount aktif</code> di <code>E1</code>, <code>Rata-rata gaji aktif</code> di <code>F1</code>.</li>
+<li>Ketik <code>Staff</code>, <code>Supervisor</code>, <code>Manager</code> di <code>D2:D4</code>.</li>
+<li>Di <code>E2</code> ketik:
+<code>=COUNTIFS(Karyawan!$G:$G,$D2,Karyawan!$K:$K,&quot;Aktif&quot;)</code></li>
+<li>Di <code>F2</code> ketik:
+<code>=AVERAGEIFS(Karyawan!$M:$M,Karyawan!$G:$G,$D2,Karyawan!$K:$K,&quot;Aktif&quot;)</code></li>
+<li>Blok <code>E2:F2</code>, lalu klik dua kali kotak kecil di pojok kanan bawah blok (<em>fill handle</em>). Rumus tersalin ke bawah.</li>
+</ol>
+<p>Hasil yang benar:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th class="num">Headcount aktif</th>
+<th class="num">Rata-rata gaji aktif</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Staff</td>
+<td class="num">134</td>
+<td class="num">8,082,463</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td class="num">35</td>
+<td class="num">14,700,000</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td class="num">10</td>
+<td class="num">29,740,000</td>
+</tr>
+</tbody></table></div>
+<p><strong>Kenapa ada tanda <code>$</code> di mana-mana?</strong></p>
+<ul>
+<li><code>Karyawan!$G:$G</code> dikunci penuh, karena range data tidak boleh bergeser saat rumus disalin.</li>
+<li><code>$D2</code> hanya kunci <strong>kolom</strong>. Saat disalin ke bawah, barisnya ikut berubah jadi <code>$D3</code>, <code>$D4</code>. Rumus di setiap baris otomatis membaca level di baris itu.</li>
+</ul>
+<p><strong>Cek total.</strong> 134 + 35 + 10 = 179, sama dengan jumlah karyawan aktif. Kalau totalnya tidak cocok, ada yang salah: mungkin salah ketik level, ada spasi tersembunyi, atau ada kelompok yang terlewat.</p>
+<p><strong>Tips:</strong> daftar kelompok unik bisa dibuat otomatis dengan <code>=UNIQUE(Karyawan!G2:G301)</code> (dibahas di DA-04).</p>
+<h2 id="logika-if-ifs-and-or">5. Logika: IF, IFS, AND, OR</h2>
+<h3 id="if">IF</h3>
+<pre><code>=IF(syarat, nilai_kalau_benar, nilai_kalau_salah)
+
+=IF(N2&gt;=4,&quot;Kinerja tinggi&quot;,&quot;Lainnya&quot;)
+</code></pre>
+<p>Baca dalam bahasa sehari-hari: &quot;<strong>Kalau</strong> rating di N2 minimal 4, <strong>tulis</strong> Kinerja tinggi, <strong>kalau tidak</strong>, tulis Lainnya.&quot;</p>
+<p>Syarat bisa memakai semua operator perbandingan: <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. Teks dalam syarat juga pakai kutip: <code>=IF(K2=&quot;Aktif&quot;,&quot;Masih bekerja&quot;,&quot;Sudah keluar&quot;)</code>.</p>
+<h3 id="if-bertingkat-dan-ifs">IF bertingkat dan IFS</h3>
+<p>Untuk lebih dari dua kategori, misalnya kategori gaji:</p>
+<pre><code>=IF(M2&gt;=15000000,&quot;Tinggi&quot;,IF(M2&gt;=8000000,&quot;Menengah&quot;,&quot;Standar&quot;))
+</code></pre>
+<p>Cara membacanya: kalau ≥15 juta → Tinggi. Kalau tidak, cek lagi: ≥8 juta → Menengah. Kalau tidak juga → Standar.</p>
+<p><strong>Urutan syarat penting.</strong> Excel berhenti di syarat pertama yang benar. Kalau syarat ≥8 juta ditaruh pertama, gaji 20 juta akan masuk &quot;Menengah&quot;, karena 20 juta memang ≥8 juta. Selalu urutkan dari batas <strong>tertinggi</strong> ke terendah (atau sebaliknya untuk <code>&lt;</code>).</p>
+<p>Coba telusuri dengan contoh nyata:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="num">Gaji</th>
+<th>Syarat ≥15 jt?</th>
+<th>Syarat ≥8 jt?</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num">20,000,000</td>
+<td>ya, berhenti</td>
+<td>(tidak dicek)</td>
+<td>Tinggi</td>
+</tr>
+<tr>
+<td class="num">8,000,000</td>
+<td>tidak</td>
+<td>ya, berhenti</td>
+<td>Menengah</td>
+</tr>
+<tr>
+<td class="num">7,800,000</td>
+<td>tidak</td>
+<td>tidak</td>
+<td>Standar</td>
+</tr>
+</tbody></table></div>
+<p>Versi yang lebih mudah dibaca (Excel 2019 ke atas):</p>
+<pre><code>=IFS(M2&gt;=15000000,&quot;Tinggi&quot;,M2&gt;=8000000,&quot;Menengah&quot;,TRUE,&quot;Standar&quot;)
+</code></pre>
+<p><code>TRUE</code> di akhir berarti &quot;selain itu semua&quot;.</p>
+<p><strong>Hitung tanda kurungnya.</strong> IF bertingkat sering error karena kurung tutup kurang. Setiap <code>IF(</code> butuh satu <code>)</code>. Excel memberi warna berbeda pada tiap pasangan kurung saat kamu mengetik; perhatikan warnanya.</p>
+<h3 id="and-dan-or">AND dan OR</h3>
+<p><code>AND(...)</code> bernilai TRUE kalau <strong>semua</strong> syaratnya benar. <code>OR(...)</code> bernilai TRUE kalau <strong>minimal satu</strong> benar.</p>
+<pre><code>Karyawan berisiko: engagement rendah DAN rating tinggi (orang bagus yang mulai tidak betah)
+=IF(AND(O2&lt;3,N2&gt;=4),&quot;Perlu perhatian&quot;,&quot;&quot;)
+
+Perlu dicek: absen tinggi ATAU engagement sangat rendah
+=IF(OR(P2&gt;8,O2&lt;2.5),&quot;Cek&quot;,&quot;&quot;)
+</code></pre>
+<p>Kalau rumus OR di atas dipakai sebagai kolom bantu untuk karyawan aktif, hasilnya 2 orang ditandai &quot;Cek&quot;: tidak ada yang absennya di atas 8 hari, dan 2 orang engagement-nya di bawah 2.5. Contoh ini sekaligus menunjukkan cara membaca OR: satu syarat saja sudah cukup.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kombinasi</th>
+<th>AND</th>
+<th>OR</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>benar + benar</td>
+<td>TRUE</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>benar + salah</td>
+<td>FALSE</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>salah + salah</td>
+<td>FALSE</td>
+<td>FALSE</td>
+</tr>
+</tbody></table></div>
+<h3 id="iferror">IFERROR</h3>
+<p>Menangkap error dan menggantinya dengan sesuatu yang lebih bersih:</p>
+<pre><code>=IFERROR(SUMIFS(...)/COUNTIFS(...),0)
+=IFERROR(AVERAGEIFS(Karyawan!M:M,Karyawan!F:F,&quot;Legal&quot;),&quot;Tidak ada data&quot;)
+</code></pre>
+<p>Contoh kedua: tidak ada departemen Legal di data, jadi AVERAGEIFS menghasilkan <code>#DIV/0!</code> (rata-rata dari nol orang). IFERROR menggantinya dengan teks.</p>
+<p>Hati-hati: IFERROR menyembunyikan <strong>semua</strong> error, termasuk error yang seharusnya kamu ketahui, misalnya salah ketik nama sheet. Pakai hanya kalau kamu sudah paham kenapa error-nya muncul.</p>
+<h2 id="kolom-bantu-helper-column">6. Kolom bantu (helper column)</h2>
+<p>Analis berpengalaman sering menambah kolom baru di samping data untuk menyimpan hasil perhitungan per baris: usia, masa kerja, kategori gaji, flag &quot;keluar di 2026&quot;, dan sebagainya. Lalu kolom itu dipakai di COUNTIFS/PivotTable.</p>
+<p>Ini <strong>bukan</strong> cara amatir. Justru lebih mudah dicek daripada satu rumus raksasa. Beri nama header yang jelas dan, kalau perlu, warnai header kolom bantu supaya terlihat bedanya dengan data asli.</p>
+<p><strong>Langkah membuat kolom bantu Kategori_Gaji:</strong></p>
+<ol>
+<li>Di sheet Karyawan, klik sel <code>R1</code> (kolom kosong pertama setelah data), ketik <code>Kategori_Gaji</code>.</li>
+<li>Di <code>R2</code> ketik rumus IF bertingkat di atas.</li>
+<li>Klik dua kali fill handle di pojok kanan bawah <code>R2</code>. Rumus tersalin sampai baris 301.</li>
+<li>Cek beberapa baris secara manual: gaji 7,800,000 di baris 2 harus &quot;Standar&quot;.</li>
+<li>Hitung dengan COUNTIFS: <code>=COUNTIFS(Karyawan!R:R,&quot;Tinggi&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code>, lalu ulangi untuk &quot;Menengah&quot; dan &quot;Standar&quot;.</li>
+<li><strong>Cek total:</strong> jumlah ketiga kategori untuk karyawan aktif harus sama dengan jumlah karyawan aktif.</li>
+</ol>
+<blockquote>
+<p>Kunci jawaban memakai <strong>kolom R</strong> sebagai contoh kolom bantu. Kalau kolom R di file-mu sudah terpakai (misalnya untuk Gaji_Baru dari latihan DA-02), pakai kolom kosong berikutnya dan sesuaikan rumusnya.</p>
+</blockquote>
+<h2 id="kesalahan-umum-dan-cara-memperbaikinya">7. Kesalahan umum dan cara memperbaikinya</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>COUNTIFS hasilnya 0 padahal datanya ada</td>
+<td>Ejaan kriteria beda (&quot;sales&quot;, &quot;Sales &quot;), atau ada spasi tersembunyi di data</td>
+<td>Cek <code>=LEN(F2)</code>. Bersihkan dengan TRIM (DA-05)</td>
+</tr>
+<tr>
+<td><code>#VALUE!</code> di COUNTIFS/SUMIFS</td>
+<td>Range tidak sama panjang (<code>F2:F301</code> dengan <code>K2:K300</code>)</td>
+<td>Samakan semua range, atau pakai kolom penuh <code>F:F</code></td>
+</tr>
+<tr>
+<td><code>#DIV/0!</code> di AVERAGEIFS</td>
+<td>Tidak ada baris yang memenuhi syarat</td>
+<td>Cek ejaan kriteria. Kalau memang kosong, pakai IFERROR</td>
+</tr>
+<tr>
+<td><code>#NAME?</code></td>
+<td>Salah ketik nama fungsi, atau teks tanpa kutip (<code>=COUNTIFS(F:F,Sales)</code>)</td>
+<td>Perbaiki ejaan, beri kutip pada teks</td>
+</tr>
+<tr>
+<td>Rumus ditolak saat diketik</td>
+<td>Pemisah <code>;</code> vs <code>,</code> tidak sesuai setting, atau kutip miring <code>“ ”</code> hasil salin dari Word/WhatsApp</td>
+<td>Ketik ulang kutipnya langsung di Excel</td>
+</tr>
+<tr>
+<td>SUM terlalu kecil tanpa error</td>
+<td>Ada angka yang tersimpan sebagai teks</td>
+<td>Cek <code>=ISNUMBER(M2)</code>, perbaiki di DA-05</td>
+</tr>
+<tr>
+<td>Hasil berubah setelah rumus disalin</td>
+<td>Lupa <code>$</code> pada range data</td>
+<td>Kunci range dengan F4</td>
+</tr>
+<tr>
+<td>Kategori IF salah untuk angka besar</td>
+<td>Urutan syarat terbalik</td>
+<td>Urutkan dari batas tertinggi</td>
+</tr>
+</tbody></table></div>
+<h2 id="cek-pemahaman">8. Cek pemahaman</h2>
+<p>Jawab dulu di kepala, baru buka jawabannya.</p>
+<details>
+<summary><strong>1. Rata-rata gaji 10,3 juta, median 8,5 juta. Apa artinya?</strong></summary>
+
+<p>Data gaji menceng ke kanan. Ada sebagian kecil orang dengan gaji sangat tinggi yang menarik rata-rata ke atas. Separuh karyawan bergaji 8,5 juta atau kurang, jadi &quot;gaji kebanyakan orang&quot; lebih tepat diwakili median.</p>
+</details>
+
+<details>
+<summary><strong>2. Apa bedanya <code>"&gt;=T1"</code> dan <code>"&gt;="&amp;T1</code>?</strong></summary>
+
+<p><code>&quot;&gt;=T1&quot;</code> adalah teks utuh, jadi Excel mencari nilai yang lebih besar atau sama dengan teks &quot;T1&quot;. Hasilnya hampir pasti salah. <code>&quot;&gt;=&quot;&amp;T1</code> menyambung operator <code>&gt;=</code> dengan <strong>isi</strong> sel T1, misalnya menjadi <code>&quot;&gt;=4&quot;</code>.</p>
+</details>
+
+<details>
+<summary><strong>3. Rumus <code>=IF(M2&gt;=8000000,"Menengah",IF(M2&gt;=15000000,"Tinggi","Standar"))</code> salah di mana?</strong></summary>
+
+<p>Urutannya terbalik. Gaji 20 juta lolos syarat pertama (≥8 juta) sehingga langsung jadi &quot;Menengah&quot;, dan syarat ≥15 juta tidak pernah dicek. Akibatnya tidak akan pernah ada yang masuk &quot;Tinggi&quot;.</p>
+</details>
+
+<details>
+<summary><strong>4. Tabel ringkasanmu: Staff 134, Supervisor 35, Manager 9. Apa yang perlu dicurigai?</strong></summary>
+
+<p>Totalnya 178, padahal karyawan aktif 179. Ada satu orang yang tidak masuk kelompok mana pun. Cek ejaan level di tabelmu (misalnya &quot;Manajer&quot; vs &quot;Manager&quot;), atau spasi tersembunyi di sel kriteria.</p>
+</details>
+
+<h2 id="ringkasan">9. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Rumus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hitung baris dengan syarat</td>
+<td><code>=COUNTIFS(range, kriteria, ...)</code></td>
+</tr>
+<tr>
+<td>Jumlahkan dengan syarat</td>
+<td><code>=SUMIFS(yang_dijumlah, range, kriteria, ...)</code></td>
+</tr>
+<tr>
+<td>Rata-rata dengan syarat</td>
+<td><code>=AVERAGEIFS(yang_dirata, range, kriteria, ...)</code></td>
+</tr>
+<tr>
+<td>Terbesar/terkecil dengan syarat</td>
+<td><code>=MAXIFS(...)</code> / <code>=MINIFS(...)</code></td>
+</tr>
+<tr>
+<td>Kriteria dari sel</td>
+<td><code>&quot;&gt;=&quot;&amp;T1</code></td>
+</tr>
+<tr>
+<td>Dua kategori</td>
+<td><code>=IF(syarat, &quot;A&quot;, &quot;B&quot;)</code></td>
+</tr>
+<tr>
+<td>Banyak kategori</td>
+<td><code>=IFS(s1,&quot;A&quot;,s2,&quot;B&quot;,TRUE,&quot;C&quot;)</code></td>
+</tr>
+<tr>
+<td>Semua syarat / salah satu</td>
+<td><code>AND(...)</code> / <code>OR(...)</code></td>
+</tr>
+<tr>
+<td>Ganti error</td>
+<td><code>=IFERROR(rumus, pengganti)</code></td>
+</tr>
+</tbody></table></div>
+<p>Tiga kebiasaan yang membedakan analis yang teliti:</p>
+<ol>
+<li><strong>Cek kewajaran</strong>: apakah angkanya masuk akal?</li>
+<li><strong>Cek total</strong>: apakah jumlah semua kelompok sama dengan totalnya?</li>
+<li><strong>Cek manual</strong>: hitung 2–3 baris sendiri dan bandingkan dengan hasil rumus.</li>
+</ol>
+<h2 id="latihan-da-03">10. Latihan DA-03</h2>
+<p>Kerjakan di sheet <strong>Jawaban</strong>. Tulis nomor soal di kolom A, rumus di kolom B. Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-03.</p>
+<blockquote>
+<p>Mau versi yang langsung dicek otomatis? Unduh <strong>Lembar kerja Excel DA-03</strong> dari kotak di atas halaman ini. Soalnya mirip, dan setiap jawaban langsung diberi tanda ✓ atau ✗.</p>
+</blockquote>
+<p><strong>3.1</strong> Ada berapa baris data karyawan?</p>
+<p><strong>3.2</strong> Berapa karyawan yang masih aktif?</p>
+<p><strong>3.3</strong> Berapa karyawan yang sudah keluar (sepanjang data)?</p>
+<p><strong>3.4</strong> Berapa rata-rata gaji pokok karyawan aktif? Bandingkan dengan <strong>mediannya</strong> (petunjuk: median dengan syarat bisa memakai <code>=MEDIAN(FILTER(...))</code>, coba setelah DA-04). Apa artinya kalau rata-rata lebih besar dari median?</p>
+<p><strong>3.5</strong> Berapa karyawan aktif di departemen Sales?</p>
+<p><strong>3.6</strong> Berapa total gaji pokok per bulan untuk karyawan aktif IT? Berapa kira-kira biaya setahunnya (×12)?</p>
+<p><strong>3.7</strong> Berapa gaji pokok tertinggi di antara karyawan aktif level Staff?</p>
+<p><strong>3.8</strong> Berapa karyawan aktif dengan rating kinerja 4 atau 5?</p>
+<p><strong>3.9</strong> Buat kolom bantu <code>Kategori_Gaji</code> (≥15 juta &quot;Tinggi&quot;, ≥8 juta &quot;Menengah&quot;, sisanya &quot;Standar&quot;). Berapa karyawan aktif yang masuk kategori &quot;Menengah&quot;?</p>
+<p><strong>3.10</strong> Berapa rata-rata skor engagement karyawan aktif di Sales?</p>
+<p><strong>3.11</strong> Berapa rata-rata skor engagement karyawan aktif di IT?</p>
+<p><strong>3.12 (tabel)</strong> Buat tabel ringkasan: daftar 6 departemen di kolom A, lalu kolom headcount aktif, rata-rata gaji aktif, dan rata-rata engagement aktif. Pakai satu rumus per kolom yang disalin ke bawah (lihat langkah di bagian 4). Bandingkan hasilnya dengan tabel 6.A di kunci.</p>
+<p><strong>3.13 (berpikir)</strong> Dari tabel 3.12, departemen mana yang rata-rata engagement-nya paling rendah? Apakah itu sudah cukup untuk menyimpulkan &quot;karyawan Sales paling tidak engaged&quot;? Tulis 2 alasan kenapa <em>belum tentu</em>. (Petunjuk: data ini hanya karyawan yang <em>masih</em> bertahan. Ke mana karyawan Sales yang engagement-nya rendah?)</p>
+<p>Lanjut ke <strong><a href="da-04-excel-lookup-tanggal-teks.html">DA-04 · Lookup, Tanggal, dan Teks</a></strong>.</p>

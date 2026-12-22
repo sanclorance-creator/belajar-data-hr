@@ -1,0 +1,126 @@
+{
+ "id": "da-08",
+ "title": "Statistik untuk analis",
+ "questions": [
+  {
+   "id": "da-08-01",
+   "q": "Kamu menganalisis data SEMUA 300 karyawan (bukan sampel). Pernyataan mana yang paling tepat?",
+   "options": [
+    "Uji signifikansi wajib supaya angka deskriptif bisa dipercaya",
+    "Data populasi tidak boleh dianalisis",
+    "Angka deskriptifnya sudah menggambarkan populasi itu; p-value jangan jadi satu-satunya dasar keputusan",
+    "Harus diambil sampel acak dulu"
+   ],
+   "answer": 2,
+   "explain": "Kalau seluruh populasi dianalisis, rata-rata Sales memang sekian. Uji statistik masih bisa membantu, tapi besarnya perbedaan lebih penting untuk keputusan."
+  },
+  {
+   "id": "da-08-02",
+   "q": "Saat melaporkan rata-rata sebuah kelompok, apa yang SELALU perlu disertakan?",
+   "options": [
+    "Nama analisnya",
+    "Jumlah data (n)",
+    "Warna grafik",
+    "Rumus Excel yang dipakai"
+   ],
+   "answer": 1,
+   "explain": "\"Rata-rata engagement HR 3.63 (n = 16)\" jauh lebih jujur daripada \"3.63\" saja, karena pembaca tahu seberapa besar kelompoknya."
+  },
+  {
+   "id": "da-08-03",
+   "q": "Korelasi engagement dengan rating kinerja r = .41. Interpretasi yang paling tepat adalah...",
+   "options": [
+    "Hubungan positif dengan kekuatan sedang",
+    "Engagement menyebabkan kinerja naik 41%",
+    "Tidak ada hubungan",
+    "Hubungan negatif yang kuat"
+   ],
+   "answer": 0,
+   "explain": "Menurut pedoman umum, sekitar .30 sedang dan .50 kuat. Korelasi tidak menunjukkan sebab-akibat atau persentase kenaikan."
+  },
+  {
+   "id": "da-08-04",
+   "q": "Mana yang termasuk penjelasan \"variabel ketiga\" untuk korelasi engagement dan rating kinerja?",
+   "options": [
+    "Rating tinggi membuat orang lebih engaged",
+    "Engagement membuat kinerja naik",
+    "Korelasinya kebetulan",
+    "Atasan yang baik membuat bawahan engaged sekaligus membantu kinerjanya naik"
+   ],
+   "answer": 3,
+   "explain": "Variabel ketiga memengaruhi kedua variabel sehingga keduanya terlihat berhubungan. Pilihan lain adalah arah langsung atau arah terbalik."
+  },
+  {
+   "id": "da-08-05",
+   "q": "Pada `=T.TEST(range1,range2,2,3)`, angka 2 dan 3 berarti...",
+   "options": [
+    "2 kelompok dan 3 desimal",
+    "Uji dua arah dan varians tidak diasumsikan sama (Welch)",
+    "Uji satu arah dan sampel berpasangan",
+    "Alpha 0.02 dan 3 kali pengulangan"
+   ],
+   "answer": 1,
+   "explain": "Argumen ketiga = jumlah arah (2 = dua arah). Argumen keempat = jenis uji (3 = dua sampel dengan varians berbeda, alias Welch)."
+  },
+  {
+   "id": "da-08-06",
+   "q": "Kenapa effect size (misalnya Cohen's d atau selisih mentah) perlu dilaporkan selain p-value?",
+   "options": [
+    "Karena p-value tidak bisa dihitung di Excel",
+    "Karena effect size selalu lebih kecil",
+    "Karena dengan data banyak, selisih yang sangat kecil pun bisa signifikan; besarnya perbedaan yang menentukan perlu bertindak atau tidak",
+    "Karena JASP tidak menampilkan p-value"
+   ],
+   "answer": 2,
+   "explain": "Signifikan belum tentu penting. Effect size menunjukkan seberapa besar bedanya."
+  },
+  {
+   "id": "da-08-07",
+   "q": "Pada skala Likert 1–5, item terbalik dibalik dengan rumus...",
+   "options": [
+    "skor baru = 6 − skor lama",
+    "skor baru = 5 − skor lama",
+    "skor baru = skor lama × −1",
+    "skor baru = skor lama ÷ 5"
+   ],
+   "answer": 0,
+   "explain": "Rumus umumnya (maksimum + minimum) − skor = (5 + 1) − skor. Skor 5 jadi 1, skor 4 jadi 2, skor 3 tetap 3."
+  },
+  {
+   "id": "da-08-08",
+   "q": "Untuk menjaga anonimitas survei, banyak perusahaan TIDAK melaporkan hasil kelompok yang jumlah respondennya kurang dari...",
+   "options": [
+    "50",
+    "100",
+    "2",
+    "5"
+   ],
+   "answer": 3,
+   "explain": "Batas yang umum dipakai minimal 5 responden (sebagian memakai 10). Di bawah itu, jawaban bisa ditebak milik siapa."
+  },
+  {
+   "id": "da-08-09",
+   "q": "Di exit interview orang menulis \"gaji\" atau \"karier\", tapi survei anonim menunjukkan skor atasan sangat rendah. Kemungkinan penjelasannya adalah...",
+   "options": [
+    "Survei anonim selalu salah",
+    "Orang yang akan keluar cenderung memberi jawaban aman, jadi perlu triangulasi dengan sumber lain",
+    "Exit interview selalu benar",
+    "Kedua data harus dibuang"
+   ],
+   "answer": 1,
+   "explain": "Menulis \"atasan saya\" bisa merusak hubungan dan surat referensi. Bandingkan beberapa sumber sebelum menyimpulkan."
+  },
+  {
+   "id": "da-08-10",
+   "q": "Kapan sebaiknya pindah dari Excel ke JASP?",
+   "options": [
+    "Saat ingin menghitung rata-rata satu kolom",
+    "Saat ingin membuat grafik bar sederhana",
+    "Saat butuh uji asumsi, ANOVA dengan post hoc, reliabilitas (Cronbach's α), atau regresi",
+    "Saat data kurang dari 10 baris"
+   ],
+   "answer": 2,
+   "explain": "Excel cukup untuk deskriptif, korelasi, dan uji-t cepat. Analisis inferensial yang lebih lengkap lebih nyaman di JASP."
+  }
+ ]
+}

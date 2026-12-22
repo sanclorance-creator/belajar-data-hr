@@ -3,127 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lembar kerja Excel · Belajar Data &amp; HR</title>
-  <meta name="description" content="File Excel per modul: contoh rumus yang sudah jalan, soal dengan sel kuning, cek otomatis, dan kunci tersembunyi.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07080b">
+  <title>Lembar kerja | Belajar Data &amp; HR</title>
+  <meta name="description" content="File latihan per modul.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/buku.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="lembar-kerja">
+<body data-page="lembar-kerja" data-jenis="umum" data-jalur="">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
-
   <div class="app-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi dan daftar materi">
       <div class="sidebar__head">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="brand__name">Belajar Data &amp; HR</span>
-        </a>
-        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
       </div>
-
-      <nav class="app-nav" aria-label="Navigasi utama">
-        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
-        <a class="app-nav__link is-active" data-nav="lembar-kerja" href="lembar-kerja.html" aria-current="page">Lembar kerja</a>
-        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
-        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
-        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
-      </nav>
-
-      <div class="sidebar__search">
-        <label class="sr-only" for="module-filter">Cari modul</label>
-        <div class="search-field">
-          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="module-filter"
-            class="search-field__input"
-            placeholder="Cari modul"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="Cari modul"
-          >
-          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
-        </div>
-      </div>
-
-      <div class="sidebar__scroll">
-        <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
-    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
-    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
-    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
-    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
-    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
-    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
-    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
-    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
-    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
-    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
-    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
-    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
-    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
-  </ul>
-</nav>
-        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
-      </div>
-
-      <div class="sidebar__foot">
-        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
-        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Unduh file latihan</span>
-        </a>
-      </div>
+      <nav class="app-nav" aria-label="Navigasi utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link is-active" data-nav="lembar-kerja" href="lembar-kerja.html" aria-current=page>Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
+      <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.7"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false" aria-label="Cari modul"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+      <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p><ul class="side-nav__list" data-jalur="mulai"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li></ul><p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li></ul><p class="side-nav__group" data-track="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">SQL-01</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">SQL-02</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">SQL-03</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">SQL-04</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li></ul><p class="side-nav__group" data-track="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">PY-01</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">PY-02</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">PY-03</span><span class="side-nav__label">Meringkas &amp; membersihkan data</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">PY-04</span><span class="side-nav__label">Grafik, statistik &amp; laporan</span></a></li></ul><p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul><p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p><ul class="side-nav__list" data-jalur="ref"><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+      <div class="sidebar__foot"><div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div></div>
     </aside>
-
     <div class="app-workspace">
       <header class="topbar">
         <div class="topbar__left">
-          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">Lembar kerja</span></nav>
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <a class="brand brand--atas" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+          <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link is-active" data-nav="lembar-kerja" href="lembar-kerja.html" aria-current=page>Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
         </div>
-
         <div class="topbar__right">
-          <span class="topbar__facts">12 file · 161 soal otomatis</span>
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tema-btn" id="tema" aria-pressed="false" aria-label="Mode gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
         </div>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
       </header>
-
       <main id="main-content" class="app-main" tabindex="-1">
-        <div class="workspace-content wb-page">
+<div class="workspace-content wb-page">
           <header class="page-head">
             <h1 class="page-head__title">Lembar kerja Excel</h1>
             <p class="page-head__lead">
@@ -171,8 +89,7 @@
     <p class="wb-card__code">DA-02</p>
     <h3 class="wb-card__title">Fondasi Excel</h3>
     <p class="wb-card__summary">Tipe data, tanggal sebagai angka, operator dan urutan hitung, referensi absolut ($), filter + SUBTOTAL, dan membaca error. Cocok untuk pemanasan sebelum rumus yang lebih berat.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>Tipe data</li><li>Tanggal = angka</li><li>Operator</li><li>Referensi $</li><li>Filter</li><li>SUBTOTAL</li><li>IFERROR</li></ul>
-    <p class="wb-card__meta">20 contoh · 15 soal · 4 checklist · 62 KB</p>
+        <p class="wb-card__meta">20 contoh, 15 soal, 4 checklist, 62 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-02-fondasi-excel.xlsx" download aria-label="Unduh lembar kerja DA-02: Fondasi Excel (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="da-02-excel-fondasi.html">Buka materi DA-02</a>
@@ -182,8 +99,7 @@
     <p class="wb-card__code">DA-03</p>
     <h3 class="wb-card__title">Rumus inti: hitung, jumlah, rata-rata, IF</h3>
     <p class="wb-card__summary">COUNTIFS, SUMIFS, AVERAGEIFS, MAXIFS, IF bertingkat, AND/OR, IFERROR, dan tabel ringkasan per departemen dengan referensi campuran.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>COUNTIFS</li><li>SUMIFS</li><li>AVERAGEIFS</li><li>MAXIFS</li><li>MEDIAN</li><li>IF / IFS</li><li>AND / OR</li><li>IFERROR</li></ul>
-    <p class="wb-card__meta">21 contoh · 18 soal · 1 checklist · 66 KB</p>
+        <p class="wb-card__meta">21 contoh, 18 soal, 1 checklist, 66 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-03-rumus-inti.xlsx" download aria-label="Unduh lembar kerja DA-03: Rumus inti: hitung, jumlah, rata-rata, IF (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="da-03-excel-rumus-inti.html">Buka materi DA-03</a>
@@ -193,8 +109,7 @@
     <p class="wb-card__code">DA-04</p>
     <h3 class="wb-card__title">Lookup, tanggal, dan teks</h3>
     <p class="wb-card__summary">VLOOKUP, XLOOKUP, INDEX + MATCH, lookup kisaran, DATEDIF, dan rumus teks. Ada tabel lookup 8 karyawan yang tinggal kamu isi lalu tarik ke bawah.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>VLOOKUP</li><li>XLOOKUP</li><li>INDEX + MATCH</li><li>Lookup kisaran</li><li>DATEDIF</li><li>EOMONTH</li><li>LEFT + FIND</li><li>UNIQUE / FILTER</li></ul>
-    <p class="wb-card__meta">25 contoh · 21 soal · 2 checklist · 66 KB</p>
+        <p class="wb-card__meta">25 contoh, 21 soal, 2 checklist, 66 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-04-lookup-tanggal-teks.xlsx" download aria-label="Unduh lembar kerja DA-04: Lookup, tanggal, dan teks (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="da-04-excel-lookup-tanggal-teks.html">Buka materi DA-04</a>
@@ -204,8 +119,7 @@
     <p class="wb-card__code">DA-05</p>
     <h3 class="wb-card__title">Data cleaning</h3>
     <p class="wb-card__summary">Rapikan Data_Kotor sampai siap dianalisis: spasi dan huruf kapital, kategori yang beda tulisan, tanggal teks tiga format, gaji &quot;Rp 13.450.000&quot; jadi angka, dan duplikat.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>TRIM / PROPER</li><li>SUBSTITUTE + VALUE</li><li>Tabel pemetaan</li><li>Tanggal DD/MM</li><li>Duplikat</li><li>Remove Duplicates</li><li>Power Query</li></ul>
-    <p class="wb-card__meta">20 contoh · 10 soal · 3 checklist · 77 KB</p>
+        <p class="wb-card__meta">20 contoh, 10 soal, 3 checklist, 77 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-05-data-cleaning.xlsx" download aria-label="Unduh lembar kerja DA-05: Data cleaning (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="da-05-excel-data-cleaning.html">Buka materi DA-05</a>
@@ -215,8 +129,7 @@
     <p class="wb-card__code">DA-06</p>
     <h3 class="wb-card__title">PivotTable</h3>
     <p class="wb-card__summary">Rangkum gaji dan engagement, telusuri alasan keluar, lalu hitung turnover tiap departemen.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>PivotTable</li><li>Count dan Average</li><li>% of Column Total</li><li>Group</li><li>Slicer</li><li>Turnover</li></ul>
-    <p class="wb-card__meta">16 contoh · 8 soal · 5 checklist · 69 KB</p>
+        <p class="wb-card__meta">16 contoh, 8 soal, 5 checklist, 69 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-06-excel-pivottable.xlsx" download aria-label="Unduh lembar kerja DA-06: PivotTable (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="da-06-excel-pivottable.html">Buka materi DA-06</a>
@@ -226,8 +139,7 @@
     <p class="wb-card__code">DA-07</p>
     <h3 class="wb-card__title">Visualisasi dan dashboard</h3>
     <p class="wb-card__summary">Siapkan angka untuk lima kartu KPI, lalu buat grafik agar pembaca bisa melihat perubahan jumlah karyawan.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>COUNTIFS</li><li>Turnover</li><li>Kartu KPI</li><li>Grafik</li><li>Slicer</li></ul>
-    <p class="wb-card__meta">16 contoh · 10 soal · 8 checklist · 110 KB</p>
+        <p class="wb-card__meta">16 contoh, 10 soal, 8 checklist, 110 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-07-excel-visualisasi-dashboard.xlsx" download aria-label="Unduh lembar kerja DA-07: Visualisasi dan dashboard (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="da-07-excel-visualisasi-dashboard.html">Buka materi DA-07</a>
@@ -237,8 +149,7 @@
     <p class="wb-card__code">DA-08</p>
     <h3 class="wb-card__title">Statistik untuk analis</h3>
     <p class="wb-card__summary">Ukur hubungan engagement dengan kinerja dan absensi, bandingkan dua kelompok dengan uji Welch dan baca distribusi gaji.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>CORREL</li><li>Uji Welch</li><li>Cohen d</li><li>Statistik deskriptif</li><li>JASP</li></ul>
-    <p class="wb-card__meta">18 contoh · 13 soal · 5 checklist · 94 KB</p>
+        <p class="wb-card__meta">18 contoh, 13 soal, 5 checklist, 94 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-da-08-statistik-untuk-analis.xlsx" download aria-label="Unduh lembar kerja DA-08: Statistik untuk analis (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="da-08-statistik-untuk-analis.html">Buka materi DA-08</a>
@@ -254,8 +165,7 @@
     <p class="wb-card__code">HR-02</p>
     <h3 class="wb-card__title">Rekrutmen dan seleksi</h3>
     <p class="wb-card__summary">Ikuti perjalanan pelamar dari seleksi CV sampai diterima, lalu bandingkan hasil dan waktu rekrutmen tiap sumber.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>Funnel</li><li>MATCH</li><li>COUNTIFS</li><li>Offer acceptance rate</li><li>Time to hire</li><li>STAR</li></ul>
-    <p class="wb-card__meta">15 contoh · 12 soal · 4 checklist · 58 KB</p>
+        <p class="wb-card__meta">15 contoh, 12 soal, 4 checklist, 58 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-hr-02-rekrutmen-dan-seleksi.xlsx" download aria-label="Unduh lembar kerja HR-02: Rekrutmen dan seleksi (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="hr-02-rekrutmen-dan-seleksi.html">Buka materi HR-02</a>
@@ -265,8 +175,7 @@
     <p class="wb-card__code">HR-04</p>
     <h3 class="wb-card__title">Manajemen kinerja</h3>
     <p class="wb-card__summary">Bandingkan rating karyawan aktif antar departemen, hitung skor KPI dan latih umpan balik yang spesifik.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>COUNTIFS</li><li>AVERAGEIFS</li><li>SUMPRODUCT</li><li>KPI SMART</li><li>SBI</li><li>9-box</li></ul>
-    <p class="wb-card__meta">16 contoh · 12 soal · 5 checklist · 71 KB</p>
+        <p class="wb-card__meta">16 contoh, 12 soal, 5 checklist, 71 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-hr-04-manajemen-kinerja.xlsx" download aria-label="Unduh lembar kerja HR-04: Manajemen kinerja (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="hr-04-manajemen-kinerja.html">Buka materi HR-04</a>
@@ -276,8 +185,7 @@
     <p class="wb-card__code">HR-05</p>
     <h3 class="wb-card__title">Kompensasi dan aturan ketenagakerjaan</h3>
     <p class="wb-card__summary">Hitung THR, lembur dan iuran BPJS, lalu bandingkan gaji pokok dengan titik tengah rentang gaji tiap level.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>THR</li><li>Lembur</li><li>BPJS</li><li>Compa-ratio</li><li>VLOOKUP</li><li>DATEDIF</li></ul>
-    <p class="wb-card__meta">18 contoh · 16 soal · 2 checklist · 87 KB</p>
+        <p class="wb-card__meta">18 contoh, 16 soal, 2 checklist, 87 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-hr-05-kompensasi-dan-aturan-ketenagakerjaan.xlsx" download aria-label="Unduh lembar kerja HR-05: Kompensasi dan aturan ketenagakerjaan (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html">Buka materi HR-05</a>
@@ -287,8 +195,7 @@
     <p class="wb-card__code">HR-06</p>
     <h3 class="wb-card__title">Engagement dan hubungan karyawan</h3>
     <p class="wb-card__summary">Olah jawaban survei anonim, hitung engagement dan eNPS, lalu pilih tindakan yang sesuai dengan kebutuhan tiap departemen.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>Skala 1–5</li><li>Skor terbalik</li><li>Engagement</li><li>eNPS</li><li>COUNTIFS</li><li>AVERAGEIF</li></ul>
-    <p class="wb-card__meta">16 contoh · 12 soal · 4 checklist · 88 KB</p>
+        <p class="wb-card__meta">16 contoh, 12 soal, 4 checklist, 88 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-hr-06-engagement-dan-hubungan-karyawan.xlsx" download aria-label="Unduh lembar kerja HR-06: Engagement dan hubungan karyawan (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="hr-06-engagement-dan-hubungan-karyawan.html">Buka materi HR-06</a>
@@ -298,8 +205,7 @@
     <p class="wb-card__code">HR-07</p>
     <h3 class="wb-card__title">People analytics · Studi kasus</h3>
     <p class="wb-card__summary">Selidiki turnover Sales dengan data karyawan dan survei anonim, lalu tulis rekomendasi yang bisa diuji.</p>
-    <ul class="wb-card__topics" aria-label="Topik"><li>Turnover</li><li>Regrettable turnover</li><li>Masa kerja</li><li>Exit interview</li><li>Favorable</li><li>eNPS</li><li>Etika</li></ul>
-    <p class="wb-card__meta">17 contoh · 14 soal · 3 checklist · 71 KB</p>
+        <p class="wb-card__meta">17 contoh, 14 soal, 3 checklist, 71 KB</p>
     <div class="wb-card__actions">
       <a class="btn btn--primary wb-card__download" href="lembar-kerja/lk-hr-07-people-analytics.xlsx" download aria-label="Unduh lembar kerja HR-07: People analytics · Studi kasus (.xlsx)">Unduh .xlsx</a>
       <a class="wb-card__module" href="hr-07-people-analytics.html">Buka materi HR-07</a>
@@ -322,24 +228,13 @@
             </div>
           </section>
         </div>
-      </main>
 
-      <footer class="app-footer">
-        <div class="app-footer__meta">
-          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
-          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
-        </div>
-        <nav class="app-footer__links" aria-label="Tautan bawah">
-          <a href="lembar-kerja.html">Lembar kerja</a>
-          <a href="kunci-jawaban.html">Kunci jawaban</a>
-          <a href="ujian.html">Ujian akhir</a>
-          <a href="progres.html">Progres</a>
-        </nav>
-      </footer>
+      </main>
+      <footer class="app-footer"><p>Materi belajar pribadi, 2026. Semua data latihan fiktif. Aturan ketenagakerjaan bisa berubah, jadi cek sumber resmi sebelum dipakai untuk keputusan nyata.</p></footer>
     </div>
   </div>
-
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
+  
 </body>
 </html>

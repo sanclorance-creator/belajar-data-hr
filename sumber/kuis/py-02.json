@@ -1,0 +1,126 @@
+{
+ "id": "py-02",
+ "title": "Mengenal pandas",
+ "questions": [
+  {
+   "id": "py-02-01",
+   "q": "DataFrame paling mirip dengan...",
+   "options": [
+    "satu file Excel dengan banyak sheet",
+    "satu rumus di formula bar",
+    "satu sheet Excel berisi tabel",
+    "satu sel di Excel"
+   ],
+   "answer": 2,
+   "explain": "DataFrame punya baris dan kolom bernama. Kumpulan sheet dibaca pandas sebagai beberapa DataFrame."
+  },
+  {
+   "id": "py-02-02",
+   "q": "Setelah membuka data baru, `df.shape` dipakai untuk...",
+   "options": [
+    "melihat tipe data tiap kolom",
+    "melihat jumlah baris dan kolom",
+    "melihat lima baris pertama",
+    "menggambar bentuk sebaran data"
+   ],
+   "answer": 1,
+   "explain": "Hasilnya sepasang angka, misalnya (300, 17)."
+  },
+  {
+   "id": "py-02-03",
+   "q": "Cara mengambil baris karyawan aktif yang benar adalah...",
+   "options": [
+    "`df[df[\"Status\"] == \"Aktif\"]`",
+    "`df[df[\"Status\"] = \"Aktif\"]`",
+    "`df[\"Status\" == \"Aktif\"]`",
+    "`df.Status(\"Aktif\")`"
+   ],
+   "answer": 0,
+   "explain": "Bagian dalam menghasilkan deretan True/False, lalu `df[...]` mengambil baris yang True."
+  },
+  {
+   "id": "py-02-04",
+   "q": "Kenapa `df[[\"Nama\", \"Kota\"]]` memakai dua kurung siku?",
+   "options": [
+    "Karena hasilnya harus diurutkan lebih dulu menurut nama",
+    "Supaya data aslinya tidak ikut berubah",
+    "Karena kolomnya berisi teks, bukan angka",
+    "Yang diberikan adalah sebuah list berisi nama kolom"
+   ],
+   "answer": 3,
+   "explain": "Kurung luar untuk mengambil, kurung dalam untuk membuat list-nya."
+  },
+  {
+   "id": "py-02-05",
+   "q": "Dua syarat digabung dengan \"dan\" di pandas ditulis...",
+   "options": [
+    "`syarat1 && syarat2`",
+    "`syarat1, syarat2`",
+    "`(syarat1) & (syarat2)`",
+    "`syarat1 and syarat2`"
+   ],
+   "answer": 2,
+   "explain": "`and` memunculkan error \"truth value of a Series is ambiguous\". Pakai `&`, dan beri kurung di tiap syarat."
+  },
+  {
+   "id": "py-02-06",
+   "q": "Apa yang dilakukan `df.isna().sum()`?",
+   "options": [
+    "Menjumlahkan semua angka di setiap kolom",
+    "Menghapus baris yang punya sel kosong",
+    "Mengisi sel kosong dengan angka nol",
+    "Menghitung sel kosong di setiap kolom"
+   ],
+   "answer": 3,
+   "explain": "`isna()` memberi True untuk sel kosong, dan True dihitung sebagai 1 saat dijumlah."
+  },
+  {
+   "id": "py-02-07",
+   "q": "Kamu menjalankan `df.sort_values(\"Gaji_Pokok\")`, tapi `df` tidak berubah. Kenapa?",
+   "options": [
+    "Harus memakai dua kurung siku",
+    "`sort_values` hanya berlaku untuk satu kolom teks",
+    "Kolom gaji harus diubah ke teks dulu",
+    "Hasilnya belum disimpan kembali ke variabel"
+   ],
+   "answer": 3,
+   "explain": "Sebagian besar perintah pandas menghasilkan tabel baru. Tulis `df = df.sort_values(...)` kalau ingin menyimpannya."
+  },
+  {
+   "id": "py-02-08",
+   "q": "Padanan `df[\"Kota\"].isin([\"Bandung\", \"Medan\"])` di SQL adalah...",
+   "options": [
+    "`kota BETWEEN 'Bandung' AND 'Medan'`",
+    "`kota IN ('Bandung', 'Medan')`",
+    "`kota IS 'Bandung', 'Medan'`",
+    "`kota LIKE 'Bandung%Medan'`"
+   ],
+   "answer": 1,
+   "explain": "Keduanya mengecek apakah nilainya salah satu dari daftar."
+  },
+  {
+   "id": "py-02-09",
+   "q": "Kapan pandas lebih unggul daripada Excel?",
+   "options": [
+    "Saat datanya hanya puluhan baris dan perlu dilihat langsung",
+    "Saat hanya perlu menjumlahkan satu kolom sekali saja",
+    "Saat laporan harus diedit bersama orang yang tidak bisa menulis kode",
+    "Saat laporan yang sama dibuat ulang setiap bulan dengan data baru"
+   ],
+   "answer": 3,
+   "explain": "Kode bisa dijalankan ulang tanpa mengulang klik. Untuk hitungan cepat sekali pakai, Excel sering lebih praktis."
+  },
+  {
+   "id": "py-02-10",
+   "q": "Apa gunanya `.copy()` setelah menyaring data?",
+   "options": [
+    "Membuat tabel terpisah supaya perubahan tidak membingungkan data asal",
+    "Menggandakan semua baris yang lolos saringan",
+    "Menyimpan tabel sebagai file baru di komputer",
+    "Menyalin tabel ke clipboard supaya bisa langsung ditempel ke sheet Excel"
+   ],
+   "answer": 0,
+   "explain": "Tanpa `.copy()`, menambah kolom pada hasil saringan bisa memunculkan `SettingWithCopyWarning`."
+  }
+ ]
+}

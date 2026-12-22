@@ -1,0 +1,126 @@
+{
+ "id": "sq-02",
+ "title": "Meringkas data",
+ "questions": [
+  {
+   "id": "sq-02-01",
+   "q": "Apa beda `COUNT(*)` dan `COUNT(tanggal_keluar)`?",
+   "options": [
+    "`COUNT(*)` hanya untuk angka, yang satunya hanya untuk tanggal",
+    "`COUNT(*)` menghitung jumlah kolom, yang satunya menghitung jumlah baris tabel",
+    "`COUNT(*)` lebih lambat, tapi hasil keduanya selalu sama persis",
+    "`COUNT(*)` menghitung semua baris, yang satunya melewati baris yang NULL"
+   ],
+   "answer": 3,
+   "explain": "Di data latihan hasilnya 300 dan 121, karena 179 orang yang masih aktif tidak punya tanggal keluar."
+  },
+  {
+   "id": "sq-02-02",
+   "q": "Fitur Excel yang paling mirip dengan `GROUP BY` adalah...",
+   "options": [
+    "Text to Columns",
+    "PivotTable",
+    "Conditional Formatting",
+    "Data Validation"
+   ],
+   "answer": 1,
+   "explain": "Keduanya meringkas banyak baris menjadi satu baris per kelompok."
+  },
+  {
+   "id": "sq-02-03",
+   "q": "Kamu mau departemen dengan minimal 25 karyawan aktif. Di mana syarat 25 itu ditulis?",
+   "options": [
+    "Di `HAVING`",
+    "Di `ORDER BY`",
+    "Di `WHERE`",
+    "Di `SELECT`"
+   ],
+   "answer": 0,
+   "explain": "Jumlah per departemen baru ada setelah pengelompokan, jadi disaring dengan `HAVING`. Syarat \"aktif\" tetap di `WHERE`."
+  },
+  {
+   "id": "sq-02-04",
+   "q": "Urutan database mengerjakan query adalah...",
+   "options": [
+    "FROM, SELECT, WHERE, HAVING, GROUP BY, ORDER BY",
+    "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY",
+    "WHERE, FROM, GROUP BY, SELECT, HAVING, ORDER BY",
+    "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY"
+   ],
+   "answer": 3,
+   "explain": "Data diambil dan disaring dulu, baru dikelompokkan. `SELECT` dikerjakan hampir terakhir walaupun ditulis pertama."
+  },
+  {
+   "id": "sq-02-05",
+   "q": "Apa masalah dari `SELECT departemen, nama, COUNT(*) FROM karyawan GROUP BY departemen`?",
+   "options": [
+    "`COUNT(*)` tidak boleh dipakai bersama kolom teks",
+    "`GROUP BY` harus ditulis sebelum `FROM karyawan`",
+    "`nama` tidak ada di `GROUP BY` dan tidak diringkas",
+    "`departemen` tidak boleh ditulis dua kali dalam satu query"
+   ],
+   "answer": 2,
+   "explain": "Satu departemen punya banyak nama, jadi tidak jelas nama siapa yang ditampilkan. Banyak database menolak query ini, sedangkan SQLite mengisinya dengan nama sembarang."
+  },
+  {
+   "id": "sq-02-06",
+   "q": "Di `CASE WHEN`, kalau sebuah baris memenuhi dua syarat sekaligus, yang dipakai adalah...",
+   "options": [
+    "syarat terakhir yang cocok",
+    "`ELSE`, karena kedua syaratnya bentrok",
+    "keduanya, hasilnya digabung",
+    "syarat pertama yang cocok dari atas"
+   ],
+   "answer": 3,
+   "explain": "Pemeriksaan berhenti di syarat pertama yang cocok, jadi urutkan dari yang paling ketat."
+  },
+  {
+   "id": "sq-02-07",
+   "q": "`SUM(CASE WHEN status_akhir = 'Diterima' THEN 1 ELSE 0 END)` menghasilkan...",
+   "options": [
+    "jumlah pelamar yang diterima",
+    "persentase pelamar yang diterima",
+    "jumlah seluruh pelamar",
+    "nomor urut pelamar yang diterima"
+   ],
+   "answer": 0,
+   "explain": "Setiap yang diterima bernilai 1 dan sisanya 0, jadi totalnya sama dengan jumlah yang diterima."
+  },
+  {
+   "id": "sq-02-08",
+   "q": "Kenapa di SQLite rumus persentase ditulis dengan `100.0`, bukan `100`?",
+   "options": [
+    "Supaya hasil akhirnya otomatis ditampilkan database dengan tanda persen di belakangnya",
+    "Supaya pembagiannya menghasilkan desimal, tidak dipotong jadi bilangan bulat",
+    "Karena `COUNT(*)` selalu menghasilkan angka desimal",
+    "Karena `ROUND` hanya menerima angka yang ada titiknya"
+   ],
+   "answer": 1,
+   "explain": "Bilangan bulat dibagi bilangan bulat hasilnya bulat, sehingga 8 / 29 menjadi 0."
+  },
+  {
+   "id": "sq-02-09",
+   "q": "Rata-rata `hari_absen_2026` dihitung dari 204 orang, padahal tabelnya 300 baris. Kenapa?",
+   "options": [
+    "`AVG` membuang nilai kembar lebih dulu",
+    "`AVG` dibatasi oleh `LIMIT` bawaan database",
+    "`AVG` melewati baris yang nilainya NULL",
+    "`AVG` hanya mengambil baris yang nilainya di atas nol"
+   ],
+   "answer": 2,
+   "explain": "Orang yang keluar sebelum 2026 tidak punya catatan absen. Karena itu, laporkan n bersama rata-ratanya."
+  },
+  {
+   "id": "sq-02-10",
+   "q": "Hasil `GROUP BY departemen, level` berisi...",
+   "options": [
+    "satu baris per level, departemennya diabaikan",
+    "satu baris per departemen dengan level yang digabung",
+    "satu baris untuk setiap kombinasi departemen dan level yang ada",
+    "semua baris karyawan, hanya diurutkan menurut departemen dan level"
+   ],
+   "answer": 2,
+   "explain": "Kombinasi yang tidak ada orangnya tidak muncul. Contohnya HR dengan level Manager."
+  }
+ ]
+}

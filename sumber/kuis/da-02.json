@@ -1,0 +1,126 @@
+{
+ "id": "da-02",
+ "title": "Fondasi Excel",
+ "questions": [
+  {
+   "id": "da-02-01",
+   "q": "Kenapa di Excel dua tanggal bisa dikurangkan untuk mendapat selisih hari?",
+   "options": [
+    "Karena Excel menyimpan tanggal sebagai teks khusus",
+    "Karena tanggal disimpan sebagai angka nomor urut hari",
+    "Karena ada fungsi tersembunyi yang otomatis berjalan",
+    "Karena format tanggal selalu yyyy-mm-dd"
+   ],
+   "answer": 1,
+   "explain": "Excel menyimpan tanggal sebagai nomor urut hari (1 Desember 2026 = 46357). Karena itu tanggal bisa dijumlah, dikurang, dan dibandingkan."
+  },
+  {
+   "id": "da-02-02",
+   "q": "Angka gaji tampil rata kiri dan ada segitiga hijau kecil di pojok sel. Apa risikonya?",
+   "options": [
+    "Tidak ada risiko, hanya tampilan",
+    "Angkanya otomatis dibulatkan",
+    "Angka itu tersimpan sebagai teks, sehingga `SUM` bisa mengabaikannya tanpa peringatan",
+    "Sel itu terkunci dan tidak bisa diedit"
+   ],
+   "answer": 2,
+   "explain": "Angka yang tersimpan sebagai teks diabaikan oleh fungsi seperti SUM. Totalmu bisa salah tanpa ada error. Cek dengan `ISNUMBER`."
+  },
+  {
+   "id": "da-02-03",
+   "q": "Sebuah sel berisi \"Sales - Jakarta\". Prinsip data rapi (tidy data) mana yang dilanggar?",
+   "options": [
+    "Satu sel berisi satu nilai",
+    "Header hanya satu baris",
+    "Tidak ada baris kosong",
+    "Satu sheet untuk satu jenis data"
+   ],
+   "answer": 0,
+   "explain": "Departemen dan kota adalah dua variabel berbeda. Pisahkan menjadi kolom Departemen dan kolom Kota."
+  },
+  {
+   "id": "da-02-04",
+   "q": "Rumus `=M2*(1+T1)` disalin ke bawah dan hasil di baris berikutnya salah. Kenapa?",
+   "options": [
+    "M2 seharusnya dikunci jadi $M$2",
+    "Referensi T1 ikut bergeser jadi T2, T3, dan seterusnya; seharusnya ditulis $T$1",
+    "Rumus perkalian tidak boleh disalin",
+    "Persentase harus ditulis 0.05, bukan 5%"
+   ],
+   "answer": 1,
+   "explain": "Saat disalin, alamat relatif bergeser. Sel asumsi persentase harus dikunci dengan `$T$1`, sedangkan M2 memang harus bergeser per orang."
+  },
+  {
+   "id": "da-02-05",
+   "q": "Referensi mana yang kolomnya terkunci, tetapi barisnya tetap ikut bergeser saat disalin ke bawah?",
+   "options": [
+    "`A1`",
+    "`A$1`",
+    "`$A$1`",
+    "`$A1`"
+   ],
+   "answer": 3,
+   "explain": "Tanda $ di depan huruf mengunci kolom. Tanda $ di depan angka mengunci baris. `$A1` mengunci kolom A saja."
+  },
+  {
+   "id": "da-02-06",
+   "q": "Apa keuntungan utama mengubah data menjadi Excel Table (Ctrl+T)?",
+   "options": [
+    "File menjadi lebih kecil",
+    "Tabel otomatis meluas saat ada baris baru, rumus kolom terisi otomatis, dan PivotTable ikut ter-update setelah Refresh",
+    "Data tidak bisa diubah orang lain",
+    "Semua angka otomatis diformat rupiah"
+   ],
+   "answer": 1,
+   "explain": "Excel Table membuat data \"hidup\": baris baru otomatis masuk, rumus terisi ke bawah, dan referensinya mudah dibaca seperti `tblKaryawan[Gaji_Pokok]`."
+  },
+  {
+   "id": "da-02-07",
+   "q": "Error `#N/A` paling sering berarti...",
+   "options": [
+    "Pembagian dengan nol",
+    "Nama fungsi salah ketik",
+    "Nilai yang dicari tidak ditemukan",
+    "Kolom terlalu sempit"
+   ],
+   "answer": 2,
+   "explain": "`#N/A` biasanya muncul di lookup saat ID yang dicari tidak ada, atau ada spasi tersembunyi sehingga tidak cocok."
+  },
+  {
+   "id": "da-02-08",
+   "q": "Setelah memfilter data, kamu ingin menjumlahkan gaji HANYA dari baris yang terlihat. Rumus yang tepat adalah...",
+   "options": [
+    "`=SUBTOTAL(109,M2:M301)`",
+    "`=SUM(M2:M301)`",
+    "`=SUMIF(M2:M301,\">0\")`",
+    "`=AVERAGE(M2:M301)`"
+   ],
+   "answer": 0,
+   "explain": "`SUBTOTAL` dengan kode 109 menjumlahkan sambil mengabaikan baris yang tersembunyi. `SUM` biasa tetap menghitung baris yang disembunyikan filter."
+  },
+  {
+   "id": "da-02-09",
+   "q": "Shortcut apa yang dipakai untuk melompat ke ujung data (misalnya ke baris terakhir) tanpa scroll?",
+   "options": [
+    "Ctrl + D",
+    "Ctrl + Panah",
+    "Alt + =",
+    "F2"
+   ],
+   "answer": 1,
+   "explain": "Ctrl + Panah melompat ke ujung blok data. Ctrl + Shift + Panah sekaligus memblok sampai ujung."
+  },
+  {
+   "id": "da-02-10",
+   "q": "Kenapa angka asumsi seperti \"kenaikan 5%\" sebaiknya ditulis di sel tersendiri, bukan langsung di dalam rumus?",
+   "options": [
+    "Supaya rumus terlihat lebih panjang",
+    "Karena Excel tidak bisa menghitung persen di dalam rumus",
+    "Supaya file bisa dibuka di Google Sheets",
+    "Supaya simulasi mudah: cukup ubah satu sel dan semua hasil ikut berubah"
+   ],
+   "answer": 3,
+   "explain": "Kalau atasan bertanya \"kalau naiknya 7% bagaimana?\", kamu cukup mengubah satu sel. Asumsi yang tertanam di banyak rumus mudah terlewat saat diubah."
+  }
+ ]
+}

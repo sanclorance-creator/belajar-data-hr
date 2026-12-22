@@ -1,4 +1,4 @@
-import { PAGES, QUIZZES } from './catalog.js'
+import { PAGES, QUIZZES, V1 } from './catalog.js'
 
 const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 const valid = (n, max) => Number.isInteger(n) && n >= 0 && n <= max
@@ -54,12 +54,21 @@ function checksum(payload) {
   return bits(crc, 14)
 }
 
+// Tata letak kode: versi (4 bit), 1 bit per halaman, 4 bit per kuis, ujian (7 bit), cadangan, checksum (14 bit).
+// v1 = 24 karakter (sebelum ada jalur SQL & Python), v2 = 32 karakter.
+const LAYOUT = {
+  1: { chars: 24, pages: PAGES.slice(0, V1.pages), quizzes: QUIZZES.slice(0, V1.quizzes) },
+  2: { chars: 32, pages: PAGES, quizzes: QUIZZES }
+}
+const spare = ({ chars, pages, quizzes }) => chars * 5 - 14 - (4 + pages.length + quizzes.length * 4 + 7)
+
 export function encodeProgress(state) {
   const s = normalizeState(state)
-  let payload = '0001'
-  for (const { slug } of PAGES) payload += s.done[slug] ? '1' : '0'
-  for (const { id } of QUIZZES) payload += bits((s.quiz[id] ?? -1) + 1, 4)
-  payload += bits((s.exam ?? -1) + 1, 7) + '00000000'
+  const layout = LAYOUT[2]
+  let payload = '0010'
+  for (const { slug } of layout.pages) payload += s.done[slug] ? '1' : '0'
+  for (const { id } of layout.quizzes) payload += bits((s.quiz[id] ?? -1) + 1, 4)
+  payload += bits((s.exam ?? -1) + 1, 7) + '0'.repeat(spare(layout))
   const code = (payload + checksum(payload)).match(/.{5}/g).map(b => alphabet[parseInt(b, 2)]).join('')
   return code.match(/.{4}/g).join('-')
 }
@@ -73,14 +82,15 @@ export function decodeProgress(input) {
   const fail = error => ({ ok: false, error })
   const invalid = fail('Kode tidak valid. Cek lagi, mungkin ada huruf yang salah ketik.')
   if (!code.length) return fail('Kode masih kosong.')
-  if (code.length !== 24) return fail('Kode harus 24 huruf/angka (tanpa tanda hubung). Yang kamu masukkan: ' + code.length + '.')
+  const layout = Object.values(LAYOUT).find(l => l.chars === code.length)
+  if (!layout) return fail('Kode harus 32 huruf/angka tanpa tanda hubung (kode lama: 24). Yang kamu masukkan: ' + code.length + '.')
   let data = ''
   for (const c of code) {
     if (c === 'U') return fail('Huruf "U" tidak dipakai di Kunci Progres. Mungkin maksudnya "V"?')
     if (!alphabet.includes(c)) return fail('Ada karakter yang tidak dikenal: "' + c + '". Kode hanya berisi huruf dan angka.')
     data += bits(alphabet.indexOf(c), 5)
   }
-  if (checksum(data.slice(0, 106)) !== data.slice(106)) return invalid
+  if (checksum(data.slice(0, -14)) !== data.slice(-14)) return invalid
   let pos = 0
   function read(width) {
     const value = parseInt(data.slice(pos, pos + width), 2)
@@ -88,16 +98,16 @@ export function decodeProgress(input) {
     return value
   }
   const version = read(4)
-  if (version !== 1) return fail('Kode ini dibuat versi website yang berbeda (versi ' + version + ') dan belum bisa dibaca.')
+  if (LAYOUT[version] !== layout) return fail('Kode ini dibuat versi website yang berbeda (versi ' + version + ') dan belum bisa dibaca.')
   const state = emptyState()
-  for (const { slug } of PAGES) if (read(1)) state.done[slug] = true
-  for (const { id } of QUIZZES) {
+  for (const { slug } of layout.pages) if (read(1)) state.done[slug] = true
+  for (const { id } of layout.quizzes) {
     const score = read(4) - 1
     if (score > 10) return invalid
     if (score >= 0) state.quiz[id] = score
   }
   const exam = read(7) - 1
-  if (exam > 100 || read(8)) return invalid
+  if (exam > 100 || read(spare(layout))) return invalid
   if (exam >= 0) state.exam = exam
   return { ok: true, state }
 }

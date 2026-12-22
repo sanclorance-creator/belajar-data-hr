@@ -1,0 +1,181 @@
+<!--
+judul: DA-09 · Langkah Berikutnya Setelah Excel
+ringkas: Tujuan modul: tahu apa yang perlu dipelajari setelah Excel, dalam urutan yang masuk akal, dan bagaimana memakai AI dengan benar sebagai calon analis.
+-->
+<h1>DA-09 · Langkah Berikutnya Setelah Excel</h1>
+<p><strong>Tujuan modul:</strong> tahu apa yang perlu dipelajari setelah Excel, dalam urutan yang masuk akal, dan bagaimana memakai AI dengan benar sebagai calon analis.</p>
+<h2 id="peta-keterampilan">1. Peta keterampilan</h2>
+<figure class="diagram" aria-label="Peta keterampilan: Excel, lalu SQL, lalu alat dashboard, lalu Python atau R">
+<ol class="flow">
+<li><div class="dg-node dg-node--accent"><span class="dg-kicker">Sekarang</span><b>Excel + JASP</b><span>yang sedang kamu pelajari di sini</span></div></li>
+<li><div class="dg-node"><span class="dg-kicker">1–3 bulan</span><b>SQL</b><span>jalur SQL di situs ini</span></div></li>
+<li><div class="dg-node"><span class="dg-kicker">3–6 bulan</span><b>Power BI / Looker Studio / Tableau</b><span>dashboard</span></div></li>
+<li><div class="dg-node dg-node--plain"><span class="dg-kicker">Terakhir</span><b>Python (pandas) atau R</b><span>otomasi, model</span></div></li>
+</ol>
+<figcaption>Satu alat dalam satu waktu. Kotak terakhir bergaris putus-putus karena tidak selalu diminta untuk posisi junior.</figcaption>
+</figure>
+
+<p>Jangan belajar semuanya sekaligus. Excel yang kuat + SQL dasar + satu alat dashboard sudah cukup untuk melamar posisi junior.</p>
+<h2 id="sql-bahasa-untuk-bertanya-ke-database">2. SQL: bahasa untuk bertanya ke database</h2>
+<p>Di perusahaan, data tidak tersimpan di file Excel, tapi di <strong>database</strong>: ribuan sampai jutaan baris di banyak tabel. SQL (<em>Structured Query Language</em>) adalah cara mengambil data dari sana.</p>
+<p>Kabar baiknya, konsep SQL sudah kamu kenal dari Excel:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Yang ingin dilakukan</th>
+<th>Di Excel</th>
+<th>Di SQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pilih kolom tertentu</td>
+<td>Sembunyikan kolom lain</td>
+<td><code>SELECT nama, departemen, gaji_pokok</code></td>
+</tr>
+<tr>
+<td>Dari tabel mana</td>
+<td>Pilih sheet</td>
+<td><code>FROM karyawan</code></td>
+</tr>
+<tr>
+<td>Saring baris</td>
+<td>Filter</td>
+<td><code>WHERE status = &#39;Aktif&#39;</code></td>
+</tr>
+<tr>
+<td>Ringkas per kelompok</td>
+<td>PivotTable</td>
+<td><code>GROUP BY departemen</code></td>
+</tr>
+<tr>
+<td>Hitung/rata-rata</td>
+<td>COUNT, AVERAGE</td>
+<td><code>COUNT(*)</code>, <code>AVG(gaji_pokok)</code></td>
+</tr>
+<tr>
+<td>Saring hasil ringkasan</td>
+<td>Filter di Pivot</td>
+<td><code>HAVING COUNT(*) &gt; 20</code></td>
+</tr>
+<tr>
+<td>Urutkan</td>
+<td>Sort</td>
+<td><code>ORDER BY rata_gaji DESC</code></td>
+</tr>
+<tr>
+<td>Gabungkan dua tabel</td>
+<td>XLOOKUP</td>
+<td><code>JOIN ... ON</code></td>
+</tr>
+</tbody></table></div>
+<p>Contoh: jumlah karyawan aktif dan rata-rata gaji per departemen (persis tabel 6.A di DA-06).</p>
+<pre><code class="language-sql">SELECT   departemen,
+         COUNT(*)          AS headcount,
+         AVG(gaji_pokok)   AS rata_gaji
+FROM     karyawan
+WHERE    status = &#39;Aktif&#39;
+GROUP BY departemen
+ORDER BY headcount DESC;
+</code></pre>
+<p>Bacanya hampir seperti kalimat bahasa Inggris. Kebanyakan orang bisa menguasai SQL dasar dalam 3–4 minggu latihan rutin.</p>
+<p><strong>Belajarnya di sini:</strong> <a href="sq-01-mengambil-data.html">SQL-01</a> sampai <a href="sq-04-query-bertingkat.html">SQL-04</a>. Kamu menulis query ke data PT Kantor Maju Bersama langsung di halaman, tanpa memasang apa pun.</p>
+<p><strong>Latihan tambahan gratis:</strong> SQLBolt (sqlbolt.com, interaktif di browser), Kaggle Learn &quot;Intro to SQL&quot;, W3Schools SQL. Latihan soal: HackerRank SQL, LeetCode Database (mulai dari Easy).</p>
+<p><strong>Latihan pertama:</strong> setelah paham dasar, coba tulis query SQL untuk soal 3.2, 3.5, dan 3.6 dari DA-03 di atas kertas. Ini jembatan yang bagus dari Excel ke SQL.</p>
+<h2 id="alat-dashboard-bi">3. Alat dashboard (BI)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alat</th>
+<th>Kelebihan</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Power BI</strong></td>
+<td>Paling banyak diminta di lowongan Indonesia, nyambung dengan Excel (Power Query sama persis)</td>
+<td>Power BI Desktop gratis untuk Windows</td>
+</tr>
+<tr>
+<td><strong>Looker Studio</strong> (Google)</td>
+<td>Gratis, berbasis web, mudah dibagikan, nyambung dengan Google Sheets</td>
+<td>Fitur lebih sederhana</td>
+</tr>
+<tr>
+<td><strong>Tableau</strong></td>
+<td>Visualisasi sangat bagus, populer di perusahaan multinasional</td>
+<td>Tableau Public gratis, tapi dashboard-nya publik</td>
+</tr>
+</tbody></table></div>
+<p><strong>Saran:</strong> mulai dengan <strong>Power BI</strong>. Power Query yang kamu pelajari di DA-05 dipakai juga di Power BI, jadi sebagian ilmunya langsung terpakai. Proyek pertama: buat ulang Dashboard SDM dari DA-07 di Power BI.</p>
+<p>Sumber resmi: Microsoft Learn punya jalur belajar Power BI gratis. Kalau ingin sertifikat, ada ujian <strong>PL-300 (Power BI Data Analyst)</strong>.</p>
+<h2 id="python-atau-r-nanti-saja">4. Python atau R: setelah SQL</h2>
+<p>Berguna untuk otomasi, data sangat besar, dan model prediksi. Tapi untuk posisi junior data analyst dan people analyst di banyak perusahaan Indonesia, Excel + SQL + Power BI sudah memenuhi sebagian besar kebutuhan.</p>
+<p>Kalau suatu saat mau mulai, pilih <strong>Python</strong> dengan library <strong>pandas</strong> (pengolahan tabel, mirip Excel versi kode). R juga bagus, apalagi kalau kamu nyaman dengan statistik. JASP sendiri dibangun di atas R.</p>
+<p>Jalur Python di situs ini mulai dari <a href="py-01-dasar-python.html">PY-01 Dasar Python</a>. Kerjakan setelah SQL-04, karena banyak idenya sama: <code>groupby</code> mirip GROUP BY, dan <code>merge</code> mirip JOIN.</p>
+<h2 id="memakai-ai-sebagai-analis">5. Memakai AI sebagai analis</h2>
+<p>AI (seperti Claude, ChatGPT, Gemini) sangat membantu analis, asal dipakai dengan benar.</p>
+<h3 id="yang-bagus-dilakukan-ai">Yang bagus dilakukan AI</h3>
+<ul>
+<li><strong>Menjelaskan rumus atau error.</strong> &quot;Kenapa rumus ini hasilnya #N/A?&quot;</li>
+<li><strong>Menulis draf rumus/SQL</strong> yang lalu kamu <strong>pahami dan uji</strong> sendiri.</li>
+<li><strong>Menjadi teman berpikir.</strong> &quot;Aku menemukan X. Penjelasan alternatif apa yang harus kucek?&quot;</li>
+<li><strong>Merapikan tulisan</strong> laporan supaya lebih ringkas.</li>
+<li><strong>Membuat soal latihan</strong> tambahan.</li>
+</ul>
+<h3 id="yang-berbahaya">Yang berbahaya</h3>
+<ul>
+<li><strong>Percaya angka dari AI tanpa cek.</strong> AI bisa salah hitung dan terdengar sangat yakin. Angka di laporanmu harus berasal dari rumus/alat yang bisa kamu tunjukkan.</li>
+<li><strong>Menempelkan data pribadi karyawan ke AI publik.</strong> Nama, gaji, penilaian kinerja, data kesehatan adalah <strong>data pribadi</strong> yang dilindungi UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022). Ikuti kebijakan perusahaan. Kalau perlu bantuan AI, pakai data contoh atau data yang sudah dianonimkan, atau hanya kirim struktur kolomnya.</li>
+<li><strong>Tidak paham apa yang dikerjakan.</strong> Kalau AI menulis rumus dan kamu tidak bisa menjelaskannya, kamu tidak bisa membela hasilnya di depan atasan.</li>
+</ul>
+<h3 id="template-prompt-untuk-analis">Template prompt untuk analis</h3>
+<pre><code>Konteks: Aku data analyst junior di tim HR. Aku punya tabel karyawan dengan kolom:
+ID, Departemen, Level, Tanggal_Masuk, Tanggal_Keluar, Status, Gaji_Pokok, Skor_Engagement.
+(Jangan sertakan data asli; cukup nama kolom dan contoh 2 baris palsu.)
+
+Tugas: Aku ingin menghitung turnover per departemen untuk tahun 2026 di Excel 365.
+
+Batasan: Jelaskan langkahnya dan alasan tiap langkah. Aku akan mengetik rumusnya sendiri.
+Kalau ada beberapa definisi turnover, sebutkan bedanya.
+</code></pre>
+<p>Pola ini: <strong>konteks → tugas → batasan</strong>. Semakin jelas konteksnya, semakin berguna jawabannya.</p>
+<h2 id="rencana-12-minggu-setelah-materi-ini">6. Rencana 12 minggu setelah materi ini</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Minggu</th>
+<th>Fokus</th>
+<th>Hasil yang bisa ditunjukkan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–2</td>
+<td>Rapikan Dashboard SDM (DA-07), tulis laporan studi kasus HR-07</td>
+<td>Portofolio #1 (PDF + screenshot)</td>
+</tr>
+<tr>
+<td>3–6</td>
+<td>Jalur SQL (SQL-01 sampai SQL-04)</td>
+<td>18 soal latihan dan studi kasus turnover versi SQL</td>
+</tr>
+<tr>
+<td>7–9</td>
+<td>Power BI: buat ulang dashboard SDM, lalu satu dashboard dengan data publik</td>
+<td>Portofolio #2</td>
+</tr>
+<tr>
+<td>10–11</td>
+<td>Proyek dengan data skripsi/penelitianmu sendiri atau data publik</td>
+<td>Portofolio #3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Rapikan CV, LinkedIn, dan portofolio (lihat HR-08)</td>
+<td>Siap melamar magang/junior</td>
+</tr>
+</tbody></table></div>
+<h2 id="latihan-da-09">7. Latihan DA-09</h2>
+<p><strong>9.1</strong> Tulis query SQL (di kertas atau di catatan) untuk menjawab soal 3.2, 3.5, 3.6, dan 3.10. Setelah SQL-02, jalankan query-mu di kotak lab mana saja dan cocokkan dengan kunci DA-03.</p>
+<p><strong>9.2</strong> Ambil satu pertanyaan dari HR-07 yang menurutmu paling menarik. Tulis prompt dengan pola konteks → tugas → batasan untuk meminta AI membantumu merencanakan analisisnya (bukan mengerjakannya).</p>
+<p><strong>9.3</strong> Cari 3 lowongan &quot;Data Analyst&quot; atau &quot;People Analyst&quot; terbaru. Dari alat yang diminta, mana yang sudah kamu kuasai setelah materi ini? Mana yang belum? Susun prioritas belajarmu.</p>
+<p>Kembali ke <strong><a href="00-mulai-di-sini.html">Mulai di Sini</a></strong> atau lanjut ke <strong><a href="sq-01-mengambil-data.html">SQL-01 Mengambil data</a></strong>.</p>

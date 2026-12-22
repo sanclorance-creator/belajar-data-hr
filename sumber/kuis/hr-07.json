@@ -1,0 +1,126 @@
+{
+ "id": "hr-07",
+ "title": "People analytics: studi kasus",
+ "questions": [
+  {
+   "id": "hr-07-01",
+   "q": "People analytics adalah...",
+   "options": [
+    "Penggunaan data tentang karyawan dan pekerjaan untuk membuat keputusan yang lebih baik tentang orang",
+    "Sistem absensi karyawan",
+    "Software penggajian",
+    "Survei kepuasan pelanggan"
+   ],
+   "answer": 0,
+   "explain": "Contoh pertanyaannya: kenapa turnover naik, sumber rekrutmen mana yang terbaik, dan apakah pelatihan berdampak."
+  },
+  {
+   "id": "hr-07-02",
+   "q": "\"Turnover Sales naik, dan polanya berkaitan dengan kualitas atasan\" berada di level kematangan analitik berapa?",
+   "options": [
+    "Level 1: Pelaporan operasional",
+    "Level 2: Dashboard",
+    "Level 3: Analitik (diagnostik)",
+    "Level 4: Prediktif"
+   ],
+   "answer": 2,
+   "explain": "Level 3 menjelaskan kenapa sesuatu terjadi. Kebanyakan perusahaan masih di level 1–2."
+  },
+  {
+   "id": "hr-07-03",
+   "q": "Kenapa sebuah perusahaan perlu kamus metrik tertulis?",
+   "options": [
+    "Supaya laporan lebih tebal",
+    "Karena diwajibkan UU",
+    "Supaya karyawan tidak bisa melihat datanya",
+    "Supaya dua orang tidak membawa angka turnover berbeda karena memakai definisi berbeda"
+   ],
+   "answer": 3,
+   "explain": "Kamus metrik berisi definisi, rumus, sumber data, dan pemilik tiap metrik."
+  },
+  {
+   "id": "hr-07-04",
+   "q": "Langkah PERTAMA studi kasus saat direktur bertanya \"kenapa banyak yang resign?\" adalah...",
+   "options": [
+    "Langsung membuat dashboard",
+    "Memecah pertanyaan menjadi beberapa pertanyaan yang bisa dijawab data",
+    "Mengirim survei ke semua karyawan",
+    "Mewawancarai karyawan yang sudah keluar"
+   ],
+   "answer": 1,
+   "explain": "Misalnya: apakah memang lebih banyak, di mana, siapa, kenapa, apa dampaknya ke rekrutmen, dan apa yang perlu dilakukan."
+  },
+  {
+   "id": "hr-07-05",
+   "q": "Di data latihan, departemen mana yang turnover 2026-nya paling menonjol?",
+   "options": [
+    "Sales, sekitar 40%",
+    "IT, sekitar 5%",
+    "HR, sekitar 5%",
+    "Operasional, sekitar 8%"
+   ],
+   "answer": 0,
+   "explain": "Turnover perusahaan 14.5%. Sales 40.0% jauh di atas departemen lain."
+  },
+  {
+   "id": "hr-07-06",
+   "q": "Kenapa analisis \"kenapa mereka keluar\" perlu triangulasi beberapa sumber?",
+   "options": [
+    "Karena satu sumber terlalu sedikit barisnya",
+    "Karena Excel tidak bisa membuka satu file besar",
+    "Karena setiap sumber punya kelemahan: exit interview berisi jawaban aman, survei hanya mengukur yang bertahan",
+    "Karena direktur meminta tiga grafik"
+   ],
+   "answer": 2,
+   "explain": "Di studi kasus, exit interview Sales menyebut karier dan gaji, sedangkan survei anonim menunjukkan skor atasan (Q4) sangat rendah."
+  },
+  {
+   "id": "hr-07-07",
+   "q": "Di survei Sales, % favorable Q4 (umpan balik atasan) adalah 11.3%. Artinya...",
+   "options": [
+    "Rata-rata skor Q4 Sales 11.3",
+    "Hanya sekitar 11% responden Sales yang menjawab 4 atau 5 untuk Q4",
+    "11.3% karyawan Sales resign",
+    "Q4 tidak valid"
+   ],
+   "answer": 1,
+   "explain": "% favorable = proporsi jawaban 4–5. Ini lebih mudah dipahami pimpinan daripada rata-rata skala Likert."
+  },
+  {
+   "id": "hr-07-08",
+   "q": "Struktur laporan satu halaman yang disarankan dimulai dengan...",
+   "options": [
+    "Metodologi lengkap",
+    "Daftar semua tabel",
+    "Keterbatasan analisis",
+    "Jawaban dulu: apa yang terjadi dan apa yang harus dilakukan, dalam 2–3 kalimat"
+   ],
+   "answer": 3,
+   "explain": "Lalu 3 temuan utama, rekomendasi dengan pemilik dan tenggat, dan keterbatasan. Direktur yang sibuk membaca bagian atas dulu."
+  },
+  {
+   "id": "hr-07-09",
+   "q": "Prinsip etika people analytics mana yang dilanggar jika analis mencari-cari kesalahan satu karyawan tertentu atas permintaan atasan?",
+   "options": [
+    "Analitik bukan alat pengintaian",
+    "Seminimal mungkin",
+    "Waspadai bias model",
+    "Akses terbatas"
+   ],
+   "answer": 0,
+   "explain": "Analitik dipakai untuk memperbaiki kondisi kerja, bukan untuk mengawasi atau menjatuhkan individu."
+  },
+  {
+   "id": "hr-07-10",
+   "q": "Model prediksi turnover dilatih dari data keputusan promosi masa lalu. Risiko etis utamanya adalah...",
+   "options": [
+    "Model terlalu lambat",
+    "Model mewarisi diskriminasi yang ada di data masa lalu",
+    "Model tidak bisa dibuat di Excel",
+    "Model terlalu akurat"
+   ],
+   "answer": 1,
+   "explain": "Kalau keputusan masa lalu bias, model yang belajar darinya akan mengulang bias itu dengan tampilan \"objektif\"."
+  }
+ ]
+}

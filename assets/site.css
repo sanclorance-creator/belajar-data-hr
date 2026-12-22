@@ -3,65 +3,19 @@
    App shell desktop full-width · gelap + biru · tenang dan terstruktur
    ========================================================================== */
 
-@font-face {
-  font-family: "Geist";
-  src: url("fonts/geist-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* --------------------------------------------------------------------------
-   1. Token desain
-   -------------------------------------------------------------------------- */
+/* Font, warna, dan bentuk ada di buku.css (dimuat setelah file ini). */
 :root {
-  --bg:           #07080b;
-  --surface:      #0c0f14;
-  --raised:       #12161f;
-  --line:         #1c2230;
-  --line-2:       #2b354a;
-  --text:         #e8ecf3;
-  --muted:        #949eb1;
-  --blue:         #3f7bff;
-  --blue-solid:   #2b67f0;
-  --blue-hover:   #2359d6;
-  --blue-ink:     #9ab8ff;
-  --blue-deep:    #0f1d3d;
-  --blue-tint:    rgba(63, 123, 255, 0.12);
-  --ok:           #43bc87;
-  --ok-tint:      rgba(67, 188, 135, 0.11);
-  --ok-line:      rgba(67, 188, 135, 0.45);
-  --bad:          #ef737b;
-  --bad-tint:     rgba(239, 115, 123, 0.11);
-  --bad-line:     rgba(239, 115, 123, 0.48);
-
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --radius-sm:  6px;
-  --radius-md:  8px;
-  --radius-lg:  10px;
-  --radius-xl:  12px;
-
   --sidebar-w:  288px;
-  --topbar-h:   54px;
+  --topbar-h:   60px;
   --header-h:   var(--topbar-h);
-  --rail-w:     248px;
-  --gutter:     clamp(24px, 3vw, 56px);
+  --rail-w:     230px;
+  --gutter:     clamp(24px, 3.4vw, 64px);
   --ease:       150ms ease;
 }
 
 @media (max-width: 639px) {
   :root {
-    --gutter: 16px;
+    --gutter: 18px;
   }
 }
 
@@ -159,7 +113,7 @@ a:hover {
   padding: 9px 14px;
   border-radius: var(--radius-sm);
   background: var(--blue-solid);
-  color: #f7faff;
+  color: var(--on-solid);
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
@@ -272,18 +226,18 @@ a:hover {
 .btn--primary {
   background: var(--blue-solid);
   border-color: var(--blue-solid);
-  color: #f7faff;
+  color: var(--on-solid);
 }
 
 .btn--primary:hover:not(:disabled) {
   background: var(--blue-hover);
   border-color: var(--blue-hover);
-  color: #ffffff;
+  color: var(--on-solid);
 }
 
 .btn--primary:active:not(:disabled) {
-  background: #1d4ec0;
-  border-color: #1d4ec0;
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
 }
 
 .btn--ghost {
@@ -294,12 +248,12 @@ a:hover {
 
 .btn--ghost:hover:not(:disabled) {
   background: var(--raised);
-  border-color: #3d4b66;
+  border-color: var(--line-2);
   color: var(--text);
 }
 
 .btn--ghost:active:not(:disabled) {
-  background: #181e2a;
+  background: var(--raised);
 }
 
 .btn--danger {
@@ -311,11 +265,11 @@ a:hover {
 .btn--danger:hover:not(:disabled) {
   background: var(--bad-tint);
   border-color: var(--bad);
-  color: #ffd3d6;
+  color: var(--text);
 }
 
 .btn--danger:active:not(:disabled) {
-  background: rgba(239, 115, 123, 0.2);
+  background: var(--bad-tint);
 }
 
 .btn:disabled {
@@ -417,7 +371,7 @@ a:hover {
 }
 
 .brand:hover {
-  color: #ffffff;
+  color: var(--text);
 }
 
 .brand__name {
@@ -450,7 +404,7 @@ a:hover {
 
 .brand__mark span:nth-child(3) {
   background: var(--blue-deep);
-  box-shadow: inset 0 0 0 1px rgba(63, 123, 255, 0.4);
+  box-shadow: inset 0 0 0 1px var(--blue-tint);
 }
 
 /* Navigasi utama aplikasi di sidebar */
@@ -484,7 +438,7 @@ a:hover {
 .app-nav__link[aria-current="page"],
 body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   background: var(--blue-deep);
-  color: #f3f7ff;
+  color: var(--text);
   font-weight: 500;
 }
 
@@ -519,7 +473,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 }
 
 .search-field__input::placeholder {
-  color: #748096;
+  color: var(--muted);
 }
 
 .search-field__input:hover {
@@ -658,7 +612,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 .side-nav__code {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #7c879d;
+  color: var(--muted);
   flex-shrink: 0;
   min-width: 2.75rem;
   font-variant-numeric: tabular-nums;
@@ -672,7 +626,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 .side-nav__link.is-current,
 .side-nav__link[aria-current="page"] {
   background: var(--blue-deep);
-  color: #f3f7ff;
+  color: var(--text);
   font-weight: 500;
 }
 
@@ -1054,7 +1008,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 
 #continue-link:not([hidden]) ~ .resume-panel__start:hover {
   background: var(--raised);
-  border-color: #3d4b66;
+  border-color: var(--line-2);
 }
 
 /* Meter progres per jalur di dashboard */
@@ -1568,7 +1522,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   padding: 0.16rem 0.48rem;
   border-radius: var(--radius-sm);
   background: var(--blue-deep);
-  border: 1px solid rgba(63, 123, 255, 0.35);
+  border: 1px solid var(--blue-line);
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 500;
@@ -1779,22 +1733,22 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 
 .prose strong {
   font-weight: 600;
-  color: #f3f6fc;
+  color: var(--text);
 }
 
 .prose em {
-  color: #d6deec;
+  color: var(--text);
 }
 
 .prose a:not(.heading-anchor) {
   color: var(--blue-ink);
   text-decoration: underline;
-  text-decoration-color: rgba(154, 184, 255, 0.45);
+  text-decoration-color: var(--blue-line);
   text-underline-offset: 0.2em;
 }
 
 .prose a:not(.heading-anchor):hover {
-  color: #ffffff;
+  color: var(--text);
   text-decoration-color: var(--blue);
 }
 
@@ -1915,7 +1869,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 .code-copy:hover {
   border-color: var(--blue);
   color: var(--text);
-  background: #151c29;
+  background: var(--raised);
 }
 
 .code-copy.is-copied {
@@ -1967,7 +1921,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   border-left: 3px solid var(--blue);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: var(--surface);
-  color: #d7dfed;
+  color: var(--text);
 }
 
 .prose blockquote p:last-child {
@@ -2039,11 +1993,11 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 }
 
 .table-wrap tbody tr:nth-child(even) td {
-  background: rgba(255, 255, 255, 0.018);
+  background: var(--zebra);
 }
 
 .table-wrap tbody tr:hover td {
-  background: rgba(63, 123, 255, 0.06);
+  background: var(--blue-tint);
 }
 
 .table-wrap th.num,
@@ -2210,7 +2164,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 }
 
 #mark-done[aria-pressed="true"]:hover {
-  background: rgba(67, 188, 135, 0.18);
+  background: var(--ok-tint);
   border-color: var(--ok);
 }
 
@@ -2343,7 +2297,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   align-items: center;
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(63, 123, 255, 0.35);
+  border: 1px solid var(--blue-line);
   background: var(--blue-deep);
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -2434,7 +2388,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 
 .quiz__option:hover:not(:disabled) {
   border-color: var(--blue);
-  background: #151c29;
+  background: var(--raised);
 }
 
 .quiz__option:disabled {
@@ -2474,7 +2428,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 .quiz__option.is-selected .quiz__letter {
   border-color: var(--blue);
   background: var(--blue-solid);
-  color: #ffffff;
+  color: var(--on-solid);
 }
 
 .quiz__option.is-correct {
@@ -2485,7 +2439,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 
 .quiz__option.is-correct .quiz__letter {
   border-color: var(--ok);
-  background: rgba(67, 188, 135, 0.22);
+  background: var(--ok-tint);
   color: var(--ok);
 }
 
@@ -2508,7 +2462,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 
 .quiz__option.is-wrong .quiz__letter {
   border-color: var(--bad);
-  background: rgba(239, 115, 123, 0.2);
+  background: var(--bad-tint);
   color: var(--bad);
 }
 
@@ -2696,7 +2650,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 .quiz__review-item .quiz__explain {
   margin-top: 0.5rem;
   padding-top: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--zebra);
   color: var(--text);
 }
 
@@ -2712,7 +2666,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   border-color: var(--bad-line);
   border-left-width: 4px;
   border-left-color: var(--bad);
-  background: rgba(239, 115, 123, 0.07);
+  background: var(--bad-tint);
 }
 
 /* Aturan ujian */
@@ -2838,11 +2792,11 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 }
 
 .progress-table tbody tr.is-done td {
-  background: rgba(67, 188, 135, 0.04);
+  background: var(--ok-tint);
 }
 
 .progress-table tbody tr.is-done:hover td {
-  background: rgba(67, 188, 135, 0.08);
+  background: var(--ok-tint);
 }
 
 .progress-table a {
@@ -2896,8 +2850,8 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   }
 
   .progress-table tbody tr.is-done {
-    border-color: rgba(67, 188, 135, 0.34);
-    background: rgba(67, 188, 135, 0.05);
+    border-color: var(--ok-tint);
+    background: var(--ok-tint);
   }
 
   .table-wrap .progress-table tbody tr td {
@@ -2907,7 +2861,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
     gap: 0.75rem;
     padding: 0.38rem 0;
     border-right: 0;
-    border-bottom: 1px solid rgba(28, 34, 48, 0.7);
+    border-bottom: 1px solid var(--line);
     background: transparent;
     text-align: right;
     white-space: normal;
@@ -2999,13 +2953,13 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   display: block;
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(63, 123, 255, 0.35);
+  border: 1px solid var(--blue-line);
   background: var(--blue-deep);
   font-family: var(--font-mono);
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.05em;
-  color: #e9f1ff;
+  color: var(--text);
   overflow-wrap: normal;
   word-break: keep-all;
   user-select: all;
@@ -3039,7 +2993,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
 }
 
 .sync-input::placeholder {
-  color: #6b768b;
+  color: var(--muted);
 }
 
 .sync-input:focus {
@@ -3278,7 +3232,7 @@ body[data-page="kunci-jawaban"] .app-nav__link[data-nav="kunci-jawaban"] {
   padding: 0.14rem 0.45rem;
   border-radius: var(--radius-sm);
   background: var(--blue-deep);
-  border: 1px solid rgba(63, 123, 255, 0.35);
+  border: 1px solid var(--blue-line);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;

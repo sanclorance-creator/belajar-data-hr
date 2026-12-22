@@ -1,0 +1,126 @@
+{
+ "id": "hr-03",
+ "title": "Onboarding & pengembangan",
+ "questions": [
+  {
+   "id": "hr-03-01",
+   "q": "Kerangka onboarding 4C (Talya Bauer) terdiri dari...",
+   "options": [
+    "Compliance, Clarification, Culture, Connection",
+    "Cost, Control, Culture, Commitment",
+    "Coaching, Contract, Career, Compensation",
+    "Communication, Creativity, Collaboration, Critical thinking"
+   ],
+   "answer": 0,
+   "explain": "Banyak perusahaan berhenti di Compliance (administrasi). Padahal kejelasan peran dan rasa diterima sangat berpengaruh pada apakah orang bertahan."
+  },
+  {
+   "id": "hr-03-02",
+   "q": "Dalam rencana 30-60-90 hari, fokus 30 hari pertama adalah...",
+   "options": [
+    "Mandiri penuh",
+    "Belajar",
+    "Mengusulkan perbaikan proses",
+    "Dinilai untuk promosi"
+   ],
+   "answer": 1,
+   "explain": "30 hari belajar, 60 hari berkontribusi, 90 hari mandiri. Di akhir masa percobaan, rencana ini menjadi dasar penilaian yang adil."
+  },
+  {
+   "id": "hr-03-03",
+   "q": "Pertanyaan kunci dalam Training Needs Analysis (TNA) adalah...",
+   "options": [
+    "Vendor mana yang paling murah?",
+    "Pelatihan apa yang sedang tren?",
+    "Apakah tahun lalu ada pelatihan serupa?",
+    "Apakah masalahnya kurang kemampuan (bisa dilatih) atau kurang kemauan/kondisi (tidak selesai dengan pelatihan)?"
+   ],
+   "answer": 3,
+   "explain": "Kalau Sales gagal target karena atasannya tidak pernah memberi arahan, pelatihan teknik menjual tidak akan menyelesaikan masalah."
+  },
+  {
+   "id": "hr-03-04",
+   "q": "Urutan model ADDIE untuk merancang pelatihan adalah...",
+   "options": [
+    "Design, Analysis, Development, Evaluation, Implementation",
+    "Analysis, Design, Development, Implementation, Evaluation",
+    "Analysis, Development, Design, Implementation, Evaluation",
+    "Development, Analysis, Design, Evaluation, Implementation"
+   ],
+   "answer": 1,
+   "explain": "Dimulai dari analisis kebutuhan dan diakhiri evaluasi hasil, misalnya dengan model Kirkpatrick."
+  },
+  {
+   "id": "hr-03-05",
+   "q": "Menurut pedoman 70-20-10, porsi 70% pembelajaran di tempat kerja berasal dari...",
+   "options": [
+    "Pelatihan formal di kelas",
+    "Mentoring dan coaching",
+    "Pengalaman kerja langsung, seperti proyek baru dan tugas menantang",
+    "Membaca buku"
+   ],
+   "answer": 2,
+   "explain": "70% dari pengalaman, 20% dari orang lain, 10% dari pelatihan formal. Ini pedoman populer, bukan hukum ilmiah yang pasti."
+  },
+  {
+   "id": "hr-03-06",
+   "q": "Pre-test dan post-test dipakai untuk mengukur level berapa dalam model Kirkpatrick?",
+   "options": [
+    "Level 2: Pembelajaran",
+    "Level 1: Reaksi",
+    "Level 3: Perilaku",
+    "Level 4: Hasil"
+   ],
+   "answer": 0,
+   "explain": "Level 2 mengukur apakah peserta paham/bisa. Level 1 kepuasan, level 3 praktik di pekerjaan, level 4 dampak ke bisnis."
+  },
+  {
+   "id": "hr-03-07",
+   "q": "\"Apakah supervisor sekarang memberi umpan balik rutin, 2 bulan setelah pelatihan?\" mengukur level Kirkpatrick...",
+   "options": [
+    "Reaksi",
+    "Pembelajaran",
+    "Hasil",
+    "Perilaku"
+   ],
+   "answer": 3,
+   "explain": "Level 3 (Perilaku) melihat apakah materi pelatihan benar-benar dipraktikkan di pekerjaan, biasanya 1–3 bulan setelahnya."
+  },
+  {
+   "id": "hr-03-08",
+   "q": "Untuk membuktikan bahwa pelatihan MENYEBABKAN kinerja naik, apa yang paling dibutuhkan?",
+   "options": [
+    "Kuesioner kepuasan peserta",
+    "Kelompok pembanding yang tidak/belum ikut pelatihan dan data sebelum-sesudah",
+    "Testimoni dari peserta terbaik",
+    "Sertifikat pelatihan"
+   ],
+   "answer": 1,
+   "explain": "Tanpa pembanding, kenaikan kinerja bisa disebabkan musim, perubahan target, atau atasan baru. Ini desain kuasi-eksperimen."
+  },
+  {
+   "id": "hr-03-09",
+   "q": "IDP (Individual Development Plan) adalah...",
+   "options": [
+    "Rencana pengembangan pribadi yang disepakati karyawan dan atasan",
+    "Dokumen hukuman disiplin",
+    "Daftar gaji individu",
+    "Formulir permintaan karyawan baru"
+   ],
+   "answer": 0,
+   "explain": "Isinya tujuan karier, kompetensi yang perlu dikembangkan, kegiatan (proyek, mentoring, pelatihan), dan tenggat."
+  },
+  {
+   "id": "hr-03-10",
+   "q": "Metrik \"new hire turnover\" mengukur...",
+   "options": [
+    "Jumlah pelamar per lowongan",
+    "Lama waktu sampai karyawan baru produktif",
+    "Persentase karyawan baru yang keluar sebelum 3, 6, atau 12 bulan",
+    "Biaya pelatihan per karyawan baru"
+   ],
+   "answer": 2,
+   "explain": "Ini indikator kualitas rekrutmen dan onboarding. Di data latihan, 5 dari 25 orang yang keluar di 2026 bermasa kerja di bawah 12 bulan."
+  }
+ ]
+}

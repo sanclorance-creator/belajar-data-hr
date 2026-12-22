@@ -1,0 +1,126 @@
+{
+ "id": "da-06",
+ "title": "PivotTable",
+ "questions": [
+  {
+   "id": "da-06-01",
+   "q": "PivotTable paling cocok untuk menjawab pertanyaan berbentuk...",
+   "options": [
+    "\"Siapa nama karyawan dengan ID tertentu?\"",
+    "\"Berapa [ukuran] per [kelompok]?\", misalnya headcount per departemen",
+    "\"Bagaimana cara membersihkan spasi?\"",
+    "\"Berapa usia satu karyawan?\""
+   ],
+   "answer": 1,
+   "explain": "PivotTable meringkas banyak baris menjadi tabel per kelompok: jumlah, total, atau rata-rata per departemen, level, tahun, dan sebagainya."
+  },
+  {
+   "id": "da-06-02",
+   "q": "Saat kolom ID (teks) diseret ke area Values, Excel otomatis memakai...",
+   "options": [
+    "Sum",
+    "Average",
+    "Max",
+    "Count"
+   ],
+   "answer": 3,
+   "explain": "Kolom teks tidak bisa dijumlahkan, jadi Excel menghitung banyaknya (Count). Ini berguna untuk headcount."
+  },
+  {
+   "id": "da-06-03",
+   "q": "Kamu ingin melihat persentase tiap alasan keluar terhadap TOTAL orang yang keluar. Pilihan yang tepat adalah...",
+   "options": [
+    "Show Values As: % of Column Total",
+    "Value Field Settings: Sum",
+    "Group by Years",
+    "Insert Slicer"
+   ],
+   "answer": 0,
+   "explain": "% of Column Total membagi setiap angka dengan total kolomnya, sehingga terlihat porsi tiap alasan."
+  },
+  {
+   "id": "da-06-04",
+   "q": "Kamu sudah mengubah data sumber, tapi angka di PivotTable tidak berubah. Kenapa?",
+   "options": [
+    "PivotTable rusak dan harus dibuat ulang",
+    "Excel hanya ter-update saat file disimpan",
+    "PivotTable belum di-Refresh",
+    "Data harus diurutkan dulu"
+   ],
+   "answer": 2,
+   "explain": "PivotTable tidak otomatis mengikuti perubahan data. Klik kanan > Refresh, atau Data > Refresh All."
+  },
+  {
+   "id": "da-06-05",
+   "q": "Apa masalahnya kalau kolom Rating_Kinerja diringkas dengan Sum di PivotTable?",
+   "options": [
+    "Total rating tidak bermakna; yang bermakna adalah rata-ratanya",
+    "Sum tidak bisa dipakai untuk angka",
+    "Hasilnya selalu nol",
+    "Tidak ada masalah"
+   ],
+   "answer": 0,
+   "explain": "Menjumlahkan skor rating tidak menggambarkan apa pun. Gunakan Average lewat Value Field Settings."
+  },
+  {
+   "id": "da-06-06",
+   "q": "Bagaimana membuat satu slicer mengendalikan beberapa PivotTable sekaligus?",
+   "options": [
+    "Menyalin slicer ke setiap PivotTable",
+    "Klik kanan slicer > Report Connections, lalu centang PivotTable lainnya",
+    "Membuat semua PivotTable di sheet yang sama",
+    "Tidak bisa dilakukan di Excel"
+   ],
+   "answer": 1,
+   "explain": "Report Connections menghubungkan satu slicer ke banyak Pivot. Ini dasar dashboard yang interaktif."
+  },
+  {
+   "id": "da-06-07",
+   "q": "Rumus turnover rate yang umum dipakai adalah...",
+   "options": [
+    "Jumlah karyawan aktif ÷ jumlah karyawan keluar",
+    "Jumlah keluar ÷ jumlah pelamar",
+    "Jumlah keluar dalam periode ÷ rata-rata headcount periode itu × 100%",
+    "Jumlah masuk − jumlah keluar"
+   ],
+   "answer": 2,
+   "explain": "Rata-rata headcount biasanya (headcount awal + headcount akhir) ÷ 2. Tulis definisinya di laporan supaya konsisten."
+  },
+  {
+   "id": "da-06-08",
+   "q": "Headcount per 1 Januari 2026 dihitung dari karyawan yang masuk sebelum 1 Jan 2026 dan...",
+   "options": [
+    "Rating kinerjanya minimal 3",
+    "Status saat ini Aktif",
+    "Masuk di tahun 2025",
+    "Tanggal keluarnya kosong ATAU tanggal keluarnya pada/sesudah 1 Jan 2026"
+   ],
+   "answer": 3,
+   "explain": "Orang yang keluar di 2026 masih bekerja pada 1 Januari 2026, jadi tetap dihitung di headcount awal."
+  },
+  {
+   "id": "da-06-09",
+   "q": "Turnover HR tercatat 5.3%, tapi itu hanya 1 orang. Sikap analis yang tepat adalah...",
+   "options": [
+    "Menyembunyikan angka HR dari laporan",
+    "Menyebut jumlah orangnya, karena persentase dari kelompok kecil tidak stabil",
+    "Membulatkan jadi 10% supaya terlihat jelas",
+    "Menganggap HR departemen terbaik"
+   ],
+   "answer": 1,
+   "explain": "Satu orang tambahan bisa mengubah persentase kelompok kecil secara drastis. Laporkan angka absolut dan n."
+  },
+  {
+   "id": "da-06-10",
+   "q": "Kenapa data sebaiknya dijadikan Excel Table sebelum membuat PivotTable?",
+   "options": [
+    "Supaya baris baru otomatis ikut terbaca setelah Refresh",
+    "Supaya PivotTable berwarna",
+    "Karena PivotTable tidak bisa dibuat dari range biasa",
+    "Supaya data tidak bisa difilter"
+   ],
+   "answer": 0,
+   "explain": "Kalau sumbernya range biasa, baris baru di bawah tidak ikut masuk kecuali sumber data diubah manual."
+  }
+ ]
+}

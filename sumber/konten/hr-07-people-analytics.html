@@ -1,0 +1,312 @@
+<!--
+judul: HR-07 · People Analytics: Studi Kasus
+ringkas: Tujuan modul: menggabungkan semua yang sudah kamu pelajari, yaitu Excel, statistik, dan pengetahuan HR, untuk menjawab satu pertanyaan bisnis nyata dari awal sampai menjadi laporan dan rekomendasi.
+-->
+<h1>HR-07 · People Analytics: Studi Kasus</h1>
+<aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel HR-07</p>
+    <p class="wb-callout__desc">17 contoh rumus siap pakai + 14 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-hr-07-people-analytics.xlsx" download aria-label="Unduh lembar kerja HR-07: People analytics · Studi kasus (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
+<p><strong>Tujuan modul:</strong> menggabungkan semua yang sudah kamu pelajari, yaitu Excel, statistik, dan pengetahuan HR, untuk menjawab satu pertanyaan bisnis nyata dari awal sampai menjadi laporan dan rekomendasi.</p>
+<h2 id="apa-itu-people-analytics">1. Apa itu people analytics?</h2>
+<p><strong>People analytics</strong> (HR analytics) adalah penggunaan data tentang karyawan dan pekerjaan untuk membuat keputusan yang lebih baik tentang orang. Contoh pertanyaan yang dijawabnya:</p>
+<ul>
+<li>Kenapa turnover naik, dan di mana?</li>
+<li>Sumber rekrutmen mana yang menghasilkan karyawan yang bertahan dan berkinerja baik?</li>
+<li>Apakah program pelatihan berdampak pada kinerja?</li>
+<li>Apakah ada kesenjangan gaji yang tidak bisa dijelaskan?</li>
+<li>Berapa orang yang perlu direkrut tahun depan?</li>
+</ul>
+<h3 id="tingkat-kematangan">Tingkat kematangan</h3>
+<p>Kebanyakan perusahaan berada di level 1–2. Bisa membawa tim HR ke level 3 sudah merupakan kontribusi besar.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="num">Level</th>
+<th>Nama</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num">1</td>
+<td><strong>Pelaporan operasional</strong></td>
+<td>&quot;Headcount bulan ini 179.&quot;</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td><strong>Pelaporan lanjutan / dashboard</strong></td>
+<td>Tren turnover per departemen, bisa difilter</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td><strong>Analitik</strong> (diagnostik)</td>
+<td>&quot;Turnover Sales naik, dan polanya berkaitan dengan kualitas atasan.&quot;</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td><strong>Prediktif</strong></td>
+<td>&quot;Karyawan dengan profil X berisiko tinggi keluar dalam 6 bulan.&quot;</td>
+</tr>
+</tbody></table></div>
+<h2 id="kamus-metrik-hr">2. Kamus metrik HR</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>Rumus</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Headcount</strong></td>
+<td>Jumlah karyawan aktif pada tanggal tertentu</td>
+<td>Selalu sebutkan tanggalnya</td>
+</tr>
+<tr>
+<td><strong>Turnover rate</strong></td>
+<td>Keluar dalam periode ÷ rata-rata headcount × 100%</td>
+<td>Pisahkan sukarela &amp; tidak sukarela kalau datanya ada</td>
+</tr>
+<tr>
+<td><strong>Retention rate</strong></td>
+<td>Karyawan di awal periode yang masih ada di akhir ÷ headcount awal</td>
+<td>Bukan sekadar 100% − turnover</td>
+</tr>
+<tr>
+<td><strong>New hire turnover</strong></td>
+<td>Karyawan baru yang keluar &lt; 12 bulan ÷ karyawan baru</td>
+<td>Indikator kualitas rekrutmen &amp; onboarding</td>
+</tr>
+<tr>
+<td><strong>Regrettable turnover</strong></td>
+<td>Keluar dengan rating tinggi ÷ total keluar</td>
+<td>Kehilangan yang paling mahal</td>
+</tr>
+<tr>
+<td><strong>Absenteeism rate</strong></td>
+<td>Hari tidak hadir ÷ total hari kerja tersedia × 100%</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Time to hire / fill</strong></td>
+<td>Lihat HR-02</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Offer acceptance rate</strong></td>
+<td>Offer diterima ÷ offer diberikan</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Cost per hire</strong></td>
+<td>Biaya rekrutmen ÷ jumlah direkrut</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Training hours per employee</strong></td>
+<td>Total jam pelatihan ÷ headcount</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Engagement score</strong></td>
+<td>Rata-rata skor skala engagement, atau % favorable</td>
+<td>Laporkan n</td>
+</tr>
+<tr>
+<td><strong>eNPS</strong></td>
+<td>% promoter − % detractor</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Span of control</strong></td>
+<td>Jumlah bawahan langsung per atasan</td>
+<td>Terlalu besar → coaching kurang</td>
+</tr>
+<tr>
+<td><strong>Compa-ratio</strong></td>
+<td>Gaji ÷ midpoint grade</td>
+<td>HR-05</td>
+</tr>
+</tbody></table></div>
+<p><strong>Kebiasaan penting:</strong> buat <strong>kamus metrik</strong> tertulis di tempat kerjamu, berisi definisi, rumus, sumber data, dan siapa pemiliknya. Banyak rapat terbuang karena dua orang membawa angka turnover berbeda yang ternyata dihitung dengan definisi berbeda.</p>
+<h2 id="studi-kasus-kenapa-tahun-ini-banyak-yang-resign">3. Studi kasus: &quot;Kenapa tahun ini banyak yang resign?&quot;</h2>
+<h3 id="latar">Latar</h3>
+<p>Hari ini 1 Desember 2026. Direktur Utama PT Kantor Maju Bersama berkata dalam rapat:</p>
+<blockquote>
+<p><em>&quot;Saya merasa tahun ini banyak sekali yang resign. Tolong cari tahu apa yang terjadi, dan apa yang harus kita lakukan. Saya butuh ringkasannya minggu depan.&quot;</em></p>
+</blockquote>
+<p>Kamu people analyst satu-satunya. Datamu adalah file latihan: <strong>Karyawan</strong>, <strong>Rekrutmen</strong>, <strong>Survei</strong>.</p>
+<h3 id="langkah-1-tanya-pecah-pertanyaannya">Langkah 1 · Tanya: pecah pertanyaannya</h3>
+<p>Pertanyaan direktur masih kabur. Pecah dulu jadi pertanyaan yang bisa dijawab data:</p>
+<ol>
+<li>Apakah &quot;banyak yang resign&quot; itu <strong>benar</strong>? Dibanding tahun-tahun sebelumnya?</li>
+<li><strong>Di mana</strong> terkonsentrasi? Departemen, level, masa kerja?</li>
+<li><strong>Siapa</strong> yang keluar? Kinerja tinggi atau rendah? Karyawan baru atau lama?</li>
+<li><strong>Kenapa</strong> mereka keluar? Apa kata exit interview? Apa kata survei engagement?</li>
+<li>Apa <strong>dampaknya</strong> ke rekrutmen? Apakah kita bisa menggantikan mereka dengan cepat?</li>
+<li>Apa yang <strong>sebaiknya dilakukan</strong>, dan bagaimana mengukur keberhasilannya?</li>
+</ol>
+<h3 id="langkah-2-validasi-angka-dasar">Langkah 2 · Validasi angka dasar</h3>
+<p>Kerjakan dan catat hasilnya:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Berapa yang keluar di 2026? (soal 4.8)</li>
+<li><input disabled="" type="checkbox"> Berapa turnover rate 2026? (soal 6.1)</li>
+<li><input disabled="" type="checkbox"> Jumlah keluar per tahun 2017–2026 (latihan 6.E). Apakah 2026 memang lebih tinggi? Ingat: data 2026 baru sampai November.</li>
+<li><input disabled="" type="checkbox"> Apakah ada masalah data yang perlu dicatat? (misalnya tanggal keluar kosong untuk orang berstatus Keluar)</li>
+</ul>
+<h3 id="langkah-3-di-mana">Langkah 3 · Di mana?</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Turnover 2026 per departemen (tabel 6.D). Departemen mana yang menonjol?</li>
+<li><input disabled="" type="checkbox"> Untuk departemen yang menonjol: berapa orang sebenarnya? Apakah persentasenya bisa dipercaya atau kelompoknya terlalu kecil?</li>
+<li><input disabled="" type="checkbox"> (Tambahan) Turnover per level dan per masa kerja.</li>
+</ul>
+<h3 id="langkah-4-siapa">Langkah 4 · Siapa?</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Dari yang keluar di 2026, berapa yang rating kinerjanya 4–5 (<em>regrettable</em>)?</li>
+<li><input disabled="" type="checkbox"> Berapa yang masa kerjanya &lt; 12 bulan (latihan H3.4)?</li>
+<li><input disabled="" type="checkbox"> Bandingkan engagement dan rating: Aktif vs Keluar (tabel 6.C, soal T.3–T.4).</li>
+</ul>
+<h3 id="langkah-5-kenapa-triangulasi-tiga-sumber">Langkah 5 · Kenapa? Triangulasi tiga sumber</h3>
+<p>Jangan bergantung pada satu sumber. Bandingkan:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sumber</th>
+<th>Yang dicek</th>
+<th>Kelemahan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Exit interview</strong> (Alasan_Keluar)</td>
+<td>Alasan keluar 2026, khusus departemen yang menonjol</td>
+<td>Jawaban aman</td>
+</tr>
+<tr>
+<td><strong>Survei engagement</strong> (anonim)</td>
+<td>Skor per departemen: engagement, Q4 atasan, Q7 beban kerja, eNPS (soal S.6)</td>
+<td>Mengukur yang masih bertahan; tidak bisa dihubungkan ke individu</td>
+</tr>
+<tr>
+<td><strong>Data karyawan</strong></td>
+<td>Engagement dan rating orang yang keluar</td>
+<td>Skor engagement individu mungkin tidak terbaru</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><input disabled="" type="checkbox"> Apakah ketiga sumber menceritakan hal yang sama? Di mana berbeda?</li>
+<li><input disabled="" type="checkbox"> Hitung % favorable Q4 (jawaban 4–5) untuk departemen yang menonjol vs seluruh perusahaan (DA-08 bagian 6).</li>
+</ul>
+<h3 id="langkah-6-dampak-ke-rekrutmen">Langkah 6 · Dampak ke rekrutmen</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Berapa <em>time to hire</em> rata-rata? Sumber mana yang paling cepat dan paling efektif? (R.4, R.6)</li>
+<li><input disabled="" type="checkbox"> Kalau departemen yang menonjol kehilangan banyak orang, berapa lama posisi itu kosong?</li>
+</ul>
+<h3 id="langkah-7-sampaikan-laporan-satu-halaman">Langkah 7 · Sampaikan: laporan satu halaman</h3>
+<p>Struktur yang dipakai banyak konsultan, dan cocok untuk direktur yang sibuk:</p>
+<ol>
+<li><strong>Jawaban dulu</strong> (2–3 kalimat): apa yang terjadi dan apa yang harus dilakukan.</li>
+<li><strong>3 temuan utama</strong>, masing-masing dengan 1 angka kunci dan, kalau perlu, 1 grafik.</li>
+<li><strong>Rekomendasi</strong> (2–3), masing-masing dengan pemilik, tenggat, dan cara mengukur.</li>
+<li><strong>Keterbatasan</strong> analisis: apa yang belum bisa disimpulkan dan data apa yang dibutuhkan.</li>
+</ol>
+<p><strong>Kerjakan laporanmu sendiri dulu</strong>, minimal 1 halaman, sebelum membaca contoh di bawah.</p>
+<h2 id="etika-people-analytics">4. Etika people analytics</h2>
+<p>Data karyawan adalah <strong>data pribadi</strong>, bahkan sebagian (misalnya data kesehatan) termasuk data pribadi yang bersifat spesifik menurut <strong>UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong>, yang berlaku penuh sejak Oktober 2024.</p>
+<p>Prinsip yang perlu kamu pegang:</p>
+<ol>
+<li><strong>Tujuan yang jelas dan sah.</strong> Pakai data hanya untuk tujuan yang sudah dijelaskan kepada karyawan.</li>
+<li><strong>Seminimal mungkin.</strong> Ambil hanya kolom yang dibutuhkan. Untuk analisis, nama biasanya tidak perlu; ID cukup, bahkan lebih baik dianonimkan.</li>
+<li><strong>Agregat, bukan individu.</strong> Laporkan per kelompok dengan batas minimal (misalnya ≥ 5 orang).</li>
+<li><strong>Akses terbatas.</strong> File berisi gaji dan penilaian jangan dikirim lewat grup chat atau disimpan sembarangan.</li>
+<li><strong>Bukan alat pengintaian.</strong> Analitik untuk memperbaiki kondisi kerja, bukan untuk mencari-cari kesalahan orang tertentu.</li>
+<li><strong>Waspadai bias dalam model.</strong> Model prediksi yang dilatih dari data masa lalu bisa mewarisi diskriminasi masa lalu.</li>
+<li><strong>Jangan tempel data karyawan ke AI publik</strong> (DA-09).</li>
+</ol>
+<h2 id="contoh-laporan-baca-setelah-mengerjakan-sendiri">5. Contoh laporan (baca setelah mengerjakan sendiri)</h2>
+<details>
+<summary><strong>Klik untuk membuka contoh laporan</strong></summary>
+
+<hr>
+<p><strong>Kepada:</strong> Direktur Utama<br><strong>Dari:</strong> People Analytics<br><strong>Perihal:</strong> Turnover 2026, temuan dan rekomendasi<br><strong>Data per:</strong> 1 Desember 2026 (HRIS, exit interview, survei engagement 2026)</p>
+<p><strong>Ringkasan.</strong> Turnover 2026 memang naik: 25 karyawan keluar (Januari–November), tertinggi dalam 10 tahun terakhir, dengan turnover rate 14.5%. Kenaikan ini terkonsentrasi di <strong>Sales</strong>, yang kehilangan 12 orang (turnover 40%). Data survei mengarah ke <strong>kualitas kepemimpinan di Sales</strong> sebagai faktor utama, bukan semata-mata gaji. Kami merekomendasikan program penguatan supervisor Sales dan pemantauan triwulanan.</p>
+{{gambar:hr_turnover}}
+<p><strong>Temuan 1 · Sales menyumbang hampir separuh kepergian.</strong>
+12 dari 25 orang yang keluar berasal dari Sales (turnover 40.0%, dibanding 8.0% di Operasional dan 4.9% di IT). Marketing berada di posisi kedua (5 orang, 15.4%). Departemen lain kehilangan 1–4 orang; angka persentasenya tidak stabil karena kelompoknya kecil.</p>
+<p><strong>Temuan 2 · Exit interview menyebut &quot;karier&quot; dan &quot;gaji&quot;, tetapi survei anonim menunjuk ke atasan.</strong>
+Alasan keluar Sales di 2026 menurut exit interview: karier (4), gaji (4), atasan (2), lainnya (2). Namun di survei anonim, Sales memiliki skor terendah di perusahaan untuk umpan balik atasan (Q4: 2.31 dari 5; hanya 11% menjawab setuju/sangat setuju, dibanding 39% di seluruh perusahaan), engagement terendah (2.92 vs 3.27), dan eNPS −21 (perusahaan: +1). Alasan di exit interview kemungkinan adalah jawaban yang &quot;aman&quot;; survei anonim menunjukkan masalah yang lebih mendasar.</p>
+<p><strong>Temuan 3 · Kita kehilangan sebagian orang terbaik, dan sebagian orang baru.</strong>
+7 dari 25 orang yang keluar memiliki rating kinerja 4–5 (<em>regrettable</em>). 5 dari 25 keluar sebelum genap setahun bekerja. Secara umum, karyawan yang keluar memiliki engagement lebih rendah daripada yang bertahan (3.23 vs 3.66; d = 0.71).</p>
+<p><strong>Catatan tambahan · Operasional.</strong> Turnover Operasional masih wajar (8%), tetapi skor beban kerja (Q7) termasuk yang terendah (2.69; hanya 20% setuju bebannya masuk akal). Ini risiko burnout yang sebaiknya dicegah sebelum menjadi masalah turnover.</p>
+<p><strong>Rekomendasi</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="num">#</th>
+<th>Tindakan</th>
+<th>Pemilik</th>
+<th>Tenggat</th>
+<th>Ukuran keberhasilan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num">1</td>
+<td>Program coaching &amp; umpan balik untuk seluruh supervisor/manajer Sales, disertai <em>stay interview</em> dengan karyawan Sales berkinerja tinggi</td>
+<td>HRBP Sales + L&amp;D</td>
+<td>Mulai Januari 2027</td>
+<td>Q4 Sales naik ke ≥ 3.0 di <em>pulse survey</em> Juni 2027; turnover sukarela Sales H1 2027 turun</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td>Perkuat onboarding Sales (rencana 30-60-90, <em>buddy</em>)</td>
+<td>HR + Kepala Sales</td>
+<td>Februari 2027</td>
+<td>New hire turnover Sales &lt; 12 bulan turun</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td>Kaji beban kerja Operasional (jumlah orang per shift, lembur)</td>
+<td>HRBP Operasional</td>
+<td>Maret 2027</td>
+<td>Q7 Operasional naik; jam lembur turun</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td>Prioritaskan referral untuk mengisi posisi Sales (conversion 27.6%, time to hire 23 hari vs 43 hari via LinkedIn), dengan tetap menjaga keragaman kandidat</td>
+<td>Talent Acquisition</td>
+<td>Segera</td>
+<td>Time to hire Sales</td>
+</tr>
+</tbody></table></div>
+<p><strong>Keterbatasan</strong></p>
+<ul>
+<li>Survei anonim tidak bisa dihubungkan dengan individu yang keluar; hubungan antara skor atasan dan turnover bersifat korelasional di tingkat departemen.</li>
+<li>Kita belum punya data per atasan (siapa atasan siapa). Data ini dibutuhkan untuk melihat apakah masalahnya merata di seluruh Sales atau terpusat pada beberapa tim.</li>
+<li>Data 2026 belum lengkap (sampai November).</li>
+<li>Kompensasi Sales belum dibandingkan dengan pasar; alasan &quot;gaji&quot; tetap perlu dicek dengan data benchmark.</li>
+</ul>
+<hr>
+</details>
+
+<p>Bandingkan dengan laporanmu:</p>
+<ul>
+<li>Apakah kamu menemukan hal yang sama? Ada yang kamu temukan tapi tidak ada di contoh?</li>
+<li>Apakah ringkasanmu bisa dipahami dalam 30 detik?</li>
+<li>Apakah setiap rekomendasi punya ukuran keberhasilan?</li>
+<li>Apakah kamu menulis keterbatasan?</li>
+</ul>
+<h2 id="latihan-hr-07">6. Latihan HR-07</h2>
+<blockquote>
+<p>Angka-angka studi kasus bisa kamu cek otomatis di <strong>Lembar kerja Excel HR-07</strong> (kotak di atas halaman ini): turnover 2026, regrettable turnover, keluar sebelum 12 bulan, alasan keluar Sales, favorable Q4/Q7, dan eNPS.</p>
+</blockquote>
+<p><strong>H7.1</strong> Kerjakan studi kasus di bagian 3 sampai menjadi laporan satu halaman dan satu dashboard (dari DA-07).</p>
+<p><strong>H7.2</strong> Tulis kamus metrik untuk 5 metrik yang kamu pakai di laporan: definisi, rumus Excel, sumber data.</p>
+<p><strong>H7.3 (JASP)</strong> Uji apakah alasan keluar (Atasan vs lainnya) berbeda antara Sales dan non-Sales dengan chi-square. Apa kendalanya? (Petunjuk: lihat jumlah sel yang frekuensi harapannya kecil.)</p>
+<p><strong>H7.4 (berpikir)</strong> Direktur membaca laporanmu lalu berkata, &quot;Kalau begitu, pecat saja manajer Sales.&quot; Bagaimana kamu menanggapinya, berdasarkan bagian keterbatasan dan etika?</p>
+<p><strong>H7.5 (portofolio)</strong> Ubah laporanmu jadi versi portofolio: jelaskan bahwa datanya fiktif, apa pertanyaannya, langkah analisismu, temuan, dan apa yang kamu pelajari. Lihat HR-08.</p>
+<p>Lanjut ke <strong><a href="hr-08-karier-dan-portofolio.html">HR-08 · Karier dan Portofolio</a></strong>.</p>

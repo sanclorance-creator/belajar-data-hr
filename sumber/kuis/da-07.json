@@ -1,0 +1,126 @@
+{
+ "id": "da-07",
+ "title": "Visualisasi & dashboard",
+ "questions": [
+  {
+   "id": "da-07-01",
+   "q": "Grafik paling tepat untuk membandingkan headcount antar departemen adalah...",
+   "options": [
+    "Pie chart",
+    "Line chart",
+    "Bar chart",
+    "Scatter plot"
+   ],
+   "answer": 2,
+   "explain": "Bar memudahkan perbandingan panjang antar kategori. Urutkan dari besar ke kecil supaya lebih mudah dibaca."
+  },
+  {
+   "id": "da-07-02",
+   "q": "Grafik paling tepat untuk menunjukkan jumlah karyawan keluar per tahun dari 2017 sampai 2026 adalah...",
+   "options": [
+    "Line chart",
+    "Pie chart",
+    "Histogram",
+    "Tabel tanpa grafik"
+   ],
+   "answer": 0,
+   "explain": "Line chart menunjukkan tren dari waktu ke waktu dan memudahkan melihat lonjakan di tahun tertentu."
+  },
+  {
+   "id": "da-07-03",
+   "q": "Judul grafik mana yang paling baik?",
+   "options": [
+    "Grafik 1",
+    "Turnover per Departemen",
+    "Data HR 2026",
+    "Turnover Sales 40%, tertinggi di perusahaan"
+   ],
+   "answer": 3,
+   "explain": "Judul yang baik langsung menyampaikan temuan, sehingga pembaca menangkap pesannya dalam beberapa detik."
+  },
+  {
+   "id": "da-07-04",
+   "q": "Bar chart skor engagement dengan sumbu yang dimulai dari 3.0 (bukan 0) berisiko...",
+   "options": [
+    "Membuat grafik lebih jujur",
+    "Membesar-besarkan selisih kecil sehingga terlihat dramatis",
+    "Membuat grafik tidak bisa dicetak",
+    "Tidak ada risiko"
+   ],
+   "answer": 1,
+   "explain": "Panjang bar dibaca sebagai besaran. Sumbu yang tidak dimulai dari nol membuat selisih 3.2 vs 3.6 terlihat seperti dua kali lipat."
+  },
+  {
+   "id": "da-07-05",
+   "q": "Kenapa analis sering menghindari pie chart?",
+   "options": [
+    "Karena pie tidak bisa dibuat di Excel",
+    "Karena pie hanya untuk data uang",
+    "Karena mata manusia sulit membandingkan sudut dan luas, terutama kalau irisannya banyak dan mirip",
+    "Karena pie selalu berwarna-warni"
+   ],
+   "answer": 2,
+   "explain": "Bar jauh lebih mudah dibandingkan. Pie masih boleh untuk 2–3 bagian dengan perbedaan yang jelas."
+  },
+  {
+   "id": "da-07-06",
+   "q": "Untuk melihat hubungan antara skor engagement dan rating kinerja, grafik yang tepat adalah...",
+   "options": [
+    "Scatter plot",
+    "Pie chart",
+    "Funnel",
+    "Kartu KPI"
+   ],
+   "answer": 0,
+   "explain": "Scatter menampilkan dua variabel angka sekaligus. Trendline membantu melihat arah hubungannya."
+  },
+  {
+   "id": "da-07-07",
+   "q": "Untuk melihat bentuk sebaran gaji (menceng atau tidak), grafik yang tepat adalah...",
+   "options": [
+    "Line chart",
+    "Histogram",
+    "Pie chart",
+    "Stacked bar"
+   ],
+   "answer": 1,
+   "explain": "Histogram mengelompokkan nilai ke rentang dan menunjukkan berapa banyak data di tiap rentang, sehingga bentuk distribusinya terlihat."
+  },
+  {
+   "id": "da-07-08",
+   "q": "Prinsip warna yang baik untuk grafik temuan adalah...",
+   "options": [
+    "Setiap bar diberi warna berbeda supaya menarik",
+    "Pakai efek 3D dan bayangan",
+    "Gunakan warna pelangi untuk semua grafik",
+    "Bar lain abu-abu, satu bar yang penting diberi warna sorotan"
+   ],
+   "answer": 3,
+   "explain": "Kalau semua berwarna, tidak ada yang menonjol. Satu warna sorotan mengarahkan mata ke temuan utama."
+  },
+  {
+   "id": "da-07-09",
+   "q": "Kartu KPI di dashboard dihitung dengan COUNTIFS dan tidak berubah saat slicer diklik. Kenapa?",
+   "options": [
+    "Slicer hanya mengendalikan PivotTable yang terhubung, bukan rumus biasa",
+    "COUNTIFS rusak",
+    "Kartu KPI harus berupa gambar",
+    "Slicer hanya berfungsi di Google Sheets"
+   ],
+   "answer": 0,
+   "explain": "Kalau kartu harus ikut berubah, ambil angkanya dari PivotTable yang terhubung ke slicer."
+  },
+  {
+   "id": "da-07-10",
+   "q": "Di tata letak dashboard, informasi paling penting sebaiknya diletakkan di...",
+   "options": [
+    "Pojok kanan bawah",
+    "Sheet tersembunyi",
+    "Kiri atas",
+    "Paling bawah setelah semua grafik"
+   ],
+   "answer": 2,
+   "explain": "Orang membaca layar dari kiri atas. Taruh kartu KPI utama di sana, lalu tren dan rincian di bawahnya."
+  }
+ ]
+}

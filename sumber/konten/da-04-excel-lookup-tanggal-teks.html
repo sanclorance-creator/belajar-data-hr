@@ -1,0 +1,577 @@
+<!--
+judul: DA-04 · Lookup, Tanggal, dan Teks
+ringkas: Tujuan modul: mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).
+-->
+<h1>DA-04 · Lookup, Tanggal, dan Teks</h1>
+<aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel DA-04</p>
+    <p class="wb-callout__desc">25 contoh rumus siap pakai + 21 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-04-lookup-tanggal-teks.xlsx" download aria-label="Unduh lembar kerja DA-04: Lookup, tanggal, dan teks (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
+<p><strong>Tujuan modul:</strong> mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).</p>
+<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> dan sheet <strong>Jawaban</strong> dari DA-03.</p>
+<p><strong>Waktu:</strong> sekitar 3 jam. Bagian lookup adalah yang paling penting; kuasai itu dulu sebelum lanjut ke tanggal dan teks.</p>
+<p><strong>Alur modul ini:</strong></p>
+<ol>
+<li>Lookup: XLOOKUP, VLOOKUP, INDEX + MATCH, lookup kisaran</li>
+<li>Tanggal: DATE, DATEDIF, EOMONTH, NETWORKDAYS</li>
+<li>Teks: TRIM, PROPER, LEFT/RIGHT/MID, FIND, TEXTBEFORE</li>
+<li>Rumus dinamis: UNIQUE, SORT, FILTER</li>
+<li>Kesalahan umum, cek pemahaman, ringkasan</li>
+<li>Latihan</li>
+</ol>
+<blockquote>
+<p>Contoh di modul ini memakai karyawan yang <strong>bukan</strong> bagian soal latihan (terutama KRY-0123), jadi hasilnya boleh kamu cocokkan tanpa membocorkan jawaban.</p>
+</blockquote>
+<h2 id="lookup-mencari-data-berdasarkan-kunci">1. Lookup: mencari data berdasarkan kunci</h2>
+<p>Bayangkan kamu punya daftar 20 ID karyawan yang ikut pelatihan, dan kamu butuh departemen serta gaji mereka dari data induk. Mencari manual satu per satu itu lambat dan rawan salah. Lookup melakukannya otomatis.</p>
+<p>Syarat utamanya: ada <strong>kunci</strong> yang sama di kedua tempat, biasanya ID. Itu sebabnya setiap data karyawan yang baik punya ID unik.</p>
+<p><strong>Nama bukan kunci yang baik.</strong> Di data latihan ada <strong>26 nama lengkap yang dipakai lebih dari satu orang</strong>. Contohnya &quot;Lukman Harahap&quot; ada tiga orang: KRY-0023 (Operasional), KRY-0185 (Keuangan), dan KRY-0233 (Operasional). Lookup berdasarkan nama selalu mengambil orang <strong>pertama</strong> yang ditemukan, tanpa peringatan apa pun.</p>
+<h3 id="cara-berpikir-lookup">Cara berpikir lookup</h3>
+<p>Setiap lookup menjawab tiga pertanyaan:</p>
+<ol>
+<li><strong>Apa yang dicari?</strong> Misalnya <code>KRY-0123</code>.</li>
+<li><strong>Dicari di kolom mana?</strong> Kolom ID (<code>Karyawan!A:A</code>).</li>
+<li><strong>Hasilnya diambil dari kolom mana?</strong> Misalnya kolom gaji (<code>Karyawan!M:M</code>).</li>
+</ol>
+<p>Excel menemukan baris tempat ID itu berada, lalu mengambil isi kolom hasil <strong>di baris yang sama</strong>.</p>
+<h3 id="xlookup-cara-modern-pakai-ini">XLOOKUP (cara modern, pakai ini)</h3>
+<figure class="diagram" aria-label="Anatomi rumus XLOOKUP">
+<p class="formula__syntax">Bentuk umum: <code>=XLOOKUP(yang_dicari, kolom_tempat_mencari, kolom_hasil, [kalau_tidak_ketemu], [mode_cocok])</code></p>
+<p class="formula__line"><code>=XLOOKUP(<span data-n="1">"KRY-0123"</span>, <span data-n="2">Karyawan!A:A</span>, <span data-n="3">Karyawan!M:M</span>)</code><span class="formula__result">→ 8,550,000</span></p>
+<ol class="formula__legend">
+<li data-n="1"><span><b>Cari ini</b>ID karyawan yang dicari.</span></li>
+<li data-n="2"><span><b>Di kolom ini</b>kolom A, tempat semua ID berada.</span></li>
+<li data-n="3"><span><b>Ambil dari kolom ini</b>kolom M (Gaji), di baris yang sama dengan ID tadi.</span></li>
+</ol>
+<figcaption>Dua argumen dalam kurung siku boleh dilewati. Tanpa argumen keempat, ID yang tidak ada menghasilkan #N/A.</figcaption>
+</figure>
+
+<p><strong>Langkah demi langkah dengan sel:</strong></p>
+<ol>
+<li>Di sheet Jawaban, ketik <code>KRY-0123</code> di <code>D2</code>.</li>
+<li>Di <code>E2</code> ketik <code>=XLOOKUP(D2,Karyawan!A:A,Karyawan!B:B,&quot;Tidak ada&quot;)</code>, lalu Enter. Hasilnya <strong>Yoga Pratama</strong>.</li>
+<li>Ganti isi <code>D2</code> jadi <code>KRY-0007</code>. Nama di <code>E2</code> langsung berubah. Itulah gunanya merujuk ke sel, bukan mengetik ID langsung di rumus.</li>
+<li>Ganti <code>D2</code> jadi <code>KRY-9999</code>. Hasilnya &quot;Tidak ada&quot;, bukan error.</li>
+</ol>
+<p>Kelebihan XLOOKUP:</p>
+<ul>
+<li>Kolom hasil boleh di <strong>kiri</strong> kolom pencarian.</li>
+<li>Defaultnya <strong>cocok persis</strong>, jadi lebih aman.</li>
+<li>Ada argumen &quot;kalau tidak ketemu&quot;, tidak perlu IFERROR.</li>
+<li>Bisa mengembalikan beberapa kolom sekaligus: <code>=XLOOKUP(&quot;KRY-0123&quot;,Karyawan!A:A,Karyawan!F:H)</code> menghasilkan tiga sel berdampingan: <strong>Sales | Staff | Surabaya</strong> (Departemen, Level, Kota).</li>
+</ul>
+<h3 id="vlookup-cara-lama-tetap-wajib-paham">VLOOKUP (cara lama, tetap wajib paham)</h3>
+<p>Masih sangat banyak dipakai di file perusahaan dan <strong>sering muncul di tes Excel saat rekrutmen</strong>.</p>
+<figure class="diagram" aria-label="Anatomi rumus VLOOKUP">
+<p class="formula__syntax">Bentuk umum: <code>=VLOOKUP(yang_dicari, tabel, nomor_kolom, FALSE)</code></p>
+<p class="formula__line"><code>=VLOOKUP(<span data-n="1">"KRY-0123"</span>, <span data-n="2">Karyawan!A:Q</span>, <span data-n="3">7</span>, <span data-n="4">FALSE</span>)</code><span class="formula__result">→ Staff</span></p>
+<ol class="formula__legend">
+<li data-n="1"><span><b>Yang dicari</b>ID karyawan; harus ada di kolom paling kiri tabel.</span></li>
+<li data-n="2"><span><b>Tabel</b>kolom A sampai Q di sheet Karyawan.</span></li>
+<li data-n="3"><span><b>Nomor kolom</b>ambil kolom ke-7 dari kiri tabel, yaitu G (Level).</span></li>
+<li data-n="4"><span><b>FALSE</b>cocok persis. Lupa menulisnya = risiko hasil salah tanpa pesan error.</span></li>
+</ol>
+</figure>
+
+<p><strong>Cara menghitung nomor kolom:</strong> hitung dari kolom <strong>pertama tabel</strong> (bukan dari kolom A lembar kerja), mulai dari 1. Kalau tabelnya <code>Karyawan!A:Q</code>, maka A = 1, B = 2, ..., G = 7, M = 13. Kalau tabelnya dimulai dari kolom C (<code>Karyawan!C:Q</code>), maka C = 1.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>G</th>
+<th>H</th>
+<th>...</th>
+<th>M</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Isi</td>
+<td>ID</td>
+<td>Nama</td>
+<td>Gender</td>
+<td>Tgl lahir</td>
+<td>Pendidikan</td>
+<td>Departemen</td>
+<td>Level</td>
+<td>Kota</td>
+<td>...</td>
+<td>Gaji</td>
+</tr>
+<tr>
+<td>Nomor di <code>A:Q</code></td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>...</td>
+<td>13</td>
+</tr>
+</tbody></table></div>
+<p>Kelemahan yang harus kamu ingat:</p>
+<ol>
+<li>Kolom yang dicari <strong>harus paling kiri</strong> di tabel.</li>
+<li>Nomor kolom ditulis manual. Kalau ada kolom baru disisipkan, hasilnya bisa diam-diam salah.</li>
+<li><strong>Lupa menulis <code>FALSE</code></strong> adalah kesalahan klasik. Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error.</li>
+</ol>
+<h3 id="index-match">INDEX + MATCH</h3>
+<p>Kombinasi lama yang fleksibel, sering ditemui di file lama:</p>
+<pre><code>=INDEX(Karyawan!M:M, MATCH(&quot;KRY-0123&quot;, Karyawan!A:A, 0))        → 8,550,000
+</code></pre>
+<p>Baca dari dalam ke luar:</p>
+<ol>
+<li><code>MATCH(&quot;KRY-0123&quot;, Karyawan!A:A, 0)</code> mencari <strong>posisi</strong> KRY-0123 di kolom A. Hasilnya <strong>124</strong> (baris 124, karena baris 1 adalah header). Angka <code>0</code> artinya cocok persis.</li>
+<li><code>INDEX(Karyawan!M:M, 124)</code> mengambil isi baris ke-124 dari kolom M: <strong>8,550,000</strong>.</li>
+</ol>
+<p>Coba blok bagian <code>MATCH(...)</code> di formula bar lalu tekan <strong>F9</strong> untuk melihat angka 124, kemudian tekan <strong>Esc</strong>.</p>
+<h3 id="lookup-perkiraan-untuk-tabel-rentang">Lookup perkiraan untuk tabel rentang</h3>
+<p>Ada satu kasus di mana pencocokan perkiraan justru yang kita mau, yaitu tabel rentang. Contoh: menentukan grade berdasarkan gaji.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="num">Batas bawah (kolom V)</th>
+<th>Grade (kolom W)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num">0</td>
+<td>G1</td>
+</tr>
+<tr>
+<td class="num">8,000,000</td>
+<td>G2</td>
+</tr>
+<tr>
+<td class="num">15,000,000</td>
+<td>G3</td>
+</tr>
+<tr>
+<td class="num">25,000,000</td>
+<td>G4</td>
+</tr>
+</tbody></table></div>
+<pre><code>=XLOOKUP(M2, $V$2:$V$5, $W$2:$W$5, , -1)
+=VLOOKUP(M2, $V$2:$W$5, 2, TRUE)              ← versi lama, hasilnya sama
+</code></pre>
+<p>Argumen terakhir <code>-1</code> artinya &quot;kalau tidak ada yang persis sama, ambil yang lebih kecil terdekat&quot;. Contoh:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gaji</th>
+<th class="num">Batas bawah terdekat yang ≤ gaji</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8,550,000 (KRY-0123)</td>
+<td class="num">8,000,000</td>
+<td>G2</td>
+</tr>
+<tr>
+<td>15,350,000 (KRY-0007)</td>
+<td class="num">15,000,000</td>
+<td>G3</td>
+</tr>
+<tr>
+<td>7,800,000 (KRY-0001)</td>
+<td class="num">0</td>
+<td>G1</td>
+</tr>
+</tbody></table></div>
+<p>Ini lebih rapi daripada IF bertingkat kalau kategorinya banyak, dan batasnya bisa diubah tanpa menyentuh rumus.</p>
+<p>Syarat untuk versi <code>VLOOKUP(..., TRUE)</code>: kolom batas bawah <strong>harus urut dari kecil ke besar</strong>. XLOOKUP dengan <code>-1</code> tidak butuh syarat ini, tapi tetap lebih mudah dibaca kalau urut.</p>
+<p><strong>Jangan lupa <code>$</code>.</strong> Tabel grade harus dikunci (<code>$V$2:$V$5</code>) supaya tidak bergeser saat rumus disalin ke 300 baris.</p>
+<h2 id="tanggal">2. Tanggal</h2>
+<p>Ingat dari DA-02: tanggal adalah angka (nomor urut hari). Semua fungsi tanggal berangkat dari situ.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+<th>Contoh</th>
+<th>Hasil contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DATE(th,bl,tgl)</code></td>
+<td>Membuat tanggal</td>
+<td><code>=DATE(2026,12,1)</code></td>
+<td>1 Des 2026 (angka 46357)</td>
+</tr>
+<tr>
+<td><code>TODAY()</code></td>
+<td>Tanggal hari ini (berubah setiap hari)</td>
+<td><code>=TODAY()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>YEAR</code>, <code>MONTH</code>, <code>DAY</code></td>
+<td>Mengambil bagian tanggal</td>
+<td><code>=YEAR(I124)</code></td>
+<td>2023 (tahun masuk KRY-0123)</td>
+</tr>
+<tr>
+<td><code>DATEDIF(awal,akhir,&quot;y&quot;)</code></td>
+<td>Selisih tahun penuh</td>
+<td>Usia, masa kerja</td>
+<td></td>
+</tr>
+<tr>
+<td><code>DATEDIF(awal,akhir,&quot;m&quot;)</code></td>
+<td>Selisih bulan penuh</td>
+<td>Masa kerja dalam bulan</td>
+<td></td>
+</tr>
+<tr>
+<td><code>EOMONTH(tgl,0)</code></td>
+<td>Akhir bulan</td>
+<td><code>=EOMONTH(DATE(2020,3,1),0)</code></td>
+<td>31 Mar 2020</td>
+</tr>
+<tr>
+<td><code>NETWORKDAYS(awal,akhir,[libur])</code></td>
+<td>Jumlah hari kerja (Senin–Jumat), bisa dikurangi daftar libur</td>
+<td><code>=NETWORKDAYS(DATE(2026,12,1),DATE(2026,12,31))</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>TEXT(tgl,&quot;mmmm yyyy&quot;)</code></td>
+<td>Tanggal jadi teks</td>
+<td><code>=TEXT(DATE(2026,12,1),&quot;mmmm yyyy&quot;)</code></td>
+<td>December 2026</td>
+</tr>
+<tr>
+<td><code>WEEKDAY(tgl,2)</code></td>
+<td>Hari ke berapa (1 = Senin)</td>
+<td><code>=WEEKDAY(DATE(2026,12,1),2)</code></td>
+<td>2 (Selasa)</td>
+</tr>
+</tbody></table></div>
+<p>Contoh NETWORKDAYS dengan libur: kalau sel <code>X1</code> berisi tanggal 25 Desember 2026 (Jumat), <code>=NETWORKDAYS(DATE(2026,12,1),DATE(2026,12,31),X1)</code> menghasilkan 22.</p>
+<h3 id="datedif-fungsi-tersembunyi">DATEDIF: fungsi tersembunyi</h3>
+<p><code>DATEDIF</code> tidak muncul di daftar saran saat diketik, tapi berfungsi. Ini peninggalan versi lama yang tetap dipertahankan. Kamu harus mengetik seluruh argumennya sendiri.</p>
+<pre><code>Usia per 1 Desember 2026
+=DATEDIF(D2, DATE(2026,12,1), &quot;y&quot;)
+
+Masa kerja dalam tahun (dengan desimal), untuk karyawan aktif
+=DATEDIF(I2, DATE(2026,12,1), &quot;m&quot;)/12
+</code></pre>
+<p><strong>Contoh dengan KRY-0007</strong> (lahir 28 Juli 1990, masuk 1 Maret 2020, masih aktif):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hitungan</th>
+<th>Rumus (baris 8)</th>
+<th class="num">Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Usia</td>
+<td><code>=DATEDIF(D8,DATE(2026,12,1),&quot;y&quot;)</code></td>
+<td class="num">36</td>
+</tr>
+<tr>
+<td>Masa kerja (bulan)</td>
+<td><code>=DATEDIF(I8,DATE(2026,12,1),&quot;m&quot;)</code></td>
+<td class="num">81</td>
+</tr>
+<tr>
+<td>Masa kerja (tahun)</td>
+<td><code>=DATEDIF(I8,DATE(2026,12,1),&quot;m&quot;)/12</code></td>
+<td class="num">6.75</td>
+</tr>
+</tbody></table></div>
+<p>Kenapa masa kerja dihitung dari <strong>bulan dibagi 12</strong>, bukan <code>&quot;y&quot;</code>? Karena <code>&quot;y&quot;</code> membulatkan ke bawah: 6 tahun 9 bulan jadi 6. Untuk rata-rata, 6.75 lebih akurat.</p>
+<p>Urutan argumen DATEDIF harus <strong>awal dulu, lalu akhir</strong>. Kalau terbalik, hasilnya <code>#NUM!</code>.</p>
+<h3 id="kenapa-memakai-tanggal-acuan-bukan-today">Kenapa memakai tanggal acuan, bukan TODAY()?</h3>
+<p><code>TODAY()</code> berubah setiap hari. Laporan yang kamu buat hari ini akan menunjukkan angka berbeda kalau dibuka bulan depan. Di laporan resmi, biasanya ada <strong>tanggal cut-off</strong> (&quot;data per 1 Desember 2026&quot;). Taruh tanggal itu di satu sel, misalnya <code>Simulasi!C2</code>, dan rujuk dengan <code>$</code>. Semua soal di materi ini memakai 1 Desember 2026.</p>
+<h3 id="masa-kerja-untuk-yang-sudah-keluar">Masa kerja untuk yang sudah keluar</h3>
+<p>Karyawan yang sudah keluar masa kerjanya dihitung sampai tanggal keluar, bukan sampai hari ini:</p>
+<pre><code>=DATEDIF(I2, IF(J2=&quot;&quot;, DATE(2026,12,1), J2), &quot;m&quot;)/12
+</code></pre>
+<p>Contoh KRY-0001: masuk 26 Okt 2017, keluar 18 Sep 2024. Rumus di atas menghasilkan 82 bulan, atau sekitar 6.83 tahun.</p>
+<h3 id="menghitung-kejadian-per-tahun">Menghitung kejadian per tahun</h3>
+<p>&quot;Berapa orang yang masuk sepanjang 2024?&quot; Ada dua cara:</p>
+<pre><code>Cara 1 (COUNTIFS dua batas tanggal)
+=COUNTIFS(Karyawan!I:I,&quot;&gt;=&quot;&amp;DATE(2024,1,1),Karyawan!I:I,&quot;&lt;&quot;&amp;DATE(2025,1,1))    → 31
+
+Cara 2 (kolom bantu Tahun_Masuk = YEAR(I2), lalu COUNTIFS)
+=COUNTIFS(Karyawan!S:S,2024)
+</code></pre>
+<p>Perhatikan batas atas memakai <code>&quot;&lt;&quot;&amp;DATE(2025,1,1)</code>, bukan <code>&quot;&lt;=&quot;&amp;DATE(2024,12,31)</code>. Keduanya sama untuk tanggal tanpa jam, tapi pola &quot;kurang dari awal periode berikutnya&quot; lebih aman kalau suatu saat datanya punya jam.</p>
+<p>Dengan pola yang sama, jumlah karyawan yang <strong>keluar</strong> sepanjang 2025 adalah 19 (kolom J).</p>
+<h2 id="teks">3. Teks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Hasil</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TRIM</code></td>
+<td>Hapus spasi berlebih</td>
+<td><code>TRIM(&quot;  Kevin Tanjung&quot;)</code> → <code>Kevin Tanjung</code></td>
+</tr>
+<tr>
+<td><code>PROPER</code> / <code>UPPER</code> / <code>LOWER</code></td>
+<td>Ubah huruf besar-kecil</td>
+<td><code>PROPER(&quot;AYU WIJAYA&quot;)</code> → <code>Ayu Wijaya</code></td>
+</tr>
+<tr>
+<td><code>LEN</code></td>
+<td>Panjang teks</td>
+<td><code>LEN(&quot;KRY-0123&quot;)</code> → 8</td>
+</tr>
+<tr>
+<td><code>LEFT</code> / <code>RIGHT</code> / <code>MID</code></td>
+<td>Ambil sebagian teks</td>
+<td><code>RIGHT(&quot;KRY-0123&quot;,4)</code> → <code>0123</code></td>
+</tr>
+<tr>
+<td><code>FIND</code> / <code>SEARCH</code></td>
+<td>Posisi suatu karakter (SEARCH tidak peduli huruf besar-kecil)</td>
+<td><code>FIND(&quot; &quot;,&quot;Yoga Pratama&quot;)</code> → 5</td>
+</tr>
+<tr>
+<td><code>TEXTBEFORE</code> / <code>TEXTAFTER</code></td>
+<td>Ambil teks sebelum/sesudah pemisah</td>
+<td><code>TEXTAFTER(&quot;Yoga Pratama&quot;,&quot; &quot;)</code> → <code>Pratama</code></td>
+</tr>
+<tr>
+<td><code>SUBSTITUTE</code></td>
+<td>Ganti teks</td>
+<td><code>SUBSTITUTE(&quot;Rp 7.500.000&quot;,&quot;.&quot;,&quot;&quot;)</code> → <code>Rp 7500000</code></td>
+</tr>
+<tr>
+<td><code>&amp;</code> / <code>CONCAT</code> / <code>TEXTJOIN</code></td>
+<td>Sambung teks</td>
+<td><code>=B2&amp;&quot; - &quot;&amp;F2</code> → <code>Ayu Santoso - HR</code></td>
+</tr>
+<tr>
+<td><code>VALUE</code></td>
+<td>Teks angka jadi angka</td>
+<td><code>VALUE(&quot;0123&quot;)</code> → 123</td>
+</tr>
+</tbody></table></div>
+<p>Contoh <code>TRIM</code> dan <code>PROPER</code> di atas diambil dari sheet <strong>Data_Kotor</strong>, yang akan kamu bersihkan di DA-05.</p>
+<h3 id="membedah-left-find-langkah-demi-langkah">Membedah LEFT + FIND langkah demi langkah</h3>
+<p>Cara lama mengambil nama depan (masih sering ditemui):</p>
+<pre><code>=LEFT(B124, FIND(&quot; &quot;,B124)-1)        → Yoga
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="num">Langkah</th>
+<th>Bagian rumus</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num">1</td>
+<td><code>B124</code></td>
+<td><code>Yoga Pratama</code></td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td><code>FIND(&quot; &quot;,B124)</code></td>
+<td>5 (spasi ada di karakter ke-5)</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td><code>5-1</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td><code>LEFT(B124,4)</code></td>
+<td><code>Yoga</code></td>
+</tr>
+</tbody></table></div>
+<p>Nama belakang dengan cara lama:</p>
+<pre><code>=MID(B124, FIND(&quot; &quot;,B124)+1, 100)    → Pratama
+</code></pre>
+<p>MID mulai mengambil dari karakter <strong>setelah</strong> spasi (posisi 6), sebanyak 100 karakter. Angka 100 hanya &quot;cukup besar&quot;; MID berhenti sendiri di akhir teks.</p>
+<h3 id="teks-yang-terlihat-seperti-angka">Teks yang terlihat seperti angka</h3>
+<p><code>RIGHT(&quot;KRY-0123&quot;,4)</code> menghasilkan <code>0123</code>, tapi itu <strong>teks</strong>, rata kiri, dan tidak bisa dijumlahkan. Bungkus dengan <code>VALUE(...)</code> supaya jadi angka 123. Masalah teks vs angka ini akan muncul terus di DA-05.</p>
+<h2 id="rumus-dinamis-unique-sort-filter">4. Rumus dinamis: UNIQUE, SORT, FILTER</h2>
+<p>Excel 365 punya rumus yang hasilnya <strong>&quot;tumpah&quot;</strong> (<em>spill</em>) ke banyak sel sekaligus. Cukup tulis di satu sel. Hasilnya diberi garis biru tipis; hanya sel pertama yang berisi rumus.</p>
+<pre><code>Daftar kota unik (5 kota):
+=UNIQUE(Karyawan!H2:H301)
+
+Daftar kota unik, urut abjad:
+=SORT(UNIQUE(Karyawan!H2:H301))     → Bandung, Jakarta, Makassar, Medan, Surabaya
+
+Semua Manager aktif (seluruh kolom, 10 baris):
+=FILTER(Karyawan!A2:Q301, (Karyawan!G2:G301=&quot;Manager&quot;)*(Karyawan!K2:K301=&quot;Aktif&quot;))
+
+Berapa banyak hasilnya?
+=ROWS(FILTER(Karyawan!A2:A301, (Karyawan!G2:G301=&quot;Manager&quot;)*(Karyawan!K2:K301=&quot;Aktif&quot;)))   → 10
+
+Median gaji karyawan aktif:
+=MEDIAN(FILTER(Karyawan!M2:M301, Karyawan!K2:K301=&quot;Aktif&quot;))
+</code></pre>
+<p>Catatan:</p>
+<ul>
+<li>Di FILTER, tanda <code>*</code> berarti <strong>DAN</strong>, tanda <code>+</code> berarti <strong>ATAU</strong>. Setiap syarat ditulis dalam kurung sendiri.</li>
+<li>Kalau muncul <code>#SPILL!</code>, ada sel di area tumpahan yang sudah terisi. Kosongkan area di bawah/kanan rumus.</li>
+<li>Kalau FILTER tidak menemukan apa pun, hasilnya <code>#CALC!</code>. Tambahkan argumen ketiga: <code>=FILTER(..., ..., &quot;Tidak ada&quot;)</code>.</li>
+<li>Rumus dinamis lebih aman memakai range yang jelas (<code>F2:F301</code>) daripada satu kolom penuh (<code>F:F</code>), supaya tidak memproses sejuta baris kosong.</li>
+<li>Excel versi lama (2016/2019) belum punya fungsi ini dan menampilkan <code>#NAME?</code>. Lembar kerja Excel menyediakan rumus alternatif klasik untuk setiap soal.</li>
+</ul>
+<h2 id="kesalahan-umum-dan-cara-memperbaikinya">5. Kesalahan umum dan cara memperbaikinya</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#N/A</code> padahal ID-nya ada</td>
+<td>Spasi tersembunyi (<code>&quot;KRY-0123 &quot;</code>), atau format beda (<code>KRY-123</code> vs <code>KRY-0123</code>)</td>
+<td>Cek <code>=LEN(sel)</code>. Bersihkan dengan TRIM</td>
+</tr>
+<tr>
+<td><code>#N/A</code> untuk ID berupa angka</td>
+<td>Satu sisi angka, sisi lain teks (<code>123</code> vs <code>&quot;123&quot;</code>)</td>
+<td>Samakan tipenya dengan VALUE atau <code>&amp;&quot;&quot;</code></td>
+</tr>
+<tr>
+<td>VLOOKUP mengambil data orang lain</td>
+<td>Lupa <code>FALSE</code>, jadi pakai cocok perkiraan</td>
+<td>Selalu tulis <code>FALSE</code> (atau pakai XLOOKUP)</td>
+</tr>
+<tr>
+<td>Hasil VLOOKUP salah kolom setelah ada kolom baru</td>
+<td>Nomor kolom ditulis manual</td>
+<td>Pakai XLOOKUP atau INDEX + MATCH</td>
+</tr>
+<tr>
+<td>Rumus benar di baris 1, salah di baris bawah</td>
+<td>Tabel lookup tidak dikunci <code>$</code></td>
+<td>Kunci dengan F4: <code>$V$2:$W$5</code></td>
+</tr>
+<tr>
+<td><code>#NUM!</code> di DATEDIF</td>
+<td>Tanggal awal lebih besar dari tanggal akhir</td>
+<td>Tukar urutan argumen</td>
+</tr>
+<tr>
+<td><code>#VALUE!</code> di fungsi tanggal</td>
+<td>Tanggal tersimpan sebagai teks</td>
+<td>Ubah ke tanggal asli (DA-05)</td>
+</tr>
+<tr>
+<td>Angka laporan berubah sendiri</td>
+<td>Memakai <code>TODAY()</code></td>
+<td>Pakai tanggal cut-off yang tetap</td>
+</tr>
+<tr>
+<td><code>#SPILL!</code></td>
+<td>Area hasil tumpahan terhalang</td>
+<td>Kosongkan sel di bawah/kanan</td>
+</tr>
+</tbody></table></div>
+<h2 id="cek-pemahaman">6. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Kenapa <code>=VLOOKUP(D2,Karyawan!A:Q,7)</code> berbahaya walaupun tidak error?</strong></summary>
+
+<p>Argumen keempat tidak ditulis, sehingga VLOOKUP memakai pencocokan <strong>perkiraan</strong> (TRUE). Kalau ID yang dicari tidak persis ada, VLOOKUP diam-diam mengambil baris lain yang &quot;terdekat&quot;. Hasilnya terlihat wajar padahal milik orang lain. Selalu tulis <code>FALSE</code> untuk lookup ID.</p>
+</details>
+
+<details>
+<summary><strong>2. Di tabel <code>Karyawan!C:Q</code>, kolom Departemen (F) adalah kolom ke berapa?</strong></summary>
+
+<p>Ke-4. Hitungan dimulai dari kolom pertama tabel: C = 1, D = 2, E = 3, F = 4.</p>
+</details>
+
+<details>
+<summary><strong>3. Masuk 1 Maret 2020, per 1 Des 2026. Kenapa DATEDIF "y" memberi 6, sedangkan "m"/12 memberi 6.75?</strong></summary>
+
+<p><code>&quot;y&quot;</code> hanya menghitung tahun <strong>penuh</strong> (6 tahun), sisa 9 bulan dibuang. <code>&quot;m&quot;</code> menghitung 81 bulan penuh, dibagi 12 = 6.75 tahun. Untuk rata-rata masa kerja, versi desimal lebih tepat.</p>
+</details>
+
+<details>
+<summary><strong>4. XLOOKUP berdasarkan nama "Lukman Harahap" menghasilkan KRY-0023. Apa masalahnya?</strong></summary>
+
+<p>Ada tiga orang bernama Lukman Harahap. XLOOKUP selalu mengambil yang pertama ditemukan, jadi data dua orang lainnya tidak pernah terambil dan tidak ada error yang memperingatkan. Kunci lookup harus unik, yaitu ID.</p>
+</details>
+
+<h2 id="ringkasan">7. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Rumus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ambil data berdasarkan ID</td>
+<td><code>=XLOOKUP(id, kolom_ID, kolom_hasil, &quot;Tidak ada&quot;)</code></td>
+</tr>
+<tr>
+<td>Versi lama</td>
+<td><code>=VLOOKUP(id, tabel, no_kolom, FALSE)</code> / <code>=INDEX(hasil, MATCH(id, kolom_ID, 0))</code></td>
+</tr>
+<tr>
+<td>Kategori dari tabel batas</td>
+<td><code>=XLOOKUP(nilai, batas, kategori, , -1)</code></td>
+</tr>
+<tr>
+<td>Usia / masa kerja</td>
+<td><code>=DATEDIF(awal, akhir, &quot;y&quot;)</code> / <code>&quot;m&quot;</code> dibagi 12</td>
+</tr>
+<tr>
+<td>Hitung per tahun</td>
+<td><code>COUNTIFS(kolom,&quot;&gt;=&quot;&amp;DATE(th,1,1),kolom,&quot;&lt;&quot;&amp;DATE(th+1,1,1))</code></td>
+</tr>
+<tr>
+<td>Rapikan teks</td>
+<td><code>TRIM</code>, <code>PROPER</code>, <code>SUBSTITUTE</code></td>
+</tr>
+<tr>
+<td>Potong teks</td>
+<td><code>TEXTBEFORE</code>/<code>TEXTAFTER</code>, atau <code>LEFT</code>/<code>MID</code> + <code>FIND</code></td>
+</tr>
+<tr>
+<td>Daftar unik, saring</td>
+<td><code>UNIQUE</code>, <code>SORT</code>, <code>FILTER</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="latihan-da-04">8. Latihan DA-04</h2>
+<p>Kunci: <a href="kunci-jawaban.html">kunci-jawaban</a> bagian DA-04.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel DA-04</strong> (kotak di atas halaman ini), termasuk tabel lookup 8 karyawan yang tinggal kamu isi dan tarik ke bawah.</p>
+</blockquote>
+<p><strong>4.1</strong> Berapa gaji pokok KRY-0150? (XLOOKUP)</p>
+<p><strong>4.2</strong> KRY-0042 bekerja di departemen apa? (XLOOKUP)</p>
+<p><strong>4.3</strong> Kerjakan 4.2 dengan VLOOKUP. Kolom ke berapa yang harus kamu tulis?</p>
+<p><strong>4.4</strong> Berapa usia KRY-0001 per 1 Desember 2026?</p>
+<p><strong>4.5</strong> Buat kolom bantu <code>Usia</code>. Berapa rata-rata usia karyawan aktif?</p>
+<p><strong>4.6</strong> Buat kolom bantu <code>Masa_Kerja</code> (tahun, pakai DATEDIF bulan dibagi 12). Berapa rata-rata masa kerja karyawan aktif?</p>
+<p><strong>4.7</strong> Berapa orang yang masuk (direkrut) sepanjang 2025?</p>
+<p><strong>4.8</strong> Berapa orang yang keluar sepanjang 2026 (sampai 30 November)?</p>
+<p><strong>4.9</strong> Ambil nama depan KRY-0007 dengan TEXTBEFORE.</p>
+<p><strong>4.10</strong> Kerjakan 4.9 dengan LEFT + FIND.</p>
+<p><strong>4.11 (tanpa kunci angka)</strong> Di sheet baru, buat daftar 5 ID: KRY-0010, KRY-0020, KRY-0030, KRY-0040, KRY-9999. Ambil nama, departemen, dan status mereka dengan <strong>satu</strong> XLOOKUP per baris yang mengembalikan beberapa kolom sekaligus. Apa yang terjadi pada KRY-9999? Buat supaya tampil &quot;ID tidak ditemukan&quot;.</p>
+<p><strong>4.12 (tanpa kunci angka)</strong> Pakai <code>FILTER</code> untuk menampilkan semua karyawan aktif yang engagement-nya di bawah 3 <strong>dan</strong> rating kinerjanya 4 ke atas. Ini kelompok yang di HR sering disebut &quot;<em>talent at risk</em>&quot;: berkinerja bagus tapi mulai tidak betah. Ada berapa orang? Dari departemen mana saja?</p>
+<p><strong>4.13 (refleksi)</strong> Kenapa nama karyawan bukan kunci lookup yang baik? Tuliskan satu kejadian nyata yang bisa terjadi kalau kamu memakai nama sebagai kunci.</p>
+<p>Lanjut ke <strong><a href="da-05-excel-data-cleaning.html">DA-05 · Data Cleaning</a></strong>.</p>

@@ -3,166 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HR-05 · Kompensasi dan Aturan Ketenagakerjaan · Belajar Data &amp; HR</title>
+  <title>HR-05 Kompensasi dan Aturan Ketenagakerjaan | Belajar Data &amp; HR</title>
   <meta name="description" content="Tujuan modul: memahami komponen kompensasi, cara perusahaan menyusun struktur gaji, aturan dasar ketenagakerjaan Indonesia yang paling sering muncul di pekerjaan HR, dan cara menghitung hal-hal sehari-hari seperti THR, lembur, dan potongan BPJS.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="light dark">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/buku.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="hr-05-kompensasi-dan-aturan-ketenagakerjaan" data-track="hr" data-minutes="70">
+<body data-page="hr-05-kompensasi-dan-aturan-ketenagakerjaan" data-jenis="materi" data-jalur="hr" data-minutes="70">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
-
   <div class="app-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi dan daftar materi">
       <div class="sidebar__head">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="brand__name">Belajar Data &amp; HR</span>
-        </a>
-        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
       </div>
-
-      <nav class="app-nav" aria-label="Navigasi utama">
-        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
-        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
-        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
-        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
-      </nav>
-
-      <div class="sidebar__search">
-        <label class="sr-only" for="module-filter">Cari modul</label>
-        <div class="search-field">
-          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="module-filter"
-            class="search-field__input"
-            placeholder="Cari modul"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="Cari modul"
-          >
-          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
-        </div>
-      </div>
-
-      <div class="sidebar__scroll">
-        <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
-    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
-    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
-    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
-    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
-    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
-    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
-    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
-    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
-    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
-    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
-    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
-    <li><a class="side-nav__link is-current" aria-current="page" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
-    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
-    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
-  </ul>
-</nav>
-        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
-      </div>
-
-      <div class="sidebar__foot">
-        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
-        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Unduh file latihan</span>
-        </a>
-      </div>
+      <nav class="app-nav" aria-label="Navigasi utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
+      <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.7"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false" aria-label="Cari modul"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+      <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p><ul class="side-nav__list" data-jalur="mulai"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li></ul><p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li></ul><p class="side-nav__group" data-track="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">SQL-01</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">SQL-02</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">SQL-03</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">SQL-04</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li></ul><p class="side-nav__group" data-track="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">PY-01</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">PY-02</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">PY-03</span><span class="side-nav__label">Meringkas &amp; membersihkan data</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">PY-04</span><span class="side-nav__label">Grafik, statistik &amp; laporan</span></a></li></ul><p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul><p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p><ul class="side-nav__list" data-jalur="ref"><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+      <div class="sidebar__foot"><div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div></div>
     </aside>
-
     <div class="app-workspace">
       <header class="topbar">
         <div class="topbar__left">
-          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur HR</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">HR-05 Kompensasi &amp; aturan kerja</span></nav>
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <a class="brand brand--atas" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+          <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
         </div>
-
         <div class="topbar__right">
           <span class="topbar__reading" id="reading-time" hidden></span>
           <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+          <button type="button" class="icon-btn tema-btn" id="tema" aria-pressed="false" aria-label="Mode gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
         </div>
-
-        <div class="read-progress" aria-hidden="true">
-          <div class="read-progress__bar" id="read-progress-bar"></div>
-        </div>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
       </header>
-
-      <main id="main-content" class="app-main lesson-main" tabindex="-1">
-        <div class="lesson-grid">
-          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
-            <div class="lesson-rail__sticky">
-              <div class="toc-shell" id="toc-shell">
-                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
-                  <span class="toc-toggle__label">Di halaman ini</span>
-                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <div class="toc-shell__body" id="toc-body">
-                  <nav class="toc" aria-labelledby="toc-title">
-  <p class="toc__title" id="toc-title">Di halaman ini</p>
-  <ol class="toc__list">
-    <li><a class="toc__link" href="#total-rewards-kompensasi-lebih-dari-gaji">Total rewards: kompensasi lebih dari gaji</a></li>
-    <li><a class="toc__link" href="#menyusun-struktur-gaji">Menyusun struktur gaji</a></li>
-    <li><a class="toc__link" href="#aturan-dasar-ketenagakerjaan">Aturan dasar ketenagakerjaan</a></li>
-    <li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li>
-    <li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li>
-    <li><a class="toc__link" href="#ringkasan">Ringkasan</a></li>
-    <li><a class="toc__link" href="#latihan-hr-05">Latihan HR-05</a></li>
-    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
-  </ol>
-</nav>
-                </div>
-              </div>
-              <div class="rail-meta">
-                <p class="article-meta"><span class="article-meta__code">HR-05</span><span>Jalur HR</span><span>~70 menit</span><span>10 soal kuis</span></p>
-              </div>
-            </div>
-          </aside>
-
-          <div class="lesson-article-col">
-            <aside class="wb-callout" aria-label="Lembar kerja Excel">
+      <main id="main-content" class="app-main" tabindex="-1">
+<header class="bab"><div class="bab__dalam"><div class="bab__teks"><p class="bab__kode">HR-05 <span>dari jalur HR</span></p><h1>Kompensasi dan Aturan Ketenagakerjaan</h1><p class="bab__lead">Memahami komponen kompensasi, cara perusahaan menyusun struktur gaji, aturan dasar ketenagakerjaan Indonesia yang paling sering muncul di pekerjaan HR, dan cara menghitung hal-hal sehari-hari seperti THR, lembur, dan potongan BPJS.</p><ul class="bab__info"><li>70 menit belajar</li><li>10 soal kuis</li></ul></div><div class="bab__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="s" x="14" y="95" width="27" height="8" rx="4"/><rect class="p" x="14" y="85" width="27" height="8" rx="4"/><rect class="a" x="14" y="75" width="27" height="8" rx="4"/><rect class="s" x="47" y="95" width="27" height="8" rx="4"/><rect class="p" x="47" y="85" width="27" height="8" rx="4"/><rect class="s" x="47" y="75" width="27" height="8" rx="4"/><rect class="p" x="47" y="65" width="27" height="8" rx="4"/><rect class="a" x="47" y="55" width="27" height="8" rx="4"/><rect class="s" x="80" y="95" width="27" height="8" rx="4"/><rect class="p" x="80" y="85" width="27" height="8" rx="4"/><rect class="s" x="80" y="75" width="27" height="8" rx="4"/><rect class="p" x="80" y="65" width="27" height="8" rx="4"/><rect class="s" x="80" y="55" width="27" height="8" rx="4"/><rect class="p" x="80" y="45" width="27" height="8" rx="4"/><rect class="s" x="80" y="35" width="27" height="8" rx="4"/><rect class="a" x="80" y="25" width="27" height="8" rx="4"/></svg></div></div></header>
+<div class="lesson-main"><div class="lesson-grid"><aside class="lesson-rail" aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span class="toc-toggle__label">Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="toc-shell__body" id="toc-body"><nav class="toc" aria-labelledby="toc-title"><p class="toc__title" id="toc-title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#total-rewards-kompensasi-lebih-dari-gaji">Total rewards: kompensasi lebih dari gaji</a></li><li><a class="toc__link" href="#menyusun-struktur-gaji">Menyusun struktur gaji</a></li><li><a class="toc__link" href="#aturan-dasar-ketenagakerjaan">Aturan dasar ketenagakerjaan</a></li><li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-hr-05">Latihan HR-05</a></li><li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li></ol></nav></div></div></aside><div class="lesson-article-col"><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel HR-05</p>
     <p class="wb-callout__desc">18 contoh rumus siap pakai + 16 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -172,10 +53,6 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-
-            <article class="prose">
-              <h1>HR-05 · Kompensasi dan Aturan Ketenagakerjaan</h1>
-<p><strong>Tujuan modul:</strong> memahami komponen kompensasi, cara perusahaan menyusun struktur gaji, aturan dasar ketenagakerjaan Indonesia yang paling sering muncul di pekerjaan HR, dan cara menghitung hal-hal sehari-hari seperti THR, lembur, dan potongan BPJS.</p>
 <blockquote>
 <p><strong>Penting: aturan bisa berubah.</strong> Bagian aturan di modul ini disusun berdasarkan peraturan yang diketahui sampai <strong>pertengahan 2026</strong>. Hukum ketenagakerjaan Indonesia sedang dalam masa perubahan: Mahkamah Konstitusi lewat <strong>Putusan No. 168/PUU-XXI/2023</strong> (diucapkan 31 Oktober 2024) memerintahkan pembentuk undang-undang membuat <strong>UU Ketenagakerjaan baru</strong> paling lama dua tahun, sekaligus mengubah tafsir beberapa pasal. Sebelum memakai angka atau aturan di sini untuk keputusan nyata, <strong>cek sumber resmi terbaru</strong>: JDIH Kemnaker (jdih.kemnaker.go.id), JDIH BPK (peraturan.bpk.go.id), situs BPJS, dan DJP (pajak.go.id). Untuk kasus nyata, konsultasikan dengan tim legal/IR.</p>
 </blockquote>
@@ -740,40 +617,13 @@ Total lembur                          = Rp165.000
 <li><strong>H5.3</strong> Perusahaan: Kesehatan 240.000 + JHT 222.000 + JP 120.000 + JKK 14.400 + JKM 18.000 = <strong>Rp614.400</strong>. Karyawan: Kesehatan 60.000 + JHT 120.000 + JP 60.000 = <strong>Rp240.000</strong>.</li>
 </ul>
 <p>Lanjut ke <strong><a href="hr-06-engagement-dan-hubungan-karyawan.html">HR-06 · Engagement dan Hubungan Karyawan</a></strong>.</p>
-
-            </article>
-
-            <div class="lesson-done">
-              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-            </div>
-
-            <section class="quiz" id="kuis" data-quiz-id="hr-05" data-mode="practice" aria-labelledby="kuis-title">
-  <p class="eyebrow">Kuis HR-05</p>
-  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
-  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
-  <script type="application/json" class="quiz__data">{"id":"hr-05","title":"Kompensasi & aturan kerja","questions":[{"id":"hr-05-01","q":"Gaji Rp6.750.000 di grade dengan midpoint Rp7.500.000. Berapa compa-ratio-nya?","options":["1.11","0.90","0.75","1.00"],"answer":1,"explain":"Compa-ratio = gaji aktual ÷ midpoint = 6.750.000 ÷ 7.500.000 = 0.90. Rentang 0.90–1.10 dianggap wajar."},{"id":"hr-05-02","q":"Pernyataan mana yang benar tentang PKWT (karyawan kontrak)?","options":["Boleh ada masa percobaan 3 bulan","Tidak ada batas waktu kontrak","Total paling lama 5 tahun termasuk perpanjangan, dan saat berakhir wajib ada uang kompensasi","Tidak berhak atas THR"],"answer":2,"explain":"Masa percobaan di PKWT batal demi hukum. Uang kompensasi = 1 bulan upah per 12 bulan kerja, proporsional kalau kurang. Karyawan PKWT juga berhak THR."},{"id":"hr-05-03","q":"Upah pokok + tunjangan tetap Rp5.190.000. Karyawan lembur 3 jam di hari kerja. Berapa upah lemburnya?","options":["Rp90.000","Rp135.000","Rp180.000","Rp165.000"],"answer":3,"explain":"Upah sejam = 5.190.000 ÷ 173 = Rp30.000. Jam ke-1: 1.5 × 30.000 = 45.000. Jam ke-2 dan ke-3: 2 × 30.000 × 2 = 120.000. Total Rp165.000."},{"id":"hr-05-04","q":"Karyawan dengan upah Rp6.000.000 dan masa kerja 8 bulan berhak atas THR sebesar...","options":["Rp4.000.000","Rp6.000.000","Rp3.000.000","Tidak berhak karena belum 12 bulan"],"answer":0,"explain":"Masa kerja ≥ 1 bulan tapi \u003c 12 bulan dihitung proporsional: 8/12 × 6.000.000 = Rp4.000.000."},{"id":"hr-05-05","q":"THR keagamaan wajib dibayar paling lambat...","options":["Pada hari raya","7 hari sebelum hari raya keagamaan","30 hari sebelum hari raya","Bersama gaji bulan berikutnya"],"answer":1,"explain":"Ketentuan THR diatur dalam Permenaker No. 6 Tahun 2016."},{"id":"hr-05-06","q":"Cuti tahunan paling sedikit berapa hari, dan kapan haknya muncul?","options":["12 hari kerja, setelah bekerja 12 bulan terus-menerus","6 hari kerja, sejak hari pertama","14 hari kerja, setelah 6 bulan","30 hari kalender, setelah 2 tahun"],"answer":0,"explain":"Cuti lain seperti haid, menikah, dan keluarga meninggal diatur di UU dan PP/PKB perusahaan."},{"id":"hr-05-07","q":"Iuran BPJS Kesehatan sebesar 5% dari upah dibagi menjadi...","options":["2.5% perusahaan, 2.5% karyawan","5% ditanggung karyawan seluruhnya","5% ditanggung perusahaan seluruhnya","4% perusahaan, 1% dipotong dari karyawan"],"answer":3,"explain":"Untuk upah Rp8 juta: perusahaan Rp320.000, karyawan Rp80.000. Ada batas atas upah perhitungan Rp12.000.000."},{"id":"hr-05-08","q":"Kenapa membedakan tunjangan tetap dan tidak tetap itu penting?","options":["Karena tunjangan tidak tetap tidak kena pajak","Karena tunjangan tetap hanya untuk manajer","Karena perhitungan lembur, THR, dan pesangon memakai upah pokok + tunjangan tetap","Karena tunjangan tidak tetap wajib dibayar tunai"],"answer":2,"explain":"Uang makan dan transport per hari hadir termasuk tidak tetap, sehingga tidak masuk dasar perhitungan lembur dan THR."},{"id":"hr-05-09","q":"Konsep psikologi yang menjelaskan kenapa orang membandingkan rasio usaha : imbalan miliknya dengan orang lain adalah...","options":["Goal-Setting Theory","Equity Theory (Adams)","Model 70-20-10","Model Kirkpatrick"],"answer":1,"explain":"Kalau merasa tidak adil, motivasi turun dan niat keluar naik. Karena itu struktur gaji perlu keadilan internal dan eksternal."},{"id":"hr-05-10","q":"Kenapa aturan ketenagakerjaan di materi HR-05 perlu dicek ulang ke sumber resmi sebelum dipakai?","options":["Karena materi ini fiktif","Karena aturan hanya berlaku di Jakarta","Karena perusahaan bebas tidak mengikuti aturan","Karena aturan bisa berubah, dan Putusan MK 168/PUU-XXI/2023 memerintahkan dibuatnya UU Ketenagakerjaan baru"],"answer":3,"explain":"Cek JDIH Kemnaker, JDIH BPK, situs BPJS, dan DJP untuk aturan terbaru. Untuk kasus nyata, libatkan tim legal/IR."}]}</script>
-</section>
-            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-04-manajemen-kinerja.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-04 Manajemen kinerja</span></a><a class="pager__link pager__link--next" href="hr-06-engagement-dan-hubungan-karyawan.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-06 Engagement &amp; hubungan karyawan</span></a></nav>
-          </div>
-        </div>
+</article>
+<div class="lesson-done"><button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button><p class="lesson-done__hint">Tersimpan otomatis di perangkat ini.</p></div>
+<section class="quiz" id="kuis" data-quiz-id="hr-05" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis: cek pemahamanmu</h2><div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "hr-05", "title": "Kompensasi & aturan kerja", "questions": [{"id": "hr-05-01", "q": "Gaji Rp6.750.000 di grade dengan midpoint Rp7.500.000. Berapa compa-ratio-nya?", "options": ["1.11", "0.90", "0.75", "1.00"], "answer": 1, "explain": "Compa-ratio = gaji aktual ÷ midpoint = 6.750.000 ÷ 7.500.000 = 0.90. Rentang 0.90–1.10 dianggap wajar."}, {"id": "hr-05-02", "q": "Pernyataan mana yang benar tentang PKWT (karyawan kontrak)?", "options": ["Boleh ada masa percobaan 3 bulan", "Tidak ada batas waktu kontrak", "Total paling lama 5 tahun termasuk perpanjangan, dan saat berakhir wajib ada uang kompensasi", "Tidak berhak atas THR"], "answer": 2, "explain": "Masa percobaan di PKWT batal demi hukum. Uang kompensasi = 1 bulan upah per 12 bulan kerja, proporsional kalau kurang. Karyawan PKWT juga berhak THR."}, {"id": "hr-05-03", "q": "Upah pokok + tunjangan tetap Rp5.190.000. Karyawan lembur 3 jam di hari kerja. Berapa upah lemburnya?", "options": ["Rp90.000", "Rp135.000", "Rp180.000", "Rp165.000"], "answer": 3, "explain": "Upah sejam = 5.190.000 ÷ 173 = Rp30.000. Jam ke-1: 1.5 × 30.000 = 45.000. Jam ke-2 dan ke-3: 2 × 30.000 × 2 = 120.000. Total Rp165.000."}, {"id": "hr-05-04", "q": "Karyawan dengan upah Rp6.000.000 dan masa kerja 8 bulan berhak atas THR sebesar...", "options": ["Rp4.000.000", "Rp6.000.000", "Rp3.000.000", "Tidak berhak karena belum 12 bulan"], "answer": 0, "explain": "Masa kerja ≥ 1 bulan tapi \u003c 12 bulan dihitung proporsional: 8/12 × 6.000.000 = Rp4.000.000."}, {"id": "hr-05-05", "q": "THR keagamaan wajib dibayar paling lambat...", "options": ["Pada hari raya", "7 hari sebelum hari raya keagamaan", "30 hari sebelum hari raya", "Bersama gaji bulan berikutnya"], "answer": 1, "explain": "Ketentuan THR diatur dalam Permenaker No. 6 Tahun 2016."}, {"id": "hr-05-06", "q": "Cuti tahunan paling sedikit berapa hari, dan kapan haknya muncul?", "options": ["12 hari kerja, setelah bekerja 12 bulan terus-menerus", "6 hari kerja, sejak hari pertama", "14 hari kerja, setelah 6 bulan", "30 hari kalender, setelah 2 tahun"], "answer": 0, "explain": "Cuti lain seperti haid, menikah, dan keluarga meninggal diatur di UU dan PP/PKB perusahaan."}, {"id": "hr-05-07", "q": "Iuran BPJS Kesehatan sebesar 5% dari upah dibagi menjadi...", "options": ["2.5% perusahaan, 2.5% karyawan", "5% ditanggung karyawan seluruhnya", "5% ditanggung perusahaan seluruhnya", "4% perusahaan, 1% dipotong dari karyawan"], "answer": 3, "explain": "Untuk upah Rp8 juta: perusahaan Rp320.000, karyawan Rp80.000. Ada batas atas upah perhitungan Rp12.000.000."}, {"id": "hr-05-08", "q": "Kenapa membedakan tunjangan tetap dan tidak tetap itu penting?", "options": ["Karena tunjangan tidak tetap tidak kena pajak", "Karena tunjangan tetap hanya untuk manajer", "Karena perhitungan lembur, THR, dan pesangon memakai upah pokok + tunjangan tetap", "Karena tunjangan tidak tetap wajib dibayar tunai"], "answer": 2, "explain": "Uang makan dan transport per hari hadir termasuk tidak tetap, sehingga tidak masuk dasar perhitungan lembur dan THR."}, {"id": "hr-05-09", "q": "Konsep psikologi yang menjelaskan kenapa orang membandingkan rasio usaha : imbalan miliknya dengan orang lain adalah...", "options": ["Goal-Setting Theory", "Equity Theory (Adams)", "Model 70-20-10", "Model Kirkpatrick"], "answer": 1, "explain": "Kalau merasa tidak adil, motivasi turun dan niat keluar naik. Karena itu struktur gaji perlu keadilan internal dan eksternal."}, {"id": "hr-05-10", "q": "Kenapa aturan ketenagakerjaan di materi HR-05 perlu dicek ulang ke sumber resmi sebelum dipakai?", "options": ["Karena materi ini fiktif", "Karena aturan hanya berlaku di Jakarta", "Karena perusahaan bebas tidak mengikuti aturan", "Karena aturan bisa berubah, dan Putusan MK 168/PUU-XXI/2023 memerintahkan dibuatnya UU Ketenagakerjaan baru"], "answer": 3, "explain": "Cek JDIH Kemnaker, JDIH BPK, situs BPJS, dan DJP untuk aturan terbaru. Untuk kasus nyata, libatkan tim legal/IR."}]}</script></section><nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" data-jalur="hr" href="hr-04-manajemen-kinerja.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="p" x="16" y="16" width="27" height="27"/><rect class="s" x="16" y="46" width="27" height="27"/><rect class="s" x="16" y="76" width="27" height="27"/><rect class="p" x="46" y="16" width="27" height="27"/><rect class="p" x="46" y="46" width="27" height="27"/><rect class="s" x="46" y="76" width="27" height="27"/><rect class="a" x="76" y="16" width="27" height="27"/><rect class="p" x="76" y="46" width="27" height="27"/><rect class="p" x="76" y="76" width="27" height="27"/></svg></span><span><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-04 Manajemen kinerja</span></span></a><a class="pager__link pager__link--next" data-jalur="hr" href="hr-06-engagement-dan-hubungan-karyawan.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="p" d="M14 18h64v40H40l-14 13V58H14z"/><path class="a" d="M46 72h60v30h-8v12l-13-12H46z"/><circle class="s" cx="28" cy="38" r="3.6"/><circle class="s" cx="40" cy="38" r="3.6"/><circle class="s" cx="52" cy="38" r="3.6"/><circle class="s" cx="64" cy="38" r="3.6"/><path class="gs" d="M58 84h36M58 92h22" style="stroke-width:3.5"/></svg></span><span><span class="pager__hint">Berikutnya</span><span class="pager__title">HR-06 Engagement &amp; hubungan karyawan</span></span></a></nav></div></div></div>
       </main>
-
-      <footer class="app-footer">
-        <div class="app-footer__meta">
-          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
-          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
-        </div>
-        <nav class="app-footer__links" aria-label="Tautan bawah">
-          <a href="lembar-kerja.html">Lembar kerja</a>
-          <a href="kunci-jawaban.html">Kunci jawaban</a>
-          <a href="ujian.html">Ujian akhir</a>
-          <a href="progres.html">Progres</a>
-        </nav>
-      </footer>
+      <footer class="app-footer"><p>Materi belajar pribadi, 2026. Semua data latihan fiktif. Aturan ketenagakerjaan bisa berubah, jadi cek sumber resmi sebelum dipakai untuk keputusan nyata.</p></footer>
     </div>
   </div>
-
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
   <script type="module" src="assets/quiz.js"></script>

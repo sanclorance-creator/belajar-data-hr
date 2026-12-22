@@ -3,167 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DA-04 · Lookup, Tanggal, dan Teks · Belajar Data &amp; HR</title>
+  <title>DA-04 Lookup, Tanggal, dan Teks | Belajar Data &amp; HR</title>
   <meta name="description" content="Tujuan modul: mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="light dark">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/buku.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="da-04-excel-lookup-tanggal-teks" data-track="da" data-minutes="75">
+<body data-page="da-04-excel-lookup-tanggal-teks" data-jenis="materi" data-jalur="da" data-minutes="75">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
-
   <div class="app-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi dan daftar materi">
       <div class="sidebar__head">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="brand__name">Belajar Data &amp; HR</span>
-        </a>
-        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
       </div>
-
-      <nav class="app-nav" aria-label="Navigasi utama">
-        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
-        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
-        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
-        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
-      </nav>
-
-      <div class="sidebar__search">
-        <label class="sr-only" for="module-filter">Cari modul</label>
-        <div class="search-field">
-          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="module-filter"
-            class="search-field__input"
-            placeholder="Cari modul"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="Cari modul"
-          >
-          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
-        </div>
-      </div>
-
-      <div class="sidebar__scroll">
-        <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
-    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
-    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
-    <li><a class="side-nav__link is-current" aria-current="page" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
-    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
-    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
-    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
-    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
-    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
-    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
-    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
-    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
-    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
-    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
-  </ul>
-</nav>
-        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
-      </div>
-
-      <div class="sidebar__foot">
-        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
-        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Unduh file latihan</span>
-        </a>
-      </div>
+      <nav class="app-nav" aria-label="Navigasi utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
+      <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.7"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false" aria-label="Cari modul"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+      <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p><ul class="side-nav__list" data-jalur="mulai"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li></ul><p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li></ul><p class="side-nav__group" data-track="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">SQL-01</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">SQL-02</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">SQL-03</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">SQL-04</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li></ul><p class="side-nav__group" data-track="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">PY-01</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">PY-02</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">PY-03</span><span class="side-nav__label">Meringkas &amp; membersihkan data</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">PY-04</span><span class="side-nav__label">Grafik, statistik &amp; laporan</span></a></li></ul><p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul><p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p><ul class="side-nav__list" data-jalur="ref"><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+      <div class="sidebar__foot"><div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div></div>
     </aside>
-
     <div class="app-workspace">
       <header class="topbar">
         <div class="topbar__left">
-          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Jalur Data Analyst</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">DA-04 Lookup, tanggal, teks</span></nav>
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <a class="brand brand--atas" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+          <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
         </div>
-
         <div class="topbar__right">
           <span class="topbar__reading" id="reading-time" hidden></span>
           <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+          <button type="button" class="icon-btn tema-btn" id="tema" aria-pressed="false" aria-label="Mode gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
         </div>
-
-        <div class="read-progress" aria-hidden="true">
-          <div class="read-progress__bar" id="read-progress-bar"></div>
-        </div>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
       </header>
-
-      <main id="main-content" class="app-main lesson-main" tabindex="-1">
-        <div class="lesson-grid">
-          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
-            <div class="lesson-rail__sticky">
-              <div class="toc-shell" id="toc-shell">
-                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
-                  <span class="toc-toggle__label">Di halaman ini</span>
-                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <div class="toc-shell__body" id="toc-body">
-                  <nav class="toc" aria-labelledby="toc-title">
-  <p class="toc__title" id="toc-title">Di halaman ini</p>
-  <ol class="toc__list">
-    <li><a class="toc__link" href="#lookup-mencari-data-berdasarkan-kunci">Lookup: mencari data berdasarkan kunci</a></li>
-    <li><a class="toc__link" href="#tanggal">Tanggal</a></li>
-    <li><a class="toc__link" href="#teks">Teks</a></li>
-    <li><a class="toc__link" href="#rumus-dinamis-unique-sort-filter">Rumus dinamis: UNIQUE, SORT, FILTER</a></li>
-    <li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li>
-    <li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li>
-    <li><a class="toc__link" href="#ringkasan">Ringkasan</a></li>
-    <li><a class="toc__link" href="#latihan-da-04">Latihan DA-04</a></li>
-    <li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li>
-  </ol>
-</nav>
-                </div>
-              </div>
-              <div class="rail-meta">
-                <p class="article-meta"><span class="article-meta__code">DA-04</span><span>Jalur Data Analyst</span><span>~75 menit</span><span>10 soal kuis</span></p>
-              </div>
-            </div>
-          </aside>
-
-          <div class="lesson-article-col">
-            <aside class="wb-callout" aria-label="Lembar kerja Excel">
+      <main id="main-content" class="app-main" tabindex="-1">
+<header class="bab"><div class="bab__dalam"><div class="bab__teks"><p class="bab__kode">DA-04 <span>dari jalur Data Analyst</span></p><h1>Lookup, Tanggal, dan Teks</h1><p class="bab__lead">Mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).</p><ul class="bab__info"><li>75 menit belajar</li><li>10 soal kuis</li></ul></div><div class="bab__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="s" x="14" y="16" width="32" height="13"/><rect class="s" x="14" y="34" width="32" height="13"/><rect class="s" x="14" y="52" width="32" height="13"/><rect class="a" x="14" y="70" width="32" height="13"/><rect class="s" x="14" y="88" width="32" height="13"/><rect class="s" x="74" y="16" width="32" height="13"/><rect class="a" x="74" y="34" width="32" height="13"/><rect class="s" x="74" y="52" width="32" height="13"/><rect class="s" x="74" y="70" width="32" height="13"/><rect class="s" x="74" y="88" width="32" height="13"/><path class="gp" d="M46 76.500C62 76.500 58 40.500 74 40.500" style="stroke-width:4"/><circle class="p" cx="46" cy="76.5" r="4.5"/><circle class="p" cx="74" cy="40.5" r="4.5"/></svg></div></div></header>
+<div class="lesson-main"><div class="lesson-grid"><aside class="lesson-rail" aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span class="toc-toggle__label">Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="toc-shell__body" id="toc-body"><nav class="toc" aria-labelledby="toc-title"><p class="toc__title" id="toc-title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#lookup-mencari-data-berdasarkan-kunci">Lookup: mencari data berdasarkan kunci</a></li><li><a class="toc__link" href="#tanggal">Tanggal</a></li><li><a class="toc__link" href="#teks">Teks</a></li><li><a class="toc__link" href="#rumus-dinamis-unique-sort-filter">Rumus dinamis: UNIQUE, SORT, FILTER</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-04">Latihan DA-04</a></li><li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li></ol></nav></div></div></aside><div class="lesson-article-col"><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel DA-04</p>
     <p class="wb-callout__desc">25 contoh rumus siap pakai + 21 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
@@ -173,10 +53,6 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
   </div>
 </aside>
-
-            <article class="prose">
-              <h1>DA-04 · Lookup, Tanggal, dan Teks</h1>
-<p><strong>Tujuan modul:</strong> mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).</p>
 <p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> dan sheet <strong>Jawaban</strong> dari DA-03.</p>
 <p><strong>Waktu:</strong> sekitar 3 jam. Bagian lookup adalah yang paling penting; kuasai itu dulu sebelum lanjut ke tanggal dan teks.</p>
 <p><strong>Alur modul ini:</strong></p>
@@ -738,40 +614,13 @@ Median gaji karyawan aktif:
 <p><strong>4.12 (tanpa kunci angka)</strong> Pakai <code>FILTER</code> untuk menampilkan semua karyawan aktif yang engagement-nya di bawah 3 <strong>dan</strong> rating kinerjanya 4 ke atas. Ini kelompok yang di HR sering disebut &quot;<em>talent at risk</em>&quot;: berkinerja bagus tapi mulai tidak betah. Ada berapa orang? Dari departemen mana saja?</p>
 <p><strong>4.13 (refleksi)</strong> Kenapa nama karyawan bukan kunci lookup yang baik? Tuliskan satu kejadian nyata yang bisa terjadi kalau kamu memakai nama sebagai kunci.</p>
 <p>Lanjut ke <strong><a href="da-05-excel-data-cleaning.html">DA-05 · Data Cleaning</a></strong>.</p>
-
-            </article>
-
-            <div class="lesson-done">
-              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-            </div>
-
-            <section class="quiz" id="kuis" data-quiz-id="da-04" data-mode="practice" aria-labelledby="kuis-title">
-  <p class="eyebrow">Kuis DA-04</p>
-  <h2 id="kuis-title" class="quiz__title">Cek pemahamanmu</h2>
-  <div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div>
-  <script type="application/json" class="quiz__data">{"id":"da-04","title":"Lookup, tanggal, teks","questions":[{"id":"da-04-01","q":"Kelebihan XLOOKUP dibanding VLOOKUP adalah...","options":["XLOOKUP hanya bisa mencari angka","XLOOKUP lebih cepat diketik karena argumennya lebih sedikit","XLOOKUP otomatis membersihkan spasi","Kolom hasil boleh di kiri kolom pencarian dan defaultnya mencari yang cocok persis"],"answer":3,"explain":"VLOOKUP mewajibkan kolom yang dicari di paling kiri dan rawan salah kalau lupa FALSE. XLOOKUP lebih fleksibel dan lebih aman."},{"id":"da-04-02","q":"Pada `=VLOOKUP(\"KRY-0042\",Karyawan!A:Q,6,FALSE)`, angka 6 artinya...","options":["Ambil kolom ke-6 dari kiri tabel A:Q","Cari di baris ke-6","Ambil 6 hasil sekaligus","Ambil kolom F dari sheet mana pun"],"answer":0,"explain":"Nomor kolom dihitung dari kolom pertama tabel. Kolom ke-6 dari A adalah F (Departemen)."},{"id":"da-04-03","q":"Apa yang terjadi kalau argumen `FALSE` di VLOOKUP lupa ditulis?","options":["Selalu muncul error #N/A","VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error","Excel otomatis menambahkan FALSE","Hasilnya selalu nol"],"answer":1,"explain":"Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan. Ini kesalahan klasik yang berbahaya karena hasilnya terlihat wajar."},{"id":"da-04-04","q":"Rumus mana yang menghitung usia per 1 Desember 2026 dari tanggal lahir di D2?","options":["`=YEAR(D2)-2026`","`=DATEDIF(DATE(2026,12,1),D2,\"y\")`","`=DATEDIF(D2,DATE(2026,12,1),\"y\")`","`=D2-DATE(2026,12,1)`"],"answer":2,"explain":"DATEDIF menerima tanggal awal dulu, lalu tanggal akhir, lalu satuan. \"y\" = tahun penuh."},{"id":"da-04-05","q":"Kenapa laporan resmi sebaiknya memakai tanggal acuan (cut-off) seperti 1 Des 2026 daripada `TODAY()`?","options":["Karena TODAY() tidak ada di Excel 365","Karena TODAY() lebih lambat","Karena DATEDIF tidak bisa dipakai bersama TODAY()","Supaya angka di laporan tidak berubah setiap kali file dibuka di hari berbeda"],"answer":3,"explain":"TODAY() berubah setiap hari, jadi usia dan masa kerja di laporan ikut berubah. Tanggal cut-off membuat laporan konsisten."},{"id":"da-04-06","q":"Rumus mana yang mengambil nama depan dari \"Andi Pratama\" di sel B2?","options":["`=TEXTBEFORE(B2,\" \")`","`=TEXTAFTER(B2,\" \")`","`=RIGHT(B2,4)`","`=TRIM(B2)`"],"answer":0,"explain":"TEXTBEFORE mengambil teks sebelum pemisah pertama (spasi). Cara lama: `=LEFT(B2,FIND(\" \",B2)-1)`."},{"id":"da-04-07","q":"Muncul error `#SPILL!` pada rumus `=UNIQUE(Karyawan!F2:F301)`. Penyebab paling mungkin adalah...","options":["Data departemen terlalu sedikit","Area tempat hasil \"tumpah\" terhalang sel yang sudah berisi","UNIQUE hanya bisa dipakai di sheet yang sama","Ada departemen yang namanya sama"],"answer":1,"explain":"Rumus dinamis menuliskan hasil ke banyak sel. Kosongkan sel di bawah/kanan rumus supaya hasilnya bisa tumpah."},{"id":"da-04-08","q":"Pada `FILTER(data,(F2:F301=\"IT\")*(K2:K301=\"Aktif\"))`, tanda `*` antara dua syarat berarti...","options":["ATAU","Kalikan gaji","Wildcard","DAN"],"answer":3,"explain":"Di FILTER, `*` berarti kedua syarat harus benar (DAN). Tanda `+` berarti salah satu benar (ATAU)."},{"id":"da-04-09","q":"Tabel grade: batas bawah 0 = G1, 8 juta = G2, 15 juta = G3, 25 juta = G4. Dengan `XLOOKUP(M2,batas,grade,,-1)`, gaji 9.5 juta masuk grade apa?","options":["G1","G2","G3","#N/A"],"answer":1,"explain":"Mode -1 mengambil nilai persis atau yang lebih kecil terdekat. Batas terdekat di bawah 9.5 juta adalah 8 juta, yaitu G2."},{"id":"da-04-10","q":"Kenapa nama karyawan bukan kunci lookup yang baik?","options":["Karena nama terlalu panjang untuk Excel","Karena XLOOKUP tidak bisa mencari teks","Karena bisa ada dua orang bernama sama dan penulisan nama sering berbeda-beda","Karena nama selalu huruf kapital"],"answer":2,"explain":"Kunci lookup harus unik dan konsisten. ID karyawan memenuhi syarat itu; nama tidak."}]}</script>
-</section>
-            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-03-excel-rumus-inti.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-03 Rumus inti</span></a><a class="pager__link pager__link--next" href="da-05-excel-data-cleaning.html"><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-05 Data cleaning</span></a></nav>
-          </div>
-        </div>
+</article>
+<div class="lesson-done"><button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button><p class="lesson-done__hint">Tersimpan otomatis di perangkat ini.</p></div>
+<section class="quiz" id="kuis" data-quiz-id="da-04" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis: cek pemahamanmu</h2><div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-04", "title": "Lookup, tanggal, teks", "questions": [{"id": "da-04-01", "q": "Kelebihan XLOOKUP dibanding VLOOKUP adalah...", "options": ["XLOOKUP hanya bisa mencari angka", "XLOOKUP lebih cepat diketik karena argumennya lebih sedikit", "XLOOKUP otomatis membersihkan spasi", "Kolom hasil boleh di kiri kolom pencarian dan defaultnya mencari yang cocok persis"], "answer": 3, "explain": "VLOOKUP mewajibkan kolom yang dicari di paling kiri dan rawan salah kalau lupa FALSE. XLOOKUP lebih fleksibel dan lebih aman."}, {"id": "da-04-02", "q": "Pada `=VLOOKUP(\"KRY-0042\",Karyawan!A:Q,6,FALSE)`, angka 6 artinya...", "options": ["Ambil kolom ke-6 dari kiri tabel A:Q", "Cari di baris ke-6", "Ambil 6 hasil sekaligus", "Ambil kolom F dari sheet mana pun"], "answer": 0, "explain": "Nomor kolom dihitung dari kolom pertama tabel. Kolom ke-6 dari A adalah F (Departemen)."}, {"id": "da-04-03", "q": "Apa yang terjadi kalau argumen `FALSE` di VLOOKUP lupa ditulis?", "options": ["Selalu muncul error #N/A", "VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error", "Excel otomatis menambahkan FALSE", "Hasilnya selalu nol"], "answer": 1, "explain": "Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan. Ini kesalahan klasik yang berbahaya karena hasilnya terlihat wajar."}, {"id": "da-04-04", "q": "Rumus mana yang menghitung usia per 1 Desember 2026 dari tanggal lahir di D2?", "options": ["`=YEAR(D2)-2026`", "`=DATEDIF(DATE(2026,12,1),D2,\"y\")`", "`=DATEDIF(D2,DATE(2026,12,1),\"y\")`", "`=D2-DATE(2026,12,1)`"], "answer": 2, "explain": "DATEDIF menerima tanggal awal dulu, lalu tanggal akhir, lalu satuan. \"y\" = tahun penuh."}, {"id": "da-04-05", "q": "Kenapa laporan resmi sebaiknya memakai tanggal acuan (cut-off) seperti 1 Des 2026 daripada `TODAY()`?", "options": ["Karena TODAY() tidak ada di Excel 365", "Karena TODAY() lebih lambat", "Karena DATEDIF tidak bisa dipakai bersama TODAY()", "Supaya angka di laporan tidak berubah setiap kali file dibuka di hari berbeda"], "answer": 3, "explain": "TODAY() berubah setiap hari, jadi usia dan masa kerja di laporan ikut berubah. Tanggal cut-off membuat laporan konsisten."}, {"id": "da-04-06", "q": "Rumus mana yang mengambil nama depan dari \"Andi Pratama\" di sel B2?", "options": ["`=TEXTBEFORE(B2,\" \")`", "`=TEXTAFTER(B2,\" \")`", "`=RIGHT(B2,4)`", "`=TRIM(B2)`"], "answer": 0, "explain": "TEXTBEFORE mengambil teks sebelum pemisah pertama (spasi). Cara lama: `=LEFT(B2,FIND(\" \",B2)-1)`."}, {"id": "da-04-07", "q": "Muncul error `#SPILL!` pada rumus `=UNIQUE(Karyawan!F2:F301)`. Penyebab paling mungkin adalah...", "options": ["Data departemen terlalu sedikit", "Area tempat hasil \"tumpah\" terhalang sel yang sudah berisi", "UNIQUE hanya bisa dipakai di sheet yang sama", "Ada departemen yang namanya sama"], "answer": 1, "explain": "Rumus dinamis menuliskan hasil ke banyak sel. Kosongkan sel di bawah/kanan rumus supaya hasilnya bisa tumpah."}, {"id": "da-04-08", "q": "Pada `FILTER(data,(F2:F301=\"IT\")*(K2:K301=\"Aktif\"))`, tanda `*` antara dua syarat berarti...", "options": ["ATAU", "Kalikan gaji", "Wildcard", "DAN"], "answer": 3, "explain": "Di FILTER, `*` berarti kedua syarat harus benar (DAN). Tanda `+` berarti salah satu benar (ATAU)."}, {"id": "da-04-09", "q": "Tabel grade: batas bawah 0 = G1, 8 juta = G2, 15 juta = G3, 25 juta = G4. Dengan `XLOOKUP(M2,batas,grade,,-1)`, gaji 9.5 juta masuk grade apa?", "options": ["G1", "G2", "G3", "#N/A"], "answer": 1, "explain": "Mode -1 mengambil nilai persis atau yang lebih kecil terdekat. Batas terdekat di bawah 9.5 juta adalah 8 juta, yaitu G2."}, {"id": "da-04-10", "q": "Kenapa nama karyawan bukan kunci lookup yang baik?", "options": ["Karena nama terlalu panjang untuk Excel", "Karena XLOOKUP tidak bisa mencari teks", "Karena bisa ada dua orang bernama sama dan penulisan nama sering berbeda-beda", "Karena nama selalu huruf kapital"], "answer": 2, "explain": "Kunci lookup harus unik dan konsisten. ID karyawan memenuhi syarat itu; nama tidak."}]}</script></section><nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" data-jalur="da" href="da-03-excel-rumus-inti.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="p" x="20" y="14" width="34" height="12"/><rect class="p" x="20" y="29" width="34" height="12"/><rect class="p" x="20" y="44" width="34" height="12"/><rect class="p" x="20" y="59" width="34" height="12"/><rect class="p" x="20" y="74" width="34" height="12"/><path class="gp" d="M60 20h12v60h-12" style="stroke-width:4"/><path class="gp" d="M72 50h12" style="stroke-width:4"/><rect class="s" x="14" y="96" width="92" height="12"/><rect class="a" x="84" y="36" width="22" height="28"/></svg></span><span><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-03 Rumus inti</span></span></a><a class="pager__link pager__link--next" data-jalur="da" href="da-05-excel-data-cleaning.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="s" x="12" y="16" width="17" height="17" transform="rotate(18 20 24)"/><rect class="s" x="33" y="30" width="17" height="17" transform="rotate(-24 41 38)"/><rect class="s" x="14" y="46" width="17" height="17" transform="rotate(40 22 54)"/><rect class="s" x="36" y="60" width="17" height="17" transform="rotate(12 44 68)"/><rect class="s" x="10" y="76" width="17" height="17" transform="rotate(-15 18 84)"/><rect class="s" x="34" y="88" width="17" height="17" transform="rotate(30 42 96)"/><rect class="a" x="68" y="18" width="18" height="18"/><rect class="p" x="68" y="39" width="18" height="18"/><rect class="p" x="68" y="60" width="18" height="18"/><rect class="p" x="68" y="81" width="18" height="18"/><rect class="p" x="89" y="18" width="18" height="18"/><rect class="p" x="89" y="39" width="18" height="18"/><rect class="p" x="89" y="60" width="18" height="18"/><rect class="p" x="89" y="81" width="18" height="18"/></svg></span><span><span class="pager__hint">Berikutnya</span><span class="pager__title">DA-05 Data cleaning</span></span></a></nav></div></div></div>
       </main>
-
-      <footer class="app-footer">
-        <div class="app-footer__meta">
-          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
-          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
-        </div>
-        <nav class="app-footer__links" aria-label="Tautan bawah">
-          <a href="lembar-kerja.html">Lembar kerja</a>
-          <a href="kunci-jawaban.html">Kunci jawaban</a>
-          <a href="ujian.html">Ujian akhir</a>
-          <a href="progres.html">Progres</a>
-        </nav>
-      </footer>
+      <footer class="app-footer"><p>Materi belajar pribadi, 2026. Semua data latihan fiktif. Aturan ketenagakerjaan bisa berubah, jadi cek sumber resmi sebelum dipakai untuk keputusan nyata.</p></footer>
     </div>
   </div>
-
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
   <script type="module" src="assets/quiz.js"></script>

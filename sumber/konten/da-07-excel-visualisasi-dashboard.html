@@ -1,0 +1,462 @@
+<!--
+judul: DA-07 · Visualisasi dan Dashboard
+ringkas: Tujuan modul: memilih grafik yang tepat untuk pertanyaan yang tepat, membuat grafik yang jujur dan mudah dibaca, lalu menyusunnya jadi dashboard satu halaman.
+-->
+<h1>DA-07 · Visualisasi dan Dashboard</h1>
+<aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel DA-07</p>
+    <p class="wb-callout__desc">16 contoh rumus siap pakai + 10 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-07-excel-visualisasi-dashboard.xlsx" download aria-label="Unduh lembar kerja DA-07: Visualisasi dan dashboard (.xlsx)">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+  </div>
+</aside>
+<p><strong>Tujuan modul:</strong> memilih grafik yang tepat untuk pertanyaan yang tepat, membuat grafik yang jujur dan mudah dibaca, lalu menyusunnya jadi dashboard satu halaman.</p>
+<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> dan hasil PivotTable dari DA-06.</p>
+<p><strong>Waktu:</strong> sekitar 3 jam, ditambah proyek mini dashboard.</p>
+<p><strong>Alur modul ini:</strong></p>
+<ol>
+<li>Grafik untuk menjawab, bukan menghias</li>
+<li>Memilih jenis grafik</li>
+<li>Membuat grafik pertama, langkah demi langkah (dari &quot;default Excel&quot; ke &quot;siap presentasi&quot;)</li>
+<li>Prinsip grafik yang jujur dan jelas, dengan contoh grafik yang menipu</li>
+<li>Histogram dan grafik garis</li>
+<li>Conditional Formatting dan Sparkline</li>
+<li>Merancang dashboard satu halaman</li>
+<li>Kesalahan umum, cek pemahaman, ringkasan</li>
+<li>Latihan</li>
+</ol>
+<h2 id="grafik-itu-untuk-menjawab-bukan-menghias">1. Grafik itu untuk menjawab, bukan menghias</h2>
+<p>Sebelum membuat grafik, tulis dulu <strong>satu kalimat</strong> yang ingin kamu sampaikan. Grafik yang baik membuat pembaca menangkap kalimat itu dalam 5 detik.</p>
+<ul>
+<li>Kalimat: <em>&quot;Sales kehilangan 40% karyawannya di 2026, jauh di atas departemen lain.&quot;</em></li>
+<li>Grafik yang tepat: bar horizontal turnover per departemen, diurutkan, bar Sales diberi warna mencolok, yang lain abu-abu.</li>
+</ul>
+<p>Kalau kamu belum bisa menulis kalimatnya, berarti analisisnya belum selesai. Kembali ke data dulu.</p>
+<h2 id="memilih-jenis-grafik">2. Memilih jenis grafik</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Grafik</th>
+<th>Contoh dari data latihan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Membandingkan</strong> kategori</td>
+<td><strong>Bar</strong> (horizontal kalau nama kategorinya panjang)</td>
+<td>Headcount per departemen, turnover per departemen</td>
+</tr>
+<tr>
+<td><strong>Tren</strong> dari waktu ke waktu</td>
+<td><strong>Line</strong></td>
+<td>Jumlah karyawan masuk dan keluar per tahun 2017–2026</td>
+</tr>
+<tr>
+<td><strong>Komposisi</strong> (bagian dari keseluruhan)</td>
+<td><strong>Stacked bar / 100% stacked bar</strong>; pie hanya kalau ≤ 4 bagian</td>
+<td>Proporsi alasan keluar</td>
+</tr>
+<tr>
+<td><strong>Distribusi</strong> (sebaran nilai)</td>
+<td><strong>Histogram</strong> atau <strong>box plot</strong></td>
+<td>Sebaran gaji, sebaran hari absen</td>
+</tr>
+<tr>
+<td><strong>Hubungan</strong> dua variabel angka</td>
+<td><strong>Scatter</strong></td>
+<td>Engagement vs rating kinerja</td>
+</tr>
+<tr>
+<td><strong>Tahapan</strong> yang menyusut</td>
+<td><strong>Funnel</strong> (atau bar yang diurutkan)</td>
+<td>Funnel rekrutmen: pelamar → psikotes → ... → diterima</td>
+</tr>
+<tr>
+<td><strong>Satu angka penting</strong></td>
+<td><strong>Kartu KPI</strong> (angka besar + pembanding)</td>
+<td>Turnover 2026: 14.5%</td>
+</tr>
+</tbody></table></div>
+<p>Di Excel: blok data atau klik Pivot &gt; <strong>Insert &gt; Recommended Charts</strong>, atau pilih langsung dari grup Charts. Histogram, Box &amp; Whisker, dan Funnel ada di <strong>Insert &gt; Insert Statistic Chart</strong> dan <strong>Insert Waterfall/Funnel</strong> (Excel 2016 ke atas; Funnel butuh Excel 2019/365).</p>
+<h3 id="kenapa-pie-chart-sering-dihindari-analis">Kenapa pie chart sering dihindari analis</h3>
+<p>Mata manusia sulit membandingkan sudut dan luas. Contoh: karyawan aktif per kota adalah Jakarta 46.9%, Surabaya 20.1%, Bandung 12.3%, Medan 11.2%, Makassar 9.5%. Di pie, irisan Bandung, Medan, dan Makassar terlihat hampir sama; kamu tidak bisa menebak urutannya tanpa label. Di bar yang diurutkan, urutannya langsung terbaca. Ini persepsi visual yang dibahas juga di psikologi kognitif.</p>
+<p>Pie masih boleh untuk 2–3 bagian dengan perbedaan jelas. Contoh yang layak: dari 121 karyawan yang pernah keluar, 77.7% Staff, 16.5% Supervisor, 5.8% Manager.</p>
+<h2 id="membuat-grafik-pertama-langkah-demi-langkah">3. Membuat grafik pertama, langkah demi langkah</h2>
+<p>Kalimat yang ingin disampaikan: <strong>&quot;Hampir separuh karyawan aktif ada di Jakarta.&quot;</strong></p>
+<p><strong>Siapkan data.</strong> Pakai Pivot dari DA-06: Rows = Kota, Values = Count of ID, Filter Status = Aktif. Urutkan dari terbesar (klik kanan angka &gt; Sort &gt; Largest to Smallest):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kota</th>
+<th class="num">Aktif</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jakarta</td>
+<td class="num">84</td>
+</tr>
+<tr>
+<td>Surabaya</td>
+<td class="num">36</td>
+</tr>
+<tr>
+<td>Bandung</td>
+<td class="num">22</td>
+</tr>
+<tr>
+<td>Medan</td>
+<td class="num">20</td>
+</tr>
+<tr>
+<td>Makassar</td>
+<td class="num">17</td>
+</tr>
+</tbody></table></div>
+<p><strong>Langkah 1: grafik default.</strong> Klik di dalam Pivot &gt; <strong>PivotTable Analyze &gt; PivotChart</strong> &gt; <strong>Bar &gt; Clustered Bar</strong> &gt; OK. Excel membuat grafik dengan judul &quot;Total&quot;, legenda, gridline, dan tombol field abu-abu. Ini titik awal, bukan hasil akhir.</p>
+<p><strong>Langkah 2: urutan.</strong> Bar horizontal di Excel menggambar baris pertama di <strong>bawah</strong>. Supaya Jakarta di atas: klik kanan sumbu kategori (nama kota) &gt; <strong>Format Axis</strong> &gt; centang <strong>Categories in reverse order</strong>.</p>
+<p><strong>Langkah 3: judul = temuan.</strong> Klik judul, ketik: <em>Hampir separuh karyawan aktif ada di Jakarta (84 dari 179)</em>.</p>
+<p><strong>Langkah 4: buang yang tidak perlu.</strong></p>
+<ul>
+<li>Klik legenda &quot;Total&quot; &gt; Delete (hanya satu seri, legenda tidak menambah informasi).</li>
+<li>Klik gridline &gt; Delete.</li>
+<li>Tombol field: <strong>PivotChart Analyze &gt; Field Buttons &gt; Hide All</strong>.</li>
+<li>Sumbu angka juga bisa dihapus kalau kamu memasang label data (langkah 5).</li>
+</ul>
+<p><strong>Langkah 5: label langsung.</strong> Klik tanda <strong>+</strong> di samping grafik (Chart Elements) &gt; centang <strong>Data Labels</strong>. Angka 84, 36, ... muncul di ujung bar.</p>
+<p><strong>Langkah 6: satu warna sorotan.</strong> Klik bar sekali (semua bar terpilih) &gt; Format &gt; Shape Fill &gt; abu-abu. Klik bar Jakarta sekali lagi (hanya bar itu terpilih) &gt; Shape Fill &gt; biru.</p>
+<p><strong>Langkah 7: sumber.</strong> Insert &gt; Text Box di bawah grafik: <em>Sumber: data HR latihan, karyawan aktif per 1 Des 2026.</em></p>
+<p>Bandingkan grafik akhir dengan grafik default di langkah 1. Isinya sama, tapi grafik akhir menjawab pertanyaan dalam 5 detik.</p>
+<blockquote>
+<p><strong>Tips Excel 2016:</strong> kalau tidak memakai Pivot, blok tabel kecil (Kota + Aktif) lalu Insert &gt; Bar. Langkah 2–7 sama.</p>
+</blockquote>
+<h2 id="prinsip-grafik-yang-jujur-dan-jelas">4. Prinsip grafik yang jujur dan jelas</h2>
+<ol>
+<li><strong>Judul = temuan.</strong> Bukan &quot;Turnover per Departemen&quot;, tapi &quot;Turnover Sales 40%, tertinggi di perusahaan&quot;.</li>
+<li><strong>Urutkan bar</strong> dari besar ke kecil (kecuali kategorinya punya urutan alami, seperti bulan atau tahap rekrutmen).</li>
+<li><strong>Sumbu bar mulai dari nol.</strong> Lihat contoh di bawah.</li>
+<li><strong>Satu warna sorotan.</strong> Semua abu-abu, satu yang penting diberi warna. Kalau semua berwarna, tidak ada yang menonjol.</li>
+<li><strong>Buang yang tidak perlu.</strong> Gridline berlebih, efek 3D, bayangan, legenda yang bisa diganti label langsung.</li>
+<li><strong>Label langsung di data</strong> lebih mudah dibaca daripada menebak dari sumbu.</li>
+<li><strong>Sebutkan sumber dan periode</strong> di bawah grafik: &quot;Sumber: HRIS, data per 1 Des 2026.&quot;</li>
+<li><strong>Hati-hati dengan kelompok kecil.</strong> Kalau satu bar mewakili 3 orang, tulis n-nya.</li>
+</ol>
+<h3 id="contoh-grafik-yang-menipu-sumbu-yang-dipotong">Contoh grafik yang menipu: sumbu yang dipotong</h3>
+<p>Rata-rata gaji karyawan aktif per kota:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kota</th>
+<th class="num">Rata-rata gaji</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jakarta</td>
+<td class="num">11,302,976</td>
+</tr>
+<tr>
+<td>Makassar</td>
+<td class="num">10,820,588</td>
+</tr>
+<tr>
+<td>Bandung</td>
+<td class="num">10,095,455</td>
+</tr>
+<tr>
+<td>Medan</td>
+<td class="num">9,745,000</td>
+</tr>
+<tr>
+<td>Surabaya</td>
+<td class="num">9,570,833</td>
+</tr>
+</tbody></table></div>
+<p>Gaji Jakarta hanya sekitar <strong>1.18 kali</strong> Surabaya. Sekarang buat bar chart dan atur sumbu (klik kanan sumbu angka &gt; Format Axis &gt; <strong>Minimum</strong> = 9000000). Bar Jakarta sekarang panjangnya 2.3 juta &quot;di atas garis&quot;, Surabaya hanya 0.57 juta, sehingga Jakarta <strong>terlihat empat kali lipat</strong>. Tidak ada angka yang salah, tapi kesan yang ditangkap pembaca salah.</p>
+<p>Aturannya: <strong>bar dan kolom selalu mulai dari nol</strong>, karena panjang bar yang dibaca mata. Grafik garis boleh tidak mulai dari nol (yang dibaca adalah naik-turunnya), asal sumbunya jelas ditulis.</p>
+<p>Kembalikan Minimum ke <strong>Auto</strong> (klik tombol Reset di sebelahnya).</p>
+<h2 id="histogram-dan-grafik-garis">5. Histogram dan grafik garis</h2>
+<h3 id="histogram-melihat-bentuk-sebaran">Histogram: melihat bentuk sebaran</h3>
+<p>Histogram menjawab: nilai mana yang paling banyak, seberapa menyebar, dan apakah ada ekor panjang.</p>
+<p>Contoh: <strong>hari absen 2026, karyawan aktif.</strong></p>
+<ol>
+<li>Blok kolom Hari_Absen_2026 (P2:P301). Kalau ingin aktif saja, salin dulu baris aktif ke sheet baru (atau pakai filter, lalu salin yang terlihat).</li>
+<li><strong>Insert &gt; Insert Statistic Chart &gt; Histogram.</strong></li>
+<li>Klik kanan sumbu bawah &gt; Format Axis &gt; <strong>Bin width</strong> = 1 (satu batang per jumlah hari).</li>
+</ol>
+<p>Hasil (karyawan aktif):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hari absen</th>
+<th class="num">0</th>
+<th class="num">1</th>
+<th class="num">2</th>
+<th class="num">3</th>
+<th class="num">4</th>
+<th class="num">5</th>
+<th class="num">6</th>
+<th class="num">7</th>
+<th class="num">8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jumlah orang</td>
+<td class="num">31</td>
+<td class="num">25</td>
+<td class="num">38</td>
+<td class="num">28</td>
+<td class="num">28</td>
+<td class="num">17</td>
+<td class="num">6</td>
+<td class="num">4</td>
+<td class="num">2</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: kebanyakan orang absen 0–4 hari, lalu batangnya menipis ke kanan sampai 8 hari. Ini <strong>condong ke kanan</strong> (<em>right-skewed</em>): sedikit orang dengan nilai besar menarik rata-rata ke atas. Buktinya: rata-ratanya 2.58 hari, mediannya 2 hari. Kalau mean &gt; median, curigai ekor di kanan. Kamu akan memakai cara baca yang sama untuk gaji di latihan 7.3.</p>
+<p><strong>Versi rumus (Excel lama tanpa Histogram chart):</strong> buat kolom angka 0 sampai 8, lalu di sebelahnya <code>=COUNTIFS(Karyawan!$P$2:$P$301,A2,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)</code>. Buat Column chart dari tabel itu dan atur <strong>Gap Width</strong> = 0 % (Format Data Series) supaya batangnya rapat seperti histogram.</p>
+<h3 id="grafik-garis-tren-dari-waktu-ke-waktu">Grafik garis: tren dari waktu ke waktu</h3>
+<p>Contoh: <strong>karyawan masuk per tahun</strong> (Tanggal_Masuk dikelompokkan per tahun, Pivot + Group &gt; Years):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tahun</th>
+<th class="num">2017</th>
+<th class="num">2018</th>
+<th class="num">2019</th>
+<th class="num">2020</th>
+<th class="num">2021</th>
+<th class="num">2022</th>
+<th class="num">2023</th>
+<th class="num">2024</th>
+<th class="num">2025</th>
+<th class="num">2026</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Masuk</td>
+<td class="num">12</td>
+<td class="num">19</td>
+<td class="num">24</td>
+<td class="num">32</td>
+<td class="num">29</td>
+<td class="num">37</td>
+<td class="num">46</td>
+<td class="num">31</td>
+<td class="num">31</td>
+<td class="num">39</td>
+</tr>
+</tbody></table></div>
+<p>Blok tabel &gt; <strong>Insert &gt; Line</strong>. Judul yang menyampaikan temuan, misalnya: <em>Rekrutmen memuncak di 2023 (46 orang), lalu turun dan naik lagi di 2026.</em></p>
+<p>Untuk membandingkan masuk dan keluar dalam satu grafik, tambahkan seri kedua (keluar per tahun dari latihan 6.E). Dua garis yang bersilangan atau menyempit langsung memberi tahu apakah perusahaan sedang tumbuh atau menyusut.</p>
+<blockquote>
+<p>Catatan jujur: data 2026 baru sampai 1 Desember, jadi belum satu tahun penuh. Tulis ini di grafik (misalnya &quot;2026*: Jan–Nov&quot;) supaya pembaca tidak salah membandingkan.</p>
+</blockquote>
+<h2 id="conditional-formatting-dan-sparkline">6. Conditional Formatting dan Sparkline</h2>
+<p>Kadang tabel lebih tepat daripada grafik, terutama kalau pembaca butuh angka persis. Conditional Formatting (Home &gt; Conditional Formatting) membuat tabel tetap mudah dipindai:</p>
+<ul>
+<li><strong>Data Bars:</strong> bar kecil di dalam sel. Bagus untuk kolom headcount atau gaji.</li>
+<li><strong>Color Scales:</strong> gradasi warna. Bagus untuk tabel skor survei per departemen × item (<em>heatmap</em>). Pilih skala 2 warna yang searah (misalnya putih → biru tua), jangan merah-kuning-hijau kalau tidak perlu.</li>
+<li><strong>Highlight Cells Rules:</strong> tandai otomatis, misalnya engagement &lt; 3 jadi merah muda.</li>
+<li><strong>Icon Sets:</strong> panah naik/turun. Pakai secukupnya.</li>
+</ul>
+<p><strong>Langkah Color Scale:</strong></p>
+<ol>
+<li>Blok <strong>hanya angka</strong> (jangan ikut header dan Grand Total, karena total akan merusak skala warna).</li>
+<li>Home &gt; Conditional Formatting &gt; <strong>Color Scales</strong> &gt; More Rules.</li>
+<li>Format Style: <strong>2-Color Scale</strong>. Minimum: putih. Maximum: biru tua. OK.</li>
+</ol>
+<p><strong>Latihan cepat:</strong> buat tabel rata-rata Q1–Q7 per departemen dari sheet Survei (Pivot: Rows Departemen, Values Average Q1..Q7), lalu beri Color Scale. Sel mana yang paling mencolok?</p>
+<p><strong>Sparkline:</strong> grafik mini di dalam satu sel. Blok angka satu baris (misalnya masuk per tahun 2017–2026) &gt; <strong>Insert &gt; Sparklines &gt; Line</strong> &gt; pilih sel tujuan &gt; OK. Centang <strong>High Point</strong> di tab Sparkline untuk menandai puncaknya. Cocok untuk tren kecil di samping tabel, misalnya tren keluar per tahun untuk tiap departemen.</p>
+<h2 id="merancang-dashboard-satu-halaman">7. Merancang dashboard satu halaman</h2>
+<p>Dashboard adalah <strong>satu layar</strong> yang menjawab pertanyaan rutin pembacanya. Untuk direktur HR, pertanyaannya biasanya: <em>berapa orang kita, berapa yang keluar, kenapa, dan bagaimana rekrutmen berjalan?</em></p>
+<h3 id="tata-letak-yang-terbukti-mudah-dibaca">Tata letak yang terbukti mudah dibaca</h3>
+<p>Orang membaca layar dari kiri atas ke kanan bawah. Taruh yang paling penting di kiri atas.</p>
+<figure class="diagram" aria-label="Sketsa tata letak dashboard SDM satu halaman">
+<div class="dash">
+<div class="dash__head"><b>Dashboard SDM 2026 · PT Kantor Maju Bersama · per 1 Des 2026</b><span class="dash__slicers"><span>Slicer Departemen</span><span>Slicer Level</span></span></div>
+<div class="dash__kpi"><span>Headcount</span><b>179</b></div>
+<div class="dash__kpi"><span>Turnover</span><b>14.5%</b></div>
+<div class="dash__kpi"><span>Diterima</span><b>26</b></div>
+<div class="dash__kpi"><span>Engagement</span><b>3.27 <small>/ 5</small></b></div>
+<div class="dash__panel"><b>Turnover 2026 per departemen</b><span>bar, diurutkan dari terbesar</span><svg viewBox="0 0 240 78" aria-hidden="true"><g fill="currentColor"><rect class="hl" x="0" y="0" width="200" height="9" rx="2" fill="currentColor"/><rect x="0" y="14" width="165" height="9" rx="2"/><rect x="0" y="28" width="140" height="9" rx="2"/><rect x="0" y="42" width="112" height="9" rx="2"/><rect x="0" y="56" width="90" height="9" rx="2"/><rect x="0" y="70" width="64" height="8" rx="2"/></g></svg></div>
+<div class="dash__panel"><b>Karyawan masuk vs keluar per tahun</b><span>dua garis, 2017–2026</span><svg viewBox="0 0 240 78" aria-hidden="true"><path d="M0 77.5H240" stroke="currentColor" stroke-width="1"/><polyline class="hl" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" points="0,62 26,52 53,46 80,34 106,38 133,27 160,12 186,35 213,35 240,26"/><polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" points="0,72 26,70 53,66 80,63 106,58 133,60 160,54 186,50 213,52 240,44"/></svg></div>
+<div class="dash__panel"><b>Alasan keluar</b><span>bar</span><svg viewBox="0 0 240 78" aria-hidden="true"><g fill="currentColor"><rect class="hl" x="0" y="0" width="180" height="12" rx="2" fill="currentColor"/><rect x="0" y="22" width="150" height="12" rx="2"/><rect x="0" y="44" width="96" height="12" rx="2"/><rect x="0" y="66" width="60" height="12" rx="2"/></g></svg></div>
+<div class="dash__panel"><b>Funnel rekrutmen</b><span>bar / funnel, dari pelamar sampai diterima</span><svg viewBox="0 0 240 78" aria-hidden="true"><g fill="currentColor"><rect x="0" y="0" width="240" height="10" rx="2"/><rect x="48" y="13" width="144" height="10" rx="2"/><rect x="76" y="26" width="88" height="10" rx="2"/><rect x="92" y="39" width="56" height="10" rx="2"/><rect x="103.5" y="52" width="33" height="10" rx="2"/><rect class="hl" x="107" y="65" width="26" height="10" rx="2" fill="currentColor"/></g></svg></div>
+</div>
+<figcaption>Sketsa tata letak, bukan data asli (kecuali empat angka KPI). Urutan baca: judul dan slicer, lalu kartu KPI dari kiri ke kanan, lalu grafik kiri atas sampai kanan bawah. Warna biru hanya untuk yang ingin kamu sorot.</figcaption>
+</figure>
+
+<h3 id="langkah-membuat-di-excel">Langkah membuat di Excel</h3>
+<ol>
+<li><strong>Sheet perhitungan terpisah.</strong> Buat sheet <code>Calc</code> berisi semua PivotTable dan rumus. Sheet <code>Dashboard</code> hanya berisi grafik, kartu, dan slicer. Pembaca tidak perlu melihat dapurnya.</li>
+<li><strong>Kartu KPI:</strong> di sheet Dashboard, buat sel besar (lebarkan kolom dan tinggikan baris, jangan merge di area data) yang merujuk ke hasil di Calc. Perbesar font (28–36), tambahkan label kecil di atasnya.</li>
+<li><strong>Grafik dari Pivot:</strong> klik Pivot &gt; PivotTable Analyze &gt; <strong>PivotChart</strong>. Pindahkan grafik ke sheet Dashboard (klik kanan &gt; Move Chart). Sembunyikan tombol field: PivotChart Analyze &gt; Field Buttons &gt; Hide All.</li>
+<li><strong>Slicer:</strong> buat slicer dari satu Pivot, lalu <strong>Report Connections</strong> ke semua Pivot yang relevan, supaya satu klik mengubah semua grafik.</li>
+<li><strong>Rapikan:</strong> View &gt; hilangkan centang <strong>Gridlines</strong>. Samakan ukuran grafik (Format &gt; Size). Pakai satu jenis font dan 1–2 warna.</li>
+<li><strong>Uji ke orang lain.</strong> Tunjukkan ke teman tanpa penjelasan. Tanyakan: &quot;Apa yang kamu tangkap dalam 10 detik?&quot; Kalau jawabannya beda dari yang kamu maksud, perbaiki.</li>
+</ol>
+<p><strong>Contoh isi sheet Calc untuk kartu KPI:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sel</th>
+<th>Isi</th>
+<th>Rumus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A2</td>
+<td>Headcount aktif</td>
+<td><code>=COUNTIF(Karyawan!$K$2:$K$301,&quot;Aktif&quot;)</code></td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Turnover 2026</td>
+<td>rumus turnover dari DA-06 bagian 8</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Diterima 2026</td>
+<td><code>=COUNTIF(Rekrutmen!$J$2:$J$241,&quot;Diterima&quot;)</code></td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Engagement survei</td>
+<td>rata-rata skor engagement dari HR-06</td>
+</tr>
+</tbody></table></div>
+<p>(Rumus di kolom B, label di kolom A.)</p>
+<p>Di sheet Dashboard, kartu turnover cukup <code>=Calc!B3</code> dengan format persen. Kalau kartunya berupa Text Box atau ingin menggabungkan teks dan angka, pakai TEXT supaya formatnya tidak hilang:</p>
+<pre><code>=&quot;Turnover 2026: &quot;&amp;TEXT(Calc!B3,&quot;0.0%&quot;)
+</code></pre>
+<p>Tanpa TEXT, hasilnya &quot;Turnover 2026: 0.145348837...&quot; karena <code>&amp;</code> mengubah angka jadi teks mentah.</p>
+<blockquote>
+<p>Kartu KPI yang dihitung dengan rumus COUNTIFS biasa <strong>tidak ikut berubah</strong> saat slicer diklik, karena slicer hanya mengendalikan PivotTable. Kalau ingin kartu ikut berubah, ambil angkanya dari Pivot yang terhubung dengan slicer (misalnya <code>=GETPIVOTDATA(&quot;ID&quot;,Calc!$E$3)</code>, atau rujuk sel Grand Total Pivot tersebut).</p>
+</blockquote>
+<h2 id="kesalahan-umum">8. Kesalahan umum</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bar terbesar ada di bawah</td>
+<td>Bar horizontal menggambar baris pertama di bawah</td>
+<td>Format Axis &gt; Categories in reverse order</td>
+</tr>
+<tr>
+<td>Selisih kecil terlihat besar</td>
+<td>Sumbu bar tidak mulai dari nol</td>
+<td>Format Axis &gt; Minimum = Auto (0)</td>
+</tr>
+<tr>
+<td>Semua bar beda warna</td>
+<td>Vary colors by point aktif, atau diwarnai manual</td>
+<td>Satu warna abu-abu, satu sorotan</td>
+</tr>
+<tr>
+<td>Color Scale tidak terlihat bedanya</td>
+<td>Grand Total ikut diblok sehingga skalanya melebar</td>
+<td>Blok hanya angka per kelompok</td>
+</tr>
+<tr>
+<td>Kartu KPI tidak berubah saat slicer diklik</td>
+<td>Kartu dihitung dengan COUNTIFS biasa</td>
+<td>Rujuk ke Pivot yang terhubung slicer</td>
+</tr>
+<tr>
+<td>Angka di kartu tampil 0.145348...</td>
+<td>Angka digabung teks dengan &amp; tanpa TEXT</td>
+<td><code>TEXT(angka,&quot;0.0%&quot;)</code></td>
+</tr>
+<tr>
+<td>Histogram tidak ada di menu</td>
+<td>Excel 2013 atau lebih lama</td>
+<td>Pakai COUNTIFS per kelompok + Column chart, Gap Width 0 %</td>
+</tr>
+<tr>
+<td>Grafik tahun berjalan terlihat turun</td>
+<td>Tahun terakhir belum penuh</td>
+<td>Beri catatan periode, atau bandingkan periode yang sama (Jan–Nov)</td>
+</tr>
+</tbody></table></div>
+<h2 id="cek-pemahaman">9. Cek pemahaman</h2>
+<details>
+<summary><strong>1. Kamu ingin menunjukkan komposisi 6 alasan keluar. Pie atau bar?</strong></summary>
+
+<p>Bar yang diurutkan. Enam irisan pie terlalu banyak, dan beberapa alasan punya persentase berdekatan, sehingga sulit dibedakan dari sudutnya.</p>
+</details>
+
+<details>
+<summary><strong>2. Kenapa sumbu grafik garis boleh tidak mulai dari nol, tapi bar tidak boleh?</strong></summary>
+
+<p>Di bar, mata membaca panjang batang, jadi memotong sumbu membuat perbandingan panjang menipu. Di grafik garis, mata membaca naik-turunnya, jadi skala yang dipersempit membantu melihat perubahan, asal angka sumbunya terlihat.</p>
+</details>
+
+<details>
+<summary><strong>3. Histogram hari absen: mean 2.58, median 2. Apa artinya?</strong></summary>
+
+<p>Sebaran condong ke kanan. Ada sebagian kecil orang yang absennya jauh lebih banyak, dan mereka menarik rata-rata ke atas. Untuk menggambarkan &quot;orang pada umumnya&quot;, median lebih mewakili.</p>
+</details>
+
+<details>
+<summary><strong>4. Direktur bertanya kenapa kartu turnover tidak berubah saat ia memilih Sales di slicer. Apa yang terjadi?</strong></summary>
+
+<p>Kartu itu dihitung dengan rumus biasa, bukan dari Pivot. Slicer hanya memfilter PivotTable yang terhubung. Ambil angka kartu dari Pivot yang terhubung dengan slicer, atau beri label &quot;seluruh perusahaan&quot; pada kartu itu.</p>
+</details>
+
+<h2 id="ringkasan">10. Ringkasan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Grafik</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membandingkan kategori</td>
+<td>Bar, diurutkan, satu warna sorotan</td>
+</tr>
+<tr>
+<td>Tren waktu</td>
+<td>Line</td>
+</tr>
+<tr>
+<td>Komposisi</td>
+<td>Stacked bar; pie hanya ≤ 3–4 bagian</td>
+</tr>
+<tr>
+<td>Sebaran</td>
+<td>Histogram</td>
+</tr>
+<tr>
+<td>Hubungan dua angka</td>
+<td>Scatter (+ trendline)</td>
+</tr>
+<tr>
+<td>Tahapan</td>
+<td>Funnel atau bar menurut urutan tahap</td>
+</tr>
+<tr>
+<td>Satu angka penting</td>
+<td>Kartu KPI</td>
+</tr>
+</tbody></table></div>
+<p>Kebiasaan analis: <strong>tulis kalimatnya dulu, judul = temuan, bar dari nol, buang hiasan, tulis sumber dan periode.</strong></p>
+<h2 id="latihan-da-07">11. Latihan DA-07</h2>
+<p>Tidak ada kunci angka. Nilai sendiri hasilmu dengan daftar periksa di bagian 4.</p>
+<blockquote>
+<p>Mau menyiapkan sheet Calc dengan cek otomatis dulu? <strong>Lembar kerja Excel DA-07</strong> (kotak di atas halaman ini) berisi kartu KPI, tabel masuk vs keluar per tahun, funnel, dan turnover per departemen yang langsung dinilai ✓/✗, ditambah checklist grafik dan dashboard.</p>
+</blockquote>
+<p><strong>7.1</strong> Buat grafik bar turnover 2026 per departemen (dari 6.D). Terapkan semua prinsip di bagian 4: judul berupa temuan, diurutkan, satu warna sorotan, label langsung, sumber di bawah.</p>
+<p><strong>7.2</strong> Buat grafik line jumlah karyawan keluar per tahun (dari 6.E). Apa judul yang tepat?</p>
+<p><strong>7.3</strong> Buat histogram Gaji_Pokok karyawan aktif. Bentuk distribusinya seperti apa? Hubungkan dengan perbandingan mean vs median di DA-03.</p>
+<p><strong>7.4</strong> Buat scatter Skor_Engagement (sumbu X) vs Rating_Kinerja (sumbu Y). Tambahkan trendline (Chart Elements &gt; Trendline). Apa yang terlihat? (Rating hanya 1–5, jadi titik-titiknya bertumpuk. Bagaimana cara mengatasinya? Petunjuk: coba rata-rata engagement per nilai rating.)</p>
+<p><strong>7.5</strong> Buat funnel rekrutmen dari sheet Rekrutmen (jumlah kandidat yang <em>mencapai</em> tiap tahap; lihat tabel R.5 di kunci untuk mencocokkan).</p>
+<p><strong>7.6 (proyek mini)</strong> Susun <strong>Dashboard SDM 2026</strong> sesuai tata letak di bagian 7, dengan minimal 4 kartu KPI, 4 grafik, dan 1 slicer yang terhubung ke semua Pivot. Simpan screenshot-nya. Ini bisa jadi bagian pertama portofoliomu (lihat HR-08).</p>
+<p>Lanjut ke <strong><a href="da-08-statistik-untuk-analis.html">DA-08 · Statistik untuk Analis</a></strong>.</p>

@@ -1,0 +1,126 @@
+{
+ "id": "py-03",
+ "title": "Meringkas & membersihkan data",
+ "questions": [
+  {
+   "id": "py-03-01",
+   "q": "Tiga langkah `groupby` berurutan adalah...",
+   "options": [
+    "buka, bersihkan, tutup",
+    "urutkan, saring, simpan",
+    "satukan, pisahkan, hitung",
+    "pisahkan, hitung, satukan"
+   ],
+   "answer": 3,
+   "explain": "Data dipecah per kelompok, tiap kelompok dihitung, lalu hasilnya disatukan jadi satu tabel."
+  },
+  {
+   "id": "py-03-02",
+   "q": "Di `agg(headcount=(\"ID\", \"count\"))`, kata `headcount` adalah...",
+   "options": [
+    "nama tabel yang diringkas",
+    "nama kolom baru di hasil",
+    "nama fungsi bawaan pandas",
+    "nama kolom asal di data"
+   ],
+   "answer": 1,
+   "explain": "Polanya `nama_baru=(\"kolom_asal\", \"hitungan\")`."
+  },
+  {
+   "id": "py-03-03",
+   "q": "`merge` dengan `how=\"left\"` setara dengan...",
+   "options": [
+    "`GROUP BY` di SQL",
+    "`ORDER BY` di SQL",
+    "`LEFT JOIN` di SQL",
+    "`JOIN` biasa di SQL"
+   ],
+   "answer": 2,
+   "explain": "Semua baris tabel kiri dipertahankan. Bawaan `merge` adalah `how=\"inner\"`, sama dengan `JOIN`."
+  },
+  {
+   "id": "py-03-04",
+   "q": "Kenapa setelah `.map(peta)` perlu mengecek jumlah yang kosong?",
+   "options": [
+    "`map` selalu mengosongkan satu baris pertama",
+    "`map` menghapus baris yang nilainya kembar",
+    "Peta hanya bisa dipakai satu kali dalam satu notebook, lalu terhapus",
+    "Nilai yang tidak ada di peta diubah jadi kosong tanpa peringatan"
+   ],
+   "answer": 3,
+   "explain": "Singkatan baru yang belum kamu petakan akan hilang diam-diam kalau tidak dicek."
+  },
+  {
+   "id": "py-03-05",
+   "q": "`errors=\"coerce\"` pada `pd.to_datetime` berarti...",
+   "options": [
+    "program berhenti di tanggal pertama yang salah",
+    "yang gagal dibaca diisi tanggal hari ini",
+    "yang gagal dibaca dijadikan kosong",
+    "semua tanggal dipaksa ke format Amerika"
+   ],
+   "answer": 2,
+   "explain": "Program tetap berjalan, jadi kamu perlu menghitung sendiri berapa yang gagal."
+  },
+  {
+   "id": "py-03-06",
+   "q": "`\"Rp 13.450.000\"` dibersihkan dengan membuang semua yang bukan angka. Kapan cara ini berbahaya?",
+   "options": [
+    "Kalau ada angka desimal, misalnya 8500000.0",
+    "Kalau ada spasi di antara Rp dan angkanya",
+    "Kalau pemisah ribuannya memakai titik",
+    "Kalau jumlah barisnya lebih dari seribu"
+   ],
+   "answer": 0,
+   "explain": "Titik desimal ikut terbuang sehingga 8500000.0 menjadi 85000000, sepuluh kali lipat."
+  },
+  {
+   "id": "py-03-07",
+   "q": "Fungsi untuk membuang baris yang kembar persis adalah...",
+   "options": [
+    "`dropna()`",
+    "`unique()`",
+    "`remove_duplicates()`",
+    "`drop_duplicates()`"
+   ],
+   "answer": 3,
+   "explain": "`dropna()` membuang baris kosong, bukan baris kembar."
+  },
+  {
+   "id": "py-03-08",
+   "q": "Urutan yang disarankan untuk merapikan kolom Departemen adalah...",
+   "options": [
+    "urutkan abjad, lalu ubah satu per satu dengan tangan",
+    "buang spasi, kecilkan huruf, lalu petakan ke nama baku",
+    "hapus semua baris yang penulisannya tidak baku",
+    "petakan ke nama baku, kecilkan huruf, lalu buang spasi"
+   ],
+   "answer": 1,
+   "explain": "Dengan spasi dan huruf besar-kecil dibereskan dulu, variasi yang perlu dipetakan jadi jauh lebih sedikit."
+  },
+  {
+   "id": "py-03-09",
+   "q": "`pivot_table(index=\"Departemen\", columns=\"Level\", values=\"ID\", aggfunc=\"count\")` menghasilkan...",
+   "options": [
+    "tabel jumlah orang dengan departemen di baris dan level di kolom",
+    "rata-rata level di setiap departemen",
+    "daftar semua ID dikelompokkan menurut departemen",
+    "tabel jumlah orang dengan level di baris dan departemen di kolom"
+   ],
+   "answer": 0,
+   "explain": "`index` sama dengan Rows, `columns` sama dengan Columns, dan `values` sama dengan Values di PivotTable."
+  },
+  {
+   "id": "py-03-10",
+   "q": "Setelah membersihkan data, pemeriksaan minimal yang harus dilakukan adalah...",
+   "options": [
+    "memastikan tidak ada satu pun sel kosong yang tersisa",
+    "memastikan semua huruf sudah menjadi huruf besar",
+    "membuat grafik dari setiap kolom yang ada",
+    "membandingkan jumlah baris dan total dengan data sumber"
+   ],
+   "answer": 3,
+   "explain": "Jumlah baris dan total yang berubah tanpa alasan menandakan ada data yang hilang atau berlipat. Sel kosong kadang memang wajar."
+  }
+ ]
+}

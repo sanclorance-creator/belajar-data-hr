@@ -143,7 +143,7 @@ function init(section) {
         const label = ['Soal ' + (review.childElementCount + 1)]
         if (exam && module) label.push(module.code)
         label.push(correct ? 'Benar' : 'Belum tepat')
-        item.append(node('p', 'quiz__review-head', label.join(' · ')),
+        item.append(node('p', 'quiz__review-head', label.join(', ')),
           inline('p', 'quiz__review-q', q.q),
           inline('p', 'quiz__review-ans', 'Jawabanmu: ' + q.options[choice]))
         if (!correct) item.append(inline('p', 'quiz__review-ans quiz__review-ans--correct',

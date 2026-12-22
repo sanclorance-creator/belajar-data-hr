@@ -58,7 +58,7 @@ async function copyText(text, restoreEl) {
 function initActiveAppNav() {
   const page = document.body.dataset.page;
   if (!page) return;
-  const links = document.querySelectorAll('.app-nav__link[data-nav]');
+  const links = document.querySelectorAll('.app-nav__link[data-nav], .menu__link[data-nav]');
   links.forEach((link) => {
     if (link.dataset.nav === page) {
       link.classList.add('is-active');
@@ -77,7 +77,8 @@ function initDrawer() {
   const closeBtn = document.getElementById('nav-close');
   if (!toggle || !drawer) return;
 
-  const mq = window.matchMedia('(min-width: 1024px)');
+  // Di halaman umum daftar materi selalu berupa laci; di halaman materi menempel di kiri mulai 1024px.
+  const mq = window.matchMedia(document.body.dataset.jenis === 'materi' ? '(min-width: 1024px)' : '(min-width: 99999px)');
   let isOpen = false;
 
   const workspace = document.querySelector('.app-workspace');
@@ -192,7 +193,7 @@ function initModuleFilter() {
   const emptyEl = document.getElementById('module-filter-empty');
   const field = input.closest('.search-field');
   const lists = Array.from(sideNav.querySelectorAll('.side-nav__list'));
-  const mqDesktop = window.matchMedia('(min-width: 1024px)');
+  const mqDesktop = window.matchMedia(document.body.dataset.jenis === 'materi' ? '(min-width: 1024px)' : '(min-width: 99999px)');
 
   const applyFilter = () => {
     const q = input.value.trim().toLowerCase();
@@ -200,13 +201,16 @@ function initModuleFilter() {
 
     let totalVisible = 0;
     lists.forEach((list) => {
+      const head = list.previousElementSibling;
+      const groupMatch = !!q && !!head && head.classList.contains('side-nav__group') &&
+        (head.querySelector('.side-nav__group-name')?.textContent || '').toLowerCase().includes(q);
       const items = Array.from(list.children).filter((el) => el.tagName === 'LI');
       let groupVisible = 0;
 
       items.forEach((li) => {
         const link = li.querySelector('.side-nav__link');
         const text = (link ? link.textContent : li.textContent || '').toLowerCase();
-        const match = !q || text.includes(q);
+        const match = !q || groupMatch || text.includes(q);
         li.hidden = !match;
         if (match) groupVisible += 1;
       });
@@ -501,7 +505,7 @@ function initToc() {
  * Header tipis + tombol Salin di setiap blok kode `.prose pre`.
  */
 function initCodeCopy() {
-  const blocks = document.querySelectorAll('.prose pre');
+  const blocks = Array.from(document.querySelectorAll('.prose pre')).filter((pre) => !pre.closest('.lab, .py__hasil'));
   if (!blocks.length) return;
 
   const status = document.createElement('div');
@@ -545,7 +549,8 @@ function initCodeCopy() {
 
     const label = document.createElement('span');
     label.className = isFormula ? 'code-block__lang code-block__lang--formula' : 'code-block__lang';
-    label.textContent = isFormula ? 'Rumus' : 'Teks';
+    const lang = /language-(\w+)/.exec(source.className)?.[1];
+    label.textContent = isFormula ? 'Rumus' : { sql: 'SQL', python: 'Python' }[lang] || 'Teks';
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -585,6 +590,22 @@ function initCodeCopy() {
   });
 }
 
+/** Tombol mode gelap/terang. Pilihan disimpan di perangkat. */
+function initTema() {
+  const btn = document.getElementById('tema');
+  if (!btn) return;
+  const root = document.documentElement;
+  const sync = () => btn.setAttribute('aria-pressed', String(root.dataset.tema === 'gelap'));
+  btn.addEventListener('click', () => {
+    if (root.dataset.tema === 'gelap') delete root.dataset.tema;
+    else root.dataset.tema = 'gelap';
+    try { localStorage.setItem('bdh:tema', root.dataset.tema || 'terang'); } catch { /* mode privat */ }
+    sync();
+  });
+  sync();
+}
+
+initTema();
 initActiveAppNav();
 initDrawer();
 initModuleFilter();

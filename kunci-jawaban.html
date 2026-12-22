@@ -3,170 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kunci Jawaban · Belajar Data &amp; HR</title>
+  <title>Kunci Jawaban | Belajar Data &amp; HR</title>
   <meta name="description" content="Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psikologi.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="light dark">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/buku.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="kunci-jawaban" data-track="ref" data-minutes="0">
+<body data-page="kunci-jawaban" data-jenis="materi" data-jalur="ref">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
-
   <div class="app-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi aplikasi dan daftar materi">
+    <aside class="sidebar" id="course-drawer" aria-label="Navigasi dan daftar materi">
       <div class="sidebar__head">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="brand__name">Belajar Data &amp; HR</span>
-        </a>
-        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
       </div>
-
-      <nav class="app-nav" aria-label="Navigasi utama">
-        <a class="app-nav__link" data-nav="home" href="index.html">Beranda</a>
-        <a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a>
-        <a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a>
-        <a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a>
-        <a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a>
-      </nav>
-
-      <div class="sidebar__search">
-        <label class="sr-only" for="module-filter">Cari modul</label>
-        <div class="search-field">
-          <svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="module-filter"
-            class="search-field__input"
-            placeholder="Cari modul"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="Cari modul"
-          >
-          <kbd class="search-field__kbd" aria-hidden="true">/</kbd>
-        </div>
-      </div>
-
-      <div class="sidebar__scroll">
-        <nav class="side-nav" aria-label="Daftar materi">
-  <p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li>
-    <li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li>
-    <li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li>
-    <li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li>
-    <li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li>
-    <li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li>
-    <li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li>
-    <li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li>
-    <li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li>
-    <li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li>
-    <li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li>
-    <li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li>
-    <li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li>
-    <li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li>
-    <li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li>
-  </ul>
-  <p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p>
-  <ul class="side-nav__list">
-    <li><a class="side-nav__link is-current" aria-current="page" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li>
-  </ul>
-</nav>
-        <p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p>
-      </div>
-
-      <div class="sidebar__foot">
-        <div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div>
-        <a class="sidebar__download" href="latihan/latihan-people-analytics.xlsx" download>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 2.5V10.25M8 10.25L5 7.25M8 10.25L11 7.25M2.75 12.75H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Unduh file latihan</span>
-        </a>
-      </div>
+      <nav class="app-nav" aria-label="Navigasi utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link is-active" data-nav="kunci-jawaban" href="kunci-jawaban.html" aria-current=page>Kunci jawaban</a></nav>
+      <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.7"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false" aria-label="Cari modul"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+      <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p><ul class="side-nav__list" data-jalur="mulai"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li></ul><p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li></ul><p class="side-nav__group" data-track="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">SQL-01</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">SQL-02</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">SQL-03</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">SQL-04</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li></ul><p class="side-nav__group" data-track="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">PY-01</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">PY-02</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">PY-03</span><span class="side-nav__label">Meringkas &amp; membersihkan data</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">PY-04</span><span class="side-nav__label">Grafik, statistik &amp; laporan</span></a></li></ul><p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul><p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p><ul class="side-nav__list" data-jalur="ref"><li><a class="side-nav__link is-current" aria-current="page" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+      <div class="sidebar__foot"><div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div></div>
     </aside>
-
     <div class="app-workspace">
       <header class="topbar">
         <div class="topbar__left">
-          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka navigasi dan daftar materi">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M2.5 4.75H15.5M2.5 9H12.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <nav class="crumbs" aria-label="Lokasi halaman"><a class="crumbs__link" href="index.html">Beranda</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item">Referensi</span><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__item crumbs__item--current" aria-current="page">Kunci jawaban</span></nav>
+          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <a class="brand brand--atas" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
+          <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link is-active" data-nav="kunci-jawaban" href="kunci-jawaban.html" aria-current=page>Kunci jawaban</a></nav>
         </div>
-
         <div class="topbar__right">
           <span class="topbar__reading" id="reading-time" hidden></span>
-          <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
+          <button type="button" class="icon-btn tema-btn" id="tema" aria-pressed="false" aria-label="Mode gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
         </div>
-
-        <div class="read-progress" aria-hidden="true">
-          <div class="read-progress__bar" id="read-progress-bar"></div>
-        </div>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
       </header>
-
-      <main id="main-content" class="app-main lesson-main" tabindex="-1">
-        <div class="lesson-grid">
-          <aside class="lesson-rail" aria-label="Daftar isi dan informasi modul">
-            <div class="lesson-rail__sticky">
-              <div class="toc-shell" id="toc-shell">
-                <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body">
-                  <span class="toc-toggle__label">Di halaman ini</span>
-                  <svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <div class="toc-shell__body" id="toc-body">
-                  <nav class="toc" aria-labelledby="toc-title">
-  <p class="toc__title" id="toc-title">Di halaman ini</p>
-  <ol class="toc__list">
-    <li><a class="toc__link" href="#da-03-rumus-inti-sheet-karyawan">DA-03 · Rumus inti (sheet Karyawan)</a></li>
-    <li><a class="toc__link" href="#da-04-lookup-tanggal-teks">DA-04 · Lookup, tanggal, teks</a></li>
-    <li><a class="toc__link" href="#da-05-data-cleaning-sheet-data-kotor">DA-05 · Data cleaning (sheet Data_Kotor)</a></li>
-    <li><a class="toc__link" href="#da-06-pivottable-sheet-karyawan">DA-06 · PivotTable (sheet Karyawan)</a></li>
-    <li><a class="toc__link" href="#hr-02-hr-07-rekrutmen-sheet-rekrutmen">HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)</a></li>
-    <li><a class="toc__link" href="#hr-06-hr-07-survei-engagement-sheet-survei">HR-06 &amp; HR-07 · Survei engagement (sheet Survei)</a></li>
-    <li><a class="toc__link" href="#da-08-statistik">DA-08 · Statistik</a></li>
-  </ol>
-</nav>
-                </div>
-              </div>
-              <div class="rail-meta">
-                <p class="article-meta"><span class="article-meta__code">Kunci</span><span>Referensi</span></p>
-              </div>
-            </div>
-          </aside>
-
-          <div class="lesson-article-col">
-            
-
-            <article class="prose">
-              <h1>Kunci Jawaban</h1>
-<blockquote>
-<p>File ini dibuat otomatis dari data latihan, lalu dicek ulang dengan Excel. Kalau jawabanmu beda, cek dulu: (1) filternya sudah benar? (2) ada sel kosong atau teks yang ikut terhitung? (3) tanggal acuannya 1 Des 2026?</p>
+      <main id="main-content" class="app-main" tabindex="-1">
+<header class="bab"><div class="bab__dalam"><div class="bab__teks"><h1>Kunci Jawaban</h1></div><div class="bab__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="p" cx="38" cy="60" r="24"/><circle class="lubang" cx="38" cy="60" r="10"/><rect class="p" x="60" y="54" width="46" height="12"/><rect class="p" x="84" y="66" width="9" height="14"/><rect class="a" x="98" y="66" width="8" height="20"/></svg></div></div></header>
+<div class="lesson-main"><div class="lesson-grid"><aside class="lesson-rail" aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span class="toc-toggle__label">Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="toc-shell__body" id="toc-body"><nav class="toc" aria-labelledby="toc-title"><p class="toc__title" id="toc-title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#da-03-rumus-inti-sheet-karyawan">DA-03 · Rumus inti (sheet Karyawan)</a></li><li><a class="toc__link" href="#da-04-lookup-tanggal-teks">DA-04 · Lookup, tanggal, teks</a></li><li><a class="toc__link" href="#da-05-data-cleaning-sheet-data-kotor">DA-05 · Data cleaning (sheet Data_Kotor)</a></li><li><a class="toc__link" href="#da-06-pivottable-sheet-karyawan">DA-06 · PivotTable (sheet Karyawan)</a></li><li><a class="toc__link" href="#hr-02-hr-07-rekrutmen-sheet-rekrutmen">HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)</a></li><li><a class="toc__link" href="#hr-06-hr-07-survei-engagement-sheet-survei">HR-06 &amp; HR-07 · Survei engagement (sheet Survei)</a></li><li><a class="toc__link" href="#da-08-statistik">DA-08 · Statistik</a></li><li><a class="toc__link" href="#sql-01-mengambil-data">SQL-01 · Mengambil data</a></li><li><a class="toc__link" href="#sql-02-meringkas-data">SQL-02 · Meringkas data</a></li><li><a class="toc__link" href="#sql-03-menggabungkan-tabel">SQL-03 · Menggabungkan tabel</a></li><li><a class="toc__link" href="#sql-04-query-bertingkat-studi-kasus">SQL-04 · Query bertingkat &amp; studi kasus</a></li><li><a class="toc__link" href="#py-01-dasar-python">PY-01 · Dasar Python</a></li><li><a class="toc__link" href="#py-02-mengenal-pandas">PY-02 · Mengenal pandas</a></li><li><a class="toc__link" href="#py-03-meringkas-membersihkan-data">PY-03 · Meringkas &amp; membersihkan data</a></li><li><a class="toc__link" href="#py-04-grafik-statistik-laporan">PY-04 · Grafik, statistik &amp; laporan</a></li></ol></nav></div></div></aside><div class="lesson-article-col"><article class="prose"><blockquote>
+<p>Halaman ini dibuat otomatis dari data latihan. Urutannya: Excel, statistik, dan HR dulu, lalu SQL dan Python di bagian bawah. Kalau jawabanmu beda, cek dulu: (1) filternya sudah benar? (2) ada sel kosong atau teks yang ikut terhitung? (3) tanggal acuannya 1 Des 2026?</p>
 <p>Angka ditulis seperti tampilan Excel di laptopmu (setting en-US): koma = pemisah ribuan, titik = desimal. Rp 8,123,456 = delapan juta seratus dua puluh tiga ribu.</p>
 <p>Rumus di sini bisa diketik di sheet baru (misalnya sheet &quot;Jawaban&quot;). Satu soal sering bisa dijawab dengan lebih dari satu cara; yang penting angkanya sama.</p>
 </blockquote>
@@ -488,7 +365,7 @@
 <td class="num">15.4%</td>
 </tr>
 </tbody></table></div>
-<h2 id="hr-02-hr-07-rekrutmen-sheet-rekrutmen">HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)<a class="heading-anchor" href="#hr-02-hr-07-rekrutmen-sheet-rekrutmen" aria-label="Tautan ke bagian HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)">#</a></h2>
+<h2 id="hr-02-hr-07-rekrutmen-sheet-rekrutmen">HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)<a class="heading-anchor" href="#hr-02-hr-07-rekrutmen-sheet-rekrutmen" aria-label="Tautan ke bagian HR-02 &amp;amp; HR-07 · Rekrutmen (sheet Rekrutmen)">#</a></h2>
 <p><strong>R.1</strong> Ada berapa pelamar di 2026?</p>
 <ul>
 <li>Jawaban: <strong>240</strong></li>
@@ -596,7 +473,7 @@
 <td class="num">22.9</td>
 </tr>
 </tbody></table></div>
-<h2 id="hr-06-hr-07-survei-engagement-sheet-survei">HR-06 &amp; HR-07 · Survei engagement (sheet Survei)<a class="heading-anchor" href="#hr-06-hr-07-survei-engagement-sheet-survei" aria-label="Tautan ke bagian HR-06 &amp; HR-07 · Survei engagement (sheet Survei)">#</a></h2>
+<h2 id="hr-06-hr-07-survei-engagement-sheet-survei">HR-06 &amp; HR-07 · Survei engagement (sheet Survei)<a class="heading-anchor" href="#hr-06-hr-07-survei-engagement-sheet-survei" aria-label="Tautan ke bagian HR-06 &amp;amp; HR-07 · Survei engagement (sheet Survei)">#</a></h2>
 <p><strong>S.1</strong> Ada berapa responden?</p>
 <ul>
 <li>Jawaban: <strong>250</strong></li>
@@ -712,37 +589,290 @@
 <li>Engagement dan hari absen (karyawan aktif): r(177) = -.31, p &lt; .001.</li>
 <li>Engagement karyawan aktif (M = 3.66) lebih tinggi daripada yang keluar (M = 3.23), Welch t(249.3) = 5.97, p &lt; .001, d = 0.71.</li>
 </ul>
+<h2 id="sql-01-mengambil-data">SQL-01 · Mengambil data<a class="heading-anchor" href="#sql-01-mengambil-data" aria-label="Tautan ke bagian SQL-01 · Mengambil data">#</a></h2><div class="jwb"><p><strong>S1.1</strong></p><p>Tampilkan <code>nama</code> dan <code>level</code> semua karyawan aktif di departemen HR.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">level</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'HR'</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>nama</th><th>level</th></tr></thead><tbody><tr><td>Agus Simanjuntak</td><td>Staff</td></tr><tr><td>Tari Tanjung</td><td>Staff</td></tr><tr><td>Agus Situmorang</td><td>Supervisor</td></tr><tr><td>Putri Wijaya</td><td>Staff</td></tr><tr><td>Eko Purnomo</td><td>Staff</td></tr><tr><td>Dinda Tanjung</td><td>Staff</td></tr><tr><td>Wulan Tanjung</td><td>Supervisor</td></tr><tr><td>Laras Kurniawan</td><td>Supervisor</td></tr></tbody></table></div><p class="lab__jumlah">20 baris, ditampilkan 8 teratas</p></div></details></div><div class="jwb"><p><strong>S1.2</strong></p><p>Siapa lima karyawan aktif yang paling lama bekerja? Tampilkan <code>nama</code> dan <code>tanggal_masuk</code>, mulai dari yang paling lama.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">tanggal_masuk</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span>
+<span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">tanggal_masuk</span>
+<span class="k-k">LIMIT</span><span class="k-w"> </span><span class="k-mi">5</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>nama</th><th>tanggal_masuk</th></tr></thead><tbody><tr><td>Zahra Saputra</td><td>2017-05-06</td></tr><tr><td>Agus Hidayat</td><td>2017-09-19</td></tr><tr><td>Tari Santoso</td><td>2017-12-04</td></tr><tr><td>Mega Wibowo</td><td>2017-12-13</td></tr><tr><td>Putri Hakim</td><td>2018-02-03</td></tr></tbody></table></div><p class="lab__jumlah">5 baris</p></div></details></div><div class="jwb"><p><strong>S1.3</strong></p><p>Tampilkan <code>nama</code>, <code>departemen</code>, dan <code>skor_engagement</code> karyawan aktif yang skor engagement-nya 2.5 atau kurang.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">skor_engagement</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">skor_engagement</span><span class="k-w"> </span><span class="k-o">&lt;=</span><span class="k-w"> </span><span class="k-mi">2</span><span class="k-p">.</span><span class="k-mi">5</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>nama</th><th>departemen</th><th class=num>skor_engagement</th></tr></thead><tbody><tr><td>Tiara Susanto</td><td>Sales</td><td class=num>2.5</td></tr><tr><td>Eka Susanto</td><td>Operasional</td><td class=num>2.4</td></tr><tr><td>Tiara Wibowo</td><td>Sales</td><td class=num>2.4</td></tr></tbody></table></div><p class="lab__jumlah">3 baris</p></div></details></div><div class="jwb"><p><strong>S1.4</strong></p><p>Tampilkan <code>nama</code> dan <code>rating_kinerja</code> karyawan aktif Marketing di Jakarta dengan rating 4 atau 5. Urutkan dari rating tertinggi, lalu nama sesuai abjad.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">rating_kinerja</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Marketing'</span>
+<span class="k-w">  </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">kota</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Jakarta'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">rating_kinerja</span><span class="k-w"> </span><span class="k-o">&gt;=</span><span class="k-w"> </span><span class="k-mi">4</span>
+<span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">rating_kinerja</span><span class="k-w"> </span><span class="k-k">DESC</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>nama</th><th class=num>rating_kinerja</th></tr></thead><tbody><tr><td>Rara Purnomo</td><td class=num>5</td></tr><tr><td>Eko Saputra</td><td class=num>4</td></tr><tr><td>Kevin Tanjung</td><td class=num>4</td></tr><tr><td>Muhammad Ramadhan</td><td class=num>4</td></tr><tr><td>Putri Harahap</td><td class=num>4</td></tr><tr><td>Rina Sinaga</td><td class=num>4</td></tr><tr><td>Tiara Lubis</td><td class=num>4</td></tr><tr><td>Yoga Hakim</td><td class=num>4</td></tr></tbody></table></div><p class="lab__jumlah">8 baris</p></div></details></div><div class="jwb"><p><strong>S1.5</strong></p><p>Dari tabel <code>rekrutmen</code>, tampilkan <code>kandidat_id</code>, <code>posisi</code>, dan <code>sumber</code> pelamar yang menolak penawaran. Petunjuk: lihat dulu isi kolom <code>status_akhir</code> dengan <code>DISTINCT</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">kandidat_id</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">posisi</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">sumber</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">rekrutmen</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status_akhir</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Offer ditolak'</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>kandidat_id</th><th>posisi</th><th>sumber</th></tr></thead><tbody><tr><td>KDT-051</td><td>Staff Operasional</td><td>LinkedIn</td></tr><tr><td>KDT-087</td><td>Staff Operasional</td><td>Jobstreet</td></tr><tr><td>KDT-097</td><td>Sales Executive</td><td>Jobstreet</td></tr><tr><td>KDT-177</td><td>Staff Operasional</td><td>LinkedIn</td></tr><tr><td>KDT-188</td><td>Digital Marketing</td><td>LinkedIn</td></tr><tr><td>KDT-197</td><td>Content Creator</td><td>Jobstreet</td></tr><tr><td>KDT-240</td><td>HR Generalist</td><td>Website</td></tr></tbody></table></div><p class="lab__jumlah">7 baris</p></div></details></div><h2 id="sql-02-meringkas-data">SQL-02 · Meringkas data<a class="heading-anchor" href="#sql-02-meringkas-data" aria-label="Tautan ke bagian SQL-02 · Meringkas data">#</a></h2><div class="jwb"><p><strong>S2.1</strong></p><p>Berapa orang yang keluar untuk setiap <code>alasan_keluar</code>? Tampilkan alasan dan jumlahnya. Baris yang alasannya kosong jangan ikut.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">alasan_keluar</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">jumlah</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">alasan_keluar</span><span class="k-w"> </span><span class="k-k">IS</span><span class="k-w"> </span><span class="k-k">NOT</span><span class="k-w"> </span><span class="k-k">NULL</span>
+<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">alasan_keluar</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>alasan_keluar</th><th class=num>jumlah</th></tr></thead><tbody><tr><td>Atasan</td><td class=num>19</td></tr><tr><td>Diberhentikan</td><td class=num>14</td></tr><tr><td>Gaji</td><td class=num>28</td></tr><tr><td>Karier</td><td class=num>28</td></tr><tr><td>Pindah kota</td><td class=num>17</td></tr><tr><td>Work-life balance</td><td class=num>15</td></tr></tbody></table></div><p class="lab__jumlah">6 baris</p></div></details></div><div class="jwb"><p><strong>S2.2</strong></p><p>Untuk karyawan aktif, tampilkan tiap <code>kota</code>, jumlah orangnya, dan rata-rata <code>skor_engagement</code> dibulatkan dua desimal. Urutkan dari kota dengan orang terbanyak.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">kota</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">jumlah</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">ROUND</span><span class="k-p">(</span><span class="k-k">AVG</span><span class="k-p">(</span><span class="k-n">skor_engagement</span><span class="k-p">),</span><span class="k-w"> </span><span class="k-mi">2</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">engagement</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span>
+<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">kota</span>
+<span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">jumlah</span><span class="k-w"> </span><span class="k-k">DESC</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>kota</th><th class=num>jumlah</th><th class=num>engagement</th></tr></thead><tbody><tr><td>Jakarta</td><td class=num>84</td><td class=num>3.65</td></tr><tr><td>Surabaya</td><td class=num>36</td><td class=num>3.71</td></tr><tr><td>Bandung</td><td class=num>22</td><td class=num>3.64</td></tr><tr><td>Medan</td><td class=num>20</td><td class=num>3.79</td></tr><tr><td>Makassar</td><td class=num>17</td><td class=num>3.51</td></tr></tbody></table></div><p class="lab__jumlah">5 baris</p></div></details></div><div class="jwb"><p><strong>S2.3</strong></p><p>Tampilkan total <code>gaji_pokok</code> per bulan tiap departemen untuk karyawan aktif, tapi hanya departemen yang totalnya di atas Rp 270 juta.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">SUM</span><span class="k-p">(</span><span class="k-n">gaji_pokok</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">total_gaji</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span>
+<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">departemen</span>
+<span class="k-k">HAVING</span><span class="k-w"> </span><span class="k-k">SUM</span><span class="k-p">(</span><span class="k-n">gaji_pokok</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-o">&gt;</span><span class="k-w"> </span><span class="k-mi">270000000</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th class=num>total_gaji</th></tr></thead><tbody><tr><td>IT</td><td class=num>273450000</td></tr><tr><td>Marketing</td><td class=num>430350000</td></tr><tr><td>Operasional</td><td class=num>479200000</td></tr><tr><td>Sales</td><td class=num>271700000</td></tr></tbody></table></div><p class="lab__jumlah">4 baris</p></div></details></div><div class="jwb"><p><strong>S2.4</strong></p><p>Dari tabel <code>rekrutmen</code>, tampilkan posisi yang dilamar minimal 20 orang, beserta jumlah pelamar dan rata-rata <code>skor_psikotes</code> (satu desimal).</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">posisi</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">pelamar</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">ROUND</span><span class="k-p">(</span><span class="k-k">AVG</span><span class="k-p">(</span><span class="k-n">skor_psikotes</span><span class="k-p">),</span><span class="k-w"> </span><span class="k-mi">1</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">rata_psikotes</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">rekrutmen</span>
+<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">posisi</span>
+<span class="k-k">HAVING</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-o">&gt;=</span><span class="k-w"> </span><span class="k-mi">20</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>posisi</th><th class=num>pelamar</th><th class=num>rata_psikotes</th></tr></thead><tbody><tr><td>Admin Gudang</td><td class=num>23</td><td class=num>65.3</td></tr><tr><td>Digital Marketing</td><td class=num>27</td><td class=num>66.4</td></tr><tr><td>Sales Executive</td><td class=num>72</td><td class=num>67.8</td></tr><tr><td>Staff Operasional</td><td class=num>38</td><td class=num>63.4</td></tr></tbody></table></div><p class="lab__jumlah">4 baris</p></div></details></div><div class="jwb"><p><strong>S2.5</strong></p><p>Hitung eNPS per departemen dari tabel <code>survei</code>. Tampilkan <code>departemen</code> dan eNPS dibulatkan satu desimal. Rumusnya: persentase yang menjawab 9 atau 10, dikurangi persentase yang menjawab 0 sampai 6. Kolomnya bernama <code>enps</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span>
+<span class="k-w">       </span><span class="k-n">ROUND</span><span class="k-p">(</span><span class="k-mi">100</span><span class="k-p">.</span><span class="k-mi">0</span><span class="k-w"> </span><span class="k-o">*</span><span class="k-w"> </span><span class="k-p">(</span><span class="k-k">SUM</span><span class="k-p">(</span><span class="k-k">CASE</span><span class="k-w"> </span><span class="k-k">WHEN</span><span class="k-w"> </span><span class="k-n">enps</span><span class="k-w"> </span><span class="k-o">&gt;=</span><span class="k-w"> </span><span class="k-mi">9</span><span class="k-w"> </span><span class="k-k">THEN</span><span class="k-w"> </span><span class="k-mi">1</span><span class="k-w"> </span><span class="k-k">ELSE</span><span class="k-w"> </span><span class="k-mi">0</span><span class="k-w"> </span><span class="k-k">END</span><span class="k-p">)</span>
+<span class="k-w">                    </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-k">SUM</span><span class="k-p">(</span><span class="k-k">CASE</span><span class="k-w"> </span><span class="k-k">WHEN</span><span class="k-w"> </span><span class="k-n">enps</span><span class="k-w"> </span><span class="k-o">&lt;=</span><span class="k-w"> </span><span class="k-mi">6</span><span class="k-w"> </span><span class="k-k">THEN</span><span class="k-w"> </span><span class="k-mi">1</span><span class="k-w"> </span><span class="k-k">ELSE</span><span class="k-w"> </span><span class="k-mi">0</span><span class="k-w"> </span><span class="k-k">END</span><span class="k-p">))</span><span class="k-w"> </span><span class="k-o">/</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-n">enps</span><span class="k-p">),</span><span class="k-w"> </span><span class="k-mi">1</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">skor_enps</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">survei</span>
+<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th class=num>skor_enps</th></tr></thead><tbody><tr><td>HR</td><td class=num>25</td></tr><tr><td>IT</td><td class=num>11.1</td></tr><tr><td>Keuangan</td><td class=num>27.3</td></tr><tr><td>Marketing</td><td class=num>-2.6</td></tr><tr><td>Operasional</td><td class=num>2.7</td></tr><tr><td>Sales</td><td class=num>-21</td></tr></tbody></table></div><p class="lab__jumlah">6 baris</p></div></details></div><h2 id="sql-03-menggabungkan-tabel">SQL-03 · Menggabungkan tabel<a class="heading-anchor" href="#sql-03-menggabungkan-tabel" aria-label="Tautan ke bagian SQL-03 · Menggabungkan tabel">#</a></h2><div class="jwb"><p><strong>S3.1</strong></p><p>Tampilkan <code>departemen</code>, nama kepalanya, dan <code>gaji_pokok</code> kepalanya. Hanya departemen yang sudah punya kepala.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">gaji_pokok</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">d</span>
+<span class="k-k">JOIN</span><span class="k-w"> </span><span class="k-n">karyawan</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-w"> </span><span class="k-k">ON</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">id</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">kepala_id</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th>nama</th><th class=num>gaji_pokok</th></tr></thead><tbody><tr><td>IT</td><td>Bagas Harahap</td><td class=num>25850000</td></tr><tr><td>Keuangan</td><td>Hendra Sembiring</td><td class=num>42750000</td></tr><tr><td>Marketing</td><td>Putri Harahap</td><td class=num>39050000</td></tr><tr><td>Operasional</td><td>Bagas Ramadhan</td><td class=num>32900000</td></tr><tr><td>Sales</td><td>Arif Hakim</td><td class=num>24600000</td></tr></tbody></table></div><p class="lab__jumlah">5 baris</p></div></details></div><div class="jwb"><p><strong>S3.2</strong></p><p>Tampilkan <strong>semua</strong> departemen beserta jumlah pelamarnya di tabel <code>rekrutmen</code>. Departemen tanpa pelamar harus muncul dengan angka 0.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-n">r</span><span class="k-p">.</span><span class="k-n">kandidat_id</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">pelamar</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">d</span>
+<span class="k-k">LEFT</span><span class="k-w"> </span><span class="k-k">JOIN</span><span class="k-w"> </span><span class="k-n">rekrutmen</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">r</span><span class="k-w"> </span><span class="k-k">ON</span><span class="k-w"> </span><span class="k-n">r</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">departemen</span>
+<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th class=num>pelamar</th></tr></thead><tbody><tr><td>HR</td><td class=num>23</td></tr><tr><td>IT</td><td class=num>24</td></tr><tr><td>Keuangan</td><td class=num>17</td></tr><tr><td>Legal</td><td class=num>0</td></tr><tr><td>Marketing</td><td class=num>43</td></tr><tr><td>Operasional</td><td class=num>61</td></tr><tr><td>Sales</td><td class=num>72</td></tr></tbody></table></div><p class="lab__jumlah">7 baris</p></div></details></div><div class="jwb"><p><strong>S3.3</strong></p><p>Departemen mana yang tidak punya karyawan aktif sama sekali? Tampilkan <code>departemen</code> saja.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">departemen</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">d</span>
+<span class="k-k">LEFT</span><span class="k-w"> </span><span class="k-k">JOIN</span><span class="k-w"> </span><span class="k-n">karyawan</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-w"> </span><span class="k-k">ON</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">id</span><span class="k-w"> </span><span class="k-k">IS</span><span class="k-w"> </span><span class="k-k">NULL</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>departemen</th></tr></thead><tbody><tr><td>Legal</td></tr></tbody></table></div><p class="lab__jumlah">1 baris</p></div></details></div><div class="jwb"><p><strong>S3.4</strong></p><p>Tampilkan <code>nama</code> dan <code>departemen</code> karyawan aktif yang bekerja di kota yang sama dengan kepala departemennya. Kepalanya sendiri jangan ikut. Petunjuk: tabel <code>karyawan</code> dipakai dua kali dengan nama panggilan berbeda.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">departemen</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">k</span>
+<span class="k-k">JOIN</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-w"> </span><span class="k-k">ON</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">departemen</span>
+<span class="k-k">JOIN</span><span class="k-w"> </span><span class="k-n">karyawan</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">kepala</span><span class="k-w"> </span><span class="k-k">ON</span><span class="k-w"> </span><span class="k-n">kepala</span><span class="k-p">.</span><span class="k-n">id</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">d</span><span class="k-p">.</span><span class="k-n">kepala_id</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span>
+<span class="k-w">  </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">kota</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">kepala</span><span class="k-p">.</span><span class="k-n">kota</span>
+<span class="k-w">  </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">id</span><span class="k-w"> </span><span class="k-o">&lt;&gt;</span><span class="k-w"> </span><span class="k-n">kepala</span><span class="k-p">.</span><span class="k-n">id</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>nama</th><th>departemen</th></tr></thead><tbody><tr><td>Lukman Sinaga</td><td>Keuangan</td></tr><tr><td>Andi Siregar</td><td>Marketing</td></tr><tr><td>Dani Rahman</td><td>Marketing</td></tr><tr><td>Oki Harahap</td><td>IT</td></tr><tr><td>Lukman Harahap</td><td>Operasional</td></tr><tr><td>Yuni Purnomo</td><td>Operasional</td></tr><tr><td>Dimas Wijaya</td><td>Operasional</td></tr><tr><td>Rara Hakim</td><td>Marketing</td></tr></tbody></table></div><p class="lab__jumlah">49 baris, ditampilkan 8 teratas</p></div></details></div><h2 id="sql-04-query-bertingkat-studi-kasus">SQL-04 · Query bertingkat &amp; studi kasus<a class="heading-anchor" href="#sql-04-query-bertingkat-studi-kasus" aria-label="Tautan ke bagian SQL-04 · Query bertingkat &amp;amp; studi kasus">#</a></h2><div class="jwb"><p><strong>S4.1</strong></p><p>Tampilkan <code>nama</code> dan <code>skor_engagement</code> karyawan aktif Sales yang skornya di bawah rata-rata skor karyawan aktif Sales.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">skor_engagement</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Sales'</span>
+<span class="k-w">  </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">skor_engagement</span><span class="k-w"> </span><span class="k-o">&lt;</span><span class="k-w"> </span><span class="k-p">(</span><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-k">AVG</span><span class="k-p">(</span><span class="k-n">skor_engagement</span><span class="k-p">)</span>
+<span class="k-w">                         </span><span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-w">                         </span><span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Sales'</span><span class="k-p">);</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>nama</th><th class=num>skor_engagement</th></tr></thead><tbody><tr><td>Kevin Setiawan</td><td class=num>3.2</td></tr><tr><td>Tiara Susanto</td><td class=num>2.5</td></tr><tr><td>Tiara Wibowo</td><td class=num>2.4</td></tr><tr><td>Bayu Ramadhan</td><td class=num>3.3</td></tr><tr><td>Hana Pohan</td><td class=num>3.1</td></tr><tr><td>Yoga Pratama</td><td class=num>3.2</td></tr><tr><td>Nanda Hakim</td><td class=num>3</td></tr><tr><td>Sari Simanjuntak</td><td class=num>3</td></tr></tbody></table></div><p class="lab__jumlah">17 baris, ditampilkan 8 teratas</p></div></details></div><div class="jwb"><p><strong>S4.2</strong></p><p>Berapa orang yang direkrut setiap tahun? Tampilkan tahun dan jumlahnya, urut dari tahun terlama. Pakai <code>tanggal_masuk</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">strftime</span><span class="k-p">(</span><span class="k-s1">'%Y'</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">tanggal_masuk</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">tahun</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">direkrut</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">tahun</span>
+<span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">tahun</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>tahun</th><th class=num>direkrut</th></tr></thead><tbody><tr><td>2017</td><td class=num>12</td></tr><tr><td>2018</td><td class=num>19</td></tr><tr><td>2019</td><td class=num>24</td></tr><tr><td>2020</td><td class=num>32</td></tr><tr><td>2021</td><td class=num>29</td></tr><tr><td>2022</td><td class=num>37</td></tr><tr><td>2023</td><td class=num>46</td></tr><tr><td>2024</td><td class=num>31</td></tr></tbody></table></div><p class="lab__jumlah">10 baris, ditampilkan 8 teratas</p></div></details></div><div class="jwb"><p><strong>S4.3</strong></p><p>Siapa karyawan aktif dengan jam pelatihan terbanyak di setiap departemen? Tampilkan <code>departemen</code>, <code>nama</code>, dan <code>jam_pelatihan_2026</code>. Kalau ada yang seri, tampilkan semuanya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">WITH</span><span class="k-w"> </span><span class="k-n">urut</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-p">(</span>
+<span class="k-w">  </span><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">jam_pelatihan_2026</span><span class="k-p">,</span>
+<span class="k-w">         </span><span class="k-n">RANK</span><span class="k-p">()</span><span class="k-w"> </span><span class="k-n">OVER</span><span class="k-w"> </span><span class="k-p">(</span><span class="k-n">PARTITION</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">jam_pelatihan_2026</span><span class="k-w"> </span><span class="k-k">DESC</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">peringkat</span>
+<span class="k-w">  </span><span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-w">  </span><span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span>
+<span class="k-p">)</span>
+<span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">jam_pelatihan_2026</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">urut</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">peringkat</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-mi">1</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th>nama</th><th class=num>jam_pelatihan_2026</th></tr></thead><tbody><tr><td>HR</td><td>Kirana Wijaya</td><td class=num>26</td></tr><tr><td>IT</td><td>Oki Harahap</td><td class=num>29</td></tr><tr><td>Keuangan</td><td>Anisa Kurniawan</td><td class=num>25</td></tr><tr><td>Marketing</td><td>Rina Sinaga</td><td class=num>24</td></tr><tr><td>Operasional</td><td>Gita Hartono</td><td class=num>19</td></tr><tr><td>Sales</td><td>Aditya Gunawan</td><td class=num>26</td></tr><tr><td>Sales</td><td>Andi Nugroho</td><td class=num>26</td></tr><tr><td>Sales</td><td>Vina Siregar</td><td class=num>26</td></tr></tbody></table></div><p class="lab__jumlah">8 baris</p></div></details></div><div class="jwb"><p><strong>S4.4</strong></p><p>Dari yang keluar di 2026, berapa orang yang masa kerjanya kurang dari 365 hari? Tampilkan satu angka. Cocokkan dengan kalimat di HR-03.</p><details><summary>Lihat jawaban</summary><pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">keluar_sebelum_setahun</span>
+<span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
+<span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">tanggal_keluar</span><span class="k-w"> </span><span class="k-o">&gt;=</span><span class="k-w"> </span><span class="k-s1">'2026-01-01'</span>
+<span class="k-w">  </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">julianday</span><span class="k-p">(</span><span class="k-n">tanggal_keluar</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-n">julianday</span><span class="k-p">(</span><span class="k-n">tanggal_masuk</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-o">&lt;</span><span class="k-w"> </span><span class="k-mi">365</span><span class="k-p">;</span></code></pre><div class="lab__hasil lab__hasil--diam"><div class="lab__tabel"><table><thead><tr><th class=num>keluar_sebelum_setahun</th></tr></thead><tbody><tr><td class=num>5</td></tr></tbody></table></div><p class="lab__jumlah">1 baris</p></div></details></div><h2 id="py-01-dasar-python">PY-01 · Dasar Python<a class="heading-anchor" href="#py-01-dasar-python" aria-label="Tautan ke bagian PY-01 · Dasar Python">#</a></h2><div class="jwb"><p><strong>P1.1</strong></p><p>Buat variabel <code>diterima = 26</code> dan <code>ditolak = 7</code>. Hitung offer acceptance rate (diterima dibagi jumlah keduanya) dan cetak sebagai kalimat dengan satu desimal. Cocokkan dengan jawaban R.3.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">diterima</span> <span class="k-o">=</span> <span class="k-mi">26</span>
+<span class="k-n">ditolak</span> <span class="k-o">=</span> <span class="k-mi">7</span>
+<span class="k-n">rate</span> <span class="k-o">=</span> <span class="k-n">diterima</span> <span class="k-o">/</span> <span class="k-p">(</span><span class="k-n">diterima</span> <span class="k-o">+</span> <span class="k-n">ditolak</span><span class="k-p">)</span> <span class="k-o">*</span> <span class="k-mi">100</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Offer acceptance rate: </span><span class="k-si">{</span><span class="k-n">rate</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2">%"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Offer acceptance rate: 78.8%</pre></div></details></div><div class="jwb"><p><strong>P1.2</strong></p><p>Dari list <code>skor = [3.8, 2.4, 4.6, 3.1, 2.9, 4.0]</code>, buat list baru <code>rendah</code> yang isinya hanya skor di bawah 3.5. Pakai <code>for</code>, <code>if</code>, dan <code>append</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">skor</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-mf">3.8</span><span class="k-p">,</span> <span class="k-mf">2.4</span><span class="k-p">,</span> <span class="k-mf">4.6</span><span class="k-p">,</span> <span class="k-mf">3.1</span><span class="k-p">,</span> <span class="k-mf">2.9</span><span class="k-p">,</span> <span class="k-mf">4.0</span><span class="k-p">]</span>
+<span class="k-n">rendah</span> <span class="k-o">=</span> <span class="k-p">[]</span>
+<span class="k-k">for</span> <span class="k-n">s</span> <span class="k-ow">in</span> <span class="k-n">skor</span><span class="k-p">:</span>
+    <span class="k-k">if</span> <span class="k-n">s</span> <span class="k-o">&lt;</span> <span class="k-mf">3.5</span><span class="k-p">:</span>
+        <span class="k-n">rendah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">rendah</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">[2.4, 3.1, 2.9]</pre></div></details></div><div class="jwb"><p><strong>P1.3</strong></p><p>Tulis fungsi <code>kategori_enps(skor)</code> yang mengembalikan <code>"promoter"</code> untuk 9 dan 10, <code>"passive"</code> untuk 7 dan 8, dan <code>"detractor"</code> untuk sisanya. Coba dengan 10, 7, dan 3.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kategori_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">):</span>
+    <span class="k-k">if</span> <span class="k-n">skor</span> <span class="k-o">&gt;=</span> <span class="k-mi">9</span><span class="k-p">:</span>
+        <span class="k-k">return</span> <span class="k-s2">"promoter"</span>
+    <span class="k-k">elif</span> <span class="k-n">skor</span> <span class="k-o">&gt;=</span> <span class="k-mi">7</span><span class="k-p">:</span>
+        <span class="k-k">return</span> <span class="k-s2">"passive"</span>
+    <span class="k-k">else</span><span class="k-p">:</span>
+        <span class="k-k">return</span> <span class="k-s2">"detractor"</span>
 
-            </article>
-
-            <div class="lesson-done">
-              <button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button>
-              <p class="lesson-done__hint">Status selesai tersimpan otomatis di perangkat ini.</p>
-            </div>
-
-            
-            <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-08-karier-dan-portofolio.html"><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-08 Karier &amp; portofolio</span></a></nav>
-          </div>
-        </div>
+<span class="k-k">for</span> <span class="k-n">s</span> <span class="k-ow">in</span> <span class="k-p">[</span><span class="k-mi">10</span><span class="k-p">,</span> <span class="k-mi">7</span><span class="k-p">,</span> <span class="k-mi">3</span><span class="k-p">]:</span>
+    <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">,</span> <span class="k-n">kategori_enps</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">10 promoter
+7 passive
+3 detractor</pre></div></details></div><h2 id="py-02-mengenal-pandas">PY-02 · Mengenal pandas<a class="heading-anchor" href="#py-02-mengenal-pandas" aria-label="Tautan ke bagian PY-02 · Mengenal pandas">#</a></h2><div class="jwb"><p><strong>P2.1</strong></p><p>Berapa karyawan aktif di Sales, dan berapa rata-rata skor engagement mereka? Cocokkan dengan jawaban 3.5 dan 3.10.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">sales</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Sales"</span><span class="k-p">]</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">sales</span><span class="k-p">),</span> <span class="k-nb">round</span><span class="k-p">(</span><span class="k-n">sales</span><span class="k-p">[</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">(),</span> <span class="k-mi">2</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">28 3.44</pre></div></details></div><div class="jwb"><p><strong>P2.2</strong></p><p>Tampilkan <code>Nama</code>, <code>Kota</code>, dan <code>Rating_Kinerja</code> karyawan aktif Marketing di Jakarta dengan rating minimal 4, urut dari rating tertinggi. Ini soal S1.4 versi pandas.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">hasil</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Marketing"</span><span class="k-p">)</span>
+              <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Jakarta"</span><span class="k-p">)</span>
+              <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Rating_Kinerja"</span><span class="k-p">]</span> <span class="k-o">&gt;=</span> <span class="k-mi">4</span><span class="k-p">)]</span>
+<span class="k-n">hasil</span> <span class="k-o">=</span> <span class="k-n">hasil</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">([</span><span class="k-s2">"Rating_Kinerja"</span><span class="k-p">,</span> <span class="k-s2">"Nama"</span><span class="k-p">],</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-kc">False</span><span class="k-p">,</span> <span class="k-kc">True</span><span class="k-p">])</span>
+<span class="k-n">hasil</span><span class="k-p">[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Kota"</span><span class="k-p">,</span> <span class="k-s2">"Rating_Kinerja"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>Nama</th>
+      <th>Kota</th>
+      <th>Rating_Kinerja</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>238</th>
+      <td>Rara Purnomo</td>
+      <td>Jakarta</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>59</th>
+      <td>Eko Saputra</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>283</th>
+      <td>Kevin Tanjung</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>262</th>
+      <td>Muhammad Ramadhan</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>289</th>
+      <td>Putri Harahap</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>103</th>
+      <td>Rina Sinaga</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>79</th>
+      <td>Tiara Lubis</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>215</th>
+      <td>Yoga Hakim</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table></div></div></details></div><div class="jwb"><p><strong>P2.3</strong></p><p>Buat kolom <code>Usia</code> (dalam tahun, per 1 Desember 2026) untuk karyawan aktif. Berapa rata-ratanya? Bandingkan dengan jawaban 4.5 dan jelaskan kenapa bisa sedikit berbeda.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Usia"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">hari_ini</span> <span class="k-o">-</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Lahir"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">days</span> <span class="k-o">/</span> <span class="k-mf">365.25</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">round</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Usia"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">(),</span> <span class="k-mi">1</span><span class="k-p">))</span>
+<span class="k-c1"># DATEDIF di Excel membuang bulan yang belum genap setahun,</span>
+<span class="k-c1"># sedangkan di sini usia dihitung dengan pecahan tahunnya.</span></code></pre><div class="py__hasil"><pre class="py__teks">33.2</pre></div></details></div><h2 id="py-03-meringkas-membersihkan-data">PY-03 · Meringkas &amp; membersihkan data<a class="heading-anchor" href="#py-03-meringkas-membersihkan-data" aria-label="Tautan ke bagian PY-03 · Meringkas &amp;amp; membersihkan data">#</a></h2><div class="jwb"><p><strong>P3.1</strong></p><p>Buat ringkasan per <code>Kota</code> untuk karyawan aktif: jumlah orang dan rata-rata engagement, urut dari yang terbanyak. Cocokkan dengan soal S2.2.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"Kota"</span><span class="k-p">)</span>
+      <span class="k-o">.</span><span class="k-n">agg</span><span class="k-p">(</span><span class="k-n">jumlah</span><span class="k-o">=</span><span class="k-p">(</span><span class="k-s2">"ID"</span><span class="k-p">,</span> <span class="k-s2">"count"</span><span class="k-p">),</span> <span class="k-n">engagement</span><span class="k-o">=</span><span class="k-p">(</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">,</span> <span class="k-s2">"mean"</span><span class="k-p">))</span>
+      <span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span>
+      <span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"jumlah"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">))</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>jumlah</th>
+      <th>engagement</th>
+    </tr>
+    <tr>
+      <th>Kota</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Jakarta</th>
+      <td>84</td>
+      <td>3.65</td>
+    </tr>
+    <tr>
+      <th>Surabaya</th>
+      <td>36</td>
+      <td>3.71</td>
+    </tr>
+    <tr>
+      <th>Bandung</th>
+      <td>22</td>
+      <td>3.64</td>
+    </tr>
+    <tr>
+      <th>Medan</th>
+      <td>20</td>
+      <td>3.78</td>
+    </tr>
+    <tr>
+      <th>Makassar</th>
+      <td>17</td>
+      <td>3.51</td>
+    </tr>
+  </tbody>
+</table></div></div></details></div><div class="jwb"><p><strong>P3.2</strong></p><p>Rapikan kolom <code>Kota</code> di <code>bersih</code> (JKT, DKI Jakarta, dan jakarta menjadi Jakarta, dan seterusnya). Berapa orang di Jakarta? Cocokkan dengan jawaban 5.6.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">peta_kota</span> <span class="k-o">=</span> <span class="k-p">{</span><span class="k-s2">"jkt"</span><span class="k-p">:</span> <span class="k-s2">"Jakarta"</span><span class="k-p">,</span> <span class="k-s2">"dki jakarta"</span><span class="k-p">:</span> <span class="k-s2">"Jakarta"</span><span class="k-p">,</span> <span class="k-s2">"jakarta"</span><span class="k-p">:</span> <span class="k-s2">"Jakarta"</span><span class="k-p">,</span>
+             <span class="k-s2">"sby"</span><span class="k-p">:</span> <span class="k-s2">"Surabaya"</span><span class="k-p">,</span> <span class="k-s2">"surabaya"</span><span class="k-p">:</span> <span class="k-s2">"Surabaya"</span><span class="k-p">,</span> <span class="k-s2">"bdg"</span><span class="k-p">:</span> <span class="k-s2">"Bandung"</span><span class="k-p">,</span> <span class="k-s2">"bandung"</span><span class="k-p">:</span> <span class="k-s2">"Bandung"</span><span class="k-p">,</span>
+             <span class="k-s2">"makasar"</span><span class="k-p">:</span> <span class="k-s2">"Makassar"</span><span class="k-p">,</span> <span class="k-s2">"makassar"</span><span class="k-p">:</span> <span class="k-s2">"Makassar"</span><span class="k-p">,</span> <span class="k-s2">"medan"</span><span class="k-p">:</span> <span class="k-s2">"Medan"</span><span class="k-p">}</span>
+<span class="k-n">bersih</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">bersih</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">strip</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">lower</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">map</span><span class="k-p">(</span><span class="k-n">peta_kota</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"kosong:"</span><span class="k-p">,</span> <span class="k-n">bersih</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">isna</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">())</span>
+<span class="k-n">bersih</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span></code></pre><div class="py__hasil"><pre class="py__teks">kosong: 2</pre><pre class="py__teks">Kota
+Jakarta     23
+Surabaya     6
+Bandung      5
+Makassar     3
+Medan        1
+Name: count, dtype: int64</pre></div></details></div><div class="jwb"><p><strong>P3.3</strong></p><p>Dari sheet <code>Rekrutmen</code>, hitung jumlah pelamar, jumlah yang diterima, dan persentasenya untuk tiap <code>Sumber</code>. Petunjuk: buat dulu kolom True/False untuk "Diterima". Rata-rata kolom True/False adalah proporsinya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">rek</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Rekrutmen"</span><span class="k-p">)</span>
+<span class="k-n">rek</span><span class="k-p">[</span><span class="k-s2">"diterima"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">rek</span><span class="k-p">[</span><span class="k-s2">"Status_Akhir"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Diterima"</span>
+<span class="k-n">sumber</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">rek</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"Sumber"</span><span class="k-p">)[</span><span class="k-s2">"diterima"</span><span class="k-p">]</span>
+             <span class="k-o">.</span><span class="k-n">agg</span><span class="k-p">(</span><span class="k-n">pelamar</span><span class="k-o">=</span><span class="k-s2">"count"</span><span class="k-p">,</span> <span class="k-n">diterima</span><span class="k-o">=</span><span class="k-s2">"sum"</span><span class="k-p">,</span> <span class="k-n">persen</span><span class="k-o">=</span><span class="k-s2">"mean"</span><span class="k-p">))</span>
+<span class="k-n">sumber</span><span class="k-p">[</span><span class="k-s2">"persen"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">sumber</span><span class="k-p">[</span><span class="k-s2">"persen"</span><span class="k-p">]</span> <span class="k-o">*</span> <span class="k-mi">100</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span>
+<span class="k-n">sumber</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"persen"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>pelamar</th>
+      <th>diterima</th>
+      <th>persen</th>
+    </tr>
+    <tr>
+      <th>Sumber</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Referral</th>
+      <td>29</td>
+      <td>8</td>
+      <td>27.6</td>
+    </tr>
+    <tr>
+      <th>Jobstreet</th>
+      <td>73</td>
+      <td>8</td>
+      <td>11.0</td>
+    </tr>
+    <tr>
+      <th>Kampus</th>
+      <td>35</td>
+      <td>3</td>
+      <td>8.6</td>
+    </tr>
+    <tr>
+      <th>LinkedIn</th>
+      <td>71</td>
+      <td>6</td>
+      <td>8.5</td>
+    </tr>
+    <tr>
+      <th>Website</th>
+      <td>32</td>
+      <td>1</td>
+      <td>3.1</td>
+    </tr>
+  </tbody>
+</table></div></div></details></div><h2 id="py-04-grafik-statistik-laporan">PY-04 · Grafik, statistik &amp; laporan<a class="heading-anchor" href="#py-04-grafik-statistik-laporan" aria-label="Tautan ke bagian PY-04 · Grafik, statistik &amp;amp; laporan">#</a></h2><div class="jwb"><p><strong>P4.1</strong></p><p>Buat grafik garis jumlah karyawan yang keluar per tahun dari 2017 sampai 2026. Beri judul yang berisi kesimpulan.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">per_tahun</span> <span class="k-o">=</span> <span class="k-n">keluar</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">year</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span>
+<span class="k-n">fig</span><span class="k-p">,</span> <span class="k-n">ax</span> <span class="k-o">=</span> <span class="k-n">plt</span><span class="k-o">.</span><span class="k-n">subplots</span><span class="k-p">(</span><span class="k-n">figsize</span><span class="k-o">=</span><span class="k-p">(</span><span class="k-mi">7</span><span class="k-p">,</span> <span class="k-mf">3.4</span><span class="k-p">))</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">plot</span><span class="k-p">(</span><span class="k-n">per_tahun</span><span class="k-o">.</span><span class="k-n">index</span><span class="k-p">,</span> <span class="k-n">per_tahun</span><span class="k-p">,</span> <span class="k-n">marker</span><span class="k-o">=</span><span class="k-s2">"o"</span><span class="k-p">,</span> <span class="k-n">lw</span><span class="k-o">=</span><span class="k-mi">3</span><span class="k-p">,</span> <span class="k-n">color</span><span class="k-o">=</span><span class="k-s2">"#D23B62"</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_title</span><span class="k-p">(</span><span class="k-s2">"Jumlah yang keluar di 2026 paling tinggi dalam sepuluh tahun"</span><span class="k-p">,</span>
+             <span class="k-n">loc</span><span class="k-o">=</span><span class="k-s2">"left"</span><span class="k-p">,</span> <span class="k-n">weight</span><span class="k-o">=</span><span class="k-s2">"bold"</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_xticks</span><span class="k-p">(</span><span class="k-n">per_tahun</span><span class="k-o">.</span><span class="k-n">index</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_ylim</span><span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">spines</span><span class="k-p">[[</span><span class="k-s2">"top"</span><span class="k-p">,</span> <span class="k-s2">"right"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">set_visible</span><span class="k-p">(</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">plt</span><span class="k-o">.</span><span class="k-n">show</span><span class="k-p">()</span></code></pre><div class="py__hasil"><img class="py__grafik" src="assets/gambar/grafik-5.png" width="700" height="340" alt="Jumlah yang keluar di 2026 paling tinggi dalam sepuluh tahun" loading="lazy"></div></details></div><div class="jwb"><p><strong>P4.2</strong></p><p>Hitung korelasi <code>Skor_Engagement</code> dan <code>Hari_Absen_2026</code> untuk karyawan aktif, lengkap dengan p-value. Cocokkan dengan jawaban T.2, lalu tulis artinya dalam satu kalimat.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">r</span><span class="k-p">,</span> <span class="k-n">p</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">pearsonr</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">],</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Hari_Absen_2026"</span><span class="k-p">])</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"r = </span><span class="k-si">{</span><span class="k-n">r</span><span class="k-si">:</span><span class="k-s2">.3f</span><span class="k-si">}</span><span class="k-s2">, p = </span><span class="k-si">{</span><span class="k-n">p</span><span class="k-si">:</span><span class="k-s2">.2g</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+<span class="k-c1"># Karyawan yang lebih engaged cenderung lebih jarang absen; hubungannya sedang.</span></code></pre><div class="py__hasil"><pre class="py__teks">r = -0.312, p = 2.1e-05</pre></div></details></div><div class="jwb"><p><strong>P4.3</strong></p><p>Bandingkan rata-rata skor engagement karyawan aktif Sales dengan karyawan aktif departemen lain memakai uji Welch. Seberapa besar selisihnya?</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">s</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Sales"</span><span class="k-p">][</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span>
+<span class="k-n">lain</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">!=</span> <span class="k-s2">"Sales"</span><span class="k-p">][</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span>
+<span class="k-n">uji</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">ttest_ind</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">,</span> <span class="k-n">lain</span><span class="k-p">,</span> <span class="k-n">equal_var</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Sales   </span><span class="k-si">{</span><span class="k-n">s</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> (n = </span><span class="k-si">{</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">)</span><span class="k-si">}</span><span class="k-s2">)"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Lainnya </span><span class="k-si">{</span><span class="k-n">lain</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> (n = </span><span class="k-si">{</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">lain</span><span class="k-p">)</span><span class="k-si">}</span><span class="k-s2">)"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"selisih </span><span class="k-si">{</span><span class="k-n">s</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-n">lain</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, t(</span><span class="k-si">{</span><span class="k-n">uji</span><span class="k-o">.</span><span class="k-n">df</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2">) = </span><span class="k-si">{</span><span class="k-n">uji</span><span class="k-o">.</span><span class="k-n">statistic</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, "</span>
+      <span class="k-sa">f</span><span class="k-s2">"p = </span><span class="k-si">{</span><span class="k-n">uji</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-si">:</span><span class="k-s2">.3f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Sales   3.44 (n = 28)
+Lainnya 3.70 (n = 151)
+selisih -0.27, t(38.0) = -2.22, p = 0.032</pre></div></details></div></article>
+<div class="lesson-done"><button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button><p class="lesson-done__hint">Tersimpan otomatis di perangkat ini.</p></div>
+<nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" data-jalur="hr" href="hr-08-karier-dan-portofolio.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="p" x="14" y="40" width="92" height="62"/><path class="gp" d="M44 40V26h32v14" style="stroke-width:6"/><rect class="s" x="14" y="64" width="92" height="5"/><rect class="a" x="52" y="58" width="16" height="17"/></svg></span><span><span class="pager__hint">Sebelumnya</span><span class="pager__title">HR-08 Karier &amp; portofolio</span></span></a></nav></div></div></div>
       </main>
-
-      <footer class="app-footer">
-        <div class="app-footer__meta">
-          <span class="app-footer__copy">Materi belajar pribadi · 2026</span>
-          <span class="app-footer__note">Aturan ketenagakerjaan bisa berubah; cek sumber resmi sebelum dipakai untuk keputusan nyata.</span>
-        </div>
-        <nav class="app-footer__links" aria-label="Tautan bawah">
-          <a href="lembar-kerja.html">Lembar kerja</a>
-          <a href="kunci-jawaban.html">Kunci jawaban</a>
-          <a href="ujian.html">Ujian akhir</a>
-          <a href="progres.html">Progres</a>
-        </nav>
-      </footer>
+      <footer class="app-footer"><p>Materi belajar pribadi, 2026. Semua data latihan fiktif. Aturan ketenagakerjaan bisa berubah, jadi cek sumber resmi sebelum dipakai untuk keputusan nyata.</p></footer>
     </div>
   </div>
-
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
-  <script type="module" src="assets/quiz.js"></script>
+  
 </body>
 </html>
