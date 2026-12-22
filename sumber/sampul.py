@@ -82,7 +82,7 @@ def hr05():
     for g,n in enumerate([3,5,8]): s+=''.join(f'<rect class="{"a" if i==n-1 else "p" if i%2 else "s"}" x="{14+g*33}" y="{95-i*10}" width="27" height="8" rx="4"/>' for i in range(n))
     return s
 def hr06():
-    s=path('M14 18h64v40H40l-14 13V58H14z','p')+path('M46 72h60v30h-8v12l-13-12H46z','a')
+    s=path('M17 21h58v34H39l-11 10V55H17z','p bulat')+path('M49 75h54v24h-8v9l-10-9H49z','a bulat')
     return s+''.join(o(28+i*12,38,3.6,'s') for i in range(4))+path('M58 84h36M58 92h22','gs',3.5)
 def hr07():
     s=''

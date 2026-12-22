@@ -44,7 +44,7 @@ a, button, .btn, input, .toc__link, .side-nav__link { transition: background-col
 .icon-btn { border-radius: 50%; }
 
 /* --- Bilah atas & daftar materi ---------------------------------------------------- */
-.topbar { border-bottom: 1px solid var(--garis); background: color-mix(in srgb, var(--kertas) 82%, transparent); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
+.topbar { border-bottom: 1px solid var(--garis); background: color-mix(in srgb, var(--kertas) 93%, transparent); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
 .brand__mark { gap: 2px; } .brand__mark i { width: 5px; border-radius: 3px; }
 .brand__mark i:nth-child(1) { background: linear-gradient(#8ccb62, #07604a); } .brand__mark i:nth-child(2) { background: linear-gradient(#63bdf0, #2b3cc0); }
 .brand__mark i:nth-child(3) { background: linear-gradient(#fde486, #f59b2d); } .brand__mark i:nth-child(4) { background: linear-gradient(#ffa076, #a91f5c); }
@@ -176,3 +176,6 @@ a, button, .btn, input, .toc__link, .side-nav__link { transition: background-col
 }
 [data-tema="gelap"] .stats__item dt { color: #cfcee0; }
 @media (max-width: 760px) { .buku__sampul { background: radial-gradient(26% 62% at 105% -4%, var(--g3), transparent 82%), linear-gradient(120deg, var(--g1), var(--g2) 85%); } }
+
+/* Balon percakapan (HR-06): sudut path ikut membulat */
+.sampul-gbr .bulat { stroke-width: 7; stroke-linejoin: round; } .sampul-gbr .p.bulat { stroke: var(--p); } .sampul-gbr .a.bulat { stroke: var(--sorot); }

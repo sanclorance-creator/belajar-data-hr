@@ -219,7 +219,7 @@ def beranda():
         if k in ('mulai','ref'): continue
         M=[h for h in H if h['jalur']==k]
         kartu=''.join(f'<li class="module-card" data-slug="{h["slug"]}"><a class="module-card__link" href="{h["slug"]}.html"><span class="module-card__gbr">{sampul.svg(kunci_gbr(h))}</span><span class="module-card__title">{E(h["judul"])}</span><span class="module-card__meta">{h["kode"]}, {lama(h)}</span><span class="module-card__status" data-status-for="{h["slug"]}"></span></a></li>' for h in M)
-        s+=f'<section class="buku" data-jalur="{k}" aria-labelledby="buku-{k}"><div class="buku__sampul"><h2 id="buku-{k}">{n}</h2><p>{desk}</p><p class="buku__maju"><span data-count-for="{k}" data-total="{len(M)}" style="--done:0">0/{len(M)}</span> modul selesai</p></div><ol class="buku__isi">{kartu}</ol></section>'
+        s+=f'<section class="buku" data-jalur="{k}" aria-labelledby="buku-{k}"><div class="buku__sampul"><div class="buku__tempel"><h2 id="buku-{k}">{n}</h2><p>{desk}</p><p class="buku__maju"><span data-count-for="{k}" data-total="{len(M)}" style="--done:0">0/{len(M)}</span> modul selesai</p></div></div><ol class="buku__isi">{kartu}</ol></section>'
     return s
 
 def bangun():
