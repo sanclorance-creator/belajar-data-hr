@@ -278,7 +278,8 @@ export const STORAGE_KEY = 'bdh:progress:v1';
 
 def sw():
     f=sorted(str(x.relative_to(A)) for g in ('*.html','assets/**/*','latihan/*') for x in A.glob(g) if x.is_file() and not x.name.endswith('.txt'))
-    x=hashlib.sha256(b''.join((A/i).read_bytes() for i in f)).hexdigest()[:10]
+    logika=re.sub(r"const nameCache = '.*?'",'',(A/'sw.js').read_text(encoding='utf-8'),count=1).encode()
+    x=hashlib.sha256(b''.join((A/i).read_bytes() for i in f)+logika).hexdigest()[:10]
     t=(A/'sw.js').read_text('utf8')
     t=re.sub(r"const nameCache = '.*?'",f"const nameCache = 'bdh-{x}'",t,count=1); t=re.sub(r'const paths = \[.*?\]\n','const paths = '+json.dumps(['./']+f,separators=(',',':'))+'\n',t,count=1,flags=re.S)
     (A/'sw.js').write_text(t,'utf8')
