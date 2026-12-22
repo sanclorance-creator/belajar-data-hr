@@ -315,3 +315,4 @@ h1, h2, h3, .quiz__title, .page-head__title, .section-subtitle { font-family: va
   .flow:has(> li:nth-child(4)) + .flow-return::before, .flow:has(> li:nth-child(4)) + .flow-return::after { display: none; }
   .diagram .flow:has(> li:nth-child(4)) + .flow-return { padding-top: 0.25rem; text-align: left; }
 }
+@media (max-width: 1239px) { [data-jenis="materi"] .topbar__reading { display: none; } }
