@@ -15,7 +15,8 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 | Diagram | `sumber/gambar.py` |
 | Gambar tiap modul | `sumber/sampul.py` |
 | Beranda, ujian, progres, lembar kerja | `sumber/halaman/*.html` |
-| Warna, huruf, tampilan | `assets/buku.css`, dijelaskan di `DESIGN.md` |
+| Warna, huruf, tata letak | `assets/buku.css`, dijelaskan di `DESIGN.md` |
+| Gradasi, sudut, bayangan, transisi | `assets/halus.css` |
 
 Setelah mengubah, bangun ulang:
 

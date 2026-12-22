@@ -18,9 +18,22 @@ Teks `#1C1B29` di atas kertas putih. Mode gelap memakai kertas `#191824`. Warna 
 - **Atkinson Hyperlegible Next** untuk isi: huruf l, I, 1 dan O, 0 mudah dibedakan.
 - **Atkinson Hyperlegible Mono** untuk kode dan data.
 
+## Gradasi
+
+Setiap jalur bergerak antara tiga warna (`--g1`, `--g2`, `--g3` di `assets/halus.css`):
+
+| Jalur | Gelap | Tengah | Terang |
+|---|---|---|---|
+| Data Analyst | `#07604A` | `#117A52` | `#8CCB62` |
+| SQL | `#2B3CC0` | `#3F66E6` | `#63BDF0` |
+| Python | `#F59B2D` | `#F9BD35` | `#FDE486` |
+| HR | `#A91F5C` | `#C63556` | `#FFA076` |
+
+Warna terang selalu ditaruh di sudut yang tidak ada tulisannya, supaya teks tetap terbaca.
+
 ## Bentuk
 
-Sudut 2-3px, tanpa bayangan, tanpa gradasi. Pemisah berupa bidang warna atau garis tegas. Tabel hanya bergaris mendatar.
+Sudut 9-32px mengikuti ukuran bidang, tombol berbentuk pil. Garis tipis dan pudar, bayangan lembut hanya untuk benda yang bisa diklik atau panel utama. Transisi 0,2-0,35 detik, dan mati kalau perangkat meminta gerakan dikurangi.
 
 ## Gambar
 
@@ -29,4 +42,4 @@ Sudut 2-3px, tanpa bayangan, tanpa gradasi. Pemisah berupa bidang warna atau gar
 
 ## Dihindari
 
-Label kapital kecil di atas judul, kartu membulat berbayang, gradasi, emoji sebagai ikon, dan meta yang disambung titik tengah.
+Gradasi ungu serbaguna di semua tempat, label kapital kecil di atas judul, emoji sebagai ikon, dan meta yang disambung titik tengah.
