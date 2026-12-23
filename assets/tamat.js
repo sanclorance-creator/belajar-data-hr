@@ -3,7 +3,7 @@ import { JALUR } from './catalog.js'
 
 const URUT = ['da', 'sq', 'py', 'hr']
 const WARNA = { da: [25, 201, 139], sq: [74, 130, 255], py: [255, 156, 26], hr: [255, 82, 56] }
-const BINGKAI = 36 // satu putaran penuh, kisi 6 x 6 di tiap lembar gambar
+const DIAM = 2 // dari 13 bingkai ayunan (kisi 4 x 4, tiap 5 derajat), nomor yang posisinya sama dengan gambar diam
 const rgba = (w, a) => 'rgba(' + w[0] + ',' + w[1] + ',' + w[2] + ',' + a + ')'
 const jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const mulus = x => x * x * (3 - 2 * x)
@@ -51,12 +51,9 @@ export async function tamat(h, pratinjau = false) {
   tutup.onclick = () => d.close()
   d.addEventListener('close', () => { hidup = false; aktif = false; d.remove() })
 
-  let gambar
-  try { gambar = Object.fromEntries(await Promise.all(URUT.map(async j => [j, await muat('assets/batu/putar-' + JALUR[j].batu + '.webp')]))) }
-  catch {
-    // Tanpa jaringan: pakai gambar diam yang sudah tersimpan.
-    gambar = Object.fromEntries(await Promise.all(URUT.map(async j => [j, await muat('assets/batu/' + JALUR[j].batu + '-4.webp')])))
-  }
+  const muatSemua = (awal, akhir) => Promise.all(URUT.map(async j => [j, await muat('assets/batu/' + awal + JALUR[j].batu + akhir)])).then(Object.fromEntries)
+  // Tanpa jaringan, lembar ayunan mungkin tidak ada. Gambar diam selalu tersimpan.
+  const [diam, ayun] = await Promise.all([muatSemua('', '-4.webp'), muatSemua('ayun-', '.webp').catch(() => null)])
   if (!hidup) return
   const c = kanvas.getContext('2d')
   let L, T, r
@@ -69,15 +66,19 @@ export async function tamat(h, pratinjau = false) {
   addEventListener('resize', ukur)
   d.addEventListener('close', () => removeEventListener('resize', ukur))
 
-  function cincin(j, x, y, s, putaran, alfa = 1) {
-    const g = gambar[j]
-    c.globalAlpha = alfa
-    if (g.width === g.height && g.width >= 1500) {
-      const sel = g.width / 6
-      const i = ((Math.floor(putaran * BINGKAI) % BINGKAI) + BINGKAI) % BINGKAI
-      c.drawImage(g, (i % 6) * sel, Math.floor(i / 6) * sel, sel, sel, x - s / 2, y - s / 2, s, s)
-    } else c.drawImage(g, x - s / 2, y - s / 2, s, s)
-    c.globalAlpha = 1
+  // n: bingkai ayunan 0 sampai 12, boleh pecahan. guling: putaran di bidang layar.
+  function cincin(j, x, y, s, n, guling, alfa = 1, tetap = ayun ? 0 : 1) {
+    c.save()
+    c.translate(x, y)
+    c.rotate(guling)
+    if (tetap < 1) {
+      const g = ayun[j], sel = g.width / 4, k = jepit(n, 0, 12), i = Math.min(11, Math.floor(k))
+      const satu = (m, a) => { c.globalAlpha = a; c.drawImage(g, (m % 4) * sel, Math.floor(m / 4) * sel, sel, sel, -s / 2, -s / 2, s, s) }
+      satu(i, alfa)
+      if (k - i > 0.02) satu(i + 1, alfa * (k - i))
+    }
+    if (tetap > 0) { c.globalAlpha = alfa * tetap; c.drawImage(diam[j], -s / 2, -s / 2, s, s) }
+    c.restore()
   }
   function cahaya(x, y, rad, w, a) {
     if (a <= 0 || rad <= 0) return
@@ -126,9 +127,8 @@ export async function tamat(h, pratinjau = false) {
       c.globalCompositeOperation = 'lighter'
       cahaya(x, y, s * 0.82, WARNA[j], 0.42 * jepit(k) + 0.06 * Math.sin(t * 1.7 + i * 1.3))
       c.globalCompositeOperation = 'source-over'
-      const sisa = 1 - mulus(jepit((t - LEDAK - 0.2) / 1.7))
-      const ayun = Math.sin(t * 0.55 + i * 0.7) * 0.03 * jepit((t - JAJAR) / 2)
-      cincin(j, x, y, s * jepit(k, 0, 1.15), sisa * 1.5 + ayun)
+      const u = t - LEDAK - 0.1 - i * 0.11
+      cincin(j, x, y, s * jepit(k, 0, 1.15), DIAM + 9 * (1 - mulus(jepit(u / 1.55))), -6.283 * (1 - jepit(u / 1.5)) ** 3, 1, ayun ? jepit((u - 1.5) / 0.3) : 1)
     })
   }
   function lukis(t) {
@@ -157,7 +157,11 @@ export async function tamat(h, pratinjau = false) {
       })
       c.globalCompositeOperation = 'source-over'
       const pudar = 1 - jepit((t - 4.7) / 0.4)
-      URUT.forEach((j, i) => { const p = posisi(i, t); cincin(j, p.x, p.y, p.s, t * 0.45 + 0.2 * Math.max(0, t - 2) ** 2 + i * 0.25, jepit(t / 0.6) * pudar) })
+      URUT.forEach((j, i) => {
+        const p = posisi(i, t)
+        const guling = (1 - mulus(jepit(t / DATANG))) * (i % 2 ? 1.5 : -1.5) + 0.55 * Math.max(0, t - 2.3) ** 2
+        cincin(j, p.x, p.y, p.s, 6 + 5.8 * Math.sin(t * 2.6 + i * 1.57), guling, jepit(t / 0.6) * pudar)
+      })
     } else {
       serpih ??= Array.from({ length: L < 700 ? 130 : 260 }, (_, i) => { const a = Math.random() * 6.283, v = 180 + Math.random() ** 2 * 1250; return { a, v, w: WARNA[URUT[i % 4]], b: 2 + Math.random() * 5, p: Math.random() * 6, m: 1.2 + Math.random() * 1.9 } })
       const u = t - LEDAK

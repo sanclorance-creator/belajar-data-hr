@@ -78,7 +78,8 @@ siapkan = make_column_transformer(
     (StandardScaler(), angka),
     (OneHotEncoder(handle_unknown="ignore"), kategori))
 
-model = make_pipeline(siapkan, LogisticRegression(class_weight="balanced", max_iter=1000))
+model = make_pipeline(
+    siapkan, LogisticRegression(class_weight="balanced", max_iter=1000))
 model.fit(X_latih, y_latih)
 print("selesai dilatih")
 ```
@@ -131,7 +132,8 @@ lipat = StratifiedKFold(5, shuffle=True, random_state=42)
 hutan = make_pipeline(siapkan, RandomForestClassifier(
     300, min_samples_leaf=4, class_weight="balanced", random_state=0))
 
-for nama, m in {"tebakan malas": DummyClassifier(), "logistik": model, "random forest": hutan}.items():
+calon = {"tebakan malas": DummyClassifier(), "logistik": model, "random forest": hutan}
+for nama, m in calon.items():
     auc = cross_val_score(m, X, y, cv=lipat, scoring="roc_auc")
     print(f"{nama:14} rata-rata {auc.mean():.2f}   tiap lipatan {auc.round(2)}")
 ```
@@ -147,7 +149,8 @@ Di dunia nyata, HR hanya sanggup mengobrol dengan sejumlah orang. Jadi urutkan m
 ```python run
 from sklearn.model_selection import cross_val_predict
 
-ada["risiko"] = cross_val_predict(model, X, y, cv=lipat, method="predict_proba")[:, 1]
+peluang = cross_val_predict(model, X, y, cv=lipat, method="predict_proba")
+ada["risiko"] = peluang[:, 1]
 
 for n in [20, 40]:
     atas = ada.nlargest(n, "risiko")
@@ -171,7 +174,8 @@ bocor["ada_alasan"] = ada["Alasan_Keluar"].notna().astype(int)
 siap_bocor = make_column_transformer(
     (StandardScaler(), angka + ["ada_alasan"]), (OneHotEncoder(), kategori))
 m_bocor = make_pipeline(siap_bocor, LogisticRegression(max_iter=1000))
-print("AUC =", cross_val_score(m_bocor, bocor, y, cv=lipat, scoring="roc_auc").mean().round(2))
+auc = cross_val_score(m_bocor, bocor, y, cv=lipat, scoring="roc_auc")
+print("AUC =", auc.mean().round(2))
 ```
 
 Sempurna, dan sama sekali tidak berguna. Alasan keluar baru diisi setelah orangnya keluar. Kebocoran yang halus lebih berbahaya. `Hari_Absen_2026` misalnya: angkanya baru terkumpul sepanjang 2026, padahal tebakannya dibuat 1 Januari.
@@ -184,7 +188,8 @@ Sempurna, dan sama sekali tidak berguna. Alasan keluar baru diisi setelah orangn
 from sklearn.inspection import permutation_importance
 
 model.fit(X, y)
-pi = permutation_importance(model, X, y, scoring="roc_auc", n_repeats=30, random_state=0)
+pi = permutation_importance(
+    model, X, y, scoring="roc_auc", n_repeats=30, random_state=0)
 pd.Series(pi.importances_mean, X.columns).sort_values(ascending=False).round(3)
 ```
 
@@ -225,7 +230,8 @@ a, b, c, d = train_test_split(fitur, target, test_size=0.3, random_state=7)
 
 reg = make_pipeline(siap, LinearRegression()).fit(a, c)
 print(f"model meleset rata-rata {mean_absolute_error(d, reg.predict(b)):.1f} juta")
-print(f"menebak rata-rata terus: {mean_absolute_error(d, np.full(len(d), c.mean())):.1f} juta")
+malas = np.full(len(d), c.mean())
+print(f"menebak rata-rata terus: {mean_absolute_error(d, malas):.1f} juta")
 ```
 
 MAE (*mean absolute error*) enak dijelaskan karena satuannya sama dengan yang ditebak.

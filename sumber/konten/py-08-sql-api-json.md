@@ -67,7 +67,8 @@ ringkas = pd.read_sql("""
     FROM karyawan WHERE tanggal_keluar IS NOT NULL GROUP BY tahun""", con)
 
 ringkas.to_sql("ringkasan_keluar", con, if_exists="replace", index=False)
-print(con.execute("SELECT * FROM ringkasan_keluar ORDER BY tahun DESC LIMIT 2").fetchall())
+cek = "SELECT * FROM ringkasan_keluar ORDER BY tahun DESC LIMIT 2"
+print(con.execute(cek).fetchall())
 ```
 
 `if_exists` menentukan nasib tabel lama: `"fail"` menolak, `"replace"` mengganti, `"append"` menambah di belakang. Untuk skrip harian, `"append"` tanpa pemeriksaan akan membuat data dobel saat skripnya terpaksa dijalankan ulang.
@@ -177,7 +178,8 @@ Ada dict di dalam dict (`posisi`), dan list di dalam dict (`tes`). `json_normali
 
 ```python run
 rata = pd.json_normalize(pelamar)
-rata[["id", "posisi.nama", "posisi.departemen", "sumber", "offer.tanggal", "offer.status"]].head(4)
+rata[["id", "posisi.nama", "posisi.departemen",
+      "sumber", "offer.tanggal", "offer.status"]].head(4)
 ```
 
 Untuk list di dalamnya, sebutkan lewat `record_path`, dan bawa kolom induknya lewat `meta`:

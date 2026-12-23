@@ -55,7 +55,8 @@ aktif["Masa_Kerja"] = (hari_ini - aktif["Tanggal_Masuk"]).dt.days / 365.25
 
 kelompok = pd.cut(aktif["Masa_Kerja"], bins=[0, 1, 3, 5, 100],
                   labels=["< 1 tahun", "1-3 tahun", "3-5 tahun", "> 5 tahun"])
-aktif.groupby(kelompok, observed=True)["Skor_Engagement"].agg(["count", "mean"]).round(2)
+per_umur = aktif.groupby(kelompok, observed=True)["Skor_Engagement"]
+per_umur.agg(["count", "mean"]).round(2)
 ```
 
 Mengurangkan dua tanggal menghasilkan *Timedelta*. `.dt.days` mengambil jumlah harinya.
@@ -167,10 +168,12 @@ catatan[["tanggal", "tawaran", "email"]]
 `str.extract` mengambil bagian di dalam kurung. Yang tidak ketemu jadi kosong. Setelah itu tinggal dirapikan tipenya:
 
 ```python run
-catatan["tawaran"] = pd.to_numeric(catatan["tawaran"].str.replace(".", "", regex=False))
+tanpa_titik = catatan["tawaran"].str.replace(".", "", regex=False)
+catatan["tawaran"] = pd.to_numeric(tanpa_titik)
 catatan["tanggal"] = pd.to_datetime(catatan["tanggal"], format="%d/%m/%Y")
 print(catatan["tawaran"].mean())
-print(catatan["isi"].str.contains("tawaran|ditawari", case=False).sum(), "orang menyebut tawaran")
+menyebut = catatan["isi"].str.contains("tawaran|ditawari", case=False)
+print(menyebut.sum(), "orang menyebut tawaran")
 ```
 
 Regex juga berguna untuk menyensor data pribadi sebelum file dibagikan:

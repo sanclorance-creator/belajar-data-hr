@@ -125,7 +125,8 @@ Kelompok pelatihan memulai dari titik yang lebih rendah, 56,8 dibanding 63,4. It
 p = eks[eks["kelompok"] == "pelatihan"]
 k = eks[eks["kelompok"] == "kontrol"]
 u = stats.ttest_ind(p["posttest"], k["posttest"], equal_var=False)
-print(f"posttest saja: selisih {p['posttest'].mean() - k['posttest'].mean():.1f}, p = {u.pvalue:.2f}")
+selisih = p["posttest"].mean() - k["posttest"].mean()
+print(f"posttest saja: selisih {selisih:.1f}, p = {u.pvalue:.2f}")
 ```
 
 Seolah-olah pelatihannya tidak berguna. Padahal kelompok pelatihan mengejar ketertinggalan lalu melewati. ANCOVA memperhitungkan nilai awal tiap orang:

@@ -1,8 +1,8 @@
-"""Render batu akik. Pakai: python batu.py <batu> <tahap 0-4> <studio|senter> <ukuran> <spp> <keluar.png> [putar]"""
+"""Render batu akik. Pakai: python batu.py <batu> <tahap 0-4> <studio|senter> <ukuran> <spp> <keluar.png> [sudut,sudut,...]"""
 import bpy, sys, math, numpy as np
 from mathutils import noise, Vector
 batu, tahap, mode, ukuran, spp, keluar = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
-putar = float(sys.argv[7]) if len(sys.argv)>7 else 0.0
+sudut = [float(x) for x in sys.argv[7].split(',')] if len(sys.argv)>7 else [0.0]; putar = sudut[0]
 # warna: inti, gelap, susu (kabut), kepadatan, kerak, cahaya senter
 W = {
  'bacan':    dict(inti=(.020,.86,.46), gelap=(.004,.30,.22), susu=(.55,1.0,.80), pd=1.15, kerak=(.17,.125,.085), seed=3.1,  alas=[(.0,(.002,.07,.055)),(.36,(.004,.20,.13)),(.50,(.012,.48,.27)),(.62,(.05,.70,.42)),(.74,(.45,.93,.70)),(.80,(.02,.42,.26))], sk=(1.25,1.0)),
@@ -208,8 +208,8 @@ w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; N=w.node_tree.nodes; L=
 rw=ramp(mrw.outputs[0],[(0,(.02,.02,.025)),(.42,(.05,.055,.07)),(.505,(.75,.80,.90)),(.56,(.10,.11,.14)),(.72,(.16,.17,.20)),(1,(.07,.075,.09))]); L.new(rw.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=(.52 if tahap==4 else .34)*kt
 if '%' in keluar:
     import os
-    for i in range(36):
+    for i,a in enumerate(sudut):
         if os.path.exists(keluar%i): continue
-        gz.rotation_euler=(0,0,math.radians(-24+i*10)); S.render.filepath=keluar%i; bpy.ops.render.render(write_still=True)
+        gz.rotation_euler=(0,0,math.radians(-24+a)); S.render.filepath=keluar%i; bpy.ops.render.render(write_still=True)
 else:
     S.render.filepath=keluar; bpy.ops.render.render(write_still=True)
