@@ -24,16 +24,47 @@
   }
   // Animasi lain di halaman menunggu janji ini, supaya tidak berebut dengan perpindahannya.
   window.bdhSampai = Promise.resolve()
-  const jalan = (vt, dari, ke) => {
+  const jalan = (vt, dari, ke, cara) => {
     if (tanpaPagar(dari) === tanpaPagar(ke)) return vt.skipTransition()
-    tandai(dari, ke)
+    // Tombol kembali dan maju: tidak ada yang terbang. Posisi gulirnya baru dipulihkan belakangan, jadi tujuannya belum pasti.
+    if (cara === 'traverse') bersihkan()
+    else tandai(dari, ke)
     window.bdhSampai = vt.finished.catch(() => {})
     vt.finished.finally(bersihkan)
   }
-  addEventListener('pageswap', e => { if (e.viewTransition && e.activation?.entry?.url) jalan(e.viewTransition, location.href, e.activation.entry.url) })
+  // Animasi pembuka hanya untuk kedatangan pertama. Halaman yang disiapkan browser sebelum dibuka memegang salinan sessionStorage
+  // yang dibuang saat halamannya dibuka, jadi catatannya baru boleh dibaca dan ditulis setelah halaman benar-benar tampil.
+  const catatan = kunci => { try { return sessionStorage.getItem(kunci) || '' } catch { return '' } }
+  const catat = (kunci, isi) => { try { sessionStorage.setItem(kunci, isi) } catch { /* mode privat */ } }
+  const jenis = performance.getEntriesByType('navigation')[0]?.type
+  const dibuka = document.prerendering ? new Promise(r => document.addEventListener('prerenderingchange', r, { once: true })) : Promise.resolve()
+  // true kalau orangnya baru datang dari luar situs: bukan tombol kembali, bukan muat ulang, bukan pindah dari halaman lain di sini
+  window.bdhPertama = dibuka.then(() => {
+    const baru = jenis === 'navigate' && !document.referrer.startsWith(location.origin) && !catatan('bdh:masuk')
+    catat('bdh:masuk', '1')
+    return baru
+  })
+  // true sekali saja untuk tiap nama, dan tidak pernah saat kembali lewat tombol browser
+  window.bdhSekali = nama => {
+    const sudah = catatan('bdh:sudah').split(' ')
+    if (jenis === 'back_forward' || jenis === 'reload' || sudah.includes(nama)) return false
+    return { tandai: () => catat('bdh:sudah', [...new Set([...catatan('bdh:sudah').split(' '), nama])].join(' ').trim()) }
+  }
+  // Gulir halus hanya untuk tautan di dalam halaman. Dipasang belakangan, supaya posisi gulir lama dipulihkan seketika, bukan digulirkan dari atas.
+  const luwes = () => setTimeout(() => akar.classList.add('luwes'), 400)
+  addEventListener('load', luwes, { once: true })
+  addEventListener('pagehide', () => akar.classList.remove('luwes'))
+  addEventListener('pageshow', e => { if (e.persisted) luwes() })
+  // Dipulihkan lewat tombol kembali: keadaan kursor yang lama jangan dianimasikan balik
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return
+    akar.classList.add('pulih')
+    setTimeout(() => akar.classList.remove('pulih'), 450)
+  })
+  addEventListener('pageswap', e => { if (e.viewTransition && e.activation?.entry?.url) jalan(e.viewTransition, location.href, e.activation.entry.url, e.activation.navigationType) })
   addEventListener('pagereveal', e => {
     const dari = window.navigation?.activation?.from?.url
-    if (e.viewTransition && dari) jalan(e.viewTransition, dari, location.href)
+    if (e.viewTransition && dari) jalan(e.viewTransition, dari, location.href, window.navigation.activation.navigationType)
   })
   akar.classList.add('siap')
 })()

@@ -36,6 +36,7 @@ Beranda hanya empat menu, satu untuk tiap batu. Kurva, posisi, level, dan modul 
 - Pindah halaman: halaman lama padam 0,1 detik, baru yang baru muncul. Tidak dilebur bersamaan, supaya dua judul tidak terbaca bertumpuk.
 - Yang ikut berpindah hanya satu batu, yaitu batu yang ada di kedua halaman dan terlihat di layar. Aturannya di `assets/pindah.js`.
 - Halaman tujuan disiapkan browser begitu kursor berhenti di tautannya (speculation rules), lalu diambil dari simpanan offline. Karena itu `page.js` membaca ulang progres saat halamannya benar-benar dibuka.
+- Animasi pembuka hanya sekali: sapuan cahaya saat baru datang ke situs, kurva saat satu batu pertama kali dibuka. Tombol kembali tidak pernah mengulang apa pun dan tidak menerbangkan batu.
 - Yang boleh dianimasikan hanya `transform` dan `opacity`. Senter dan kurva digerakkan dengan menggeser lapisan, tidak dengan `mask-position`, `filter`, atau `left`, karena itu memaksa seluruh panggung dilukis ulang tiap kursor bergerak.
 - Animasi lain menunggu `window.bdhSampai`, supaya tidak berebut dengan pindah halaman.
 - Tinggi kotak level tetap saat berganti tab, dan tempat bilah gulir selalu disediakan, jadi isinya tidak bergeser.

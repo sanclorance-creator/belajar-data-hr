@@ -87,32 +87,48 @@ export function pasangSenter() {
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType !== 'mouse') padam() }, { passive: true })
   addEventListener('contextmenu', e => { if (sentuh && e.target.closest?.('.batu')) e.preventDefault() })
 
-  // Sapuan pembuka di beranda, sekali tiap kunjungan: cahaya lewat dari batu pertama ke batu terakhir.
-  if (!panggung || tenang.matches || document.documentElement.classList.contains('pernah')) return
-  const deret = batu.filter(b => panggung.contains(b.el))
-  const kotak = deret.map(b => b.el.getBoundingClientRect())
-  if (!kotak[0]?.width) return
-  const awal = kotak[0].left - kotak[0].width * 0.6
-  const akhir = kotak.at(-1).right + kotak[0].width * 0.6
-  const mulai = performance.now() + 450
-  let hidup = true
-  sapuan = () => { hidup = false; sapuan = null }
-  requestAnimationFrame(function langkah(t) {
-    if (!hidup) return
-    const p = batas((t - mulai) / 2200, 0, 1)
-    const x = awal + (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2) * (akhir - awal)
-    deret.forEach((b, i) => { const k = kotak[i]; bidik(b, k, x, k.top + k.height * 0.52, p < 1 ? Math.max(0, 1 - Math.abs(x - k.left - k.width / 2) / k.width * 0.95) : 0) })
-    jalan()
-    if (p < 1) requestAnimationFrame(langkah)
-    else sapuan = null
+  // Saat halaman ditinggalkan, senternya langsung dimatikan. Kalau tidak, cahayanya masih menyala waktu halaman dibuka lagi lewat tombol kembali.
+  addEventListener('pagehide', () => {
+    sapuan?.()
+    cancelAnimationFrame(bingkai)
+    bingkai = 0
+    titik = null
+    for (const s of [lampu, ...batu]) s.kini.n = s.tuju.n = 0
+    for (const b of batu) b.jendela.style.opacity = 0
+    if (cahaya) cahaya.style.opacity = 0
   })
+
+  if (panggung && !tenang.matches) window.bdhPertama?.then(pertama => { if (pertama && !titik) sapu() })
+  // Sapuan pembuka di beranda, hanya saat baru datang: cahaya lewat dari batu pertama ke batu terakhir.
+  function sapu() {
+    const deret = batu.filter(b => panggung.contains(b.el))
+    const kotak = deret.map(b => b.el.getBoundingClientRect())
+    if (!kotak[0]?.width) return
+    const awal = kotak[0].left - kotak[0].width * 0.6
+    const akhir = kotak.at(-1).right + kotak[0].width * 0.6
+    const mulai = performance.now() + 450
+    let hidup = true
+    sapuan = () => { hidup = false; sapuan = null }
+    requestAnimationFrame(function langkah(t) {
+      if (!hidup) return
+      const p = batas((t - mulai) / 2200, 0, 1)
+      const x = awal + (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2) * (akhir - awal)
+      deret.forEach((b, i) => { const k = kotak[i]; bidik(b, k, x, k.top + k.height * 0.52, p < 1 ? Math.max(0, 1 - Math.abs(x - k.left - k.width / 2) / k.width * 0.95) : 0) })
+      jalan()
+      if (p < 1) requestAnimationFrame(langkah)
+      else sapuan = null
+    })
+  }
 }
 
-// Kurva menggambar dirinya sendiri setelah perpindahan halamannya selesai dan kurvanya terlihat.
+// Kurva menggambar dirinya sendiri saat batunya pertama kali dibuka, setelah perpindahan halamannya selesai.
 export function pasangKurva() {
   const kotak = document.querySelectorAll('.kotak')
   if (!kotak.length) return
-  const buka = k => (window.bdhSampai || Promise.resolve()).then(() => k.classList.add('tampak'))
+  // Satu kali saja untuk tiap batu. Setelah itu, atau saat kembali lewat tombol browser, kurvanya langsung utuh.
+  const giliran = window.bdhSekali?.('kurva-' + kotak[0].dataset.jalur)
+  if (!giliran) { kotak.forEach(k => k.classList.add('tampak')); return }
+  const buka = k => (window.bdhSampai || Promise.resolve()).then(() => { k.classList.add('tampak'); giliran.tandai() })
   if (!('IntersectionObserver' in window)) { kotak.forEach(buka); return }
   const io = new IntersectionObserver(isi => {
     for (const { target, isIntersecting } of isi) if (isIntersecting) { io.unobserve(target); buka(target.closest('.kotak')) }
