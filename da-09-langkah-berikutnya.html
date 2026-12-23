@@ -3,228 +3,269 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DA-09 Langkah Berikutnya Setelah Excel | Belajar Data &amp; HR</title>
-  <meta name="description" content="Tujuan modul: tahu apa yang perlu dipelajari setelah Excel, dalam urutan yang masuk akal, dan bagaimana memakai AI dengan benar sebagai calon analis.">
-  <meta name="color-scheme" content="light dark">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}</script>
-  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
+  <title>Dari angka ke keputusan | Excel</title>
+  <meta name="description" content="Membedah masalah jadi pohon pertanyaan, menguji ide dengan uji A/B, dan menulis rekomendasi yang ditindaklanjuti.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css">
-  <link rel="stylesheet" href="assets/buku.css">
-  <link rel="stylesheet" href="assets/halus.css">
+  <link rel="stylesheet" href="assets/batu.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body data-page="da-09-langkah-berikutnya" data-jenis="materi" data-jalur="da" data-minutes="40">
+<body data-page="da-09-langkah-berikutnya" data-jalur="da" data-minutes="80">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="course-drawer" aria-label="Navigasi dan daftar materi">
-      <div class="sidebar__head">
-        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
-        <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="Tutup navigasi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
-      </div>
-      <nav class="app-nav" aria-label="Navigasi utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
-      <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.7"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false" aria-label="Cari modul"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
-      <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><p class="side-nav__group" data-track="mulai"><span class="side-nav__group-name">Mulai</span></p><ul class="side-nav__list" data-jalur="mulai"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code">00</span><span class="side-nav__label">Panduan belajar</span></a></li></ul><p class="side-nav__group" data-track="da"><span class="side-nav__group-name">Data Analyst</span><span class="side-nav__count" data-count-for="da" data-total="9" style="--done:0">0/9</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">DA-01</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">DA-02</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">DA-03</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">DA-04</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">DA-05</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">DA-06</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">DA-07</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">DA-08</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">DA-09</span><span class="side-nav__label">Langkah berikutnya</span></a></li></ul><p class="side-nav__group" data-track="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">SQL-01</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">SQL-02</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">SQL-03</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">SQL-04</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li></ul><p class="side-nav__group" data-track="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py" data-total="4" style="--done:0">0/4</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">PY-01</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">PY-02</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">PY-03</span><span class="side-nav__label">Meringkas &amp; membersihkan data</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">PY-04</span><span class="side-nav__label">Grafik, statistik &amp; laporan</span></a></li></ul><p class="side-nav__group" data-track="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr" data-total="8" style="--done:0">0/8</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">HR-01</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">HR-02</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">HR-03</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">HR-04</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">HR-05</span><span class="side-nav__label">Kompensasi &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">HR-06</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">HR-07</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">HR-08</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul><p class="side-nav__group" data-track="ref"><span class="side-nav__group-name">Referensi</span></p><ul class="side-nav__list" data-jalur="ref"><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code">KJ</span><span class="side-nav__label">Kunci jawaban</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
-      <div class="sidebar__foot"><div class="sidebar__progress" id="nav-progress">Progres tersimpan di perangkat ini</div></div>
-    </aside>
-    <div class="app-workspace">
-      <header class="topbar">
-        <div class="topbar__left">
-          <button type="button" class="icon-btn topbar__menu" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
-          <a class="brand brand--atas" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">Belajar Data &amp; HR</span></a>
-          <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian akhir</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="kunci-jawaban" href="kunci-jawaban.html">Kunci jawaban</a></nav>
-        </div>
-        <div class="topbar__right">
-          <span class="topbar__reading" id="reading-time" hidden></span>
-          <a class="topbar__action" id="topbar-quiz-link" href="#kuis" hidden>Ke kuis</a>
-          <button type="button" class="icon-btn tema-btn" id="tema" aria-pressed="false" aria-label="Mode gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
-        </div>
-        <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
-      </header>
-      <main id="main-content" class="app-main" tabindex="-1">
-<header class="bab"><div class="bab__dalam"><div class="bab__teks"><p class="bab__kode">DA-09 <span>dari jalur Data Analyst</span></p><h1>Langkah Berikutnya Setelah Excel</h1><p class="bab__lead">Tahu apa yang perlu dipelajari setelah Excel, dalam urutan yang masuk akal, dan bagaimana memakai AI dengan benar sebagai calon analis.</p><ul class="bab__info"><li>40 menit belajar</li><li>10 soal kuis</li></ul></div><div class="bab__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="p" x="14" y="94" width="19" height="12"/><rect class="s" x="33" y="78" width="19" height="28"/><rect class="p" x="52" y="62" width="19" height="44"/><rect class="s" x="71" y="46" width="19" height="60"/><rect class="p" x="90" y="30" width="19" height="76"/><path class="gp" d="M99 30V8" style="stroke-width:4"/><path class="a" d="M99 8h-22l6 7-6 7h22z"/></svg></div></div></header>
-<div class="lesson-main"><div class="lesson-grid"><aside class="lesson-rail" aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span class="toc-toggle__label">Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="toc-shell__body" id="toc-body"><nav class="toc" aria-labelledby="toc-title"><p class="toc__title" id="toc-title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#peta-keterampilan">Peta keterampilan</a></li><li><a class="toc__link" href="#sql-bahasa-untuk-bertanya-ke-database">SQL: bahasa untuk bertanya ke database</a></li><li><a class="toc__link" href="#alat-dashboard-bi">Alat dashboard (BI)</a></li><li><a class="toc__link" href="#python-atau-r-nanti-saja">Python atau R: setelah SQL</a></li><li><a class="toc__link" href="#memakai-ai-sebagai-analis">Memakai AI sebagai analis</a></li><li><a class="toc__link" href="#rencana-12-minggu-setelah-materi-ini">Rencana 12 minggu setelah materi ini</a></li><li><a class="toc__link" href="#latihan-da-09">Latihan DA-09</a></li><li><a class="toc__link toc__link--quiz" href="#kuis">Kuis</a></li></ol></nav></div></div></aside><div class="lesson-article-col"><article class="prose"><h2 id="peta-keterampilan">1. Peta keterampilan<a class="heading-anchor" href="#peta-keterampilan" aria-label="Tautan ke bagian 1. Peta keterampilan">#</a></h2>
-<figure class="diagram" aria-label="Peta keterampilan: Excel, lalu SQL, lalu alat dashboard, lalu Python atau R">
-<ol class="flow">
-<li><div class="dg-node dg-node--accent"><span class="dg-kicker">Sekarang</span><b>Excel + JASP</b><span>yang sedang kamu pelajari di sini</span></div></li>
-<li><div class="dg-node"><span class="dg-kicker">1–3 bulan</span><b>SQL</b><span>jalur SQL di situs ini</span></div></li>
-<li><div class="dg-node"><span class="dg-kicker">3–6 bulan</span><b>Power BI / Looker Studio / Tableau</b><span>dashboard</span></div></li>
-<li><div class="dg-node dg-node--plain"><span class="dg-kicker">Terakhir</span><b>Python (pandas) atau R</b><span>otomasi, model</span></div></li>
-</ol>
-<figcaption>Satu alat dalam satu waktu. Kotak terakhir bergaris putus-putus karena tidak selalu diminta untuk posisi junior.</figcaption>
-</figure>
-
-<p>Jangan belajar semuanya sekaligus. Excel yang kuat + SQL dasar + satu alat dashboard sudah cukup untuk melamar posisi junior.</p>
-<h2 id="sql-bahasa-untuk-bertanya-ke-database">2. SQL: bahasa untuk bertanya ke database<a class="heading-anchor" href="#sql-bahasa-untuk-bertanya-ke-database" aria-label="Tautan ke bagian 2. SQL: bahasa untuk bertanya ke database">#</a></h2>
-<p>Di perusahaan, data tidak tersimpan di file Excel, tapi di <strong>database</strong>: ribuan sampai jutaan baris di banyak tabel. SQL (<em>Structured Query Language</em>) adalah cara mengambil data dari sana.</p>
-<p>Kabar baiknya, konsep SQL sudah kamu kenal dari Excel:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Yang ingin dilakukan</th>
-<th>Di Excel</th>
-<th>Di SQL</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Pilih kolom tertentu</td>
-<td>Sembunyikan kolom lain</td>
-<td><code>SELECT nama, departemen, gaji_pokok</code></td>
-</tr>
-<tr>
-<td>Dari tabel mana</td>
-<td>Pilih sheet</td>
-<td><code>FROM karyawan</code></td>
-</tr>
-<tr>
-<td>Saring baris</td>
-<td>Filter</td>
-<td><code>WHERE status = &#39;Aktif&#39;</code></td>
-</tr>
-<tr>
-<td>Ringkas per kelompok</td>
-<td>PivotTable</td>
-<td><code>GROUP BY departemen</code></td>
-</tr>
-<tr>
-<td>Hitung/rata-rata</td>
-<td>COUNT, AVERAGE</td>
-<td><code>COUNT(*)</code>, <code>AVG(gaji_pokok)</code></td>
-</tr>
-<tr>
-<td>Saring hasil ringkasan</td>
-<td>Filter di Pivot</td>
-<td><code>HAVING COUNT(*) &gt; 20</code></td>
-</tr>
-<tr>
-<td>Urutkan</td>
-<td>Sort</td>
-<td><code>ORDER BY rata_gaji DESC</code></td>
-</tr>
-<tr>
-<td>Gabungkan dua tabel</td>
-<td>XLOOKUP</td>
-<td><code>JOIN ... ON</code></td>
-</tr>
-</tbody></table></div>
-<p>Contoh: jumlah karyawan aktif dan rata-rata gaji per departemen (persis tabel 6.A di DA-06).</p>
-<pre><code class="language-sql"><span class="k-k">SELECT</span><span class="k-w">   </span><span class="k-n">departemen</span><span class="k-p">,</span>
-<span class="k-w">         </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w">          </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">headcount</span><span class="k-p">,</span>
-<span class="k-w">         </span><span class="k-k">AVG</span><span class="k-p">(</span><span class="k-n">gaji_pokok</span><span class="k-p">)</span><span class="k-w">   </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">rata_gaji</span>
-<span class="k-k">FROM</span><span class="k-w">     </span><span class="k-n">karyawan</span>
-<span class="k-k">WHERE</span><span class="k-w">    </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span>
-<span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">departemen</span>
-<span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">headcount</span><span class="k-w"> </span><span class="k-k">DESC</span><span class="k-p">;</span></code></pre>
-<p>Bacanya hampir seperti kalimat bahasa Inggris. Kebanyakan orang bisa menguasai SQL dasar dalam 3–4 minggu latihan rutin.</p>
-<p><strong>Belajarnya di sini:</strong> <a href="sq-01-mengambil-data.html">SQL-01</a> sampai <a href="sq-04-query-bertingkat.html">SQL-04</a>. Kamu menulis query ke data PT Kantor Maju Bersama langsung di halaman, tanpa memasang apa pun.</p>
-<p><strong>Latihan tambahan gratis:</strong> SQLBolt (sqlbolt.com, interaktif di browser), Kaggle Learn &quot;Intro to SQL&quot;, W3Schools SQL. Latihan soal: HackerRank SQL, LeetCode Database (mulai dari Easy).</p>
-<p><strong>Latihan pertama:</strong> setelah paham dasar, coba tulis query SQL untuk soal 3.2, 3.5, dan 3.6 dari DA-03 di atas kertas. Ini jembatan yang bagus dari Excel ke SQL.</p>
-<h2 id="alat-dashboard-bi">3. Alat dashboard (BI)<a class="heading-anchor" href="#alat-dashboard-bi" aria-label="Tautan ke bagian 3. Alat dashboard (BI)">#</a></h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Alat</th>
-<th>Kelebihan</th>
-<th>Catatan</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Power BI</strong></td>
-<td>Paling banyak diminta di lowongan Indonesia, nyambung dengan Excel (Power Query sama persis)</td>
-<td>Power BI Desktop gratis untuk Windows</td>
-</tr>
-<tr>
-<td><strong>Looker Studio</strong> (Google)</td>
-<td>Gratis, berbasis web, mudah dibagikan, nyambung dengan Google Sheets</td>
-<td>Fitur lebih sederhana</td>
-</tr>
-<tr>
-<td><strong>Tableau</strong></td>
-<td>Visualisasi sangat bagus, populer di perusahaan multinasional</td>
-<td>Tableau Public gratis, tapi dashboard-nya publik</td>
-</tr>
-</tbody></table></div>
-<p><strong>Saran:</strong> mulai dengan <strong>Power BI</strong>. Power Query yang kamu pelajari di DA-05 dipakai juga di Power BI, jadi sebagian ilmunya langsung terpakai. Proyek pertama: buat ulang Dashboard SDM dari DA-07 di Power BI.</p>
-<p>Sumber resmi: Microsoft Learn punya jalur belajar Power BI gratis. Kalau ingin sertifikat, ada ujian <strong>PL-300 (Power BI Data Analyst)</strong>.</p>
-<h2 id="python-atau-r-nanti-saja">4. Python atau R: setelah SQL<a class="heading-anchor" href="#python-atau-r-nanti-saja" aria-label="Tautan ke bagian 4. Python atau R: setelah SQL">#</a></h2>
-<p>Berguna untuk otomasi, data sangat besar, dan model prediksi. Tapi untuk posisi junior data analyst dan people analyst di banyak perusahaan Indonesia, Excel + SQL + Power BI sudah memenuhi sebagian besar kebutuhan.</p>
-<p>Kalau suatu saat mau mulai, pilih <strong>Python</strong> dengan library <strong>pandas</strong> (pengolahan tabel, mirip Excel versi kode). R juga bagus, apalagi kalau kamu nyaman dengan statistik. JASP sendiri dibangun di atas R.</p>
-<p>Jalur Python di situs ini mulai dari <a href="py-01-dasar-python.html">PY-01 Dasar Python</a>. Kerjakan setelah SQL-04, karena banyak idenya sama: <code>groupby</code> mirip GROUP BY, dan <code>merge</code> mirip JOIN.</p>
-<h2 id="memakai-ai-sebagai-analis">5. Memakai AI sebagai analis<a class="heading-anchor" href="#memakai-ai-sebagai-analis" aria-label="Tautan ke bagian 5. Memakai AI sebagai analis">#</a></h2>
-<p>AI (seperti Claude, ChatGPT, Gemini) sangat membantu analis, asal dipakai dengan benar.</p>
-<h3 id="yang-bagus-dilakukan-ai">Yang bagus dilakukan AI<a class="heading-anchor" href="#yang-bagus-dilakukan-ai" aria-label="Tautan ke bagian Yang bagus dilakukan AI">#</a></h3>
-<ul>
-<li><strong>Menjelaskan rumus atau error.</strong> &quot;Kenapa rumus ini hasilnya #N/A?&quot;</li>
-<li><strong>Menulis draf rumus/SQL</strong> yang lalu kamu <strong>pahami dan uji</strong> sendiri.</li>
-<li><strong>Menjadi teman berpikir.</strong> &quot;Aku menemukan X. Penjelasan alternatif apa yang harus kucek?&quot;</li>
-<li><strong>Merapikan tulisan</strong> laporan supaya lebih ringkas.</li>
-<li><strong>Membuat soal latihan</strong> tambahan.</li>
-</ul>
-<h3 id="yang-berbahaya">Yang berbahaya<a class="heading-anchor" href="#yang-berbahaya" aria-label="Tautan ke bagian Yang berbahaya">#</a></h3>
-<ul>
-<li><strong>Percaya angka dari AI tanpa cek.</strong> AI bisa salah hitung dan terdengar sangat yakin. Angka di laporanmu harus berasal dari rumus/alat yang bisa kamu tunjukkan.</li>
-<li><strong>Menempelkan data pribadi karyawan ke AI publik.</strong> Nama, gaji, penilaian kinerja, data kesehatan adalah <strong>data pribadi</strong> yang dilindungi UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022). Ikuti kebijakan perusahaan. Kalau perlu bantuan AI, pakai data contoh atau data yang sudah dianonimkan, atau hanya kirim struktur kolomnya.</li>
-<li><strong>Tidak paham apa yang dikerjakan.</strong> Kalau AI menulis rumus dan kamu tidak bisa menjelaskannya, kamu tidak bisa membela hasilnya di depan atasan.</li>
-</ul>
-<h3 id="template-prompt-untuk-analis">Template prompt untuk analis<a class="heading-anchor" href="#template-prompt-untuk-analis" aria-label="Tautan ke bagian Template prompt untuk analis">#</a></h3>
-<pre><code>Konteks: Aku data analyst junior di tim HR. Aku punya tabel karyawan dengan kolom:
-ID, Departemen, Level, Tanggal_Masuk, Tanggal_Keluar, Status, Gaji_Pokok, Skor_Engagement.
-(Jangan sertakan data asli; cukup nama kolom dan contoh 2 baris palsu.)
-
-Tugas: Aku ingin menghitung turnover per departemen untuk tahun 2026 di Excel 365.
-
-Batasan: Jelaskan langkahnya dan alasan tiap langkah. Aku akan mengetik rumusnya sendiri.
-Kalau ada beberapa definisi turnover, sebutkan bedanya.
-</code></pre>
-<p>Pola ini: <strong>konteks → tugas → batasan</strong>. Semakin jelas konteksnya, semakin berguna jawabannya.</p>
-<h2 id="rencana-12-minggu-setelah-materi-ini">6. Rencana 12 minggu setelah materi ini<a class="heading-anchor" href="#rencana-12-minggu-setelah-materi-ini" aria-label="Tautan ke bagian 6. Rencana 12 minggu setelah materi ini">#</a></h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Minggu</th>
-<th>Fokus</th>
-<th>Hasil yang bisa ditunjukkan</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1–2</td>
-<td>Rapikan Dashboard SDM (DA-07), tulis laporan studi kasus HR-07</td>
-<td>Portofolio #1 (PDF + screenshot)</td>
-</tr>
-<tr>
-<td>3–6</td>
-<td>Jalur SQL (SQL-01 sampai SQL-04)</td>
-<td>18 soal latihan dan studi kasus turnover versi SQL</td>
-</tr>
-<tr>
-<td>7–9</td>
-<td>Power BI: buat ulang dashboard SDM, lalu satu dashboard dengan data publik</td>
-<td>Portofolio #2</td>
-</tr>
-<tr>
-<td>10–11</td>
-<td>Proyek dengan data skripsi/penelitianmu sendiri atau data publik</td>
-<td>Portofolio #3</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Rapikan CV, LinkedIn, dan portofolio (lihat HR-08)</td>
-<td>Siap melamar magang/junior</td>
-</tr>
-</tbody></table></div>
-<h2 id="latihan-da-09">7. Latihan DA-09<a class="heading-anchor" href="#latihan-da-09" aria-label="Tautan ke bagian 7. Latihan DA-09">#</a></h2>
-<p><strong>9.1</strong> Tulis query SQL (di kertas atau di catatan) untuk menjawab soal 3.2, 3.5, 3.6, dan 3.10. Setelah SQL-02, jalankan query-mu di kotak lab mana saja dan cocokkan dengan kunci DA-03.</p>
-<p><strong>9.2</strong> Ambil satu pertanyaan dari HR-07 yang menurutmu paling menarik. Tulis prompt dengan pola konteks → tugas → batasan untuk meminta AI membantumu merencanakan analisisnya (bukan mengerjakannya).</p>
-<p><strong>9.3</strong> Cari 3 lowongan &quot;Data Analyst&quot; atau &quot;People Analyst&quot; terbaru. Dari alat yang diminta, mana yang sudah kamu kuasai setelah materi ini? Mana yang belum? Susun prioritas belajarmu.</p>
-<p>Kembali ke <strong><a href="00-mulai-di-sini.html">Mulai di Sini</a></strong> atau lanjut ke <strong><a href="sq-01-mengambil-data.html">SQL-01 Mengambil data</a></strong>.</p>
-</article>
-<div class="lesson-done"><button type="button" id="mark-done" class="btn btn--ghost btn--lg" aria-pressed="false">Tandai selesai</button><p class="lesson-done__hint">Tersimpan otomatis di perangkat ini.</p></div>
-<section class="quiz" id="kuis" data-quiz-id="da-09" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis: cek pemahamanmu</h2><div class="quiz__mount"><p class="quiz__noscript">Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-09", "title": "Langkah berikutnya", "questions": [{"id": "da-09-01", "q": "Bagian SQL yang setara dengan fitur Filter di Excel adalah...", "options": ["`SELECT`", "`ORDER BY`", "`GROUP BY`", "`WHERE`"], "answer": 3, "explain": "`WHERE` menyaring baris yang memenuhi syarat, misalnya `WHERE status = 'Aktif'`."}, {"id": "da-09-02", "q": "`GROUP BY` di SQL paling mirip dengan fitur Excel apa?", "options": ["Conditional Formatting", "PivotTable (meringkas per kelompok)", "Flash Fill", "Freeze Panes"], "answer": 1, "explain": "GROUP BY meringkas data per kelompok, persis seperti menaruh field di area Rows pada PivotTable."}, {"id": "da-09-03", "q": "`JOIN` di SQL dipakai untuk...", "options": ["Menggabungkan dua tabel berdasarkan kolom kunci, mirip XLOOKUP", "Mengurutkan data", "Menghapus duplikat", "Membuat grafik"], "answer": 0, "explain": "JOIN menyambungkan baris dari dua tabel lewat kunci yang sama, misalnya ID karyawan."}, {"id": "da-09-04", "q": "Urutan belajar yang disarankan setelah Excel untuk calon data analyst junior adalah...", "options": ["Python dulu, baru Excel", "Machine learning, lalu SQL", "SQL, lalu satu alat dashboard; Python nanti", "Langsung data engineering"], "answer": 2, "explain": "Excel yang kuat + SQL + satu alat dashboard sudah cukup untuk banyak posisi junior. Python berguna, tapi bisa menyusul."}, {"id": "da-09-05", "q": "Kenapa Power BI disarankan sebagai alat dashboard pertama di materi ini?", "options": ["Karena satu-satunya yang gratis", "Karena tidak perlu belajar sama sekali", "Karena hanya bisa dipakai di HP", "Karena paling banyak diminta di lowongan Indonesia dan memakai Power Query yang sama dengan Excel"], "answer": 3, "explain": "Ilmu Power Query dari DA-05 langsung terpakai di Power BI, dan Power BI Desktop gratis untuk Windows."}, {"id": "da-09-06", "q": "Mana yang BERBAHAYA dilakukan saat memakai AI untuk pekerjaan analisis HR?", "options": ["Meminta AI menjelaskan arti sebuah error", "Menempelkan data gaji dan penilaian kinerja karyawan asli ke AI publik", "Meminta AI membuat soal latihan", "Meminta AI memberi petunjuk tanpa jawaban"], "answer": 1, "explain": "Itu data pribadi yang dilindungi. Pakai data contoh atau data yang sudah dianonimkan, atau cukup kirim nama kolomnya."}, {"id": "da-09-07", "q": "Undang-undang yang mengatur pelindungan data pribadi di Indonesia adalah...", "options": ["UU No. 27 Tahun 2022", "UU No. 13 Tahun 2003", "UU No. 2 Tahun 2004", "UU No. 12 Tahun 2022"], "answer": 0, "explain": "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Nama, gaji, dan penilaian kinerja termasuk data pribadi."}, {"id": "da-09-08", "q": "Pola prompt yang disarankan untuk meminta bantuan AI sebagai analis adalah...", "options": ["Langsung tempel semua data", "Konteks, tugas, batasan", "Satu kata kunci saja", "Minta jawaban akhir tanpa penjelasan"], "answer": 1, "explain": "Semakin jelas konteksnya (peran, kolom data, versi Excel), tugasnya, dan batasannya, semakin berguna jawaban AI."}, {"id": "da-09-09", "q": "AI memberi angka total gaji untuk laporanmu. Apa yang harus kamu lakukan?", "options": ["Langsung pakai karena AI tidak pernah salah hitung", "Bulatkan saja angkanya", "Minta AI lain mengecek", "Hitung ulang dengan rumus atau alat yang bisa kamu tunjukkan sendiri"], "answer": 3, "explain": "AI bisa salah hitung dengan nada yakin. Angka di laporan harus bisa kamu pertanggungjawabkan."}, {"id": "da-09-10", "q": "Query SQL mana yang menghitung karyawan aktif per departemen?", "options": ["`SELECT departemen, COUNT(*) FROM karyawan WHERE status = 'Aktif' GROUP BY departemen;`", "`SELECT * FROM karyawan ORDER BY departemen;`", "`SELECT COUNT(*) FROM karyawan;`", "`SELECT departemen FROM karyawan WHERE COUNT(*) > 0;`"], "answer": 0, "explain": "WHERE menyaring yang aktif, GROUP BY mengelompokkan per departemen, COUNT(*) menghitung barisnya."}]}</script></section><nav class="pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" data-jalur="da" href="da-08-statistik-untuk-analis.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="p" x="13" y="92" width="8" height="6"/><rect class="p" x="22.6" y="84" width="8" height="14"/><rect class="p" x="32.2" y="70" width="8" height="28"/><rect class="p" x="41.8" y="48" width="8" height="50"/><rect class="a" x="51.4" y="32" width="8" height="66"/><rect class="p" x="61" y="40" width="8" height="58"/><rect class="p" x="70.6" y="60" width="8" height="38"/><rect class="p" x="80.2" y="76" width="8" height="22"/><rect class="p" x="89.8" y="86" width="8" height="12"/><rect class="p" x="99.4" y="92" width="8" height="6"/><rect class="s" x="12" y="100" width="96" height="4"/></svg></span><span><span class="pager__hint">Sebelumnya</span><span class="pager__title">DA-08 Statistik untuk analis</span></span></a><a class="pager__link pager__link--next" data-jalur="sq" href="sq-01-mengambil-data.html"><span class="pager__gbr"><svg class="sampul-gbr" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="s" x="16" y="16" width="88" height="13"/><rect class="s" x="16" y="33" width="28" height="12"/><rect class="s" x="46" y="33" width="28" height="12"/><rect class="s" x="76" y="33" width="28" height="12"/><rect class="a" x="16" y="48" width="28" height="12"/><rect class="p" x="46" y="48" width="28" height="12"/><rect class="p" x="76" y="48" width="28" height="12"/><rect class="s" x="16" y="63" width="28" height="12"/><rect class="s" x="46" y="63" width="28" height="12"/><rect class="s" x="76" y="63" width="28" height="12"/><rect class="a" x="16" y="78" width="28" height="12"/><rect class="p" x="46" y="78" width="28" height="12"/><rect class="p" x="76" y="78" width="28" height="12"/><rect class="s" x="16" y="93" width="28" height="12"/><rect class="s" x="46" y="93" width="28" height="12"/><rect class="s" x="76" y="93" width="28" height="12"/></svg></span><span><span class="pager__hint">Berikutnya</span><span class="pager__title">SQL-01 Mengambil data</span></span></a></nav></div></div></div>
-      </main>
-      <footer class="app-footer"><p>Materi belajar pribadi, 2026. Semua data latihan fiktif. Aturan ketenagakerjaan bisa berubah, jadi cek sumber resmi sebelum dipakai untuk keputusan nyata.</p></footer>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Senior</span><span>Modul 3 dari 3</span></nav><h1>Dari angka ke keputusan</h1><p class="bab__lead">Menutup jarak antara analisis yang benar dan analisis yang mengubah sesuatu. Ini keahlian yang membedakan analis senior: mengurai masalah yang kabur, menguji ide sebelum uangnya habis, dan menulis rekomendasi yang disetujui.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membedah masalah bisnis jadi pohon pertanyaan</li><li>Merancang dan membaca uji A/B</li><li>Menulis rekomendasi satu halaman</li></ul></div><p class="bab__info">Sekitar 1 jam 20 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#mulai-dari-keputusannya">Mulai dari keputusannya</a></li><li><a class="toc__link" href="#pohon-pertanyaan">Pohon pertanyaan</a></li><li><a class="toc__link" href="#berapa-sumbangan-tiap-penyebab">Berapa sumbangan tiap penyebab</a></li><li><a class="toc__link" href="#lima-kali-lalu-kenapa">Lima kali "lalu kenapa?"</a></li><li><a class="toc__link" href="#menguji-ide-sebelum-dijalankan-penuh">Menguji ide sebelum dijalankan penuh</a></li><li><a class="toc__link" href="#membaca-hasil-uji-a-b-di-excel">Membaca hasil uji A/B di Excel</a></li><li><a class="toc__link" href="#menghitung-nilai-sebuah-pilihan">Menghitung nilai sebuah pilihan</a></li><li><a class="toc__link" href="#rekomendasi-satu-halaman">Rekomendasi satu halaman</a></li><li><a class="toc__link" href="#menghadapi-keberatan">Menghadapi keberatan</a></li><li><a class="toc__link" href="#memakai-ai-sebagai-rekan-kerja">Memakai AI sebagai rekan kerja</a></li><li><a class="toc__link" href="#setelah-jalur-excel">Setelah jalur Excel</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p>Kasusnya diambil dari modul Model data dan DAX: penjualan cabang Purwakarta turun 17,5 persen, sementara cabang lain tumbuh. Datanya di <a href="latihan/latihan-penjualan.xlsx">latihan-penjualan.xlsx</a>.</p>
+<h2 id="mulai-dari-keputusannya">Mulai dari keputusannya<a class="heading-anchor" href="#mulai-dari-keputusannya" aria-label="Tautan ke bagian Mulai dari keputusannya">#</a></h2>
+<p>Sebelum menyentuh data, isi empat baris ini bersama orang yang meminta:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Contoh untuk Purwakarta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keputusan apa yang harus diambil?</td>
+<td>mempertahankan, memperbaiki, atau menutup cabang</td>
+</tr>
+<tr>
+<td>Siapa yang memutuskan, kapan?</td>
+<td>direktur operasional, rapat 15 November</td>
+</tr>
+<tr>
+<td>Pilihan apa saja yang masuk akal?</td>
+<td>tiga pilihan di atas, tidak lebih</td>
+</tr>
+<tr>
+<td>Angka seperti apa yang akan mengubah pilihannya?</td>
+<td>kalau pelanggan masih datang, perbaiki. Kalau pergi, tutup</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baris terakhir yang paling berharga. Kalau tidak ada angka yang bisa mengubah keputusan, analisisnya tidak perlu dibuat.</p>
+<h2 id="pohon-pertanyaan">Pohon pertanyaan<a class="heading-anchor" href="#pohon-pertanyaan" aria-label="Tautan ke bagian Pohon pertanyaan">#</a></h2>
+<p>"Kenapa penjualan turun?" terlalu besar untuk dijawab. Pecah jadi bagian yang bisa dihitung, dan pastikan bagian-bagiannya lengkap tanpa tumpang tindih:</p>
+
+<p>Penjualan adalah jumlah nota dikali rata-rata nilai per nota. Tidak ada kemungkinan ketiga. Itu sebabnya pemecahan memakai perkalian atau penjumlahan lebih kuat daripada daftar dugaan seperti "mungkin pesaing, mungkin cuaca, mungkin pelayanannya".</p>
+<p>Isi cabang pertamanya dengan data Januari sampai Oktober:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026</th>
+<th style="text-align: right;">Perubahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jumlah nota</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">-5%</td>
+</tr>
+<tr>
+<td>Rata-rata per nota</td>
+<td style="text-align: right;">800.939</td>
+<td style="text-align: right;">696.415</td>
+<td style="text-align: right;">-13%</td>
+</tr>
+<tr>
+<td>Penjualan</td>
+<td style="text-align: right;">108.927.760</td>
+<td style="text-align: right;">89.837.535</td>
+<td style="text-align: right;">-17,5%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="berapa-sumbangan-tiap-penyebab">Berapa sumbangan tiap penyebab<a class="heading-anchor" href="#berapa-sumbangan-tiap-penyebab" aria-label="Tautan ke bagian Berapa sumbangan tiap penyebab">#</a></h2>
+<p>Turunnya Rp19,1 juta. Berapa karena notanya berkurang, dan berapa karena isinya mengecil?</p>
+<pre><code>Karena jumlah nota  = (129 - 136) x 800.939      = -Rp5,6 juta   (29%)
+Karena nilai nota   = (696.415 - 800.939) x 129  = -Rp13,5 juta  (71%)</code></pre>
+<p>Ini temuan yang mengubah arah pembicaraan. <strong>Pelanggan masih datang. Belanjanya yang mengecil.</strong> Jadi menambah iklan untuk mendatangkan orang baru kemungkinan salah sasaran. Pertanyaan berikutnya jauh lebih sempit: apa yang tidak lagi mereka beli?</p>
+<p>Turuni pohonnya satu tingkat lagi, kali ini per kategori:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th style="text-align: right;">Jan–Okt 2025</th>
+<th style="text-align: right;">Jan–Okt 2026</th>
+<th style="text-align: right;">Selisih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minuman</td>
+<td style="text-align: right;">33.784.350</td>
+<td style="text-align: right;">25.868.590</td>
+<td style="text-align: right;">-7.915.760</td>
+</tr>
+<tr>
+<td>Makanan</td>
+<td style="text-align: right;">22.247.980</td>
+<td style="text-align: right;">14.551.940</td>
+<td style="text-align: right;">-7.696.040</td>
+</tr>
+<tr>
+<td>Sembako</td>
+<td style="text-align: right;">40.448.340</td>
+<td style="text-align: right;">37.869.640</td>
+<td style="text-align: right;">-2.578.700</td>
+</tr>
+<tr>
+<td>Rumah tangga</td>
+<td style="text-align: right;">12.447.090</td>
+<td style="text-align: right;">11.547.365</td>
+<td style="text-align: right;">-899.725</td>
+</tr>
+</tbody>
+</table></div>
+<p>Minuman dan makanan menyumbang 82 persen penurunan. Sembako hampir bertahan. Pelanggan masih mengandalkan cabang ini untuk beras dan minyak, tapi membeli makanan ringan dan minuman di tempat lain. Sekarang kamu punya sesuatu yang bisa diperiksa langsung ke lapangan: rak, harga, dan stok dua kategori itu.</p>
+<h2 id="lima-kali-lalu-kenapa">Lima kali "lalu kenapa?"<a class="heading-anchor" href="#lima-kali-lalu-kenapa" aria-label="Tautan ke bagian Lima kali &quot;lalu kenapa?&quot;">#</a></h2>
+<p>Data menunjukkan di mana, jarang menunjukkan kenapa. Untuk itu kamu harus bertanya ke orang:</p>
+<ul>
+<li>Kepala cabang: apakah ada barang yang sering kosong?</li>
+<li>Kasir: apa yang ditanyakan pelanggan tapi tidak ada?</li>
+<li>Lima pelanggan lama: di mana mereka sekarang membeli minuman, dan kenapa?</li>
+</ul>
+<p>Tulis dugaanmu <strong>sebelum</strong> bertanya, supaya kamu sadar kalau jawabannya ternyata berbeda. Misalkan hasilnya: sebuah minimarket baru buka Agustus lalu dan menjual minuman lebih murah lewat aplikasi.</p>
+<h2 id="menguji-ide-sebelum-dijalankan-penuh">Menguji ide sebelum dijalankan penuh<a class="heading-anchor" href="#menguji-ide-sebelum-dijalankan-penuh" aria-label="Tautan ke bagian Menguji ide sebelum dijalankan penuh">#</a></h2>
+<p>Tim mengusulkan kirim promo minuman lewat WhatsApp. Ada dua versi pesan. Mana yang lebih manjur? Jangan diperdebatkan. Uji.</p>
+<p><em>Uji A/B</em> membagi pelanggan secara <strong>acak</strong> jadi dua kelompok. Kelompok A menerima pesan lama, kelompok B menerima pesan baru, dan sisanya sama persis. Karena acak, satu-satunya perbedaan yang sistematis adalah pesannya.</p>
+<p>Lima hal yang ditentukan sebelum mulai:</p>
+<ol>
+<li><strong>Ukuran utamanya satu</strong>: persentase yang berbelanja dalam tujuh hari.</li>
+<li><strong>Beda terkecil yang berarti</strong>: naik dari 6 persen ke 8 persen.</li>
+<li><strong>Jumlah orang</strong> per kelompok.</li>
+<li><strong>Lamanya</strong>: satu minggu penuh, supaya hari kerja dan akhir pekan terwakili.</li>
+<li><strong>Apa yang dilakukan</strong> untuk setiap kemungkinan hasil.</li>
+</ol>
+<p>Untuk nomor tiga ada rumus cepat, dengan <code>p</code> rata-rata kedua persentase dan <code>d</code> selisihnya:</p>
+<pre><code>Orang per kelompok = 16 x p x (1 - p) / d^2
+                   = 16 x 0,07 x 0,93 / 0,02^2  = 2.604</code></pre>
+<p>Sekitar 2.600 orang per kelompok. Banyak orang terkejut di sini, dan itulah gunanya menghitung di depan.</p>
+<h2 id="membaca-hasil-uji-a-b-di-excel">Membaca hasil uji A/B di Excel<a class="heading-anchor" href="#membaca-hasil-uji-a-b-di-excel" aria-label="Tautan ke bagian Membaca hasil uji A/B di Excel">#</a></h2>
+<p>Misalkan tim tidak sabar dan berhenti di 1.000 orang per kelompok. A menghasilkan 62 pembelian, B 84. Di Excel, dengan A di kolom B dan B di kolom C:</p>
+<pre><code>B4  Persen A          =62/1000                            6,2%
+C4  Persen B          =84/1000                            8,4%
+B5  Selisih           =C4-B4                              2,2 poin
+B6  Galat baku        =SQRT(B4*(1-B4)/1000+C4*(1-C4)/1000)
+B7  Batas bawah       =B5-1.96*B6                         -0,1 poin
+B8  Batas atas        =B5+1.96*B6                          4,5 poin</code></pre>
+<p>Selangnya dari -0,1 sampai 4,5 poin. Mungkin B jauh lebih baik, mungkin tidak ada bedanya sama sekali. Uji ini belum menjawab apa pun.</p>
+<p>Kalau diteruskan sampai 2.600 orang per kelompok dengan persentase yang sama (161 dan 218 pembelian), selangnya menyempit jadi 0,8 sampai 3,6 poin. Sekarang B terbukti lebih baik.</p>
+<p>Tiga kecurangan yang sering terjadi tanpa disadari:</p>
+<ul>
+<li><strong>Mengintip setiap hari dan berhenti saat menang.</strong> Kalau diintip cukup sering, hampir semua uji akan terlihat menang di suatu titik.</li>
+<li><strong>Mencari kelompok yang menang.</strong> "Untuk perempuan di atas 35 di hari Selasa, B unggul." Kalau dipecah jadi dua puluh, satu akan menang karena kebetulan.</li>
+<li><strong>Membagi tidak acak.</strong> Pelanggan aktif di A dan yang jarang datang di B. Yang diukur jadi pelanggannya, bukan pesannya.</li>
+</ul>
+<h2 id="menghitung-nilai-sebuah-pilihan">Menghitung nilai sebuah pilihan<a class="heading-anchor" href="#menghitung-nilai-sebuah-pilihan" aria-label="Tautan ke bagian Menghitung nilai sebuah pilihan">#</a></h2>
+<p>Beda yang nyata belum tentu layak dikejar. Terjemahkan ke rupiah:</p>
+<pre><code>Pelanggan yang dikirimi pesan            8.000
+Tambahan pembeli    8.000 x 2,2%         176 orang
+Laba per pembeli                         Rp25.000
+Tambahan laba                            Rp4,4 juta per kiriman
+Biaya kirim         8.000 x Rp350        Rp2,8 juta
+Bersih                                   Rp1,6 juta</code></pre>
+<p>Pakai juga batas bawahnya, 0,8 poin: tambahan 64 orang, laba Rp1,6 juta, dikurangi biaya Rp2,8 juta. Rugi Rp1,2 juta. Jadi keputusan yang bijak bukan "kirim ke semua orang", melainkan "kirim ke yang paling mungkin membeli dulu, lalu ukur lagi".</p>
+<h2 id="rekomendasi-satu-halaman">Rekomendasi satu halaman<a class="heading-anchor" href="#rekomendasi-satu-halaman" aria-label="Tautan ke bagian Rekomendasi satu halaman">#</a></h2>
+<p>Pengambil keputusan membaca paragraf pertama, melihat tabel, lalu mungkin membaca sisanya. Susun seperti itu:</p>
+<blockquote>
+<p><strong>Perbaiki cabang Purwakarta, jangan ditutup. Mulai dari rak minuman dan makanan.</strong></p>
+<p>Penjualan Januari sampai Oktober turun Rp19,1 juta (17,5 persen). Pelanggannya masih datang: jumlah nota hanya turun 5 persen. Yang berkurang isi belanjanya, dan 82 persen penurunannya ada di minuman dan makanan. Kepala cabang membenarkan bahwa minimarket baru di seberang menjual keduanya lebih murah.</p>
+<p><strong>Usulan</strong>
+1. Samakan harga sepuluh minuman terlaris selama November dan Desember. Biaya: Rp2,1 juta.
+2. Pastikan sepuluh barang itu tidak pernah kosong. Biaya: tidak ada.</p>
+<p><strong>Ukuran berhasil:</strong> rata-rata per nota kembali di atas Rp760.000 pada akhir Desember. Kalau tidak tercapai, kita bahas pilihan menutup di rapat Januari.</p>
+<p><strong>Yang belum kami tahu:</strong> laba per kategori di cabang ini, karena harga modalnya hanya tersimpan yang terbaru.</p>
+</blockquote>
+<p>Lima unsur itu selalu ada: keputusan di kalimat pertama, bukti yang dipilih, usulan beserta biayanya, ukuran berhasil beserta tanggalnya, dan yang belum diketahui.</p>
+<h2 id="menghadapi-keberatan">Menghadapi keberatan<a class="heading-anchor" href="#menghadapi-keberatan" aria-label="Tautan ke bagian Menghadapi keberatan">#</a></h2>
+<ul>
+<li><strong>"Datanya salah."</strong> Jangan membela diri. Tanyakan bagian mana, lalu telusuri bersama. Kalau memang salah, kamu baru saja diselamatkan.</li>
+<li><strong>"Perasaan saya tidak begitu."</strong> Pengalaman juga data. Tanyakan apa yang ia lihat, lalu cari cara mengujinya.</li>
+<li><strong>"Bagus. Nanti kita bahas lagi."</strong> Tawarkan langkah terkecil yang bisa diputuskan sekarang, misalnya mencoba dua minggu.</li>
+<li><strong>"Kenapa tidak dianalisis lebih dalam?"</strong> Tanyakan keputusan apa yang akan berubah kalau angkanya lebih teliti.</li>
+</ul>
+<h2 id="memakai-ai-sebagai-rekan-kerja">Memakai AI sebagai rekan kerja<a class="heading-anchor" href="#memakai-ai-sebagai-rekan-kerja" aria-label="Tautan ke bagian Memakai AI sebagai rekan kerja">#</a></h2>
+<p>AI sangat menolong analis, asal kamu tahu batasnya.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bagus untuk</th>
+<th>Jangan untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>menjelaskan error atau rumus</td>
+<td>menghitung angka yang masuk ke laporan</td>
+</tr>
+<tr>
+<td>menulis draf rumus, SQL, atau Python yang kamu uji sendiri</td>
+<td>menyimpulkan data yang tidak pernah ia lihat</td>
+</tr>
+<tr>
+<td>mencari penjelasan lain yang belum terpikir</td>
+<td>mengolah data pribadi karyawan atau pelanggan</td>
+</tr>
+<tr>
+<td>memendekkan tulisanmu</td>
+<td>menggantikan percakapan dengan orang di lapangan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pola permintaan yang hasilnya bisa dipakai: <strong>konteks, tugas, batasan.</strong></p>
+<pre><code>Konteks: aku analis di grosir dengan empat cabang. Penjualan satu cabang
+turun 17,5%. Jumlah nota turun 5%, nilai per nota turun 13%.
+Tugas: sebutkan lima penjelasan yang cocok dengan pola itu, dan data
+apa yang bisa membantah masing-masing.
+Batasan: jangan mengarang angka. Kalau butuh informasi tambahan, tanyakan.</code></pre>
+<p>Perhatikan permintaannya: data yang bisa <strong>membantah</strong>. Itu yang membuat jawabannya berguna, dan itu juga cara berpikir yang sebaiknya kamu pakai untuk dugaanmu sendiri.</p>
+<h2 id="setelah-jalur-excel">Setelah jalur Excel<a class="heading-anchor" href="#setelah-jalur-excel" aria-label="Tautan ke bagian Setelah jalur Excel">#</a></h2>
+<p>Batu Bacan-mu hampir jadi cincin. Tiga arah berikutnya:</p>
+<ul>
+<li><strong>SQL</strong> kalau datamu ada di database. Pohon pertanyaan yang sama, dijawab lebih cepat.</li>
+<li><strong>Python</strong> kalau pekerjaanmu berulang atau butuh statistik yang lebih dalam.</li>
+<li><strong>Power BI</strong> kalau laporanmu dibaca banyak orang setiap hari. Power Query dan DAX yang sudah kamu kuasai terpakai utuh di sana.</li>
+</ul>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-9.1"><p class="soal__no">9.1</p><div class="soal__isi"><p>Penjualan sebuah kafe sama dengan bulan lalu, tapi labanya turun. Buat pohon pertanyaan dua tingkat.</p><details><summary>Lihat jawaban</summary><p>Laba = penjualan dikurangi biaya. Penjualan tetap, jadi biayanya yang naik, atau susunan yang terjual berubah. Tingkat dua: (1) biaya bahan per porsi naik karena harga atau karena porsinya membesar, (2) biaya tetap naik: sewa, gaji, listrik, (3) pelanggan bergeser ke menu yang marginnya kecil, (4) diskon bertambah. Urutkan dari yang paling mudah diperiksa.</p></details></div></div>
+<div class="soal" id="soal-9.2"><p class="soal__no">9.2</p><div class="soal__isi"><p>Uji A/B dengan 5.000 orang per kelompok: A 400 pembelian, B 425. Hitung selisih dan selang 95 persennya. Apa keputusanmu?</p><details><summary>Lihat jawaban</summary><p>A 8,0 persen, B 8,5 persen, selisih 0,5 poin. Galat bakunya 0,55 poin, jadi selangnya -0,6 sampai 1,6 poin. Belum ada bukti B lebih baik. Kalau B tidak lebih mahal, boleh dipakai, tapi jangan melaporkannya sebagai kemenangan.</p></details></div></div>
+<div class="soal" id="soal-9.3"><p class="soal__no">9.3</p><div class="soal__isi"><p>Tulis ulang kalimat ini supaya bisa ditindaklanjuti: "Tingkat turnover Sales cukup tinggi dan perlu mendapat perhatian lebih lanjut."</p><details><summary>Lihat jawaban</summary><p>Contoh: "Sales kehilangan 12 dari rata-rata 30 orang tahun ini, sekitar 40 persen. Kami mengusulkan setiap supervisor Sales mengadakan percakapan 30 menit dengan tiap anggota timnya sebelum 15 Januari, dan HR melaporkan temuannya di rapat 20 Januari." Ada besarnya, ada tindakannya, ada orangnya, ada tanggalnya.</p></details></div></div>
+<p><strong>9.4 (praktik)</strong> Ambil satu keputusan yang sedang kamu atau keluargamu pertimbangkan, misalnya membeli motor atau membuka usaha kecil. Isi empat baris di awal modul, buat pohon pertanyaannya, lalu tulis rekomendasi satu halaman. Perlihatkan ke orang yang memutuskan.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-09" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Dari angka ke keputusan</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-09", "title": "Dari angka ke keputusan", "questions": [{"id": "da-09-01", "q": "Pertanyaan pertama sebelum memulai analisis?", "options": ["Grafik apa yang paling menarik", "Alat apa yang paling cocok dipakai", "Berapa banyak data yang tersedia", "Keputusan apa yang akan diambil dari hasilnya"], "answer": 3, "explain": "Kalau tidak ada keputusan yang bisa berubah, analisisnya hanya menghabiskan waktu."}, {"id": "da-09-02", "q": "Kenapa penjualan dipecah jadi jumlah nota dikali nilai per nota?", "options": ["Karena keduanya selalu naik bersama", "Bagiannya lengkap dan tidak tumpang tindih", "Karena Excel hanya bisa mengalikan dua angka", "Karena angkanya lebih kecil"], "answer": 1, "explain": "Tidak ada penyebab ketiga, jadi tidak ada yang terlewat."}, {"id": "da-09-03", "q": "Jumlah nota turun 5 persen, nilai per nota turun 13 persen. Tindakan mana yang paling masuk akal lebih dulu?", "options": ["Menambah jam buka", "Mencari tahu barang apa yang tidak lagi dibeli", "Menutup cabangnya", "Memasang iklan untuk pelanggan baru"], "answer": 1, "explain": "Orangnya masih datang. Masalahnya ada pada isi belanjanya."}, {"id": "da-09-04", "q": "Apa syarat utama uji A/B?", "options": ["Kelompok B lebih besar daripada A", "Dilakukan di hari yang berbeda", "Pembagian kelompoknya acak", "Pesertanya tahu mereka sedang diuji"], "answer": 2, "explain": "Tanpa pengacakan, perbedaan hasil bisa berasal dari orangnya, bukan perlakuannya."}, {"id": "da-09-05", "q": "Selang selisih A dan B adalah -0,1 sampai 4,5 poin. Kesimpulannya?", "options": ["B pasti lebih baik 2,2 poin", "A dan B pasti sama", "Belum cukup bukti, perlu lebih banyak peserta", "Ujinya gagal dan harus dibuang"], "answer": 2, "explain": "Selangnya masih memuat nol, tapi juga memuat beda yang besar."}, {"id": "da-09-06", "q": "Apa bahayanya berhenti begitu B terlihat menang?", "options": ["Excel belum selesai menghitung", "Pesertanya belum menerima hadiah", "Kelompok A jadi merasa dirugikan", "Hampir semua uji tampak menang di suatu titik karena kebetulan"], "answer": 3, "explain": "Tentukan jumlah peserta dan lamanya di awal, lalu patuhi."}, {"id": "da-09-07", "q": "Kalimat pembuka rekomendasi yang terbaik?", "options": ["Terdapat beberapa temuan yang menarik", "Perbaiki cabang Purwakarta, mulai dari rak minuman", "Analisis ini dilakukan dengan data 34 bulan", "Penjualan merupakan hal yang penting bagi perusahaan"], "answer": 1, "explain": "Taruh keputusannya di depan. Pembaca yang hanya membaca satu kalimat tetap mendapat intinya."}, {"id": "da-09-08", "q": "Tambahan laba dari promo dihitung dengan angka tengah dan batas bawah. Kenapa batas bawah perlu?", "options": ["Untuk tahu apa yang terjadi kalau hasilnya lebih buruk", "Karena angka tengah selalu salah", "Karena diwajibkan oleh Excel", "Supaya laporannya terlihat lebih panjang"], "answer": 0, "explain": "Kalau di batas bawah rugi besar, mulai kecil dulu dan ukur lagi."}, {"id": "da-09-09", "q": "Bagian \"yang belum kami tahu\" di rekomendasi gunanya apa?", "options": ["Meminta tambahan waktu", "Memindahkan tanggung jawab ke orang lain", "Memberi tahu risiko dan menambah kepercayaan pembaca", "Mengisi ruang kosong di halaman"], "answer": 2, "explain": "Lebih baik kamu yang menyebutkannya daripada pembaca yang menemukannya."}, {"id": "da-09-10", "q": "Permintaan mana ke AI yang paling berguna untuk analis?", "options": ["Tulis bahwa promo ini berhasil", "Sebutkan penjelasan lain dan data yang bisa membantahnya", "Hitung turnover perusahaan kami", "Buatkan kesimpulan dari data yang belum saya kirim"], "answer": 1, "explain": "Mencari yang bisa membantah dugaanmu jauh lebih berharga daripada mencari yang membenarkan."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-12-skenario-dan-peramalan.html"><span class="pager__hint">Sebelumnya, Senior</span><span class="pager__title">Skenario &amp; peramalan</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
   <script type="module" src="assets/ui.js"></script>
   <script type="module" src="assets/page.js"></script>
   <script type="module" src="assets/quiz.js"></script>

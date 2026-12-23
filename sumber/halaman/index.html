@@ -1,30 +1,23 @@
-<div class="beranda">
-  <section class="sambut" aria-labelledby="sambut-judul">
-    <div class="sambut__teks">
-      <h1 id="sambut-judul">Satu kantor fiktif, 300 karyawan, empat cara membacanya.</h1>
-      <p>Excel, SQL, Python, dan HR di sini memakai data yang sama, yaitu PT Kantor Maju Bersama. Angka yang kamu hitung di Excel akan muncul lagi di SQL dan Python.</p>
-      <div class="sambut__aksi">
-        <a class="btn btn--primary btn--lg" id="continue-link" href="00-mulai-di-sini.html" hidden>Lanjutkan <span id="continue-label"></span></a>
-        <a class="btn btn--primary btn--lg resume-panel__start" href="00-mulai-di-sini.html">Mulai dari panduan</a>
+<section class="panggung" data-panggung aria-labelledby="jdl-beranda">
+  <div class="wadah">
+    <div class="sambut">
+      <h1 id="jdl-beranda" class="sapu">Empat batu akik, empat kekuatan.</h1>
+      <div class="sambut__isi">
+        <p>Tiap modul yang kamu selesaikan mengasah batunya, dari bongkahan sampai jadi cincin. Materinya {{jam}} jam, dari Beginner sampai Senior, dan semuanya ada di sini.</p>
+        <div class="sambut__aksi"><a class="btn btn--primary btn--lg" id="continue-link" href="da-01-apa-itu-data-analyst.html"><span id="continue-label">Mulai asah dari Excel</span></a><a class="btn btn--ghost btn--lg" href="00-mulai-di-sini.html">Cara main</a></div>
       </div>
-      <p class="sambut__maju" id="home-progress" aria-live="polite">Belum ada progres di perangkat ini.</p>
     </div>
-    <div class="sambut__gbr" id="gbr-lanjut" data-jalur="mulai">{{gbr_mulai}}</div>
-  </section>
-  {{buku}}
-  <section class="bekal" aria-labelledby="bekal-judul">
-    <h2 id="bekal-judul">File latihan dan evaluasi</h2>
-    <div class="bekal__grid">
-      <dl class="bekal__file">
-        <div><dt><a href="latihan/latihan-people-analytics.xlsx" download>latihan-people-analytics.xlsx</a></dt><dd>Untuk jalur Data Analyst dan HR. Karyawan (300 baris), Rekrutmen (240), Survei (250), Data_Kotor (45).</dd></div>
-        <div><dt><a href="latihan/kantor.db" download>kantor.db</a></dt><dd>Database SQLite untuk jalur SQL. Tidak wajib diunduh karena lab di halaman sudah memakainya.</dd></div>
-        <div><dt><a href="latihan/python-people-analytics.ipynb" download>python-people-analytics.ipynb</a></dt><dd>Notebook untuk jalur Python. Buka di Google Colab atau Jupyter.</dd></div>
-      </dl>
-      <dl class="bekal__file">
-        <div><dt><a href="lembar-kerja.html">Lembar kerja Excel</a></dt><dd>12 file latihan dengan cek jawaban otomatis.</dd></div>
-        <div><dt><a href="ujian.html">Ujian akhir</a></dt><dd>30 soal acak dari {{jml_soal}} soal, pembahasan di akhir.</dd></div>
-        <div><dt><a href="progres.html">Progres</a></dt><dd>Skor per modul, dan kode untuk memindahkannya ke perangkat lain.</dd></div>
-      </dl>
-    </div>
-  </section>
+    <div class="nampan">{{slot}}</div>
+  </div>
+</section>
+<div class="wadah">
+  <div class="deret">{{kotak}}
+    <section class="tamat-ajak" aria-labelledby="jdl-empat"><div class="tamat-ajak__isi"><div><h2 id="jdl-empat">Kalau keempatnya jadi cincin</h2><p id="empat-ket">Belum ada batu yang jadi cincin. Luluskan level Senior di satu jalur untuk mendapat yang pertama.</p><button type="button" class="btn btn--ghost" id="lihat-tamat">Lihat pratinjau animasinya</button></div><ul class="empat">{{empat}}</ul></div></section>
+  </div>
+  <nav class="bekal" aria-label="Bekal belajar">
+    <a href="unduhan.html"><b>Unduhan</b><span>Tautan resmi Python, SQL, dan Excel, lengkap dengan mana yang cocok untuk laptopmu.</span></a>
+    <a href="lembar-kerja.html"><b>Lembar kerja Excel</b><span>12 file latihan yang memeriksa jawabanmu sendiri.</span></a>
+    <a href="ujian.html"><b>Ujian</b><span>Ujian naik level dan ujian akhir dari {{jml_soal}} soal.</span></a>
+    <a href="progres.html"><b>Progres</b><span>Semua yang sudah kamu kuasai, dan cara memindahkannya ke HP.</span></a>
+  </nav>
 </div>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skenario &amp; peramalan | Excel</title>
+  <meta name="description" content="Menghitung &quot;bagaimana kalau&quot; dengan Data Table, Goal Seek, dan Solver, lalu meramal dan mengukur kesalahannya.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-12-skenario-dan-peramalan" data-jalur="da" data-minutes="150">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Senior</span><span>Modul 2 dari 3</span></nav><h1>Skenario &amp; peramalan</h1><p class="bab__lead">Menjawab pertanyaan tentang masa depan tanpa pura-pura tahu. Kamu akan menguji untung rugi sebuah rencana, mencari pilihan terbaik di tengah keterbatasan, dan meramal penjualan sambil jujur soal seberapa sering ramalannya meleset.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menghitung skenario dengan Data Table dan Goal Seek</li><li>Mencari pilihan terbaik dengan Solver</li><li>Meramal dan mengukur kesalahan ramalan</li></ul></div><p class="bab__info">Sekitar 2 jam 30 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#menyusun-model-yang-bisa-diutak-atik">Menyusun model yang bisa diutak-atik</a></li><li><a class="toc__link" href="#goal-seek-mundur-dari-hasil-yang-diinginkan">Goal Seek: mundur dari hasil yang diinginkan</a></li><li><a class="toc__link" href="#data-table-dua-asumsi-sekaligus">Data Table: dua asumsi sekaligus</a></li><li><a class="toc__link" href="#tiga-skenario-bukan-satu-ramalan">Tiga skenario, bukan satu ramalan</a></li><li><a class="toc__link" href="#solver-pilihan-terbaik-di-tengah-keterbatasan">Solver: pilihan terbaik di tengah keterbatasan</a></li><li><a class="toc__link" href="#meramal-mulai-dari-cara-termalas">Meramal: mulai dari cara termalas</a></li><li><a class="toc__link" href="#mengukur-kesalahan">Mengukur kesalahan</a></li><li><a class="toc__link" href="#puncak-yang-berpindah">Puncak yang berpindah</a></li><li><a class="toc__link" href="#forecast-sheet">Forecast Sheet</a></li><li><a class="toc__link" href="#menyampaikan-ramalan">Menyampaikan ramalan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> <a href="latihan/latihan-penjualan.xlsx">latihan-penjualan.xlsx</a>, sheet Toko_Baru, Belanja_Stok, Bulanan, dan Kalender. Semua fitur di modul ini ada di Excel 2016 ke atas.</p>
+<h2 id="menyusun-model-yang-bisa-diutak-atik">Menyusun model yang bisa diutak-atik<a class="heading-anchor" href="#menyusun-model-yang-bisa-diutak-atik" aria-label="Tautan ke bagian Menyusun model yang bisa diutak-atik">#</a></h2>
+<p>Buka sheet <strong>Toko_Baru</strong>. Isinya hitungan untung rugi membuka cabang kelima. Perhatikan susunannya:</p>
+<ul>
+<li><strong>Asumsi</strong> di atas, berlatar kuning. Hanya sel ini yang boleh diubah.</li>
+<li><strong>Hasil</strong> di bawah, semuanya rumus yang merujuk ke asumsi.</li>
+</ul>
+<p>Tidak ada angka yang ditulis langsung di dalam rumus. Kalau sewa naik, kamu mengubah satu sel dan semuanya ikut. Model yang angkanya terkubur di dalam rumus tidak bisa diperiksa, apalagi dipercaya.</p>
+<p>Dengan asumsi awal, 180 pelanggan per hari dan belanja rata-rata Rp42.000, laba bersihnya hanya <strong>Rp586.000 per bulan</strong>. Modal Rp250 juta baru kembali setelah 427 bulan, atau 35 tahun. Jadi pertanyaannya bukan "untung atau tidak", melainkan "apa yang harus benar supaya ini layak?".</p>
+<h2 id="goal-seek-mundur-dari-hasil-yang-diinginkan">Goal Seek: mundur dari hasil yang diinginkan<a class="heading-anchor" href="#goal-seek-mundur-dari-hasil-yang-diinginkan" aria-label="Tautan ke bagian Goal Seek: mundur dari hasil yang diinginkan">#</a></h2>
+<p>Berapa pelanggan per hari supaya tidak rugi?</p>
+<ol>
+<li><strong>Data &gt; What-If Analysis &gt; Goal Seek</strong>.</li>
+<li>Set cell: <code>B15</code> (laba bersih). To value: <code>0</code>. By changing cell: <code>B2</code>.</li>
+<li>OK.</li>
+</ol>
+<p>Jawabannya 176,8, jadi <strong>177 pelanggan per hari</strong>. Asumsi awalmu 180, hanya tiga orang di atas titik impas. Hujan seminggu saja sudah membuat rugi.</p>
+<p>Sekarang tanyakan yang lebih berguna: berapa pelanggan supaya modal kembali dalam 24 bulan? Laba yang dibutuhkan Rp250 juta dibagi 24, sekitar Rp10,4 juta per bulan. Goal Seek dengan nilai itu memberi <strong>234 pelanggan per hari</strong>. Angka ini yang dibawa ke lapangan: berdirilah di lokasi calon toko, hitung orang yang lewat.</p>
+<h2 id="data-table-dua-asumsi-sekaligus">Data Table: dua asumsi sekaligus<a class="heading-anchor" href="#data-table-dua-asumsi-sekaligus" aria-label="Tautan ke bagian Data Table: dua asumsi sekaligus">#</a></h2>
+<p>Goal Seek memberi satu jawaban. Data Table memperlihatkan seluruh petanya.</p>
+<ol>
+<li>Di sel kosong, misalnya D2, ketik <code>=B15</code>.</li>
+<li>Ke kanan, E2 sampai J2, isi jumlah pelanggan: 140, 160, 180, 200, 220, 240.</li>
+<li>Ke bawah, D3 sampai D7, isi belanja rata-rata: 36000, 39000, 42000, 45000, 48000.</li>
+<li>Blok D2 sampai J7, lalu <strong>Data &gt; What-If Analysis &gt; Data Table</strong>.</li>
+<li>Row input cell: <code>B2</code>. Column input cell: <code>B3</code>.</li>
+</ol>
+<p>Laba bersih per bulan, dalam juta rupiah:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Belanja</th>
+<th style="text-align: right;">140</th>
+<th style="text-align: right;">160</th>
+<th style="text-align: right;">180</th>
+<th style="text-align: right;">200</th>
+<th style="text-align: right;">220</th>
+<th style="text-align: right;">240</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36.000</td>
+<td style="text-align: right;">-10,4</td>
+<td style="text-align: right;">-7,2</td>
+<td style="text-align: right;">-4,1</td>
+<td style="text-align: right;">-1,0</td>
+<td style="text-align: right;">2,2</td>
+<td style="text-align: right;">5,3</td>
+</tr>
+<tr>
+<td>39.000</td>
+<td style="text-align: right;">-8,5</td>
+<td style="text-align: right;">-5,2</td>
+<td style="text-align: right;">-1,8</td>
+<td style="text-align: right;">1,6</td>
+<td style="text-align: right;">5,0</td>
+<td style="text-align: right;">8,4</td>
+</tr>
+<tr>
+<td>42.000</td>
+<td style="text-align: right;">-6,7</td>
+<td style="text-align: right;">-3,1</td>
+<td style="text-align: right;">0,6</td>
+<td style="text-align: right;">4,2</td>
+<td style="text-align: right;">7,9</td>
+<td style="text-align: right;">11,5</td>
+</tr>
+<tr>
+<td>45.000</td>
+<td style="text-align: right;">-4,9</td>
+<td style="text-align: right;">-1,0</td>
+<td style="text-align: right;">2,9</td>
+<td style="text-align: right;">6,9</td>
+<td style="text-align: right;">10,8</td>
+<td style="text-align: right;">14,7</td>
+</tr>
+<tr>
+<td>48.000</td>
+<td style="text-align: right;">-3,1</td>
+<td style="text-align: right;">1,1</td>
+<td style="text-align: right;">5,3</td>
+<td style="text-align: right;">9,5</td>
+<td style="text-align: right;">13,6</td>
+<td style="text-align: right;">17,8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beri Conditional Formatting merah untuk angka negatif. Dalam sekali lihat, pembaca tahu daerah mana yang berbahaya, dan bahwa titik awal kita berdiri tepat di tepinya.</p>
+<h2 id="tiga-skenario-bukan-satu-ramalan">Tiga skenario, bukan satu ramalan<a class="heading-anchor" href="#tiga-skenario-bukan-satu-ramalan" aria-label="Tautan ke bagian Tiga skenario, bukan satu ramalan">#</a></h2>
+<p>Atasan sering meminta satu angka. Berikan tiga, beserta apa yang harus terjadi supaya masing-masing benar:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Pelanggan</th>
+<th style="text-align: right;">Belanja</th>
+<th style="text-align: right;">Laba per bulan</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pesimis</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">39.000</td>
+<td style="text-align: right;">-Rp6,9 juta</td>
+<td>sama dengan cabang yang sepi</td>
+</tr>
+<tr>
+<td>Dasar</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">42.000</td>
+<td style="text-align: right;">Rp0,6 juta</td>
+<td>sama dengan rata-rata survei lokasi</td>
+</tr>
+<tr>
+<td>Optimis</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">45.000</td>
+<td style="text-align: right;">Rp12,7 juta</td>
+<td>sama dengan cabang teramai</td>
+</tr>
+</tbody>
+</table></div>
+<p>Simpan ketiganya lewat <strong>What-If Analysis &gt; Scenario Manager</strong> supaya bisa berpindah dengan satu klik. Yang membuat skenario berguna adalah kolom terakhir. Skenario tanpa cerita hanyalah angka acak yang diberi nama.</p>
+<h2 id="solver-pilihan-terbaik-di-tengah-keterbatasan">Solver: pilihan terbaik di tengah keterbatasan<a class="heading-anchor" href="#solver-pilihan-terbaik-di-tengah-keterbatasan" aria-label="Tautan ke bagian Solver: pilihan terbaik di tengah keterbatasan">#</a></h2>
+<p>Sheet <strong>Belanja_Stok</strong> berisi soal yang dihadapi tiap pemilik toko. Ada lima produk dengan laba, modal, dan ukuran dus yang berbeda. Uangnya Rp100 juta, gudangnya 14 meter kubik. Tiap produk punya jumlah minimal dan maksimal. Berapa dus masing-masing supaya labanya paling besar?</p>
+<p>Aktifkan dulu: <strong>File &gt; Options &gt; Add-ins &gt; Excel Add-ins &gt; Go</strong>, centang Solver Add-in. Lalu <strong>Data &gt; Solver</strong>:</p>
+<ol>
+<li>Set Objective: <code>H7</code> (total laba), pilih <strong>Max</strong>.</li>
+<li>By Changing Variable Cells: <code>G2:G6</code>.</li>
+<li>Tambahkan batasan:
+   - <code>G2:G6 &gt;= E2:E6</code> dan <code>G2:G6 &lt;= F2:F6</code>
+   - <code>G2:G6</code> pilih <strong>int</strong> (bilangan bulat)
+   - <code>I7 &lt;= I8</code> (modal) dan <code>J7 &lt;= J8</code> (volume)</li>
+<li>Solving Method: <strong>Simplex LP</strong>.</li>
+<li>Klik Options, isi <strong>Integer Optimality</strong> dengan <code>0</code>. Bawaannya 1 persen, artinya Solver boleh berhenti sebelum ketemu yang terbaik.</li>
+<li>Solve.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Produk</th>
+<th style="text-align: right;">Beli (dus)</th>
+<th style="text-align: right;">Laba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kopi bubuk</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">8.064.000</td>
+</tr>
+<tr>
+<td>Beras</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">902.000</td>
+</tr>
+<tr>
+<td>Minyak goreng</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">2.019.600</td>
+</tr>
+<tr>
+<td>Mi instan</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">1.612.800</td>
+</tr>
+<tr>
+<td>Biskuit kaleng</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">5.040.000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>399</strong></td>
+<td style="text-align: right;"><strong>17.638.400</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Modalnya terpakai Rp99,8 juta dan volumenya tepat 14 meter kubik. Lihat mi instan: labanya per rupiah hampir dua kali minyak goreng, tapi jumlahnya ditahan karena dusnya besar. Kesimpulan seperti ini sulit ditebak dengan perasaan.</p>
+<p>Solver juga menjawab pertanyaan berikutnya. Ganti batas volumenya jadi 16, jalankan lagi, lalu lihat tambahan labanya. Kalau tambahannya lebih besar daripada biaya sewa gudang tambahan, sewalah.</p>
+<h2 id="meramal-mulai-dari-cara-termalas">Meramal: mulai dari cara termalas<a class="heading-anchor" href="#meramal-mulai-dari-cara-termalas" aria-label="Tautan ke bagian Meramal: mulai dari cara termalas">#</a></h2>
+<p>Sheet <strong>Bulanan</strong> berisi penjualan 34 bulan. Kita ingin tahu enam bulan ke depan. Tapi bagaimana tahu sebuah cara meramal itu bagus? Sembunyikan enam bulan terakhir, ramal dengan data sebelumnya, lalu bandingkan dengan kenyataan.</p>
+<p>Baris 2 sampai 29 (Januari 2024 sampai April 2026) dipakai belajar, baris 30 sampai 35 (Mei sampai Oktober 2026) dipakai menguji. Coba empat cara:</p>
+<pre><code>C30  Bulan terakhir diulang         =$B$29
+D30  Bulan yang sama tahun lalu     =B18
+E30  Tahun lalu dikali pertumbuhan  =B18*SUM($B$18:$B$29)/SUM($B$6:$B$17)
+F30  Garis lurus                    =FORECAST.LINEAR(A30,$B$2:$B$29,$A$2:$A$29)</code></pre>
+<p>Salin ke bawah sampai baris 35.</p>
+<h2 id="mengukur-kesalahan">Mengukur kesalahan<a class="heading-anchor" href="#mengukur-kesalahan" aria-label="Tautan ke bagian Mengukur kesalahan">#</a></h2>
+<p>Ukuran yang paling mudah dijelaskan adalah MAPE: rata-rata, berapa persen ramalannya meleset?</p>
+<pre><code>=SUMPRODUCT(ABS(C30:C35-$B30:$B35)/$B30:$B35)/6</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cara</th>
+<th style="text-align: right;">MAPE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bulan terakhir diulang</td>
+<td style="text-align: right;">14,1%</td>
+</tr>
+<tr>
+<td>Bulan yang sama tahun lalu</td>
+<td style="text-align: right;">25,8%</td>
+</tr>
+<tr>
+<td>Tahun lalu dikali pertumbuhan</td>
+<td style="text-align: right;">18,1%</td>
+</tr>
+<tr>
+<td>Garis lurus</td>
+<td style="text-align: right;">10,3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cara yang paling malas ternyata mengalahkan dua cara yang kelihatan lebih pintar. Itu sering terjadi, dan itulah alasan garis dasar selalu dihitung lebih dulu. Ramalan yang tidak bisa mengalahkan "ulang saja bulan kemarin" belum layak dipakai.</p>
+<p>Hal lain yang menenangkan: untuk <strong>total</strong> enam bulan, cara ketiga hanya meleset 0,5 persen (Rp443,9 juta, kenyataannya Rp446,0 juta). Kesalahan tiap bulan saling menutupi. Jadi pilih ukurannya sesuai keputusan. Untuk anggaran setengah tahun, yang penting totalnya. Untuk stok bulanan, yang penting tiap bulannya.</p>
+<h2 id="puncak-yang-berpindah">Puncak yang berpindah<a class="heading-anchor" href="#puncak-yang-berpindah" aria-label="Tautan ke bagian Puncak yang berpindah">#</a></h2>
+
+<p>Kenapa "bulan yang sama tahun lalu" gagal begitu parah? Karena puncak penjualan di Indonesia mengikuti Ramadan, dan Ramadan maju sekitar sebelas hari tiap tahun. Di 2024 puncaknya Maret dan April. Di 2025 Maret. Di 2026 Februari dan Maret. Rumus musiman yang dibuat untuk Natal di luar negeri tidak tahu soal ini.</p>
+<p>Solusinya memberi tahu rumusnya. Tambahkan dua kolom di sheet Bulanan: nomor bulan (1, 2, 3, ...) di C, dan jumlah hari Ramadan di bulan itu di D:</p>
+<pre><code>D2  =COUNTIFS(Kalender[Tahun],YEAR(A2),Kalender[Bulan_Ke],MONTH(A2),Kalender[Ramadan],&quot;Ya&quot;)</code></pre>
+<p><code>LINEST</code> menghitung garis dengan dua penyebab sekaligus:</p>
+<pre><code>Pengaruh 1 hari Ramadan   =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,1)
+Kenaikan tiap bulan       =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,2)
+Titik awal                =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,3)</code></pre>
+<p>Urutannya terbalik dari urutan kolommu, jadi yang pertama adalah kolom terakhir. Hasilnya: setiap satu hari Ramadan di sebuah bulan menambah penjualan sekitar <strong>Rp1,34 juta</strong>, dan di luar itu penjualan naik sekitar Rp1 juta tiap bulan. MAPE-nya turun jadi <strong>9,2 persen</strong>, yang terbaik dari semuanya.</p>
+<p>Sekarang ramalannya. Ramadan 2027 diperkirakan mulai sekitar 8 Februari, jadi 21 harinya jatuh di Februari dan 9 di Maret. Dihitung ulang dengan semua data:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bulan</th>
+<th style="text-align: right;">Ramalan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>November 2026</td>
+<td style="text-align: right;">Rp78,2 juta</td>
+</tr>
+<tr>
+<td>Desember 2026</td>
+<td style="text-align: right;">Rp79,2 juta</td>
+</tr>
+<tr>
+<td>Januari 2027</td>
+<td style="text-align: right;">Rp80,2 juta</td>
+</tr>
+<tr>
+<td>Februari 2027</td>
+<td style="text-align: right;"><strong>Rp109,5 juta</strong></td>
+</tr>
+<tr>
+<td>Maret 2027</td>
+<td style="text-align: right;">Rp94,3 juta</td>
+</tr>
+<tr>
+<td>April 2027</td>
+<td style="text-align: right;">Rp83,2 juta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Artinya barang untuk Ramadan harus sudah dipesan di awal Januari, sebelas hari lebih awal daripada tahun ini. Satu kalimat itu lebih berharga daripada seluruh tabelnya.</p>
+<h2 id="forecast-sheet">Forecast Sheet<a class="heading-anchor" href="#forecast-sheet" aria-label="Tautan ke bagian Forecast Sheet">#</a></h2>
+<p>Excel 2016 ke atas punya jalan pintas: blok kolom Bulan dan Penjualan, lalu <strong>Data &gt; Forecast Sheet</strong>. Ia memakai metode pemulusan eksponensial, menemukan pola musim sendiri, dan menggambar rentang ketidakpastiannya. Rumus di baliknya <code>FORECAST.ETS</code>.</p>
+<p>Cocok untuk data dengan musim yang tetap, misalnya penjualan es krim atau pendaftaran mahasiswa. Untuk data kita, jangan kaget kalau hasilnya tidak lebih baik daripada garis lurus, dan kamu sudah tahu sebabnya. Selalu uji dengan cara yang sama: sembunyikan enam bulan terakhir, lalu hitung MAPE-nya.</p>
+<h2 id="menyampaikan-ramalan">Menyampaikan ramalan<a class="heading-anchor" href="#menyampaikan-ramalan" aria-label="Tautan ke bagian Menyampaikan ramalan">#</a></h2>
+<p>Jangan pernah menulis satu angka. Tulis rentang dan dasarnya:</p>
+<blockquote>
+<p>Penjualan Februari 2027 diperkirakan Rp109 juta. Berdasarkan ketepatan enam bulan terakhir, wajar kalau hasilnya antara Rp99 juta dan Rp120 juta. Perkiraan ini menganggap tidak ada cabang baru dan awal Ramadan sekitar 8 Februari.</p>
+</blockquote>
+<p>Rentangnya diambil dari MAPE, sekitar 9 persen ke atas dan ke bawah. Kasar, tapi jujur dan mudah dijelaskan. Lalu catat ramalanmu, dan bandingkan dengan kenyataan setiap bulan. Dalam setahun kamu akan tahu seberapa bisa dipercaya ramalanmu sendiri.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Table berisi angka yang sama semua</td>
+<td>perhitungan otomatis untuk Data Table dimatikan</td>
+<td>Formulas &gt; Calculation Options &gt; Automatic</td>
+</tr>
+<tr>
+<td>Goal Seek tidak menemukan jawaban</td>
+<td>nilai awalnya terlalu jauh</td>
+<td>isi tebakan yang lebih masuk akal</td>
+</tr>
+<tr>
+<td>Solver bilang tidak ada solusi</td>
+<td>batasannya saling bertentangan</td>
+<td>longgarkan satu per satu untuk menemukan penyebabnya</td>
+</tr>
+<tr>
+<td>Ramalan sangat tepat di data lama, meleset di data baru</td>
+<td>diuji dengan data yang dipakai belajar</td>
+<td>sembunyikan beberapa bulan terakhir</td>
+</tr>
+<tr>
+<td>Ramalan musiman meleset di sekitar Lebaran</td>
+<td>bulannya sama, posisi Ramadannya tidak</td>
+<td>masukkan jumlah hari Ramadan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-12.1"><p class="soal__no">12.1</p><div class="soal__isi"><p>Di sheet Toko_Baru, pemilik gedung menawarkan sewa Rp9 juta. Berapa pelanggan per hari supaya impas sekarang?</p><details><summary>Lihat jawaban</summary><p>161 pelanggan. Biaya tetapnya jadi Rp29.300.000, dibagi laba kotor per pelanggan harian (42.000 x 30 x 14,5% = Rp182.700), hasilnya 160,4.</p></details></div></div>
+<div class="soal" id="soal-12.2"><p class="soal__no">12.2</p><div class="soal__isi"><p>Kembalikan sewanya. Margin kotor naik jadi 17 persen karena kamu dapat harga grosir yang lebih murah. Berapa laba bersih per bulan dan berapa lama balik modal?</p><details><summary>Lihat jawaban</summary><p>Laba bersih Rp6.256.000 per bulan, balik modal sekitar 40 bulan. Kenaikan margin 2,5 poin jauh lebih berpengaruh daripada potongan sewa Rp3 juta.</p></details></div></div>
+<div class="soal" id="soal-12.3"><p class="soal__no">12.3</p><div class="soal__isi"><p>Jalankan Solver dengan batas uang Rp90 juta dan volume 14 meter kubik. Produk mana yang jumlahnya paling banyak berubah dibanding jawaban di atas, dan berapa laba totalnya?</p><details><summary>Lihat jawaban</summary><p>Minyak goreng turun dari 102 ke 30 dus, dan mi instan naik dari 56 ke 91. Laba totalnya Rp17.198.800, hanya Rp439.600 lebih rendah walaupun uangnya berkurang Rp10 juta. Tambahan Rp10 juta itu ternyata hampir tidak menghasilkan apa-apa.</p></details></div></div>
+<div class="soal" id="soal-12.4"><p class="soal__no">12.4</p><div class="soal__isi"><p>Kenapa MAPE dari 28 bulan yang dipakai belajar tidak boleh dilaporkan sebagai ketepatan ramalan?</p><details><summary>Lihat jawaban</summary><p>Karena rumusnya sudah melihat jawabannya. Ketepatan yang jujur hanya bisa diukur pada bulan yang disembunyikan saat rumusnya dibuat.</p></details></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-12" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Skenario &amp; peramalan</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-12", "title": "Skenario & peramalan", "questions": [{"id": "da-12-01", "q": "Kamu tahu hasil yang diinginkan dan ingin tahu nilai satu asumsinya. Alat yang tepat?", "options": ["PivotTable", "Data Table", "Goal Seek", "Forecast Sheet"], "answer": 2, "explain": "Goal Seek berjalan mundur dari hasil ke satu sel asumsi."}, {"id": "da-12-02", "q": "Apa kelebihan Data Table dua arah dibanding Goal Seek?", "options": ["Menampilkan hasil untuk banyak kombinasi sekaligus", "Selalu menemukan nilai terbaik", "Bisa mengubah tiga asumsi sekaligus", "Tidak membutuhkan rumus"], "answer": 0, "explain": "Kamu melihat seluruh peta, termasuk seberapa dekat dengan daerah rugi."}, {"id": "da-12-03", "q": "Solver dipakai saat ada apa?", "options": ["Tabel yang perlu digabung", "Data yang belum dibersihkan", "Grafik yang perlu diberi judul", "Pilihan yang banyak dan sumber daya yang terbatas"], "answer": 3, "explain": "Solver mencari kombinasi terbaik yang tidak melanggar satu pun batasan."}, {"id": "da-12-04", "q": "Cara paling jujur menguji ramalan?", "options": ["Memakai cara yang paling rumit", "Menyembunyikan beberapa bulan terakhir, lalu membandingkannya", "Meminta pendapat atasan", "Menghitung kecocokan dengan data yang dipakai belajar"], "answer": 1, "explain": "Bulan yang disembunyikan mewakili masa depan yang sebenarnya belum terlihat."}, {"id": "da-12-05", "q": "MAPE sebesar 10 persen berarti apa?", "options": ["Rata-rata ramalannya meleset 10 persen dari kenyataan", "Penjualan akan naik 10 persen", "Peluang ramalannya benar 10 persen", "Ada 10 persen data yang hilang"], "answer": 0, "explain": "MAPE menjumlahkan kesalahan tanpa melihat arahnya, lalu merata-ratakannya."}, {"id": "da-12-06", "q": "Ramalan \"sama dengan bulan yang sama tahun lalu\" gagal di data grosir ini. Penyebab utamanya?", "options": ["Datanya kurang dari sepuluh tahun", "Penjualannya terlalu kecil", "Excel tidak mengenal bulan Februari", "Ramadan jatuh di bulan yang berbeda tiap tahun"], "answer": 3, "explain": "Ramadan maju sekitar sebelas hari tiap tahun, jadi puncaknya berpindah bulan."}, {"id": "da-12-07", "q": "Kenapa cara \"ulangi bulan terakhir\" tetap dihitung walaupun sederhana?", "options": ["Karena tidak membutuhkan data", "Jadi patokan: cara lain harus bisa mengalahkannya", "Karena diwajibkan oleh Excel", "Karena selalu paling tepat"], "answer": 1, "explain": "Kalau cara yang rumit kalah dari yang termalas, kerumitannya tidak ada gunanya."}, {"id": "da-12-08", "q": "Atasan meminta satu angka untuk penjualan bulan depan. Jawaban terbaik?", "options": ["Satu angka tanpa keterangan supaya terlihat yakin", "Satu angka beserta rentangnya dan asumsi yang dipakai", "Menolak karena masa depan tidak bisa diketahui", "Sepuluh angka dari sepuluh metode"], "answer": 1, "explain": "Rentang memberi tahu seberapa besar persiapan yang perlu dibuat."}, {"id": "da-12-09", "q": "Di model untung rugi, angka sewa ditulis langsung di dalam rumus laba. Apa akibatnya?", "options": ["Asumsi itu sulit ditemukan dan diuji", "Goal Seek jadi lebih tepat", "Hasilnya otomatis dibulatkan", "Rumusnya berjalan lebih cepat"], "answer": 0, "explain": "Taruh semua asumsi di sel tersendiri supaya bisa diubah dan diperiksa."}, {"id": "da-12-10", "q": "Kesalahan per bulan 18 persen, tapi total enam bulan hanya meleset 0,5 persen. Untuk apa ramalan ini cukup baik?", "options": ["Menentukan jadwal kerja harian", "Menyusun anggaran setengah tahun", "Memilih produk yang dipromosikan besok", "Menentukan stok tiap minggu"], "answer": 1, "explain": "Kesalahan bulanan saling menutupi. Pakai untuk keputusan yang bergantung pada totalnya."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-11-model-data-dan-dax.html"><span class="pager__hint">Sebelumnya, Senior</span><span class="pager__title">Model data &amp; DAX</span></a><a class="pager__link pager__link--next" href="da-09-langkah-berikutnya.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Dari angka ke keputusan</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

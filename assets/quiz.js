@@ -1,5 +1,5 @@
 import { store } from './store.js'
-import { QUIZZES } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG } from './catalog.js'
 import { prepareQuestion, sampleExam, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
 function node(tag, cls, text = '') {
@@ -36,28 +36,53 @@ function reveal(section, el) {
   }
 }
 
+// Bank soal ujian dimuat terpisah supaya halamannya ringan.
+let bankSoal
+const muatBank = () => bankSoal ??= fetch('assets/bank.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
+
 let active
 function init(section) {
   const mount = section.querySelector('.quiz__mount')
-  const { id, questions } = JSON.parse(section.querySelector('.quiz__data').textContent)
-  const exam = section.dataset.mode === 'exam'
+  const mode = section.dataset.mode
+  const data = section.querySelector('.quiz__data')
+  let { id, questions } = data ? JSON.parse(data.textContent) : { id: section.dataset.quizId }
+  // 'practice' = kuis modul, 'level' = ujian naik level, 'exam' = ujian akhir
+  const level = mode === 'level'
+  const exam = mode === 'exam' || level
   const intro = node('div', 'quiz__intro')
   const best = node('p', 'quiz__best')
   function update(state) {
-    const score = exam ? state.exam : state.quiz[id]
-    best.textContent = score == null ? 'Belum pernah dikerjakan.' : 'Skor terbaikmu: ' + score + (exam ? '%' : '/10')
+    const score = level ? state.level[id] : exam ? state.exam : state.quiz[id]
+    best.textContent = score == null ? 'Belum pernah dikerjakan.' : 'Nilai terbaikmu ' + (mode === 'exam' ? score + '%' : score + ' dari 10')
   }
   update(store.getState())
   const unsubscribe = store.subscribe(update)
-  intro.append(node('p', '', exam ? 'Pilih satu jawaban. Pembahasan muncul setelah ujian selesai.' :
-    'Pilih satu jawaban untuk melihat pembahasan tiap soal.'), best)
-  mount.replaceChildren(intro, button('start', exam ? 'Mulai ujian' : 'Mulai kuis', () => {
+  intro.append(node('p', '', mode === 'exam' ? 'Tiga puluh soal acak dari semua batu, paling banyak dua dari tiap modul. Pembahasannya muncul di akhir.'
+    : level ? 'Sepuluh soal acak dari tiga modul di level ini. Pembahasannya muncul di akhir. Benar minimal ' + AMBANG.ujian + ' untuk lulus.'
+      : 'Sepuluh soal. Pilih satu jawaban untuk melihat pembahasannya. Benar minimal ' + AMBANG.kuis + ' supaya modul ini dihitung kamu kuasai.'), best)
+  const mulai = button('start', exam ? 'Mulai ujian' : 'Mulai kuis', async () => {
+    if (!questions) {
+      mulai.disabled = true
+      mulai.textContent = 'Menyiapkan soal'
+      try {
+        const bank = await muatBank()
+        const [jalur, l] = id.split('-l')
+        const pakai = QUIZZES.filter(q => !level || modulLevel(jalur, Number(l)).includes(q.id))
+        questions = pakai.flatMap(q => (bank[q.id] ?? []).map(x => ({ ...x, quiz: q.id })))
+      } catch {
+        mulai.disabled = false
+        mulai.textContent = 'Coba lagi'
+        best.textContent = 'Soalnya gagal dimuat. Cek koneksi, lalu coba lagi.'
+        return
+      }
+    }
     unsubscribe()
     start()
-  }))
+  })
+  mount.replaceChildren(intro, mulai)
 
   function start(wrong) {
-    const bank = exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? questions
+    const bank = level ? sampleExam(questions, 10, 4) : exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? questions
     const round = bank.map(q => prepareQuestion(q))
     const answers = []
     const note = node('p', 'quiz__note', 'Latihan ulang: skor tidak disimpan.')
@@ -128,12 +153,12 @@ function init(section) {
       active = null
       const { correct, total } = scorePractice(answers)
       const pct = percent(correct, total)
-      const record = wrong ? null : exam ? store.setExamBest(pct) : store.setQuizBest(id, correct)
+      const record = wrong ? null : level ? store.setLevelBest(id, correct) : exam ? store.setExamBest(pct) : store.setQuizBest(id, correct)
       const box = node('div', 'quiz__result')
-      const score = node('p', 'quiz__score', exam ? pct + '%' : correct + '/' + total)
+      const score = node('p', 'quiz__score', mode === 'exam' ? pct + '%' : correct + '/' + total)
       box.append(score)
-      if (exam) box.append(node('p', 'quiz__score-detail', correct + ' dari ' + total + ' soal benar'))
-      box.append(node('p', 'quiz__message', messageFor(correct, total, exam ? 'exam' : 'practice')))
+      if (mode === 'exam') box.append(node('p', 'quiz__score-detail', correct + ' dari ' + total + ' soal benar'))
+      box.append(node('p', 'quiz__message', messageFor(correct, total, mode)))
       if (record?.isNewBest) box.append(node('p', 'quiz__new-best', 'Rekor baru!'))
       if (wrong) box.append(note)
       const review = node('ol', 'quiz__review')
@@ -141,7 +166,7 @@ function init(section) {
         const item = node('li', 'quiz__review-item ' + (correct ? 'is-correct' : 'is-wrong'))
         const module = QUIZZES.find(m => m.id === q.quiz)
         const label = ['Soal ' + (review.childElementCount + 1)]
-        if (exam && module) label.push(module.code)
+        if (exam && module) label.push(module.title)
         label.push(correct ? 'Benar' : 'Belum tepat')
         item.append(node('p', 'quiz__review-head', label.join(', ')),
           inline('p', 'quiz__review-q', q.q),
@@ -167,13 +192,30 @@ function init(section) {
   }
 }
 
+const modulLevel = (jalur, level) => PAGES.filter(p => p.jalur === jalur && p.level === level).map(p => QUIZZES.find(q => q.slug === p.slug).id)
+
+// ujian.html?level=sq-l2 membuka ujian naik level, tanpa parameter membuka ujian akhir.
+const pilihan = /^(da|sq|py|hr)-l([1-4])$/.exec(new URLSearchParams(location.search).get('level') ?? '')
+if (document.body.dataset.page === 'ujian' && pilihan) {
+  const [id, jalur, l] = pilihan
+  const nama = JALUR[jalur].nama + ' ' + LEVEL[l - 1]
+  const section = document.querySelector('section.quiz')
+  section.dataset.quizId = id
+  section.dataset.mode = 'level'
+  document.body.dataset.jalur = jalur
+  document.title = 'Ujian ' + nama + ' | Belajar Data & HR'
+  document.getElementById('uj-judul').textContent = 'Ujian ' + nama
+  document.getElementById('uj-ket').textContent = l < 4 ? 'Lulus ujian ini dan kuasai tiga modulnya, lalu batunya naik ke ' + LEVEL[l] + '.' : 'Ini ujian terakhir untuk ' + JALUR[jalur].nama + '. Setelah lulus, batunya jadi cincin.'
+  section.querySelector('.quiz__title').textContent = 'Sepuluh soal'
+  document.getElementById('uj-pilih').remove()
+}
 document.querySelectorAll('section.quiz').forEach(init)
 document.addEventListener('keydown', event => {
   const section = active
   const { body } = document
   if (!section || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
       event.shiftKey || event.repeat || body.classList.contains('is-drawer-open') ||
-      body.classList.contains('is-menu-open') ||
+      document.querySelector('dialog[open]') ||
       (event.target !== body && !section.contains(event.target)) ||
       event.target.closest('input, textarea, select, [contenteditable]')) return
   if (event.key === 'Enter' && event.target.closest('a, button, summary, input, textarea, select')) return

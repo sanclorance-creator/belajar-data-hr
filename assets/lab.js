@@ -23,7 +23,7 @@ function siapkan() {
   return mesin
 }
 
-const KATA = /(--[^\n]*)|('(?:[^']|'')*'?)|\b(\d+(?:\.\d+)?)\b|\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|GROUP|BY|HAVING|LIMIT|DISTINCT|AS|ASC|DESC|JOIN|LEFT|INNER|ON|USING|CASE|WHEN|THEN|ELSE|END|WITH|OVER|PARTITION|UNION|ALL|EXISTS|OFFSET)\b|\b(COUNT|SUM|AVG|MIN|MAX|ROUND|RANK|ROW_NUMBER|DENSE_RANK|LAG|LEAD|STRFTIME|JULIANDAY|COALESCE|UPPER|LOWER|LENGTH|CAST)\b(?=\s*\()/gi
+const KATA = /(--[^\n]*)|('(?:[^']|'')*'?)|\b(\d+(?:\.\d+)?)\b|\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|GROUP|BY|HAVING|LIMIT|DISTINCT|AS|ASC|DESC|JOIN|LEFT|INNER|ON|USING|CASE|WHEN|THEN|ELSE|END|WITH|OVER|PARTITION|UNION|INTERSECT|EXCEPT|ALL|EXISTS|OFFSET|RECURSIVE|ROWS|RANGE|PRECEDING|FOLLOWING|CURRENT|ROW|UNBOUNDED|CREATE|TABLE|VIEW|INDEX|DROP|INSERT|INTO|VALUES|UPDATE|SET|DELETE|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|TEXT|INTEGER|REAL|CROSS|EXPLAIN|QUERY|PLAN|BEGIN|COMMIT|ROLLBACK|TRANSACTION|ALTER|ADD|COLUMN)\b|\b(COUNT|SUM|AVG|MIN|MAX|ROUND|RANK|ROW_NUMBER|DENSE_RANK|LAG|LEAD|STRFTIME|JULIANDAY|COALESCE|NULLIF|IFNULL|UPPER|LOWER|LENGTH|CAST|TRIM|REPLACE|SUBSTR|INSTR|DATE|NTILE|FIRST_VALUE|LAST_VALUE|PERCENT_RANK|GROUP_CONCAT|ABS|PRINTF)\b(?=\s*\()/gi
 function warnai(kode, target) {
   const kelas = ['k-c1', 'k-s1', 'k-mi', 'k-k', 'k-nb']
   let pos = 0
@@ -42,12 +42,16 @@ function warnai(kode, target) {
 function petunjuk(pesan) {
   let m
   if ((m = /no such column: (.+)/.exec(pesan))) return `Kolom "${m[1]}" tidak ditemukan. Cek ejaannya, dan ingat: teks harus diapit kutip satu, misalnya 'Aktif'.`
-  if ((m = /no such table: (.+)/.exec(pesan))) return `Tabel "${m[1]}" tidak ada. Pilihannya: karyawan, departemen, rekrutmen, survei.`
+  if ((m = /no such table: (.+)/.exec(pesan))) return `Tabel "${m[1]}" tidak ada. Pilihannya: karyawan, departemen, rekrutmen, survei, data_kotor.`
   if ((m = /near "(.+?)": syntax error/.exec(pesan))) return `Ada yang salah tulis di sekitar "${m[1]}". Biasanya koma yang kurang atau berlebih, kata kunci salah eja, atau urutan klausa tertukar.`
   if (/incomplete input/.test(pesan)) return 'Query-nya belum selesai. Cek kurung atau kutip yang belum ditutup.'
   if ((m = /ambiguous column name: (.+)/.exec(pesan))) return `Kolom "${m[1]}" ada di dua tabel. Tulis nama tabelnya juga, misalnya k.${m[1]}.`
   if (/misuse of aggregate/.test(pesan)) return 'Fungsi seperti COUNT atau AVG tidak boleh dipakai di WHERE. Untuk menyaring hasil ringkasan, pakai HAVING.'
   if ((m = /no such function: (.+)/.exec(pesan))) return `Fungsi ${m[1]} tidak dikenal oleh SQLite.`
+  if ((m = /UNIQUE constraint failed: (.+)/.exec(pesan))) return `Ditolak: nilai di ${m[1]} sudah dipakai baris lain. Kunci harus unik.`
+  if ((m = /CHECK constraint failed: ?(.*)/.exec(pesan))) return `Ditolak oleh aturan CHECK (${m[1]}).`
+  if ((m = /NOT NULL constraint failed: (.+)/.exec(pesan))) return `Ditolak: kolom ${m[1]} wajib diisi.`
+  if (/FOREIGN KEY constraint failed/.test(pesan)) return 'Ditolak oleh foreign key: baris yang dirujuk tidak ada, atau masih dirujuk tabel lain.'
   if (/unrecognized token/.test(pesan)) return 'Ada karakter yang tidak dikenali. Cek tanda kutip yang belum ditutup.'
   return pesan
 }
@@ -56,13 +60,18 @@ async function jalankan(sql) {
   const { SQL, data } = await siapkan()
   const db = new SQL.Database(data)
   try {
-    const hasil = db.exec(sql)
-    if (hasil.length) { const { columns, values } = hasil.at(-1); return { kolom: columns, baris: values } }
-    // Query benar tetapi hasilnya nol baris: ambil nama kolomnya saja.
-    const st = db.prepare(sql)
-    const kolom = st.getColumnNames()
-    st.free()
-    return { kolom, baris: [] }
+    db.run('PRAGMA foreign_keys = ON')
+    // Jalankan satu per satu supaya hasil SELECT terakhir tetap terbaca walaupun barisnya nol.
+    let hasil = { kolom: [], baris: [] }
+    const mulai = performance.now()
+    for (const st of db.iterateStatements(sql)) {
+      const kolom = st.getColumnNames()
+      const baris = []
+      while (st.step()) baris.push(st.get())
+      if (kolom.length) hasil = { kolom, baris }
+    }
+    hasil.waktu = performance.now() - mulai
+    return hasil
   } finally { db.close() }
 }
 
@@ -73,8 +82,11 @@ function buat(tag, kelas, teks) {
   return el
 }
 
-function gambar({ kolom, baris }) {
-  if (!kolom.length) return [buat('p', 'lab__jumlah', 'Perintah berjalan, tapi tidak menghasilkan tabel. Lab ini untuk SELECT.')]
+// Hasil EXPLAIN QUERY PLAN: cukup kolom terakhir, sisanya nomor internal yang beda tiap versi SQLite.
+const ringkas = h => h.kolom.join() === 'id,parent,notused,detail' ? { ...h, kolom: ['rencana kerja'], baris: h.baris.map(b => [b[3]]) } : h
+
+function gambar({ kolom, baris, waktu }) {
+  if (!kolom.length) return [buat('p', 'lab__jumlah', 'Perintah berjalan, tapi tidak menampilkan tabel. Tambahkan SELECT di akhir untuk melihat isinya.')]
   const bungkus = buat('div', 'lab__tabel')
   const t = buat('table')
   const kepala = t.createTHead().insertRow()
@@ -93,7 +105,7 @@ function gambar({ kolom, baris }) {
     }
   }
   bungkus.append(t)
-  return [bungkus, buat('p', 'lab__jumlah', baris.length + ' baris' + (baris.length > MAKS ? ', ditampilkan ' + MAKS + ' teratas' : ''))]
+  return [bungkus, buat('p', 'lab__jumlah', baris.length + ' baris' + (baris.length > MAKS ? ', ditampilkan ' + MAKS + ' teratas' : '') + ', ' + (waktu < 1 ? 'kurang dari 1' : Math.round(waktu)) + ' milidetik')]
 }
 
 const sama = v => typeof v === 'number' ? String(Math.round(v * 100) / 100) : String(v)
@@ -153,10 +165,10 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
     tombol.disabled = true
     if (!mesin) info.textContent = 'Menyiapkan database...'
     try {
-      const h = await jalankan(kotak.value)
+      const h = ringkas(await jalankan(kotak.value))
       const isi = gambar(h)
       if (kunci) {
-        const p = periksa(h, kunci)
+        const p = periksa(h, ringkas(kunci))
         isi.unshift(buat('p', 'lab__pesan ' + (p ? 'is-belum' : 'is-benar'), p || 'Benar. Hasilnya sama dengan kunci.'))
       }
       hasil.replaceChildren(...isi)

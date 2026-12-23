@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model data &amp; DAX | Excel</title>
+  <meta name="description" content="Menghubungkan tabel lewat relasi, menulis measure, dan membandingkan periode dengan adil.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-11-model-data-dan-dax" data-jalur="da" data-minutes="180">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Senior</span><span>Modul 1 dari 3</span></nav><h1>Model data &amp; DAX</h1><p class="bab__lead">Berhenti menempelkan VLOOKUP di ribuan baris. Kamu akan menghubungkan beberapa tabel jadi satu model, menulis ukuran yang bisa dipakai di semua PivotTable, dan membandingkan tahun ini dengan tahun lalu tanpa tertipu.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menghubungkan tabel lewat relasi</li><li>Menulis measure dengan CALCULATE</li><li>Membandingkan angka antarperiode</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kenapa-model-bukan-satu-tabel-raksasa">Kenapa model, bukan satu tabel raksasa</a></li><li><a class="toc__link" href="#membangun-modelnya">Membangun modelnya</a></li><li><a class="toc__link" href="#tabel-kalender-itu-wajib">Tabel kalender itu wajib</a></li><li><a class="toc__link" href="#measure-pertama">Measure pertama</a></li><li><a class="toc__link" href="#kolom-hitungan-atau-measure">Kolom hitungan atau measure</a></li><li><a class="toc__link" href="#konteks-kunci-memahami-dax">Konteks: kunci memahami DAX</a></li><li><a class="toc__link" href="#calculate-mengubah-konteks">CALCULATE: mengubah konteks</a></li><li><a class="toc__link" href="#membandingkan-dengan-tahun-lalu">Membandingkan dengan tahun lalu</a></li><li><a class="toc__link" href="#membaca-hasilnya-per-cabang">Membaca hasilnya per cabang</a></li><li><a class="toc__link" href="#jebakan-harga-modal">Jebakan harga modal</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> <a href="latihan/latihan-penjualan.xlsx">latihan-penjualan.xlsx</a>. Isinya penjualan sebuah grosir fiktif dengan empat cabang, Januari 2024 sampai Oktober 2026: 5.025 baris, 2.192 nota.</p>
+<p><strong>Alatnya:</strong> Power Pivot. Buka <strong>File &gt; Options &gt; Add-ins</strong>, di bawah pilih COM Add-ins &gt; Go, lalu centang <strong>Microsoft Power Pivot for Excel</strong>. Kalau tidak ada di daftar, edisi Excel-mu tidak membawanya. Pakai <a href="unduhan.html">Power BI Desktop</a> yang gratis, semua rumus di sini berlaku juga di sana.</p>
+<h2 id="kenapa-model-bukan-satu-tabel-raksasa">Kenapa model, bukan satu tabel raksasa<a class="heading-anchor" href="#kenapa-model-bukan-satu-tabel-raksasa" aria-label="Tautan ke bagian Kenapa model, bukan satu tabel raksasa">#</a></h2>
+<p>Untuk menghitung penjualan per kategori per kota, cara lamanya menambah kolom VLOOKUP: kategori dari sheet Produk, kota dari sheet Toko, bulan dari sheet Kalender. Lima ribu baris dikali lima kolom. File membengkak, dan satu nama kategori yang berubah berarti menghitung ulang semuanya.</p>
+
+<p>Dalam model, tiap tabel tetap di tempatnya dan dihubungkan dengan garis. Bentuknya sama dengan <em>star schema</em> di jalur SQL: satu tabel fakta di tengah, dan tabel keterangan di sekelilingnya.</p>
+<h2 id="membangun-modelnya">Membangun modelnya<a class="heading-anchor" href="#membangun-modelnya" aria-label="Tautan ke bagian Membangun modelnya">#</a></h2>
+<ol>
+<li>Klik di dalam tabel <code>Penjualan</code>, lalu <strong>Power Pivot &gt; Add to Data Model</strong>. Ulangi untuk <code>Produk</code>, <code>Toko</code>, dan <code>Kalender</code>.</li>
+<li>Di jendela Power Pivot, pilih <strong>Home &gt; Diagram View</strong>.</li>
+<li>Tarik garis dari kolom di tabel fakta ke pasangannya:
+   - <code>Penjualan[Produk_ID]</code> ke <code>Produk[Produk_ID]</code>
+   - <code>Penjualan[Toko_ID]</code> ke <code>Toko[Toko_ID]</code>
+   - <code>Penjualan[Tanggal]</code> ke <code>Kalender[Tanggal]</code></li>
+<li>Pilih tabel Kalender, lalu <strong>Design &gt; Mark as Date Table</strong>, pilih kolom Tanggal.</li>
+</ol>
+<p>Setiap garis punya sisi <strong>1</strong> dan sisi <strong>*</strong>. Sisi 1 ada di tabel keterangan, karena satu produk hanya muncul sekali di sana. Kalau Power Pivot menolak membuat garisnya, kemungkinan ada kunci yang kembar di tabel keterangan.</p>
+<p>Saringan mengalir dari sisi 1 ke sisi *. Memilih kategori Minuman otomatis menyaring penjualan. Sebaliknya tidak.</p>
+<h2 id="tabel-kalender-itu-wajib">Tabel kalender itu wajib<a class="heading-anchor" href="#tabel-kalender-itu-wajib" aria-label="Tautan ke bagian Tabel kalender itu wajib">#</a></h2>
+<p>Jangan mengandalkan tanggal di tabel penjualan. Hari tanpa transaksi tidak ada barisnya, dan rumus waktu akan melompatinya. Tabel kalender harus berisi <strong>semua</strong> hari tanpa celah, dari 1 Januari tahun pertama sampai 31 Desember tahun terakhir. Tambahkan keterangan apa pun yang berguna: kuartal, akhir pekan, sampai penanda Ramadan seperti di file ini.</p>
+<h2 id="measure-pertama">Measure pertama<a class="heading-anchor" href="#measure-pertama" aria-label="Tautan ke bagian Measure pertama">#</a></h2>
+<p><em>Measure</em> adalah rumus yang dihitung saat ditampilkan, mengikuti apa pun yang sedang disaring. Buat lewat <strong>Power Pivot &gt; Measures &gt; New Measure</strong>.</p>
+<pre><code>Penjualan Bersih :=
+SUMX(Penjualan,
+     Penjualan[Jumlah] * Penjualan[Harga] * (1 - Penjualan[Diskon]))</code></pre>
+<p><code>SUMX</code> berjalan baris demi baris: untuk tiap baris hitung jumlah kali harga dikurangi diskon, lalu jumlahkan semuanya. Hasil tanpa saringan: <strong>Rp2.183.294.755</strong>.</p>
+<p>Dari satu measure, yang lain tumbuh:</p>
+<pre><code>Modal := SUMX(Penjualan, Penjualan[Jumlah] * RELATED(Produk[Harga_Modal]))
+
+Laba := [Penjualan Bersih] - [Modal]
+
+Margin := DIVIDE([Laba], [Penjualan Bersih])
+
+Jumlah Nota := DISTINCTCOUNT(Penjualan[Nota])
+
+Rata per Nota := DIVIDE([Penjualan Bersih], [Jumlah Nota])</code></pre>
+<p><code>RELATED</code> mengambil nilai dari tabel keterangan lewat garis yang sudah kamu buat, pengganti VLOOKUP. <code>DIVIDE</code> membagi dengan aman: kalau penyebutnya nol, hasilnya kosong, bukan error. <code>DISTINCTCOUNT</code> menghitung nota yang berbeda, karena satu nota bisa berisi beberapa baris.</p>
+<p>Di Power BI, tanda <code>:=</code> ditulis <code>=</code> saja. Kalau pengaturan regional Windows-mu Indonesia, pemisah antarbagian memakai titik koma, bukan koma.</p>
+<p>Buat PivotTable dari Data Model (<strong>Insert &gt; PivotTable &gt; From Data Model</strong>), taruh Kategori di Rows, lalu tarik ketiga measure:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th style="text-align: right;">Penjualan Bersih</th>
+<th style="text-align: right;">Laba</th>
+<th style="text-align: right;">Margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sembako</td>
+<td style="text-align: right;">891.954.695</td>
+<td style="text-align: right;">89.083.595</td>
+<td style="text-align: right;">10,0%</td>
+</tr>
+<tr>
+<td>Minuman</td>
+<td style="text-align: right;">677.394.630</td>
+<td style="text-align: right;">146.195.330</td>
+<td style="text-align: right;">21,6%</td>
+</tr>
+<tr>
+<td>Makanan</td>
+<td style="text-align: right;">373.472.490</td>
+<td style="text-align: right;">72.054.290</td>
+<td style="text-align: right;">19,3%</td>
+</tr>
+<tr>
+<td>Rumah tangga</td>
+<td style="text-align: right;">240.472.940</td>
+<td style="text-align: right;">53.747.040</td>
+<td style="text-align: right;">22,4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sembako paling laris, tapi Minuman yang paling banyak menghasilkan laba.</p>
+<h2 id="kolom-hitungan-atau-measure">Kolom hitungan atau measure<a class="heading-anchor" href="#kolom-hitungan-atau-measure" aria-label="Tautan ke bagian Kolom hitungan atau measure">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Kolom hitungan</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dihitung</td>
+<td>sekali, saat data dimuat</td>
+<td>setiap kali tabel ditampilkan</td>
+</tr>
+<tr>
+<td>Disimpan</td>
+<td>ya, memakan memori</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Cocok untuk</td>
+<td>label untuk menyaring, misalnya "Nota besar"</td>
+<td>angka yang diringkas</td>
+</tr>
+<tr>
+<td>Contoh salah</td>
+<td>kolom Margin per baris lalu dirata-ratakan</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Baris terakhir itu kesalahan klasik. Rata-rata dari margin tiap baris bukan margin keseluruhan, karena nota Rp10.000 dihitung sama berat dengan nota Rp10 juta. Persentase selalu dihitung dari total dibagi total, dan itu tugas measure.</p>
+<h2 id="konteks-kunci-memahami-dax">Konteks: kunci memahami DAX<a class="heading-anchor" href="#konteks-kunci-memahami-dax" aria-label="Tautan ke bagian Konteks: kunci memahami DAX">#</a></h2>
+
+<p>Setiap sel di PivotTable melihat bagian datanya sendiri. Sel di baris Minuman dan kolom 2026 hanya melihat penjualan minuman di 2026. Rumusnya tetap satu, yang berubah adalah data yang ia lihat. Itu yang disebut <em>filter context</em>.</p>
+<p>Karena itu measure yang sama bisa dipakai di mana saja: per toko, per bulan, per produk, tanpa menulis ulang.</p>
+<h2 id="calculate-mengubah-konteks">CALCULATE: mengubah konteks<a class="heading-anchor" href="#calculate-mengubah-konteks" aria-label="Tautan ke bagian CALCULATE: mengubah konteks">#</a></h2>
+<p><code>CALCULATE</code> menghitung sebuah measure dengan saringan yang kamu ubah. Ini fungsi terpenting di DAX.</p>
+<pre><code>Penjualan Ramadan :=
+CALCULATE([Penjualan Bersih], Kalender[Ramadan] = &quot;Ya&quot;)
+
+Pangsa Kategori :=
+DIVIDE([Penjualan Bersih],
+       CALCULATE([Penjualan Bersih], ALL(Produk)))</code></pre>
+<p>Yang pertama <strong>menambah</strong> saringan: hanya hari-hari Ramadan. Yang kedua <strong>membuang</strong> saringan: <code>ALL(Produk)</code> mengabaikan pilihan kategori, sehingga penyebutnya total semua produk. Hasilnya Sembako 40,9 persen, Minuman 31,0, Makanan 17,1, dan Rumah tangga 11,0.</p>
+<p>Kalau ingin persentasenya mengikuti slicer yang dipilih pembaca, ganti <code>ALL</code> dengan <code>ALLSELECTED</code>.</p>
+<h2 id="membandingkan-dengan-tahun-lalu">Membandingkan dengan tahun lalu<a class="heading-anchor" href="#membandingkan-dengan-tahun-lalu" aria-label="Tautan ke bagian Membandingkan dengan tahun lalu">#</a></h2>
+<pre><code>Tahun Lalu :=
+CALCULATE([Penjualan Bersih], SAMEPERIODLASTYEAR(Kalender[Tanggal]))
+
+Tumbuh := DIVIDE([Penjualan Bersih] - [Tahun Lalu], [Tahun Lalu])
+
+Kumulatif := TOTALYTD([Penjualan Bersih], Kalender[Tanggal])</code></pre>
+<p>Taruh Tahun di Rows. Hasilnya: 2026 sebesar Rp776,8 juta, tahun lalu Rp743,5 juta, tumbuh <strong>4,5 persen</strong>. Lumayan.</p>
+<p>Tapi tunggu. Data 2026 baru sampai Oktober. Kamu sedang membandingkan sepuluh bulan dengan dua belas bulan. Kalau yang dibandingkan Januari sampai Oktober di kedua tahun, angkanya Rp776,8 juta dan Rp599,3 juta: tumbuh <strong>29,6 persen</strong>. Laporan dengan angka 4,5 persen tidak salah hitung, ia salah bandingan, dan itu jauh lebih sulit ketahuan.</p>
+<p>Perbaikannya: tandai hari yang sudah ada datanya, lalu suruh rumus berhenti di sana. Tambahkan kolom hitungan di tabel Kalender:</p>
+<pre><code>Ada_Data = Kalender[Tanggal] &lt;= MAX(Penjualan[Tanggal])</code></pre>
+<p>Lalu ubah measure-nya:</p>
+<pre><code>Tahun Lalu Setara :=
+CALCULATE([Penjualan Bersih],
+    CALCULATETABLE(SAMEPERIODLASTYEAR(Kalender[Tanggal]),
+                   Kalender[Ada_Data] = TRUE()))</code></pre>
+<p><code>CALCULATETABLE</code> memotong kalendernya lebih dulu, baru digeser setahun ke belakang.</p>
+<h2 id="membaca-hasilnya-per-cabang">Membaca hasilnya per cabang<a class="heading-anchor" href="#membaca-hasilnya-per-cabang" aria-label="Tautan ke bagian Membaca hasilnya per cabang">#</a></h2>
+<p>Dengan measure yang sudah setara, taruh Nama_Toko di Rows dan 2026 di filter:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cabang</th>
+<th style="text-align: right;">Jan–Okt 2026</th>
+<th style="text-align: right;">Jan–Okt 2025</th>
+<th style="text-align: right;">Tumbuh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bekasi Timur</td>
+<td style="text-align: right;">231.551.800</td>
+<td style="text-align: right;">126.228.485</td>
+<td style="text-align: right;">83,4%</td>
+</tr>
+<tr>
+<td>Karawang Pusat</td>
+<td style="text-align: right;">271.314.530</td>
+<td style="text-align: right;">198.873.220</td>
+<td style="text-align: right;">36,4%</td>
+</tr>
+<tr>
+<td>Cikampek</td>
+<td style="text-align: right;">184.132.300</td>
+<td style="text-align: right;">165.317.510</td>
+<td style="text-align: right;">11,4%</td>
+</tr>
+<tr>
+<td>Purwakarta</td>
+<td style="text-align: right;">89.837.535</td>
+<td style="text-align: right;">108.927.760</td>
+<td style="text-align: right;">-17,5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Totalnya tumbuh, tapi satu cabang menyusut. Kalau kamu hanya melaporkan total, berita terpentingnya hilang. Modul terakhir jalur ini membedah kasus Purwakarta sampai ke rekomendasinya.</p>
+<h2 id="jebakan-harga-modal">Jebakan harga modal<a class="heading-anchor" href="#jebakan-harga-modal" aria-label="Tautan ke bagian Jebakan harga modal">#</a></h2>
+<p>Lihat margin per tahun: 13,3 persen di 2024, 16,3 di 2025, dan 19,6 di 2026. Kelihatannya grosir ini makin untung. Sebenarnya belum tentu. Tabel Produk hanya menyimpan satu harga modal, yaitu harga <strong>sekarang</strong>, sedangkan harga jualnya mengikuti waktu. Modal tahun 2024 dihitung dengan harga 2026, jadi labanya tampak terlalu kecil.</p>
+<p>Obatnya menyimpan riwayat harga modal beserta masa berlakunya. Kalau datanya tidak ada, tulis batasan ini di bawah tabel. Jangan sampai orang lain yang menemukannya.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semua baris menampilkan angka yang sama</td>
+<td>relasinya belum dibuat atau putus</td>
+<td>periksa Diagram View</td>
+</tr>
+<tr>
+<td>Ada baris (blank) di PivotTable</td>
+<td>kunci di tabel fakta tidak ada di tabel keterangan</td>
+<td>lengkapi tabel keterangannya</td>
+</tr>
+<tr>
+<td>Rumus waktu kosong atau salah</td>
+<td>kalender bolong, atau belum ditandai</td>
+<td>isi semua hari, Mark as Date Table</td>
+</tr>
+<tr>
+<td>Total persentase bukan 100 persen</td>
+<td><code>ALL</code> dipakai di tempat <code>ALLSELECTED</code></td>
+<td>sesuaikan dengan slicer</td>
+</tr>
+<tr>
+<td>Total kolom tidak sama dengan jumlah barisnya</td>
+<td>measure dihitung ulang di baris total</td>
+<td>itu memang benar untuk rasio dan hitungan unik</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-11.1"><p class="soal__no">11.1</p><div class="soal__isi"><p>Buat measure <code>Rata per Nota</code> dan bandingkan keempat cabang untuk Januari sampai Oktober 2026. Cabang mana yang tertinggi?</p><details><summary>Lihat jawaban</summary><p>Karawang Pusat, sekitar Rp1.450.880 per nota. Berikutnya Bekasi Timur Rp1.293.586, Cikampek Rp1.083.131, dan Purwakarta Rp696.415.</p></details></div></div>
+<div class="soal" id="soal-11.2"><p class="soal__no">11.2</p><div class="soal__isi"><p>Tulis measure untuk penjualan yang memakai diskon 5 persen ke atas, lalu persentasenya dari total.</p><details><summary>Lihat jawaban</summary><pre><code>Penjualan Diskon := CALCULATE([Penjualan Bersih], Penjualan[Diskon] &gt;= 0.05)
+Persen Diskon := DIVIDE([Penjualan Diskon], [Penjualan Bersih])
+</code></pre>
+<p>Hasilnya 16,6 persen dari total penjualan.</p></details></div></div>
+<div class="soal" id="soal-11.3"><p class="soal__no">11.3</p><div class="soal__isi"><p>Tiga produk dengan laba terbesar di 2026? Apakah sama dengan tiga produk dengan penjualan terbesar?</p><details><summary>Lihat jawaban</summary><p>Laba: Beras 5 kg (Rp19,8 juta), Biskuit kaleng (Rp15,6 juta), Mi instan (Rp14,5 juta). Penjualan: Beras, Minyak goreng, Mi instan. Minyak goreng laris tapi marginnya hanya 14 persen, sedangkan biskuit 24 persen.</p></details></div></div>
+<div class="soal" id="soal-11.4"><p class="soal__no">11.4</p><div class="soal__isi"><p>(Tantangan) Buat measure <code>Penjualan per Hari Buka</code> yang membagi penjualan dengan jumlah hari yang punya transaksi, lalu bandingkan Ramadan dan di luar Ramadan di 2026.</p><details><summary>Lihat jawaban</summary><pre><code>Penjualan per Hari Buka :=
+DIVIDE([Penjualan Bersih], DISTINCTCOUNT(Penjualan[Tanggal]))
+</code></pre>
+<p>Saat Ramadan sekitar Rp5,2 juta per hari, di luar Ramadan Rp2,8 juta. Hampir dua kali lipat.</p></details></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-11" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Model data &amp; DAX</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-11", "title": "Model data & DAX", "questions": [{"id": "da-11-01", "q": "Di model data, sisi \"1\" dari sebuah relasi biasanya ada di tabel mana?", "options": ["Tabel keterangan seperti Produk", "Tabel yang barisnya paling banyak", "Tabel yang dibuat paling akhir", "Tabel fakta seperti Penjualan"], "answer": 0, "explain": "Satu produk hanya muncul sekali di tabel Produk, tapi bisa berkali-kali di Penjualan."}, {"id": "da-11-02", "q": "Kenapa margin tidak dihitung sebagai kolom per baris lalu dirata-ratakan?", "options": ["Kolom tidak bisa berisi persentase", "Rata-rata hanya berlaku untuk tanggal", "Nota kecil dan nota besar jadi sama berat", "Power Pivot membatasi jumlah kolom"], "answer": 2, "explain": "Margin keseluruhan adalah total laba dibagi total penjualan, dan itu tugas measure."}, {"id": "da-11-03", "q": "Apa yang dilakukan `ALL(Produk)` di dalam `CALCULATE`?", "options": ["Menampilkan semua produk di tabel", "Menjumlahkan harga semua produk", "Menghapus produk yang tidak laku", "Mengabaikan saringan produk yang sedang aktif"], "answer": 3, "explain": "Itu yang membuat penyebut persentase tetap total semua produk."}, {"id": "da-11-04", "q": "Penjualan 2026 (Januari sampai Oktober) dibandingkan 2025 setahun penuh. Masalahnya?", "options": ["Angkanya harus dibulatkan dulu", "Tahun 2026 belum boleh dilaporkan", "Sepuluh bulan dibandingkan dengan dua belas bulan", "`SAMEPERIODLASTYEAR` hanya bekerja per bulan"], "answer": 2, "explain": "Bandingkan rentang yang sama. Di data ini, tumbuh 4,5 persen ternyata 29,6 persen."}, {"id": "da-11-05", "q": "Kenapa tabel kalender harus berisi semua hari, termasuk yang tanpa transaksi?", "options": ["Supaya ukuran filenya cukup besar", "Rumus waktu butuh urutan hari tanpa celah", "Supaya PivotTable punya warna", "Supaya hari libur bisa dihapus"], "answer": 1, "explain": "Tanpa itu, fungsi seperti `SAMEPERIODLASTYEAR` menghasilkan angka yang salah atau kosong."}, {"id": "da-11-06", "q": "`DIVIDE(a, b)` lebih aman daripada `a / b` karena apa?", "options": ["Hasilnya selalu dibulatkan", "Dihitung sekali saja", "Penyebut nol menghasilkan kosong, bukan error", "Bisa membagi teks"], "answer": 2, "explain": "Cabang baru yang belum punya penjualan tidak akan merusak laporan."}, {"id": "da-11-07", "q": "Apa yang dimaksud *filter context*?", "options": ["Urutan rumus di dalam measure", "Tabel yang disembunyikan dari pembaca", "Bagian data yang dilihat sebuah sel saat rumusnya dihitung", "Daftar slicer yang tersedia"], "answer": 2, "explain": "Rumusnya satu. Yang berbeda di tiap sel adalah data yang terlihat olehnya."}, {"id": "da-11-08", "q": "PivotTable menampilkan baris (blank) di Kategori. Artinya?", "options": ["Ada produk di Penjualan yang tidak ada di tabel Produk", "Ada kategori yang namanya terlalu panjang", "Slicer sedang tidak dipakai", "Measure-nya belum diberi format"], "answer": 0, "explain": "Kunci yang tidak punya pasangan dikumpulkan di baris kosong. Lengkapi tabel keterangannya."}, {"id": "da-11-09", "q": "Tabel Produk hanya menyimpan harga modal sekarang. Akibatnya?", "options": ["Margin selalu nol", "Laba tahun-tahun lama tidak akurat", "Relasinya tidak bisa dibuat", "Penjualan tahun lama ikut berubah"], "answer": 1, "explain": "Harga modal berubah dari waktu ke waktu. Simpan riwayatnya, atau tulis batasan ini di laporan."}, {"id": "da-11-10", "q": "Total penjualan naik 29,6 persen. Kenapa tetap perlu dilihat per cabang?", "options": ["Total tidak boleh ditampilkan ke atasan", "Cabang selalu tumbuh dengan angka yang sama", "Persentase hanya berlaku untuk cabang", "Kenaikan total bisa menyembunyikan cabang yang menyusut"], "answer": 3, "explain": "Purwakarta turun 17,5 persen, dan itu tidak terlihat sama sekali di angka total."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-10-power-query.html"><span class="pager__hint">Sebelumnya, Intermediate</span><span class="pager__title">Power Query</span></a><a class="pager__link pager__link--next" href="da-12-skenario-dan-peramalan.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Skenario &amp; peramalan</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

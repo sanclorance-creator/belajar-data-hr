@@ -1,10 +1,10 @@
-import { PAGES, QUIZZES, V1 } from './catalog.js'
+import { PAGES, QUIZZES, UJIAN, V1, V2 } from './catalog.js'
 
 const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 const valid = (n, max) => Number.isInteger(n) && n >= 0 && n <= max
 
 export function emptyState() {
-  return { v: 1, done: {}, quiz: {}, exam: null, last: null, updated: new Date().toISOString() }
+  return { v: 1, done: {}, quiz: {}, level: {}, exam: null, last: null, updated: new Date().toISOString() }
 }
 
 export function normalizeState(x) {
@@ -16,6 +16,10 @@ export function normalizeState(x) {
   for (const { id } of QUIZZES) {
     const score = x?.quiz?.[id]
     if (valid(score, 10)) s.quiz[id] = score
+  }
+  for (const id of UJIAN) {
+    const score = x?.level?.[id]
+    if (valid(score, 10)) s.level[id] = score
   }
   if (valid(x?.exam, 100)) s.exam = x.exam
   if (typeof x?.updated === 'string' && Number.isFinite(Date.parse(x.updated)))
@@ -29,6 +33,8 @@ export function mergeStates(a, b) {
   Object.assign(s.done, other.done)
   for (const [id, score] of Object.entries(other.quiz))
     s.quiz[id] = Math.max(s.quiz[id] ?? -1, score)
+  for (const [id, score] of Object.entries(other.level))
+    s.level[id] = Math.max(s.level[id] ?? -1, score)
   if (other.exam !== null) s.exam = Math.max(s.exam ?? -1, other.exam)
   s.last ??= other.last
   return s
@@ -40,6 +46,7 @@ export function diffCount(before, after) {
   return {
     pages: Object.keys(b.done).filter(k => !a.done[k]).length,
     quizzes: Object.keys(b.quiz).filter(k => b.quiz[k] > (a.quiz[k] ?? -1)).length,
+    levels: Object.keys(b.level).filter(k => b.level[k] > (a.level[k] ?? -1)).length,
     exam: b.exam !== null && b.exam > (a.exam ?? -1)
   }
 }
@@ -54,21 +61,24 @@ function checksum(payload) {
   return bits(crc, 14)
 }
 
-// Tata letak kode: versi (4 bit), 1 bit per halaman, 4 bit per kuis, ujian (7 bit), cadangan, checksum (14 bit).
-// v1 = 24 karakter (sebelum ada jalur SQL & Python), v2 = 32 karakter.
+// Tata letak kode: versi (4 bit), 1 bit per halaman, 4 bit per kuis, ujian akhir (7 bit), 4 bit per ujian naik level, cadangan, checksum (14 bit).
+// v1 = 24 karakter, v2 = 32 karakter (ada SQL & Python), v3 = 68 karakter (48 modul dan 16 ujian naik level).
 const LAYOUT = {
-  1: { chars: 24, pages: PAGES.slice(0, V1.pages), quizzes: QUIZZES.slice(0, V1.quizzes) },
-  2: { chars: 32, pages: PAGES, quizzes: QUIZZES }
+  1: { chars: 24, pages: PAGES.slice(0, V1.pages), quizzes: QUIZZES.slice(0, V1.quizzes), levels: [] },
+  2: { chars: 32, pages: PAGES.slice(0, V2.pages), quizzes: QUIZZES.slice(0, V2.quizzes), levels: [] },
+  3: { chars: 68, pages: PAGES, quizzes: QUIZZES, levels: UJIAN }
 }
-const spare = ({ chars, pages, quizzes }) => chars * 5 - 14 - (4 + pages.length + quizzes.length * 4 + 7)
+const spare = ({ chars, pages, quizzes, levels }) => chars * 5 - 14 - (4 + pages.length + (quizzes.length + levels.length) * 4 + 7)
 
 export function encodeProgress(state) {
   const s = normalizeState(state)
-  const layout = LAYOUT[2]
-  let payload = '0010'
+  const layout = LAYOUT[3]
+  let payload = '0011'
   for (const { slug } of layout.pages) payload += s.done[slug] ? '1' : '0'
   for (const { id } of layout.quizzes) payload += bits((s.quiz[id] ?? -1) + 1, 4)
-  payload += bits((s.exam ?? -1) + 1, 7) + '0'.repeat(spare(layout))
+  payload += bits((s.exam ?? -1) + 1, 7)
+  for (const id of layout.levels) payload += bits((s.level[id] ?? -1) + 1, 4)
+  payload += '0'.repeat(spare(layout))
   const code = (payload + checksum(payload)).match(/.{5}/g).map(b => alphabet[parseInt(b, 2)]).join('')
   return code.match(/.{4}/g).join('-')
 }
@@ -83,7 +93,7 @@ export function decodeProgress(input) {
   const invalid = fail('Kode tidak valid. Cek lagi, mungkin ada huruf yang salah ketik.')
   if (!code.length) return fail('Kode masih kosong.')
   const layout = Object.values(LAYOUT).find(l => l.chars === code.length)
-  if (!layout) return fail('Kode harus 32 huruf/angka tanpa tanda hubung (kode lama: 24). Yang kamu masukkan: ' + code.length + '.')
+  if (!layout) return fail('Kode harus 68 huruf dan angka tanpa tanda hubung (kode lama: 32 atau 24). Yang kamu masukkan: ' + code.length + '.')
   let data = ''
   for (const c of code) {
     if (c === 'U') return fail('Huruf "U" tidak dipakai di Kunci Progres. Mungkin maksudnya "V"?')
@@ -107,7 +117,13 @@ export function decodeProgress(input) {
     if (score >= 0) state.quiz[id] = score
   }
   const exam = read(7) - 1
-  if (exam > 100 || read(spare(layout))) return invalid
+  if (exam > 100) return invalid
+  for (const id of layout.levels) {
+    const score = read(4) - 1
+    if (score > 10) return invalid
+    if (score >= 0) state.level[id] = score
+  }
+  if (read(spare(layout))) return invalid
   if (exam >= 0) state.exam = exam
   return { ok: true, state }
 }

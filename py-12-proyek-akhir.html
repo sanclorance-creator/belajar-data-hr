@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyek akhir | Python</title>
+  <meta name="description" content="Membangun alur data dari mentah sampai aplikasi yang bisa dibuka orang lain, lengkap dengan README untuk portofolio.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="py-12-proyek-akhir" data-jalur="py" data-minutes="180">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Senior</span><span>Modul 3 dari 3</span></nav><h1>Proyek akhir</h1><p class="bab__lead">Menyatukan semua yang sudah kamu pelajari jadi satu karya yang bisa dibuka siapa pun lewat tautan. Bukan latihan lagi, melainkan proyek pertama di portofoliomu.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membangun alur data dari mentah sampai laporan</li><li>Membuat aplikasi data dengan Streamlit</li><li>Menulis README yang meyakinkan perekrut</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#mulai-dari-pembacanya">Mulai dari pembacanya</a></li><li><a class="toc__link" href="#susunan-proyeknya">Susunan proyeknya</a></li><li><a class="toc__link" href="#langkah-1-menyiapkan-data">Langkah 1: menyiapkan data</a></li><li><a class="toc__link" href="#langkah-2-rumus-yang-bisa-dites">Langkah 2: rumus yang bisa dites</a></li><li><a class="toc__link" href="#langkah-3-aplikasinya">Langkah 3: aplikasinya</a></li><li><a class="toc__link" href="#langkah-4-menaruhnya-di-internet">Langkah 4: menaruhnya di internet</a></li><li><a class="toc__link" href="#langkah-5-readme-yang-dibaca">Langkah 5: README yang dibaca</a></li><li><a class="toc__link" href="#memeriksa-hasil-sendiri">Memeriksa hasil sendiri</a></li><li><a class="toc__link" href="#pilih-proyekmu-sendiri">Pilih proyekmu sendiri</a></li><li><a class="toc__link" href="#memperlihatkannya-dalam-tiga-menit">Memperlihatkannya dalam tiga menit</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><img alt="Aplikasi jadi: tiga angka utama di atas, grafik masuk dan keluar per bulan, dan tabel alasan keluar" class="foto" height="760" loading="lazy" src="assets/foto/aplikasi-sdm.webp" width="1280" /></p>
+<p>Hasil akhirnya seperti gambar di atas. Semua kodenya ada di halaman ini, dan versi lengkapnya bisa kamu unduh: <a href="latihan/proyek-sdm.zip">proyek-sdm.zip</a>.</p>
+<h2 id="mulai-dari-pembacanya">Mulai dari pembacanya<a class="heading-anchor" href="#mulai-dari-pembacanya" aria-label="Tautan ke bagian Mulai dari pembacanya">#</a></h2>
+<p>Sebelum membuka VS Code, jawab lima hal ini dalam satu halaman:</p>
+<ol>
+<li><strong>Siapa yang akan membuka aplikasi ini?</strong> Direktur, lima menit sebelum rapat.</li>
+<li><strong>Tiga pertanyaan apa yang ingin ia jawab?</strong> Berapa karyawan kita, berapa yang pergi, dan kenapa.</li>
+<li><strong>Keputusan apa yang bisa berubah karenanya?</strong> Anggaran rekrutmen dan prioritas perbaikan.</li>
+<li><strong>Data apa yang dibutuhkan, dan mana yang tidak boleh ikut?</strong> Tanpa nama dan gaji.</li>
+<li><strong>Apa yang sengaja tidak dibuat?</strong> Prediksi dan peringkat per orang.</li>
+</ol>
+<p>Jawaban nomor lima yang paling sering dilupakan. Proyek yang selesai dan kecil jauh lebih berharga daripada proyek besar yang berhenti di tengah.</p>
+<h2 id="susunan-proyeknya">Susunan proyeknya<a class="heading-anchor" href="#susunan-proyeknya" aria-label="Tautan ke bagian Susunan proyeknya">#</a></h2>
+
+<p>Perhatikan pembagian tugasnya. <code>siapkan.py</code> membaca, memeriksa, dan menghitung. <code>app.py</code> hanya menampilkan. Kalau rumus turnover berubah, kamu mengubah satu file, dan tesnya langsung memberi tahu kalau ada yang rusak.</p>
+<h2 id="langkah-1-menyiapkan-data">Langkah 1: menyiapkan data<a class="heading-anchor" href="#langkah-1-menyiapkan-data" aria-label="Tautan ke bagian Langkah 1: menyiapkan data">#</a></h2>
+<pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">pathlib</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">Path</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">sqlite3</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+
+<span class="k-n">MENTAH</span> <span class="k-o">=</span> <span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"data/mentah/kantor.db"</span><span class="k-p">)</span>
+<span class="k-n">BERSIH</span> <span class="k-o">=</span> <span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"data/bersih"</span><span class="k-p">)</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">baca</span><span class="k-p">(</span><span class="k-n">alamat</span><span class="k-p">:</span> <span class="k-n">Path</span><span class="k-p">)</span> <span class="k-o">-&gt;</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">:</span>
+    <span class="k-k">with</span> <span class="k-n">sqlite3</span><span class="k-o">.</span><span class="k-n">connect</span><span class="k-p">(</span><span class="k-n">alamat</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">con</span><span class="k-p">:</span>
+        <span class="k-k">return</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_sql</span><span class="k-p">(</span><span class="k-s2">"SELECT * FROM karyawan"</span><span class="k-p">,</span> <span class="k-n">con</span><span class="k-p">,</span>
+                           <span class="k-n">parse_dates</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"tanggal_masuk"</span><span class="k-p">,</span> <span class="k-s2">"tanggal_keluar"</span><span class="k-p">])</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">periksa</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">:</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">)</span> <span class="k-o">-&gt;</span> <span class="k-nb">list</span><span class="k-p">[</span><span class="k-nb">str</span><span class="k-p">]:</span>
+<span class="k-w">    </span><span class="k-sd">"""Daftar masalah. Kosong berarti aman."""</span>
+    <span class="k-n">masalah</span> <span class="k-o">=</span> <span class="k-p">[]</span>
+    <span class="k-k">if</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"id"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">duplicated</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">any</span><span class="k-p">():</span>
+        <span class="k-n">masalah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-s2">"ada id kembar"</span><span class="k-p">)</span>
+    <span class="k-k">if</span> <span class="k-p">(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_keluar"</span><span class="k-p">]</span> <span class="k-o">&lt;</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_masuk"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">any</span><span class="k-p">():</span>
+        <span class="k-n">masalah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-s2">"ada tanggal keluar sebelum tanggal masuk"</span><span class="k-p">)</span>
+    <span class="k-k">if</span> <span class="k-p">((</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"status"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Aktif"</span><span class="k-p">)</span> <span class="k-o">!=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">isna</span><span class="k-p">())</span><span class="k-o">.</span><span class="k-n">any</span><span class="k-p">():</span>
+        <span class="k-n">masalah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-s2">"status dan tanggal keluar tidak cocok"</span><span class="k-p">)</span>
+    <span class="k-k">return</span> <span class="k-n">masalah</span></code></pre>
+<p>Fungsi <code>utama()</code> di bawahnya memanggil keduanya, menolak bekerja kalau ada masalah, lalu menyimpan kolom yang diperlukan saja. Nama dan gaji tidak pernah keluar dari folder <code>mentah</code>, jadi tidak mungkin ikut terunggah.</p>
+<h2 id="langkah-2-rumus-yang-bisa-dites">Langkah 2: rumus yang bisa dites<a class="heading-anchor" href="#langkah-2-rumus-yang-bisa-dites" aria-label="Tautan ke bagian Langkah 2: rumus yang bisa dites">#</a></h2>
+<div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">sqlite3</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+
+<span class="k-k">with</span> <span class="k-n">sqlite3</span><span class="k-o">.</span><span class="k-n">connect</span><span class="k-p">(</span><span class="k-s2">"kantor.db"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">con</span><span class="k-p">:</span>
+    <span class="k-n">df</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_sql</span><span class="k-p">(</span><span class="k-s2">"SELECT * FROM karyawan"</span><span class="k-p">,</span> <span class="k-n">con</span><span class="k-p">,</span>
+                     <span class="k-n">parse_dates</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"tanggal_masuk"</span><span class="k-p">,</span> <span class="k-s2">"tanggal_keluar"</span><span class="k-p">])</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">headcount</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">tanggal</span><span class="k-p">):</span>
+<span class="k-w">    </span><span class="k-sd">"""Jumlah karyawan pada akhir hari itu."""</span>
+    <span class="k-n">masuk</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_masuk"</span><span class="k-p">]</span> <span class="k-o">&lt;=</span> <span class="k-n">tanggal</span>
+    <span class="k-n">belum_keluar</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">isna</span><span class="k-p">()</span> <span class="k-o">|</span> <span class="k-p">(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_keluar"</span><span class="k-p">]</span> <span class="k-o">&gt;</span> <span class="k-n">tanggal</span><span class="k-p">)</span>
+    <span class="k-k">return</span> <span class="k-nb">int</span><span class="k-p">((</span><span class="k-n">masuk</span> <span class="k-o">&amp;</span> <span class="k-n">belum_keluar</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">())</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">turnover</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">tahun</span><span class="k-p">,</span> <span class="k-n">sampai</span><span class="k-o">=</span><span class="k-kc">None</span><span class="k-p">):</span>
+<span class="k-w">    </span><span class="k-sd">"""Persen yang keluar dibagi rata-rata headcount awal dan akhir."""</span>
+    <span class="k-n">awal</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">tahun</span> <span class="k-o">-</span> <span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">12</span><span class="k-p">,</span> <span class="k-mi">31</span><span class="k-p">)</span>
+    <span class="k-n">akhir</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">sampai</span><span class="k-p">)</span> <span class="k-k">if</span> <span class="k-n">sampai</span> <span class="k-k">else</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">tahun</span><span class="k-p">,</span> <span class="k-mi">12</span><span class="k-p">,</span> <span class="k-mi">31</span><span class="k-p">)</span>
+    <span class="k-n">keluar</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">between</span><span class="k-p">(</span><span class="k-n">awal</span><span class="k-p">,</span> <span class="k-n">akhir</span><span class="k-p">,</span> <span class="k-n">inclusive</span><span class="k-o">=</span><span class="k-s2">"right"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span>
+    <span class="k-n">rata</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">awal</span><span class="k-p">)</span> <span class="k-o">+</span> <span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">akhir</span><span class="k-p">))</span> <span class="k-o">/</span> <span class="k-mi">2</span>
+    <span class="k-k">return</span> <span class="k-nb">round</span><span class="k-p">(</span><span class="k-nb">float</span><span class="k-p">(</span><span class="k-n">keluar</span><span class="k-p">)</span> <span class="k-o">/</span> <span class="k-n">rata</span> <span class="k-o">*</span> <span class="k-mi">100</span><span class="k-p">,</span> <span class="k-mi">1</span><span class="k-p">)</span> <span class="k-k">if</span> <span class="k-n">rata</span> <span class="k-k">else</span> <span class="k-mf">0.0</span>
+
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"headcount 31 Des 2025:"</span><span class="k-p">,</span> <span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2025-12-31"</span><span class="k-p">)))</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"turnover 2025:"</span><span class="k-p">,</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-mi">2025</span><span class="k-p">))</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"turnover 2026:"</span><span class="k-p">,</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-mi">2026</span><span class="k-p">,</span> <span class="k-s2">"2026-11-30"</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">headcount 31 Des 2025: 165
+turnover 2025: 11.9
+turnover 2026: 14.5</pre></div></div>
+<p>Angkanya sama dengan hasil SQL di modul Kohort, funnel, dan tren. Mencocokkan hasil dari dua alat yang berbeda adalah pemeriksaan termurah yang bisa kamu lakukan.</p>
+<p>Untuk tesnya, jangan pakai data asli. Buat empat orang rekaan yang jawabannya bisa dihitung dengan jari:</p>
+<div class="py"><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">orang</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-n">baris</span><span class="k-p">):</span>
+    <span class="k-n">d</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">(</span><span class="k-n">baris</span><span class="k-p">,</span> <span class="k-n">columns</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-s2">"tanggal_masuk"</span><span class="k-p">,</span> <span class="k-s2">"tanggal_keluar"</span><span class="k-p">])</span>
+    <span class="k-k">for</span> <span class="k-n">k</span> <span class="k-ow">in</span> <span class="k-p">[</span><span class="k-s2">"tanggal_masuk"</span><span class="k-p">,</span> <span class="k-s2">"tanggal_keluar"</span><span class="k-p">]:</span>
+        <span class="k-n">d</span><span class="k-p">[</span><span class="k-n">k</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">to_datetime</span><span class="k-p">(</span><span class="k-n">d</span><span class="k-p">[</span><span class="k-n">k</span><span class="k-p">])</span>
+    <span class="k-k">return</span> <span class="k-n">d</span>
+
+<span class="k-n">CONTOH</span> <span class="k-o">=</span> <span class="k-n">orang</span><span class="k-p">((</span><span class="k-s2">"A"</span><span class="k-p">,</span> <span class="k-s2">"2025-01-10"</span><span class="k-p">,</span> <span class="k-kc">None</span><span class="k-p">),</span>
+               <span class="k-p">(</span><span class="k-s2">"B"</span><span class="k-p">,</span> <span class="k-s2">"2025-03-01"</span><span class="k-p">,</span> <span class="k-s2">"2026-06-15"</span><span class="k-p">),</span>
+               <span class="k-p">(</span><span class="k-s2">"C"</span><span class="k-p">,</span> <span class="k-s2">"2026-02-01"</span><span class="k-p">,</span> <span class="k-kc">None</span><span class="k-p">),</span>
+               <span class="k-p">(</span><span class="k-s2">"D"</span><span class="k-p">,</span> <span class="k-s2">"2024-05-05"</span><span class="k-p">,</span> <span class="k-s2">"2025-12-31"</span><span class="k-p">))</span>
+
+<span class="k-k">assert</span> <span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">CONTOH</span><span class="k-p">,</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2025-12-31"</span><span class="k-p">))</span> <span class="k-o">==</span> <span class="k-mi">2</span>
+<span class="k-k">assert</span> <span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">CONTOH</span><span class="k-p">,</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-06-14"</span><span class="k-p">))</span> <span class="k-o">==</span> <span class="k-mi">3</span>
+<span class="k-k">assert</span> <span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">CONTOH</span><span class="k-p">,</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-06-15"</span><span class="k-p">))</span> <span class="k-o">==</span> <span class="k-mi">2</span>
+<span class="k-k">assert</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-n">CONTOH</span><span class="k-p">,</span> <span class="k-mi">2026</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mf">50.0</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"semua lulus"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">semua lulus</pre></div></div>
+<p>Orang D keluar tepat 31 Desember. Apakah ia dihitung pada headcount hari itu? Di sini tidak. Tidak ada jawaban yang mutlak benar, yang penting tertulis dan dites, supaya semua laporan sepakat.</p>
+<h2 id="langkah-3-aplikasinya">Langkah 3: aplikasinya<a class="heading-anchor" href="#langkah-3-aplikasinya" aria-label="Tautan ke bagian Langkah 3: aplikasinya">#</a></h2>
+<p><a href="https://streamlit.io">Streamlit</a> mengubah skrip Python jadi halaman web. Pasang dengan <code>pip install streamlit</code>. Setiap perintah <code>st.</code> menambah satu bagian ke halaman, dari atas ke bawah.</p>
+<pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">streamlit</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">st</span>
+<span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">siapkan</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">headcount</span><span class="k-p">,</span> <span class="k-n">per_bulan</span><span class="k-p">,</span> <span class="k-n">turnover</span>
+
+<span class="k-n">HARI_INI</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-11-30"</span><span class="k-p">)</span>
+<span class="k-n">st</span><span class="k-o">.</span><span class="k-n">set_page_config</span><span class="k-p">(</span><span class="k-n">page_title</span><span class="k-o">=</span><span class="k-s2">"Kesehatan SDM"</span><span class="k-p">,</span> <span class="k-n">layout</span><span class="k-o">=</span><span class="k-s2">"wide"</span><span class="k-p">)</span>
+
+
+<span class="k-nd">@st</span><span class="k-o">.</span><span class="k-n">cache_data</span>
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">muat</span><span class="k-p">():</span>
+    <span class="k-k">return</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_csv</span><span class="k-p">(</span><span class="k-s2">"data/bersih/karyawan.csv"</span><span class="k-p">,</span>
+                       <span class="k-n">parse_dates</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"tanggal_masuk"</span><span class="k-p">,</span> <span class="k-s2">"tanggal_keluar"</span><span class="k-p">])</span>
+
+
+<span class="k-n">df</span> <span class="k-o">=</span> <span class="k-n">muat</span><span class="k-p">()</span>
+<span class="k-n">st</span><span class="k-o">.</span><span class="k-n">title</span><span class="k-p">(</span><span class="k-s2">"Kesehatan SDM PT Kantor Maju Bersama"</span><span class="k-p">)</span>
+
+<span class="k-n">pilihan</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"Semua"</span><span class="k-p">]</span> <span class="k-o">+</span> <span class="k-nb">sorted</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">unique</span><span class="k-p">())</span>
+<span class="k-n">dep</span> <span class="k-o">=</span> <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">sidebar</span><span class="k-o">.</span><span class="k-n">selectbox</span><span class="k-p">(</span><span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-n">pilihan</span><span class="k-p">)</span>
+<span class="k-n">tahun</span> <span class="k-o">=</span> <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">sidebar</span><span class="k-o">.</span><span class="k-n">radio</span><span class="k-p">(</span><span class="k-s2">"Tahun"</span><span class="k-p">,</span> <span class="k-p">[</span><span class="k-mi">2026</span><span class="k-p">,</span> <span class="k-mi">2025</span><span class="k-p">,</span> <span class="k-mi">2024</span><span class="k-p">],</span> <span class="k-n">horizontal</span><span class="k-o">=</span><span class="k-kc">True</span><span class="k-p">)</span>
+<span class="k-n">data</span> <span class="k-o">=</span> <span class="k-n">df</span> <span class="k-k">if</span> <span class="k-n">dep</span> <span class="k-o">==</span> <span class="k-s2">"Semua"</span> <span class="k-k">else</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-n">dep</span><span class="k-p">]</span>
+
+<span class="k-n">akhir</span> <span class="k-o">=</span> <span class="k-nb">min</span><span class="k-p">(</span><span class="k-n">HARI_INI</span><span class="k-p">,</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">tahun</span><span class="k-p">,</span> <span class="k-mi">12</span><span class="k-p">,</span> <span class="k-mi">31</span><span class="k-p">))</span>
+<span class="k-n">kini</span> <span class="k-o">=</span> <span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">data</span><span class="k-p">,</span> <span class="k-n">akhir</span><span class="k-p">)</span>
+<span class="k-n">lalu</span> <span class="k-o">=</span> <span class="k-n">headcount</span><span class="k-p">(</span><span class="k-n">data</span><span class="k-p">,</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">tahun</span> <span class="k-o">-</span> <span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">12</span><span class="k-p">,</span> <span class="k-mi">31</span><span class="k-p">))</span>
+<span class="k-n">t_kini</span> <span class="k-o">=</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-n">data</span><span class="k-p">,</span> <span class="k-n">tahun</span><span class="k-p">,</span> <span class="k-nb">str</span><span class="k-p">(</span><span class="k-n">akhir</span><span class="k-o">.</span><span class="k-n">date</span><span class="k-p">()))</span>
+<span class="k-n">t_lalu</span> <span class="k-o">=</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-n">data</span><span class="k-p">,</span> <span class="k-n">tahun</span> <span class="k-o">-</span> <span class="k-mi">1</span><span class="k-p">)</span>
+<span class="k-n">aktif</span> <span class="k-o">=</span> <span class="k-n">data</span><span class="k-p">[</span><span class="k-n">data</span><span class="k-p">[</span><span class="k-s2">"status"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Aktif"</span><span class="k-p">]</span>
+
+<span class="k-n">a</span><span class="k-p">,</span> <span class="k-n">b</span><span class="k-p">,</span> <span class="k-n">c</span> <span class="k-o">=</span> <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">columns</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span>
+<span class="k-n">a</span><span class="k-o">.</span><span class="k-n">metric</span><span class="k-p">(</span><span class="k-s2">"Karyawan"</span><span class="k-p">,</span> <span class="k-n">kini</span><span class="k-p">,</span> <span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">kini</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-n">lalu</span><span class="k-si">:</span><span class="k-s2">+d</span><span class="k-si">}</span><span class="k-s2"> dari awal tahun"</span><span class="k-p">)</span>
+<span class="k-n">b</span><span class="k-o">.</span><span class="k-n">metric</span><span class="k-p">(</span><span class="k-s2">"Turnover"</span><span class="k-p">,</span> <span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">t_kini</span><span class="k-si">}</span><span class="k-s2">%"</span><span class="k-p">,</span> <span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">t_kini</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-n">t_lalu</span><span class="k-si">:</span><span class="k-s2">+.1f</span><span class="k-si">}</span><span class="k-s2"> poin dari </span><span class="k-si">{</span><span class="k-n">tahun</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-mi">1</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">,</span>
+         <span class="k-n">delta_color</span><span class="k-o">=</span><span class="k-s2">"inverse"</span><span class="k-p">)</span>
+<span class="k-n">c</span><span class="k-o">.</span><span class="k-n">metric</span><span class="k-p">(</span><span class="k-s2">"Engagement (skala 5)"</span><span class="k-p">,</span> <span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s1">'skor_engagement'</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+
+<span class="k-n">tren</span> <span class="k-o">=</span> <span class="k-n">per_bulan</span><span class="k-p">(</span><span class="k-n">data</span><span class="k-p">,</span> <span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">tahun</span><span class="k-si">}</span><span class="k-s2">-01-01"</span><span class="k-p">,</span> <span class="k-nb">str</span><span class="k-p">(</span><span class="k-n">akhir</span><span class="k-o">.</span><span class="k-n">date</span><span class="k-p">()))</span><span class="k-o">.</span><span class="k-n">set_index</span><span class="k-p">(</span><span class="k-s2">"bulan"</span><span class="k-p">)</span>
+<span class="k-n">kiri</span><span class="k-p">,</span> <span class="k-n">kanan</span> <span class="k-o">=</span> <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">columns</span><span class="k-p">([</span><span class="k-mi">3</span><span class="k-p">,</span> <span class="k-mi">2</span><span class="k-p">])</span>
+<span class="k-k">with</span> <span class="k-n">kiri</span><span class="k-p">:</span>
+    <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">subheader</span><span class="k-p">(</span><span class="k-s2">"Masuk dan keluar tiap bulan"</span><span class="k-p">)</span>
+    <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">bar_chart</span><span class="k-p">(</span><span class="k-n">tren</span><span class="k-p">[[</span><span class="k-s2">"masuk"</span><span class="k-p">,</span> <span class="k-s2">"keluar"</span><span class="k-p">]],</span> <span class="k-n">stack</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">,</span>
+                 <span class="k-n">color</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"#2E9E7A"</span><span class="k-p">,</span> <span class="k-s2">"#E0701B"</span><span class="k-p">],</span> <span class="k-n">height</span><span class="k-o">=</span><span class="k-mi">320</span><span class="k-p">)</span>
+<span class="k-k">with</span> <span class="k-n">kanan</span><span class="k-p">:</span>
+    <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">subheader</span><span class="k-p">(</span><span class="k-s2">"Alasan keluar"</span><span class="k-p">)</span>
+    <span class="k-n">keluar</span> <span class="k-o">=</span> <span class="k-n">data</span><span class="k-p">[</span><span class="k-n">data</span><span class="k-p">[</span><span class="k-s2">"tanggal_keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">year</span> <span class="k-o">==</span> <span class="k-n">tahun</span><span class="k-p">]</span>
+    <span class="k-k">if</span> <span class="k-n">keluar</span><span class="k-o">.</span><span class="k-n">empty</span><span class="k-p">:</span>
+        <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">info</span><span class="k-p">(</span><span class="k-s2">"Tidak ada yang keluar di tahun ini."</span><span class="k-p">)</span>
+    <span class="k-k">else</span><span class="k-p">:</span>
+        <span class="k-n">alasan</span> <span class="k-o">=</span> <span class="k-n">keluar</span><span class="k-p">[</span><span class="k-s2">"alasan_keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">rename</span><span class="k-p">(</span><span class="k-s2">"orang"</span><span class="k-p">)</span>
+        <span class="k-n">st</span><span class="k-o">.</span><span class="k-n">dataframe</span><span class="k-p">(</span><span class="k-n">alasan</span><span class="k-p">,</span> <span class="k-n">width</span><span class="k-o">=</span><span class="k-s2">"stretch"</span><span class="k-p">)</span>
+
+<span class="k-n">st</span><span class="k-o">.</span><span class="k-n">caption</span><span class="k-p">(</span><span class="k-s2">"Turnover = jumlah yang keluar dibagi rata-rata karyawan awal dan akhir "</span>
+           <span class="k-s2">"periode. Data fiktif, tanpa nama dan gaji."</span><span class="k-p">)</span></code></pre>
+<p>Cara kerjanya mengejutkan di awal: setiap kali pengguna mengubah pilihan, <strong>seluruh skrip dijalankan ulang dari atas</strong>. Karena itu pembacaan file dibungkus <code>@st.cache_data</code>, supaya hanya dikerjakan sekali.</p>
+<p><code>delta_color="inverse"</code> membalik warnanya, karena turnover yang naik adalah kabar buruk. Detail seperti ini membedakan aplikasi yang dipikirkan dari yang sekadar jalan.</p>
+<p>Jalankan di laptopmu:</p>
+<pre><code>py siapkan.py
+streamlit run app.py</code></pre>
+<p>Browser terbuka sendiri di <code>http://localhost:8501</code>. Ubah satu baris, simpan, dan halamannya ikut berubah.</p>
+<h2 id="langkah-4-menaruhnya-di-internet">Langkah 4: menaruhnya di internet<a class="heading-anchor" href="#langkah-4-menaruhnya-di-internet" aria-label="Tautan ke bagian Langkah 4: menaruhnya di internet">#</a></h2>
+<p>Streamlit Community Cloud menampung aplikasi dari repositori GitHub publik secara gratis:</p>
+<ol>
+<li>Kirim proyekmu ke GitHub, termasuk <code>requirements.txt</code> dan <code>data/bersih</code>. Pastikan <code>data/mentah</code> ada di <code>.gitignore</code>.</li>
+<li>Masuk ke <a href="https://share.streamlit.io">share.streamlit.io</a> dengan akun GitHub.</li>
+<li>Pilih repositori, cabang <code>main</code>, dan file <code>app.py</code>.</li>
+<li>Tunggu beberapa menit, lalu buka tautannya dari HP dan dari mode penyamaran.</li>
+</ol>
+<p>Hanya data fiktif atau data terbuka yang boleh ditaruh di sini. Data karyawan sungguhan tidak pernah, walaupun namanya sudah dihapus. Gabungan departemen, level, dan tanggal masuk sering cukup untuk menebak orangnya.</p>
+<h2 id="langkah-5-readme-yang-dibaca">Langkah 5: README yang dibaca<a class="heading-anchor" href="#langkah-5-readme-yang-dibaca" aria-label="Tautan ke bagian Langkah 5: README yang dibaca">#</a></h2>
+<p>Perekrut membuka repositorimu sekitar satu menit. Susun README supaya satu menit itu cukup:</p>
+<pre><code># Kesehatan SDM
+Satu kalimat: aplikasi ini menjawab apa, untuk siapa.
+
+(gambar tampilan aplikasi dan tautannya)
+
+## Temuan utama
+- Turnover 2026 (sampai 30 November) 14,5 persen, naik dari 11,9 persen di 2025.
+- Sales menyumbang 12 dari 25 orang yang keluar, padahal hanya 16 persen karyawan.
+
+## Menjalankan sendiri
+Empat baris perintah, sudah dicoba di komputer lain.
+
+## Cara kerjanya
+Dua atau tiga kalimat, dan di mana rumusnya dites.
+
+## Batasan
+Apa yang tidak bisa disimpulkan dari data ini.</code></pre>
+<p>Temuan ditaruh di atas, bukan daftar library. Bagian Batasan menunjukkan kedewasaan, dan hampir tidak ada pemula yang menulisnya.</p>
+<h2 id="memeriksa-hasil-sendiri">Memeriksa hasil sendiri<a class="heading-anchor" href="#memeriksa-hasil-sendiri" aria-label="Tautan ke bagian Memeriksa hasil sendiri">#</a></h2>
+<p>Beri nilai 0, 1, atau 2 untuk tiap baris. Proyek yang layak dipamerkan bernilai minimal 16 dari 20.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Yang diperiksa</th>
+<th>2 kalau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pertanyaan</td>
+<td>ada pembaca dan keputusan yang jelas</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>ada pemeriksaan, dan yang rusak ditolak</td>
+</tr>
+<tr>
+<td>Rumus</td>
+<td>definisinya tertulis dan punya tes</td>
+</tr>
+<tr>
+<td>Cocok silang</td>
+<td>satu angka sudah dicocokkan dengan alat lain</td>
+</tr>
+<tr>
+<td>Tampilan</td>
+<td>tiga angka utama terbaca dalam lima detik</td>
+</tr>
+<tr>
+<td>Privasi</td>
+<td>tidak ada nama, gaji, atau data sungguhan</td>
+</tr>
+<tr>
+<td>Bisa diulang</td>
+<td>orang lain bisa menjalankannya dari README</td>
+</tr>
+<tr>
+<td>Riwayat</td>
+<td>commit-nya bertahap dengan pesan yang jelas</td>
+</tr>
+<tr>
+<td>Batasan</td>
+<td>ditulis dengan jujur</td>
+</tr>
+<tr>
+<td>Bahasa</td>
+<td>teman yang bukan analis mengerti isinya</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pilih-proyekmu-sendiri">Pilih proyekmu sendiri<a class="heading-anchor" href="#pilih-proyekmu-sendiri" aria-label="Tautan ke bagian Pilih proyekmu sendiri">#</a></h2>
+<p>Setelah berhasil mengikuti contoh ini, buat satu yang benar-benar milikmu. Beberapa ide, urut dari yang paling mudah:</p>
+<ol>
+<li><strong>Arus kas warung.</strong> Catat penjualan sebulan, tampilkan hari paling ramai, barang paling untung, dan kapan uang kas menipis.</li>
+<li><strong>Pengeluaran pribadi.</strong> Impor mutasi rekeningmu di laptop, jangan diunggah. Yang dipamerkan versi dengan angka rekaan.</li>
+<li><strong>Survei kampus.</strong> Kumpulkan 100 jawaban, balik item negatifnya, lalu tampilkan per angkatan.</li>
+<li><strong>Lowongan kerja.</strong> Kumpulkan 200 iklan data analyst secara manual, lalu hitung keahlian yang paling sering diminta.</li>
+<li><strong>Harga pangan.</strong> Ambil data terbuka dari Badan Pangan atau BPS, bandingkan antar kota, dan ramal bulan depan.</li>
+</ol>
+<p>Nomor empat sekaligus menjawab pertanyaanmu sendiri tentang apa yang harus dipelajari berikutnya.</p>
+<h2 id="memperlihatkannya-dalam-tiga-menit">Memperlihatkannya dalam tiga menit<a class="heading-anchor" href="#memperlihatkannya-dalam-tiga-menit" aria-label="Tautan ke bagian Memperlihatkannya dalam tiga menit">#</a></h2>
+<ul>
+<li><strong>Menit pertama:</strong> masalahnya, dan siapa yang punya masalah itu. Belum membuka kode.</li>
+<li><strong>Menit kedua:</strong> tunjukkan aplikasinya, jawab satu pertanyaan dari awal sampai ketemu.</li>
+<li><strong>Menit ketiga:</strong> satu keputusan sulit yang kamu ambil dan alasannya, lalu satu batasan.</li>
+</ul>
+<p>Rekam latihanmu dengan HP. Rasanya canggung, dan perbaikannya cepat sekali terasa.</p>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-12.1"><p class="soal__no">12.1</p><div class="soal__isi"><p>Tulis <code>kontribusi(df, tahun)</code> yang menampilkan, untuk tiap departemen, jumlah yang keluar dan persennya dari semua yang keluar di tahun itu, urut dari yang terbesar. Coba untuk 2026.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kontribusi</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">tahun</span><span class="k-p">):</span>
+    <span class="k-n">k</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tanggal_keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">year</span> <span class="k-o">==</span> <span class="k-n">tahun</span><span class="k-p">][</span><span class="k-s2">"departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span>
+    <span class="k-k">return</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">({</span><span class="k-s2">"keluar"</span><span class="k-p">:</span> <span class="k-n">k</span><span class="k-p">,</span> <span class="k-s2">"persen"</span><span class="k-p">:</span> <span class="k-p">(</span><span class="k-n">k</span> <span class="k-o">/</span> <span class="k-n">k</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span> <span class="k-o">*</span> <span class="k-mi">100</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)})</span>
+
+<span class="k-n">kontribusi</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-mi">2026</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>keluar</th>
+      <th>persen</th>
+    </tr>
+    <tr>
+      <th>departemen</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Sales</th>
+      <td>12</td>
+      <td>48.0</td>
+    </tr>
+    <tr>
+      <th>Marketing</th>
+      <td>5</td>
+      <td>20.0</td>
+    </tr>
+    <tr>
+      <th>Operasional</th>
+      <td>4</td>
+      <td>16.0</td>
+    </tr>
+    <tr>
+      <th>Keuangan</th>
+      <td>2</td>
+      <td>8.0</td>
+    </tr>
+    <tr>
+      <th>IT</th>
+      <td>1</td>
+      <td>4.0</td>
+    </tr>
+    <tr>
+      <th>HR</th>
+      <td>1</td>
+      <td>4.0</td>
+    </tr>
+  </tbody>
+</table></div></div></details></div></div>
+<div class="soal" id="soal-12.2"><p class="soal__no">12.2</p><div class="soal__isi"><p>Direktur bertanya, "Kalau Sales tidak dihitung, berapa turnover kita di 2026?" Jawab dengan fungsi yang sudah ada.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">tanpa_sales</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"departemen"</span><span class="k-p">]</span> <span class="k-o">!=</span> <span class="k-s2">"Sales"</span><span class="k-p">]</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">turnover</span><span class="k-p">(</span><span class="k-n">tanpa_sales</span><span class="k-p">,</span> <span class="k-mi">2026</span><span class="k-p">,</span> <span class="k-s2">"2026-11-30"</span><span class="k-p">),</span> <span class="k-s2">"persen, dibanding"</span><span class="k-p">,</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-mi">2026</span><span class="k-p">,</span> <span class="k-s2">"2026-11-30"</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">9.2 persen, dibanding 14.5</pre></div></details></div></div>
+<p><strong>12.3 (proyek)</strong> Selesaikan satu proyek pilihanmu sampai bisa dibuka lewat tautan. Nilai dengan tabel di atas, lalu minta satu orang yang bukan analis membukanya tanpa penjelasan darimu. Catat di mana ia bingung, dan perbaiki bagian itu.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="py-12" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Proyek akhir</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "py-12", "title": "Proyek akhir", "questions": [{"id": "py-12-01", "q": "Pertanyaan mana yang dijawab paling awal dalam sebuah proyek data?", "options": ["Siapa pembacanya dan keputusan apa yang ia ambil", "Berapa banyak data yang bisa dikumpulkan", "Warna apa yang cocok untuk grafiknya", "Library mana yang paling baru"], "answer": 0, "explain": "Tanpa pembaca dan keputusan, sulit menentukan apa yang perlu dan tidak perlu dibuat."}, {"id": "py-12-02", "q": "Kenapa rumus dipisah dari tampilan (`siapkan.py` dan `app.py`)?", "options": ["Supaya aplikasinya terlihat lebih besar", "Supaya datanya tidak perlu dibersihkan", "Supaya rumusnya bisa dites dan dipakai di tempat lain", "Karena Streamlit melarang fungsi di `app.py`"], "answer": 2, "explain": "Rumus yang terpisah bisa diuji tanpa membuka aplikasi."}, {"id": "py-12-03", "q": "Apa yang terjadi di Streamlit saat pengguna mengubah pilihan?", "options": ["Hanya grafiknya yang digambar ulang", "Seluruh skrip dijalankan ulang dari atas", "Datanya dikirim ke server Streamlit", "Halamannya harus dimuat ulang manual"], "answer": 1, "explain": "Itu alasan `@st.cache_data` dipakai untuk pekerjaan yang berat."}, {"id": "py-12-04", "q": "Kenapa tes memakai empat orang rekaan, bukan data asli?", "options": ["Data asli tidak boleh dibaca Python", "Jawabannya bisa dihitung dengan jari dan tidak akan berubah", "Data asli terlalu besar untuk pytest", "Supaya tesnya selalu lulus"], "answer": 1, "explain": "Tes yang baik punya jawaban yang kamu yakini kebenarannya."}, {"id": "py-12-05", "q": "Data mana yang boleh ikut diunggah ke aplikasi publik?", "options": ["Data karyawan yang gajinya dibulatkan", "Data fiktif atau data terbuka", "Data karyawan yang namanya dihapus", "Data karyawan dari perusahaan lama"], "answer": 1, "explain": "Gabungan departemen, level, dan tanggal masuk sering cukup untuk mengenali seseorang."}, {"id": "py-12-06", "q": "Bagian mana yang sebaiknya ada di awal README?", "options": ["Penjelasan lengkap tiap fungsi", "Daftar library beserta versinya", "Apa yang dijawab aplikasi ini dan temuan utamanya", "Riwayat belajar pembuatnya"], "answer": 2, "explain": "Perekrut memberi waktu sekitar satu menit. Taruh yang paling penting di sana."}, {"id": "py-12-07", "q": "Turnover yang naik ditampilkan hijau oleh Streamlit. Kenapa itu masalah?", "options": ["Warna tidak boleh dipakai di dashboard", "Untuk ukuran ini, naik berarti memburuk", "Streamlit hanya boleh memakai merah", "Hijau sulit dibaca di layar terang"], "answer": 1, "explain": "Pakai `delta_color=\"inverse\"` supaya warnanya sesuai artinya."}, {"id": "py-12-08", "q": "Kamu menghitung turnover 11,9 persen di Python. Pemeriksaan termurah berikutnya?", "options": ["Menambah angka di belakang koma", "Membulatkannya jadi 12 persen", "Menghitungnya lagi dengan SQL atau Excel", "Menjalankan skrip yang sama sekali lagi"], "answer": 2, "explain": "Alat yang berbeda jarang salah dengan cara yang sama."}, {"id": "py-12-09", "q": "Bagian Batasan di README gunanya apa?", "options": ["Menjelaskan harga aplikasinya", "Menunjukkan apa yang tidak bisa disimpulkan dari datanya", "Membatasi siapa yang boleh memakainya", "Meminta maaf atas kekurangan proyek"], "answer": 1, "explain": "Menyebut batas dengan jujur membuat bagian lainnya lebih dipercaya."}, {"id": "py-12-10", "q": "Waktumu dua minggu. Rencana mana yang paling mungkin jadi portofolio?", "options": ["Lima proyek yang masing-masing separuh jadi", "Satu pertanyaan, tiga angka, satu grafik, sudah online", "Aplikasi dengan login, chat, dan notifikasi", "Dua belas halaman dashboard dengan prediksi"], "answer": 1, "explain": "Yang selesai dan bisa dibuka selalu mengalahkan yang besar tapi belum jadi."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="py-11-kode-yang-bisa-dipercaya.html"><span class="pager__hint">Sebelumnya, Senior</span><span class="pager__title">Kode yang bisa dipercaya</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

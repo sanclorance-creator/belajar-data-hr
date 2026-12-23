@@ -270,6 +270,71 @@ def hr_turnover(data):
     x=130+14.5/40*380; s+=P(f'M{x:g} 20V212','g-gar',False)+T(x+8,220,'seluruh perusahaan 14.5%','g-ts')
     return bungkus(600,226,s,'Grafik batang turnover 2026 per departemen. Sales 40 persen, jauh di atas rata-rata perusahaan 14,5 persen.','Dua belas dari 25 orang yang keluar di 2026 berasal dari Sales. Satu grafik ini sudah menjawab pertanyaan "di mana?".')
 
+def C(x, y, r, c, t='', k='g-tb'): return f'<circle class="{c}" cx="{x:g}" cy="{y:g}" r="{r:g}"/>'+(T(x,y+4.5,t,k,'middle') if t!='' else '')
+
+def sql_himpunan():
+    s=''; L=[('UNION ALL','semua, yang kembar tetap dua kali',5),('INTERSECT','hanya yang ada di keduanya',1),('EXCEPT','ada di kiri, tidak di kanan',2)]
+    s+=T(0,14,'Peserta diundang','g-tb')+''.join(R(0,24+i*26,110,22,'g-w1')+T(8,39+i*26,n,'g-tm') for i,n in enumerate(('Ayu','Budi','Citra')))
+    s+=T(0,124,'Peserta hadir','g-tb')+''.join(R(0,134+i*26,110,22,'g-w3')+T(8,149+i*26,n,'g-tm') for i,n in enumerate(('Citra','Dani')))
+    isi=[[('Ayu','g-w1'),('Budi','g-w1'),('Citra','g-w1'),('Citra','g-w3'),('Dani','g-w3')],[('Citra','g-pil')],[('Ayu','g-w1'),('Budi','g-w1')]]
+    for j,(n,k,_) in enumerate(L):
+        x=175+j*158; s+=T(x,14,n,'g-tb')+''.join(R(x,24+i*26,120,22,c)+T(x+8,39+i*26,v,'g-tm') for i,(v,c) in enumerate(isi[j]))
+        a=k.split(', '); y=24+len(isi[j])*26+16
+        s+=''.join(T(x,y+q*16,b,'g-ts') for q,b in enumerate(a))
+    s+=P('M118 94H164')
+    return bungkus(640,204,s,'Dua daftar nama digabung dengan tiga cara. UNION ALL menghasilkan lima baris, INTERSECT satu baris, EXCEPT dua baris.','Ketiganya bekerja ke bawah, bukan ke samping: kolomnya tetap, yang berubah adalah baris mana yang ikut.')
+
+def sql_relasi():
+    s=T(0,14,'Sebelum: semua dalam satu tabel','g-tb')+tabel(0,24,[78,92,104,86],['nama','departemen','kursus','penyedia'],[('Ayu','HR','Excel Lanjutan','Rakamin'),('Ayu','HR','SQL Dasar','Rakamin'),('Budi','IT','SQL Dasar','Rakamin'),('Citra','IT','SQL Dasar','Rakamin')],pil=(1,2,3),kol=(2,3))
+    s+=T(0,172,'"SQL Dasar" dan "Rakamin" ditulis berulang.','g-ts')+T(0,189,'Salah ketik sekali, datanya jadi dua versi.','g-ts')
+    s+=P('M374 86H404')
+    s+=T(418,14,'karyawan','g-tb')+tabel(418,24,[44,66],['id','nama'],[('K1','Ayu'),('K2','Budi'),('K3','Citra')],t=24)
+    s+=T(560,14,'kursus','g-tb')+tabel(560,24,[42,98],['id','nama'],[('C1','Excel Lanjutan'),('C2','SQL Dasar')],t=24)
+    s+=T(478,140,'pendaftaran','g-tb')+tabel(478,150,[88,74],['karyawan_id','kursus_id'],[('K1','C1'),('K1','C2'),('K2','C2'),('K3','C2')],t=24)
+    s+=P('M500 148V122','g-pan')+P('M604 148V100','g-pan')
+    return bungkus(704,274,s,'Satu tabel besar dengan data berulang dipecah menjadi tabel karyawan, kursus, dan pendaftaran yang saling merujuk lewat id.','Setiap fakta ditulis di satu tempat saja. Tabel pendaftaran hanya menyimpan pasangan id.')
+
+def sql_frame():
+    b=[('Jan',6),('Feb',5),('Mar',4),('Apr',3),('Mei',2),('Jun',7)]; s=T(0,14,'masuk per bulan','g-tb')
+    for i,(n,v) in enumerate(b): s+=R(0,24+i*28,150,24,'g-pil' if 1<=i<=3 else 'g-sel')+T(10,41+i*28,n,'g-tm')+T(136,41+i*28,v,'g-tm','end')
+    s+=f'<rect class="g-bingkai" x="-3" y="49" width="156" height="86" rx="4"/>'+P('M160 92H196')
+    s+=T(208,76,'ROWS BETWEEN 2 PRECEDING','g-tm')+T(208,94,'AND CURRENT ROW','g-tm')+T(208,116,'Untuk baris Apr, jendelanya Feb, Mar, Apr.','g-ts')+T(208,134,'(5 + 4 + 3) / 3 = 4,0','g-tb')
+    s+=T(208,170,'Baris berikutnya, jendela turun satu langkah.','g-ts')+T(208,188,'Tidak ada baris yang hilang.','g-ts')
+    return bungkus(520,200,s,'Jendela tiga baris bergerak turun satu baris setiap kali, dan rata-ratanya dihitung dari baris di dalam jendela.','Window function menghitung dari sekumpulan baris di sekitar baris sekarang, lalu hasilnya ditempel di baris itu.')
+
+def sql_funnel():
+    L=[('Screening CV',240),('Psikotes',144),('Interview HR',88),('Interview User',56),('Offering',33),('Diterima',26)]; s=''
+    for i,(n,v) in enumerate(L):
+        w=v/240*400; y=8+i*36; s+=T(108,y+18,n,'g-tm','end')+R(120,y,w,27,'g-pil' if n=='Diterima' else 'g-w1')+T(120+w+8,y+18,v,'g-tb')
+        if i: s+=T(604,y+4,f'{L[i][1]/L[i-1][1]*100:.0f}% lanjut'.replace('.',','),'g-ts','end')
+    return bungkus(610,226,s,'Corong rekrutmen: 240 pelamar, 144 psikotes, 88 interview HR, 56 interview user, 33 offering, 26 diterima.','Dua angka yang dibaca bersama: panjang batang (berapa yang tersisa) dan persentase lanjut (di tahap mana paling banyak yang gugur).')
+
+def sql_indeks():
+    s=T(0,14,'SCAN: dibaca satu per satu','g-tb')
+    for i in range(60): s+=R((i%12)*20,26+(i//12)*20,16,16,'g-pil' if i==46 else 'g-w1' if i<46 else 'g-sel2')
+    s+=T(0,146,'200.000 baris dibuka untuk menemukan 667.','g-ts')
+    x=300; s+=T(x,14,'SEARCH: lewat indeks','g-tb')+R(x+120,28,100,24,'g-kep')+T(x+170,44,'0001 ... 0300','g-tk','middle')
+    for i,(a,c) in enumerate((('0001-0099','g-sel2'),('0100-0199','g-pil'),('0200-0300','g-sel2'))): s+=R(x+i*115,72,104,24,c)+T(x+52+i*115,88,a,'g-tm','middle')+P(f'M{x+170} 53L{x+52+i*115} 70','g-pan' if i==1 else 'g-gar',i==1)
+    for i in range(5): s+=R(x+115+i*21,116,17,17,'g-pil' if i==0 else 'g-w1')
+    s+=P(f'M{x+150} 97L{x+124} 114')+T(x,158,'Tiga lompatan, lalu langsung ke barisnya.','g-ts')
+    return bungkus(650,168,s,'Kiri: membaca semua kotak sampai ketemu. Kanan: turun lewat pohon indeks langsung ke kotak yang dicari.','Indeks bekerja seperti daftar isi di belakang buku. Kamu tidak membaca seluruh buku untuk mencari satu kata.')
+
+def sql_bintang():
+    s=R(235,70,170,104,'g-pil',5)+T(320,92,'fakta_headcount','g-tb','middle')+''.join(T(250,114+i*17,t,'g-tm') for i,t in enumerate(('bulan_id','karyawan_id','departemen_id','gaji, aktif')))
+    for x,y,n,k,p in ((0,0,'dim_tanggal','bulan, kuartal, tahun','M150 44L234 88'),(0,158,'dim_karyawan','nama, level, gender','M150 178L234 146'),(480,0,'dim_departemen','nama, kepala','M480 44L406 88'),(480,158,'dim_level','urutan, golongan','M480 178L406 146')): s+=R(x,y,160,50,'g-w1',5)+T(x+12,y+21,n,'g-tb')+T(x+12,y+39,k,'g-ts')+P(p,'g-pan')
+    return bungkus(640,212,s,'Tabel fakta di tengah dikelilingi empat tabel dimensi.','Skema bintang. Tabel fakta menyimpan kejadian dan angka, tabel dimensi menyimpan keterangan untuk menyaring dan mengelompokkan.')
+
+def sql_pulau():
+    B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; ada=[0,2,3,4,6,7,8,9,10]; s=T(0,14,'Bulan yang ada karyawan keluar (2026)','g-tb'); w={0:'g-w1',2:'g-w2',6:'g-pil'}; k='g-w1'
+    for i,b in enumerate(B):
+        if i in ada and i-1 not in ada: k=w[i]
+        s+=R(i*52,26,46,30,k if i in ada else 'g-sel2')+T(i*52+23,45,b,'g-tm','middle')
+    s+=T(-2,82,'','g-ts')
+    n=0
+    for i in ada: n+=1; s+=T(i*52+23,80,n,'g-tm','middle')+T(i*52+23,102,i+1-n,'g-tb','middle')
+    s+=T(630,80,'nomor urut','g-ts')+T(630,102,'bulan dikurangi nomor','g-ts')
+    return bungkus(760,112,s,'Bulan berurutan dengan nomor urut di bawahnya. Selisih bulan dan nomor urut sama untuk bulan yang berurutan.','Bulan yang berurutan punya selisih yang sama (0, 1, 2). Angka selisih itu yang dipakai untuk mengelompokkan.')
+
 def semua():
     import pandas as pd, numpy as np, pathlib
     k=pd.read_excel(pathlib.Path(__file__).resolve().parent.parent/'latihan/latihan-people-analytics.xlsx',sheet_name='Karyawan'); a=k[k.Status=='Aktif']

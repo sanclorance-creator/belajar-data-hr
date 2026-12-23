@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Query | Excel</title>
+  <meta name="description" content="Menggabungkan banyak file, membalik tabel yang melebar, dan memperbarui laporan dengan satu klik.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="da-10-power-query" data-jalur="da" data-minutes="150">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Intermediate</span><span>Modul 3 dari 3</span></nav><h1>Power Query</h1><p class="bab__lead">Berhenti mengulang pekerjaan yang sama tiap bulan. Kamu akan menggabungkan satu folder berisi banyak file, mengubah bentuk tabel, dan menyusun langkah yang bisa dijalankan ulang kapan saja.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menggabungkan banyak file sekaligus</li><li>Mengubah tabel melebar jadi memanjang</li><li>Memperbarui laporan bulanan dengan sekali klik</li></ul></div><p class="bab__info">Sekitar 2 jam 30 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kapan-memakai-power-query">Kapan memakai Power Query</a></li><li><a class="toc__link" href="#menggabungkan-satu-folder">Menggabungkan satu folder</a></li><li><a class="toc__link" href="#membaca-langkah-di-balik-layar">Membaca langkah di balik layar</a></li><li><a class="toc__link" href="#dari-melebar-ke-memanjang">Dari melebar ke memanjang</a></li><li><a class="toc__link" href="#append-dan-merge">Append dan Merge</a></li><li><a class="toc__link" href="#meringkas-tanpa-pivottable">Meringkas tanpa PivotTable</a></li><li><a class="toc__link" href="#kolom-tambahan-dengan-logika">Kolom tambahan dengan logika</a></li><li><a class="toc__link" href="#alamat-folder-yang-tidak-dikunci">Alamat folder yang tidak dikunci</a></li><li><a class="toc__link" href="#memuat-ke-mana">Memuat ke mana</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> unduh <a href="latihan/pelamar-per-bulan.zip">pelamar-per-bulan.zip</a> dan klik kanan &gt; Extract All ke sebuah folder, misalnya <code>C:\latihan</code>. Isinya sembilan file CSV, satu untuk tiap bulan. Siapkan juga <a href="latihan/latihan-people-analytics.xlsx">latihan-people-analytics.xlsx</a>.</p>
+<h2 id="kapan-memakai-power-query">Kapan memakai Power Query<a class="heading-anchor" href="#kapan-memakai-power-query" aria-label="Tautan ke bagian Kapan memakai Power Query">#</a></h2>
+<p>Rumus menjawab pertanyaan di dalam lembar. Power Query mengurus semua yang terjadi <strong>sebelum</strong> itu: mengambil data dari luar, membersihkan, menggabungkan, lalu menaruhnya dalam bentuk siap pakai. Setiap langkahmu direkam, dan bulan depan cukup menekan Refresh.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pekerjaan</th>
+<th>Rumus</th>
+<th>Power Query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menghitung total atau persentase</td>
+<td>cocok</td>
+<td>bisa, tapi berlebihan</td>
+</tr>
+<tr>
+<td>Menumpuk 12 file bulanan</td>
+<td>menyiksa</td>
+<td>cocok</td>
+</tr>
+<tr>
+<td>Membersihkan ekspor yang formatnya sama tiap bulan</td>
+<td>berulang</td>
+<td>sekali saja</td>
+</tr>
+<tr>
+<td>Mengubah tabel melebar jadi memanjang</td>
+<td>hampir mustahil</td>
+<td>dua klik</td>
+</tr>
+<tr>
+<td>Data lebih dari satu juta baris</td>
+<td>tidak muat</td>
+<td>bisa, lewat Data Model</td>
+</tr>
+</tbody>
+</table></div>
+<p>Di Excel 365 pintunya ada di <strong>Data &gt; Get Data</strong>. Di Excel 2016 namanya <strong>Data &gt; New Query</strong>, di kelompok Get &amp; Transform. Isinya sama.</p>
+<h2 id="menggabungkan-satu-folder">Menggabungkan satu folder<a class="heading-anchor" href="#menggabungkan-satu-folder" aria-label="Tautan ke bagian Menggabungkan satu folder">#</a></h2>
+
+<ol>
+<li><strong>Data &gt; Get Data &gt; From File &gt; From Folder</strong> (Excel 2016: New Query &gt; From File &gt; From Folder). Pilih folder <code>pelamar</code>.</li>
+<li>Muncul daftar sembilan file. Klik <strong>Combine &amp; Transform Data</strong>. Di Excel 2016 tombolnya bernama <strong>Combine &amp; Edit</strong>, atau berupa ikon dua panah ke bawah di judul kolom Content.</li>
+<li>Jendela berikutnya menampilkan contoh dari file pertama. Pastikan pemisahnya koma dan huruf-hurufnya terbaca, lalu OK.</li>
+<li>Editor terbuka. Kolom pertama bernama <code>Source.Name</code>, berisi nama file asalnya. Biarkan, karena nanti berguna untuk melacak.</li>
+<li>Di kanan ada <strong>Applied Steps</strong>, rekaman semua langkahmu. Klik salah satu untuk melihat keadaan data di titik itu.</li>
+<li><strong>Home &gt; Close &amp; Load</strong>.</li>
+</ol>
+<p>Hasilnya satu tabel berisi <strong>240 baris</strong>. Cocokkan dengan sheet Rekrutmen: jumlahnya juga 240. Kalau bedanya satu file penuh, ada bulan yang tidak terbaca.</p>
+<p>Sekarang bagian yang menyenangkan. Salin salah satu file, ganti namanya jadi <code>pelamar-2026-10.csv</code>, taruh di folder yang sama, lalu tekan <strong>Data &gt; Refresh All</strong>. Barisnya bertambah tanpa kamu menyentuh apa pun. Hapus lagi salinannya setelah selesai.</p>
+<h2 id="membaca-langkah-di-balik-layar">Membaca langkah di balik layar<a class="heading-anchor" href="#membaca-langkah-di-balik-layar" aria-label="Tautan ke bagian Membaca langkah di balik layar">#</a></h2>
+<p>Setiap langkah ditulis dalam bahasa bernama M. Kamu tidak perlu menghafalnya, tapi membacanya menolong saat ada yang rusak. Buka <strong>View &gt; Advanced Editor</strong>. Versi ringkas dari penggabungan tadi seperti ini:</p>
+<pre><code>let
+    Sumber = Folder.Files(&quot;C:\latihan\pelamar&quot;),
+    HanyaCsv = Table.SelectRows(Sumber, each [Extension] = &quot;.csv&quot;),
+    Baca = Table.AddColumn(HanyaCsv, &quot;Isi&quot;,
+        each Table.PromoteHeaders(Csv.Document([Content], [Delimiter=&quot;,&quot;, Encoding=65001]))),
+    Pilih = Table.SelectColumns(Baca, {&quot;Name&quot;, &quot;Isi&quot;}),
+    Buka = Table.ExpandTableColumn(Pilih, &quot;Isi&quot;,
+        {&quot;kandidat_id&quot;, &quot;posisi&quot;, &quot;departemen&quot;, &quot;sumber&quot;,
+         &quot;tgl_melamar&quot;, &quot;tahap_terakhir&quot;, &quot;status_akhir&quot;}),
+    Tipe = Table.TransformColumnTypes(Buka, {{&quot;tgl_melamar&quot;, type date}})
+in
+    Tipe</code></pre>
+<p>Bacanya dari atas ke bawah. Setiap baris mengambil hasil baris sebelumnya, mengubahnya sedikit, lalu memberinya nama. <code>each</code> artinya "untuk setiap baris". <code>Encoding=65001</code> adalah UTF-8, supaya huruf seperti é tidak rusak.</p>
+<p>Kamu bisa menempelkan kode ini ke query kosong (<strong>Get Data &gt; From Other Sources &gt; Blank Query</strong>, lalu Advanced Editor), ganti alamat foldernya, dan hasilnya sama.</p>
+<h2 id="dari-melebar-ke-memanjang">Dari melebar ke memanjang<a class="heading-anchor" href="#dari-melebar-ke-memanjang" aria-label="Tautan ke bagian Dari melebar ke memanjang">#</a></h2>
+<p>Sheet Survei punya satu kolom untuk tiap pertanyaan, Q1 sampai Q7. Bentuk itu enak diisi tapi sulit diringkas. PivotTable butuh satu kolom berisi nama soal dan satu kolom berisi skornya.</p>
+<ol>
+<li>Klik di dalam data Survei, lalu <strong>Data &gt; From Table/Range</strong>.</li>
+<li>Tahan Ctrl, pilih kolom yang <strong>tetap</strong>: Responden, Departemen, Masa_Kerja, dan eNPS_0_10.</li>
+<li>Klik kanan &gt; <strong>Unpivot Other Columns</strong>.</li>
+<li>Ganti nama kolom Attribute jadi <code>Soal</code> dan Value jadi <code>Skor</code>.</li>
+<li><strong>Close &amp; Load</strong>.</li>
+</ol>
+<p>Pilih <strong>Unpivot Other Columns</strong>, bukan Unpivot Columns. Kalau tahun depan ada Q8, ia ikut terbalik otomatis karena yang kamu sebut adalah kolom yang tetap, bukan kolom yang dibalik.</p>
+<p>Hasilnya <strong>1.714 baris</strong>, bukan 250 x 7 = 1.750. Selisih 36 itu sel yang tidak dijawab. Power Query membuang sel kosong saat unpivot, tanpa memberi tahu. Untuk rata-rata, itu benar. Untuk menghitung tingkat jawaban, kamu perlu tahu bahwa mereka hilang.</p>
+<h2 id="append-dan-merge">Append dan Merge<a class="heading-anchor" href="#append-dan-merge" aria-label="Tautan ke bagian Append dan Merge">#</a></h2>
+<p>Dua istilah ini sering tertukar.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Append</th>
+<th>Merge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artinya</td>
+<td>menumpuk baris ke bawah</td>
+<td>menempel kolom ke samping</td>
+</tr>
+<tr>
+<td>Kapan</td>
+<td>data yang sama dari periode atau cabang berbeda</td>
+<td>data berbeda tentang hal yang sama</td>
+</tr>
+<tr>
+<td>Kembarannya di SQL</td>
+<td><code>UNION ALL</code></td>
+<td><code>JOIN</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Merge menawarkan enam jenis. Tiga yang paling sering dipakai:</p>
+<ul>
+<li><strong>Left Outer</strong>: semua baris tabel pertama tetap, yang tidak punya pasangan berisi null. Ini pengganti VLOOKUP.</li>
+<li><strong>Inner</strong>: hanya yang ada di keduanya.</li>
+<li><strong>Left Anti</strong>: hanya yang <strong>tidak</strong> punya pasangan. Alat terbaik untuk mencari data yang hilang.</li>
+</ul>
+<p>Coba yang terakhir: muat sheet Karyawan dan Data_Kotor, lalu <strong>Home &gt; Merge Queries as New</strong>, pilih kolom ID di keduanya, jenis Left Anti. Yang tersisa adalah karyawan yang tidak ada di Data_Kotor. Jumlahnya 260, yaitu 300 dikurangi 40 ID yang berbeda.</p>
+<p>Perhatikan satu hal: Merge juga bisa melipatgandakan baris kalau kunci di tabel kedua tidak unik. Data_Kotor punya lima ID kembar. Hapus duplikatnya dulu.</p>
+<h2 id="meringkas-tanpa-pivottable">Meringkas tanpa PivotTable<a class="heading-anchor" href="#meringkas-tanpa-pivottable" aria-label="Tautan ke bagian Meringkas tanpa PivotTable">#</a></h2>
+<p><strong>Transform &gt; Group By</strong> bekerja seperti <code>GROUP BY</code> di SQL. Pilih mode Advanced untuk beberapa hitungan sekaligus. Dari data pelamar, kelompokkan menurut <code>sumber</code>, hitung jumlah barisnya, dan jumlah yang diterima:</p>
+<pre><code>= Table.Group(Tipe, {&quot;sumber&quot;}, {
+    {&quot;pelamar&quot;, each Table.RowCount(_), Int64.Type},
+    {&quot;diterima&quot;, each Table.RowCount(
+        Table.SelectRows(_, each [status_akhir] = &quot;Diterima&quot;)), Int64.Type}})</code></pre>
+<p>Hasil yang benar: Referral 29 pelamar dan 8 diterima, Jobstreet 73 dan 8, LinkedIn 71 dan 6, Kampus 35 dan 3, Website 32 dan 1.</p>
+<p>Pakai Group By kalau ringkasannya akan diolah lagi. Kalau hanya untuk dibaca, PivotTable lebih luwes.</p>
+<h2 id="kolom-tambahan-dengan-logika">Kolom tambahan dengan logika<a class="heading-anchor" href="#kolom-tambahan-dengan-logika" aria-label="Tautan ke bagian Kolom tambahan dengan logika">#</a></h2>
+<p><strong>Add Column &gt; Conditional Column</strong> membuat <code>IF</code> bertingkat lewat menu. <strong>Add Column &gt; Custom Column</strong> untuk rumus sendiri. Bahasanya sedikit berbeda dari Excel:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Excel</th>
+<th>Power Query (M)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IF(A2&gt;=7,"ya","tidak")</code></td>
+<td><code>if [skor] &gt;= 7 then "ya" else "tidak"</code></td>
+</tr>
+<tr>
+<td><code>A2&amp;" "&amp;B2</code></td>
+<td><code>[depan] &amp; " " &amp; [belakang]</code></td>
+</tr>
+<tr>
+<td><code>LEFT(A2,3)</code></td>
+<td><code>Text.Start([kode], 3)</code></td>
+</tr>
+<tr>
+<td><code>TRIM(A2)</code></td>
+<td><code>Text.Trim([nama])</code></td>
+</tr>
+<tr>
+<td><code>YEAR(A2)</code></td>
+<td><code>Date.Year([tanggal])</code></td>
+</tr>
+<tr>
+<td><code>IFERROR(...,0)</code></td>
+<td><code>try ... otherwise 0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>M membedakan huruf besar dan kecil. <code>If</code> atau <code>text.trim</code> langsung ditolak.</p>
+<h2 id="alamat-folder-yang-tidak-dikunci">Alamat folder yang tidak dikunci<a class="heading-anchor" href="#alamat-folder-yang-tidak-dikunci" aria-label="Tautan ke bagian Alamat folder yang tidak dikunci">#</a></h2>
+<p>Kode di atas menyebut <code>C:\latihan\pelamar</code>. Di laptop orang lain, alamatnya beda, dan querynya mati. Simpan alamat itu di sel supaya mudah diganti:</p>
+<ol>
+<li>Di lembar kosong, ketik alamat foldernya di satu sel.</li>
+<li>Klik sel itu, lalu di <strong>Name Box</strong> (kiri atas, tempat tertulis A1) ketik <code>alamat_folder</code> dan tekan Enter.</li>
+<li>Ganti baris pertama kodenya:</li>
+</ol>
+<pre><code>    Alamat = Excel.CurrentWorkbook(){[Name=&quot;alamat_folder&quot;]}[Content]{0}[Column1],
+    Sumber = Folder.Files(Alamat),</code></pre>
+<p>Siapa pun yang menerima file ini cukup mengganti isi satu sel, lalu Refresh.</p>
+<h2 id="memuat-ke-mana">Memuat ke mana<a class="heading-anchor" href="#memuat-ke-mana" aria-label="Tautan ke bagian Memuat ke mana">#</a></h2>
+<p><strong>Close &amp; Load To...</strong> memberi empat pilihan:</p>
+<ul>
+<li><strong>Table</strong>: hasilnya muncul di lembar. Cocok untuk data kecil.</li>
+<li><strong>PivotTable Report</strong>: langsung jadi PivotTable.</li>
+<li><strong>Only Create Connection</strong>: tidak ditampilkan. Pakai untuk query perantara supaya file tidak penuh lembar yang tidak dibaca siapa pun.</li>
+<li><strong>Add this data to the Data Model</strong>: dimuat ke mesin yang sanggup menampung jutaan baris. Ini pintu masuk modul berikutnya.</li>
+</ul>
+<p>Supaya selalu segar, klik kanan query &gt; Properties &gt; centang <strong>Refresh data when opening the file</strong>.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>The column 'x' of the table wasn't found</code></td>
+<td>nama kolom di file baru berubah</td>
+<td>samakan namanya, atau ubah langkah Changed Type</td>
+</tr>
+<tr>
+<td>Tanggal jadi <code>Error</code> atau hari dan bulan tertukar</td>
+<td>formatnya hari/bulan/tahun</td>
+<td>Change Type &gt; Using Locale &gt; Indonesian</td>
+</tr>
+<tr>
+<td>Satu kolom penuh null dari bulan tertentu</td>
+<td>judul kolom di file itu berbeda</td>
+<td>filter <code>Source.Name</code>, periksa filenya</td>
+</tr>
+<tr>
+<td><code>Formula.Firewall</code></td>
+<td>alamat dari sel digabung dengan sumber luar</td>
+<td>File &gt; Options and settings &gt; Query Options &gt; Privacy, setel sama untuk file ini</td>
+</tr>
+<tr>
+<td>Refresh lambat</td>
+<td>terlalu banyak query dimuat ke lembar</td>
+<td>jadikan Connection Only</td>
+</tr>
+<tr>
+<td>Baris berkurang setelah unpivot</td>
+<td>sel kosong dibuang</td>
+<td>ganti null dengan nilai penanda sebelum unpivot kalau perlu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Biasakan memeriksa jumlah baris setelah setiap Refresh. Satu <code>=ROWS(NamaTabel)</code> di lembar ringkasan sudah cukup untuk mendeteksi bulan yang hilang.</p>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-10.1"><p class="soal__no">10.1</p><div class="soal__isi"><p>Gabungkan sembilan file pelamar. Berapa pelamar di bulan Maret 2026, dan berapa yang diterima dari bulan itu?</p><details><summary>Lihat jawaban</summary><p>21 pelamar, 5 diterima. Itu bulan dengan persentase diterima tertinggi, 23,8 persen.</p></details></div></div>
+<div class="soal" id="soal-10.2"><p class="soal__no">10.2</p><div class="soal__isi"><p>Unpivot sheet Survei, lalu buat PivotTable: Departemen di Rows, Soal di Columns, rata-rata Skor di Values. Pertanyaan mana yang paling rendah untuk Sales?</p><details><summary>Lihat jawaban</summary><p>Q4, umpan balik atasan, rata-rata 2,31. Q5 bernada negatif, jadi angkanya tidak boleh dibandingkan langsung dengan yang lain.</p></details></div></div>
+<div class="soal" id="soal-10.3"><p class="soal__no">10.3</p><div class="soal__isi"><p>Bersihkan sheet Data_Kotor sepenuhnya dengan Power Query: duplikat, spasi, departemen, gaji, dan tanggal. Total gajinya harus sama dengan jawaban 5.4 di modul Data cleaning. Berapa langkah yang tercatat di Applied Steps?</p><details><summary>Lihat jawaban</summary><p>40 baris, total gaji Rp384.900.000. Jumlah langkahnya bebas, biasanya 10 sampai 15. Beri nama yang jelas dengan klik kanan &gt; Rename, supaya kamu masih mengerti tiga bulan lagi.</p></details></div></div>
+<div class="soal" id="soal-10.4"><p class="soal__no">10.4</p><div class="soal__isi"><p>(Tantangan) Buat query yang menampilkan hanya bulan yang jumlah pelamarnya turun dibanding bulan sebelumnya. Petunjuk: Group By per bulan, tambah Index Column mulai dari 0 dan satu lagi mulai dari 1, lalu Merge query itu dengan dirinya sendiri.</p><details><summary>Lihat jawaban</summary><p>Lima bulan: Februari (29 ke 26), Maret (26 ke 21), Mei (32 ke 22), Agustus (32 ke 31), dan September (31 ke 23).</p></details></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-10" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Power Query</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-10", "title": "Power Query", "questions": [{"id": "da-10-01", "q": "Laporan yang sama dibuat dari ekspor baru setiap bulan. Alat Excel mana yang paling menghemat waktu?", "options": ["Power Query, karena langkahnya direkam dan bisa di-Refresh", "Flash Fill, karena menebak polanya", "Conditional Formatting, karena otomatis memberi warna", "Goal Seek, karena mencari nilai yang cocok"], "answer": 0, "explain": "Power Query mengulang semua langkah pada data baru. Flash Fill menghasilkan nilai mati yang harus diulang manual."}, {"id": "da-10-02", "q": "Dua belas file bulanan dengan kolom yang sama ditumpuk jadi satu. Itu disebut apa?", "options": ["Group By", "Pivot", "Merge", "Append"], "answer": 3, "explain": "Append menumpuk baris ke bawah. Merge menempel kolom ke samping."}, {"id": "da-10-03", "q": "Kenapa memilih Unpivot Other Columns, bukan Unpivot Columns?", "options": ["Kolom baru di masa depan ikut terbalik otomatis", "Sel kosong tidak ikut dibuang", "Hasilnya lebih cepat dimuat", "Nama kolomnya otomatis berbahasa Indonesia"], "answer": 0, "explain": "Yang disebut adalah kolom yang tetap. Semua sisanya dibalik, termasuk yang belum ada hari ini."}, {"id": "da-10-04", "q": "Survei 250 responden dengan 7 soal menghasilkan 1.714 baris setelah unpivot. Ke mana 36 lainnya?", "options": ["Sel yang tidak dijawab dibuang oleh Power Query", "Ada responden yang tercatat dua kali", "Soal Q7 tidak ikut dibalik", "Power Query hanya memuat sebagian contoh"], "answer": 0, "explain": "Unpivot membuang null tanpa pemberitahuan. Ingat ini kalau menghitung tingkat jawaban."}, {"id": "da-10-05", "q": "Kamu ingin tahu karyawan mana yang belum ada di daftar pelatihan. Jenis Merge yang paling tepat?", "options": ["Left Anti", "Full Outer", "Inner", "Left Outer"], "answer": 0, "explain": "Left Anti menyisakan baris tabel pertama yang tidak punya pasangan."}, {"id": "da-10-06", "q": "Setelah Refresh, muncul pesan kolom `Sumber` tidak ditemukan. Penyebab paling mungkin?", "options": ["Excel perlu dimulai ulang", "Filenya terlalu besar", "Query-nya belum disimpan", "Judul kolom di file baru berbeda"], "answer": 3, "explain": "Langkah Changed Type menyebut nama kolom. Kalau satu file mengubahnya, langkah itu gagal."}, {"id": "da-10-07", "q": "Fungsi M mana yang benar untuk membuang spasi di ujung teks?", "options": ["`TRIM([nama])`", "`Trim.Text([nama])`", "`text.trim([nama])`", "`Text.Trim([nama])`"], "answer": 3, "explain": "M membedakan huruf besar dan kecil, dan nama fungsinya selalu diawali kelompoknya."}, {"id": "da-10-08", "q": "Kapan memakai Only Create Connection?", "options": ["Untuk data yang hanya boleh dibuka satu orang", "Untuk query perantara yang hasilnya tidak perlu ditampilkan", "Untuk file yang tidak punya judul kolom", "Untuk menghubungkan dua komputer"], "answer": 1, "explain": "File jadi lebih ringan dan pembaca tidak bingung melihat lembar setengah jadi."}, {"id": "da-10-09", "q": "Kolom tanggal berisi `05/03/2026` yang artinya 5 Maret. Cara aman mengubah tipenya?", "options": ["Change Type > Using Locale, pilih Indonesian", "Biarkan sebagai teks", "Change Type > Date", "Replace Values garis miring jadi tanda hubung"], "answer": 0, "explain": "Tanpa locale, Excel berpengaturan Amerika membacanya 3 Mei."}, {"id": "da-10-10", "q": "Pemeriksaan paling sederhana setelah setiap Refresh?", "options": ["Mengurutkan ulang kolom pertama", "Membuka Advanced Editor", "Memeriksa warna tabelnya", "Membandingkan jumlah baris dengan yang seharusnya"], "answer": 3, "explain": "Bulan yang hilang atau data yang berlipat langsung kelihatan dari jumlah barisnya."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-08-statistik-untuk-analis.html"><span class="pager__hint">Sebelumnya, Intermediate</span><span class="pager__title">Statistik untuk analis</span></a><a class="pager__link pager__link--next" href="da-11-model-data-dan-dax.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Model data &amp; DAX</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

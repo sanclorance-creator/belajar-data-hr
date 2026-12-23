@@ -1,0 +1,408 @@
+{
+ "halaman": 1,
+ "total_halaman": 4,
+ "total_data": 179,
+ "berikutnya": "karyawan-2.json",
+ "data": [
+  {
+   "id": "KRY-0003",
+   "nama": "Agus Purnomo",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Bandung",
+   "tanggal_masuk": "2019-02-19"
+  },
+  {
+   "id": "KRY-0005",
+   "nama": "Lukman Sinaga",
+   "departemen": "Keuangan",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2023-04-09"
+  },
+  {
+   "id": "KRY-0007",
+   "nama": "Andi Siregar",
+   "departemen": "Marketing",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2020-03-01"
+  },
+  {
+   "id": "KRY-0011",
+   "nama": "Hana Siregar",
+   "departemen": "Keuangan",
+   "level": "Staff",
+   "kota": "Bandung",
+   "tanggal_masuk": "2026-10-23"
+  },
+  {
+   "id": "KRY-0014",
+   "nama": "Dani Rahman",
+   "departemen": "Marketing",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2026-02-24"
+  },
+  {
+   "id": "KRY-0015",
+   "nama": "Agus Simanjuntak",
+   "departemen": "HR",
+   "level": "Staff",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2024-07-06"
+  },
+  {
+   "id": "KRY-0016",
+   "nama": "Oki Harahap",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Medan",
+   "tanggal_masuk": "2021-04-05"
+  },
+  {
+   "id": "KRY-0017",
+   "nama": "Citra Pohan",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Bandung",
+   "tanggal_masuk": "2021-11-15"
+  },
+  {
+   "id": "KRY-0019",
+   "nama": "Tari Tanjung",
+   "departemen": "HR",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2023-07-18"
+  },
+  {
+   "id": "KRY-0020",
+   "nama": "Kevin Setiawan",
+   "departemen": "Sales",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2024-01-02"
+  },
+  {
+   "id": "KRY-0021",
+   "nama": "Ayu Wijaya",
+   "departemen": "Operasional",
+   "level": "Supervisor",
+   "kota": "Makassar",
+   "tanggal_masuk": "2023-05-17"
+  },
+  {
+   "id": "KRY-0023",
+   "nama": "Lukman Harahap",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2020-10-19"
+  },
+  {
+   "id": "KRY-0026",
+   "nama": "Gilang Pohan",
+   "departemen": "Keuangan",
+   "level": "Staff",
+   "kota": "Medan",
+   "tanggal_masuk": "2022-12-30"
+  },
+  {
+   "id": "KRY-0028",
+   "nama": "Yuni Purnomo",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2020-09-05"
+  },
+  {
+   "id": "KRY-0029",
+   "nama": "Dimas Wijaya",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2020-03-19"
+  },
+  {
+   "id": "KRY-0030",
+   "nama": "Rizky Simanjuntak",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Bandung",
+   "tanggal_masuk": "2021-03-06"
+  },
+  {
+   "id": "KRY-0032",
+   "nama": "Yuni Rahman",
+   "departemen": "Sales",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2021-01-06"
+  },
+  {
+   "id": "KRY-0034",
+   "nama": "Tiara Susanto",
+   "departemen": "Sales",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2024-03-21"
+  },
+  {
+   "id": "KRY-0035",
+   "nama": "Hendra Siregar",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2023-12-18"
+  },
+  {
+   "id": "KRY-0037",
+   "nama": "Rara Hakim",
+   "departemen": "Marketing",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2024-06-13"
+  },
+  {
+   "id": "KRY-0038",
+   "nama": "Mega Sinaga",
+   "departemen": "Keuangan",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2026-06-27"
+  },
+  {
+   "id": "KRY-0040",
+   "nama": "Maya Mahendra",
+   "departemen": "IT",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2025-07-17"
+  },
+  {
+   "id": "KRY-0041",
+   "nama": "Yusuf Hidayat",
+   "departemen": "Marketing",
+   "level": "Staff",
+   "kota": "Medan",
+   "tanggal_masuk": "2022-04-23"
+  },
+  {
+   "id": "KRY-0044",
+   "nama": "Eka Firmansyah",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2023-09-15"
+  },
+  {
+   "id": "KRY-0045",
+   "nama": "Nanda Susanto",
+   "departemen": "Marketing",
+   "level": "Staff",
+   "kota": "Makassar",
+   "tanggal_masuk": "2021-02-21"
+  },
+  {
+   "id": "KRY-0046",
+   "nama": "Wahyu Pohan",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2022-04-28"
+  },
+  {
+   "id": "KRY-0048",
+   "nama": "Agus Situmorang",
+   "departemen": "HR",
+   "level": "Supervisor",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2021-04-03"
+  },
+  {
+   "id": "KRY-0049",
+   "nama": "Sigit Lubis",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2026-03-05"
+  },
+  {
+   "id": "KRY-0051",
+   "nama": "Arif Hakim",
+   "departemen": "Sales",
+   "level": "Manager",
+   "kota": "Bandung",
+   "tanggal_masuk": "2022-07-13"
+  },
+  {
+   "id": "KRY-0053",
+   "nama": "Bunga Nugroho",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Medan",
+   "tanggal_masuk": "2021-09-20"
+  },
+  {
+   "id": "KRY-0054",
+   "nama": "Ilham Nugroho",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2020-06-16"
+  },
+  {
+   "id": "KRY-0055",
+   "nama": "Teguh Ramadhan",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2024-09-20"
+  },
+  {
+   "id": "KRY-0058",
+   "nama": "Muhammad Pohan",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2018-05-04"
+  },
+  {
+   "id": "KRY-0059",
+   "nama": "Agus Situmorang",
+   "departemen": "Keuangan",
+   "level": "Staff",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2024-03-06"
+  },
+  {
+   "id": "KRY-0060",
+   "nama": "Eko Saputra",
+   "departemen": "Marketing",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2019-07-16"
+  },
+  {
+   "id": "KRY-0061",
+   "nama": "Putri Tanjung",
+   "departemen": "Sales",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2024-02-12"
+  },
+  {
+   "id": "KRY-0063",
+   "nama": "Gita Hartono",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2019-03-11"
+  },
+  {
+   "id": "KRY-0064",
+   "nama": "Lestari Ramadhan",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2026-06-06"
+  },
+  {
+   "id": "KRY-0065",
+   "nama": "Dani Lubis",
+   "departemen": "Keuangan",
+   "level": "Staff",
+   "kota": "Bandung",
+   "tanggal_masuk": "2025-01-18"
+  },
+  {
+   "id": "KRY-0066",
+   "nama": "Putri Wijaya",
+   "departemen": "HR",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2023-09-18"
+  },
+  {
+   "id": "KRY-0067",
+   "nama": "Eko Sembiring",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2022-12-13"
+  },
+  {
+   "id": "KRY-0068",
+   "nama": "Oki Sembiring",
+   "departemen": "Operasional",
+   "level": "Supervisor",
+   "kota": "Makassar",
+   "tanggal_masuk": "2020-06-23"
+  },
+  {
+   "id": "KRY-0069",
+   "nama": "Raka Saputra",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2022-03-26"
+  },
+  {
+   "id": "KRY-0071",
+   "nama": "Eko Purnomo",
+   "departemen": "HR",
+   "level": "Staff",
+   "kota": "Medan",
+   "tanggal_masuk": "2018-08-01"
+  },
+  {
+   "id": "KRY-0072",
+   "nama": "Ilham Hidayat",
+   "departemen": "Operasional",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2022-09-30"
+  },
+  {
+   "id": "KRY-0074",
+   "nama": "Reza Hakim",
+   "departemen": "Keuangan",
+   "level": "Staff",
+   "kota": "Bandung",
+   "tanggal_masuk": "2026-01-23"
+  },
+  {
+   "id": "KRY-0075",
+   "nama": "Arif Daulay",
+   "departemen": "IT",
+   "level": "Supervisor",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2026-01-27"
+  },
+  {
+   "id": "KRY-0076",
+   "nama": "Yusuf Susanto",
+   "departemen": "IT",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2023-09-08"
+  },
+  {
+   "id": "KRY-0080",
+   "nama": "Tiara Lubis",
+   "departemen": "Marketing",
+   "level": "Staff",
+   "kota": "Jakarta",
+   "tanggal_masuk": "2023-10-29"
+  },
+  {
+   "id": "KRY-0081",
+   "nama": "Eka Susanto",
+   "departemen": "Operasional",
+   "level": "Staff",
+   "kota": "Surabaya",
+   "tanggal_masuk": "2022-04-29"
+  }
+ ]
+}

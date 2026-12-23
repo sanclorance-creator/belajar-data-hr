@@ -1,78 +1,10 @@
-<div class="workspace-content progress-page">
-          <header class="page-head">
-            <h1 class="page-head__title">Progres belajarmu</h1>
-            <p class="page-head__lead">
-              Progres disimpan di browser perangkat ini. Untuk pindah ke perangkat lain, pakai Kunci Progres.
-            </p>
-          </header>
-
-          <section class="page-section" aria-label="Angka ringkasan progres">
-            <div id="progress-summary">
-              <p class="muted-note">Memuat ringkasan progres…</p>
-            </div>
-          </section>
-
-          <div class="progress-layout">
-            <section class="progress-layout__main" aria-labelledby="progress-table-title">
-              <h2 class="section-subtitle" id="progress-table-title">Daftar modul</h2>
-              <div id="progress-list">
-                <p class="muted-note">Memuat daftar modul…</p>
-              </div>
-            </section>
-
-            <div class="progress-layout__side">
-              <section class="surface-card sync-card" aria-labelledby="sync-title">
-                <div class="sync-card__head">
-                  <h2 class="section-subtitle" id="sync-title">Kunci Progres: pindah tanpa akun</h2>
-                  <ol class="sync-steps">
-                    <li>Di perangkat lama, salin kode di bawah.</li>
-                    <li>Buka website ini di perangkat baru, masuk ke halaman Progres.</li>
-                    <li>Tempel kodenya, lalu pilih Gabungkan.</li>
-                  </ol>
-                </div>
-
-                <div class="sync-box">
-                  <p class="sync-box__label">Kode perangkat ini</p>
-                  <div class="sync-box__row">
-                    <output id="sync-code" class="sync-code" aria-label="Kunci Progres saat ini">Memuat…</output>
-                    <button type="button" id="sync-copy" class="btn btn--ghost btn--sm">Salin kode</button>
-                  </div>
-                </div>
-
-                <div class="sync-form">
-                  <label class="field-label" for="sync-input">Punya kode dari perangkat lain?</label>
-                  <input
-                    id="sync-input"
-                    class="sync-input"
-                    type="text"
-                    placeholder="Tempel kode di sini"
-                    autocomplete="off"
-                    spellcheck="false"
-                    autocapitalize="characters"
-                    aria-describedby="sync-hint"
-                  >
-                  <div class="sync-form__actions">
-                    <button type="button" id="sync-merge" class="btn btn--primary">Gabungkan</button>
-                    <button type="button" id="sync-replace" class="btn btn--ghost">Timpa</button>
-                  </div>
-                  <p class="sync-hint" id="sync-hint">
-                    Gabungkan = ambil progres terbaik dari kedua perangkat (disarankan).
-                    Timpa = ganti progres di perangkat ini dengan isi kode.
-                  </p>
-                  <p id="sync-msg" class="sync-msg" role="status" aria-live="polite"></p>
-                </div>
-              </section>
-
-              <section class="danger-zone" aria-label="Pengaturan ulang progres">
-                <div class="danger-zone__text">
-                  <h2 class="danger-zone__title">Mulai ulang di perangkat ini</h2>
-                  <p class="danger-zone__desc">
-                    Menghapus semua tanda selesai dan skor kuis yang tersimpan di browser ini.
-                  </p>
-                </div>
-                <button type="button" id="progress-reset" class="btn btn--danger btn--sm">Hapus progres di perangkat ini</button>
-                <p id="reset-msg" class="sync-msg" role="status" aria-live="polite"></p>
-              </section>
-            </div>
-          </div>
-        </div>
+<header class="kepala"><div class="wadah"><h1>Progres</h1><p>Yang sudah kamu kuasai, dan apa yang tinggal dikerjakan. Semuanya tersimpan di browser perangkat ini.</p></div></header>
+<div class="lembar baca"><div class="badan">
+  <section aria-label="Ringkasan"><dl class="angka" id="progress-summary"></dl></section>
+  <section aria-labelledby="rp-judul"><h2 id="rp-judul">Rapor tiap batu</h2><div class="rapor" id="rapor" style="margin-top:1.25rem"><p>Memuat progres.</p></div></section>
+  <section class="sinkron" aria-label="Pindah perangkat">
+    <div><h2>Pindahkan ke perangkat lain</h2><ol><li>Salin kode di bawah.</li><li>Buka situs ini di perangkat baru, masuk ke halaman Progres.</li><li>Tempel kodenya, lalu pilih Gabungkan.</li></ol><output id="sync-code" class="sync-code" aria-label="Kunci Progres saat ini">Memuat</output><div class="baris-aksi"><button type="button" id="sync-copy" class="btn btn--ghost btn--sm">Salin kode</button></div></div>
+    <div><h2>Punya kode dari perangkat lain?</h2><label class="sr-only" for="sync-input">Kode dari perangkat lain</label><input id="sync-input" class="sync-input" type="text" placeholder="Tempel kode di sini" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="sync-hint"><div class="baris-aksi"><button type="button" id="sync-merge" class="btn btn--primary btn--sm">Gabungkan</button><button type="button" id="sync-replace" class="btn btn--ghost btn--sm">Timpa</button></div><p id="sync-hint" class="alat__ket">Gabungkan mengambil progres terbaik dari kedua perangkat. Timpa mengganti isi perangkat ini. Kode lama yang lebih pendek tetap bisa dipakai.</p><p id="sync-msg" class="sync-msg" role="status" aria-live="polite"></p></div>
+  </section>
+  <section aria-labelledby="hps"><h2 id="hps">Mulai ulang</h2><p>Menghapus semua tanda selesai, nilai kuis, dan nilai ujian di browser ini.</p><div class="baris-aksi"><button type="button" id="progress-reset" class="btn btn--danger btn--sm">Hapus progres di perangkat ini</button></div><p id="reset-msg" class="sync-msg" role="status" aria-live="polite"></p></section>
+</div></div>

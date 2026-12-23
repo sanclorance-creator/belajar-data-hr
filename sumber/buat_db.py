@@ -33,10 +33,14 @@ def buat():
     CREATE TABLE survei (
       responden TEXT PRIMARY KEY, departemen TEXT, masa_kerja TEXT,
       q1 INTEGER, q2 INTEGER, q3 INTEGER, q4 INTEGER, q5 INTEGER, q6 INTEGER, q7 INTEGER, enps INTEGER);
+    CREATE TABLE data_kotor (
+      id TEXT, nama TEXT, gender TEXT, departemen TEXT, kota TEXT, tanggal_masuk TEXT, gaji TEXT);
     """)
     for sheet, tabel in [("Karyawan", "karyawan"), ("Rekrutmen", "rekrutmen"), ("Survei", "survei")]:
         df = rapikan(x[sheet]).rename(columns={"enps_0_10": "enps"})
         con.executemany(f"INSERT INTO {tabel} VALUES ({','.join('?' * len(df.columns))})", df.values.tolist())
+    kotor = rapikan(pd.read_excel(XLSX, sheet_name="Data_Kotor", dtype=str))
+    con.executemany("INSERT INTO data_kotor VALUES (?,?,?,?,?,?,?)", kotor.values.tolist())
     # Tabel tambahan khusus jalur SQL (fiktif). HR belum punya kepala; Legal baru dibentuk dan belum ada orangnya.
     con.executemany("INSERT INTO departemen VALUES (?,?,?)", [
         ("HR", None, 20), ("IT", "KRY-0250", 26), ("Keuangan", "KRY-0090", 22), ("Legal", None, 3),

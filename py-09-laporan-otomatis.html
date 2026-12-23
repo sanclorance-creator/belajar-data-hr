@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan yang jalan sendiri | Python</title>
+  <meta name="description" content="Mengolah satu folder berisi banyak file, membuat Excel berformat dari Python, dan menjadwalkannya di Windows.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="py-09-laporan-otomatis" data-jalur="py" data-minutes="90">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Intermediate</span><span>Modul 3 dari 3</span></nav><h1>Laporan yang jalan sendiri</h1><p class="bab__lead">Mengubah pekerjaan rutin tiap bulan jadi satu skrip yang membaca folder, memeriksa datanya, menulis Excel yang siap dikirim, lalu berjalan sendiri sesuai jadwal.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Mengolah satu folder berisi banyak file</li><li>Membuat Excel berformat dari Python</li><li>Menjadwalkan skrip di Windows</li></ul></div><p class="bab__info">Sekitar 1 jam 30 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#membaca-satu-folder-sekaligus">Membaca satu folder sekaligus</a></li><li><a class="toc__link" href="#memeriksa-sebelum-menghitung">Memeriksa sebelum menghitung</a></li><li><a class="toc__link" href="#menyiapkan-ringkasan">Menyiapkan ringkasan</a></li><li><a class="toc__link" href="#excel-yang-enak-dibaca">Excel yang enak dibaca</a></li><li><a class="toc__link" href="#dari-notebook-ke-skrip">Dari notebook ke skrip</a></li><li><a class="toc__link" href="#menjadwalkan-di-windows">Menjadwalkan di Windows</a></li><li><a class="toc__link" href="#kalau-dijalankan-dua-kali">Kalau dijalankan dua kali</a></li><li><a class="toc__link" href="#kapan-sebaiknya-tidak-diotomatiskan">Kapan sebaiknya tidak diotomatiskan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose">
+<p>Bahan latihannya <code>pelamar-per-bulan.zip</code>: sembilan file CSV, satu untuk tiap bulan, persis seperti kiriman rutin dari sistem rekrutmen.</p>
+<h2 id="membaca-satu-folder-sekaligus">Membaca satu folder sekaligus<a class="heading-anchor" href="#membaca-satu-folder-sekaligus" aria-label="Tautan ke bagian Membaca satu folder sekaligus">#</a></h2>
+<div class="py"><pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">pathlib</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">Path</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">zipfile</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+
+<span class="k-k">with</span> <span class="k-n">zipfile</span><span class="k-o">.</span><span class="k-n">ZipFile</span><span class="k-p">(</span><span class="k-s2">"pelamar-per-bulan.zip"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">z</span><span class="k-p">:</span>
+    <span class="k-n">z</span><span class="k-o">.</span><span class="k-n">extractall</span><span class="k-p">(</span><span class="k-s2">"data"</span><span class="k-p">)</span>
+
+<span class="k-n">berkas</span> <span class="k-o">=</span> <span class="k-nb">sorted</span><span class="k-p">(</span><span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"data/pelamar"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">glob</span><span class="k-p">(</span><span class="k-s2">"*.csv"</span><span class="k-p">))</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">),</span> <span class="k-s2">"file, dari"</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">[</span><span class="k-mi">0</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">name</span><span class="k-p">,</span> <span class="k-s2">"sampai"</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">1</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">name</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">9 file, dari pelamar-2026-01.csv sampai pelamar-2026-09.csv</pre></div></div>
+<p><code>glob("*.csv")</code> mencari semua file yang namanya berakhiran <code>.csv</code>. Bulan depan, ketika file ke-10 masuk ke folder, tidak ada kode yang perlu diubah.</p>
+<p>Baca semuanya, tempelkan nama filenya sebagai kolom, lalu tumpuk jadi satu tabel:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">bagian</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_csv</span><span class="k-p">(</span><span class="k-n">f</span><span class="k-p">,</span> <span class="k-n">parse_dates</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"tgl_melamar"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">assign</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-o">=</span><span class="k-n">f</span><span class="k-o">.</span><span class="k-n">name</span><span class="k-p">)</span>
+          <span class="k-k">for</span> <span class="k-n">f</span> <span class="k-ow">in</span> <span class="k-n">berkas</span><span class="k-p">]</span>
+<span class="k-n">semua</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">concat</span><span class="k-p">(</span><span class="k-n">bagian</span><span class="k-p">,</span> <span class="k-n">ignore_index</span><span class="k-o">=</span><span class="k-kc">True</span><span class="k-p">)</span>
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-o">.</span><span class="k-n">shape</span><span class="k-p">)</span>
+<span class="k-n">semua</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">(240, 8)</pre><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>kandidat_id</th>
+      <th>posisi</th>
+      <th>departemen</th>
+      <th>sumber</th>
+      <th>tgl_melamar</th>
+      <th>tahap_terakhir</th>
+      <th>status_akhir</th>
+      <th>berkas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>KDT-126</td>
+      <td>Admin Gudang</td>
+      <td>Operasional</td>
+      <td>Referral</td>
+      <td>2026-01-05</td>
+      <td>Offering</td>
+      <td>Diterima</td>
+      <td>pelamar-2026-01.csv</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>KDT-137</td>
+      <td>Staff Operasional</td>
+      <td>Operasional</td>
+      <td>Referral</td>
+      <td>2026-01-05</td>
+      <td>Screening CV</td>
+      <td>Tidak lolos</td>
+      <td>pelamar-2026-01.csv</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>KDT-121</td>
+      <td>Staff Operasional</td>
+      <td>Operasional</td>
+      <td>LinkedIn</td>
+      <td>2026-01-06</td>
+      <td>Psikotes</td>
+      <td>Tidak lolos</td>
+      <td>pelamar-2026-01.csv</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Kolom <code>berkas</code> kelihatan sepele, tapi ia yang menjawab pertanyaan "angka aneh ini datang dari file yang mana?".</p>
+<h2 id="memeriksa-sebelum-menghitung">Memeriksa sebelum menghitung<a class="heading-anchor" href="#memeriksa-sebelum-menghitung" aria-label="Tautan ke bagian Memeriksa sebelum menghitung">#</a></h2>
+<p>Laporan otomatis punya satu kelemahan: tidak ada mata manusia yang melihat datanya. Jadi pemeriksaannya harus ikut ditulis.</p>
+<div class="py"><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">periksa</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">):</span>
+<span class="k-w">    </span><span class="k-sd">"""Kembalikan daftar masalah. Kosong berarti aman."""</span>
+    <span class="k-n">masalah</span> <span class="k-o">=</span> <span class="k-p">[]</span>
+    <span class="k-n">wajib</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"kandidat_id"</span><span class="k-p">,</span> <span class="k-s2">"departemen"</span><span class="k-p">,</span> <span class="k-s2">"sumber"</span><span class="k-p">,</span> <span class="k-s2">"tgl_melamar"</span><span class="k-p">,</span> <span class="k-s2">"status_akhir"</span><span class="k-p">]</span>
+    <span class="k-k">for</span> <span class="k-n">kolom</span> <span class="k-ow">in</span> <span class="k-n">wajib</span><span class="k-p">:</span>
+        <span class="k-n">kosong</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-n">kolom</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">isna</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span>
+        <span class="k-k">if</span> <span class="k-n">kosong</span><span class="k-p">:</span>
+            <span class="k-n">masalah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">kosong</span><span class="k-si">}</span><span class="k-s2"> baris kosong di </span><span class="k-si">{</span><span class="k-n">kolom</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+    <span class="k-n">dobel</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"kandidat_id"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">duplicated</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span>
+    <span class="k-k">if</span> <span class="k-n">dobel</span><span class="k-p">:</span>
+        <span class="k-n">masalah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">dobel</span><span class="k-si">}</span><span class="k-s2"> kandidat tercatat lebih dari sekali"</span><span class="k-p">)</span>
+    <span class="k-n">bulan_file</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"berkas"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">extract</span><span class="k-p">(</span><span class="k-sa">r</span><span class="k-s2">"(\d</span><span class="k-si">{4}</span><span class="k-s2">-\d</span><span class="k-si">{2}</span><span class="k-s2">)"</span><span class="k-p">,</span> <span class="k-n">expand</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+    <span class="k-n">salah</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"tgl_melamar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">strftime</span><span class="k-p">(</span><span class="k-s2">"%Y-%m"</span><span class="k-p">)</span> <span class="k-o">!=</span> <span class="k-n">bulan_file</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span>
+    <span class="k-k">if</span> <span class="k-n">salah</span><span class="k-p">:</span>
+        <span class="k-n">masalah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">salah</span><span class="k-si">}</span><span class="k-s2"> baris bulannya tidak cocok dengan nama file"</span><span class="k-p">)</span>
+    <span class="k-k">if</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"berkas"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">nunique</span><span class="k-p">()</span> <span class="k-o">!=</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">):</span>
+        <span class="k-n">masalah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-s2">"ada file yang tidak terbaca atau kosong"</span><span class="k-p">)</span>
+    <span class="k-k">return</span> <span class="k-n">masalah</span>
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"masalah:"</span><span class="k-p">,</span> <span class="k-n">periksa</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">masalah: []</pre></div></div>
+<p>Pastikan pemeriksanya memang bisa menangkap kesalahan. Caranya, rusak datanya dengan sengaja:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">rusak</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">concat</span><span class="k-p">([</span><span class="k-n">semua</span><span class="k-p">,</span> <span class="k-n">semua</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)],</span> <span class="k-n">ignore_index</span><span class="k-o">=</span><span class="k-kc">True</span><span class="k-p">)</span>
+<span class="k-n">rusak</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-mi">5</span><span class="k-p">,</span> <span class="k-s2">"sumber"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-kc">None</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">periksa</span><span class="k-p">(</span><span class="k-n">rusak</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">[&#x27;1 baris kosong di sumber&#x27;, &#x27;2 kandidat tercatat lebih dari sekali&#x27;]</pre></div></div>
+<h2 id="menyiapkan-ringkasan">Menyiapkan ringkasan<a class="heading-anchor" href="#menyiapkan-ringkasan" aria-label="Tautan ke bagian Menyiapkan ringkasan">#</a></h2>
+<div class="py"><pre><code class="language-python"><span class="k-n">semua</span><span class="k-p">[</span><span class="k-s2">"bulan"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">semua</span><span class="k-p">[</span><span class="k-s2">"tgl_melamar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">strftime</span><span class="k-p">(</span><span class="k-s2">"%Y-%m"</span><span class="k-p">)</span>
+<span class="k-n">semua</span><span class="k-p">[</span><span class="k-s2">"diterima"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">semua</span><span class="k-p">[</span><span class="k-s2">"status_akhir"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">eq</span><span class="k-p">(</span><span class="k-s2">"Diterima"</span><span class="k-p">)</span>
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">ringkas</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">kolom</span><span class="k-p">):</span>
+    <span class="k-n">r</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-n">kolom</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">agg</span><span class="k-p">(</span><span class="k-n">pelamar</span><span class="k-o">=</span><span class="k-p">(</span><span class="k-s2">"kandidat_id"</span><span class="k-p">,</span> <span class="k-s2">"count"</span><span class="k-p">),</span>
+                              <span class="k-n">diterima</span><span class="k-o">=</span><span class="k-p">(</span><span class="k-s2">"diterima"</span><span class="k-p">,</span> <span class="k-s2">"sum"</span><span class="k-p">))</span><span class="k-o">.</span><span class="k-n">reset_index</span><span class="k-p">()</span>
+    <span class="k-n">r</span><span class="k-p">[</span><span class="k-s2">"persen"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">r</span><span class="k-p">[</span><span class="k-s2">"diterima"</span><span class="k-p">]</span> <span class="k-o">/</span> <span class="k-n">r</span><span class="k-p">[</span><span class="k-s2">"pelamar"</span><span class="k-p">]</span>
+    <span class="k-k">return</span> <span class="k-n">r</span>
+
+<span class="k-n">per_bulan</span> <span class="k-o">=</span> <span class="k-n">ringkas</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-p">,</span> <span class="k-s2">"bulan"</span><span class="k-p">)</span>
+<span class="k-n">per_sumber</span> <span class="k-o">=</span> <span class="k-n">ringkas</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-p">,</span> <span class="k-s2">"sumber"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"persen"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">per_sumber</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>sumber</th>
+      <th>pelamar</th>
+      <th>diterima</th>
+      <th>persen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>3</th>
+      <td>Referral</td>
+      <td>29</td>
+      <td>8</td>
+      <td>0.275862</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>Jobstreet</td>
+      <td>73</td>
+      <td>8</td>
+      <td>0.109589</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Kampus</td>
+      <td>35</td>
+      <td>3</td>
+      <td>0.085714</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>LinkedIn</td>
+      <td>71</td>
+      <td>6</td>
+      <td>0.084507</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Website</td>
+      <td>32</td>
+      <td>1</td>
+      <td>0.031250</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<h2 id="excel-yang-enak-dibaca">Excel yang enak dibaca<a class="heading-anchor" href="#excel-yang-enak-dibaca" aria-label="Tautan ke bagian Excel yang enak dibaca">#</a></h2>
+<p><code>to_excel</code> biasa menghasilkan tabel polos. Dengan mesin <code>xlsxwriter</code>, kamu bisa mengatur huruf, warna, lebar kolom, format angka, sampai grafik.</p>
+<div class="py"><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">tulis_excel</span><span class="k-p">(</span><span class="k-n">tujuan</span><span class="k-p">,</span> <span class="k-n">per_bulan</span><span class="k-p">,</span> <span class="k-n">per_sumber</span><span class="k-p">,</span> <span class="k-n">rinci</span><span class="k-p">):</span>
+    <span class="k-k">with</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">ExcelWriter</span><span class="k-p">(</span><span class="k-n">tujuan</span><span class="k-p">,</span> <span class="k-n">engine</span><span class="k-o">=</span><span class="k-s2">"xlsxwriter"</span><span class="k-p">,</span>
+                        <span class="k-n">datetime_format</span><span class="k-o">=</span><span class="k-s2">"dd mmm yyyy"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">w</span><span class="k-p">:</span>
+        <span class="k-n">buku</span> <span class="k-o">=</span> <span class="k-n">w</span><span class="k-o">.</span><span class="k-n">book</span>
+        <span class="k-n">judul</span> <span class="k-o">=</span> <span class="k-n">buku</span><span class="k-o">.</span><span class="k-n">add_format</span><span class="k-p">({</span><span class="k-s2">"bold"</span><span class="k-p">:</span> <span class="k-kc">True</span><span class="k-p">,</span> <span class="k-s2">"font_size"</span><span class="k-p">:</span> <span class="k-mi">16</span><span class="k-p">})</span>
+        <span class="k-n">kepala</span> <span class="k-o">=</span> <span class="k-n">buku</span><span class="k-o">.</span><span class="k-n">add_format</span><span class="k-p">({</span><span class="k-s2">"bold"</span><span class="k-p">:</span> <span class="k-kc">True</span><span class="k-p">,</span> <span class="k-s2">"font_color"</span><span class="k-p">:</span> <span class="k-s2">"white"</span><span class="k-p">,</span>
+                                  <span class="k-s2">"bg_color"</span><span class="k-p">:</span> <span class="k-s2">"#1F4E46"</span><span class="k-p">,</span> <span class="k-s2">"align"</span><span class="k-p">:</span> <span class="k-s2">"center"</span><span class="k-p">})</span>
+        <span class="k-n">persen</span> <span class="k-o">=</span> <span class="k-n">buku</span><span class="k-o">.</span><span class="k-n">add_format</span><span class="k-p">({</span><span class="k-s2">"num_format"</span><span class="k-p">:</span> <span class="k-s2">"0.0%"</span><span class="k-p">})</span>
+
+        <span class="k-n">s</span> <span class="k-o">=</span> <span class="k-n">buku</span><span class="k-o">.</span><span class="k-n">add_worksheet</span><span class="k-p">(</span><span class="k-s2">"Ringkasan"</span><span class="k-p">)</span>
+        <span class="k-n">w</span><span class="k-o">.</span><span class="k-n">sheets</span><span class="k-p">[</span><span class="k-s2">"Ringkasan"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">s</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">hide_gridlines</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">write</span><span class="k-p">(</span><span class="k-s2">"A1"</span><span class="k-p">,</span> <span class="k-s2">"Laporan rekrutmen 2026"</span><span class="k-p">,</span> <span class="k-n">judul</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">write</span><span class="k-p">(</span><span class="k-s2">"A2"</span><span class="k-p">,</span> <span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">rinci</span><span class="k-p">)</span><span class="k-si">}</span><span class="k-s2"> pelamar, </span><span class="k-si">{</span><span class="k-nb">int</span><span class="k-p">(</span><span class="k-n">rinci</span><span class="k-p">[</span><span class="k-s1">'diterima'</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">())</span><span class="k-si">}</span><span class="k-s2"> diterima"</span><span class="k-p">)</span>
+
+        <span class="k-k">for</span> <span class="k-n">awal</span><span class="k-p">,</span> <span class="k-n">tabel</span> <span class="k-ow">in</span> <span class="k-p">[(</span><span class="k-mi">0</span><span class="k-p">,</span> <span class="k-n">per_bulan</span><span class="k-p">),</span> <span class="k-p">(</span><span class="k-mi">5</span><span class="k-p">,</span> <span class="k-n">per_sumber</span><span class="k-p">)]:</span>
+            <span class="k-n">tabel</span><span class="k-o">.</span><span class="k-n">to_excel</span><span class="k-p">(</span><span class="k-n">w</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Ringkasan"</span><span class="k-p">,</span> <span class="k-n">startrow</span><span class="k-o">=</span><span class="k-mi">3</span><span class="k-p">,</span>
+                           <span class="k-n">startcol</span><span class="k-o">=</span><span class="k-n">awal</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+            <span class="k-k">for</span> <span class="k-n">i</span><span class="k-p">,</span> <span class="k-n">nama</span> <span class="k-ow">in</span> <span class="k-nb">enumerate</span><span class="k-p">(</span><span class="k-n">tabel</span><span class="k-o">.</span><span class="k-n">columns</span><span class="k-p">):</span>
+                <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">write</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">,</span> <span class="k-n">awal</span> <span class="k-o">+</span> <span class="k-n">i</span><span class="k-p">,</span> <span class="k-n">nama</span><span class="k-p">,</span> <span class="k-n">kepala</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">set_column</span><span class="k-p">(</span><span class="k-s2">"A:C"</span><span class="k-p">,</span> <span class="k-mi">11</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">set_column</span><span class="k-p">(</span><span class="k-s2">"D:D"</span><span class="k-p">,</span> <span class="k-mi">9</span><span class="k-p">,</span> <span class="k-n">persen</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">set_column</span><span class="k-p">(</span><span class="k-s2">"F:H"</span><span class="k-p">,</span> <span class="k-mi">11</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">set_column</span><span class="k-p">(</span><span class="k-s2">"I:I"</span><span class="k-p">,</span> <span class="k-mi">12</span><span class="k-p">,</span> <span class="k-n">persen</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">conditional_format</span><span class="k-p">(</span><span class="k-mi">4</span><span class="k-p">,</span> <span class="k-mi">8</span><span class="k-p">,</span> <span class="k-mi">3</span> <span class="k-o">+</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">per_sumber</span><span class="k-p">),</span> <span class="k-mi">8</span><span class="k-p">,</span>
+                             <span class="k-p">{</span><span class="k-s2">"type"</span><span class="k-p">:</span> <span class="k-s2">"data_bar"</span><span class="k-p">,</span> <span class="k-s2">"bar_color"</span><span class="k-p">:</span> <span class="k-s2">"#8FD3B6"</span><span class="k-p">,</span>
+                              <span class="k-s2">"bar_solid"</span><span class="k-p">:</span> <span class="k-kc">True</span><span class="k-p">})</span>
+
+        <span class="k-n">n</span> <span class="k-o">=</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">per_bulan</span><span class="k-p">)</span>
+        <span class="k-n">g</span> <span class="k-o">=</span> <span class="k-n">buku</span><span class="k-o">.</span><span class="k-n">add_chart</span><span class="k-p">({</span><span class="k-s2">"type"</span><span class="k-p">:</span> <span class="k-s2">"column"</span><span class="k-p">})</span>
+        <span class="k-n">g</span><span class="k-o">.</span><span class="k-n">add_series</span><span class="k-p">({</span><span class="k-s2">"categories"</span><span class="k-p">:</span> <span class="k-p">[</span><span class="k-s2">"Ringkasan"</span><span class="k-p">,</span> <span class="k-mi">4</span><span class="k-p">,</span> <span class="k-mi">0</span><span class="k-p">,</span> <span class="k-mi">3</span> <span class="k-o">+</span> <span class="k-n">n</span><span class="k-p">,</span> <span class="k-mi">0</span><span class="k-p">],</span>
+                      <span class="k-s2">"values"</span><span class="k-p">:</span> <span class="k-p">[</span><span class="k-s2">"Ringkasan"</span><span class="k-p">,</span> <span class="k-mi">4</span><span class="k-p">,</span> <span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">3</span> <span class="k-o">+</span> <span class="k-n">n</span><span class="k-p">,</span> <span class="k-mi">1</span><span class="k-p">],</span>
+                      <span class="k-s2">"fill"</span><span class="k-p">:</span> <span class="k-p">{</span><span class="k-s2">"color"</span><span class="k-p">:</span> <span class="k-s2">"#2E7D6B"</span><span class="k-p">},</span> <span class="k-s2">"gap"</span><span class="k-p">:</span> <span class="k-mi">60</span><span class="k-p">})</span>
+        <span class="k-n">g</span><span class="k-o">.</span><span class="k-n">set_title</span><span class="k-p">({</span><span class="k-s2">"name"</span><span class="k-p">:</span> <span class="k-s2">"Pelamar per bulan"</span><span class="k-p">,</span> <span class="k-s2">"name_font"</span><span class="k-p">:</span> <span class="k-p">{</span><span class="k-s2">"size"</span><span class="k-p">:</span> <span class="k-mi">12</span><span class="k-p">}})</span>
+        <span class="k-n">g</span><span class="k-o">.</span><span class="k-n">set_legend</span><span class="k-p">({</span><span class="k-s2">"none"</span><span class="k-p">:</span> <span class="k-kc">True</span><span class="k-p">})</span>
+        <span class="k-n">g</span><span class="k-o">.</span><span class="k-n">set_y_axis</span><span class="k-p">({</span><span class="k-s2">"major_gridlines"</span><span class="k-p">:</span> <span class="k-p">{</span><span class="k-s2">"visible"</span><span class="k-p">:</span> <span class="k-kc">False</span><span class="k-p">}})</span>
+        <span class="k-n">g</span><span class="k-o">.</span><span class="k-n">set_size</span><span class="k-p">({</span><span class="k-s2">"width"</span><span class="k-p">:</span> <span class="k-mi">700</span><span class="k-p">,</span> <span class="k-s2">"height"</span><span class="k-p">:</span> <span class="k-mi">250</span><span class="k-p">})</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">insert_chart</span><span class="k-p">(</span><span class="k-s2">"A16"</span><span class="k-p">,</span> <span class="k-n">g</span><span class="k-p">)</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">set_landscape</span><span class="k-p">()</span>
+        <span class="k-n">s</span><span class="k-o">.</span><span class="k-n">fit_to_pages</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">1</span><span class="k-p">)</span>
+
+        <span class="k-n">rinci</span><span class="k-o">.</span><span class="k-n">to_excel</span><span class="k-p">(</span><span class="k-n">w</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Rincian"</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+        <span class="k-n">r</span> <span class="k-o">=</span> <span class="k-n">w</span><span class="k-o">.</span><span class="k-n">sheets</span><span class="k-p">[</span><span class="k-s2">"Rincian"</span><span class="k-p">]</span>
+        <span class="k-n">r</span><span class="k-o">.</span><span class="k-n">freeze_panes</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">0</span><span class="k-p">)</span>
+        <span class="k-n">r</span><span class="k-o">.</span><span class="k-n">autofilter</span><span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">,</span> <span class="k-mi">0</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">rinci</span><span class="k-p">),</span> <span class="k-n">rinci</span><span class="k-o">.</span><span class="k-n">shape</span><span class="k-p">[</span><span class="k-mi">1</span><span class="k-p">]</span> <span class="k-o">-</span> <span class="k-mi">1</span><span class="k-p">)</span>
+        <span class="k-n">r</span><span class="k-o">.</span><span class="k-n">autofit</span><span class="k-p">()</span>
+
+<span class="k-n">tulis_excel</span><span class="k-p">(</span><span class="k-s2">"laporan-rekrutmen.xlsx"</span><span class="k-p">,</span> <span class="k-n">per_bulan</span><span class="k-p">,</span> <span class="k-n">per_sumber</span><span class="k-p">,</span> <span class="k-n">semua</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"laporan-rekrutmen.xlsx"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">stat</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">st_size</span> <span class="k-o">//</span> <span class="k-mi">1024</span><span class="k-p">,</span> <span class="k-s2">"KB"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">19 KB</pre></div></div>
+<p><img alt="Hasil laporan Excel: dua tabel ringkasan di atas dan grafik batang pelamar per bulan di bawahnya" class="foto" height="620" loading="lazy" src="assets/foto/laporan-excel.webp" width="1200" /></p>
+<p>Kodenya panjang karena mengatur tampilan memang banyak detailnya. Untungnya cukup ditulis sekali. Tiga pilihan yang paling terasa manfaatnya: <code>freeze_panes</code> supaya judul kolom tetap terlihat, <code>autofilter</code> supaya penerima bisa menyaring sendiri, dan format persen supaya tidak ada yang membaca 0,2758.</p>
+<h2 id="dari-notebook-ke-skrip">Dari notebook ke skrip<a class="heading-anchor" href="#dari-notebook-ke-skrip" aria-label="Tautan ke bagian Dari notebook ke skrip">#</a></h2>
+<p>Notebook cocok untuk mencoba-coba. Untuk dijadwalkan, pindahkan ke file <code>.py</code> yang punya pintu masuk jelas:</p>
+<pre><code class="language-python"><span class="k-sd">"""Laporan rekrutmen bulanan.</span>
+
+<span class="k-sd">Pakai:  py laporan.py data/pelamar --keluar hasil</span>
+<span class="k-sd">"""</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">argparse</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">logging</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">sys</span>
+<span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">datetime</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">date</span>
+<span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">pathlib</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">Path</span>
+
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">utama</span><span class="k-p">():</span>
+    <span class="k-n">a</span> <span class="k-o">=</span> <span class="k-n">argparse</span><span class="k-o">.</span><span class="k-n">ArgumentParser</span><span class="k-p">(</span><span class="k-n">description</span><span class="k-o">=</span><span class="k-s2">"Laporan rekrutmen bulanan"</span><span class="k-p">)</span>
+    <span class="k-n">a</span><span class="k-o">.</span><span class="k-n">add_argument</span><span class="k-p">(</span><span class="k-s2">"folder"</span><span class="k-p">,</span> <span class="k-nb">type</span><span class="k-o">=</span><span class="k-n">Path</span><span class="k-p">)</span>
+    <span class="k-n">a</span><span class="k-o">.</span><span class="k-n">add_argument</span><span class="k-p">(</span><span class="k-s2">"--keluar"</span><span class="k-p">,</span> <span class="k-nb">type</span><span class="k-o">=</span><span class="k-n">Path</span><span class="k-p">,</span> <span class="k-n">default</span><span class="k-o">=</span><span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"hasil"</span><span class="k-p">))</span>
+    <span class="k-n">arg</span> <span class="k-o">=</span> <span class="k-n">a</span><span class="k-o">.</span><span class="k-n">parse_args</span><span class="k-p">()</span>
+
+    <span class="k-n">arg</span><span class="k-o">.</span><span class="k-n">keluar</span><span class="k-o">.</span><span class="k-n">mkdir</span><span class="k-p">(</span><span class="k-n">exist_ok</span><span class="k-o">=</span><span class="k-kc">True</span><span class="k-p">)</span>
+    <span class="k-n">logging</span><span class="k-o">.</span><span class="k-n">basicConfig</span><span class="k-p">(</span><span class="k-n">filename</span><span class="k-o">=</span><span class="k-n">arg</span><span class="k-o">.</span><span class="k-n">keluar</span> <span class="k-o">/</span> <span class="k-s2">"catatan.log"</span><span class="k-p">,</span> <span class="k-n">level</span><span class="k-o">=</span><span class="k-n">logging</span><span class="k-o">.</span><span class="k-n">INFO</span><span class="k-p">,</span>
+                        <span class="k-nb">format</span><span class="k-o">=</span><span class="k-s2">"</span><span class="k-si">%(asctime)s</span><span class="k-s2"> </span><span class="k-si">%(levelname)s</span><span class="k-s2"> </span><span class="k-si">%(message)s</span><span class="k-s2">"</span><span class="k-p">)</span>
+    <span class="k-n">logging</span><span class="k-o">.</span><span class="k-n">info</span><span class="k-p">(</span><span class="k-s2">"mulai, folder </span><span class="k-si">%s</span><span class="k-s2">"</span><span class="k-p">,</span> <span class="k-n">arg</span><span class="k-o">.</span><span class="k-n">folder</span><span class="k-p">)</span>
+    <span class="k-k">try</span><span class="k-p">:</span>
+        <span class="k-n">berkas</span> <span class="k-o">=</span> <span class="k-nb">sorted</span><span class="k-p">(</span><span class="k-n">arg</span><span class="k-o">.</span><span class="k-n">folder</span><span class="k-o">.</span><span class="k-n">glob</span><span class="k-p">(</span><span class="k-s2">"*.csv"</span><span class="k-p">))</span>
+        <span class="k-k">if</span> <span class="k-ow">not</span> <span class="k-n">berkas</span><span class="k-p">:</span>
+            <span class="k-k">raise</span> <span class="k-ne">FileNotFoundError</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"tidak ada CSV di </span><span class="k-si">{</span><span class="k-n">arg</span><span class="k-o">.</span><span class="k-n">folder</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+        <span class="k-n">semua</span> <span class="k-o">=</span> <span class="k-n">baca</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">)</span>
+        <span class="k-n">masalah</span> <span class="k-o">=</span> <span class="k-n">periksa</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">)</span>
+        <span class="k-k">if</span> <span class="k-n">masalah</span><span class="k-p">:</span>
+            <span class="k-k">raise</span> <span class="k-ne">ValueError</span><span class="k-p">(</span><span class="k-s2">"; "</span><span class="k-o">.</span><span class="k-n">join</span><span class="k-p">(</span><span class="k-n">masalah</span><span class="k-p">))</span>
+        <span class="k-n">tujuan</span> <span class="k-o">=</span> <span class="k-n">arg</span><span class="k-o">.</span><span class="k-n">keluar</span> <span class="k-o">/</span> <span class="k-sa">f</span><span class="k-s2">"laporan-</span><span class="k-si">{</span><span class="k-n">date</span><span class="k-o">.</span><span class="k-n">today</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">%Y-%m</span><span class="k-si">}</span><span class="k-s2">.xlsx"</span>
+        <span class="k-n">tulis_excel</span><span class="k-p">(</span><span class="k-n">tujuan</span><span class="k-p">,</span> <span class="k-n">ringkas</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-p">,</span> <span class="k-s2">"bulan"</span><span class="k-p">),</span> <span class="k-n">ringkas</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-p">,</span> <span class="k-s2">"sumber"</span><span class="k-p">),</span> <span class="k-n">semua</span><span class="k-p">)</span>
+        <span class="k-n">logging</span><span class="k-o">.</span><span class="k-n">info</span><span class="k-p">(</span><span class="k-s2">"selesai, </span><span class="k-si">%s</span><span class="k-s2"> baris, </span><span class="k-si">%s</span><span class="k-s2">"</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">semua</span><span class="k-p">),</span> <span class="k-n">tujuan</span><span class="k-p">)</span>
+    <span class="k-k">except</span> <span class="k-ne">Exception</span><span class="k-p">:</span>
+        <span class="k-n">logging</span><span class="k-o">.</span><span class="k-n">exception</span><span class="k-p">(</span><span class="k-s2">"GAGAL"</span><span class="k-p">)</span>
+        <span class="k-n">sys</span><span class="k-o">.</span><span class="k-n">exit</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span>
+
+<span class="k-k">if</span> <span class="k-vm">__name__</span> <span class="k-o">==</span> <span class="k-s2">"__main__"</span><span class="k-p">:</span>
+    <span class="k-n">utama</span><span class="k-p">()</span></code></pre>
+<p>Yang baru di sini:</p>
+<ul>
+<li><code>argparse</code> membaca pilihan dari baris perintah, jadi skrip yang sama bisa dipakai untuk folder lain.</li>
+<li><code>logging</code> menulis catatan ke file. Skrip terjadwal tidak punya layar, jadi <code>print</code> tidak akan terlihat siapa pun.</li>
+<li><code>sys.exit(1)</code> memberi tahu Windows bahwa tugasnya gagal. Angka 0 berarti berhasil.</li>
+<li><code>if __name__ == "__main__":</code> artinya jalankan <code>utama()</code> hanya kalau file ini dipanggil langsung. Kalau fungsinya diimpor file lain, misalnya untuk dites, tidak ada yang ikut berjalan.</li>
+</ul>
+<h2 id="menjadwalkan-di-windows">Menjadwalkan di Windows<a class="heading-anchor" href="#menjadwalkan-di-windows" aria-label="Tautan ke bagian Menjadwalkan di Windows">#</a></h2>
+<p>Buat file <code>jalankan.bat</code> di folder yang sama. Isinya dua baris, dan alamat foldernya sesuaikan dengan milikmu:</p>
+<pre><code>cd /d C:\Users\nama\laporan-rekrutmen
+py laporan.py data\pelamar --keluar hasil</code></pre>
+<p>Klik dua kali untuk memastikan ia berjalan. Setelah itu jadwalkan lewat <strong>Task Scheduler</strong>:</p>
+<ol>
+<li>Tekan tombol Windows, ketik <code>Task Scheduler</code>, lalu buka.</li>
+<li>Pilih <strong>Create Basic Task</strong>, beri nama <code>Laporan rekrutmen</code>.</li>
+<li>Pilih <strong>Monthly</strong>, tentukan bulan, tanggal, dan jamnya.</li>
+<li>Pilih <strong>Start a program</strong>, arahkan ke <code>jalankan.bat</code>.</li>
+<li>Klik kanan tugasnya, pilih <strong>Run</strong> untuk mengetes, lalu buka <code>hasil\catatan.log</code>.</li>
+</ol>
+<p>Bisa juga dengan satu perintah di Command Prompt:</p>
+<pre><code>schtasks /Create /TN &quot;Laporan rekrutmen&quot; /SC MONTHLY /D 1 /ST 08:00 /TR &quot;C:\Users\nama\laporan-rekrutmen\jalankan.bat&quot;</code></pre>
+<p>Laptopnya harus menyala saat jadwalnya tiba. Di Properties tugasnya, centang <strong>Run task as soon as possible after a scheduled start is missed</strong> supaya jadwal yang terlewat dijalankan begitu laptop dinyalakan.</p>
+<h2 id="kalau-dijalankan-dua-kali">Kalau dijalankan dua kali<a class="heading-anchor" href="#kalau-dijalankan-dua-kali" aria-label="Tautan ke bagian Kalau dijalankan dua kali">#</a></h2>
+<p>Skrip terjadwal suatu hari akan berjalan dua kali di hari yang sama. Supaya aman:</p>
+<ul>
+<li>Tulis ke nama file yang mengandung periodenya, <code>laporan-2026-12.xlsx</code>. Dijalankan ulang, filenya tertimpa, bukan bertambah.</li>
+<li>Hitung ulang dari data mentah setiap kali. Jangan menambahkan ke hasil kemarin.</li>
+<li>Jangan mengubah atau memindahkan file sumber sebelum semuanya selesai.</li>
+</ul>
+<h2 id="kapan-sebaiknya-tidak-diotomatiskan">Kapan sebaiknya tidak diotomatiskan<a class="heading-anchor" href="#kapan-sebaiknya-tidak-diotomatiskan" aria-label="Tautan ke bagian Kapan sebaiknya tidak diotomatiskan">#</a></h2>
+<p>Hitung dulu. Kalau pekerjaannya 10 menit sebulan dan skripnya butuh 6 jam, kamu baru untung setelah tiga tahun. Otomatisasi layak kalau pekerjaannya sering, langkahnya tetap, dan kesalahannya mahal. Yang paling berharga sering bukan waktu yang dihemat, melainkan hasil yang selalu sama.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jalan saat diklik, gagal saat dijadwalkan</td>
+<td>folder kerjanya berbeda</td>
+<td><code>cd /d</code> di file <code>.bat</code>, atau alamat lengkap</td>
+</tr>
+<tr>
+<td><code>'py' is not recognized</code></td>
+<td>Python belum terpasang untuk pengguna itu</td>
+<td>pasang ulang, atau tulis alamat lengkap <code>python.exe</code></td>
+</tr>
+<tr>
+<td><code>PermissionError</code> pada Excel</td>
+<td>filenya sedang dibuka</td>
+<td>tutup, atau tulis ke nama baru</td>
+</tr>
+<tr>
+<td>Laporannya jadi, isinya data bulan lalu</td>
+<td>file baru belum masuk ke folder</td>
+<td>periksa bulan terbaru sebelum menulis</td>
+</tr>
+<tr>
+<td>Tidak ada yang sadar skripnya mati</td>
+<td>tidak ada pemberitahuan</td>
+<td>periksa log tiap awal bulan, atau kirim pesan otomatis saat gagal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-9.1"><p class="soal__no">9.1</p><div class="soal__isi"><p>Tambahkan pemeriksaan "file terbaru sudah lebih dari 45 hari" ke dalam sebuah fungsi <code>segar(berkas, hari_ini)</code>. Bulannya diambil dari nama file. Uji dengan tanggal 1 Oktober dan 1 Desember 2026.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-n">hari_ini</span><span class="k-p">):</span>
+    <span class="k-n">bulan</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-nb">max</span><span class="k-p">(</span><span class="k-n">f</span><span class="k-o">.</span><span class="k-n">stem</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">7</span><span class="k-p">:]</span> <span class="k-k">for</span> <span class="k-n">f</span> <span class="k-ow">in</span> <span class="k-n">berkas</span><span class="k-p">)</span> <span class="k-o">+</span> <span class="k-s2">"-01"</span><span class="k-p">)</span>
+    <span class="k-n">akhir</span> <span class="k-o">=</span> <span class="k-n">bulan</span> <span class="k-o">+</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">offsets</span><span class="k-o">.</span><span class="k-n">MonthEnd</span><span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">)</span>
+    <span class="k-n">umur</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">hari_ini</span><span class="k-p">)</span> <span class="k-o">-</span> <span class="k-n">akhir</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">days</span>
+    <span class="k-k">return</span> <span class="k-n">umur</span> <span class="k-o">&lt;=</span> <span class="k-mi">45</span><span class="k-p">,</span> <span class="k-n">umur</span>
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-s2">"2026-10-01"</span><span class="k-p">))</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-s2">"2026-12-01"</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">(True, 1)
+(False, 62)</pre></div></details></div></div>
+<div class="soal" id="soal-9.2"><p class="soal__no">9.2</p><div class="soal__isi"><p>Buat satu file Excel dengan satu sheet untuk tiap departemen, berisi pelamar departemen itu. Cetak nama sheet dan jumlah barisnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">with</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">ExcelWriter</span><span class="k-p">(</span><span class="k-s2">"per-departemen.xlsx"</span><span class="k-p">,</span> <span class="k-n">engine</span><span class="k-o">=</span><span class="k-s2">"xlsxwriter"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">w</span><span class="k-p">:</span>
+    <span class="k-k">for</span> <span class="k-n">dep</span><span class="k-p">,</span> <span class="k-n">bagian_dep</span> <span class="k-ow">in</span> <span class="k-n">semua</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"departemen"</span><span class="k-p">):</span>
+        <span class="k-n">bagian_dep</span><span class="k-o">.</span><span class="k-n">to_excel</span><span class="k-p">(</span><span class="k-n">w</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-n">dep</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+        <span class="k-n">w</span><span class="k-o">.</span><span class="k-n">sheets</span><span class="k-p">[</span><span class="k-n">dep</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">autofit</span><span class="k-p">()</span>
+        <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">dep</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">bagian_dep</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">HR 23
+IT 24
+Keuangan 17
+Marketing 43
+Operasional 61
+Sales 72</pre></div></details></div></div>
+<div class="soal" id="soal-9.3"><p class="soal__no">9.3</p><div class="soal__isi"><p>Manajer hanya mau dua kalimat di badan email. Tulis fungsi <code>kalimat(per_bulan)</code> yang membandingkan bulan terakhir dengan bulan sebelumnya, lalu cetak hasilnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kalimat</span><span class="k-p">(</span><span class="k-n">t</span><span class="k-p">):</span>
+    <span class="k-n">lalu</span><span class="k-p">,</span> <span class="k-n">kini</span> <span class="k-o">=</span> <span class="k-n">t</span><span class="k-o">.</span><span class="k-n">iloc</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">2</span><span class="k-p">],</span> <span class="k-n">t</span><span class="k-o">.</span><span class="k-n">iloc</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">1</span><span class="k-p">]</span>
+    <span class="k-n">beda</span> <span class="k-o">=</span> <span class="k-n">kini</span><span class="k-p">[</span><span class="k-s2">"pelamar"</span><span class="k-p">]</span> <span class="k-o">-</span> <span class="k-n">lalu</span><span class="k-p">[</span><span class="k-s2">"pelamar"</span><span class="k-p">]</span>
+    <span class="k-n">arah</span> <span class="k-o">=</span> <span class="k-s2">"naik"</span> <span class="k-k">if</span> <span class="k-n">beda</span> <span class="k-o">&gt;</span> <span class="k-mi">0</span> <span class="k-k">else</span> <span class="k-s2">"turun"</span> <span class="k-k">if</span> <span class="k-n">beda</span> <span class="k-o">&lt;</span> <span class="k-mi">0</span> <span class="k-k">else</span> <span class="k-s2">"tetap"</span>
+    <span class="k-k">return</span> <span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Pelamar </span><span class="k-si">{</span><span class="k-n">kini</span><span class="k-p">[</span><span class="k-s1">'bulan'</span><span class="k-p">]</span><span class="k-si">}</span><span class="k-s2"> ada </span><span class="k-si">{</span><span class="k-n">kini</span><span class="k-p">[</span><span class="k-s1">'pelamar'</span><span class="k-p">]</span><span class="k-si">}</span><span class="k-s2">, </span><span class="k-si">{</span><span class="k-n">arah</span><span class="k-si">}</span><span class="k-s2"> </span><span class="k-si">{</span><span class="k-nb">abs</span><span class="k-p">(</span><span class="k-n">beda</span><span class="k-p">)</span><span class="k-si">}</span><span class="k-s2"> dari bulan sebelumnya. "</span>
+            <span class="k-sa">f</span><span class="k-s2">"Yang diterima </span><span class="k-si">{</span><span class="k-n">kini</span><span class="k-p">[</span><span class="k-s1">'diterima'</span><span class="k-p">]</span><span class="k-si">}</span><span class="k-s2"> orang (</span><span class="k-si">{</span><span class="k-n">kini</span><span class="k-p">[</span><span class="k-s1">'persen'</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.1%</span><span class="k-si">}</span><span class="k-s2">)."</span><span class="k-p">)</span>
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">kalimat</span><span class="k-p">(</span><span class="k-n">per_bulan</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">Pelamar 2026-09 ada 23, turun 8 dari bulan sebelumnya. Yang diterima 3 orang (13.0%).</pre></div></details></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="py-09" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Laporan yang jalan sendiri</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "py-09", "title": "Laporan yang jalan sendiri", "questions": [{"id": "py-09-01", "q": "Apa keuntungan `Path(folder).glob(\"*.csv\")` dibanding menulis nama file satu per satu?", "options": ["File baru ikut terbaca tanpa mengubah kode", "File yang rusak otomatis dilewati", "File dibaca dua kali lebih cepat", "Kolomnya otomatis disamakan"], "answer": 0, "explain": "Skripnya mengikuti isi folder, jadi bulan depan tidak ada yang perlu diedit."}, {"id": "py-09-02", "q": "Kenapa nama file ditempelkan sebagai kolom saat digabung?", "options": ["Supaya pandas tahu urutan bulannya", "Supaya jumlah kolomnya sama", "Supaya datanya tidak dianggap kembar", "Supaya baris yang bermasalah bisa dilacak ke sumbernya"], "answer": 3, "explain": "Pertanyaan \"ini dari mana\" pasti muncul. Lebih murah menyimpan jawabannya sejak awal."}, {"id": "py-09-03", "q": "Kenapa skrip terjadwal memakai `logging`, bukan `print`?", "options": ["Windows melarang `print`", "Tidak ada layar yang bisa dibaca saat ia berjalan", "`print` tidak bisa dipakai di file `.py`", "`logging` membuat skrip lebih cepat"], "answer": 1, "explain": "Catatan di file bisa dibuka kapan saja, lengkap dengan waktu dan pesan errornya."}, {"id": "py-09-04", "q": "Skrip berjalan lancar saat diklik, tapi gagal dari Task Scheduler karena file tidak ditemukan. Penyebab paling mungkin?", "options": ["Filenya terlalu besar", "Folder kerjanya berbeda", "Python-nya versi lama", "Jadwalnya terlalu pagi"], "answer": 1, "explain": "Tambahkan `cd /d` di file `.bat`, atau pakai alamat lengkap."}, {"id": "py-09-05", "q": "Apa arti `sys.exit(1)`?", "options": ["Menutup satu file yang terbuka", "Menjalankan skrip satu kali lagi", "Berhenti selama satu detik", "Memberi tahu sistem bahwa skripnya gagal"], "answer": 3, "explain": "Kode 0 berarti berhasil, selain itu gagal. Task Scheduler menampilkan kode ini."}, {"id": "py-09-06", "q": "Bagaimana membuat skrip aman dijalankan dua kali di bulan yang sama?", "options": ["Menambahkan hasil baru di bawah hasil lama", "Menulis ke nama file per periode dan menghitung ulang dari data mentah", "Menunggu sebulan sebelum menjalankannya lagi", "Menghapus data mentah setelah dibaca"], "answer": 1, "explain": "Dijalankan ulang, hasilnya tertimpa dengan isi yang sama."}, {"id": "py-09-07", "q": "Pemeriksa datamu selalu melaporkan \"aman\". Apa yang perlu dilakukan sebelum mempercayainya?", "options": ["Memberinya data yang sengaja dirusak", "Menambah lebih banyak kolom", "Menjalankannya setiap jam", "Menghapusnya supaya skrip lebih cepat"], "answer": 0, "explain": "Pemeriksa yang tidak pernah terbukti menangkap kesalahan belum tentu bekerja."}, {"id": "py-09-08", "q": "Apa gunanya `if __name__ == \"__main__\":`?", "options": ["Bagian itu melindungi file dari perubahan", "Bagian itu berjalan lebih dulu daripada yang lain", "Bagian itu hanya berjalan di Windows", "Bagian itu hanya berjalan kalau filenya dipanggil langsung"], "answer": 3, "explain": "Fungsi di file yang sama tetap bisa diimpor untuk dites tanpa ikut membuat laporan."}, {"id": "py-09-09", "q": "Penerima laporan sering bingung melihat 0,2758. Perbaikan yang tepat?", "options": ["Membulatkannya jadi 0,3", "Mengubahnya jadi teks \"27,6%\"", "Memberi format persen di Excel, nilainya tetap angka", "Mengalikannya 100 lalu menulis \"persen\" di judul"], "answer": 2, "explain": "Dengan format angka, tampilannya enak dibaca dan masih bisa dihitung."}, {"id": "py-09-10", "q": "Pekerjaan 10 menit yang dilakukan sekali setahun. Sebaiknya diotomatiskan?", "options": ["Tidak, karena Python tidak bisa dijadwalkan tahunan", "Tidak, waktunya tidak akan kembali", "Ya, asal memakai Python", "Ya, semua pekerjaan rutin harus otomatis"], "answer": 1, "explain": "Utamakan pekerjaan yang sering, langkahnya tetap, dan mahal kalau salah."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="py-08-sql-api-json.html"><span class="pager__hint">Sebelumnya, Intermediate</span><span class="pager__title">SQL, API, dan JSON</span></a><a class="pager__link pager__link--next" href="py-10-machine-learning.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Machine learning</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

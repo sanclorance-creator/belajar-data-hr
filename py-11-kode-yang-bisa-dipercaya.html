@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kode yang bisa dipercaya | Python</title>
+  <meta name="description" content="Menata proyek, memisahkan lingkungan Python, menulis tes otomatis, dan menyimpan riwayat kerja dengan Git.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="py-11-kode-yang-bisa-dipercaya" data-jalur="py" data-minutes="95">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Senior</span><span>Modul 2 dari 3</span></nav><h1>Kode yang bisa dipercaya</h1><p class="bab__lead">Membuat kode yang masih bisa kamu jalankan enam bulan lagi, yang bisa dilanjutkan orang lain, dan yang memberi tahu kamu begitu ada rumus yang rusak.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menyusun proyek dan lingkungan Python</li><li>Menulis tes otomatis dengan pytest</li><li>Menyimpan riwayat kerja dengan Git</li></ul></div><p class="bab__info">Sekitar 1 jam 35 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kapan-notebook-tidak-cukup-lagi">Kapan notebook tidak cukup lagi</a></li><li><a class="toc__link" href="#susunan-folder">Susunan folder</a></li><li><a class="toc__link" href="#satu-proyek-satu-lingkungan">Satu proyek, satu lingkungan</a></li><li><a class="toc__link" href="#fungsi-yang-mudah-dites">Fungsi yang mudah dites</a></li><li><a class="toc__link" href="#tes-otomatis-dengan-pytest">Tes otomatis dengan pytest</a></li><li><a class="toc__link" href="#menguji-data-bukan-cuma-kode">Menguji data, bukan cuma kode</a></li><li><a class="toc__link" href="#git-riwayat-yang-bisa-diputar-balik">Git: riwayat yang bisa diputar balik</a></li><li><a class="toc__link" href="#yang-tidak-boleh-masuk-ke-git">Yang tidak boleh masuk ke Git</a></li><li><a class="toc__link" href="#menaruh-di-github">Menaruh di GitHub</a></li><li><a class="toc__link" href="#merapikan-tanpa-berdebat">Merapikan tanpa berdebat</a></li><li><a class="toc__link" href="#memeriksa-kode-dari-ai">Memeriksa kode dari AI</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p>Modul ini dikerjakan di laptop, bukan di Colab. Pasang Python, VS Code, dan Git lebih dulu dari <a href="unduhan.html">halaman unduhan</a>.</p>
+<h2 id="kapan-notebook-tidak-cukup-lagi">Kapan notebook tidak cukup lagi<a class="heading-anchor" href="#kapan-notebook-tidak-cukup-lagi" aria-label="Tautan ke bagian Kapan notebook tidak cukup lagi">#</a></h2>
+<p>Notebook bagus untuk menjelajah data. Ia mulai menyulitkan ketika:</p>
+<ul>
+<li>sel dijalankan tidak berurutan, lalu hasilnya tidak bisa diulang,</li>
+<li>rumus yang sama tersalin di lima notebook dan satu di antaranya beda,</li>
+<li>orang lain perlu menjalankannya setiap minggu.</li>
+</ul>
+<p>Polanya: jelajahi di notebook, lalu pindahkan rumus yang sudah pasti ke file <code>.py</code>. Notebook tinggal mengimpornya.</p>
+<h2 id="susunan-folder">Susunan folder<a class="heading-anchor" href="#susunan-folder" aria-label="Tautan ke bagian Susunan folder">#</a></h2>
+<pre><code>laporan-sdm/
+    README.md            apa ini, dan cara menjalankannya
+    requirements.txt     library yang dibutuhkan
+    .gitignore           yang tidak boleh ikut ke Git
+    sdm.py               rumus dan fungsi
+    laporan.py           skrip yang dijalankan
+    tests/
+        test_sdm.py      tes untuk sdm.py
+    data/
+        mentah/          asli dari sumbernya, tidak pernah diubah
+        bersih/          hasil olahan, boleh dihapus kapan saja</code></pre>
+<p>Satu aturan yang paling berharga: <strong>folder <code>mentah</code> hanya dibaca.</strong> Semua perubahan ditulis ke <code>bersih</code>. Selama aturan itu dijaga, kamu selalu bisa mengulang dari nol.</p>
+<h2 id="satu-proyek-satu-lingkungan">Satu proyek, satu lingkungan<a class="heading-anchor" href="#satu-proyek-satu-lingkungan" aria-label="Tautan ke bagian Satu proyek, satu lingkungan">#</a></h2>
+<p>Proyek A butuh pandas versi 2, proyek B butuh versi 3. Kalau semuanya dipasang di satu tempat, memperbaiki yang satu merusak yang lain. <em>Virtual environment</em> memberi tiap proyek laci sendiri. Jalankan di Command Prompt, di dalam folder proyeknya:</p>
+<pre><code>py -m venv .venv
+.venv\Scripts\activate.bat
+pip install pandas openpyxl pytest
+pip freeze &gt; requirements.txt</code></pre>
+<p>Tanda <code>(.venv)</code> muncul di awal baris kalau lingkungannya aktif. <code>requirements.txt</code> mencatat semua versi yang terpasang, sehingga di komputer lain cukup:</p>
+<pre><code>py -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt</code></pre>
+<p>Di VS Code, tekan <code>Ctrl+Shift+P</code>, pilih <strong>Python: Select Interpreter</strong>, lalu pilih yang berada di folder <code>.venv</code>.</p>
+<h2 id="fungsi-yang-mudah-dites">Fungsi yang mudah dites<a class="heading-anchor" href="#fungsi-yang-mudah-dites" aria-label="Tautan ke bagian Fungsi yang mudah dites">#</a></h2>
+<p>Fungsi yang baik menerima semua yang ia butuhkan lewat parameter, lalu mengembalikan hasil. Ia tidak membaca file, tidak mencetak, dan tidak mengubah apa pun di luar dirinya.</p>
+<div class="py"><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">turnover</span><span class="k-p">(</span><span class="k-n">keluar</span><span class="k-p">:</span> <span class="k-nb">int</span><span class="k-p">,</span> <span class="k-n">awal</span><span class="k-p">:</span> <span class="k-nb">int</span><span class="k-p">,</span> <span class="k-n">akhir</span><span class="k-p">:</span> <span class="k-nb">int</span><span class="k-p">)</span> <span class="k-o">-&gt;</span> <span class="k-nb">float</span><span class="k-p">:</span>
+<span class="k-w">    </span><span class="k-sd">"""Persen karyawan keluar dibagi rata-rata headcount.</span>
+
+<span class="k-sd">    &gt;&gt;&gt; turnover(12, 32, 28)</span>
+<span class="k-sd">    40.0</span>
+<span class="k-sd">    """</span>
+    <span class="k-k">if</span> <span class="k-nb">min</span><span class="k-p">(</span><span class="k-n">keluar</span><span class="k-p">,</span> <span class="k-n">awal</span><span class="k-p">,</span> <span class="k-n">akhir</span><span class="k-p">)</span> <span class="k-o">&lt;</span> <span class="k-mi">0</span><span class="k-p">:</span>
+        <span class="k-k">raise</span> <span class="k-ne">ValueError</span><span class="k-p">(</span><span class="k-s2">"jumlah orang tidak boleh negatif"</span><span class="k-p">)</span>
+    <span class="k-n">rata</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">awal</span> <span class="k-o">+</span> <span class="k-n">akhir</span><span class="k-p">)</span> <span class="k-o">/</span> <span class="k-mi">2</span>
+    <span class="k-k">return</span> <span class="k-nb">round</span><span class="k-p">(</span><span class="k-n">keluar</span> <span class="k-o">/</span> <span class="k-n">rata</span> <span class="k-o">*</span> <span class="k-mi">100</span><span class="k-p">,</span> <span class="k-mi">1</span><span class="k-p">)</span> <span class="k-k">if</span> <span class="k-n">rata</span> <span class="k-k">else</span> <span class="k-mf">0.0</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kategori_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">:</span> <span class="k-nb">int</span><span class="k-p">)</span> <span class="k-o">-&gt;</span> <span class="k-nb">str</span><span class="k-p">:</span>
+    <span class="k-k">if</span> <span class="k-n">skor</span> <span class="k-o">&gt;=</span> <span class="k-mi">9</span><span class="k-p">:</span>
+        <span class="k-k">return</span> <span class="k-s2">"promoter"</span>
+    <span class="k-k">if</span> <span class="k-n">skor</span> <span class="k-o">&gt;=</span> <span class="k-mi">7</span><span class="k-p">:</span>
+        <span class="k-k">return</span> <span class="k-s2">"passive"</span>
+    <span class="k-k">return</span> <span class="k-s2">"detractor"</span>
+
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">turnover</span><span class="k-p">(</span><span class="k-mi">12</span><span class="k-p">,</span> <span class="k-mi">32</span><span class="k-p">,</span> <span class="k-mi">28</span><span class="k-p">),</span> <span class="k-n">kategori_enps</span><span class="k-p">(</span><span class="k-mi">7</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">40.0 passive</pre></div></div>
+<p><code>keluar: int</code> dan <code>-&gt; float</code> adalah <em>type hint</em>. Python tidak memaksanya, tapi VS Code memakainya untuk memberi peringatan saat kamu salah memasukkan jenis data. Bagi pembaca, itu dokumentasi yang tidak pernah basi.</p>
+<h2 id="tes-otomatis-dengan-pytest">Tes otomatis dengan pytest<a class="heading-anchor" href="#tes-otomatis-dengan-pytest" aria-label="Tautan ke bagian Tes otomatis dengan pytest">#</a></h2>
+<p>Tes adalah contoh yang jawabannya sudah kamu ketahui. Simpan sebagai <code>tests/test_sdm.py</code>:</p>
+<pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pytest</span>
+<span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">sdm</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">kategori_enps</span><span class="k-p">,</span> <span class="k-n">turnover</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">test_turnover_sales</span><span class="k-p">():</span>
+    <span class="k-k">assert</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-mi">12</span><span class="k-p">,</span> <span class="k-mi">32</span><span class="k-p">,</span> <span class="k-mi">28</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mf">40.0</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">test_departemen_baru_tidak_membagi_nol</span><span class="k-p">():</span>
+    <span class="k-k">assert</span> <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">,</span> <span class="k-mi">0</span><span class="k-p">,</span> <span class="k-mi">0</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mf">0.0</span>
+
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">test_angka_negatif_ditolak</span><span class="k-p">():</span>
+    <span class="k-k">with</span> <span class="k-n">pytest</span><span class="k-o">.</span><span class="k-n">raises</span><span class="k-p">(</span><span class="k-ne">ValueError</span><span class="k-p">):</span>
+        <span class="k-n">turnover</span><span class="k-p">(</span><span class="k-mi">5</span><span class="k-p">,</span> <span class="k-o">-</span><span class="k-mi">10</span><span class="k-p">,</span> <span class="k-mi">20</span><span class="k-p">)</span>
+
+
+<span class="k-nd">@pytest</span><span class="k-o">.</span><span class="k-n">mark</span><span class="k-o">.</span><span class="k-n">parametrize</span><span class="k-p">(</span><span class="k-s2">"skor, harapan"</span><span class="k-p">,</span> <span class="k-p">[</span>
+    <span class="k-p">(</span><span class="k-mi">10</span><span class="k-p">,</span> <span class="k-s2">"promoter"</span><span class="k-p">),</span> <span class="k-p">(</span><span class="k-mi">9</span><span class="k-p">,</span> <span class="k-s2">"promoter"</span><span class="k-p">),</span>
+    <span class="k-p">(</span><span class="k-mi">8</span><span class="k-p">,</span> <span class="k-s2">"passive"</span><span class="k-p">),</span> <span class="k-p">(</span><span class="k-mi">7</span><span class="k-p">,</span> <span class="k-s2">"passive"</span><span class="k-p">),</span>
+    <span class="k-p">(</span><span class="k-mi">6</span><span class="k-p">,</span> <span class="k-s2">"detractor"</span><span class="k-p">),</span> <span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">,</span> <span class="k-s2">"detractor"</span><span class="k-p">),</span>
+<span class="k-p">])</span>
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">test_batas_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">,</span> <span class="k-n">harapan</span><span class="k-p">):</span>
+    <span class="k-k">assert</span> <span class="k-n">kategori_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-n">harapan</span></code></pre>
+<p>Jalankan dari folder proyek dengan <code>py -m pytest -q</code>:</p>
+<pre><code>.........                                                 [100%]
+9 passed in 0.02s</code></pre>
+<p>Titik berarti lulus. Sekarang bayangkan seseorang "merapikan" <code>&gt;= 7</code> jadi <code>&gt; 7</code>:</p>
+<pre><code>......F..                                                 [100%]
+FAILED tests/test_sdm.py::test_batas_enps[7-passive]
+E       AssertionError: assert &#x27;detractor&#x27; == &#x27;passive&#x27;
+1 failed, 8 passed in 0.02s</code></pre>
+<p>Kesalahan satu karakter yang biasanya baru ketahuan setelah laporan dikirim, sekarang ketahuan dalam dua ratus milidetik.</p>
+<p>Yang layak dites lebih dulu: rumus yang dipakai untuk mengambil keputusan, nilai di batas (tepat 7, tepat 9), data kosong, dan setiap kesalahan yang pernah benar-benar terjadi. Setiap kali menemukan bug, tulis tesnya dulu, baru perbaiki. Bug itu tidak akan kembali diam-diam.</p>
+<h2 id="menguji-data-bukan-cuma-kode">Menguji data, bukan cuma kode<a class="heading-anchor" href="#menguji-data-bukan-cuma-kode" aria-label="Tautan ke bagian Menguji data, bukan cuma kode">#</a></h2>
+<p>Kode yang benar tetap menghasilkan angka salah kalau datanya rusak. Taruh pemeriksaan di pintu masuk:</p>
+<div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+
+<span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">wajib_benar</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">):</span>
+    <span class="k-k">assert</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"ID"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">is_unique</span><span class="k-p">,</span> <span class="k-s2">"ada ID kembar"</span>
+    <span class="k-k">assert</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">between</span><span class="k-p">(</span><span class="k-mf">1e6</span><span class="k-p">,</span> <span class="k-mf">2e8</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">all</span><span class="k-p">(),</span> <span class="k-s2">"gaji di luar kewajaran"</span>
+    <span class="k-n">aneh</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">]</span> <span class="k-o">&lt;</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">]</span>
+    <span class="k-k">assert</span> <span class="k-ow">not</span> <span class="k-n">aneh</span><span class="k-o">.</span><span class="k-n">any</span><span class="k-p">(),</span> <span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">aneh</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span><span class="k-si">}</span><span class="k-s2"> orang keluar sebelum masuk"</span>
+    <span class="k-k">return</span> <span class="k-n">df</span>
+
+<span class="k-n">df</span> <span class="k-o">=</span> <span class="k-n">wajib_benar</span><span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-s2">"latihan-people-analytics.xlsx"</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Karyawan"</span><span class="k-p">))</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"lolos,"</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">),</span> <span class="k-s2">"baris"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">lolos, 300 baris</pre></div></div>
+<div class="py"><pre><code class="language-python"><span class="k-n">rusak</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-o">.</span><span class="k-n">copy</span><span class="k-p">()</span>
+<span class="k-n">rusak</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-mi">3</span><span class="k-p">,</span> <span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2001-01-01"</span><span class="k-p">)</span>
+<span class="k-n">wajib_benar</span><span class="k-p">(</span><span class="k-n">rusak</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks py__galat">AssertionError: 1 orang keluar sebelum masuk</pre></div></div>
+<h2 id="git-riwayat-yang-bisa-diputar-balik">Git: riwayat yang bisa diputar balik<a class="heading-anchor" href="#git-riwayat-yang-bisa-diputar-balik" aria-label="Tautan ke bagian Git: riwayat yang bisa diputar balik">#</a></h2>
+<p>Tanpa Git, folder proyek berakhir penuh dengan <code>laporan_final.py</code>, <code>laporan_final2.py</code>, dan <code>laporan_final_beneran.py</code>. Git menyimpan riwayatnya di satu tempat. Setiap titik simpan disebut <em>commit</em>.</p>
+
+<pre><code>git init
+git add sdm.py tests requirements.txt .gitignore
+git commit -m &quot;Tambah rumus turnover dan eNPS beserta tesnya&quot;
+git log --oneline</code></pre>
+<p>Perintah yang dipakai sehari-hari hanya segini:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code></td>
+<td>apa yang berubah dan belum disimpan</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>melihat perubahannya baris demi baris</td>
+</tr>
+<tr>
+<td><code>git add nama.py</code></td>
+<td>memilih file untuk commit berikutnya</td>
+</tr>
+<tr>
+<td><code>git commit -m "pesan"</code></td>
+<td>menyimpan titik</td>
+</tr>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>daftar titik simpan</td>
+</tr>
+<tr>
+<td><code>git restore nama.py</code></td>
+<td>membuang perubahan yang belum disimpan</td>
+</tr>
+<tr>
+<td><code>git revert &lt;kode&gt;</code></td>
+<td>membatalkan satu commit dengan membuat commit baru</td>
+</tr>
+<tr>
+<td><code>git switch -c coba-model</code></td>
+<td>membuat cabang untuk mencoba-coba</td>
+</tr>
+<tr>
+<td><code>git merge coba-model</code></td>
+<td>menggabungkan cabang ke yang utama</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tulis pesan commit sebagai perintah yang menjelaskan <strong>kenapa</strong>, misalnya "Hitung headcount pada akhir hari supaya cocok dengan payroll". Pesan "update" tidak menolong siapa pun, termasuk kamu bulan depan.</p>
+<h2 id="yang-tidak-boleh-masuk-ke-git">Yang tidak boleh masuk ke Git<a class="heading-anchor" href="#yang-tidak-boleh-masuk-ke-git" aria-label="Tautan ke bagian Yang tidak boleh masuk ke Git">#</a></h2>
+<pre><code># isi .gitignore
+.venv/
+__pycache__/
+data/mentah/
+.env
+*.xlsx</code></pre>
+<p>Data karyawan, kunci API, dan kata sandi tidak boleh ikut. Menghapusnya di commit berikutnya <strong>tidak cukup</strong>, karena isinya masih ada di riwayat. Kalau sebuah kunci terlanjur terunggah, ganti kuncinya saat itu juga.</p>
+<h2 id="menaruh-di-github">Menaruh di GitHub<a class="heading-anchor" href="#menaruh-di-github" aria-label="Tautan ke bagian Menaruh di GitHub">#</a></h2>
+<ol>
+<li>Buat repositori kosong di github.com, tanpa README.</li>
+<li>Hubungkan dan kirim:</li>
+</ol>
+<pre><code>git remote add origin https://github.com/namamu/laporan-sdm.git
+git push -u origin main</code></pre>
+<p>GitHub juga bisa menjalankan tesmu setiap kali ada perubahan. Simpan sebagai <code>.github/workflows/tes.yml</code>:</p>
+<pre><code>name: tes
+on: [push, pull_request]
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: &quot;3.14&quot;
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q</code></pre>
+<p>Tanda centang hijau di repositori memberi tahu perekrut bahwa kodenya benar-benar berjalan.</p>
+<h2 id="merapikan-tanpa-berdebat">Merapikan tanpa berdebat<a class="heading-anchor" href="#merapikan-tanpa-berdebat" aria-label="Tautan ke bagian Merapikan tanpa berdebat">#</a></h2>
+<p>Alat bernama <code>ruff</code> merapikan spasi, mengurutkan impor, dan menunjukkan variabel yang tidak dipakai:</p>
+<pre><code>pip install ruff
+ruff check .
+ruff format .</code></pre>
+<p>Contoh temuannya: <code>F841 Local variable y is assigned to but never used</code>. Sering kali itu bukan soal kerapian, melainkan bug: kamu menghitung sesuatu lalu lupa memakainya.</p>
+<h2 id="memeriksa-kode-dari-ai">Memeriksa kode dari AI<a class="heading-anchor" href="#memeriksa-kode-dari-ai" aria-label="Tautan ke bagian Memeriksa kode dari AI">#</a></h2>
+<p>Meminta AI menulis kode itu wajar. Menyalinnya tanpa membaca yang berbahaya. Perlakukan seperti kode dari rekan kerja yang pintar tapi belum mengenal datamu:</p>
+<ul>
+<li><strong>Baca setiap barisnya.</strong> Yang tidak kamu mengerti, minta dijelaskan, atau ganti.</li>
+<li><strong>Uji dengan jawaban yang sudah kamu tahu.</strong> Turnover Sales harus 40,0. Kalau hasilnya lain, berhenti.</li>
+<li><strong>Periksa asumsinya.</strong> Apakah baris kosong dibuang diam-diam? Apakah persentasenya memakai penyebut yang benar?</li>
+<li><strong>Jangan menempelkan data pribadi</strong> ke dalam percakapan. Cukup nama kolom dan contoh baris fiktif.</li>
+</ul>
+<p>Yang bertanggung jawab atas angkanya tetap kamu, bukan alatnya.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleNotFoundError</code> padahal sudah dipasang</td>
+<td>lingkungannya beda</td>
+<td>aktifkan <code>.venv</code>, periksa interpreter di VS Code</td>
+</tr>
+<tr>
+<td><code>No module named 'sdm'</code> saat tes</td>
+<td>dijalankan dari folder <code>tests</code></td>
+<td>jalankan <code>py -m pytest</code> dari folder proyek</td>
+</tr>
+<tr>
+<td><code>git push</code> ditolak</td>
+<td>ada perubahan baru di GitHub</td>
+<td><code>git pull</code>, selesaikan bentroknya, lalu kirim lagi</td>
+</tr>
+<tr>
+<td>Repositori berukuran ratusan MB</td>
+<td>data ikut disimpan</td>
+<td><code>.gitignore</code> sejak hari pertama</td>
+</tr>
+<tr>
+<td>Tes lulus semua, hasil tetap salah</td>
+<td>yang dites bukan bagian yang rawan</td>
+<td>tambahkan nilai di batas dan data kosong</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-11.1"><p class="soal__no">11.1</p><div class="soal__isi"><p>Fungsi ini punya bug di batasnya. Temukan dengan tiga <code>assert</code>, lalu perbaiki. Aturannya: masa kerja 1 tahun ke atas dapat cuti 12 hari, di bawahnya 0.</p>
+<p><code>def cuti(tahun): return 12 if tahun &gt; 1 else 0</code></p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">cuti</span><span class="k-p">(</span><span class="k-n">tahun</span><span class="k-p">):</span>
+    <span class="k-k">return</span> <span class="k-mi">12</span> <span class="k-k">if</span> <span class="k-n">tahun</span> <span class="k-o">&gt;=</span> <span class="k-mi">1</span> <span class="k-k">else</span> <span class="k-mi">0</span>
+
+<span class="k-k">assert</span> <span class="k-n">cuti</span><span class="k-p">(</span><span class="k-mf">0.5</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">0</span>
+<span class="k-k">assert</span> <span class="k-n">cuti</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">12</span>       <span class="k-c1"># versi lama gagal di sini</span>
+<span class="k-k">assert</span> <span class="k-n">cuti</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">12</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"lulus"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">lulus</pre></div></details></div></div>
+<div class="soal" id="soal-11.2"><p class="soal__no">11.2</p><div class="soal__isi"><p>Tulis fungsi murni <code>rata_tertimbang(nilai, bobot)</code> beserta pemeriksaannya: panjang keduanya harus sama, dan jumlah bobot tidak boleh nol. Uji dengan nilai <code>[80, 90]</code> dan bobot <code>[1, 3]</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">rata_tertimbang</span><span class="k-p">(</span><span class="k-n">nilai</span><span class="k-p">,</span> <span class="k-n">bobot</span><span class="k-p">):</span>
+    <span class="k-k">if</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">nilai</span><span class="k-p">)</span> <span class="k-o">!=</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">bobot</span><span class="k-p">):</span>
+        <span class="k-k">raise</span> <span class="k-ne">ValueError</span><span class="k-p">(</span><span class="k-s2">"panjang nilai dan bobot harus sama"</span><span class="k-p">)</span>
+    <span class="k-k">if</span> <span class="k-nb">sum</span><span class="k-p">(</span><span class="k-n">bobot</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">0</span><span class="k-p">:</span>
+        <span class="k-k">raise</span> <span class="k-ne">ValueError</span><span class="k-p">(</span><span class="k-s2">"jumlah bobot nol"</span><span class="k-p">)</span>
+    <span class="k-k">return</span> <span class="k-nb">sum</span><span class="k-p">(</span><span class="k-n">n</span> <span class="k-o">*</span> <span class="k-n">b</span> <span class="k-k">for</span> <span class="k-n">n</span><span class="k-p">,</span> <span class="k-n">b</span> <span class="k-ow">in</span> <span class="k-nb">zip</span><span class="k-p">(</span><span class="k-n">nilai</span><span class="k-p">,</span> <span class="k-n">bobot</span><span class="k-p">))</span> <span class="k-o">/</span> <span class="k-nb">sum</span><span class="k-p">(</span><span class="k-n">bobot</span><span class="k-p">)</span>
+
+<span class="k-k">assert</span> <span class="k-n">rata_tertimbang</span><span class="k-p">([</span><span class="k-mi">80</span><span class="k-p">,</span> <span class="k-mi">90</span><span class="k-p">],</span> <span class="k-p">[</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">3</span><span class="k-p">])</span> <span class="k-o">==</span> <span class="k-mf">87.5</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">rata_tertimbang</span><span class="k-p">([</span><span class="k-mi">80</span><span class="k-p">,</span> <span class="k-mi">90</span><span class="k-p">],</span> <span class="k-p">[</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">3</span><span class="k-p">]))</span></code></pre><div class="py__hasil"><pre class="py__teks">87.5</pre></div></details></div></div>
+<div class="soal" id="soal-11.3"><p class="soal__no">11.3</p><div class="soal__isi"><p>Rekanmu mengunggah file <code>.env</code> berisi kata sandi database ke GitHub, lalu menghapusnya lima menit kemudian. Apa yang harus dilakukan, dan dengan urutan apa?</p><details><summary>Lihat jawaban</summary><p>Pertama, ganti kata sandinya sekarang juga, karena isinya masih bisa dibaca di riwayat dan robot pemindai bekerja dalam hitungan menit. Kedua, periksa catatan akses database untuk melihat apakah ada yang masuk. Ketiga, tambahkan <code>.env</code> ke <code>.gitignore</code>. Membersihkan riwayat Git boleh dilakukan, tapi bukan pengganti langkah pertama.</p></details></div></div>
+<p><strong>11.4 (praktik)</strong> Ambil satu notebook lamamu. Pindahkan dua rumusnya ke <code>rumus.py</code>, tulis masing-masing dua tes, simpan dengan Git, lalu kirim ke GitHub. Ini langkah pertama untuk proyek akhir.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="py-11" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Kode yang bisa dipercaya</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "py-11", "title": "Kode yang bisa dipercaya", "questions": [{"id": "py-11-01", "q": "Kenapa setiap proyek sebaiknya punya *virtual environment* sendiri?", "options": ["Versi library satu proyek tidak merusak proyek lain", "Tes hanya bisa dijalankan di dalamnya", "Kodenya otomatis tersimpan di GitHub", "Python berjalan lebih cepat di dalamnya"], "answer": 0, "explain": "Setiap proyek mengunci versi library-nya sendiri lewat `requirements.txt`."}, {"id": "py-11-02", "q": "Apa isi folder `data/mentah`?", "options": ["Data asli dari sumbernya, yang tidak pernah diubah", "Salinan harian dari hasil akhir", "Data yang sudah dibersihkan", "Data yang gagal diproses"], "answer": 0, "explain": "Selama data mentah utuh, semua langkah berikutnya bisa diulang dari nol."}, {"id": "py-11-03", "q": "Fungsi mana yang paling mudah dites?", "options": ["Yang mengirim email setelah menghitung", "Yang menerima angka dan mengembalikan angka", "Yang mengubah variabel di luar dirinya", "Yang membaca Excel lalu mencetak hasilnya"], "answer": 1, "explain": "Tidak ada persiapan, tidak ada efek samping. Masukkan nilai, bandingkan hasilnya."}, {"id": "py-11-04", "q": "Nilai mana yang paling penting dites untuk aturan \"7 ke atas adalah passive\"?", "options": ["Tepat 7, dan 6 di bawahnya", "1 dan 10", "7,5 dan 8,5", "Nilai acak sebanyak seratus"], "answer": 0, "explain": "Kesalahan hampir selalu bersembunyi di batas: `>` atau `>=`."}, {"id": "py-11-05", "q": "Kamu menemukan bug di rumus. Urutan yang paling baik?", "options": ["Tulis tes yang menunjukkan bug itu, lalu perbaiki sampai tesnya lulus", "Catat di README bahwa rumusnya kadang salah", "Hapus fungsinya dan tulis ulang dari awal", "Perbaiki, lalu lanjut bekerja"], "answer": 0, "explain": "Tes itu menjaga supaya bug yang sama tidak kembali."}, {"id": "py-11-06", "q": "Apa gunanya `requirements.txt`?", "options": ["Mencatat kebutuhan pengguna terhadap aplikasi", "Mencatat hasil tes terakhir", "Mencatat ukuran minimum komputer", "Mencatat library dan versinya supaya bisa dipasang ulang di tempat lain"], "answer": 3, "explain": "`pip install -r requirements.txt` membangun lingkungan yang sama."}, {"id": "py-11-07", "q": "Kata sandi terlanjur masuk ke commit yang sudah dikirim. Langkah pertama?", "options": ["Mengubah repositori jadi privat", "Menghapus filenya di commit berikutnya", "Mengganti kata sandinya", "Menambahkan nama filenya ke `.gitignore`"], "answer": 2, "explain": "Riwayat Git menyimpan isinya. Hanya kata sandi yang sudah diganti yang tidak berbahaya lagi."}, {"id": "py-11-08", "q": "Perintah untuk membatalkan perubahan di satu file yang belum di-commit?", "options": ["`git log nama.py`", "`git push nama.py`", "`git merge nama.py`", "`git restore nama.py`"], "answer": 3, "explain": "Perubahan yang belum disimpan hilang permanen, jadi lihat `git diff` dulu."}, {"id": "py-11-09", "q": "Pesan commit mana yang paling berguna?", "options": ["Final beneran", "Perbaikan kecil lagi", "Hitung headcount pada akhir hari supaya cocok dengan payroll", "Update"], "answer": 2, "explain": "Pesan yang baik menjelaskan alasannya, bukan sekadar mengatakan ada perubahan."}, {"id": "py-11-10", "q": "AI menulis fungsi turnover untukmu. Pemeriksaan pertama yang paling berguna?", "options": ["Memastikan kodenya panjang dan lengkap", "Menjalankannya dengan angka yang jawabannya sudah kamu tahu", "Mengecek apakah komentarnya berbahasa Inggris", "Meminta AI yang sama menilai kodenya sendiri"], "answer": 1, "explain": "Satu contoh dengan jawaban pasti langsung menunjukkan apakah rumusnya sesuai definisi yang kamu pakai."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="py-10-machine-learning.html"><span class="pager__hint">Sebelumnya, Senior</span><span class="pager__title">Machine learning</span></a><a class="pager__link pager__link--next" href="py-12-proyek-akhir.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Proyek akhir</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

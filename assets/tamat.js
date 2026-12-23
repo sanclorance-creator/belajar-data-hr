@@ -1,0 +1,197 @@
+// Animasi empat batu lengkap: cincin datang dari empat penjuru, berputar makin rapat, meledak jadi cahaya, lalu berjajar.
+import { JALUR } from './catalog.js'
+
+const URUT = ['da', 'sq', 'py', 'hr']
+const WARNA = { da: [25, 201, 139], sq: [74, 130, 255], py: [255, 156, 26], hr: [255, 82, 56] }
+const BINGKAI = 36 // satu putaran penuh, kisi 6 x 6 di tiap lembar gambar
+const rgba = (w, a) => 'rgba(' + w[0] + ',' + w[1] + ',' + w[2] + ',' + a + ')'
+const jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const mulus = x => x * x * (3 - 2 * x)
+const pantul = x => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
+const muat = src => new Promise((ok, gagal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => gagal(new Error(src)); i.src = src })
+function el(tag, kelas = '', teks = '') {
+  const x = document.createElement(tag)
+  if (kelas) x.className = kelas
+  if (teks) x.textContent = teks
+  return x
+}
+
+let aktif = false
+export async function tamat(h, pratinjau = false) {
+  if (aktif) return
+  aktif = true
+  const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const d = el('dialog', 'tamat')
+  d.setAttribute('aria-labelledby', 'tamat-judul')
+  const kanvas = el('canvas')
+  kanvas.setAttribute('aria-hidden', 'true')
+  const tutup = el('button', 'btn btn--ghost btn--sm tamat__tutup', 'Tutup')
+  tutup.type = 'button'
+  const teks = el('div', 'tamat__teks')
+  const judul = el('h2', '', 'Empat batu, lengkap.')
+  judul.id = 'tamat-judul'
+  const jam = Math.round(h.menit / 60)
+  const ket = el('p', '', pratinjau ? 'Ini pratinjau. Animasi aslinya muncul sendiri begitu keempat batumu lulus level Senior.'
+    : 'Excel, SQL, Python, dan HR sudah di tanganmu. ' + h.kuasai + ' modul, sekitar ' + jam + ' jam belajar, selesai ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.')
+  const aksi = el('div', 'baris-aksi')
+  const ulang = el('button', 'btn btn--ghost', 'Putar lagi')
+  ulang.type = 'button'
+  aksi.append(ulang)
+  if (!pratinjau) {
+    const simpan = el('button', 'btn btn--primary', 'Simpan gambar')
+    simpan.type = 'button'
+    simpan.onclick = () => kanvas.toBlob(b => { const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'empat-batu.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) })
+    aksi.prepend(simpan)
+  }
+  teks.append(judul, ket, aksi)
+  d.append(kanvas, tutup, teks)
+  document.body.append(d)
+  d.showModal()
+  let hidup = true
+  tutup.onclick = () => d.close()
+  d.addEventListener('close', () => { hidup = false; aktif = false; d.remove() })
+
+  let gambar
+  try { gambar = Object.fromEntries(await Promise.all(URUT.map(async j => [j, await muat('assets/batu/putar-' + JALUR[j].batu + '.webp')]))) }
+  catch {
+    // Tanpa jaringan: pakai gambar diam yang sudah tersimpan.
+    gambar = Object.fromEntries(await Promise.all(URUT.map(async j => [j, await muat('assets/batu/' + JALUR[j].batu + '-4.webp')])))
+  }
+  if (!hidup) return
+  const c = kanvas.getContext('2d')
+  let L, T, r
+  function ukur() {
+    r = Math.min(devicePixelRatio || 1, 2)
+    L = d.clientWidth; T = d.clientHeight
+    kanvas.width = L * r; kanvas.height = T * r
+  }
+  ukur()
+  addEventListener('resize', ukur)
+  d.addEventListener('close', () => removeEventListener('resize', ukur))
+
+  function cincin(j, x, y, s, putaran, alfa = 1) {
+    const g = gambar[j]
+    c.globalAlpha = alfa
+    if (g.width === g.height && g.width >= 1500) {
+      const sel = g.width / 6
+      const i = ((Math.floor(putaran * BINGKAI) % BINGKAI) + BINGKAI) % BINGKAI
+      c.drawImage(g, (i % 6) * sel, Math.floor(i / 6) * sel, sel, sel, x - s / 2, y - s / 2, s, s)
+    } else c.drawImage(g, x - s / 2, y - s / 2, s, s)
+    c.globalAlpha = 1
+  }
+  function cahaya(x, y, rad, w, a) {
+    if (a <= 0 || rad <= 0) return
+    const g = c.createRadialGradient(x, y, 0, x, y, rad)
+    g.addColorStop(0, rgba(w, a)); g.addColorStop(0.35, rgba(w, a * 0.38)); g.addColorStop(1, rgba(w, 0))
+    c.fillStyle = g
+    c.fillRect(x - rad, y - rad, rad * 2, rad * 2)
+  }
+
+  const DATANG = 1.9, PUTAR = 5.0, LEDAK = 5.15, JAJAR = 6.9
+  let jejak, serpih, mulai
+  function posisi(i, t) {
+    const pusatX = L / 2, pusatY = T * 0.44
+    const besar = Math.min(L, T) * 0.31
+    const sudut = -Math.PI * 0.75 + i * Math.PI / 2
+    const a = sudut + (t < DATANG ? 0.35 * t : 0.35 * DATANG + 0.35 * (t - DATANG) + 1.55 * Math.max(0, t - DATANG) ** 2)
+    const masuk = mulus(jepit(t / DATANG))
+    const rapat = mulus(jepit((t - 2.6) / (PUTAR - 2.6)))
+    const rad = besar * (1 + 2.6 * (1 - masuk)) * (1 - 0.93 * rapat)
+    return { x: pusatX + Math.cos(a) * rad * 1.18, y: pusatY + Math.sin(a) * rad, s: Math.min(L, T) * (0.27 - 0.1 * rapat) }
+  }
+  function awal() {
+    jejak = Object.fromEntries(URUT.map(j => [j, []]))
+    serpih = null
+    mulai = performance.now()
+    d.classList.remove('is-selesai')
+  }
+  function debu(t) {
+    for (let i = 0; i < 46; i++) {
+      const w = WARNA[URUT[i % 4]]
+      const x = ((Math.sin(i * 91.7) * 0.5 + 0.5) * L + t * (5 + i % 7)) % L
+      const y = ((Math.cos(i * 57.3) * 0.5 + 0.5) * T - t * (7 + i % 5) + T * 9) % T
+      c.fillStyle = rgba(w, 0.24 + 0.24 * Math.sin(t * 1.4 + i))
+      c.fillRect(x, y, 2, 2)
+    }
+  }
+  function gambarJajar(t) {
+    const n = L < 700 ? 2 : 4
+    const s = n === 4 ? Math.min(L / 4.3, T * 0.5) : Math.min(L / 2.1, T * 0.29)
+    const y0 = n === 4 ? T * 0.36 : T * 0.2
+    URUT.forEach((j, i) => {
+      const k = pantul(jepit((t - LEDAK - 0.25 - i * 0.11) / 1.15))
+      const x1 = n === 4 ? L / 2 + (i - 1.5) * s * 1.03 : L / 2 + (i % 2 - 0.5) * s
+      const y1 = n === 4 ? y0 : y0 + Math.floor(i / 2) * s * 0.95
+      const x = L / 2 + (x1 - L / 2) * k, y = T * 0.44 + (y1 - T * 0.44) * k + Math.sin(t * 1.1 + i) * 5
+      c.globalCompositeOperation = 'lighter'
+      cahaya(x, y, s * 0.82, WARNA[j], 0.42 * jepit(k) + 0.06 * Math.sin(t * 1.7 + i * 1.3))
+      c.globalCompositeOperation = 'source-over'
+      const sisa = 1 - mulus(jepit((t - LEDAK - 0.2) / 1.7))
+      const ayun = Math.sin(t * 0.55 + i * 0.7) * 0.03 * jepit((t - JAJAR) / 2)
+      cincin(j, x, y, s * jepit(k, 0, 1.15), sisa * 1.5 + ayun)
+    })
+  }
+  function lukis(t) {
+    c.setTransform(r, 0, 0, r, 0, 0)
+    c.globalCompositeOperation = 'source-over'
+    c.fillStyle = '#030404'
+    c.fillRect(0, 0, L, T)
+    c.globalCompositeOperation = 'lighter'
+    debu(t)
+    if (t < LEDAK) {
+      const rapat = mulus(jepit((t - 2.6) / (PUTAR - 2.6)))
+      cahaya(L / 2, T * 0.44, Math.min(L, T) * (0.15 + 0.75 * rapat), [255, 246, 228], 0.95 * rapat ** 2)
+      URUT.forEach((j, i) => {
+        const p = posisi(i, t)
+        const J = jejak[j]
+        J.push([p.x, p.y])
+        if (J.length > 34) J.shift()
+        for (let k = 1; k < J.length; k++) {
+          const u = k / J.length
+          c.strokeStyle = rgba(WARNA[j], u * u * 0.6)
+          c.lineWidth = u * p.s * 0.2
+          c.lineCap = 'round'
+          c.beginPath(); c.moveTo(...J[k - 1]); c.lineTo(...J[k]); c.stroke()
+        }
+        cahaya(p.x, p.y, p.s * 0.95, WARNA[j], 0.5)
+      })
+      c.globalCompositeOperation = 'source-over'
+      const pudar = 1 - jepit((t - 4.7) / 0.4)
+      URUT.forEach((j, i) => { const p = posisi(i, t); cincin(j, p.x, p.y, p.s, t * 0.45 + 0.2 * Math.max(0, t - 2) ** 2 + i * 0.25, jepit(t / 0.6) * pudar) })
+    } else {
+      serpih ??= Array.from({ length: L < 700 ? 130 : 260 }, (_, i) => { const a = Math.random() * 6.283, v = 180 + Math.random() ** 2 * 1250; return { a, v, w: WARNA[URUT[i % 4]], b: 2 + Math.random() * 5, p: Math.random() * 6, m: 1.2 + Math.random() * 1.9 } })
+      const u = t - LEDAK
+      URUT.forEach((j, i) => {
+        const p = jepit((u - i * 0.09) / 1.5)
+        if (p <= 0 || p >= 1) return
+        c.strokeStyle = rgba(WARNA[j], (1 - p) ** 1.6 * 0.95)
+        c.lineWidth = 3 + 26 * (1 - p) ** 2
+        c.beginPath(); c.arc(L / 2, T * 0.44, Math.hypot(L, T) * 0.62 * (1 - (1 - p) ** 2.4), 0, 6.283); c.stroke()
+      })
+      for (const q of serpih) {
+        if (u > q.m) continue
+        const jauh = q.v * (1 - Math.exp(-2.1 * u)) / 2.1
+        const x = L / 2 + Math.cos(q.a) * jauh, y = T * 0.44 + Math.sin(q.a) * jauh + 90 * u * u
+        const a = (1 - u / q.m) ** 1.4
+        c.save(); c.translate(x, y); c.rotate(q.p + u * 5)
+        c.fillStyle = rgba(q.w, a)
+        c.beginPath(); c.moveTo(-q.b, 0); c.lineTo(0, -q.b * 0.62); c.lineTo(q.b * 1.1, 0); c.lineTo(0, q.b * 0.75); c.fill()
+        c.restore()
+      }
+      gambarJajar(t)
+      const kilat = 1 - jepit(u / 0.55)
+      if (kilat > 0) { c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(255,252,244,' + kilat ** 1.5 + ')'; c.fillRect(0, 0, L, T) }
+    }
+    if (t > JAJAR) d.classList.add('is-selesai')
+  }
+  awal()
+  if (tenang) mulai -= (JAJAR + 2) * 1000
+  ulang.onclick = awal
+  // window.__tamatWaktu dipakai pengujian untuk melompat ke detik tertentu.
+  ;(function jalan() {
+    if (!hidup) return
+    lukis(window.__tamatWaktu ?? (performance.now() - mulai) / 1000)
+    if (tenang && window.__tamatWaktu == null) return
+    requestAnimationFrame(jalan)
+  })()
+}

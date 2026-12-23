@@ -1,0 +1,60 @@
+// Menghitung posisi belajar dari progres yang tersimpan. Tanpa DOM, jadi mudah diuji.
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, AMBANG } from './catalog.js'
+
+const kuisDari = new Map(QUIZZES.map(q => [q.slug, q.id]))
+export const LANGKAH = 28 // 4 level x (3 modul dibaca + 3 kuis lulus + 1 ujian)
+
+export function hitungJalur(state, jalur) {
+  const levels = LEVEL.map((nama, i) => {
+    const modul = PAGES.filter(p => p.jalur === jalur && p.level === i + 1).map(p => {
+      const skor = state.quiz[kuisDari.get(p.slug)] ?? null
+      const baca = !!state.done[p.slug]
+      const kuis = skor != null && skor >= AMBANG.kuis
+      return { ...p, skor, baca, kuis, kuasai: baca && kuis }
+    })
+    const id = jalur + '-l' + (i + 1)
+    const ujian = state.level?.[id] ?? null
+    const ujianLulus = ujian != null && ujian >= AMBANG.ujian
+    const langkah = modul.reduce((n, m) => n + m.baca + m.kuis, 0) + ujianLulus
+    return { nama, id, modul, ujian, ujianLulus, langkah, lulus: ujianLulus && modul.every(m => m.kuasai) }
+  })
+  // Tahap batu = jumlah level yang lulus berurutan dari bawah.
+  let tahap = 0
+  while (tahap < 4 && levels[tahap].lulus) tahap++
+  const langkah = levels.reduce((n, l) => n + l.langkah, 0)
+  const kini = levels[Math.min(tahap, 3)]
+  const berikut = tahap === 4 ? null : langkahBerikut(kini)
+  return {
+    jalur, levels, tahap, langkah, maju: langkah / LANGKAH, kini, berikut,
+    namaLevel: LEVEL[Math.min(tahap, 3)], namaTahap: TAHAP[tahap][0],
+    target: tahap >= 3 ? null : LEVEL[tahap + 1],
+    bisa: levels.flatMap(l => l.modul.filter(m => m.kuasai).flatMap(m => m.bisa)),
+    kuasai: levels.flatMap(l => l.modul.filter(m => m.kuasai))
+  }
+}
+
+function langkahBerikut(level) {
+  for (const m of level.modul) {
+    if (!m.baca) return { teks: 'Baca ' + m.title + '.', tombol: 'Buka modulnya', url: m.slug + '.html' }
+    if (!m.kuis) return {
+      teks: m.skor == null ? 'Kerjakan kuis ' + m.title + ', minimal ' + AMBANG.kuis + ' dari 10.'
+        : 'Ulangi kuis ' + m.title + '. Nilaimu ' + m.skor + ', perlu ' + AMBANG.kuis + '.',
+      tombol: 'Kerjakan kuis', url: m.slug + '.html#kuis'
+    }
+  }
+  return {
+    teks: level.ujian == null ? 'Tiga modulnya sudah kamu kuasai. Tinggal ujian ' + level.nama + '.'
+      : 'Ulangi ujian ' + level.nama + '. Nilaimu ' + level.ujian + ', perlu ' + AMBANG.ujian + '.',
+    tombol: 'Kerjakan ujian', url: 'ujian.html?level=' + level.id
+  }
+}
+
+export function hitung(state) {
+  const jalur = Object.fromEntries(Object.keys(JALUR).map(j => [j, hitungJalur(state, j)]))
+  const semua = Object.values(jalur)
+  return { jalur, cincin: semua.filter(j => j.tahap === 4).length, kuasai: semua.reduce((n, j) => n + j.kuasai.length, 0), menit: semua.reduce((n, j) => n + j.kuasai.reduce((a, m) => a + m.minutes, 0), 0) }
+}
+
+// Kurva belajar yang sama dengan sumber/bangun.py: x 60..960, y dalam bidang setinggi 440.
+export const kurvaY = x => 400 - 330 / (1 + Math.exp(-(x - 500) / 125))
+export const titikKurva = maju => { const x = 60 + 900 * maju; return { x: x / 10, y: kurvaY(x) / 4.4 } }

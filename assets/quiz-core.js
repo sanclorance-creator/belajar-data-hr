@@ -38,6 +38,10 @@ export function percent(correct, total) {
 
 export function messageFor(correct, total, mode = 'practice') {
   const pct = percent(correct, total)
+  if (mode === 'level') {
+    if (pct >= 70) return 'Lulus. Buka lagi modul dari soal yang masih salah supaya makin kuat.'
+    return 'Belum lulus. Lihat soal yang salah, baca lagi modulnya, lalu coba lagi.'
+  }
   if (mode === 'exam') {
     if (pct >= 90) return 'Mantap, pemahamanmu sudah menyeluruh.'
     if (pct >= 70) return 'Bagus. Buka lagi modul dari soal yang masih salah.'
@@ -45,8 +49,8 @@ export function messageFor(correct, total, mode = 'practice') {
     return 'Tidak apa-apa. Kerjakan dulu kuis per modul, lalu coba ujian lagi.'
   }
   if (pct >= 90) return 'Mantap, kamu sudah menguasai modul ini.'
-  if (pct >= 70) return 'Bagus. Cek lagi pembahasan soal yang masih salah.'
-  if (pct >= 50) return 'Lumayan. Baca ulang bagian yang terkait, lalu coba lagi.'
+  if (pct >= 70) return 'Lulus. Cek lagi pembahasan soal yang masih salah.'
+  if (pct >= 50) return 'Sedikit lagi. Baca ulang bagian yang terkait, lalu coba lagi.'
   return 'Tidak apa-apa. Baca lagi modulnya pelan-pelan, lalu coba lagi.'
 }
 

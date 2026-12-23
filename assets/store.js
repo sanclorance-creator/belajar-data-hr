@@ -1,4 +1,4 @@
-import { STORAGE_KEY, PAGES, QUIZZES } from './catalog.js'
+import { STORAGE_KEY, PAGES, QUIZZES, UJIAN } from './catalog.js'
 import { normalizeState, encodeProgress, decodeProgress, mergeStates, diffCount } from './progress-core.js'
 
 export function createStore(storage, { now = () => new Date() } = {}) {
@@ -29,15 +29,16 @@ export function createStore(storage, { now = () => new Date() } = {}) {
     catch { /* State tetap tersedia di memori. */ }
     notify()
   }
-  function best(id, score) {
-    const exam = id === null
-    const previous = exam ? state.exam : state.quiz[id] ?? null
-    const saved = Number.isInteger(score) && score >= 0 && score <= (exam ? 100 : 10)
-      && score > (previous ?? -1) && (exam || QUIZZES.some(q => q.id === id))
+  // jenis: 'quiz' (0-10), 'level' (0-10), atau 'exam' (0-100). Hanya nilai terbaik yang disimpan.
+  function best(jenis, id, score) {
+    const exam = jenis === 'exam'
+    const previous = exam ? state.exam : state[jenis][id] ?? null
+    const dikenal = exam || (jenis === 'quiz' ? QUIZZES.some(q => q.id === id) : UJIAN.includes(id))
+    const saved = dikenal && Number.isInteger(score) && score >= 0 && score <= (exam ? 100 : 10) && score > (previous ?? -1)
     if (saved) {
       const next = getState()
       if (exam) next.exam = score
-      else next.quiz[id] = score
+      else next[jenis][id] = score
       save(next)
     }
     return { saved, previous, isNewBest: saved && previous !== null }
@@ -51,8 +52,9 @@ export function createStore(storage, { now = () => new Date() } = {}) {
     setLast(slug) {
       if (slug !== state.last && PAGES.some(p => p.slug === slug)) save({ ...state, last: slug })
     },
-    setQuizBest: (id, score) => best(id ?? '', score),
-    setExamBest: score => best(null, score),
+    setQuizBest: (id, score) => best('quiz', id, score),
+    setLevelBest: (id, score) => best('level', id, score),
+    setExamBest: score => best('exam', null, score),
     exportCode: () => encodeProgress(state),
     importCode(code, mode = 'merge') {
       const result = decodeProgress(code)

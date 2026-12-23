@@ -1,197 +1,306 @@
 import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
-import { PAGES, QUIZZES, TRACKS, DISPLAY_ORDER } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG } from './catalog.js'
+import { hitung, titikKurva, LANGKAH } from './level.js'
+import { pasangSenter, pasangKurva } from './batu.js'
 
 const byId = id => document.getElementById(id)
+const semua = (q, akar = document) => [...akar.querySelectorAll(q)]
 const slug = document.body.dataset.page
-const mark = byId('mark-done')
-const home = byId('home-progress')
-const copyButton = byId('sync-copy')
-const copyLabel = copyButton?.textContent
-let copyTimer
+const halaman = PAGES.find(p => p.slug === slug)
+const angka = n => String(Math.round(n * 10) / 10).replace('.', ',')
 
-function element(tag, text = '', cls = '') {
-  const el = document.createElement(tag)
-  el.textContent = text
-  el.className = cls
-  return el
+function el(tag, kelas = '', teks = '') {
+  const x = document.createElement(tag)
+  if (kelas) x.className = kelas
+  if (teks !== '') x.textContent = teks
+  return x
+}
+function daftar(isi, kelas = '') {
+  const ul = el('ul', kelas)
+  for (const t of isi) ul.append(el('li', '', t))
+  return ul
+}
+function tautan(teks, url, kelas) {
+  const a = el('a', kelas, teks)
+  a.href = url
+  return a
+}
+export const gambarBatu = (jalur, tahap, akhiran = '') => 'assets/batu/' + JALUR[jalur].batu + '-' + tahap + akhiran + '.webp'
+
+// ---------- batu ikut tahap ----------
+function gantiBatu(h) {
+  for (const b of semua('[data-batu-untuk]')) {
+    const j = h.jalur[b.dataset.batuUntuk]
+    const [siang, senter] = b.children
+    for (const [img, akhiran] of [[siang, ''], [senter, '-senter']]) {
+      const url = gambarBatu(j.jalur, j.tahap, akhiran)
+      if (img && img.getAttribute('src') !== url) img.src = url
+    }
+    b.style.setProperty('--tembus', j.maju)
+  }
+  try { localStorage.setItem('bdh:tahap', JSON.stringify(Object.fromEntries(Object.values(h.jalur).map(j => [j.jalur, j.tahap])))) } catch { /* mode privat */ }
 }
 
-function renderProgress(state, stats) {
-  const dl = element('dl', '', 'stats')
-  for (const [label, value] of Object.entries(stats)) {
-    const item = element('div', '', 'stats__item')
-    item.append(element('dt', label), element('dd', value))
-    dl.append(item)
-  }
-  byId('progress-summary').replaceChildren(dl)
-  const wrap = element('div', '', 'table-wrap')
-  const table = element('table', '', 'progress-table')
-  const header = table.createTHead().insertRow()
-  const labels = ['Kode', 'Modul', 'Status baca', 'Skor kuis terbaik']
-  for (const label of labels) {
-    const th = element('th', label)
-    th.scope = 'col'
-    header.append(th)
-  }
-  const body = table.createTBody()
-  for (const { slug, title, code, track } of DISPLAY_ORDER.map(s => PAGES.find(p => p.slug === s))) {
-    const row = body.insertRow()
-    const done = !!state.done[slug]
-    row.classList.toggle('is-done', done)
-    row.dataset.jalur = track
-    const link = element('a', title)
-    link.href = slug + '.html'
-    const quiz = QUIZZES.find(q => q.slug === slug)
-    const score = quiz && state.quiz[quiz.id]
-    const cells = labels.map(label => {
-      const cell = row.insertCell()
-      cell.dataset.label = label
-      return cell
-    })
-    cells[0].textContent = code
-    cells[1].append(link)
-    cells[2].textContent = done ? 'Selesai' : 'Belum'
-    cells[2].className = done ? 'is-done' : 'is-empty'
-    cells[3].textContent = !quiz ? 'Tidak ada kuis' : score == null ? '–' : score + '/10'
-    if (quiz && score == null) cells[3].className = 'is-empty'
-  }
-  wrap.append(table)
-  byId('progress-list').replaceChildren(wrap)
-  const output = byId('sync-code')
-  output.replaceChildren()
-  for (const [i, group] of store.exportCode().split('-').entries()) {
-    if (i) output.append('-', element('wbr'))
-    output.append(group)
-  }
+const ketTahap = j => {
+  if (j.tahap === 4) return JALUR[j.jalur].nama_batu + ' sudah jadi cincin. Semua level ' + JALUR[j.jalur].nama + ' lulus.'
+  const mulai = j.langkah ? j.langkah + ' dari ' + LANGKAH + ' langkah selesai. ' : 'Belum ada langkah yang selesai. '
+  return mulai + (j.tahap === 0 ? 'Batunya masih bongkahan.' : 'Batunya sudah ' + j.namaTahap.toLowerCase() + '.') + (j.tahap ? ' Kamu sudah bisa: ' + JALUR[j.jalur].posisi[j.tahap - 1].replace(/^./, c => c.toLowerCase()) : '')
 }
 
-function update(state) {
-  const pages = Object.keys(state.done).length
-  const summary = pages + ' dari ' + PAGES.length + ' halaman selesai'
-  const scores = Object.values(state.quiz)
-  const count = scores.length
-  const average = count ? (scores.reduce((a, b) => a + b, 0) / count).toFixed(1) + '/10' : '–'
-  const exam = state.exam == null ? '–' : state.exam + '%'
-  if (byId('nav-progress')) byId('nav-progress').textContent = summary
-  const trackNames = new Map([...Object.entries(TRACKS).map(([k, v]) => [k, 'Jalur ' + v]), ['all', 'Semua halaman']])
-  for (const el of document.querySelectorAll('[data-count-for]')) {
-    const track = el.dataset.countFor
-    const modules = track === 'all' ? PAGES : PAGES.filter(p => p.track === track)
-    const total = modules.length
-    const done = modules.filter(p => state.done[p.slug]).length
-    el.textContent = done + '/' + total
-    el.style.setProperty('--done', total ? String(done / total) : '0')
-    el.dataset.done = String(done)
-    const name = trackNames.get(track) ?? track
-    el.setAttribute('role', 'img')
-    el.setAttribute('aria-label', name + ': ' + done + ' dari ' + total + ' modul selesai')
-    el.classList.toggle('is-complete', total > 0 && done === total)
+// ---------- beranda ----------
+function beranda(state, h) {
+  for (const s of semua('[data-level-untuk]')) { const j = h.jalur[s.dataset.levelUntuk]; s.textContent = j.tahap === 4 ? 'Jadi cincin' : j.namaLevel }
+  for (const u of semua('[data-ukur]')) { const j = h.jalur[u.dataset.ukur]; u.style.setProperty('--maju', j.maju); u.setAttribute('aria-label', 'Kemajuan ' + JALUR[j.jalur].nama + ': ' + Math.round(j.maju * 100) + ' persen') }
+  for (const k of semua('.kotak')) kotak(k, h.jalur[k.dataset.jalur])
+  const akhir = PAGES.find(p => p.slug === state.last && p.jalur)
+  const tuju = akhir ? h.jalur[akhir.jalur].berikut ?? Object.values(h.jalur).find(j => j.berikut)?.berikut : null
+  if (akhir && tuju) {
+    byId('continue-link').href = tuju.url
+    byId('continue-label').textContent = 'Lanjut ' + JALUR[akhir.jalur].nama
+    byId('continue-link').title = tuju.teks
   }
-  for (const el of document.querySelectorAll('.side-nav__link[data-slug], .module-card[data-slug]'))
-    el.classList.toggle('is-done', !!state.done[el.dataset.slug])
-  for (const el of document.querySelectorAll('.module-card__status[data-status-for]')) {
-    const key = el.dataset.statusFor
-    const score = state.quiz[QUIZZES.find(q => q.slug === key)?.id]
-    el.textContent = [state.done[key] && 'Selesai', score != null && 'kuis ' + score + '/10'].filter(Boolean).join(', ')
-  }
-  if (mark) {
-    mark.setAttribute('aria-pressed', String(!!state.done[slug]))
-    mark.textContent = state.done[slug] ? 'Sudah selesai' : 'Tandai selesai'
-    if (state.done[slug]) {
-      const check = element('span', ' ✓')
-      check.setAttribute('aria-hidden', 'true')
-      mark.append(check)
+  for (const li of semua('[data-empat]')) li.classList.toggle('is-punya', h.jalur[li.dataset.empat].tahap === 4)
+  byId('empat-ket').textContent = h.cincin === 4 ? 'Keempatnya sudah jadi cincin. Kerja bagus.'
+    : h.cincin ? h.cincin + ' dari 4 batu sudah jadi cincin. Tinggal ' + (4 - h.cincin) + ' lagi.'
+      : 'Belum ada batu yang jadi cincin. Luluskan level Senior di satu jalur untuk mendapat yang pertama.'
+  byId('lihat-tamat').textContent = h.cincin === 4 ? 'Putar lagi animasinya' : 'Lihat pratinjau animasinya'
+}
+
+function kotak(k, j) {
+  const isi = n => k.querySelector('[data-isi="' + n + '"]')
+  isi('level').textContent = j.tahap === 4 ? 'Lulus Senior' : j.namaLevel
+  isi('ket').textContent = ketTahap(j)
+  const bisa = isi('bisa')
+  isi('judul-bisa').textContent = j.bisa.length ? 'Yang sudah kamu bisa (' + j.bisa.length + ')' : 'Yang sudah kamu bisa'
+  if (j.bisa.length) {
+    bisa.replaceChildren(daftar(j.bisa.slice(-6).reverse()))
+    if (j.bisa.length > 6) bisa.append(tautan('Lihat semua di Progres', 'progres.html#rapor-' + j.jalur, 'posisi__semua'))
+  } else bisa.replaceChildren(el('p', 'posisi__ket', 'Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.'))
+  const t = isi('tombol')
+  isi('judul-lanjut').textContent = j.tahap === 4 ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'
+  if (j.berikut) {
+    const sisa = 7 - j.kini.langkah
+    isi('lanjut').textContent = j.berikut.teks + ' Setelah itu ' + (sisa > 1 ? 'tinggal ' + (sisa - 1) + ' langkah lagi di level ini.' : 'level ini lulus.')
+    t.textContent = j.berikut.tombol
+    t.href = j.berikut.url
+  } else { isi('lanjut').textContent = 'Tidak ada lagi yang harus dikerjakan di sini. Ulangi kuisnya kapan saja supaya tidak lupa.'; t.textContent = 'Lihat rapor'; t.href = 'progres.html#rapor-' + j.jalur }
+  const p = titikKurva(j.maju)
+  const kurva = k.querySelector('.kurva')
+  kurva.style.setProperty('--sampai', j.maju * 100 + '%')
+  kurva.style.setProperty('--x', p.x + '%')
+  kurva.style.setProperty('--y', p.y + '%')
+  for (const b of semua('.kurva__batu', kurva)) b.classList.toggle('is-punya', Number(b.dataset.tahap) <= j.tahap)
+  for (const s of semua('[data-sumbu]', kurva)) s.classList.toggle('is-kini', Number(s.dataset.sumbu) === Math.min(j.tahap + 1, 4))
+  for (const l of j.levels) {
+    const n = l.modul.filter(m => m.kuasai).length
+    const hitungan = k.querySelector('[data-hitung="' + l.id.replace('-l', '-') + '"]')
+    hitungan.textContent = l.lulus ? '✓ lulus' : n + '/3'
+    for (const m of l.modul) {
+      const a = k.querySelector('[data-modul="' + m.slug + '"]')
+      a.classList.toggle('is-kuasai', m.kuasai)
+      a.querySelector('[data-cek="baca"]').classList.toggle('is-ok', m.baca)
+      const c = a.querySelector('[data-cek="kuis"]')
+      c.classList.toggle('is-ok', m.kuis)
+      c.textContent = m.skor == null ? 'Kuis minimal ' + AMBANG.kuis : 'Kuis ' + m.skor + ' dari 10'
     }
+    const u = k.querySelector('[data-ujian="' + l.id + '"] [data-cek]')
+    u.classList.toggle('is-ok', l.ujianLulus)
+    u.textContent = l.ujian == null ? 'Lulus ujian' : 'Nilai ' + l.ujian + ' dari 10'
   }
-  if (slug === 'home') {
-    const last = PAGES.find(p => p.slug === state.last)
-    const link = byId('continue-link')
-    link.hidden = !last
-    if (last) {
-      link.href = last.slug + '.html'
-      byId('continue-label').textContent = 'ke ' + last.title
-      const gambar = document.querySelector('.module-card[data-slug="' + last.slug + '"] svg')
-      const bingkai = byId('gbr-lanjut')
-      if (gambar && bingkai && bingkai.dataset.slug !== last.slug) {
-        bingkai.dataset.slug = last.slug
-        bingkai.dataset.jalur = last.track
-        bingkai.replaceChildren(gambar.cloneNode(true))
-      }
-    }
-    const parts = [summary]
-    if (count) parts.push(count + ' kuis dikerjakan', 'rata-rata ' + average)
-    if (state.exam != null) parts.push('ujian terbaik ' + exam)
-    home.textContent = pages || count || state.exam != null ? parts.join(', ') : 'Belum ada halaman yang ditandai selesai di perangkat ini.'
+  if (!k.dataset.tabSiap) { k.dataset.tabSiap = '1'; pilihTab(k, Math.min(j.tahap + 1, 4)) }
+}
+
+function pilihTab(k, level, fokus) {
+  for (const t of semua('[role=tab]', k)) {
+    const ini = Number(t.dataset.level) === level
+    t.setAttribute('aria-selected', String(ini))
+    t.tabIndex = ini ? 0 : -1
+    byId(t.getAttribute('aria-controls')).hidden = !ini
+    if (ini && fokus) t.focus()
   }
-  if (slug === 'progres') renderProgress(state, {
-    'Halaman selesai': pages + '/' + PAGES.length,
-    'Kuis dikerjakan': count + '/' + QUIZZES.length,
-    'Rata-rata kuis': average,
-    'Ujian terbaik': exam
+}
+for (const k of semua('.kotak')) {
+  k.querySelector('.tab').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) pilihTab(k, Number(t.dataset.level)) })
+  k.querySelector('.tab').addEventListener('keydown', e => {
+    const kini = Number(k.querySelector('[aria-selected=true]').dataset.level)
+    const ke = { ArrowRight: kini % 4 + 1, ArrowLeft: (kini + 2) % 4 + 1, Home: 1, End: 4 }[e.key]
+    if (ke) { e.preventDefault(); pilihTab(k, ke, true) }
   })
 }
 
-function message(text, ok = true, el = byId('sync-msg')) {
-  el.classList.toggle('is-ok', ok)
-  el.classList.toggle('is-error', !ok)
-  el.textContent = text
-}
-
-async function copy() {
-  const code = store.exportCode()
-  try {
-    await navigator.clipboard.writeText(code)
-  } catch {
-    const field = element('textarea', code)
-    field.readOnly = true
-    field.style.cssText = 'position:fixed; top:-9999px; left:-9999px'
-    document.body.append(field)
-    field.select()
-    field.setSelectionRange(0, code.length)
-    let copied = false
-    try { copied = document.execCommand('copy') } catch {}
-    field.remove()
-    copyButton.focus({ preventScroll: true })
-    if (!copied) return message('Gagal menyalin. Salin kode secara manual.', false)
+// ---------- materi ----------
+const mark = byId('mark-done')
+function materi(state, h) {
+  if (mark) {
+    const selesai = !!state.done[slug]
+    mark.setAttribute('aria-pressed', String(selesai))
+    mark.textContent = selesai ? 'Sudah dibaca ✓' : 'Tandai selesai'
+    mark.classList.toggle('btn--ghost', selesai)
+    mark.classList.toggle('btn--primary', !selesai)
   }
-  clearTimeout(copyTimer)
-  copyButton.textContent = 'Tersalin'
-  copyTimer = setTimeout(() => { copyButton.textContent = copyLabel }, 1800)
-  message('Kode disalin.')
+  if (!halaman?.jalur) return
+  const j = h.jalur[halaman.jalur]
+  for (const b of semua('[data-tahap-untuk]')) b.textContent = j.namaTahap
+  for (const b of semua('[data-langkah-untuk]')) b.textContent = j.langkah + ' dari ' + LANGKAH + ' langkah ' + JALUR[j.jalur].nama
+  const s = document.querySelector('[data-selesai]')
+  const m = j.levels[halaman.level - 1].modul.find(x => x.slug === slug)
+  const judul = s?.querySelector('h2')
+  if (!judul) return
+  const teks = s.querySelector('p')
+  if (m.kuasai) {
+    judul.textContent = 'Modul ini sudah kamu kuasai'
+    teks.textContent = 'Kuismu ' + m.skor + ' dari 10. ' + (j.berikut ? 'Berikutnya: ' + j.berikut.teks : 'Semua level di jalur ini sudah lulus.')
+  } else if (m.baca) {
+    judul.textContent = 'Tinggal kuisnya'
+    teks.textContent = m.skor == null ? 'Nilai minimal ' + AMBANG.kuis + ' dari 10 supaya modul ini dihitung kamu kuasai.' : 'Nilai terakhirmu ' + m.skor + '. Perlu ' + AMBANG.kuis + ' supaya modul ini dihitung kamu kuasai.'
+  }
 }
 
-if (PAGES.some(p => p.slug === slug)) {
+// ---------- progres ----------
+function rapor(state, h) {
+  const skor = Object.values(state.quiz)
+  const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + Object.values(h.jalur).reduce((n, j) => n + j.levels.length * 3, 0), 'Jam belajar': angka(h.menit / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–', 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%' }
+  byId('progress-summary').replaceChildren(...Object.entries(ringkas).map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d }))
+  byId('rapor').replaceChildren(...Object.values(h.jalur).map(j => {
+    const r = el('article', 'rapor__batu')
+    r.dataset.jalur = j.jalur
+    r.id = 'rapor-' + j.jalur
+    const b = el('span', 'batu')
+    b.style.setProperty('--tembus', j.maju)
+    const img = el('img')
+    img.src = gambarBatu(j.jalur, j.tahap)
+    img.alt = ''
+    b.append(img)
+    const isi = el('div')
+    const h3 = el('h3', '', JALUR[j.jalur].nama)
+    h3.append(el('small', '', (j.tahap === 4 ? 'Lulus Senior' : j.namaLevel) + ', ' + j.langkah + ' dari ' + LANGKAH + ' langkah'))
+    const u = el('span', 'ukur')
+    u.style.setProperty('--maju', j.maju)
+    u.append(el('i'))
+    const kolom = el('div', 'rapor__kolom')
+    const kiri = el('div')
+    kiri.append(el('h4', '', 'Yang sudah kamu bisa'), j.bisa.length ? daftar(j.bisa, 'bisa') : el('p', 'kosongan', 'Belum ada. Selesaikan satu modul dan kuisnya dulu.'))
+    const kanan = el('div')
+    kanan.append(el('h4', '', j.tahap === 4 ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'))
+    if (j.berikut) {
+      const sisa = j.kini.modul.flatMap(m => [!m.baca && 'Baca ' + m.title, !m.kuis && 'Kuis ' + m.title + (m.skor == null ? '' : ', nilaimu ' + m.skor)]).filter(Boolean)
+      if (!j.kini.ujianLulus) sisa.push('Ujian ' + j.kini.nama)
+      kanan.append(daftar(sisa), tautan(j.berikut.tombol, j.berikut.url, 'btn btn--primary btn--sm'))
+    } else kanan.append(el('p', 'kosongan', 'Batunya sudah jadi cincin.'))
+    kolom.append(kiri, kanan)
+    isi.append(h3, u, kolom)
+    r.append(b, isi)
+    return r
+  }))
+  const kode = byId('sync-code')
+  kode.replaceChildren()
+  for (const [i, g] of store.exportCode().split('-').entries()) { if (i) kode.append('-', el('wbr')); kode.append(g) }
+}
+
+// ---------- semua halaman ----------
+function perbarui(state) {
+  const h = hitung(state)
+  gantiBatu(h)
+  byId('nav-progress').textContent = h.kuasai + ' modul dikuasai, ' + h.cincin + ' dari 4 batu jadi cincin'
+  for (const x of semua('[data-count-for]')) { const j = h.jalur[x.dataset.countFor]; x.textContent = j.kuasai.length + '/12' }
+  for (const x of semua('.side-nav__link[data-slug]')) {
+    const p = PAGES.find(q => q.slug === x.dataset.slug)
+    x.classList.toggle('is-done', p?.jalur ? h.jalur[p.jalur].kuasai.some(m => m.slug === p.slug) : !!state.done[x.dataset.slug])
+  }
+  if (slug === 'home') beranda(state, h)
+  else if (slug === 'progres') rapor(state, h)
+  else materi(state, h)
+  for (const li of semua('[data-pilih]')) {
+    const [j, l] = li.dataset.pilih.split('-l')
+    const lv = h.jalur[j].levels[l - 1]
+    li.classList.toggle('is-lulus', lv.ujianLulus)
+    li.querySelector('small').textContent = lv.ujian == null ? 'Belum' : (lv.ujianLulus ? 'Lulus, ' : 'Nilai ') + lv.ujian + ' dari 10'
+  }
+  return h
+}
+
+// Bandingkan sebelum dan sesudah: kabar kecil untuk satu langkah, dialog untuk naik level, animasi penuh kalau empat-empatnya jadi cincin.
+let lalu = perbarui(store.getState())
+store.subscribe(state => {
+  const kini = perbarui(state)
+  const naik = Object.values(kini.jalur).find(j => j.tahap > lalu.jalur[j.jalur].tahap)
+  const maju = Object.values(kini.jalur).find(j => j.langkah > lalu.jalur[j.jalur].langkah)
+  const lengkap = kini.cincin === 4 && lalu.cincin < 4
+  lalu = kini
+  if (slug === 'progres') return
+  if (naik) import('./naik.js').then(m => m.naikLevel(naik, lengkap ? () => import('./tamat.js').then(t => t.tamat(kini)) : null))
+  else if (maju) kabar(maju)
+})
+
+let jeda
+function kabar(j) {
+  document.querySelector('.kabar')?.remove()
+  const k = el('div', 'kabar')
+  k.dataset.jalur = j.jalur
+  k.setAttribute('role', 'status')
+  const img = el('img')
+  img.src = gambarBatu(j.jalur, j.tahap, '-k')
+  img.alt = ''
+  const isi = el('div')
+  const s = el('span', '', j.berikut ? 'Berikutnya: ' + j.berikut.teks + ' ' : 'Semua langkah selesai. ')
+  if (j.berikut && !j.berikut.url.startsWith(slug + '.html')) s.append(tautan(j.berikut.tombol, j.berikut.url))
+  isi.append(el('b', '', JALUR[j.jalur].nama_batu + ' makin jernih, ' + j.langkah + ' dari ' + LANGKAH), s)
+  k.append(img, isi)
+  document.body.append(k)
+  clearTimeout(jeda)
+  jeda = setTimeout(() => { k.classList.add('is-pergi'); setTimeout(() => k.remove(), 400) }, 7000)
+}
+
+if (halaman) {
   store.setLast(slug)
   if (mark) mark.onclick = () => store.setDone(slug, !store.getState().done[slug])
 }
+byId('lihat-tamat')?.addEventListener('click', () => import('./tamat.js').then(t => t.tamat(lalu, lalu.cincin < 4)))
+if (slug === 'home' && new URLSearchParams(location.search).has('tamat')) import('./tamat.js').then(t => t.tamat(lalu, lalu.cincin < 4))
+
+function pesan(teks, ok = true, x = byId('sync-msg')) {
+  x.classList.toggle('is-ok', ok)
+  x.classList.toggle('is-error', !ok)
+  x.textContent = teks
+}
 if (slug === 'progres') {
-  byId('sync-copy').onclick = copy
-  for (const mode of ['merge', 'replace']) {
-    byId('sync-' + mode).onclick = () => {
-      const input = byId('sync-input')
-      if (mode === 'replace') {
-        const decoded = decodeProgress(input.value)
-        if (!decoded.ok) return message(decoded.error, false)
-      }
-      if (mode === 'replace' && !confirm('Ganti progres di perangkat ini dengan isi kode? Progres lama di perangkat ini akan hilang.')) return
-      const { ok, diff, error } = store.importCode(input.value, mode)
-      if (!ok) return message(error, false)
-      input.value = ''
-      if (mode === 'replace') return message('Progres di perangkat ini sudah diganti dengan isi kode.')
-      if (!diff.pages && !diff.quizzes && !diff.exam)
-        return message('Kode valid. Tidak ada progres baru: perangkat ini sudah sama atau lebih lengkap.')
-      message('Berhasil digabung: ' + diff.pages + ' halaman dan ' + diff.quizzes + ' skor kuis bertambah.' +
-        (diff.exam ? ' Skor ujian meningkat.' : ''))
+  const tombol = byId('sync-copy')
+  const label = tombol.textContent
+  tombol.onclick = async () => {
+    const kode = store.exportCode()
+    try { await navigator.clipboard.writeText(kode) } catch {
+      const r = document.createRange()
+      r.selectNodeContents(byId('sync-code'))
+      getSelection().removeAllRanges()
+      getSelection().addRange(r)
+      return pesan('Kodenya sudah disorot. Tekan Ctrl + C untuk menyalin.', false)
     }
+    tombol.textContent = 'Tersalin'
+    setTimeout(() => { tombol.textContent = label }, 1800)
+    pesan('Kode disalin.')
+  }
+  for (const mode of ['merge', 'replace']) byId('sync-' + mode).onclick = () => {
+    const input = byId('sync-input')
+    if (mode === 'replace') {
+      const d = decodeProgress(input.value)
+      if (!d.ok) return pesan(d.error, false)
+      if (!confirm('Ganti progres di perangkat ini dengan isi kode? Progres yang sekarang akan hilang.')) return
+    }
+    const { ok, diff, error } = store.importCode(input.value, mode)
+    if (!ok) return pesan(error, false)
+    input.value = ''
+    if (mode === 'replace') return pesan('Progres di perangkat ini sudah diganti dengan isi kode.')
+    if (!diff.pages && !diff.quizzes && !diff.levels && !diff.exam) return pesan('Kode valid, tapi tidak ada yang baru. Perangkat ini sudah sama atau lebih lengkap.')
+    pesan('Berhasil digabung: ' + diff.pages + ' halaman, ' + diff.quizzes + ' nilai kuis, dan ' + diff.levels + ' nilai ujian level bertambah.')
   }
   byId('progress-reset').onclick = () => {
     if (!confirm('Hapus semua progres di perangkat ini?')) return
     store.reset()
-    message('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg') ?? byId('sync-msg'))
+    pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
 }
-update(store.getState())
-store.subscribe(update)
+pasangSenter()
+pasangKurva()
 if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)
   Promise.resolve().then(() => navigator.serviceWorker.register('sw.js')).catch(() => {})

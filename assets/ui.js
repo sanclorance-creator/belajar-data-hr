@@ -78,7 +78,7 @@ function initDrawer() {
   if (!toggle || !drawer) return;
 
   // Di halaman umum daftar materi selalu berupa laci; di halaman materi menempel di kiri mulai 1024px.
-  const mq = window.matchMedia(document.body.dataset.jenis === 'materi' ? '(min-width: 1024px)' : '(min-width: 99999px)');
+  const mq = window.matchMedia('(min-width: 99999px)');
   let isOpen = false;
 
   const workspace = document.querySelector('.app-workspace');
@@ -193,7 +193,7 @@ function initModuleFilter() {
   const emptyEl = document.getElementById('module-filter-empty');
   const field = input.closest('.search-field');
   const lists = Array.from(sideNav.querySelectorAll('.side-nav__list'));
-  const mqDesktop = window.matchMedia(document.body.dataset.jenis === 'materi' ? '(min-width: 1024px)' : '(min-width: 99999px)');
+  const mqDesktop = window.matchMedia('(min-width: 99999px)');
 
   const applyFilter = () => {
     const q = input.value.trim().toLowerCase();
@@ -277,11 +277,6 @@ function initModuleFilter() {
  * Bar progres baca 2px + sisa waktu baca + tautan cepat ke kuis (halaman materi).
  */
 function initReadingProgress() {
-  const quizLink = document.getElementById('topbar-quiz-link');
-  if (quizLink) {
-    quizLink.hidden = !document.getElementById('kuis');
-  }
-
   const prose = document.querySelector('.prose');
   const bar = document.getElementById('read-progress-bar');
   const readingEl = document.getElementById('reading-time');
@@ -315,7 +310,7 @@ function initReadingProgress() {
 
     if (readingEl && hasMinutes) {
       const remaining = Math.max(1, Math.ceil(totalMinutes * (1 - progress)));
-      const label = `± ${remaining} menit lagi`;
+      const label = `sisa ${remaining} menit`;
       if (readingEl.textContent !== label) {
         readingEl.textContent = label;
       }
@@ -347,7 +342,7 @@ function initToc() {
   }
   if (!toc) return;
 
-  const mqWide = window.matchMedia('(min-width: 1280px)');
+  const mqWide = window.matchMedia('(min-width: 1081px)');
   const list = toc.querySelector('.toc__list');
   const links = Array.from(toc.querySelectorAll('.toc__link[href^="#"]'));
 

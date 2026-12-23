@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uji hipotesis &amp; regresi | Python</title>
+  <meta name="description" content="Memilih uji yang tepat, melaporkan selang kepercayaan dan effect size, lalu membaca hasil regresi tanpa salah tafsir.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="py-07-uji-hipotesis-dan-regresi" data-jalur="py" data-minutes="100">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Intermediate</span><span>Modul 1 dari 3</span></nav><h1>Uji hipotesis &amp; regresi</h1><p class="bab__lead">Menjawab "apakah bedanya nyata, seberapa besar, dan apakah masih ada setelah faktor lain diperhitungkan". Kamu sudah mengenal uji-t dan korelasi. Di sini kita lengkapi dengan uji lain yang sering dipakai, desain eksperimen, dan regresi.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Memilih uji statistik yang tepat</li><li>Melaporkan selang kepercayaan dan effect size</li><li>Membaca hasil regresi</li></ul></div><p class="bab__info">Sekitar 1 jam 40 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#memilih-uji">Memilih uji</a></li><li><a class="toc__link" href="#tiga-angka-yang-harus-selalu-dilaporkan">Tiga angka yang harus selalu dilaporkan</a></li><li><a class="toc__link" href="#dua-kategori-chi-square">Dua kategori: chi-square</a></li><li><a class="toc__link" href="#tiga-kelompok-atau-lebih-anova">Tiga kelompok atau lebih: ANOVA</a></li><li><a class="toc__link" href="#pretest-dan-posttest-dengan-kelompok-kontrol">Pretest dan posttest dengan kelompok kontrol</a></li><li><a class="toc__link" href="#regresi-beberapa-penyebab-sekaligus">Regresi: beberapa penyebab sekaligus</a></li><li><a class="toc__link" href="#memeriksa-apakah-regresinya-layak-dipercaya">Memeriksa apakah regresinya layak dipercaya</a></li><li><a class="toc__link" href="#berapa-orang-yang-dibutuhkan">Berapa orang yang dibutuhkan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">numpy</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">np</span>
+<span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">scipy</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">stats</span>
+<span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">statsmodels.formula.api</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">smf</span>
+
+<span class="k-n">FILE</span> <span class="k-o">=</span> <span class="k-s2">"latihan-people-analytics.xlsx"</span>
+<span class="k-n">df</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Karyawan"</span><span class="k-p">)</span>
+<span class="k-n">aktif</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Status"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Aktif"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">copy</span><span class="k-p">()</span></code></pre></div>
+<h2 id="memilih-uji">Memilih uji<a class="heading-anchor" href="#memilih-uji" aria-label="Tautan ke bagian Memilih uji">#</a></h2>
+<p>Mulai dari pertanyaan dan jenis datanya, bukan dari nama uji yang kamu ingat.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Data</th>
+<th>Uji</th>
+<th>Fungsinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rata-rata dua kelompok beda?</td>
+<td>angka, dua kelompok</td>
+<td>Welch t</td>
+<td><code>stats.ttest_ind(a, b, equal_var=False)</code></td>
+</tr>
+<tr>
+<td>Sebelum dan sesudah beda?</td>
+<td>angka, orang yang sama</td>
+<td>t berpasangan</td>
+<td><code>stats.ttest_rel(a, b)</code></td>
+</tr>
+<tr>
+<td>Datanya miring atau berupa peringkat?</td>
+<td>dua kelompok</td>
+<td>Mann-Whitney</td>
+<td><code>stats.mannwhitneyu(a, b)</code></td>
+</tr>
+<tr>
+<td>Rata-rata tiga kelompok atau lebih beda?</td>
+<td>angka, banyak kelompok</td>
+<td>ANOVA</td>
+<td><code>stats.f_oneway(a, b, c)</code></td>
+</tr>
+<tr>
+<td>Dua kategori saling berhubungan?</td>
+<td>jumlah orang</td>
+<td>chi-square</td>
+<td><code>stats.chi2_contingency(tabel)</code></td>
+</tr>
+<tr>
+<td>Dua angka naik turun bersama?</td>
+<td>dua kolom angka</td>
+<td>korelasi</td>
+<td><code>stats.pearsonr(x, y)</code></td>
+</tr>
+<tr>
+<td>Angka dipengaruhi beberapa hal sekaligus?</td>
+<td>banyak kolom</td>
+<td>regresi</td>
+<td><code>smf.ols("y ~ x1 + x2", data)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tiga-angka-yang-harus-selalu-dilaporkan">Tiga angka yang harus selalu dilaporkan<a class="heading-anchor" href="#tiga-angka-yang-harus-selalu-dilaporkan" aria-label="Tautan ke bagian Tiga angka yang harus selalu dilaporkan">#</a></h2>
+<p>P-value menjawab satu pertanyaan sempit: kalau sebenarnya tidak ada beda, seberapa jarang data seperti ini muncul? Ia tidak menjawab seberapa besar bedanya, dan tidak menjawab apakah bedanya penting. Karena itu laporkan tiga hal:</p>
+<ol>
+<li><strong>Besarnya beda</strong> dalam satuan aslinya, misalnya "0,55 poin pada skala 5".</li>
+<li><strong>Selang kepercayaan 95 persen</strong>, rentang nilai yang masih masuk akal menurut datamu.</li>
+<li><strong>P-value</strong>, sebagai pelengkap.</li>
+</ol>
+<div class="py"><pre><code class="language-python"><span class="k-n">sales</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Sales"</span><span class="k-p">,</span> <span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span>
+<span class="k-n">keu</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Keuangan"</span><span class="k-p">,</span> <span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span>
+
+<span class="k-n">uji</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">ttest_ind</span><span class="k-p">(</span><span class="k-n">keu</span><span class="k-p">,</span> <span class="k-n">sales</span><span class="k-p">,</span> <span class="k-n">equal_var</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">ci</span> <span class="k-o">=</span> <span class="k-n">uji</span><span class="k-o">.</span><span class="k-n">confidence_interval</span><span class="k-p">()</span>
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"selisih = </span><span class="k-si">{</span><span class="k-n">keu</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-n">sales</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"CI 95%  = </span><span class="k-si">{</span><span class="k-n">ci</span><span class="k-o">.</span><span class="k-n">low</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> sampai </span><span class="k-si">{</span><span class="k-n">ci</span><span class="k-o">.</span><span class="k-n">high</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"t(</span><span class="k-si">{</span><span class="k-n">uji</span><span class="k-o">.</span><span class="k-n">df</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2">) = </span><span class="k-si">{</span><span class="k-n">uji</span><span class="k-o">.</span><span class="k-n">statistic</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, p = </span><span class="k-si">{</span><span class="k-n">uji</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-si">:</span><span class="k-s2">.4f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">selisih = 0.55
+CI 95%  = 0.21 sampai 0.89
+t(43.3) = 3.27, p = 0.0021</pre></div></div>
+<p>Dibaca: engagement Keuangan lebih tinggi 0,55 poin daripada Sales, dan beda sebenarnya kemungkinan antara 0,21 dan 0,89 poin. Selang itu tidak melewati nol, jadi arah bedanya cukup meyakinkan. Lebarnya mengingatkan bahwa besarnya belum pasti, karena orangnya hanya 21 dan 28.</p>
+<h2 id="dua-kategori-chi-square">Dua kategori: chi-square<a class="heading-anchor" href="#dua-kategori-chi-square" aria-label="Tautan ke bagian Dua kategori: chi-square">#</a></h2>
+<p>Dari 165 orang yang masih bekerja di awal 2026, siapa yang akhirnya keluar tahun itu? Kita bandingkan yang engagement-nya di bawah 3,5 dengan yang di atasnya.</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">awal</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-01-01"</span><span class="k-p">)</span>
+<span class="k-n">ada</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">]</span> <span class="k-o">&lt;</span> <span class="k-n">awal</span><span class="k-p">)</span>
+         <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">isna</span><span class="k-p">()</span> <span class="k-o">|</span> <span class="k-p">(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">]</span> <span class="k-o">&gt;=</span> <span class="k-n">awal</span><span class="k-p">))]</span><span class="k-o">.</span><span class="k-n">copy</span><span class="k-p">()</span>
+<span class="k-n">ada</span><span class="k-p">[</span><span class="k-s2">"kelompok"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">np</span><span class="k-o">.</span><span class="k-n">where</span><span class="k-p">(</span><span class="k-n">ada</span><span class="k-p">[</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span> <span class="k-o">&lt;</span> <span class="k-mf">3.5</span><span class="k-p">,</span> <span class="k-s2">"rendah"</span><span class="k-p">,</span> <span class="k-s2">"cukup"</span><span class="k-p">)</span>
+<span class="k-n">ada</span><span class="k-p">[</span><span class="k-s2">"nasib"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">np</span><span class="k-o">.</span><span class="k-n">where</span><span class="k-p">(</span><span class="k-n">ada</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">notna</span><span class="k-p">(),</span> <span class="k-s2">"keluar"</span><span class="k-p">,</span> <span class="k-s2">"bertahan"</span><span class="k-p">)</span>
+
+<span class="k-n">tabel</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">crosstab</span><span class="k-p">(</span><span class="k-n">ada</span><span class="k-p">[</span><span class="k-s2">"kelompok"</span><span class="k-p">],</span> <span class="k-n">ada</span><span class="k-p">[</span><span class="k-s2">"nasib"</span><span class="k-p">])</span>
+<span class="k-n">tabel</span><span class="k-p">[</span><span class="k-s2">"persen_keluar"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">tabel</span><span class="k-p">[</span><span class="k-s2">"keluar"</span><span class="k-p">]</span> <span class="k-o">/</span> <span class="k-n">tabel</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">(</span><span class="k-n">axis</span><span class="k-o">=</span><span class="k-mi">1</span><span class="k-p">)</span> <span class="k-o">*</span> <span class="k-mi">100</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span>
+<span class="k-n">tabel</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th>nasib</th>
+      <th>bertahan</th>
+      <th>keluar</th>
+      <th>persen_keluar</th>
+    </tr>
+    <tr>
+      <th>kelompok</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>cukup</th>
+      <td>87</td>
+      <td>6</td>
+      <td>6.5</td>
+    </tr>
+    <tr>
+      <th>rendah</th>
+      <td>56</td>
+      <td>16</td>
+      <td>22.2</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<div class="py"><pre><code class="language-python"><span class="k-n">isi</span> <span class="k-o">=</span> <span class="k-n">tabel</span><span class="k-p">[[</span><span class="k-s2">"bertahan"</span><span class="k-p">,</span> <span class="k-s2">"keluar"</span><span class="k-p">]]</span>
+<span class="k-n">chi</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">chi2_contingency</span><span class="k-p">(</span><span class="k-n">isi</span><span class="k-p">,</span> <span class="k-n">correction</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">rasio</span> <span class="k-o">=</span> <span class="k-n">tabel</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-s2">"rendah"</span><span class="k-p">,</span> <span class="k-s2">"persen_keluar"</span><span class="k-p">]</span> <span class="k-o">/</span> <span class="k-n">tabel</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-s2">"cukup"</span><span class="k-p">,</span> <span class="k-s2">"persen_keluar"</span><span class="k-p">]</span>
+
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"chi2(</span><span class="k-si">{</span><span class="k-n">chi</span><span class="k-o">.</span><span class="k-n">dof</span><span class="k-si">}</span><span class="k-s2">) = </span><span class="k-si">{</span><span class="k-n">chi</span><span class="k-o">.</span><span class="k-n">statistic</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, p = </span><span class="k-si">{</span><span class="k-n">chi</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-si">:</span><span class="k-s2">.3f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"risiko keluar </span><span class="k-si">{</span><span class="k-n">rasio</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2"> kali lipat"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"harapan terkecil:"</span><span class="k-p">,</span> <span class="k-n">chi</span><span class="k-o">.</span><span class="k-n">expected_freq</span><span class="k-o">.</span><span class="k-n">min</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">chi2(1) = 8.73, p = 0.003
+risiko keluar 3.4 kali lipat
+harapan terkecil: 9.6</pre></div></div>
+<p>22,2 persen dibanding 6,5 persen: risikonya 3,4 kali lipat. Kalimat seperti ini jauh lebih mudah dipahami atasan daripada nilai chi-square.</p>
+<p>Chi-square butuh jumlah yang cukup di tiap sel. Patokannya frekuensi harapan minimal 5. Kalau kurang, pakai <code>stats.fisher_exact</code>.</p>
+<h2 id="tiga-kelompok-atau-lebih-anova">Tiga kelompok atau lebih: ANOVA<a class="heading-anchor" href="#tiga-kelompok-atau-lebih-anova" aria-label="Tautan ke bagian Tiga kelompok atau lebih: ANOVA">#</a></h2>
+<p>Membandingkan enam departemen dengan uji-t satu per satu berarti lima belas uji. Dengan batas 5 persen, peluang menemukan paling tidak satu "beda" palsu lebih dari separuh. ANOVA menguji semuanya sekaligus:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">kelompok</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-n">g</span><span class="k-p">[</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span> <span class="k-k">for</span> <span class="k-n">_</span><span class="k-p">,</span> <span class="k-n">g</span> <span class="k-ow">in</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"Departemen"</span><span class="k-p">)]</span>
+<span class="k-n">f</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">f_oneway</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-n">kelompok</span><span class="k-p">)</span>
+<span class="k-n">db1</span><span class="k-p">,</span> <span class="k-n">db2</span> <span class="k-o">=</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">kelompok</span><span class="k-p">)</span> <span class="k-o">-</span> <span class="k-mi">1</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">)</span> <span class="k-o">-</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">kelompok</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"F(</span><span class="k-si">{</span><span class="k-n">db1</span><span class="k-si">}</span><span class="k-s2">, </span><span class="k-si">{</span><span class="k-n">db2</span><span class="k-si">}</span><span class="k-s2">) = </span><span class="k-si">{</span><span class="k-n">f</span><span class="k-o">.</span><span class="k-n">statistic</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, p = </span><span class="k-si">{</span><span class="k-n">f</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-si">:</span><span class="k-s2">.4f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">F(5, 173) = 4.66, p = 0.0005</pre></div></div>
+<p>Ada paling tidak satu departemen yang berbeda. Untuk tahu yang mana, pakai uji lanjutan Tukey yang sudah memperhitungkan banyaknya perbandingan:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">hsd</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">tukey_hsd</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-n">kelompok</span><span class="k-p">)</span>
+<span class="k-n">nama</span> <span class="k-o">=</span> <span class="k-nb">sorted</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">unique</span><span class="k-p">())</span>
+<span class="k-n">batas</span> <span class="k-o">=</span> <span class="k-n">hsd</span><span class="k-o">.</span><span class="k-n">confidence_interval</span><span class="k-p">()</span>
+
+<span class="k-k">for</span> <span class="k-n">i</span> <span class="k-ow">in</span> <span class="k-nb">range</span><span class="k-p">(</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">nama</span><span class="k-p">)):</span>
+    <span class="k-k">for</span> <span class="k-n">j</span> <span class="k-ow">in</span> <span class="k-nb">range</span><span class="k-p">(</span><span class="k-n">i</span> <span class="k-o">+</span> <span class="k-mi">1</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">nama</span><span class="k-p">)):</span>
+        <span class="k-k">if</span> <span class="k-n">hsd</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-p">[</span><span class="k-n">i</span><span class="k-p">,</span> <span class="k-n">j</span><span class="k-p">]</span> <span class="k-o">&lt;</span> <span class="k-mf">0.05</span><span class="k-p">:</span>
+            <span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">nama</span><span class="k-p">[</span><span class="k-n">i</span><span class="k-p">]</span><span class="k-si">}</span><span class="k-s2"> - </span><span class="k-si">{</span><span class="k-n">nama</span><span class="k-p">[</span><span class="k-n">j</span><span class="k-p">]</span><span class="k-si">}</span><span class="k-s2">: </span><span class="k-si">{</span><span class="k-n">hsd</span><span class="k-o">.</span><span class="k-n">statistic</span><span class="k-p">[</span><span class="k-n">i</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">j</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> "</span>
+                  <span class="k-sa">f</span><span class="k-s2">"[</span><span class="k-si">{</span><span class="k-n">batas</span><span class="k-o">.</span><span class="k-n">low</span><span class="k-p">[</span><span class="k-n">i</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">j</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, </span><span class="k-si">{</span><span class="k-n">batas</span><span class="k-o">.</span><span class="k-n">high</span><span class="k-p">[</span><span class="k-n">i</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">j</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">], p = </span><span class="k-si">{</span><span class="k-n">hsd</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-p">[</span><span class="k-n">i</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">j</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.3f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Keuangan - Operasional: 0.53 [0.11, 0.95], p = 0.005
+Keuangan - Sales: 0.55 [0.08, 1.02], p = 0.012
+Marketing - Operasional: 0.39 [0.03, 0.75], p = 0.024</pre></div></div>
+<p>Dari lima belas pasangan, hanya tiga yang bedanya meyakinkan. Sales dan Operasional sama-sama rendah, dan Keuangan yang paling tinggi.</p>
+<h2 id="pretest-dan-posttest-dengan-kelompok-kontrol">Pretest dan posttest dengan kelompok kontrol<a class="heading-anchor" href="#pretest-dan-posttest-dengan-kelompok-kontrol" aria-label="Tautan ke bagian Pretest dan posttest dengan kelompok kontrol">#</a></h2>
+<p>Ini desain yang paling sering muncul di skripsi psikologi dan evaluasi pelatihan. File <code>eksperimen-pelatihan.csv</code> berisi 64 peserta fiktif: 32 ikut pelatihan, 32 tidak. Semuanya diukur dua kali.</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">eks</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_csv</span><span class="k-p">(</span><span class="k-s2">"eksperimen-pelatihan.csv"</span><span class="k-p">)</span>
+<span class="k-n">eks</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"kelompok"</span><span class="k-p">)[[</span><span class="k-s2">"pretest"</span><span class="k-p">,</span> <span class="k-s2">"posttest"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">agg</span><span class="k-p">([</span><span class="k-s2">"mean"</span><span class="k-p">,</span> <span class="k-s2">"std"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th colspan="2" halign="left">pretest</th>
+      <th colspan="2" halign="left">posttest</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>mean</th>
+      <th>std</th>
+      <th>mean</th>
+      <th>std</th>
+    </tr>
+    <tr>
+      <th>kelompok</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>kontrol</th>
+      <td>63.4</td>
+      <td>11.6</td>
+      <td>64.2</td>
+      <td>9.6</td>
+    </tr>
+    <tr>
+      <th>pelatihan</th>
+      <td>56.8</td>
+      <td>9.3</td>
+      <td>67.1</td>
+      <td>10.1</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Kelompok pelatihan memulai dari titik yang lebih rendah, 56,8 dibanding 63,4. Itu wajar kalau pesertanya tidak diacak, dan justru di situlah jebakannya. Lihat apa yang terjadi kalau kita hanya membandingkan posttest:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">p</span> <span class="k-o">=</span> <span class="k-n">eks</span><span class="k-p">[</span><span class="k-n">eks</span><span class="k-p">[</span><span class="k-s2">"kelompok"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"pelatihan"</span><span class="k-p">]</span>
+<span class="k-n">k</span> <span class="k-o">=</span> <span class="k-n">eks</span><span class="k-p">[</span><span class="k-n">eks</span><span class="k-p">[</span><span class="k-s2">"kelompok"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"kontrol"</span><span class="k-p">]</span>
+<span class="k-n">u</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">ttest_ind</span><span class="k-p">(</span><span class="k-n">p</span><span class="k-p">[</span><span class="k-s2">"posttest"</span><span class="k-p">],</span> <span class="k-n">k</span><span class="k-p">[</span><span class="k-s2">"posttest"</span><span class="k-p">],</span> <span class="k-n">equal_var</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"posttest saja: selisih </span><span class="k-si">{</span><span class="k-n">p</span><span class="k-p">[</span><span class="k-s1">'posttest'</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">[</span><span class="k-s1">'posttest'</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2">, p = </span><span class="k-si">{</span><span class="k-n">u</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">posttest saja: selisih 2.9, p = 0.24</pre></div></div>
+<p>Seolah-olah pelatihannya tidak berguna. Padahal kelompok pelatihan mengejar ketertinggalan lalu melewati. ANCOVA memperhitungkan nilai awal tiap orang:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">model</span> <span class="k-o">=</span> <span class="k-n">smf</span><span class="k-o">.</span><span class="k-n">ols</span><span class="k-p">(</span><span class="k-s2">"posttest ~ pretest + kelompok"</span><span class="k-p">,</span> <span class="k-n">data</span><span class="k-o">=</span><span class="k-n">eks</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">fit</span><span class="k-p">()</span>
+<span class="k-n">b</span> <span class="k-o">=</span> <span class="k-n">model</span><span class="k-o">.</span><span class="k-n">params</span><span class="k-p">[</span><span class="k-s2">"kelompok[T.pelatihan]"</span><span class="k-p">]</span>
+<span class="k-n">lo</span><span class="k-p">,</span> <span class="k-n">hi</span> <span class="k-o">=</span> <span class="k-n">model</span><span class="k-o">.</span><span class="k-n">conf_int</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-s2">"kelompok[T.pelatihan]"</span><span class="k-p">]</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"efek pelatihan = </span><span class="k-si">{</span><span class="k-n">b</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2"> poin, CI 95% </span><span class="k-si">{</span><span class="k-n">lo</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2"> sampai </span><span class="k-si">{</span><span class="k-n">hi</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"p = </span><span class="k-si">{</span><span class="k-n">model</span><span class="k-o">.</span><span class="k-n">pvalues</span><span class="k-p">[</span><span class="k-s1">'kelompok[T.pelatihan]'</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.7f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">efek pelatihan = 8.0 poin, CI 95% 5.0 sampai 11.0
+p = 0.0000016</pre></div></div>
+<p>Pada nilai awal yang sama, peserta pelatihan rata-rata 8 poin lebih tinggi. Kesimpulannya berbalik total hanya karena analisisnya benar.</p>
+<p>Dua catatan yang membuat laporanmu jujur. Pertama, kalau pembagian kelompoknya tidak diacak, bisa saja ada perbedaan lain yang tidak terukur, misalnya motivasi. Tulis itu sebagai keterbatasan. Kedua, tentukan analisisnya sebelum melihat data. Mencoba lima cara lalu melaporkan yang signifikan adalah jalan menuju temuan palsu.</p>
+<h2 id="regresi-beberapa-penyebab-sekaligus">Regresi: beberapa penyebab sekaligus<a class="heading-anchor" href="#regresi-beberapa-penyebab-sekaligus" aria-label="Tautan ke bagian Regresi: beberapa penyebab sekaligus">#</a></h2>
+<p>Apakah karyawan perempuan digaji berbeda? Perbandingan mentahnya:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"gaji"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]</span> <span class="k-o">/</span> <span class="k-mf">1e6</span>
+<span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"masa"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-12-01"</span><span class="k-p">)</span> <span class="k-o">-</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">days</span> <span class="k-o">/</span> <span class="k-mf">365.25</span>
+<span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"Gender"</span><span class="k-p">)[</span><span class="k-s2">"gaji"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">agg</span><span class="k-p">([</span><span class="k-s2">"count"</span><span class="k-p">,</span> <span class="k-s2">"mean"</span><span class="k-p">,</span> <span class="k-s2">"median"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>median</th>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>L</th>
+      <td>101</td>
+      <td>10.48</td>
+      <td>8.65</td>
+    </tr>
+    <tr>
+      <th>P</th>
+      <td>78</td>
+      <td>10.72</td>
+      <td>9.15</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Rata-ratanya hampir sama. Tapi itu belum menjawab, karena level dan departemen mereka bisa berbeda. Regresi membandingkan orang yang level, departemen, dan masa kerjanya setara:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">rumus</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-s2">"gaji ~ C(Level, Treatment('Staff')) + masa "</span>
+         <span class="k-s2">"+ C(Departemen, Treatment('Operasional')) + Gender"</span><span class="k-p">)</span>
+<span class="k-n">m</span> <span class="k-o">=</span> <span class="k-n">smf</span><span class="k-o">.</span><span class="k-n">ols</span><span class="k-p">(</span><span class="k-n">rumus</span><span class="k-p">,</span> <span class="k-n">data</span><span class="k-o">=</span><span class="k-n">aktif</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">fit</span><span class="k-p">()</span>
+
+<span class="k-n">ringkas</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">({</span><span class="k-s2">"koef"</span><span class="k-p">:</span> <span class="k-n">m</span><span class="k-o">.</span><span class="k-n">params</span><span class="k-p">,</span> <span class="k-s2">"bawah"</span><span class="k-p">:</span> <span class="k-n">m</span><span class="k-o">.</span><span class="k-n">conf_int</span><span class="k-p">()[</span><span class="k-mi">0</span><span class="k-p">],</span>
+                        <span class="k-s2">"atas"</span><span class="k-p">:</span> <span class="k-n">m</span><span class="k-o">.</span><span class="k-n">conf_int</span><span class="k-p">()[</span><span class="k-mi">1</span><span class="k-p">],</span> <span class="k-s2">"p"</span><span class="k-p">:</span> <span class="k-n">m</span><span class="k-o">.</span><span class="k-n">pvalues</span><span class="k-p">})</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span>
+<span class="k-n">ringkas</span><span class="k-o">.</span><span class="k-n">index</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">ringkas</span><span class="k-o">.</span><span class="k-n">index</span><span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">replace</span><span class="k-p">(</span><span class="k-sa">r</span><span class="k-s2">"C\((\w+), Treatment\('\w+'\)\)"</span><span class="k-p">,</span> <span class="k-sa">r</span><span class="k-s2">"\1"</span><span class="k-p">,</span> <span class="k-n">regex</span><span class="k-o">=</span><span class="k-kc">True</span><span class="k-p">)</span>
+                 <span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">replace</span><span class="k-p">(</span><span class="k-s2">"[T."</span><span class="k-p">,</span> <span class="k-s2">" = "</span><span class="k-p">,</span> <span class="k-n">regex</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">replace</span><span class="k-p">(</span><span class="k-s2">"]"</span><span class="k-p">,</span> <span class="k-s2">""</span><span class="k-p">,</span> <span class="k-n">regex</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">))</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"R2 = </span><span class="k-si">{</span><span class="k-n">m</span><span class="k-o">.</span><span class="k-n">rsquared</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, n = </span><span class="k-si">{</span><span class="k-nb">int</span><span class="k-p">(</span><span class="k-n">m</span><span class="k-o">.</span><span class="k-n">nobs</span><span class="k-p">)</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
+<span class="k-n">ringkas</span></code></pre><div class="py__hasil"><pre class="py__teks">R2 = 0.87, n = 179</pre><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>koef</th>
+      <th>bawah</th>
+      <th>atas</th>
+      <th>p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Intercept</th>
+      <td>5.67</td>
+      <td>4.88</td>
+      <td>6.47</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Level = Manager</th>
+      <td>21.59</td>
+      <td>20.15</td>
+      <td>23.03</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Level = Supervisor</th>
+      <td>6.69</td>
+      <td>5.85</td>
+      <td>7.54</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Departemen = HR</th>
+      <td>1.55</td>
+      <td>0.38</td>
+      <td>2.73</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <th>Departemen = IT</th>
+      <td>3.11</td>
+      <td>2.02</td>
+      <td>4.19</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Departemen = Keuangan</th>
+      <td>2.83</td>
+      <td>1.68</td>
+      <td>3.97</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Departemen = Marketing</th>
+      <td>1.90</td>
+      <td>0.93</td>
+      <td>2.87</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Departemen = Sales</th>
+      <td>0.29</td>
+      <td>-0.76</td>
+      <td>1.33</td>
+      <td>0.59</td>
+    </tr>
+    <tr>
+      <th>Gender = P</th>
+      <td>0.46</td>
+      <td>-0.23</td>
+      <td>1.16</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>masa</th>
+      <td>0.25</td>
+      <td>0.12</td>
+      <td>0.38</td>
+      <td>0.00</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Cara membaca kolom <code>koef</code>, dalam juta rupiah:</p>
+<ul>
+<li><strong>Intercept</strong> 5,67: perkiraan gaji untuk titik acuan, yaitu Staff laki-laki di Operasional yang baru masuk.</li>
+<li><strong>Level = Manager</strong> 21,59: Manager digaji sekitar 21,6 juta lebih tinggi daripada Staff <strong>yang departemen, masa kerja, dan gendernya sama</strong>.</li>
+<li><strong>masa</strong> 0,25: setiap tambahan satu tahun kerja, gaji naik sekitar 250 ribu, dengan hal lain tetap.</li>
+<li><strong>Gender = P</strong> 0,46: perempuan sekitar 460 ribu lebih tinggi, tapi selangnya dari -0,23 sampai 1,16 dan melewati nol. Data ini tidak menunjukkan beda gaji menurut gender.</li>
+</ul>
+<p><code>R2</code> sebesar 0,87 artinya 87 persen naik turunnya gaji bisa dijelaskan oleh keempat hal itu.</p>
+<h2 id="memeriksa-apakah-regresinya-layak-dipercaya">Memeriksa apakah regresinya layak dipercaya<a class="heading-anchor" href="#memeriksa-apakah-regresinya-layak-dipercaya" aria-label="Tautan ke bagian Memeriksa apakah regresinya layak dipercaya">#</a></h2>
+<p>Selisih antara gaji asli dan tebakan model disebut <em>residual</em>. Kalau modelnya cocok, titiknya tersebar acak di sekitar nol.</p>
+<div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">matplotlib.pyplot</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">plt</span>
+
+<span class="k-n">fig</span><span class="k-p">,</span> <span class="k-n">ax</span> <span class="k-o">=</span> <span class="k-n">plt</span><span class="k-o">.</span><span class="k-n">subplots</span><span class="k-p">(</span><span class="k-n">figsize</span><span class="k-o">=</span><span class="k-p">(</span><span class="k-mi">7</span><span class="k-p">,</span> <span class="k-mf">3.6</span><span class="k-p">))</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">scatter</span><span class="k-p">(</span><span class="k-n">m</span><span class="k-o">.</span><span class="k-n">fittedvalues</span><span class="k-p">,</span> <span class="k-n">m</span><span class="k-o">.</span><span class="k-n">resid</span><span class="k-p">,</span> <span class="k-n">alpha</span><span class="k-o">=</span><span class="k-mf">0.5</span><span class="k-p">,</span> <span class="k-n">color</span><span class="k-o">=</span><span class="k-s2">"#E0701B"</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">axhline</span><span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">,</span> <span class="k-n">color</span><span class="k-o">=</span><span class="k-s2">"#333"</span><span class="k-p">,</span> <span class="k-n">lw</span><span class="k-o">=</span><span class="k-mi">1</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_title</span><span class="k-p">(</span><span class="k-s2">"Tebakan makin meleset untuk gaji yang tinggi"</span><span class="k-p">,</span> <span class="k-n">loc</span><span class="k-o">=</span><span class="k-s2">"left"</span><span class="k-p">,</span> <span class="k-n">weight</span><span class="k-o">=</span><span class="k-s2">"bold"</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_xlabel</span><span class="k-p">(</span><span class="k-s2">"Gaji menurut model (juta)"</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_ylabel</span><span class="k-p">(</span><span class="k-s2">"Selisih dengan gaji asli"</span><span class="k-p">)</span>
+<span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">spines</span><span class="k-p">[[</span><span class="k-s2">"top"</span><span class="k-p">,</span> <span class="k-s2">"right"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">set_visible</span><span class="k-p">(</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">plt</span><span class="k-o">.</span><span class="k-n">show</span><span class="k-p">()</span></code></pre><div class="py__hasil"><img class="py__grafik" src="assets/gambar/grafik-1.png" width="700" height="360" alt="Tebakan makin meleset untuk gaji yang tinggi" loading="lazy"></div></div>
+<p>Sebarannya melebar ke kanan seperti corong. Untuk gaji, itu biasa. Dua obatnya: pakai logaritma gaji sebagai <code>y</code>, atau minta statsmodels menghitung galat baku yang tahan terhadap corong dengan <code>.fit(cov_type="HC3")</code>.</p>
+<p>Empat hal lain yang perlu diperiksa:</p>
+<ul>
+<li><strong>Dua penyebab yang nyaris sama</strong>, misalnya usia dan masa kerja, membuat koefisien keduanya goyah. Pilih salah satu.</li>
+<li><strong>Jumlah data.</strong> Sediakan sekitar 10 sampai 20 baris untuk tiap variabel penyebab.</li>
+<li><strong>Titik yang sangat jauh</strong> bisa menarik seluruh garis. Hitung ulang tanpa titik itu, lalu lihat apakah kesimpulannya berubah.</li>
+<li><strong>Arah sebab-akibat.</strong> Regresi pada data yang sekadar dikumpulkan tetap menunjukkan hubungan, bukan bukti penyebab.</li>
+</ul>
+<h2 id="berapa-orang-yang-dibutuhkan">Berapa orang yang dibutuhkan<a class="heading-anchor" href="#berapa-orang-yang-dibutuhkan" aria-label="Tautan ke bagian Berapa orang yang dibutuhkan">#</a></h2>
+<p>Pertanyaan ini dijawab sebelum mengumpulkan data. Untuk menemukan beda sedang (d = 0,5) dengan peluang berhasil 80 persen:</p>
+<div class="py"><pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">statsmodels.stats.power</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">TTestIndPower</span>
+
+<span class="k-k">for</span> <span class="k-n">d</span> <span class="k-ow">in</span> <span class="k-p">[</span><span class="k-mf">0.2</span><span class="k-p">,</span> <span class="k-mf">0.5</span><span class="k-p">,</span> <span class="k-mf">0.8</span><span class="k-p">]:</span>
+    <span class="k-n">n</span> <span class="k-o">=</span> <span class="k-n">TTestIndPower</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">solve_power</span><span class="k-p">(</span><span class="k-n">effect_size</span><span class="k-o">=</span><span class="k-n">d</span><span class="k-p">,</span> <span class="k-n">power</span><span class="k-o">=</span><span class="k-mf">0.8</span><span class="k-p">,</span> <span class="k-n">alpha</span><span class="k-o">=</span><span class="k-mf">0.05</span><span class="k-p">)</span>
+    <span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"d = </span><span class="k-si">{</span><span class="k-n">d</span><span class="k-si">}</span><span class="k-s2">: </span><span class="k-si">{</span><span class="k-n">np</span><span class="k-o">.</span><span class="k-n">ceil</span><span class="k-p">(</span><span class="k-n">n</span><span class="k-p">)</span><span class="k-si">:</span><span class="k-s2">.0f</span><span class="k-si">}</span><span class="k-s2"> orang per kelompok"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">d = 0.2: 394 orang per kelompok
+d = 0.5: 64 orang per kelompok
+d = 0.8: 26 orang per kelompok</pre></div></div>
+<p>Beda kecil butuh ratusan orang. Penelitian dengan 15 orang per kelompok hampir pasti melewatkan efek yang sebenarnya ada.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Yang tertulis</th>
+<th>Kenapa keliru</th>
+<th>Tulis begini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"p = 0,03 berarti peluang hipotesisnya benar 97 persen"</td>
+<td>p-value bukan peluang hipotesis</td>
+<td>"data seperti ini jarang muncul kalau tidak ada beda"</td>
+</tr>
+<tr>
+<td>"Tidak signifikan, jadi tidak ada beda"</td>
+<td>bisa jadi datanya terlalu sedikit</td>
+<td>laporkan selangnya, lihat apakah masih lebar</td>
+</tr>
+<tr>
+<td>"Signifikan, jadi penting"</td>
+<td>dengan ribuan data, beda kecil pun signifikan</td>
+<td>sebutkan besarnya dalam satuan asli</td>
+</tr>
+<tr>
+<td>"Engagement menyebabkan orang bertahan"</td>
+<td>datanya pengamatan, bukan eksperimen</td>
+<td>"berkaitan dengan"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-7.1"><p class="soal__no">7.1</p><div class="soal__isi"><p>Apakah hari absen 2026 berbeda antara karyawan di Jakarta dan di luar Jakarta? Laporkan selisih, selang 95 persen, dan p-value dari karyawan aktif.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">j</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Jakarta"</span><span class="k-p">,</span> <span class="k-s2">"Hari_Absen_2026"</span><span class="k-p">]</span>
+<span class="k-n">l</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span> <span class="k-o">!=</span> <span class="k-s2">"Jakarta"</span><span class="k-p">,</span> <span class="k-s2">"Hari_Absen_2026"</span><span class="k-p">]</span>
+<span class="k-n">u</span> <span class="k-o">=</span> <span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">ttest_ind</span><span class="k-p">(</span><span class="k-n">j</span><span class="k-p">,</span> <span class="k-n">l</span><span class="k-p">,</span> <span class="k-n">equal_var</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">c</span> <span class="k-o">=</span> <span class="k-n">u</span><span class="k-o">.</span><span class="k-n">confidence_interval</span><span class="k-p">()</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Jakarta </span><span class="k-si">{</span><span class="k-n">j</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> (n=</span><span class="k-si">{</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">j</span><span class="k-p">)</span><span class="k-si">}</span><span class="k-s2">), luar </span><span class="k-si">{</span><span class="k-n">l</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> (n=</span><span class="k-si">{</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">l</span><span class="k-p">)</span><span class="k-si">}</span><span class="k-s2">)"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"selisih </span><span class="k-si">{</span><span class="k-n">j</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-n">l</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, CI </span><span class="k-si">{</span><span class="k-n">c</span><span class="k-o">.</span><span class="k-n">low</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> sampai </span><span class="k-si">{</span><span class="k-n">c</span><span class="k-o">.</span><span class="k-n">high</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, p = </span><span class="k-si">{</span><span class="k-n">u</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Jakarta 2.33 (n=84), luar 2.80 (n=95)
+selisih -0.47, CI -1.02 sampai 0.09, p = 0.10</pre></div></details></div></div>
+<div class="soal" id="soal-7.2"><p class="soal__no">7.2</p><div class="soal__isi"><p>Apakah peluang diterima berkaitan dengan sumber pelamar? Bandingkan Referral dengan semua sumber lain memakai tabel silang dan <code>fisher_exact</code>. Sebutkan persentase keduanya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">rek</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Rekrutmen"</span><span class="k-p">)</span>
+<span class="k-n">ref</span> <span class="k-o">=</span> <span class="k-n">np</span><span class="k-o">.</span><span class="k-n">where</span><span class="k-p">(</span><span class="k-n">rek</span><span class="k-p">[</span><span class="k-s2">"Sumber"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Referral"</span><span class="k-p">,</span> <span class="k-s2">"Referral"</span><span class="k-p">,</span> <span class="k-s2">"Lainnya"</span><span class="k-p">)</span>
+<span class="k-n">hasil</span> <span class="k-o">=</span> <span class="k-n">np</span><span class="k-o">.</span><span class="k-n">where</span><span class="k-p">(</span><span class="k-n">rek</span><span class="k-p">[</span><span class="k-s2">"Status_Akhir"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Diterima"</span><span class="k-p">,</span> <span class="k-s2">"ya"</span><span class="k-p">,</span> <span class="k-s2">"tidak"</span><span class="k-p">)</span>
+<span class="k-n">t</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">crosstab</span><span class="k-p">(</span><span class="k-n">ref</span><span class="k-p">,</span> <span class="k-n">hasil</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">((</span><span class="k-n">t</span><span class="k-p">[</span><span class="k-s2">"ya"</span><span class="k-p">]</span> <span class="k-o">/</span> <span class="k-n">t</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">(</span><span class="k-n">axis</span><span class="k-o">=</span><span class="k-mi">1</span><span class="k-p">)</span> <span class="k-o">*</span> <span class="k-mi">100</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">))</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"p ="</span><span class="k-p">,</span> <span class="k-nb">round</span><span class="k-p">(</span><span class="k-n">stats</span><span class="k-o">.</span><span class="k-n">fisher_exact</span><span class="k-p">(</span><span class="k-n">t</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">pvalue</span><span class="k-p">,</span> <span class="k-mi">4</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">row_0
+Lainnya      8.5
+Referral    27.6
+dtype: float64
+p = 0.0059</pre></div></details></div></div>
+<div class="soal" id="soal-7.3"><p class="soal__no">7.3</p><div class="soal__isi"><p>Buat regresi <code>Skor_Engagement ~ Jam_Pelatihan_2026 + masa</code> untuk karyawan aktif. Berapa poin engagement yang berkaitan dengan tambahan 10 jam pelatihan, pada masa kerja yang sama?</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">r</span> <span class="k-o">=</span> <span class="k-n">smf</span><span class="k-o">.</span><span class="k-n">ols</span><span class="k-p">(</span><span class="k-s2">"Skor_Engagement ~ Jam_Pelatihan_2026 + masa"</span><span class="k-p">,</span> <span class="k-n">data</span><span class="k-o">=</span><span class="k-n">aktif</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">fit</span><span class="k-p">()</span>
+<span class="k-n">b10</span> <span class="k-o">=</span> <span class="k-n">r</span><span class="k-o">.</span><span class="k-n">params</span><span class="k-p">[</span><span class="k-s2">"Jam_Pelatihan_2026"</span><span class="k-p">]</span> <span class="k-o">*</span> <span class="k-mi">10</span>
+<span class="k-n">ci10</span> <span class="k-o">=</span> <span class="k-n">r</span><span class="k-o">.</span><span class="k-n">conf_int</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-s2">"Jam_Pelatihan_2026"</span><span class="k-p">]</span> <span class="k-o">*</span> <span class="k-mi">10</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"</span><span class="k-si">{</span><span class="k-n">b10</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> poin per 10 jam, CI </span><span class="k-si">{</span><span class="k-n">ci10</span><span class="k-p">[</span><span class="k-mi">0</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2"> sampai </span><span class="k-si">{</span><span class="k-n">ci10</span><span class="k-p">[</span><span class="k-mi">1</span><span class="k-p">]</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, R2 = </span><span class="k-si">{</span><span class="k-n">r</span><span class="k-o">.</span><span class="k-n">rsquared</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">0.34 poin per 10 jam, CI 0.21 sampai 0.46, R2 = 0.16</pre></div></details></div></div>
+<div class="soal" id="soal-7.4"><p class="soal__no">7.4</p><div class="soal__isi"><p>Dari data pelatihan: posttest saja p = 0,24, ANCOVA p &lt; 0,001. Atasanmu bertanya, "Jadi yang benar yang mana?" Jawab dalam tiga kalimat tanpa istilah statistik.</p><details><summary>Lihat jawaban</summary><p>Contoh jawaban: Peserta pelatihan memulai dari nilai yang lebih rendah, jadi membandingkan nilai akhirnya saja tidak adil. Kalau dibandingkan orang dengan nilai awal yang sama, peserta pelatihan sekitar 8 poin lebih tinggi. Karena pesertanya tidak dipilih secara acak, saya sarankan mengulanginya di angkatan berikutnya dengan pembagian acak supaya kita lebih yakin.</p></details></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="py-07" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Uji hipotesis &amp; regresi</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "py-07", "title": "Uji hipotesis & regresi", "questions": [{"id": "py-07-01", "q": "Kamu membandingkan pilihan jurusan (kategori) dengan status lulus atau tidak (kategori). Uji yang cocok?", "options": ["Korelasi Pearson", "Chi-square", "ANOVA", "Uji-t Welch"], "answer": 1, "explain": "Dua kolom kategori dibandingkan lewat jumlah orang di tiap sel, bukan rata-rata."}, {"id": "py-07-02", "q": "Selang kepercayaan 95 persen untuk selisih adalah -0,2 sampai 1,1. Artinya?", "options": ["Bedanya pasti sebesar 0,45", "95 persen orang berada di rentang itu", "Tidak ada beda sama sekali", "Data ini belum cukup untuk memastikan arah bedanya"], "answer": 3, "explain": "Selangnya melewati nol, jadi beda negatif, nol, dan positif semuanya masih masuk akal."}, {"id": "py-07-03", "q": "Kenapa tidak menguji enam departemen dengan lima belas uji-t?", "options": ["Hasilnya akan sama persis dengan ANOVA", "scipy membatasi jumlah uji per hari", "Peluang menemukan beda palsu jadi besar", "Uji-t tidak bisa dipakai pada skor"], "answer": 2, "explain": "Setiap uji punya peluang salah 5 persen. Lima belas kali diulang, peluang salah minimal sekali lebih dari separuh."}, {"id": "py-07-04", "q": "Kelompok pelatihan memulai dari pretest yang lebih rendah. Analisis yang paling adil?", "options": ["ANCOVA dengan pretest sebagai pengontrol", "Uji-t pada posttest saja", "Membuang peserta dengan pretest rendah", "Uji-t pada pretest saja"], "answer": 0, "explain": "ANCOVA membandingkan orang dengan nilai awal yang sama."}, {"id": "py-07-05", "q": "Di regresi gaji, koefisien masa kerja 0,25 (juta). Cara membacanya?", "options": ["Karyawan baru digaji 250 ribu", "Tambah satu tahun kerja, gaji naik sekitar 250 ribu dengan hal lain tetap", "Setiap karyawan naik gaji 250 ribu setiap tahun", "Masa kerja menjelaskan 25 persen gaji"], "answer": 1, "explain": "Kuncinya \"dengan hal lain tetap\". Koefisien membandingkan orang yang level dan departemennya sama."}, {"id": "py-07-06", "q": "`R2 = 0,87` berarti apa?", "options": ["Model menjelaskan 87 persen naik turunnya gaji di data ini", "Model benar untuk 87 persen karyawan", "Peluang modelnya benar 87 persen", "Korelasi tiap variabel dengan gaji 0,87"], "answer": 0, "explain": "R2 bicara tentang variasi yang terjelaskan, bukan persentase orang atau peluang benar."}, {"id": "py-07-07", "q": "p = 0,40 dengan 12 orang per kelompok. Kesimpulan yang paling tepat?", "options": ["Belum bisa disimpulkan, datanya terlalu sedikit", "Terbukti tidak ada beda", "Ada beda, tapi kecil", "Uji yang dipakai salah"], "answer": 0, "explain": "Dua belas orang hanya cukup untuk menemukan efek yang sangat besar."}, {"id": "py-07-08", "q": "Dengan 50.000 data, selisih 0,01 poin menghasilkan p \u003c 0,001. Apa yang perlu kamu tanyakan?", "options": ["Apakah p-value-nya perlu dikali seratus", "Apakah uji-nya perlu diganti ANOVA", "Apakah datanya perlu ditambah lagi", "Apakah selisih sekecil itu penting dalam kenyataan"], "answer": 3, "explain": "Data besar membuat beda sekecil apa pun signifikan. Besarnya beda yang menentukan penting tidaknya."}, {"id": "py-07-09", "q": "Titik residual melebar seperti corong. Itu tanda apa?", "options": ["Ketepatan model tidak sama di semua rentang nilai", "Modelnya sempurna untuk nilai tinggi", "Ada data yang hilang", "Variabelnya harus dihapus semua"], "answer": 0, "explain": "Pertimbangkan logaritma pada `y`, atau galat baku yang tahan terhadap corong."}, {"id": "py-07-10", "q": "Kapan ukuran sampel sebaiknya dihitung?", "options": ["Hanya kalau diminta pembimbing", "Sebelum data dikumpulkan", "Setelah hasilnya tidak signifikan", "Saat menulis kesimpulan"], "answer": 1, "explain": "Menghitungnya di awal memberi tahu apakah penelitianmu punya peluang menemukan efek yang dicari."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="py-04-grafik-dan-statistik.html"><span class="pager__hint">Sebelumnya, Junior</span><span class="pager__title">Grafik &amp; laporan</span></a><a class="pager__link pager__link--next" href="py-08-sql-api-json.html"><span class="pager__hint">Berikutnya, Intermediate</span><span class="pager__title">SQL, API, dan JSON</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>
