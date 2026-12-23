@@ -40,14 +40,14 @@
     </header>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Junior</span><span>Modul 1 dari 3</span></nav><h1>Lookup, tanggal, teks</h1><p class="bab__lead">Mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Mengambil data antartabel dengan VLOOKUP dan INDEX MATCH</li><li>Menghitung usia dan masa kerja</li><li>Memecah dan menggabungkan teks</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
-<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#lookup-mencari-data-berdasarkan-kunci">Lookup: mencari data berdasarkan kunci</a></li><li><a class="toc__link" href="#tanggal">Tanggal</a></li><li><a class="toc__link" href="#teks">Teks</a></li><li><a class="toc__link" href="#rumus-dinamis-unique-sort-filter">Rumus dinamis: UNIQUE, SORT, FILTER</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-04">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#lookup-mencari-data-berdasarkan-kunci">Lookup: mencari data berdasarkan kunci</a></li><li><a class="toc__link" href="#tanggal">Tanggal</a></li><li><a class="toc__link" href="#teks">Teks</a></li><li><a class="toc__link" href="#rumus-dinamis-unique-sort-filter">Rumus dinamis: UNIQUE, SORT, FILTER</a></li><li><a class="toc__link" href="#lookup-dengan-dua-syarat">Lookup dengan dua syarat</a></li><li><a class="toc__link" href="#hari-kerja-dan-akhir-bulan">Hari kerja dan akhir bulan</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-04">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel modul ini</p>
     <p class="wb-callout__desc">25 contoh rumus siap pakai + 21 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
   </div>
   <div class="wb-callout__actions">
     <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-04-lookup-tanggal-teks.xlsx" download aria-label="Unduh lembar kerja DA-04: Lookup, tanggal, dan teks (.xlsx)">Unduh .xlsx</a>
-    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
 <p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> dan sheet <strong>Jawaban</strong> dari <a href="da-03-excel-rumus-inti.html">Rumus inti</a>.</p>
@@ -461,7 +461,56 @@ Median gaji karyawan aktif:
 <li>Rumus dinamis lebih aman memakai range yang jelas (<code>F2:F301</code>) daripada satu kolom penuh (<code>F:F</code>), supaya tidak memproses sejuta baris kosong.</li>
 <li>Excel versi lama (2016/2019) belum punya fungsi ini dan menampilkan <code>#NAME?</code>. Lembar kerja Excel menyediakan rumus alternatif klasik untuk setiap soal.</li>
 </ul>
-<h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
+<h2 id="lookup-dengan-dua-syarat">Lookup dengan dua syarat<a class="heading-anchor" href="#lookup-dengan-dua-syarat" aria-label="Tautan ke bagian Lookup dengan dua syarat">#</a></h2>
+<p>Tabel target berisi satu baris untuk tiap toko <strong>dan</strong> bulan. Satu kunci tidak cukup. Ada tiga cara, dari yang paling mudah:</p>
+<p><strong>1. Yang dicari berupa angka? Pakai <code>SUMIFS</code>.</strong> Kalau kombinasinya unik, jumlahnya sama dengan nilainya.</p>
+<pre><code>=SUMIFS(Target!C:C, Target!A:A, $A2, Target!B:B, B$1)</code></pre>
+<p><strong>2. Kunci gabungan.</strong> Tambah kolom bantu di tabel sumber berisi <code>=A2&amp;"|"&amp;B2</code>, lalu cari dengan kunci yang sama:</p>
+<pre><code>=INDEX(Target!D:D, MATCH($A2&amp;&quot;|&quot;&amp;B$1, Target!E:E, 0))</code></pre>
+<p>Tanda <code>|</code> mencegah tabrakan. Tanpa pemisah, <code>A1</code> dan <code>2</code> sama dengan <code>A</code> dan <code>12</code>.</p>
+<p><strong>3. <code>XLOOKUP</code> atau <code>INDEX MATCH</code> dengan perkalian</strong>, tanpa kolom bantu:</p>
+<pre><code>=INDEX(Target!C2:C200, MATCH(1, (Target!A2:A200=$A2)*(Target!B2:B200=B$1), 0))</code></pre>
+<p>Di Excel 2016 akhiri dengan <strong>Ctrl+Shift+Enter</strong>, bukan Enter biasa.</p>
+<h2 id="hari-kerja-dan-akhir-bulan">Hari kerja dan akhir bulan<a class="heading-anchor" href="#hari-kerja-dan-akhir-bulan" aria-label="Tautan ke bagian Hari kerja dan akhir bulan">#</a></h2>
+<p>Lima rumus tanggal yang paling sering dipakai HR dan keuangan:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Keperluan</th>
+<th>Rumus</th>
+<th>Contoh hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hari kerja di antara dua tanggal</td>
+<td><code>=NETWORKDAYS(A2,B2,libur)</code></td>
+<td>November 2026: 21 hari</td>
+</tr>
+<tr>
+<td>Tanggal setelah 10 hari kerja</td>
+<td><code>=WORKDAY(A2,10,libur)</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Akhir bulan</td>
+<td><code>=EOMONTH(A2,0)</code></td>
+<td>30/11/2026</td>
+</tr>
+<tr>
+<td>Tanggal 1 bulan ini</td>
+<td><code>=EOMONTH(A2,-1)+1</code></td>
+<td>01/11/2026</td>
+</tr>
+<tr>
+<td>Tiga bulan lagi</td>
+<td><code>=EDATE(A2,3)</code></td>
+<td>akhir masa percobaan</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>libur</code> adalah rentang berisi daftar tanggal merah. Simpan di satu lembar, beri nama, dan perbarui sekali setahun dari SKB libur nasional.</p>
+<p><code>NETWORKDAYS</code> menghitung kedua ujungnya. Dari Senin sampai Senin berikutnya hasilnya 6, bukan 5. Kurangi satu kalau yang kamu cari selisih harinya.</p><h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>

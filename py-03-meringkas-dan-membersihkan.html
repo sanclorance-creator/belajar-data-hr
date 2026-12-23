@@ -40,7 +40,7 @@
     </header>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Junior</span><span>Modul 1 dari 3</span></nav><h1>Meringkas &amp; membersihkan</h1><p class="bab__lead">Membuat ringkasan per kelompok dengan <code>groupby</code>, menggabungkan tabel dengan <code>merge</code>, dan membersihkan sheet Data_Kotor dari awal sampai akhir dengan kode yang bisa dijalankan ulang.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Meringkas dengan groupby dan pivot_table</li><li>Menggabungkan tabel dengan merge</li><li>Membereskan data kotor langkah demi langkah</li></ul></div><p class="bab__info">Sekitar 1 jam 35 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
-<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#groupby-pivottable-dalam-satu-baris">groupby: PivotTable dalam satu baris</a></li><li><a class="toc__link" href="#merge-menggabungkan-tabel">merge: menggabungkan tabel</a></li><li><a class="toc__link" href="#membersihkan-data-kotor">Membersihkan Data_Kotor</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#groupby-pivottable-dalam-satu-baris">groupby: PivotTable dalam satu baris</a></li><li><a class="toc__link" href="#merge-menggabungkan-tabel">merge: menggabungkan tabel</a></li><li><a class="toc__link" href="#transform-ringkasan-yang-menempel-ke-barisnya">transform: ringkasan yang menempel ke barisnya</a></li><li><a class="toc__link" href="#persentase-dalam-kelompok">Persentase dalam kelompok</a></li><li><a class="toc__link" href="#membersihkan-data-kotor">Membersihkan Data_Kotor</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
 
 <span class="k-n">FILE</span> <span class="k-o">=</span> <span class="k-s2">"latihan-people-analytics.xlsx"</span>
 <span class="k-n">df</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Karyawan"</span><span class="k-p">)</span>
@@ -282,6 +282,165 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
 </tbody>
 </table></div>
 <p>Jebakan baris berlipat dari <a href="sq-03-menggabungkan-tabel.html">Menggabungkan tabel</a> berlaku juga di sini. Tambahkan <code>validate="one_to_one"</code> supaya pandas langsung error kalau kuncinya ternyata tidak unik.</p>
+<p>Untuk mencari yang tidak cocok, pakai <code>indicator=True</code>. pandas menambahkan kolom <code>_merge</code> yang menyebutkan asal tiap baris:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">sudah_isi</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">({</span><span class="k-s2">"Departemen"</span><span class="k-p">:</span> <span class="k-p">[</span><span class="k-s2">"HR"</span><span class="k-p">,</span> <span class="k-s2">"IT"</span><span class="k-p">,</span> <span class="k-s2">"Sales"</span><span class="k-p">,</span> <span class="k-s2">"Legal"</span><span class="k-p">]})</span>
+<span class="k-n">cek</span> <span class="k-o">=</span> <span class="k-n">atasan</span><span class="k-o">.</span><span class="k-n">reset_index</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">merge</span><span class="k-p">(</span><span class="k-n">sudah_isi</span><span class="k-p">,</span> <span class="k-n">on</span><span class="k-o">=</span><span class="k-s2">"Departemen"</span><span class="k-p">,</span>
+                                 <span class="k-n">how</span><span class="k-o">=</span><span class="k-s2">"outer"</span><span class="k-p">,</span> <span class="k-n">indicator</span><span class="k-o">=</span><span class="k-kc">True</span><span class="k-p">)</span>
+<span class="k-n">cek</span><span class="k-p">[</span><span class="k-s2">"_merge"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">cek</span><span class="k-p">[</span><span class="k-s2">"_merge"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">map</span><span class="k-p">({</span><span class="k-s2">"left_only"</span><span class="k-p">:</span> <span class="k-s2">"belum isi"</span><span class="k-p">,</span>
+                                   <span class="k-s2">"right_only"</span><span class="k-p">:</span> <span class="k-s2">"tidak dikenal"</span><span class="k-p">,</span>
+                                   <span class="k-s2">"both"</span><span class="k-p">:</span> <span class="k-s2">"cocok"</span><span class="k-p">})</span>
+<span class="k-n">cek</span><span class="k-p">[[</span><span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"_merge"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>Departemen</th>
+      <th>_merge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>HR</td>
+      <td>cocok</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>IT</td>
+      <td>cocok</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Keuangan</td>
+      <td>belum isi</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Legal</td>
+      <td>tidak dikenal</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Marketing</td>
+      <td>belum isi</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Operasional</td>
+      <td>belum isi</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Sales</td>
+      <td>cocok</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Ini cara tercepat mencocokkan dua daftar yang datang dari orang berbeda.</p>
+<h2 id="transform-ringkasan-yang-menempel-ke-barisnya">transform: ringkasan yang menempel ke barisnya<a class="heading-anchor" href="#transform-ringkasan-yang-menempel-ke-barisnya" aria-label="Tautan ke bagian transform: ringkasan yang menempel ke barisnya">#</a></h2>
+<p><code>groupby</code> meleburkan baris. <code>transform</code> menghitung ringkasan yang sama, tapi mengembalikannya ke setiap orang. Pasangannya di SQL adalah window function.</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">rata_dept</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"Departemen"</span><span class="k-p">)[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">transform</span><span class="k-p">(</span><span class="k-s2">"mean"</span><span class="k-p">)</span>
+<span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"rasio"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]</span> <span class="k-o">/</span> <span class="k-n">rata_dept</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span>
+
+<span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Level"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Staff"</span><span class="k-p">]</span>
+    <span class="k-o">.</span><span class="k-n">nlargest</span><span class="k-p">(</span><span class="k-mi">4</span><span class="k-p">,</span> <span class="k-s2">"rasio"</span><span class="k-p">)[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"Gaji_Pokok"</span><span class="k-p">,</span> <span class="k-s2">"rasio"</span><span class="k-p">]])</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>Nama</th>
+      <th>Departemen</th>
+      <th>Gaji_Pokok</th>
+      <th>rasio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>57</th>
+      <td>Muhammad Pohan</td>
+      <td>Operasional</td>
+      <td>9800000</td>
+      <td>1.08</td>
+    </tr>
+    <tr>
+      <th>148</th>
+      <td>Hafiz Halim</td>
+      <td>HR</td>
+      <td>10200000</td>
+      <td>1.07</td>
+    </tr>
+    <tr>
+      <th>66</th>
+      <td>Eko Sembiring</td>
+      <td>IT</td>
+      <td>12550000</td>
+      <td>1.06</td>
+    </tr>
+    <tr>
+      <th>110</th>
+      <td>Dinda Situmorang</td>
+      <td>HR</td>
+      <td>9950000</td>
+      <td>1.05</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Empat staf ini bergaji di atas rata-rata departemennya, padahal rata-rata itu sudah termasuk supervisor dan manager. Layak ditanyakan.</p>
+<h2 id="persentase-dalam-kelompok">Persentase dalam kelompok<a class="heading-anchor" href="#persentase-dalam-kelompok" aria-label="Tautan ke bagian Persentase dalam kelompok">#</a></h2>
+<p><code>crosstab</code> menghitung dua kategori sekaligus, dan <code>normalize="index"</code> mengubahnya jadi persen per baris:</p>
+<div class="py"><pre><code class="language-python"><span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">crosstab</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">],</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Level"</span><span class="k-p">],</span> <span class="k-n">normalize</span><span class="k-o">=</span><span class="k-s2">"index"</span><span class="k-p">)</span> <span class="k-o">*</span> <span class="k-mi">100</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th>Level</th>
+      <th>Manager</th>
+      <th>Staff</th>
+      <th>Supervisor</th>
+    </tr>
+    <tr>
+      <th>Departemen</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>HR</th>
+      <td>0.0</td>
+      <td>85.0</td>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>IT</th>
+      <td>4.3</td>
+      <td>78.3</td>
+      <td>17.4</td>
+    </tr>
+    <tr>
+      <th>Keuangan</th>
+      <td>9.5</td>
+      <td>85.7</td>
+      <td>4.8</td>
+    </tr>
+    <tr>
+      <th>Marketing</th>
+      <td>8.8</td>
+      <td>61.8</td>
+      <td>29.4</td>
+    </tr>
+    <tr>
+      <th>Operasional</th>
+      <td>5.7</td>
+      <td>77.4</td>
+      <td>17.0</td>
+    </tr>
+    <tr>
+      <th>Sales</th>
+      <td>3.6</td>
+      <td>67.9</td>
+      <td>28.6</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Marketing punya porsi atasan paling besar, sekitar 38 persen. Bandingkan persentase, bukan jumlah, kalau ukuran kelompoknya berbeda.</p>
 <h2 id="membersihkan-data-kotor">Membersihkan Data_Kotor<a class="heading-anchor" href="#membersihkan-data-kotor" aria-label="Tautan ke bagian Membersihkan Data_Kotor">#</a></h2>
 <p>Di <a href="da-05-excel-data-cleaning.html">Data cleaning</a> kamu membersihkannya dengan rumus dan Power Query. Sekarang dengan kode.</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">kotor</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Data_Kotor"</span><span class="k-p">)</span>
@@ -598,6 +757,56 @@ Name: count, dtype: int64</pre></div></details></div></div>
       <td>32</td>
       <td>1</td>
       <td>3.1</td>
+    </tr>
+  </tbody>
+</table></div></div></details></div></div>
+<div class="soal" id="soal-P3.4"><p class="soal__no">P3.4</p><div class="soal__isi"><p>Untuk tiap departemen, siapa staf aktif dengan <code>Skor_Engagement</code> terendah? Pakai <code>groupby(...).idxmin()</code>, lalu tampilkan nama, departemen, dan skornya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">staf</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Level"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Staff"</span><span class="k-p">]</span>
+<span class="k-n">staf</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">staf</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"Departemen"</span><span class="k-p">)[</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">idxmin</span><span class="k-p">(),</span>
+         <span class="k-p">[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"Skor_Engagement"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th></th>
+      <th>Nama</th>
+      <th>Departemen</th>
+      <th>Skor_Engagement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>97</th>
+      <td>Bayu Wijaya</td>
+      <td>HR</td>
+      <td>2.8</td>
+    </tr>
+    <tr>
+      <th>169</th>
+      <td>Andi Hidayat</td>
+      <td>IT</td>
+      <td>2.7</td>
+    </tr>
+    <tr>
+      <th>184</th>
+      <td>Lukman Harahap</td>
+      <td>Keuangan</td>
+      <td>3.0</td>
+    </tr>
+    <tr>
+      <th>273</th>
+      <td>Eka Nasution</td>
+      <td>Marketing</td>
+      <td>2.7</td>
+    </tr>
+    <tr>
+      <th>80</th>
+      <td>Eka Susanto</td>
+      <td>Operasional</td>
+      <td>2.4</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>Tiara Susanto</td>
+      <td>Sales</td>
+      <td>2.5</td>
     </tr>
   </tbody>
 </table></div></div></details></div></div>

@@ -192,7 +192,7 @@ def kurva(j):
     luas = d+'L960 440L60 440Z'
     tegak = ''.join(f'<path class="kurva__tegak" d="M{x:g} 440V{ky(x):.0f}"/>' for x in (60,285,510,735,960))
     svg = f'<svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">{tegak}<g class="kurva__semua"><path class="kurva__garis" d="{d}"/></g><g class="kurva__potong"><path class="kurva__luas" d="{luas}"/><path class="kurva__isi" d="{d}"/></g></svg>'
-    b = ''.join(f'<span class="kurva__batu{" is-punya" if t==0 else ""}" data-tahap="{t}" style="left:{x/10:g}%;top:{(ky(x)-14)/4.4:.1f}%;--i:{t}">{kecil(j,t)}{K.TAHAP[t][0]}</span>' for t,x in enumerate((60,285,510,735,960)))
+    b = ''.join(f'<span class="kurva__batu{" is-punya" if t==0 else ""}" data-tahap="{t}" style="left:{x/10:g}%;top:{(ky(x)-14-46*(400-ky(x))*(ky(x)-70)/330/125)/4.4:.1f}%;--i:{t}">{kecil(j,t)}{K.TAHAP[t][0]}</span>' for t,x in enumerate((60,285,510,735,960)))
     jam = [round(sum(m[1] for m in L)/60) for L in K.MODUL[j]]
     sumbu = ''.join(f'<span data-sumbu="{i+1}"{" class=is-kini" if i==0 else ""}>{n}<small>{jam[i]} jam</small></span>' for i,n in enumerate(K.LEVEL))
     return f'<div class="kurva" role="img" aria-label="Kurva belajar {NAMA[j]} dari Beginner sampai Senior" data-kurva="{j}"><div class="kurva__bidang">{svg}{b}<i class="kurva__kini"></i></div><div class="kurva__sumbu">{sumbu}</div></div>'

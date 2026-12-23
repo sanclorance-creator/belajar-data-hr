@@ -12,7 +12,7 @@ Kamu tidak perlu jadi programmer. Untuk analisis data, sebagian besar pekerjaan 
 
 Pakai **Google Colab**: gratis, berjalan di browser, cukup dengan akun Google.
 
-1. Unduh [python-people-analytics.ipynb](latihan/python-people-analytics.ipynb). Isinya semua contoh kode dari jalur Python.
+1. Unduh [notebook Python Beginner](latihan/python-1-beginner.ipynb). Isinya semua contoh kode di level ini. Tiap level punya notebook sendiri di halaman [Unduhan](unduhan.html).
 2. Buka [colab.research.google.com](https://colab.research.google.com), pilih **Upload**, lalu masukkan file itu.
 3. Klik sebuah kotak kode (namanya **sel**) lalu tekan `Shift + Enter` untuk menjalankannya.
 
@@ -161,6 +161,66 @@ print(hitung_turnover(5, 31, 34))
 
 Kalau kamu menyalin blok kode yang sama untuk ketiga kalinya, itu tanda untuk membuat fungsi.
 
+## Mengolah teks
+
+Teks punya banyak perintah bawaan. Yang di bawah ini mencakup hampir semua kebutuhan membersihkan data:
+
+```python run
+nama = "  budi SANTOSO "
+
+print(nama.strip())            # buang spasi di ujung
+print(nama.strip().title())    # huruf besar di awal kata
+print("SQL, Excel".split(", "))
+print("Rp 8.500.000".replace("Rp ", "").replace(".", ""))
+print("santoso" in nama.lower())
+```
+
+Perintah teks tidak mengubah aslinya. Hasilnya harus disimpan lagi: `nama = nama.strip()`.
+
+Potongan teks diambil dengan kurung siku, seperti list:
+
+```python run
+kode = "KRY-0226"
+print(kode[:3], kode[4:], int(kode[4:]))
+```
+
+## Angka dan pembulatan
+
+```python run
+print(17 / 5, 17 // 5, 17 % 5)
+print(round(2.5), round(3.5), round(10 / 3, 2))
+print(0.1 + 0.2)
+```
+
+Tiga hal yang mengejutkan pemula:
+
+- `//` membuang pecahan dan `%` memberi sisa bagi. Berguna untuk "berapa kardus penuh, dan sisanya berapa".
+- `round(2.5)` menghasilkan 2, bukan 3. Python membulatkan angka yang tepat di tengah ke bilangan genap terdekat.
+- `0.1 + 0.2` tidak persis 0,3. Untuk uang, hitung dalam rupiah bulat, dan bulatkan hanya saat ditampilkan.
+
+## List berisi dict: tabel kecil
+
+Inilah bentuk data yang paling sering kamu temui sebelum memakai pandas. Setiap dict adalah satu baris:
+
+```python run
+tim = [
+    {"nama": "Rina", "dept": "Sales", "skor": 3.1},
+    {"nama": "Bagas", "dept": "IT", "skor": 4.4},
+    {"nama": "Ayu", "dept": "Sales", "skor": 4.0},
+]
+
+total = {}
+for orang in tim:
+    d = orang["dept"]
+    total[d] = total.get(d, 0) + 1
+print(total)
+
+sales = [o["skor"] for o in tim if o["dept"] == "Sales"]
+print(round(sum(sales) / len(sales), 2))
+```
+
+Baris `total.get(d, 0) + 1` layak dihafal. Artinya: ambil hitungan sebelumnya, atau 0 kalau belum ada, lalu tambah satu. Itu `COUNTIFS` buatan sendiri. Baris terakhir memakai bentuk ringkas yang dibahas di modul berikutnya.
+
 ## 7. Membaca pesan error
 
 Pesan error Python terlihat panjang, tapi biasanya cukup baca **baris terakhir**.
@@ -216,6 +276,17 @@ def kategori_enps(skor):
 
 for s in [10, 7, 3]:
     print(s, kategori_enps(s))
+:::
+
+:::soal P1.4 python
+Dari `daftar = ["  rina S ", "BAGAS p", "Rina s"]`, rapikan setiap nama jadi huruf besar di awal kata tanpa spasi berlebih, lalu hitung berapa nama yang berbeda. Petunjuk: `set`.
+---
+daftar = ["  rina S ", "BAGAS p", "Rina s"]
+rapi = []
+for n in daftar:
+    rapi.append(n.strip().title())
+print(rapi)
+print(len(set(rapi)), "nama berbeda")
 :::
 
 Lanjut ke **[PY-02 Mengenal pandas](py-02-pandas.html)**.

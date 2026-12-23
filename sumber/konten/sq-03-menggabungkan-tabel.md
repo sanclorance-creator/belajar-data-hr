@@ -118,6 +118,59 @@ Obatnya: ringkas dulu masing-masing tabel sampai satu baris per departemen, baru
 
 **Kebiasaan aman:** sebelum dan sesudah `JOIN`, hitung barisnya dengan `COUNT(*)`. Kalau bertambah tanpa kamu harapkan, kuncinya tidak unik.
 
+## Tiga tabel dalam satu query
+
+`JOIN` bisa disambung terus. Setiap `JOIN` menempelkan satu tabel ke hasil sebelumnya. Contoh: nama kepala tiap departemen, targetnya, dan jumlah pelamarnya tahun ini.
+
+```sql run
+SELECT d.departemen,
+       COALESCE(k.nama, 'belum ada') AS kepala,
+       d.target_headcount            AS target,
+       COUNT(r.kandidat_id)          AS pelamar
+FROM departemen AS d
+LEFT JOIN karyawan  AS k ON k.id = d.kepala_id
+LEFT JOIN rekrutmen AS r ON r.departemen = d.departemen
+GROUP BY d.departemen, k.nama, d.target_headcount
+ORDER BY d.departemen;
+```
+
+Dua kali `LEFT JOIN` menjaga ketujuh departemen tetap muncul. Kalau yang pertama diganti `JOIN`, HR dan Legal hilang karena belum punya kepala.
+
+Ini aman karena `karyawan` hanya menyumbang satu baris per departemen (satu kepala). Begitu ada dua tabel yang sama-sama bisa menyumbang banyak baris, kembali ke jebakan baris berlipat: ringkas dulu masing-masing.
+
+## Menggabungkan dengan rentang
+
+Syarat setelah `ON` tidak harus tanda sama dengan. Misalnya tabel golongan gaji, yang mencocokkan setiap orang ke dalam sebuah rentang:
+
+```sql run
+WITH golongan (nama_gol, bawah, atas) AS (
+  VALUES ('A', 0, 7499999), ('B', 7500000, 11999999), ('C', 12000000, 999999999)
+)
+SELECT g.nama_gol, COUNT(*) AS orang, MIN(k.gaji_pokok) AS terendah, MAX(k.gaji_pokok) AS tertinggi
+FROM karyawan AS k
+JOIN golongan AS g ON k.gaji_pokok BETWEEN g.bawah AND g.atas
+WHERE k.status = 'Aktif'
+GROUP BY g.nama_gol;
+```
+
+Bandingkan dengan `CASE WHEN`. Hasilnya sama, tapi di sini batasnya tersimpan sebagai data. Kalau tahun depan golongannya berubah, kamu mengubah isi tabel, bukan mengubah lima query. Pastikan rentangnya tidak tumpang tindih, supaya satu orang tidak masuk dua golongan.
+
+## Kebiasaan: hitung sebelum dan sesudah
+
+Kesalahan `JOIN` jarang memunculkan pesan error. Hasilnya tetap keluar, hanya jumlahnya yang salah. Jadi periksa jumlah barisnya:
+
+```sql run
+SELECT (SELECT COUNT(*) FROM karyawan WHERE status = 'Aktif') AS sebelum,
+       (SELECT COUNT(*)
+        FROM karyawan AS k
+        JOIN departemen AS d ON d.departemen = k.departemen
+        WHERE k.status = 'Aktif') AS sesudah;
+```
+
+- **Sama**: setiap baris punya tepat satu pasangan. Aman.
+- **Berkurang**: ada yang tidak punya pasangan. Cari siapa mereka.
+- **Bertambah**: kunci di tabel kedua kembar. Ringkas dulu.
+
 ## 5. Ringkasan
 
 | Kamu ingin | Pakai |
@@ -166,6 +219,19 @@ JOIN karyawan AS kepala ON kepala.id = d.kepala_id
 WHERE k.status = 'Aktif'
   AND k.kota = kepala.kota
   AND k.id <> kepala.id;
+:::
+
+:::soal S3.5 sql
+Tampilkan departemen yang jumlah karyawan aktifnya masih di bawah target. Kolomnya `departemen`, `target`, `aktif`, dan `kurang`, urut dari kekurangan terbesar. Departemen yang belum punya karyawan harus ikut muncul.
+---
+SELECT d.departemen, d.target_headcount AS target,
+       COUNT(k.id) AS aktif,
+       d.target_headcount - COUNT(k.id) AS kurang
+FROM departemen AS d
+LEFT JOIN karyawan AS k ON k.departemen = d.departemen AND k.status = 'Aktif'
+GROUP BY d.departemen, d.target_headcount
+HAVING COUNT(k.id) < d.target_headcount
+ORDER BY kurang DESC;
 :::
 
 Lanjut ke **[SQL-04 Query bertingkat](sq-04-query-bertingkat.html)**.

@@ -50,6 +50,41 @@ ORDER BY l.pelamar DESC;
 
 HR sekarang benar: 20 karyawan dan 23 pelamar. Tiap CTE bisa kamu jalankan sendiri dulu untuk dicek, dan itu alasan utama analis menyukainya.
 
+## Satu langkah dipakai dua kali
+
+Kelebihan `WITH` yang jarang disebut: tabel sementaranya boleh dipanggil lebih dari sekali. Contoh, membandingkan tahun ini dengan tahun lalu tanpa menulis ulang hitungannya:
+
+```sql run
+WITH keluar AS (
+  SELECT departemen, strftime('%Y', tanggal_keluar) AS tahun, COUNT(*) AS n
+  FROM karyawan
+  WHERE tanggal_keluar IS NOT NULL
+  GROUP BY departemen, tahun
+)
+SELECT d.departemen,
+       COALESCE(lalu.n, 0) AS keluar_2025,
+       COALESCE(kini.n, 0) AS keluar_2026,
+       COALESCE(kini.n, 0) - COALESCE(lalu.n, 0) AS selisih
+FROM departemen AS d
+LEFT JOIN keluar AS lalu ON lalu.departemen = d.departemen AND lalu.tahun = '2025'
+LEFT JOIN keluar AS kini ON kini.departemen = d.departemen AND kini.tahun = '2026'
+ORDER BY selisih DESC;
+```
+
+Kalau definisi "keluar" berubah, misalnya yang habis kontrak tidak dihitung, kamu mengubah satu tempat dan kedua tahun ikut berubah.
+
+## Mencari kesalahan di query yang panjang
+
+Query lima puluh baris menghasilkan angka yang aneh. Jangan menatap semuanya sekaligus. Buka satu per satu:
+
+1. Ganti `SELECT` terakhir dengan `SELECT * FROM nama_langkah_pertama`. Jalankan. Jumlah barisnya sesuai harapan?
+2. Lanjut ke langkah kedua, ketiga, dan seterusnya.
+3. Langkah pertama yang hasilnya janggal adalah tempat kesalahannya.
+
+Karena setiap langkah punya nama, pencarian ini hanya butuh beberapa menit. Itu alasan terbesar untuk memecah query, lebih besar daripada kerapian.
+
+Supaya mudah dibaca orang lain, sepakati gaya penulisan: satu kolom satu baris, kata kunci di awal baris, nama langkah berupa kata benda (`pelamar_per_bulan`, bukan `t1`), dan komentar `--` untuk alasan yang tidak terlihat dari kodenya.
+
 ## 3. Menghitung dengan tanggal
 
 Cara menghitung tanggal berbeda di tiap database. Yang di bawah ini untuk SQLite.

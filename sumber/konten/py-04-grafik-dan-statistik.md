@@ -107,6 +107,68 @@ plt.show()
 
 `alpha` membuat titik agak tembus pandang, sehingga titik yang bertumpuk terlihat lebih gelap. Dan seperti biasa: hubungan ini tidak membuktikan pelatihan yang menaikkan engagement. Bisa jadi orang yang sudah semangat lebih rajin mendaftar pelatihan.
 
+## Beberapa grafik dalam satu gambar
+
+Membandingkan kelompok sering lebih jelas dengan beberapa grafik kecil yang sumbunya sama, daripada satu grafik yang berjejalan:
+
+```python run
+urut = (aktif.groupby("Departemen")["Skor_Engagement"]
+             .median().sort_values(ascending=False).index)
+
+fig, axs = plt.subplots(2, 3, figsize=(8, 4.2), sharex=True, sharey=True)
+for ax, dep in zip(axs.flat, urut):
+    isi = aktif.loc[aktif["Departemen"] == dep, "Skor_Engagement"]
+    ax.hist(isi, bins=np.arange(1.5, 5.3, 0.5), color="#E0701B", edgecolor="white")
+    ax.axvline(isi.median(), color="#333", lw=1.5)
+    ax.set_title(f"{dep}, median {isi.median():.1f}", loc="left", fontsize=10)
+    ax.spines[["top", "right"]].set_visible(False)
+fig.suptitle("Engagement Sales dan Operasional bergeser ke kiri",
+             x=0.01, ha="left", weight="bold")
+fig.tight_layout()
+plt.show()
+```
+
+`sharex` dan `sharey` wajib di sini. Tanpa itu, tiap kotak memilih skalanya sendiri dan perbandingannya menipu.
+
+## Menunjuk yang penting
+
+Pembaca melihat grafik sekitar lima detik. Tunjukkan ke mana ia harus melihat:
+
+```python run
+per_tahun = keluar["Tanggal_Keluar"].dt.year.value_counts().sort_index()
+
+fig, ax = plt.subplots(figsize=(7, 3.4))
+ax.plot(per_tahun.index, per_tahun, color="#9AA0A6", lw=2.5)
+ax.scatter([2023, 2026], per_tahun[[2023, 2026]], color="#D23B62", zorder=3)
+ax.annotate("20 orang di 2023,\nlebih dari dua kali 2022", xy=(2023, 20),
+            xytext=(2019.4, 22), arrowprops={"arrowstyle": "->", "color": "#D23B62"},
+            color="#D23B62")
+ax.set_title("Sejak 2023, yang keluar tidak pernah di bawah 17 orang",
+             loc="left", weight="bold")
+ax.set_ylim(0, 28)
+ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+```
+
+Garisnya abu-abu, dua titiknya berwarna, dan satu kalimat menjelaskan kenapa. Itu sudah cukup.
+
+## Menyimpan untuk laporan
+
+```python
+fig.savefig("turnover.png", dpi=200, bbox_inches="tight")   # Word dan PowerPoint
+fig.savefig("turnover.svg", bbox_inches="tight")            # web, tetap tajam
+```
+
+Kalau semua grafikmu ingin bergaya sama, atur sekali di awal:
+
+```python
+plt.rcParams.update({"font.size": 11, "axes.spines.top": False,
+                     "axes.spines.right": False, "axes.titleweight": "bold",
+                     "axes.titlelocation": "left", "figure.figsize": (7, 3.6)})
+```
+
+Tiga pemeriksaan sebelum dibagikan: judulnya menyampaikan temuan, sumbu batang mulai dari nol, dan teksnya masih terbaca saat gambarnya dikecilkan separuh.
+
 ## 5. Uji beda dua kelompok
 
 Apakah engagement orang yang keluar lebih rendah daripada yang bertahan?
@@ -218,6 +280,4 @@ print(f"selisih {s.mean() - lain.mean():.2f}, t({uji.df:.1f}) = {uji.statistic:.
 
 ## 8. Setelah ini
 
-Kerjakan ulang studi kasus HR-07 dari awal sampai akhir dalam satu notebook, dengan penjelasan di antara sel-selnya. Simpan di GitHub. Notebook seperti itu bisa langsung kamu tunjukkan sebagai portofolio (HR-08).
-
-Kalau ingin lanjut, topik berikutnya yang masuk akal adalah seaborn untuk grafik statistik, lalu dasar-dasar model prediksi dengan scikit-learn.
+Kerjakan ulang studi kasus HR-07 dari awal sampai akhir dalam satu notebook, dengan penjelasan di antara sel-selnya, lalu simpan di GitHub. Di level berikutnya kamu akan menguji dugaan dengan lebih teliti, menarik data dari database dan internet, dan membuat laporan yang berjalan sendiri.

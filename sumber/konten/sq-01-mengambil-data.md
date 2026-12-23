@@ -148,6 +148,63 @@ FROM karyawan
 ORDER BY kota;
 ```
 
+## Menghitung langsung di SELECT
+
+Kolom hasil tidak harus sama dengan kolom di tabel. Kamu boleh menghitung, lalu memberi nama dengan `AS`:
+
+```sql run
+SELECT nama, gaji_pokok,
+       gaji_pokok * 12              AS setahun,
+       ROUND(gaji_pokok / 1e6, 1)   AS gaji_juta
+FROM karyawan
+WHERE departemen = 'IT' AND level = 'Supervisor' AND status = 'Aktif';
+```
+
+Data di tabelnya tidak berubah. Kolom `setahun` hanya hidup di hasil query ini.
+
+Satu jebakan pembagian: di SQLite dan PostgreSQL, bilangan bulat dibagi bilangan bulat hasilnya dibulatkan ke bawah.
+
+```sql run
+SELECT 7 / 2 AS bulat, 7 / 2.0 AS pecahan, 7 % 2 AS sisa;
+```
+
+Cukup satu angka yang ditulis dengan titik desimal, dan hasilnya jadi benar.
+
+## Dari kalimat ke query
+
+Bagian tersulit bagi pemula bukan sintaksnya, melainkan menerjemahkan permintaan. Latih dengan memotong kalimatnya:
+
+> "Tolong daftar staf Marketing di luar Jakarta yang kinerjanya bagus, dari yang terbaru masuk."
+
+| Potongan kalimat | Pertanyaan yang harus dijawab | Jadi |
+|---|---|---|
+| daftar | kolom apa saja yang dibutuhkan? | `SELECT nama, kota, rating_kinerja, tanggal_masuk` |
+| staf Marketing | masih bekerja atau semua? | `departemen = 'Marketing' AND level = 'Staff' AND status = 'Aktif'` |
+| di luar Jakarta | | `kota <> 'Jakarta'` |
+| kinerjanya bagus | bagus itu berapa? | `rating_kinerja >= 4` |
+| dari yang terbaru masuk | | `ORDER BY tanggal_masuk DESC` |
+
+Dua dari lima potongan itu ternyata kabur. "Staf" bisa berarti semua karyawan, dan "bagus" bisa berarti apa saja. Tanyakan dulu, atau tulis asumsimu bersama hasilnya.
+
+Tulis bertahap, dan jalankan setiap kali menambah satu syarat. Kalau tiba-tiba hasilnya kosong, kamu tahu syarat mana penyebabnya:
+
+```sql run
+SELECT nama, kota, rating_kinerja, tanggal_masuk
+FROM karyawan
+WHERE departemen = 'Marketing' AND level = 'Staff' AND status = 'Aktif'
+  AND kota <> 'Jakarta'
+  AND rating_kinerja >= 4
+ORDER BY tanggal_masuk DESC;
+```
+
+## Tiga pemeriksaan sebelum menyerahkan hasil
+
+1. **Jumlah barisnya masuk akal?** Marketing punya 34 karyawan aktif. Kalau hasilnya 40, ada yang salah.
+2. **Ambil satu baris, periksa dengan mata.** Apakah ia benar memenuhi semua syarat?
+3. **Cari yang seharusnya masuk tapi tidak ada.** Balik salah satu syaratnya, lalu lihat siapa yang muncul. Di sinilah `NULL` yang terlewat biasanya ketahuan.
+
+Kebiasaan tiga menit ini yang membedakan "sudah kukirim" dari "sudah kukirim dan benar".
+
 ## 7. Kesalahan yang paling sering
 
 | Pesan atau gejala | Penyebab yang biasanya benar |
@@ -205,6 +262,15 @@ Dari tabel `rekrutmen`, tampilkan `kandidat_id`, `posisi`, dan `sumber` pelamar 
 SELECT kandidat_id, posisi, sumber
 FROM rekrutmen
 WHERE status_akhir = 'Offer ditolak';
+:::
+
+:::soal S1.6 sql
+Terjemahkan: "Siapa saja supervisor aktif yang gaji setahunnya di atas 180 juta?" Tampilkan `nama`, `departemen`, dan `setahun` (gaji pokok dikali 12), urut dari yang terbesar.
+---
+SELECT nama, departemen, gaji_pokok * 12 AS setahun
+FROM karyawan
+WHERE level = 'Supervisor' AND status = 'Aktif' AND gaji_pokok * 12 > 180000000
+ORDER BY setahun DESC;
 :::
 
 Lanjut ke **[SQL-02 Meringkas data](sq-02-meringkas-data.html)**.

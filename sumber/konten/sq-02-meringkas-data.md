@@ -132,6 +132,48 @@ FROM karyawan;
 
 Rata-rata 2.48 itu dari 204 orang, bukan 300. Sisanya keluar sebelum 2026 sehingga tidak punya catatan absen. Tulis n-nya saat melaporkan rata-rata.
 
+## Mengelompokkan menurut hasil hitungan
+
+Yang dikelompokkan tidak harus kolom asli. Berapa orang yang masuk tiap tahun? Kolom tahunnya tidak ada, jadi kita hitung dari tanggal:
+
+```sql run
+SELECT strftime('%Y', tanggal_masuk) AS tahun,
+       COUNT(*)                      AS masuk,
+       SUM(status = 'Aktif')         AS masih_ada,
+       ROUND(100.0 * SUM(status = 'Aktif') / COUNT(*)) AS persen
+FROM karyawan
+GROUP BY tahun
+HAVING tahun >= '2020'
+ORDER BY tahun;
+```
+
+`SUM(status = 'Aktif')` jalan pintas SQLite dan MySQL untuk `SUM(CASE WHEN status = 'Aktif' THEN 1 ELSE 0 END)`. Syarat yang benar bernilai 1, yang salah bernilai 0, jadi menjumlahkannya sama dengan menghitung.
+
+Angkatan 2023 mencolok: yang masuk paling banyak, 46 orang, dan hampir separuhnya sudah pergi padahal baru tiga tahun. Satu baris hasil bisa membuka satu pertanyaan baru, dan memang begitu cara kerja analisis.
+
+## Rata-rata dari rata-rata
+
+Atasan meminta rata-rata gaji perusahaan. Kamu sudah punya rata-rata per departemen, jadi tinggal dirata-ratakan lagi? Lihat bedanya:
+
+```sql run
+SELECT ROUND(AVG(rata)) AS rata_dari_rata,
+       (SELECT ROUND(AVG(gaji_pokok)) FROM karyawan WHERE status = 'Aktif') AS yang_benar
+FROM (SELECT departemen, AVG(gaji_pokok) AS rata
+      FROM karyawan
+      WHERE status = 'Aktif'
+      GROUP BY departemen);
+```
+
+Selisihnya sekitar Rp 200 ribu. Cara pertama menganggap HR yang berisi 20 orang sama berat dengan Operasional yang berisi 53. Selalu hitung rata-rata dari data dasarnya, atau simpan jumlah dan totalnya supaya bisa digabungkan dengan benar.
+
+## Membaca hasil ringkasan
+
+Setiap tabel ringkasan sebaiknya dibaca dengan tiga pertanyaan:
+
+- **Berapa orang di balik angka ini?** Rata-rata dari 3 orang tidak sekuat rata-rata dari 53 orang. Karena itu selalu sertakan `COUNT(*)`.
+- **Apa yang tidak muncul?** Kelompok tanpa data tidak punya baris. Departemen Legal yang belum berisi siapa pun tidak akan terlihat.
+- **Jumlahnya cocok?** Jumlahkan kolom hitungannya. Kalau tidak sama dengan total di awal, ada kelompok yang hilang atau terhitung dua kali.
+
 ## 6. Kesalahan yang paling sering
 
 | Gejala | Penyebab |
@@ -189,6 +231,19 @@ SELECT departemen,
                     - SUM(CASE WHEN enps <= 6 THEN 1 ELSE 0 END)) / COUNT(enps), 1) AS skor_enps
 FROM survei
 GROUP BY departemen;
+:::
+
+:::soal S2.6 sql
+Untuk tiap kuartal di 2026, berapa pelamar dan berapa yang diterima? Kolomnya `kuartal` (`K1` sampai `K3`), `pelamar`, `diterima`. Petunjuk: `CASE` pada bulan dari `strftime('%m', tgl_melamar)`.
+---
+SELECT CASE WHEN strftime('%m', tgl_melamar) <= '03' THEN 'K1'
+            WHEN strftime('%m', tgl_melamar) <= '06' THEN 'K2'
+            ELSE 'K3' END AS kuartal,
+       COUNT(*) AS pelamar,
+       SUM(status_akhir = 'Diterima') AS diterima
+FROM rekrutmen
+GROUP BY kuartal
+ORDER BY kuartal;
 :::
 
 Lanjut ke **[SQL-03 Menggabungkan tabel](sq-03-menggabungkan-tabel.html)**.

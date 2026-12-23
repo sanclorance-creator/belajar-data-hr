@@ -130,6 +130,61 @@ aktif["Kategori_Gaji"].value_counts()
 
 `right=False` membuat gaji tepat 8 juta masuk ke "Menengah". Hasilnya 88 orang, sama dengan jawaban 3.9 di Excel dan query `CASE WHEN` di SQL-02.
 
+## loc: baris dan kolom sekaligus
+
+Kurung siku biasa cukup untuk melihat. Untuk **mengubah**, pakai `.loc[baris, kolom]`:
+
+```python run
+aktif.loc[aktif["Kota"] == "Makassar", ["Nama", "Departemen"]].head(3)
+```
+
+```python run
+aktif["Prioritas"] = "biasa"
+rawan = (aktif["Skor_Engagement"] < 3) & (aktif["Rating_Kinerja"] >= 4)
+aktif.loc[rawan, "Prioritas"] = "ajak bicara"
+
+aktif["Prioritas"].value_counts()
+```
+
+`.iloc` memakai nomor urut, bukan nama: `aktif.iloc[0]` baris pertama, `aktif.iloc[:5, :3]` lima baris dan tiga kolom pertama.
+
+Kalau syaratnya panjang, `query` lebih enak dibaca:
+
+```python run
+aktif.query("Departemen == 'IT' and Gaji_Pokok >= 15_000_000")[["Nama", "Level"]]
+```
+
+## Membuka CSV gaya Indonesia
+
+File ekspor dari bank atau aplikasi lokal sering memakai titik koma sebagai pemisah, koma untuk desimal, dan titik untuk ribuan. Dibuka begitu saja, semuanya jadi teks:
+
+```python run
+from pathlib import Path
+
+Path("mutasi.csv").write_text(
+    "tanggal;keterangan;jumlah\n"
+    "03/11/2026;Penjualan;1.250.000,50\n"
+    "04/11/2026;Listrik;-350.000,00\n", encoding="utf-8")
+
+mutasi = pd.read_csv("mutasi.csv", sep=";", decimal=",", thousands=".",
+                     parse_dates=["tanggal"], date_format="%d/%m/%Y")
+print(mutasi.dtypes)
+mutasi
+```
+
+Empat pengaturan itu menyelesaikan sebagian besar masalah file lokal. Kalau hurufnya aneh, tambahkan `encoding="latin-1"`. Kalau kolom kode kehilangan nol di depan, tambahkan `dtype={"kode": str}`.
+
+## Menyimpan hasil
+
+```python run
+hasil = aktif[["ID", "Nama", "Departemen", "Prioritas"]]
+hasil.to_excel("prioritas.xlsx", index=False)
+hasil.to_csv("prioritas.csv", index=False, encoding="utf-8-sig")
+print(pd.read_excel("prioritas.xlsx").shape)
+```
+
+`index=False` mencegah kolom nomor yang tidak berguna ikut tersimpan. `utf-8-sig` membuat Excel di Windows membaca huruf beraksen dengan benar.
+
 ## 8. Kesalahan yang paling sering
 
 | Gejala | Penyebab |
@@ -164,6 +219,14 @@ aktif["Usia"] = (hari_ini - aktif["Tanggal_Lahir"]).dt.days / 365.25
 print(round(aktif["Usia"].mean(), 1))
 # DATEDIF di Excel membuang bulan yang belum genap setahun,
 # sedangkan di sini usia dihitung dengan pecahan tahunnya.
+:::
+
+:::soal P2.4 python
+Tandai karyawan aktif yang masa kerjanya di atas 5 tahun dan gajinya di bawah 8 juta dengan kolom `Tinjau_Gaji` bernilai `True`. Berapa orang, dan di departemen mana paling banyak?
+---
+aktif["Tinjau_Gaji"] = (aktif["Masa_Kerja"] > 5) & (aktif["Gaji_Pokok"] < 8_000_000)
+print(aktif["Tinjau_Gaji"].sum(), "orang")
+aktif.loc[aktif["Tinjau_Gaji"], "Departemen"].value_counts()
 :::
 
 Lanjut ke **[PY-03 Meringkas dan membersihkan data](py-03-meringkas-dan-membersihkan.html)**.

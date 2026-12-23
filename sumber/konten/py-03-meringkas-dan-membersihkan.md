@@ -76,6 +76,44 @@ gabung.sort_values("turnover", ascending=False)
 
 Jebakan baris berlipat dari SQL-03 berlaku juga di sini. Tambahkan `validate="one_to_one"` supaya pandas langsung error kalau kuncinya ternyata tidak unik.
 
+Untuk mencari yang tidak cocok, pakai `indicator=True`. pandas menambahkan kolom `_merge` yang menyebutkan asal tiap baris:
+
+```python run
+sudah_isi = pd.DataFrame({"Departemen": ["HR", "IT", "Sales", "Legal"]})
+cek = atasan.reset_index().merge(sudah_isi, on="Departemen",
+                                 how="outer", indicator=True)
+cek["_merge"] = cek["_merge"].map({"left_only": "belum isi",
+                                   "right_only": "tidak dikenal",
+                                   "both": "cocok"})
+cek[["Departemen", "_merge"]]
+```
+
+Ini cara tercepat mencocokkan dua daftar yang datang dari orang berbeda.
+
+## transform: ringkasan yang menempel ke barisnya
+
+`groupby` meleburkan baris. `transform` menghitung ringkasan yang sama, tapi mengembalikannya ke setiap orang. Pasangannya di SQL adalah window function.
+
+```python run
+rata_dept = aktif.groupby("Departemen")["Gaji_Pokok"].transform("mean")
+aktif["rasio"] = (aktif["Gaji_Pokok"] / rata_dept).round(2)
+
+(aktif[aktif["Level"] == "Staff"]
+    .nlargest(4, "rasio")[["Nama", "Departemen", "Gaji_Pokok", "rasio"]])
+```
+
+Empat staf ini bergaji di atas rata-rata departemennya, padahal rata-rata itu sudah termasuk supervisor dan manager. Layak ditanyakan.
+
+## Persentase dalam kelompok
+
+`crosstab` menghitung dua kategori sekaligus, dan `normalize="index"` mengubahnya jadi persen per baris:
+
+```python run
+(pd.crosstab(aktif["Departemen"], aktif["Level"], normalize="index") * 100).round(1)
+```
+
+Marketing punya porsi atasan paling besar, sekitar 38 persen. Bandingkan persentase, bukan jumlah, kalau ukuran kelompoknya berbeda.
+
 ## 3. Membersihkan Data_Kotor
 
 Di DA-05 kamu membersihkannya dengan rumus dan Power Query. Sekarang dengan kode.
@@ -214,6 +252,14 @@ sumber = (rek.groupby("Sumber")["diterima"]
              .agg(pelamar="count", diterima="sum", persen="mean"))
 sumber["persen"] = (sumber["persen"] * 100).round(1)
 sumber.sort_values("persen", ascending=False)
+:::
+
+:::soal P3.4 python
+Untuk tiap departemen, siapa staf aktif dengan `Skor_Engagement` terendah? Pakai `groupby(...).idxmin()`, lalu tampilkan nama, departemen, dan skornya.
+---
+staf = aktif[aktif["Level"] == "Staff"]
+staf.loc[staf.groupby("Departemen")["Skor_Engagement"].idxmin(),
+         ["Nama", "Departemen", "Skor_Engagement"]]
 :::
 
 Lanjut ke **[PY-04 Grafik, statistik, dan laporan](py-04-grafik-dan-statistik.html)**.

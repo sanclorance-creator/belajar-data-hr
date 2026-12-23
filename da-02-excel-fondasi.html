@@ -40,14 +40,14 @@
     </header>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Beginner</span><span>Modul 2 dari 3</span></nav><h1>Fondasi Excel</h1><p class="bab__lead">Memahami cara Excel &quot;berpikir&quot; (sel, tipe data, referensi), menyusun data dengan rapi, dan bergerak cepat dengan keyboard. Bagian ini sering diremehkan, padahal sebagian besar error di modul-modul berikutnya berasal dari fondasi yang belum kuat.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menyusun data jadi Excel Table yang rapi</li><li>Mengunci sel dengan tanda dolar secara tepat</li><li>Membaca arti pesan error Excel</li></ul></div><p class="bab__info">Sekitar 2 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
-<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#anatomi-excel">Anatomi Excel</a></li><li><a class="toc__link" href="#empat-tipe-data">Empat tipe data</a></li><li><a class="toc__link" href="#data-yang-rapi-tidy-data">Data yang rapi (tidy data)</a></li><li><a class="toc__link" href="#excel-table-ctrl-t-kebiasaan-terbaik-yang-jarang-diajarkan">Excel Table (Ctrl+T): kebiasaan terbaik yang jarang diajarkan</a></li><li><a class="toc__link" href="#referensi-relatif-absolut-dan-campuran">Referensi relatif, absolut, dan campuran</a></li><li><a class="toc__link" href="#urutan-operasi-operator">Urutan operasi &amp; operator</a></li><li><a class="toc__link" href="#shortcut-yang-benar-benar-dipakai-sehari-hari">Shortcut yang benar-benar dipakai sehari-hari</a></li><li><a class="toc__link" href="#membaca-pesan-error">Membaca pesan error</a></li><li><a class="toc__link" href="#sort-filter">Sort &amp; Filter</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-02">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#anatomi-excel">Anatomi Excel</a></li><li><a class="toc__link" href="#empat-tipe-data">Empat tipe data</a></li><li><a class="toc__link" href="#data-yang-rapi-tidy-data">Data yang rapi (tidy data)</a></li><li><a class="toc__link" href="#excel-table-ctrl-t-kebiasaan-terbaik-yang-jarang-diajarkan">Excel Table (Ctrl+T): kebiasaan terbaik yang jarang diajarkan</a></li><li><a class="toc__link" href="#referensi-relatif-absolut-dan-campuran">Referensi relatif, absolut, dan campuran</a></li><li><a class="toc__link" href="#urutan-operasi-operator">Urutan operasi &amp; operator</a></li><li><a class="toc__link" href="#shortcut-yang-benar-benar-dipakai-sehari-hari">Shortcut yang benar-benar dipakai sehari-hari</a></li><li><a class="toc__link" href="#membaca-pesan-error">Membaca pesan error</a></li><li><a class="toc__link" href="#sort-filter">Sort &amp; Filter</a></li><li><a class="toc__link" href="#format-tidak-mengubah-isi">Format tidak mengubah isi</a></li><li><a class="toc__link" href="#mengunci-lembar-supaya-tidak-rusak">Mengunci lembar supaya tidak rusak</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-02">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel modul ini</p>
     <p class="wb-callout__desc">20 contoh rumus siap pakai + 15 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
   </div>
   <div class="wb-callout__actions">
     <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-02-fondasi-excel.xlsx" download aria-label="Unduh lembar kerja DA-02: Fondasi Excel (.xlsx)">Unduh .xlsx</a>
-    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
 <p><strong>Siapkan:</strong> buka <a href="latihan/latihan-people-analytics.xlsx">latihan-people-analytics.xlsx</a>, baca sheet <strong>Baca_Dulu</strong> dan <strong>Kamus_Data</strong>, lalu langsung <strong>File &gt; Save As</strong> dengan nama <code>latihan-kerja.xlsx</code>. Kerjakan semua latihan di file salinan itu, supaya file aslinya tetap bersih kalau kamu perlu mulai ulang.</p>
@@ -560,7 +560,59 @@
 </tr>
 </tbody></table></div>
 <p>Untuk analisis yang hasilnya disimpan, rumus dengan syarat (COUNTIFS, SUMIFS di <a href="da-03-excel-rumus-inti.html">Rumus inti</a>) lebih aman. SUBTOTAL berguna untuk eksplorasi cepat sambil memainkan filter.</p>
-<h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
+<h2 id="format-tidak-mengubah-isi">Format tidak mengubah isi<a class="heading-anchor" href="#format-tidak-mengubah-isi" aria-label="Tautan ke bagian Format tidak mengubah isi">#</a></h2>
+<p>Yang kamu lihat di sel belum tentu yang tersimpan. Ketik <code>12.3456</code>, lalu kurangi desimalnya sampai tampil <code>12</code>. Nilainya tetap 12,3456, dan itulah yang dipakai semua rumus.</p>
+<p>Akibatnya bisa memalukan di rapat. Tiga angka yang tersimpan 1,4 lalu 1,4 lalu 1,4 tampil sebagai 1, 1, dan 1, sedangkan totalnya 4,2 tampil sebagai 4. Pembaca menjumlahkan 1 + 1 + 1 dan bertanya kenapa hasilnya 4. Dua jalan keluarnya:</p>
+<ul>
+<li>Tulis "angka dibulatkan, jumlahnya bisa berbeda sedikit" di bawah tabel.</li>
+<li>Kalau memang harus cocok, bulatkan nilainya dengan <code>=ROUND(A2,0)</code>, lalu jumlahkan hasil pembulatannya.</li>
+</ul>
+<p>Beberapa format buatan sendiri yang berguna. Tekan Ctrl+1, pilih <strong>Custom</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>1250000 tampil sebagai</th>
+<th>Dipakai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#,##0</code></td>
+<td>1,250,000</td>
+<td>jumlah biasa</td>
+</tr>
+<tr>
+<td><code>"Rp" #,##0</code></td>
+<td>Rp 1,250,000</td>
+<td>uang</td>
+</tr>
+<tr>
+<td><code>#,##0.0,,</code></td>
+<td>1.3</td>
+<td>menampilkan dalam juta</td>
+</tr>
+<tr>
+<td><code>0.0%</code></td>
+<td></td>
+<td>persentase satu desimal</td>
+</tr>
+<tr>
+<td><code>#,##0;[Red]-#,##0</code></td>
+<td>1,250,000</td>
+<td>negatif berwarna merah</td>
+</tr>
+</tbody>
+</table></div>
+<p>Format dalam juta itu yang paling sering menolong. Dua koma di belakangnya membagi tampilan dengan satu juta, sementara nilainya tetap utuh. Tulis "dalam juta rupiah" di judul kolomnya.</p>
+<h2 id="mengunci-lembar-supaya-tidak-rusak">Mengunci lembar supaya tidak rusak<a class="heading-anchor" href="#mengunci-lembar-supaya-tidak-rusak" aria-label="Tautan ke bagian Mengunci lembar supaya tidak rusak">#</a></h2>
+<p>Begitu filemu dipakai orang lain, tiga hal ini mencegah sebagian besar kerusakan:</p>
+<ol>
+<li><strong>Freeze Panes.</strong> Klik sel A2, lalu View &gt; Freeze Panes. Judul kolom tetap terlihat saat digulir ke baris 300.</li>
+<li><strong>Data Validation.</strong> Blok kolomnya, Data &gt; Data Validation &gt; List, isi <code>Aktif,Keluar</code>. Orang hanya bisa memilih, jadi tidak ada lagi "aktiv".</li>
+<li><strong>Protect Sheet.</strong> Blok sel yang boleh diisi, Ctrl+1 &gt; Protection, hilangkan centang Locked. Lalu Review &gt; Protect Sheet. Rumusnya aman, isiannya tetap bisa diketik.</li>
+</ol>
+<p>Beri nama pada sel yang penting lewat Name Box di kiri atas. <code>=B2*tarif_ppn</code> jauh lebih mudah dibaca daripada <code>=B2*$H$1</code>, dan tidak rusak saat barisnya digeser.</p><h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>

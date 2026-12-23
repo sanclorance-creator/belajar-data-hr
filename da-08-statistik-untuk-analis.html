@@ -40,14 +40,14 @@
     </header>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Intermediate</span><span>Modul 2 dari 3</span></nav><h1>Statistik untuk analis</h1><p class="bab__lead">Menghubungkan statistik yang sudah kamu pelajari di kuliah (dan di JASP) dengan pertanyaan bisnis, tahu kapan cukup pakai Excel dan kapan pindah ke JASP, dan menghindari jebakan kesimpulan yang paling sering terjadi.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membaca mean, median, dan simpangan baku</li><li>Menguji beda dua kelompok dengan T.TEST</li><li>Melaporkan effect size, bukan cuma p-value</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
-<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#bedanya-statistik-di-kuliah-dan-di-kantor">Bedanya statistik di kuliah dan di kantor</a></li><li><a class="toc__link" href="#statistik-deskriptif-tetap-jadi-menu-utama">Statistik deskriptif: tetap jadi menu utama</a></li><li><a class="toc__link" href="#korelasi">Korelasi</a></li><li><a class="toc__link" href="#uji-beda-dua-kelompok">Uji beda dua kelompok</a></li><li><a class="toc__link" href="#kapan-pindah-ke-jasp">Kapan pindah ke JASP?</a></li><li><a class="toc__link" href="#survei-likert-hal-hal-yang-sering-terlewat">Survei Likert: hal-hal yang sering terlewat</a></li><li><a class="toc__link" href="#jebakan-kesimpulan-yang-paling-sering">Jebakan kesimpulan yang paling sering</a></li><li><a class="toc__link" href="#kesalahan-umum-di-excel">Kesalahan umum di Excel</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-08">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#bedanya-statistik-di-kuliah-dan-di-kantor">Bedanya statistik di kuliah dan di kantor</a></li><li><a class="toc__link" href="#statistik-deskriptif-tetap-jadi-menu-utama">Statistik deskriptif: tetap jadi menu utama</a></li><li><a class="toc__link" href="#korelasi">Korelasi</a></li><li><a class="toc__link" href="#uji-beda-dua-kelompok">Uji beda dua kelompok</a></li><li><a class="toc__link" href="#selang-kepercayaan-seberapa-pasti-angkanya">Selang kepercayaan: seberapa pasti angkanya</a></li><li><a class="toc__link" href="#dua-kategori-uji-chi-square">Dua kategori: uji chi-square</a></li><li><a class="toc__link" href="#garis-lurus-regresi-sederhana">Garis lurus: regresi sederhana</a></li><li><a class="toc__link" href="#kapan-pindah-ke-jasp">Kapan pindah ke JASP?</a></li><li><a class="toc__link" href="#survei-likert-hal-hal-yang-sering-terlewat">Survei Likert: hal-hal yang sering terlewat</a></li><li><a class="toc__link" href="#jebakan-kesimpulan-yang-paling-sering">Jebakan kesimpulan yang paling sering</a></li><li><a class="toc__link" href="#kesalahan-umum-di-excel">Kesalahan umum di Excel</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-08">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
   <div class="wb-callout__body">
     <p class="wb-callout__title">Lembar kerja Excel modul ini</p>
     <p class="wb-callout__desc">18 contoh rumus siap pakai + 13 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
   </div>
   <div class="wb-callout__actions">
     <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-08-statistik-untuk-analis.xlsx" download aria-label="Unduh lembar kerja DA-08: Statistik untuk analis (.xlsx)">Unduh .xlsx</a>
-    <a class="wb-callout__more" href="lembar-kerja.html#wb-guide-title">Cara pakai</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
 <p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (sheet Karyawan dan Survei). JASP opsional untuk latihan T.5–T.7.</p>
@@ -298,7 +298,58 @@ Cohen d:  =(B2-B3)/SQRT(((D2-1)*C2^2+(D3-1)*C3^2)/(D2+D3-2))
 <li>Selisih mentah dalam satuan aslinya: &quot;0.18 poin lebih tinggi (skala 1–5)&quot;. Ini yang paling mudah dipahami manajer.</li>
 <li>Cohen&#39;s d: d ≈ 0.2 kecil, 0.5 sedang, 0.8 besar. Sertakan untuk pembaca yang paham statistik.</li>
 </ul>
-<h2 id="kapan-pindah-ke-jasp">Kapan pindah ke JASP?<a class="heading-anchor" href="#kapan-pindah-ke-jasp" aria-label="Tautan ke bagian Kapan pindah ke JASP?">#</a></h2>
+<h2 id="selang-kepercayaan-seberapa-pasti-angkanya">Selang kepercayaan: seberapa pasti angkanya<a class="heading-anchor" href="#selang-kepercayaan-seberapa-pasti-angkanya" aria-label="Tautan ke bagian Selang kepercayaan: seberapa pasti angkanya">#</a></h2>
+<p>Rata-rata engagement Sales 3,44. Tapi itu hanya dari 28 orang. Kalau orangnya sedikit berbeda, angkanya ikut bergeser. <em>Selang kepercayaan</em> memberi rentang yang masuk akal:</p>
+<pre><code>Rata-rata   =AVERAGE(sales)                                   3,44
+Jarak       =CONFIDENCE.T(0.05, STDEV.S(sales), COUNT(sales))  0,23
+Bawah       =rata-rata - jarak                                 3,21
+Atas        =rata-rata + jarak                                 3,66</code></pre>
+<p>Ditulis: 3,44 (95% CI 3,21 sampai 3,66). Untuk seluruh 179 karyawan, jaraknya hanya 0,09, karena makin banyak orang makin pasti angkanya.</p>
+<p>Gunanya di kantor: kalau bulan depan skor Sales jadi 3,50, jangan buru-buru merayakan. Kenaikan 0,06 masih jauh di dalam jarak 0,23. Bisa jadi itu hanya goyangan biasa.</p>
+<h2 id="dua-kategori-uji-chi-square">Dua kategori: uji chi-square<a class="heading-anchor" href="#dua-kategori-uji-chi-square" aria-label="Tautan ke bagian Dua kategori: uji chi-square">#</a></h2>
+<p>Uji-t membandingkan rata-rata. Kalau yang dibandingkan berupa <strong>jumlah orang</strong>, misalnya berapa yang keluar dan berapa yang bertahan, pakai chi-square. Dari 165 karyawan di awal 2026:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Bertahan</th>
+<th style="text-align: right;">Keluar</th>
+<th style="text-align: right;">Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engagement di bawah 3,5</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>3,5 ke atas</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr>
+<td>Jumlah</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">165</td>
+</tr>
+</tbody>
+</table></div>
+<p>Excel butuh tabel kedua berisi jumlah yang <strong>diharapkan</strong> kalau tidak ada hubungan sama sekali. Untuk tiap sel: jumlah baris dikali jumlah kolom, dibagi total.</p>
+<pre><code>Diharapkan (rendah, keluar)   =D2*C$4/$D$4      = 72 x 22 / 165 = 9,6
+p-value                       =CHISQ.TEST(B2:C3, B7:C8)    0,003</code></pre>
+<p>Yang keluar dari kelompok rendah 16 orang, padahal yang diharapkan 9,6. Selisih sebesar itu jarang terjadi karena kebetulan.</p>
+<p>Tapi jangan berhenti di p-value. Yang lebih mudah dipahami: 22 persen dibanding 6 persen, atau 3,4 kali lipat.</p>
+<h2 id="garis-lurus-regresi-sederhana">Garis lurus: regresi sederhana<a class="heading-anchor" href="#garis-lurus-regresi-sederhana" aria-label="Tautan ke bagian Garis lurus: regresi sederhana">#</a></h2>
+<p>Korelasi menyebutkan seberapa rapat hubungannya. Regresi menyebutkan <strong>berapa</strong> perubahannya:</p>
+<pre><code>Kemiringan   =SLOPE(engagement, jam_pelatihan)       0,034
+Titik awal   =INTERCEPT(engagement, jam_pelatihan)   3,27
+R kuadrat    =RSQ(engagement, jam_pelatihan)         0,16</code></pre>
+<p>Dibaca: karyawan yang pelatihannya 10 jam lebih banyak, engagement-nya rata-rata 0,34 poin lebih tinggi. Jam pelatihan menjelaskan 16 persen naik turunnya engagement, sisanya dari hal lain.</p>
+<p>Dua peringatan. Garis ini hanya berlaku di rentang datamu, jadi jangan dipakai menebak engagement orang yang ikut pelatihan 200 jam. Dan sekali lagi, ini hubungan, bukan bukti bahwa pelatihan yang menaikkannya.</p><h2 id="kapan-pindah-ke-jasp">Kapan pindah ke JASP?<a class="heading-anchor" href="#kapan-pindah-ke-jasp" aria-label="Tautan ke bagian Kapan pindah ke JASP?">#</a></h2>
 <p>Excel cukup untuk deskriptif, korelasi sederhana, dan uji-t cepat. Pindah ke JASP (yang sudah kamu kenal) untuk:</p>
 <div class="table-wrap"><table>
 <thead>

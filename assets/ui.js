@@ -542,18 +542,13 @@ function initCodeCopy() {
     const head = document.createElement('div');
     head.className = 'code-block__head';
 
-    const label = document.createElement('span');
-    label.className = isFormula ? 'code-block__lang code-block__lang--formula' : 'code-block__lang';
-    const lang = /language-(\w+)/.exec(source.className)?.[1];
-    label.textContent = isFormula ? 'Rumus' : { sql: 'SQL', python: 'Python' }[lang] || 'Teks';
-
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'code-copy';
     btn.textContent = 'Salin';
     btn.setAttribute('aria-label', isFormula ? 'Salin rumus' : 'Salin kode');
 
-    head.append(label, btn);
+    head.append(btn);
     pre.parentNode.insertBefore(wrapper, pre);
     wrapper.append(head, pre);
 
