@@ -1,5 +1,5 @@
 """Diagram penjelas konsep (SVG). Dipanggil dari materi dengan {{gambar:nama}}.
-Warna ikut tema halaman lewat kelas g-* di buku.css."""
+Warna ikut tema halaman lewat kelas g-* di batu.css."""
 import html
 E = html.escape
 def T(x, y, s, c="g-t", a="start", extra=""): return f'<text class="{c}" x="{x:g}" y="{y:g}" text-anchor="{a}"{extra}>{E(str(s))}</text>'
@@ -334,6 +334,115 @@ def sql_pulau():
     for i in ada: n+=1; s+=T(i*52+23,80,n,'g-tm','middle')+T(i*52+23,102,i+1-n,'g-tb','middle')
     s+=T(630,80,'nomor urut','g-ts')+T(630,102,'bulan dikurangi nomor','g-ts')
     return bungkus(760,112,s,'Bulan berurutan dengan nomor urut di bawahnya. Selisih bulan dan nomor urut sama untuk bulan yang berurutan.','Bulan yang berurutan punya selisih yang sama (0, 1, 2). Angka selisih itu yang dipakai untuk mengelompokkan.')
+
+def kotak(x, y, w, h, judul, ket='', c='g-w1', tengah=False):
+    """Kotak berjudul. ket boleh beberapa baris, dipisah \\n."""
+    b = [k for k in ket.split('\n') if k]; tx, a = (x+w/2, 'middle') if tengah else (x+12, 'start')
+    y0 = y+h/2-len(b)*8.5+5 if tengah else y+21
+    return R(x,y,w,h,c,5)+T(tx,y0,judul,'g-tb',a)+''.join(T(tx,y0+18+i*16,k,'g-ts',a) for i,k in enumerate(b))
+
+def py_alur():
+    s=''.join(R(4+i*6,40+i*6,86,70,'g-sel2',4) for i in range(2))+R(16,52,86,70,'g-w1',4)+T(59,84,'9 CSV','g-tb','middle')+T(59,102,'satu per bulan','g-ts','middle')
+    for i,(j,k,c) in enumerate((('Baca','glob, concat','g-sel'),('Periksa','kosong, dobel','g-pil'),('Hitung','groupby','g-sel'),('Tulis','xlsxwriter','g-sel'))):
+        x=140+i*108; s+=kotak(x,56,92,62,j,k,c,True)+(P(f'M{x-14} 87H{x-3}') if i else P('M106 87H137'))
+    s+=P('M556 87H574')+R(578,46,62,82,'g-w2',4)+T(609,84,'Excel','g-tb','middle')+T(609,102,'siap kirim','g-ts','middle')
+    s+=P('M294 122V152','g-gar')+T(294,170,'ada masalah: berhenti, tulis ke catatan.log','g-ts','middle')+T(330,18,'Task Scheduler menjalankannya tiap tanggal 1','g-ts','middle')+P('M140 28H540','g-gar',False)+P('M140 28V50','g-gar')
+    return bungkus(644,180,s,'Alur laporan otomatis: sembilan CSV dibaca, diperiksa, dihitung, lalu ditulis ke Excel. Kalau ada masalah, skrip berhenti dan mencatatnya.','Satu skrip menangani semuanya. Pemeriksaan berada sebelum hitungan, supaya data yang rusak tidak pernah sampai ke laporan.')
+
+def py_latihuji():
+    s=T(0,16,'Sekali bagi','g-tb'); w=5.6
+    s+=R(0,28,70*w,34,'g-sel2')+T(35*w,50,'data latih 70%','g-t','middle')+R(70*w+3,28,30*w-3,34,'g-pil')+T(85*w,50,'data uji 30%','g-t','middle')
+    s+=T(0,96,'Cross-validation, lima lipatan','g-tb')
+    for i in range(5):
+        for k in range(5): s+=R(k*112,108+i*24,109,20,'g-pil' if k==i else 'g-sel2')
+        s+=T(574,122+i*24,f'nilai ke-{i+1}','g-ts')
+    return bungkus(640,232,s,'Data dibagi jadi bagian latih dan uji. Pada cross-validation bagian ujinya bergantian lima kali.','Bagian berwarna tidak pernah dilihat model saat belajar. Dengan lima lipatan, setiap orang dapat giliran jadi penguji tepat satu kali.')
+
+def py_matriks():
+    s=T(240,16,'Ditebak bertahan','g-ts','middle')+T(420,16,'Ditebak keluar','g-ts','middle')
+    for y,t in ((62,'Sebenarnya'),(146,'Sebenarnya')): s+=T(140,y,t,'g-ts','end')
+    s+=T(140,80,'bertahan','g-tb','end')+T(140,164,'keluar','g-tb','end')
+    for x,y,n,k,c in ((156,28,33,'benar','g-sel2'),(336,28,10,'alarm palsu','g-w1'),(156,112,2,'terlewat','g-w1'),(336,112,5,'tertangkap','g-pil')): s+=R(x,y,168,76,c,5)+f'<text x="{x+84}" y="{y+40}" text-anchor="middle" style="font-size:25px;font-weight:650">{n}</text>'+T(x+84,y+60,k,'g-ts','middle')
+    s+=P('M156 200H504','g-grs',False)+T(156,222,'recall = 5 / (5 + 2) = 71%','g-tm')+P('M516 28V188','g-grs',False)+T(528,98,'precision','g-tm')+T(528,116,'5 / (5 + 10)','g-tm')+T(528,134,'= 33%','g-tm')
+    return bungkus(640,232,s,'Tabel tebakan: 33 benar bertahan, 10 alarm palsu, 2 terlewat, 5 tertangkap.','Recall membaca baris bawah: dari yang benar-benar keluar, berapa yang tertangkap. Precision membaca kolom kanan: dari yang ditandai, berapa yang benar.')
+
+def py_git():
+    s=P('M40 60H600','g-grs',False)+P('M200 60C240 60 230 130 270 130H390C430 130 420 60 460 60','g-pan',False)
+    for x,t,k,a,kx in ((40,'awal','README','start',30),(200,'rumus','turnover + tes','end',206),(460,'gabung','git merge','start',466),(600,'rilis','git push','end',611)): s+=C(x,60,11,'g-isi')+T(x if a!='start' or x>99 else 30,38,t,'g-tb','middle' if x in(200,460) else a)+T(kx,92,k,'g-ts',a)
+    for x,t in ((290,'coba'),(370,'perbaiki')): s+=C(x,130,9,'g-pil')+T(x,158,t,'g-ts','middle')
+    s+=T(330,112,'cabang coba-model','g-ts','middle')+T(330,50,'main','g-ts','middle')
+    return bungkus(640,170,s,'Garis main berisi titik simpan. Cabang coba-model berpisah lalu digabung kembali.','Setiap titik adalah commit, keadaan yang bisa kamu datangi lagi. Percobaan dikerjakan di cabang, jadi garis utama selalu bisa dipakai.')
+
+def py_proyek():
+    s=kotak(0,58,112,62,'data/mentah','kantor.db','g-sel2')+P('M114 89H138')+kotak(142,48,132,82,'siapkan.py','periksa\nhitung','g-pil')+P('M276 89H300')+kotak(304,58,120,62,'data/bersih','tanpa nama, gaji','g-sel2')+P('M426 89H450')+kotak(454,48,96,82,'app.py','tampilkan','g-w1')+P('M552 89H574')
+    s+=T(610,84,'pembaca','g-tb','middle')+T(610,102,'di browser','g-ts','middle')+P('M208 170V134','g-gar')+kotak(128,174,160,44,'tests/','','g-w1')+T(178,195,'menjaga rumusnya','g-ts')
+    return bungkus(644,222,s,'Data mentah diproses siapkan.py jadi data bersih, lalu ditampilkan app.py. Tes menjaga rumus di siapkan.py.','Satu file untuk menghitung, satu file untuk menampilkan. Data pribadi berhenti di kotak paling kiri.')
+
+def da_gabung():
+    s=''
+    for i,(b,n) in enumerate((('2026-01',29),('2026-02',26),('2026-03',21))): s+=tabel(0,4+i*72,[92,84],[f'pelamar-{b[5:]}','sumber'],[(f'{n} baris','...')],t=24)
+    s+=T(86,226,'dan enam file lagi','g-ts','middle')+P('M190 100H246')+T(218,88,'Combine','g-ts','middle')
+    s+=tabel(262,24,[150,110,110],['Source.Name','kandidat_id','sumber'],[('pelamar-2026-01','KDT-126','Referral'),('pelamar-2026-01','KDT-137','Referral'),('pelamar-2026-02','KDT-009','LinkedIn'),('pelamar-2026-03','KDT-132','Jobstreet')],kol=(0,))+T(447,176,'240 baris','g-tb','middle')+T(447,196,'file bulan depan ikut masuk saat Refresh','g-ts','middle')
+    return bungkus(640,234,s,'Tiga dari sembilan file ditumpuk jadi satu tabel berisi 240 baris, dengan kolom Source.Name.','Kolom Source.Name mencatat asal tiap baris. Kalau ada angka yang aneh, kamu tahu file mana yang harus dibuka.')
+
+def da_bintang():
+    s=R(228,62,184,124,'g-pil',5)+T(320,84,'Penjualan','g-tb','middle')+''.join(T(244,106+i*18,t,'g-tm') for i,t in enumerate(('Tanggal','Toko_ID','Produk_ID','Jumlah, Harga')))
+    for x,y,n,k,p,a,b in ((0,8,'Kalender','tahun, bulan, Ramadan','M170 34L226 84',(178,34),(214,66)),(0,170,'Toko','cabang, kabupaten','M170 196L226 150',(178,212),(210,180)),(470,88,'Produk','kategori, harga modal','M470 114L414 122',(456,106),(424,112))): s+=R(x,y,170,52,'g-w1',5)+T(x+12,y+22,n,'g-tb')+T(x+12,y+40,k,'g-ts')+P(p)+T(*a,'1','g-tb','middle')+T(*b,'*','g-tb','middle')
+    return bungkus(640,232,s,'Tabel Penjualan di tengah terhubung ke Kalender, Toko, dan Produk.','Sisi 1 ada di tabel keterangan, sisi bintang di tabel penjualan. Memilih satu kategori di Produk otomatis menyaring penjualannya.')
+
+def da_konteks():
+    k=['Minuman','Makanan','Sembako']; s=T(0,16,'PivotTable','g-tb')+tabel(0,28,[86,66,66,66],['','2024','2025','2026'],[(k[0],'','','241,9'),(k[1],'','',''),(k[2],'','','')],pil=(0,),kol=(3,),t=30)
+    s+=P('M286 74H336')+T(311,62,'melihat','g-ts','middle')+T(352,16,'Penjualan (5.025 baris)','g-tb')
+    B=[('Kopi','2024',0),('Sirup','2026',1),('Beras','2026',0),('Teh','2026',1),('Biskuit','2025',0),('Susu','2026',1)]
+    s+=tabel(352,28,[90,70,96],['produk','tahun','nilai'],[(a,b,'dihitung' if c else '') for a,b,c in B],pil=(1,3,5),redup=(0,2,4),t=26)
+    return bungkus(640,216,s,'Sel Minuman 2026 di PivotTable hanya melihat baris penjualan minuman tahun 2026.','Rumus measure-nya sama untuk semua sel. Yang berbeda adalah baris mana yang terlihat dari sel itu.')
+
+def da_ramadan():
+    import json as J
+    d=[45.7,46.0,73.8,64.6,48.2,41.1,61.4,49.6,55.0,53.1,55.6,68.8,54.6,48.3,90.7,47.1,67.7,48.2,58.9,54.1,64.2,65.6,71.1,73.0,69.2,91.5,100.5,69.6,53.9,74.4,82.5,78.8,79.8,76.6]; r={2:20,3:9,14:30,25:10,26:19}
+    X=lambda i: 34+i*17.6; Y=lambda v: 196-v*1.62; s=''
+    for v in (0,50,100): s+=P(f'M34 {Y(v):g}H632','g-put',False)+T(28,Y(v)+4,v,'g-ts','end')
+    for i,v in enumerate(d): s+=R(X(i),Y(v),13.4,196-Y(v),'g-isi' if i in r else 'g-sel2',2)
+    for i,t in ((0,'2024'),(12,'2025'),(24,'2026')): s+=T(X(i),216,t,'g-tb')+P(f'M{X(i)-3:g} 26V200','g-put',False)
+    for i,t in ((2.5,'Mar–Apr'),(14,'Mar'),(25.5,'Feb–Mar')): s+=T(X(i)+6.7,24,t,'g-ts','middle')
+    return bungkus(640,222,s,'Penjualan 34 bulan. Puncaknya berpindah dari Maret-April 2024, Maret 2025, ke Februari-Maret 2026.','Penjualan per bulan dalam juta rupiah. Batang berwarna adalah bulan yang berisi hari Ramadan, dan letaknya maju setiap tahun.')
+
+def da_pohon():
+    s=kotak(0,92,128,54,'Penjualan','-17,5%','g-pil')
+    for y,j,k,c in ((28,'Jumlah nota','-5%','g-sel2'),(156,'Nilai per nota','-13%','g-pil')): s+=kotak(176,y,130,54,j,k,c)+P(f'M130 119C156 119 150 {y+27} 173 {y+27}')
+    for y,j,c,a in ((0,'Pelanggan baru','g-sel2',55),(56,'Seberapa sering datang','g-sel2',55),(128,'Minuman dan makanan','g-pil',183),(184,'Sembako','g-sel2',183),(240,'Harga dan diskon','g-sel2',183)): s+=R(358,y,182,40,c,5)+T(370,y+25,j,'g-t')+P(f'M308 {a}C334 {a} 328 {y+20} 355 {y+20}')
+    s+=T(552,142,'82% dari','g-ts')+T(552,158,'penurunan','g-ts')
+    return bungkus(640,284,s,'Pohon pertanyaan: penjualan dipecah jadi jumlah nota dan nilai per nota, lalu dipecah lagi.','Setiap tingkat dipecah dengan hitungan, jadi tidak ada penyebab yang terlewat. Ikuti cabang yang turunnya paling besar.')
+
+def hr_jabatan():
+    s=R(228,84,184,56,'g-pil',5)+T(320,108,'Analisis jabatan','g-tb','middle')+T(320,126,'apa pekerjaannya sebenarnya','g-ts','middle')
+    for x,y,j,k,p in ((0,8,'Rekrutmen','syarat yang memang perlu','M250 82L190 46'),(450,8,'Kinerja','KPI sesuai tugasnya','M390 82L450 46'),(0,168,'Pelatihan','yang belum dikuasai','M250 142L190 180'),(450,168,'Upah','sepadan dengan bobotnya','M390 142L450 180')): s+=kotak(x,y,190,50,j,k)+P(p)
+    return bungkus(640,224,s,'Analisis jabatan menjadi dasar rekrutmen, kinerja, pelatihan, dan upah.','Satu pekerjaan di tengah memberi bahan untuk empat pekerjaan HR lainnya. Kalau yang di tengah salah, keempatnya ikut salah.')
+
+def hr_payroll():
+    s=''
+    for i,(j,k,c) in enumerate((('Absensi','hadir, lembur','g-sel2'),('Kotor','pokok, tunjangan,\nlembur','g-w1'),('Potongan','PPh 21, BPJS','g-sel2'),('Periksa','orang lain\nyang mengecek','g-pil'),('Transfer','dan slip','g-w1'))):
+        x=i*131; s+=kotak(x,24,113,82,j,k,c,True)+(P(f'M{x-16} 65H{x-3}') if i else '')
+    s+=P('M449 110V140C449 152 440 156 430 156H200C190 156 187 150 187 142V112','g-gar')+T(318,176,'ada yang tidak cocok: kembali ke hitungan','g-ts','middle')
+    return bungkus(640,186,s,'Alur payroll: absensi, hitung kotor, potongan, periksa, transfer.','Uang baru keluar setelah diperiksa orang yang berbeda. Memperbaiki sebelum transfer butuh menit, sesudahnya butuh minggu.')
+
+def hr_aliran():
+    s=R(216,8,208,112,'g-pil',6)+T(320,60,'179 orang','g-tb','middle')+T(320,80,'1 Desember 2026','g-ts','middle')
+    s+=P('M44 38H212')+T(44,28,'+40 direkrut','g-tb')+T(44,58,'iklan, referral, kampus','g-ts')+P('M428 90H600')+T(600,80,'-24 keluar','g-tb','end')+T(600,110,'resign, kontrak habis','g-ts','end')
+    s+=T(320,152,'Akhir 2027: 179 + 40 - 24 = 195 orang','g-tb','middle')
+    return bungkus(640,162,s,'Karyawan bertambah lewat rekrutmen dan berkurang lewat yang keluar: 179 + 40 - 24 = 195.','Untuk bertambah 16 orang, perusahaan harus merekrut 40. Sisanya hanya mengganti yang pergi.')
+
+def hr_struktur():
+    def org(x,j,atas,cab,ket):
+        g=T(x+92,16,j,'g-tb','middle')+R(x+52,28,80,26,'g-pil')+T(x+92,46,atas,'g-t','middle')
+        for i,c in enumerate(cab): a=x+i*62; g+=R(a,84,59,26,'g-w1')+T(a+29.5,101,c,'g-ts','middle')+P(f'M{x+92} 54V69H{a+29.5}V84','g-put',False)
+        return g+T(x+92,140,ket[0],'g-ts','middle')+T(x+92,157,ket[1],'g-ts','middle')
+    s=org(0,'Fungsional','Direktur',('Keu','Sales','Gudang'),('menurut keahlian','satu atasan'))+org(228,'Divisional','Direktur',('Jakarta','Medan','Bali'),('menurut wilayah','satu atasan'))
+    x=456; s+=T(x+92,16,'Matriks','g-tb','middle')
+    for i in range(3): s+=T(x+66+i*46,40,('Keu','Sales','IT')[i],'g-ts','middle')+P(f'M{x+66+i*46} 46V118','g-put',False)
+    for j in range(2): s+=T(x+34,75+j*36,f'Proyek {"AB"[j]}','g-ts','end')+P(f'M{x+40} {71+j*36}H{x+182}','g-put',False)+''.join(C(x+66+i*46,71+j*36,8,'g-isi') for i in range(3))
+    s+=T(x+92,140,'keahlian dan proyek','g-ts','middle')+T(x+92,157,'dua atasan','g-ts','middle')
+    return bungkus(646,166,s,'Tiga bentuk struktur: fungsional, divisional, dan matriks.','Semakin ke kanan, semakin luwes sekaligus semakin banyak koordinasinya. Pilih yang paling sederhana yang masih sanggup menjalankan strateginya.')
 
 def semua():
     import pandas as pd, numpy as np, pathlib

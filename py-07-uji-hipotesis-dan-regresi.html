@@ -395,7 +395,7 @@ p = 0.0000016</pre></div></div>
 <span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_xlabel</span><span class="k-p">(</span><span class="k-s2">"Gaji menurut model (juta)"</span><span class="k-p">)</span>
 <span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">set_ylabel</span><span class="k-p">(</span><span class="k-s2">"Selisih dengan gaji asli"</span><span class="k-p">)</span>
 <span class="k-n">ax</span><span class="k-o">.</span><span class="k-n">spines</span><span class="k-p">[[</span><span class="k-s2">"top"</span><span class="k-p">,</span> <span class="k-s2">"right"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">set_visible</span><span class="k-p">(</span><span class="k-kc">False</span><span class="k-p">)</span>
-<span class="k-n">plt</span><span class="k-o">.</span><span class="k-n">show</span><span class="k-p">()</span></code></pre><div class="py__hasil"><img class="py__grafik" src="assets/gambar/grafik-1.png" width="700" height="360" alt="Tebakan makin meleset untuk gaji yang tinggi" loading="lazy"></div></div>
+<span class="k-n">plt</span><span class="k-o">.</span><span class="k-n">show</span><span class="k-p">()</span></code></pre><div class="py__hasil"><img class="py__grafik" src="assets/gambar/grafik-6.png" width="700" height="360" alt="Tebakan makin meleset untuk gaji yang tinggi" loading="lazy"></div></div>
 <p>Sebarannya melebar ke kanan seperti corong. Untuk gaji, itu biasa. Dua obatnya: pakai logaritma gaji sebagai <code>y</code>, atau minta statsmodels menghitung galat baku yang tahan terhadap corong dengan <code>.fit(cov_type="HC3")</code>.</p>
 <p>Empat hal lain yang perlu diperiksa:</p>
 <ul>

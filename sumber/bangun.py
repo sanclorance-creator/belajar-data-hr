@@ -1,10 +1,11 @@
 """Membangun semua halaman HTML dari folder sumber/.
 
-    pip install pandas openpyxl scipy matplotlib markdown pygments
-    python sumber/bangun.py
+    pip install pandas openpyxl xlsxwriter scipy statsmodels scikit-learn matplotlib requests markdown pygments
+    python sumber/bangun.py            # semua halaman
+    python sumber/bangun.py sq-05      # satu modul saja
 
 Yang diedit: sumber/konten/*.md|*.html (materi), sumber/kuis/*.json (soal),
-sumber/gambar.py (diagram), sumber/sampul.py (gambar modul), sumber/templat.html (kerangka).
+sumber/gambar.py (diagram), sumber/kurikulum.py (urutan dan level), sumber/templat.html (kerangka).
 Halaman *.html di akar repo adalah HASIL; jangan diedit langsung."""
 import re, json, html, hashlib, math, random, sqlite3, pathlib, sys
 import markdown
@@ -328,6 +329,7 @@ def bangun(hanya=None):
     for s,(ju,r) in JUDUL.items():
         u = (S/f'halaman/{s}.html').read_text('utf8')
         for a,b in dict(slot=slot, kotak=kotak_, empat=empat, pilih=pilih, jml_soal=str(n), jam=str(sum(m['menit'] for m in MOD)//60)).items(): u = u.replace('{{'+a+'}}', b)
+        u = re.sub(r'\{\{ukuran:([^}]+)\}\}', lambda m: (lambda b: f'{b/1024:.0f} KB' if b >= 1024 else f'{b} byte')((A/m[1]).stat().st_size), u)
         rakit(s, ju, r, '', u, skrip='<script type="module" src="assets/quiz.js"></script>' if s=='ujian' else '')
     (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
     notebook(); katalog(); sw(); print('selesai:',len(MOD)-len(kurang),'modul,',n,'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
