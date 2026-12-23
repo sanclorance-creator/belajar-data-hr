@@ -1,8 +1,17 @@
 # Belajar Data & HR
 
-Situs belajar pribadi: Excel, SQL, Python, statistik, dan HR dengan satu data fiktif, PT Kantor Maju Bersama. Isinya 27 halaman, 250 soal kuis, dan lab SQL yang berjalan di browser.
+Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul, 480 soal kuis, 16 ujian naik level, dan sekitar 82 jam belajar. Semua contoh memakai data fiktif, PT Kantor Maju Bersama.
 
 **Situs:** https://sanclorance-creator.github.io/belajar-data-hr/
+
+Setiap jalur adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tiap kali satu level lulus, sampai jadi cincin. Kalau keempatnya jadi, ada animasi penutup.
+
+| Batu | Jalur | Kekuatan |
+|---|---|---|
+| Bacan | Excel | Membuat angka berantakan jadi jawaban |
+| Spiritus | SQL | Bertanya langsung ke database |
+| Fire Opal | Python | Kerja sekali, jalan berkali-kali |
+| Raflesia | HR | Paham orang di balik datanya |
 
 ## Mengubah isi
 
@@ -10,35 +19,45 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 
 | Yang ingin diubah | File |
 |---|---|
-| Materi | `sumber/konten/*.md` (SQL, Python) dan `*.html` (Excel, HR) |
-| Soal kuis | `sumber/kuis/*.json` |
+| Urutan modul, level, nama, kemampuan | `sumber/kurikulum.py` |
+| Materi | `sumber/konten/*.md`, dan `*.html` untuk modul lama Excel dan HR |
+| Tambahan untuk modul berformat HTML | `sumber/tambahan/<kode>.md` |
+| Soal kuis | bagian `===KUIS===` di akhir file `.md`, atau `sumber/kuis/*.json` untuk modul HTML |
 | Diagram | `sumber/gambar.py` |
-| Gambar tiap modul | `sumber/sampul.py` |
-| Beranda, ujian, progres, lembar kerja | `sumber/halaman/*.html` |
-| Warna, huruf, tata letak | `assets/buku.css`, dijelaskan di `DESIGN.md` |
-| Gradasi, sudut, bayangan, transisi | `assets/halus.css` |
+| Beranda, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
+| Warna, huruf, tata letak | `assets/batu.css`, dijelaskan di `DESIGN.md` |
+| Animasi penutup | `assets/tamat.js` |
 
 Setelah mengubah, bangun ulang:
 
 ```bash
-pip install pandas openpyxl scipy matplotlib markdown pygments
+pip install pandas openpyxl xlsxwriter scipy statsmodels scikit-learn matplotlib requests markdown pygments
 python sumber/bangun.py
 python -m http.server 8000   # lalu buka http://localhost:8000
 ```
 
-`bangun.py` menjalankan setiap query dan kode Python di materi, jadi hasil yang tampil di halaman selalu berasal dari data. Kalau ada kode yang salah, proses berhenti dan menunjukkan letaknya.
+`bangun.py` menjalankan setiap query dan kode Python di materi, jadi hasil yang tampil di halaman selalu berasal dari data. Kalau ada kode yang salah, proses berhenti dan menunjukkan letaknya. `python sumber/bangun.py sq-05` hanya membangun satu modul untuk melihat hasilnya cepat. Jalankan yang lengkap sebelum menyimpan ke GitHub.
 
 ## Format khusus di file .md
 
 - ` ```sql run ` menjalankan query dan menampilkan kotak yang bisa diubah pembaca. ` ```sql ` hanya menampilkan.
 - ` ```python run ` menjalankan kode dan menampilkan hasilnya. Tambahkan `galat` kalau kodenya memang sengaja error.
-- `:::soal S1.1 sql` ... `---` ... `:::` membuat soal. Bagian setelah `---` adalah jawabannya, dan otomatis masuk ke Kunci jawaban.
+- `:::soal S1.1 sql` ... `---` ... `:::` membuat soal. Bagian setelah `---` adalah jawabannya, dan otomatis masuk ke Kunci jawaban. Jenisnya `sql`, `python`, atau `teks`.
 - `{{gambar:nama}}` memasukkan diagram dari `gambar.py`.
+- Di `sumber/tambahan/`, `@@ sesudah: Judul`, `@@ sebelum: Judul`, dan `@@ ganti: Judul` menentukan letak potongannya.
+
+## Data latihan
+
+`bangun.py` membuat `kantor.db`, file JSON, dan file bulanan. Dua file Excel lanjutan dibuat terpisah karena butuh LibreOffice untuk menghitung rumusnya: `sumber/buat_penjualan.py` dan `sumber/buat_hr_lanjutan.py`.
 
 ## Menambah modul
 
-Tambahkan barisnya di **akhir** daftar `HALAMAN` di `bangun.py`. Urutan lama tidak boleh berubah karena Kunci Progres menyimpan progres berdasarkan posisi. Setelah itu, buat versi format kode baru di `assets/progress-core.js`.
+Kode progres menyimpan progres berdasarkan posisi. Jadi modul baru harus ditambahkan di **akhir** `URUTAN_KODE` di `kurikulum.py`, dan urutan lamanya tidak boleh berubah. Setelah itu buat versi tata letak baru di `assets/progress-core.js`.
+
+## Gambar batu
+
+Batunya dirender sendiri dengan Blender. Skripnya ada di `sumber/batu/`: `batu.py` merender, `olah.py` mengubah hasilnya jadi WebP.
 
 ## Lisensi pihak ketiga
 
-[sql.js](https://github.com/sql-js/sql.js) (MIT). Huruf Besley, Atkinson Hyperlegible Next, dan Atkinson Hyperlegible Mono (SIL Open Font License).
+[sql.js](https://github.com/sql-js/sql.js) (MIT). Huruf Gantari, Hanken Grotesk, dan Atkinson Hyperlegible Mono (SIL Open Font License).

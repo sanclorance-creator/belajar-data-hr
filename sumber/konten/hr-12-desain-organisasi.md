@@ -79,18 +79,21 @@ Jadi penolakan adalah informasi. Orang yang paling keras menolak sering kali pal
 Contoh: Marketing dirampingkan dari 13 atasan jadi 5, dan delapan lainnya pindah ke jalur keahlian dengan gaji tetap.
 
 **Sebelum diumumkan**
+
 1. Tulis alasannya dalam dua kalimat yang dimengerti orang luar.
 2. Daftar siapa yang terdampak, dan apa yang **hilang** dari masing-masing, bukan hanya apa yang didapat.
 3. Bicara dengan delapan orang itu satu per satu, sebelum yang lain tahu. Tidak ada yang lebih merusak daripada mendengar nasib sendiri dari grup WhatsApp.
 4. Siapkan jawaban untuk sepuluh pertanyaan tersulit, termasuk "apakah akan ada PHK?".
 
 **Saat berjalan**
+
 1. Umumkan satu kali, dengan tanggal mulai dan tanggal evaluasi.
 2. Mulai dari satu tim yang mau, selama enam minggu.
 3. Beri kemenangan yang cepat terlihat, misalnya persetujuan konten yang tadinya lima hari jadi dua hari.
 4. Dengarkan yang mengeluh, dan ubah rencananya kalau mereka benar.
 
 **Setelahnya**
+
 1. Hapus cara lamanya. Kalau dua sistem hidup bersamaan, orang kembali ke yang lama.
 2. Evaluasi di tanggal yang dijanjikan, lalu sampaikan hasilnya, termasuk yang tidak berhasil.
 

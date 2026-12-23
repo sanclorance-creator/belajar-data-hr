@@ -1,14 +1,14 @@
 <!--
 judul: Kunci Jawaban
-ringkas: Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psikologi.
+ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 -->
 <h1>Kunci Jawaban</h1>
 <blockquote>
-<p>Halaman ini dibuat otomatis dari data latihan. Urutannya: Excel, statistik, dan HR dulu, lalu SQL dan Python di bagian bawah. Kalau jawabanmu beda, cek dulu: (1) filternya sudah benar? (2) ada sel kosong atau teks yang ikut terhitung? (3) tanggal acuannya 1 Des 2026?</p>
+<p>Coba kerjakan dulu, baru buka jawabannya. Di atas ada soal-soal yang dikerjakan di file Excel latihan. Di bawahnya soal dari modul Excel, SQL, Python, dan HR lainnya. Kalau jawabanmu beda, cek dulu: (1) filternya sudah benar? (2) ada sel kosong atau teks yang ikut terhitung? (3) tanggal acuannya 1 Des 2026?</p>
 <p>Angka ditulis seperti tampilan Excel di laptopmu (setting en-US): koma = pemisah ribuan, titik = desimal. Rp 8,123,456 = delapan juta seratus dua puluh tiga ribu.</p>
 <p>Rumus di sini bisa diketik di sheet baru (misalnya sheet &quot;Jawaban&quot;). Satu soal sering bisa dijawab dengan lebih dari satu cara; yang penting angkanya sama.</p>
 </blockquote>
-<h2 id="da-03-rumus-inti-sheet-karyawan">DA-03 · Rumus inti (sheet Karyawan)</h2>
+<h2 id="da-03-rumus-inti-sheet-karyawan">Rumus inti, sheet Karyawan</h2>
 <p><strong>3.1</strong> Ada berapa baris data karyawan?</p>
 <ul>
 <li>Jawaban: <strong>300</strong></li>
@@ -65,7 +65,7 @@ ringkas: Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psiko
 <li>Jawaban: <strong>3.74</strong></li>
 <li>Contoh rumus: <code>=AVERAGEIFS(Karyawan!O:O,Karyawan!F:F,&quot;IT&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
 </ul>
-<h2 id="da-04-lookup-tanggal-teks">DA-04 · Lookup, tanggal, teks</h2>
+<h2 id="da-04-lookup-tanggal-teks">Lookup, tanggal, teks</h2>
 <p><strong>4.1</strong> Berapa gaji pokok KRY-0150?</p>
 <ul>
 <li>Jawaban: <strong>Rp 8,400,000</strong></li>
@@ -118,7 +118,7 @@ ringkas: Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psiko
 <li>Jawaban: <strong>Andi</strong></li>
 <li>Contoh rumus: <code>=LEFT(XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B),FIND(&quot; &quot;,XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B))-1)</code></li>
 </ul>
-<h2 id="da-05-data-cleaning-sheet-data-kotor">DA-05 · Data cleaning (sheet Data_Kotor)</h2>
+<h2 id="da-05-data-cleaning-sheet-data-kotor">Data cleaning, sheet Data_Kotor</h2>
 <p><strong>5.1</strong> Ada berapa baris di Data_Kotor (tanpa header)?</p>
 <ul>
 <li>Jawaban: <strong>45</strong></li>
@@ -149,7 +149,7 @@ ringkas: Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psiko
 <li>Tanggal teks: ada 3 format (2025-02-21, 27/06/2025, 17 Mei 2023). Ingat Excel-mu en-US, jadi teks hari/bulan/tahun seperti 05/03/2021 akan dibaca <strong>3 Mei</strong>, bukan 5 Maret, dan 27/06/2025 malah gagal. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
 <li>Gaji teks: <code>=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;))</code>. Gaji yang sudah berupa angka tinggal dipakai langsung (cek dengan <code>ISNUMBER</code>).</li>
 </ul>
-<h2 id="da-06-pivottable-sheet-karyawan">DA-06 · PivotTable (sheet Karyawan)</h2>
+<h2 id="da-06-pivottable-sheet-karyawan">PivotTable, sheet Karyawan</h2>
 <p><strong>6.A</strong> Karyawan aktif per departemen (Rows: Departemen; Values: Count of ID, Average of Skor_Engagement, Average of Gaji_Pokok; Filter: Status = Aktif)</p>
 <div class="table-wrap"><table>
 <thead>
@@ -326,7 +326,7 @@ ringkas: Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psiko
 <td class="num">15.4%</td>
 </tr>
 </tbody></table></div>
-<h2 id="hr-02-hr-07-rekrutmen-sheet-rekrutmen">HR-02 &amp; HR-07 · Rekrutmen (sheet Rekrutmen)</h2>
+<h2 id="hr-02-hr-07-rekrutmen-sheet-rekrutmen">Rekrutmen, sheet Rekrutmen</h2>
 <p><strong>R.1</strong> Ada berapa pelamar di 2026?</p>
 <ul>
 <li>Jawaban: <strong>240</strong></li>
@@ -434,7 +434,7 @@ ringkas: Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psiko
 <td class="num">22.9</td>
 </tr>
 </tbody></table></div>
-<h2 id="hr-06-hr-07-survei-engagement-sheet-survei">HR-06 &amp; HR-07 · Survei engagement (sheet Survei)</h2>
+<h2 id="hr-06-hr-07-survei-engagement-sheet-survei">Survei engagement, sheet Survei</h2>
 <p><strong>S.1</strong> Ada berapa responden?</p>
 <ul>
 <li>Jawaban: <strong>250</strong></li>
@@ -523,7 +523,7 @@ ringkas: Kunci jawaban. Materi belajar data analyst dan HR untuk mahasiswa psiko
 <td class="num">-2.6</td>
 </tr>
 </tbody></table></div>
-<h2 id="da-08-statistik">DA-08 · Statistik</h2>
+<h2 id="da-08-statistik">Statistik untuk analis</h2>
 <p><strong>T.1</strong> Korelasi (Pearson r) Skor_Engagement dengan Rating_Kinerja, semua 300 baris?</p>
 <ul>
 <li>Jawaban: <strong>0.412</strong></li>

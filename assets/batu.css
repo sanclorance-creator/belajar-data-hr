@@ -342,7 +342,7 @@ code { font-family: var(--font-mono); font-size: 0.93em; }
 .py__grafik { display: block; height: auto; border-radius: 6px; background: #fff; }
 .soal { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.35rem 1rem; padding: 1.4rem 0; border-top: 1px solid var(--line); } .prose .soal + .soal { margin-top: 0; }
 .soal__no { font: 450 1.12rem/1.5 var(--font-judul); color: var(--aksen); } .soal__isi > * + * { margin-top: 0.6rem; } .soal .lab { grid-column: 1 / -1; margin-top: 0.6rem; }
-.jwb { padding: 1.25rem 0; border-top: 1px solid var(--line); } .jwb > * + * { margin-top: 0.6rem; }
+.jwb { padding: 1.25rem 0; border-top: 1px solid var(--line); } .prose .jwb details { border-bottom: 0; } .jwb + h2, .jwb + .jwb { margin-top: 0; } .prose .jwb + h2 { margin-top: 3.4rem; } .jwb > * + * { margin-top: 0.6rem; }
 .diagram { background: var(--surface); border: 0; } .diagram figcaption, .gambar figcaption { border: 0; padding: 0; margin-top: 0.8rem; font-size: 0.98rem; line-height: 1.55; color: var(--muted); }
 .gambar, .diagram { margin-inline: 0; } .gambar__gulir { overflow-x: auto; padding: 1.35rem; border-radius: 12px; background: var(--surface); }
 .gambar svg { display: block; width: 100%; min-width: 580px; height: auto; overflow: visible; } .gambar svg rect { rx: 4px; }
@@ -392,6 +392,7 @@ code { font-family: var(--font-mono); font-size: 0.93em; }
 .wb-card__module { color: var(--muted); font-size: 0.97rem; } .alat__aksi a:not(.btn) { color: var(--aksen); }
 .prose :not(pre) > code, .quiz :not(pre) > code { white-space: pre-wrap; }
 .dg-node--accent > b, .dg-node--accent > span { color: var(--bg); }
+.ninebox__cell[data-tone="4"] > b, .ninebox__cell[data-tone="4"] > span { color: var(--bg); }
 .un-sub { margin-top: 1.9rem; font-size: 1.25rem; font-weight: 600; } .un-sub + p { margin-top: 0.3rem; } .un-catat { margin-top: 1rem; max-width: 46rem; } .un-ref { margin-top: 0.8rem; padding-left: 1.2rem; } .un-ref li + li { margin-top: 0.35rem; }
 .foto { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .wb-steps { padding-left: 1.3rem; } .wb-steps li + li { margin-top: 0.35rem; }

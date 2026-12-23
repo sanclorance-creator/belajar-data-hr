@@ -126,6 +126,7 @@ Satu pertanyaan cukup: **apakah orang tanpa syarat ini pasti gagal?** Kalau jawa
 > **Tujuan jabatan:** memastikan keputusan tentang karyawan dibuat dengan angka yang benar.
 >
 > **Tugas inti**
+>
 > 1. Menyusun laporan turnover, headcount, dan absensi setiap bulan untuk rapat direksi.
 > 2. Memeriksa kewajaran data payroll sebelum dibayar.
 > 3. Menjawab permintaan data dari manajer dalam dua hari kerja.

@@ -104,7 +104,7 @@ def dari_md(teks, h, G):
     out = re.sub(r'<table>.*?</table>', lambda m: m[0] if False else f'<div class="table-wrap">{m[0]}</div>', out, flags=re.S) if '<table>' in out else out
     # tabel di dalam lab sudah punya pembungkus sendiri
     out = re.sub(r'<div class="lab__tabel"><div class="table-wrap">(.*?</table>)</div>', r'<div class="lab__tabel">\1', out, flags=re.S)
-    if soalnya and h['jalur'] in ('sq','py'): KUNCI.setdefault(h['jalur'],[]).append((h['kode'],h['judul'],soalnya))
+    if soalnya and h['jalur']: KUNCI.setdefault(h['jalur'],[]).append((h['kode'],h['judul'],soalnya))
     return out
 
 def idkan(t):
@@ -116,7 +116,7 @@ def tautkan(isi, h):
     """'DA-08' di dalam teks -> tautan bernama 'Statistik untuk analis'. 'bagian 4' -> tautan ke bagian itu."""
     nomor = {}
     for m in re.finditer(r'<h2([^>]*)>\s*(\d+)\.\s+(.*?)</h2>', isi, re.S):
-        i = re.search(r'id="([^"]+)"', m[1]); nomor[m[2]] = (i[1] if i else idkan(m[3]), re.sub('<[^>]+>', '', m[3]))
+        i = re.search(r'id="([^"]+)"', m[1]); nomor[m[2]] = (i[1] if i else idkan(m[3]), re.sub(r'\s*(?:DA|HR|SQL|PY)-\d\d$', '', re.sub('<[^>]+>', '', m[3])))
     isi = re.sub(r'(<h[23][^>]*>\s*(?:\d+\.\s+)?Latihan) (?:DA|HR|SQL|PY)-\d\d', r'\1', isi)
     out, tumpuk = [], []
     for bag in re.split(r'(<[^>]+>)', isi):
@@ -306,7 +306,7 @@ def halaman_materi(h, G):
 
 def kunci_baru():
     s=''
-    for k in ('sq','py'):
+    for k in ('da','sq','py','hr'):
         for kode,judul,L in sorted(KUNCI.get(k,[]), key=lambda x: x[0]):
             s += f'<h2>{kode} {E(judul)}</h2>' + ''.join(f'<div class="jwb"><p><strong>{no}</strong></p>{q}<details><summary>Lihat jawaban</summary>{a}</details></div>' for no,q,a in L)
     return s

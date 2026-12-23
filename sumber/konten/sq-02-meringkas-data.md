@@ -4,7 +4,7 @@ ringkas: COUNT, AVG, GROUP BY, HAVING, dan CASE WHEN: PivotTable versi SQL.
 -->
 # Meringkas data dengan GROUP BY
 
-**Tujuan modul:** mengubah ratusan baris jadi tabel ringkasan, menyaring hasil ringkasan, dan membuat kategori sendiri. Setelah ini kamu bisa mengerjakan hampir semua yang dilakukan PivotTable di DA-06.
+**Tujuan modul:** mengubah ratusan baris jadi tabel ringkasan, menyaring hasil ringkasan, dan membuat kategori sendiri. Setelah ini kamu bisa mengerjakan hampir semua yang dilakukan PivotTable di Excel.
 
 ## 1. Fungsi agregat
 

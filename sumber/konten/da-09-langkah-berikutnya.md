@@ -139,6 +139,7 @@ Pengambil keputusan membaca paragraf pertama, melihat tabel, lalu mungkin membac
 > Penjualan Januari sampai Oktober turun Rp19,1 juta (17,5 persen). Pelanggannya masih datang: jumlah nota hanya turun 5 persen. Yang berkurang isi belanjanya, dan 82 persen penurunannya ada di minuman dan makanan. Kepala cabang membenarkan bahwa minimarket baru di seberang menjual keduanya lebih murah.
 >
 > **Usulan**
+>
 > 1. Samakan harga sepuluh minuman terlaris selama November dan Desember. Biaya: Rp2,1 juta.
 > 2. Pastikan sepuluh barang itu tidak pernah kosong. Biaya: tidak ada.
 >
