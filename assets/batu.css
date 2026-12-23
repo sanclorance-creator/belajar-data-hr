@@ -162,7 +162,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .kotak__judul h2 { font-size: clamp(3rem, 6vw, 5.75rem); font-weight: 320; line-height: 0.95; letter-spacing: -0.045em; }
 .kotak__judul p { margin-top: 0.85rem; font-size: 1.2rem; line-height: 1.45; color: #dfe5e2; max-width: 25rem; }
 .kotak__judul .batu { width: min(100%, 23rem); margin: 0.6rem auto 0; }
-.kotak__asal { margin-top: 0.2rem; text-align: center; color: var(--kabut); font-size: 0.97rem; }
+.kotak__judul .kotak__asal { margin-top: 0.4rem; max-width: none; text-align: center; color: var(--kabut); font-size: 1.05rem; }
 .kotak__asal b { font-weight: 500; color: var(--c-terang); }
 
 .kurva { position: relative; align-self: end; margin-top: 0.5rem; }
@@ -423,7 +423,7 @@ dialog { border: 0; padding: 0; color: var(--putih); } dialog::backdrop { backgr
   .toc-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 2.75rem; border: 0; background: none; font: 450 1.05rem/1 var(--font-judul); cursor: pointer; } .toc-toggle[aria-expanded="true"] svg { rotate: 180deg; } .toc__title { display: none; } .toc.is-collapsible:not(.is-open) { display: none; } .toc { padding: 0.4rem 0 0.8rem; }
 }
 @media (max-width: 860px) {
-  .sambut, .bab__isi, .kotak__atas, .tamat-ajak__isi, .sinkron, .naik__isi, .rapor__batu, .rapor__kolom { grid-template-columns: minmax(0, 1fr); }
+  .sambut, .bab__isi, .kotak__atas, .tamat-ajak__isi, .sinkron, .naik__isi, .rapor__batu, .rapor__kolom { grid-template-columns: minmax(0, 1fr); } .kurva { margin-top: 5.5rem; }
   .sambut { padding-top: 2rem; } .nampan { grid-template-columns: repeat(2, 1fr); } .slot { padding-bottom: 1.3rem; } .slot:nth-child(odd) { border-left: 0; } .slot:nth-child(even) { border-right: 0; } .slot:nth-child(n + 3) { border-top: 1px solid var(--garis); }
   .kotak__judul .batu { width: 15rem; } .posisi { grid-template-columns: 1fr; } .posisi > div, .posisi > div:first-child { padding-inline: 1.25rem; } .posisi > div + div { border-left: 0; border-top: 1px solid var(--garis); }
   .bab__batu { display: none; } .bekal, .angka, .pilih-ujian { grid-template-columns: 1fr 1fr; } .bekal a:nth-child(3), .angka div:nth-child(3), .pilih-ujian > div:nth-child(3) { border-left: 0; } .bekal a:nth-child(n + 3) { border-top: 1px solid var(--garis); } .angka div:nth-child(n + 3), .pilih-ujian > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
@@ -433,7 +433,7 @@ dialog { border: 0; padding: 0; color: var(--putih); } dialog::backdrop { backgr
   body { font-size: 1.03rem; } .topbar__isi { gap: 0.75rem; } .tombol-laci span { display: none; } .tombol-laci { padding: 0; width: 2.6rem; }
   .slot__nama { display: block; } .slot__nama small { display: block; margin-top: 0.2rem; } .slot__kuat { font-size: 0.95rem; }
   .tab { grid-template-columns: repeat(4, 1fr); } .tab button { flex-direction: column; gap: 0.2rem; font-size: 0.93rem; padding: 0.5rem 0.1rem; } .isi-level { grid-template-columns: 1fr; } .modul + .modul { border-left: 0; border-top: 1px solid var(--line); } .modul--ujian { border-radius: 0 0 12px 12px; }
-  .posisi ul, .rapor .bisa { columns: 1; } .kurva__batu { width: 17%; font-size: 0; } .kurva__sumbu span { font-size: 0.82rem; padding-inline: 0; } .kurva__sumbu small { display: none; } .kurva__sumbu { margin: 0; }
+  .posisi ul, .rapor .bisa { columns: 1; } .kurva { margin-top: 3.25rem; } .kurva__batu { width: 17%; font-size: 0; } .kurva__sumbu span { font-size: 0.82rem; padding-inline: 0; } .kurva__sumbu small { display: none; } .kurva__sumbu { margin: 0; }
   .bekal, .pilih-ujian { grid-template-columns: 1fr; } .bekal a + a, .pilih-ujian > div + div { border-left: 0; border-top: 1px solid var(--garis); } .pilih-ujian > div + div { border-color: var(--line); } .angka dd { font-size: 1.8rem; }
   .wb-callout { grid-template-columns: 1fr; } .soal { grid-template-columns: 1fr; } .pager { grid-template-columns: 1fr; } .pager__link--next { grid-column: 1; } .pager__link + .pager__link { border-left: 0; border-top: 1px solid var(--line); } .prose { font-size: 1.07rem; } .prose h2 { margin-top: 2.6rem; } .prose pre, .lab__kode pre, .lab__ketik { font-size: 0.92rem; padding-inline: 0.95rem; } .selesai { padding: 1.35rem 1.25rem; } .naik__isi { padding: 1.35rem; } .naik__batu { width: 13rem; margin-inline: auto; } .empat { grid-template-columns: repeat(4, 1fr); } .empat li { font-size: 0.88rem; }
 }
