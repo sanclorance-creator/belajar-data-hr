@@ -106,6 +106,7 @@ function initDrawer() {
     toggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('is-drawer-open');
     setOutsideInert(true);
+    drawer.querySelector('.side-nav__link.is-current')?.scrollIntoView({ block: 'center', behavior: 'instant' });
 
     const target =
       closeBtn ||
@@ -251,26 +252,11 @@ function initModuleFilter() {
     if (target instanceof Element && target.closest('input, textarea, select, [contenteditable]')) {
       return;
     }
-    if (!mqDesktop.matches && !document.body.classList.contains('is-drawer-open')) {
-      return;
-    }
-    if (input.offsetParent === null) return;
-
     event.preventDefault();
+    if (!document.body.classList.contains('is-drawer-open')) document.getElementById('nav-toggle')?.click();
     input.focus();
     input.select();
   });
-
-  // Pastikan tautan modul aktif terlihat di dalam area scroll sidebar
-  const scrollBox = document.querySelector('.sidebar__scroll');
-  const currentLink = sideNav.querySelector('.side-nav__link.is-current');
-  if (scrollBox && currentLink && mqDesktop.matches) {
-    const boxRect = scrollBox.getBoundingClientRect();
-    const linkRect = currentLink.getBoundingClientRect();
-    if (linkRect.top < boxRect.top || linkRect.bottom > boxRect.bottom) {
-      currentLink.scrollIntoView({ block: 'center', behavior: 'auto' });
-    }
-  }
 }
 
 /**

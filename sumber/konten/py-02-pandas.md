@@ -203,7 +203,7 @@ print(len(sales), round(sales["Skor_Engagement"].mean(), 2))
 :::
 
 :::soal P2.2 python
-Tampilkan `Nama`, `Kota`, dan `Rating_Kinerja` karyawan aktif Marketing di Jakarta dengan rating minimal 4, urut dari rating tertinggi. Ini soal S1.4 versi pandas.
+Tampilkan `Nama`, `Kota`, dan `Rating_Kinerja` karyawan aktif Marketing di Jakarta dengan rating minimal 4, urut dari rating tertinggi. Ini versi pandas dari soal 4 di SQL-01.
 ---
 hasil = aktif[(aktif["Departemen"] == "Marketing")
               & (aktif["Kota"] == "Jakarta")

@@ -98,7 +98,7 @@ GROUP BY kategori
 ORDER BY jumlah DESC;
 ```
 
-Syarat dibaca dari atas, dan yang pertama cocok langsung dipakai. Jadi urutkan dari yang paling ketat. "Menengah" berisi 88 orang, sama dengan jawaban soal 3.9.
+Syarat dibaca dari atas, dan yang pertama cocok langsung dipakai. Jadi urutkan dari yang paling ketat. "Menengah" berisi 88 orang, sama dengan soal 3.9 di DA-03.
 
 ### Menghitung persentase dengan CASE
 

@@ -81,10 +81,10 @@ def dari_md(teks, h, G):
         isi = MD(badan)
         if bhs=='sql':
             soalnya.append((no, isi, f'{blok(jwb,"sql")}<div class="lab__hasil lab__hasil--diam">{tabel_hasil(*jalankan_sql(jwb))}</div>'))
-            return taruh(f'<div class="soal" id="soal-{no}"><p class="soal__no">{no}</p><div class="soal__isi">{isi}</div>{lab(jwb,no)}</div>')
+            return taruh(f'<div class="soal" id="soal-{no}"><p class="soal__no">Soal {no.split(".")[-1]}</p><div class="soal__isi">{isi}</div>{lab(jwb,no)}</div>')
         jawab = f'{blok(jwb,"python")}{py.html(jwb)}' if bhs=='python' else MD(jwb)
         soalnya.append((no, isi, jawab))
-        return taruh(f'<div class="soal" id="soal-{no}"><p class="soal__no">{no}</p><div class="soal__isi">{isi}<details><summary>Lihat jawaban</summary>{jawab}</details></div></div>')
+        return taruh(f'<div class="soal" id="soal-{no}"><p class="soal__no">Soal {no.split(".")[-1]}</p><div class="soal__isi">{isi}<details><summary>Lihat jawaban</summary>{jawab}</details></div></div>')
     def fkode(m):
         info, kode = m[1].split(), m[2].rstrip('\n')
         if not info: return taruh(f'<pre><code>{E(kode)}</code></pre>')
@@ -104,7 +104,7 @@ def dari_md(teks, h, G):
     out = re.sub(r'<table>.*?</table>', lambda m: m[0] if False else f'<div class="table-wrap">{m[0]}</div>', out, flags=re.S) if '<table>' in out else out
     # tabel di dalam lab sudah punya pembungkus sendiri
     out = re.sub(r'<div class="lab__tabel"><div class="table-wrap">(.*?</table>)</div>', r'<div class="lab__tabel">\1', out, flags=re.S)
-    if soalnya and h['jalur']: KUNCI.setdefault(h['jalur'],[]).append((h['kode'],h['judul'],soalnya))
+    if soalnya and h['jalur']: KUNCI.setdefault(h['jalur'],[]).append((h['kode'],h['judul'],soalnya,h['slug'][:5]))
     return out
 
 def idkan(t):
@@ -307,8 +307,8 @@ def halaman_materi(h, G):
 def kunci_baru():
     s=''
     for k in ('da','sq','py','hr'):
-        for kode,judul,L in sorted(KUNCI.get(k,[]), key=lambda x: x[0]):
-            s += f'<h2>{kode} {E(judul)}</h2>' + ''.join(f'<div class="jwb"><p><strong>{no}</strong></p>{q}<details><summary>Lihat jawaban</summary>{a}</details></div>' for no,q,a in L)
+        for kode,judul,L,m in sorted(KUNCI.get(k,[]), key=lambda x: x[0]):
+            s += f'<h2>{kode} {E(judul)}</h2>' + ''.join(f'<div class="jwb" data-soal="{m} {no}"><p><strong>Soal {no.split(".")[-1]}</strong></p>{q}<details><summary>Lihat jawaban</summary>{a}</details></div>' for no,q,a in L)
     return s
 
 JUDUL = {'index':('Belajar Data &amp; HR: empat batu, empat kekuatan','Belajar Excel, SQL, Python, dan HR dari Beginner sampai Senior. Tiap modul mengasah batunya, dari bongkahan sampai jadi cincin.'),
@@ -332,7 +332,7 @@ def bangun(hanya=None):
         u = re.sub(r'\{\{ukuran:([^}]+)\}\}', lambda m: (lambda b: f'{b/1024:.0f} KB' if b >= 1024 else f'{b} byte')((A/m[1]).stat().st_size), u)
         rakit(s, ju, r, '', u, skrip='<script type="module" src="assets/quiz.js"></script>' if s=='ujian' else '')
     (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
-    notebook(); katalog(); sw(); print('selesai:',len(MOD)-len(kurang),'modul,',n,'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
+    notebook(); katalog(); versi(); sw(); print('selesai:',len(MOD)-len(kurang),'modul,',n,'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
 
 NB = ['latihan/python-1-beginner.ipynb','latihan/python-2-junior.ipynb','latihan/python-3-intermediate.ipynb','latihan/python-4-senior.ipynb']
 def notebook():
@@ -359,6 +359,7 @@ def notebook():
         nb={'cells':sel,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'}},'nbformat':4,'nbformat_minor':5}
         (A/NB[lv]).write_text(json.dumps(nb,ensure_ascii=False,indent=1),'utf8')
 
+DATA_BERCAP = ('assets/bank.json','latihan/kantor.db')
 def katalog():
     J=lambda x: json.dumps(x, ensure_ascii=False)
     p=',\n'.join('  '+J({'slug':h['slug'],'jalur':h['jalur'],'level':h['level'],'nomor':h['nomor'],'code':h['kode'],'title':h['judul'],'minutes':h['menit'],'bisa':h['bisa']}) for h in H)
@@ -371,6 +372,7 @@ export const UJIAN = {J([f'{j}-l{i}' for j in K.JALUR for i in range(1,5)])};
 // Jumlah halaman dan kuis pada Kunci Progres versi lama, supaya kodenya tetap terbaca.
 export const V1 = {J(K.V1)};
 export const V2 = {J(K.V2)};
+export const BERKAS = {J({f: cap(f) for f in DATA_BERCAP})};
 export const LEVEL = {J(K.LEVEL)};
 export const TAHAP = {J([list(t) for t in K.TAHAP])};
 export const JALUR = {json.dumps({j:{k:v[k] for k in ('nama','batu','nama_batu','asal','kekuatan','posisi')} for j,v in K.JALUR.items()}, ensure_ascii=False, indent=1)};
@@ -380,12 +382,21 @@ export const EXAM_QUESTION_COUNT = 30;
 export const STORAGE_KEY = 'bdh:progress:v1';
 """,'utf8')
 
+def cap(f): return f'{f}?v={hashlib.sha256((A/f).read_bytes()).hexdigest()[:8]}'
+BERCAP = re.compile(r'assets/(?:[\w-]+\.(?:css|js|svg)|(?:gambar|foto)/[\w-]+\.\w+)')
+def versi():
+    """Tiap CSS, JS, dan gambar materi diberi cap isi (?v=...). Pembaca lama yang masih memegang simpanan offline tidak pernah mendapat halaman baru dengan skrip lama."""
+    peta = json.dumps({'imports': {f'./assets/{x.name}': './'+cap(f'assets/{x.name}') for x in sorted((A/'assets').glob('*.js'))}}, separators=(',',':'))
+    for f in A.glob('*.html'):
+        t = f.read_text('utf8'); t = re.sub(r'(src|href)="('+BERCAP.pattern+')"', lambda m: f'{m[1]}="{cap(m[2])}"', t)
+        f.write_text(t.replace('</title>', f'</title>\n  <script type="importmap">{peta}</script>', 1), 'utf8')
+
 def sw():
     f=sorted(str(x.relative_to(A)) for g in ('*.html','assets/**/*','latihan/*') for x in A.glob(g) if x.is_file() and not x.name.endswith('.txt') and 'putar-' not in x.name)
     logika=re.sub(r"const nameCache = '.*?'",'',(A/'sw.js').read_text(encoding='utf-8'),count=1).encode()
     x=hashlib.sha256(b''.join((A/i).read_bytes() for i in f)+logika).hexdigest()[:10]
     t=(A/'sw.js').read_text('utf8')
-    t=re.sub(r"const nameCache = '.*?'",f"const nameCache = 'bdh-{x}'",t,count=1); t=re.sub(r'const paths = \[.*?\]\n','const paths = '+json.dumps(['./']+f,separators=(',',':'))+'\n',t,count=1,flags=re.S)
+    t=re.sub(r"const nameCache = '.*?'",f"const nameCache = 'bdh-{x}'",t,count=1); t=re.sub(r'const paths = \[.*?\]\n','const paths = '+json.dumps(['./']+[cap(i) if BERCAP.fullmatch(i) or i in DATA_BERCAP else i for i in f],separators=(',',':'))+'\n',t,count=1,flags=re.S)
     (A/'sw.js').write_text(t,'utf8')
 
 if __name__=='__main__': bangun(set(sys.argv[1:]) or None)

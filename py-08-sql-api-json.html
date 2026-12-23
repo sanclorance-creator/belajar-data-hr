@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SQL, API, dan JSON | Python</title>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=90605056","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
   <meta name="description" content="Mengambil data langsung dari database dan dari internet, lalu meratakannya jadi tabel.">
   <meta name="theme-color" content="#070808">
   <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/diagrams.css">
-  <link rel="stylesheet" href="assets/batu.css">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
+  <link rel="stylesheet" href="assets/batu.css?v=baa48756">
+  <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="py-08-sql-api-json" data-jalur="py" data-minutes="85">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
@@ -447,7 +448,7 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-8.1"><p class="soal__no">8.1</p><div class="soal__isi"><p>Tulis fungsi <code>karyawan_di(kota)</code> yang mengembalikan DataFrame berisi <code>nama</code> dan <code>departemen</code> karyawan aktif di kota itu, diambil dari <code>kantor.db</code> dengan cara yang aman. Coba untuk Medan, lalu cetak jumlahnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">karyawan_di</span><span class="k-p">(</span><span class="k-n">kota</span><span class="k-p">):</span>
+<div class="soal" id="soal-8.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tulis fungsi <code>karyawan_di(kota)</code> yang mengembalikan DataFrame berisi <code>nama</code> dan <code>departemen</code> karyawan aktif di kota itu, diambil dari <code>kantor.db</code> dengan cara yang aman. Coba untuk Medan, lalu cetak jumlahnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">karyawan_di</span><span class="k-p">(</span><span class="k-n">kota</span><span class="k-p">):</span>
     <span class="k-k">return</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_sql</span><span class="k-p">(</span><span class="k-s2">"SELECT nama, departemen FROM karyawan WHERE status = 'Aktif' AND kota = ? ORDER BY nama"</span><span class="k-p">,</span>
                        <span class="k-n">con</span><span class="k-p">,</span> <span class="k-n">params</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-n">kota</span><span class="k-p">])</span>
 
@@ -479,11 +480,11 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
     </tr>
   </tbody>
 </table></div></div></details></div></div>
-<div class="soal" id="soal-8.2"><p class="soal__no">8.2</p><div class="soal__isi"><p>Dari <code>orang</code> yang diambil lewat API, hitung jumlah karyawan per departemen, lalu cocokkan dengan hasil SQL di awal modul. Cetak <code>True</code> kalau semuanya sama.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">dari_api</span> <span class="k-o">=</span> <span class="k-n">orang</span><span class="k-p">[</span><span class="k-s2">"departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span>
+<div class="soal" id="soal-8.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Dari <code>orang</code> yang diambil lewat API, hitung jumlah karyawan per departemen, lalu cocokkan dengan hasil SQL di awal modul. Cetak <code>True</code> kalau semuanya sama.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">dari_api</span> <span class="k-o">=</span> <span class="k-n">orang</span><span class="k-p">[</span><span class="k-s2">"departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span>
 <span class="k-n">dari_sql</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_sql</span><span class="k-p">(</span><span class="k-s2">"SELECT departemen, COUNT(*) AS n FROM karyawan WHERE status = 'Aktif' GROUP BY departemen ORDER BY departemen"</span><span class="k-p">,</span>
                        <span class="k-n">con</span><span class="k-p">,</span> <span class="k-n">index_col</span><span class="k-o">=</span><span class="k-s2">"departemen"</span><span class="k-p">)[</span><span class="k-s2">"n"</span><span class="k-p">]</span>
 <span class="k-nb">print</span><span class="k-p">((</span><span class="k-n">dari_api</span> <span class="k-o">==</span> <span class="k-n">dari_sql</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">all</span><span class="k-p">())</span></code></pre><div class="py__hasil"><pre class="py__teks">True</pre></div></details></div></div>
-<div class="soal" id="soal-8.3"><p class="soal__no">8.3</p><div class="soal__isi"><p>Dari <code>pelamar</code>, buat tabel berisi <code>id</code>, departemen, skor psikotes, skor wawancara, dan status offer (<code>belum ada</code> kalau kosong). Berapa rata-rata skor wawancara mereka yang diterima?</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">skor</span> <span class="k-o">=</span> <span class="k-n">tes</span><span class="k-o">.</span><span class="k-n">pivot</span><span class="k-p">(</span><span class="k-n">index</span><span class="k-o">=</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-n">columns</span><span class="k-o">=</span><span class="k-s2">"jenis"</span><span class="k-p">,</span> <span class="k-n">values</span><span class="k-o">=</span><span class="k-s2">"skor"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">reset_index</span><span class="k-p">()</span>
+<div class="soal" id="soal-8.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Dari <code>pelamar</code>, buat tabel berisi <code>id</code>, departemen, skor psikotes, skor wawancara, dan status offer (<code>belum ada</code> kalau kosong). Berapa rata-rata skor wawancara mereka yang diterima?</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">skor</span> <span class="k-o">=</span> <span class="k-n">tes</span><span class="k-o">.</span><span class="k-n">pivot</span><span class="k-p">(</span><span class="k-n">index</span><span class="k-o">=</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-n">columns</span><span class="k-o">=</span><span class="k-s2">"jenis"</span><span class="k-p">,</span> <span class="k-n">values</span><span class="k-o">=</span><span class="k-s2">"skor"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">reset_index</span><span class="k-p">()</span>
 <span class="k-n">info</span> <span class="k-o">=</span> <span class="k-n">rata</span><span class="k-p">[[</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-s2">"posisi.departemen"</span><span class="k-p">,</span> <span class="k-s2">"offer.status"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">rename</span><span class="k-p">(</span>
     <span class="k-n">columns</span><span class="k-o">=</span><span class="k-p">{</span><span class="k-s2">"posisi.departemen"</span><span class="k-p">:</span> <span class="k-s2">"departemen"</span><span class="k-p">,</span> <span class="k-s2">"offer.status"</span><span class="k-p">:</span> <span class="k-s2">"offer"</span><span class="k-p">})</span>
 <span class="k-n">lengkap</span> <span class="k-o">=</span> <span class="k-n">info</span><span class="k-o">.</span><span class="k-n">merge</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">,</span> <span class="k-n">on</span><span class="k-o">=</span><span class="k-s2">"id"</span><span class="k-p">)</span>
@@ -497,8 +498,8 @@ belum ada          4  2.92</pre></div></details></div></div></article><section c
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js"></script>
-  <script type="module" src="assets/page.js"></script>
-  <script type="module" src="assets/quiz.js"></script>
+  <script type="module" src="assets/ui.js?v=50e8be30"></script>
+  <script type="module" src="assets/page.js?v=4356482f"></script>
+  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
 </body>
 </html>

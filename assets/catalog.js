@@ -106,6 +106,7 @@ export const UJIAN = ["da-l1", "da-l2", "da-l3", "da-l4", "sq-l1", "sq-l2", "sq-
 // Jumlah halaman dan kuis pada Kunci Progres versi lama, supaya kodenya tetap terbaca.
 export const V1 = {"pages": 19, "quizzes": 17};
 export const V2 = {"pages": 27, "quizzes": 25};
+export const BERKAS = {"assets/bank.json": "assets/bank.json?v=d2b71216", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62"};
 export const LEVEL = ["Beginner", "Junior", "Intermediate", "Senior"];
 export const TAHAP = [["Bongkahan", "Masih berkulit. Warnanya baru mengintip."], ["Dipotong", "Kulitnya mulai lepas, warnanya mulai kelihatan."], ["Dibentuk", "Sudah melengkung, tinggal menghaluskan."], ["Digosok", "Cahaya sudah tembus. Hampir jadi."], ["Jadi cincin", "Dipoles, diikat perak, siap dipakai."]];
 export const JALUR = {

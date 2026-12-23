@@ -23,9 +23,9 @@ Dalam model, tiap tabel tetap di tempatnya dan dihubungkan dengan garis. Bentukn
 1. Klik di dalam tabel `Penjualan`, lalu **Power Pivot > Add to Data Model**. Ulangi untuk `Produk`, `Toko`, dan `Kalender`.
 2. Di jendela Power Pivot, pilih **Home > Diagram View**.
 3. Tarik garis dari kolom di tabel fakta ke pasangannya:
-   - `Penjualan[Produk_ID]` ke `Produk[Produk_ID]`
-   - `Penjualan[Toko_ID]` ke `Toko[Toko_ID]`
-   - `Penjualan[Tanggal]` ke `Kalender[Tanggal]`
+    - `Penjualan[Produk_ID]` ke `Produk[Produk_ID]`
+    - `Penjualan[Toko_ID]` ke `Toko[Toko_ID]`
+    - `Penjualan[Tanggal]` ke `Kalender[Tanggal]`
 4. Pilih tabel Kalender, lalu **Design > Mark as Date Table**, pilih kolom Tanggal.
 
 Setiap garis punya sisi **1** dan sisi **\***. Sisi 1 ada di tabel keterangan, karena satu produk hanya muncul sekali di sana. Kalau Power Pivot menolak membuat garisnya, kemungkinan ada kunci yang kembar di tabel keterangan.

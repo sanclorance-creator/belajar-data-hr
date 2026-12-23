@@ -74,9 +74,9 @@ Aktifkan dulu: **File > Options > Add-ins > Excel Add-ins > Go**, centang Solver
 1. Set Objective: `H7` (total laba), pilih **Max**.
 2. By Changing Variable Cells: `G2:G6`.
 3. Tambahkan batasan:
-   - `G2:G6 >= E2:E6` dan `G2:G6 <= F2:F6`
-   - `G2:G6` pilih **int** (bilangan bulat)
-   - `I7 <= I8` (modal) dan `J7 <= J8` (volume)
+    - `G2:G6 >= E2:E6` dan `G2:G6 <= F2:F6`
+    - `G2:G6` pilih **int** (bilangan bulat)
+    - `I7 <= I8` (modal) dan `J7 <= J8` (volume)
 4. Solving Method: **Simplex LP**.
 5. Klik Options, isi **Integer Optimality** dengan `0`. Bawaannya 1 persen, artinya Solver boleh berhenti sebelum ketemu yang terbaik.
 6. Solve.

@@ -1,5 +1,5 @@
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS } from './catalog.js'
 import { prepareQuestion, sampleExam, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
 function node(tag, cls, text = '') {
@@ -38,7 +38,7 @@ function reveal(section, el) {
 
 // Bank soal ujian dimuat terpisah supaya halamannya ringan.
 let bankSoal
-const muatBank = () => bankSoal ??= fetch('assets/bank.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
+const muatBank = () => bankSoal ??= fetch(BERKAS['assets/bank.json']).then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
 
 let active
 function init(section) {

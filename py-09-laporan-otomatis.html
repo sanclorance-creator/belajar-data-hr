@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laporan yang jalan sendiri | Python</title>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=90605056","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
   <meta name="description" content="Mengolah satu folder berisi banyak file, membuat Excel berformat dari Python, dan menjadwalkannya di Windows.">
   <meta name="theme-color" content="#070808">
   <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/diagrams.css">
-  <link rel="stylesheet" href="assets/batu.css">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
+  <link rel="stylesheet" href="assets/batu.css?v=baa48756">
+  <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="py-09-laporan-otomatis" data-jalur="py" data-minutes="90">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
@@ -247,7 +248,7 @@
 
 <span class="k-n">tulis_excel</span><span class="k-p">(</span><span class="k-s2">"laporan-rekrutmen.xlsx"</span><span class="k-p">,</span> <span class="k-n">per_bulan</span><span class="k-p">,</span> <span class="k-n">per_sumber</span><span class="k-p">,</span> <span class="k-n">semua</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"laporan-rekrutmen.xlsx"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">stat</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">st_size</span> <span class="k-o">//</span> <span class="k-mi">1024</span><span class="k-p">,</span> <span class="k-s2">"KB"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">19 KB</pre></div></div>
-<p><img alt="Hasil laporan Excel: dua tabel ringkasan di atas dan grafik batang pelamar per bulan di bawahnya" class="foto" height="820" loading="lazy" src="assets/foto/laporan-excel.webp" width="1096" /></p>
+<p><img alt="Hasil laporan Excel: dua tabel ringkasan di atas dan grafik batang pelamar per bulan di bawahnya" class="foto" height="820" loading="lazy" src="assets/foto/laporan-excel.webp?v=fe89bc19" width="1096" /></p>
 <p>Kodenya panjang karena mengatur tampilan memang banyak detailnya. Untungnya cukup ditulis sekali. Tiga pilihan yang paling terasa manfaatnya: <code>freeze_panes</code> supaya judul kolom tetap terlihat, <code>autofilter</code> supaya penerima bisa menyaring sendiri, dan format persen supaya tidak ada yang membaca 0,2758.</p>
 <h2 id="dari-notebook-ke-skrip">Dari notebook ke skrip<a class="heading-anchor" href="#dari-notebook-ke-skrip" aria-label="Tautan ke bagian Dari notebook ke skrip">#</a></h2>
 <p>Notebook cocok untuk mencoba-coba. Untuk dijadwalkan, pindahkan ke file <code>.py</code> yang punya pintu masuk jelas:</p>
@@ -359,7 +360,7 @@ py laporan.py data\pelamar --keluar hasil</code></pre>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-9.1"><p class="soal__no">9.1</p><div class="soal__isi"><p>Tambahkan pemeriksaan "file terbaru sudah lebih dari 45 hari" ke dalam sebuah fungsi <code>segar(berkas, hari_ini)</code>. Bulannya diambil dari nama file. Uji dengan tanggal 1 Oktober dan 1 Desember 2026.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-n">hari_ini</span><span class="k-p">):</span>
+<div class="soal" id="soal-9.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tambahkan pemeriksaan "file terbaru sudah lebih dari 45 hari" ke dalam sebuah fungsi <code>segar(berkas, hari_ini)</code>. Bulannya diambil dari nama file. Uji dengan tanggal 1 Oktober dan 1 Desember 2026.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-n">hari_ini</span><span class="k-p">):</span>
     <span class="k-n">bulan</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-nb">max</span><span class="k-p">(</span><span class="k-n">f</span><span class="k-o">.</span><span class="k-n">stem</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">7</span><span class="k-p">:]</span> <span class="k-k">for</span> <span class="k-n">f</span> <span class="k-ow">in</span> <span class="k-n">berkas</span><span class="k-p">)</span> <span class="k-o">+</span> <span class="k-s2">"-01"</span><span class="k-p">)</span>
     <span class="k-n">akhir</span> <span class="k-o">=</span> <span class="k-n">bulan</span> <span class="k-o">+</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">offsets</span><span class="k-o">.</span><span class="k-n">MonthEnd</span><span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">)</span>
     <span class="k-n">umur</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">hari_ini</span><span class="k-p">)</span> <span class="k-o">-</span> <span class="k-n">akhir</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">days</span>
@@ -368,7 +369,7 @@ py laporan.py data\pelamar --keluar hasil</code></pre>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-s2">"2026-10-01"</span><span class="k-p">))</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-s2">"2026-12-01"</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">(True, 1)
 (False, 62)</pre></div></details></div></div>
-<div class="soal" id="soal-9.2"><p class="soal__no">9.2</p><div class="soal__isi"><p>Buat satu file Excel dengan satu sheet untuk tiap departemen, berisi pelamar departemen itu. Cetak nama sheet dan jumlah barisnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">with</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">ExcelWriter</span><span class="k-p">(</span><span class="k-s2">"per-departemen.xlsx"</span><span class="k-p">,</span> <span class="k-n">engine</span><span class="k-o">=</span><span class="k-s2">"xlsxwriter"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">w</span><span class="k-p">:</span>
+<div class="soal" id="soal-9.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Buat satu file Excel dengan satu sheet untuk tiap departemen, berisi pelamar departemen itu. Cetak nama sheet dan jumlah barisnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">with</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">ExcelWriter</span><span class="k-p">(</span><span class="k-s2">"per-departemen.xlsx"</span><span class="k-p">,</span> <span class="k-n">engine</span><span class="k-o">=</span><span class="k-s2">"xlsxwriter"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">w</span><span class="k-p">:</span>
     <span class="k-k">for</span> <span class="k-n">dep</span><span class="k-p">,</span> <span class="k-n">bagian_dep</span> <span class="k-ow">in</span> <span class="k-n">semua</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"departemen"</span><span class="k-p">):</span>
         <span class="k-n">bagian_dep</span><span class="k-o">.</span><span class="k-n">to_excel</span><span class="k-p">(</span><span class="k-n">w</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-n">dep</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
         <span class="k-n">w</span><span class="k-o">.</span><span class="k-n">sheets</span><span class="k-p">[</span><span class="k-n">dep</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">autofit</span><span class="k-p">()</span>
@@ -378,7 +379,7 @@ Keuangan 17
 Marketing 43
 Operasional 61
 Sales 72</pre></div></details></div></div>
-<div class="soal" id="soal-9.3"><p class="soal__no">9.3</p><div class="soal__isi"><p>Manajer hanya mau dua kalimat di badan email. Tulis fungsi <code>kalimat(per_bulan)</code> yang membandingkan bulan terakhir dengan bulan sebelumnya, lalu cetak hasilnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kalimat</span><span class="k-p">(</span><span class="k-n">t</span><span class="k-p">):</span>
+<div class="soal" id="soal-9.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Manajer hanya mau dua kalimat di badan email. Tulis fungsi <code>kalimat(per_bulan)</code> yang membandingkan bulan terakhir dengan bulan sebelumnya, lalu cetak hasilnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kalimat</span><span class="k-p">(</span><span class="k-n">t</span><span class="k-p">):</span>
     <span class="k-n">lalu</span><span class="k-p">,</span> <span class="k-n">kini</span> <span class="k-o">=</span> <span class="k-n">t</span><span class="k-o">.</span><span class="k-n">iloc</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">2</span><span class="k-p">],</span> <span class="k-n">t</span><span class="k-o">.</span><span class="k-n">iloc</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">1</span><span class="k-p">]</span>
     <span class="k-n">beda</span> <span class="k-o">=</span> <span class="k-n">kini</span><span class="k-p">[</span><span class="k-s2">"pelamar"</span><span class="k-p">]</span> <span class="k-o">-</span> <span class="k-n">lalu</span><span class="k-p">[</span><span class="k-s2">"pelamar"</span><span class="k-p">]</span>
     <span class="k-n">arah</span> <span class="k-o">=</span> <span class="k-s2">"naik"</span> <span class="k-k">if</span> <span class="k-n">beda</span> <span class="k-o">&gt;</span> <span class="k-mi">0</span> <span class="k-k">else</span> <span class="k-s2">"turun"</span> <span class="k-k">if</span> <span class="k-n">beda</span> <span class="k-o">&lt;</span> <span class="k-mi">0</span> <span class="k-k">else</span> <span class="k-s2">"tetap"</span>
@@ -390,8 +391,8 @@ Sales 72</pre></div></details></div></div>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js"></script>
-  <script type="module" src="assets/page.js"></script>
-  <script type="module" src="assets/quiz.js"></script>
+  <script type="module" src="assets/ui.js?v=50e8be30"></script>
+  <script type="module" src="assets/page.js?v=4356482f"></script>
+  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
 </body>
 </html>

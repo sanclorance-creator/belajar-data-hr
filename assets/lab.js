@@ -1,5 +1,7 @@
 // Lab SQL: menjalankan query di browser dengan sql.js (SQLite versi WebAssembly) memakai latihan/kantor.db.
 // Mesin baru diunduh saat tombol Jalankan pertama kali ditekan. Data asli tidak pernah berubah: tiap query memakai salinan baru.
+import { BERKAS } from './catalog.js'
+
 const MAKS = 50
 let mesin
 function siapkan() {
@@ -13,7 +15,7 @@ function siapkan() {
     })
     const [SQL, data] = await Promise.all([
       window.initSqlJs({ locateFile: f => 'assets/sql/' + f }),
-      fetch('latihan/kantor.db').then(r => {
+      fetch(BERKAS['latihan/kantor.db']).then(r => {
         if (!r.ok) throw new Error('File kantor.db gagal dimuat. Cek koneksi, lalu coba lagi.')
         return r.arrayBuffer()
       })

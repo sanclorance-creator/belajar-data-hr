@@ -224,7 +224,7 @@ Di pekerjaan nyata kamu jarang punya kunci seperti ini. Gantinya: bandingkan jum
 ## 4. Latihan PY-03
 
 :::soal P3.1 python
-Buat ringkasan per `Kota` untuk karyawan aktif: jumlah orang dan rata-rata engagement, urut dari yang terbanyak. Cocokkan dengan soal S2.2.
+Buat ringkasan per `Kota` untuk karyawan aktif: jumlah orang dan rata-rata engagement, urut dari yang terbanyak. Cocokkan dengan soal 2 di SQL-02.
 ---
 (aktif.groupby("Kota")
       .agg(jumlah=("ID", "count"), engagement=("Skor_Engagement", "mean"))
