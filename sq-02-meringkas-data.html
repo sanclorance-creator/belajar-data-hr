@@ -4,18 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meringkas data | SQL</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=6df6baad","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=ccb7f4d0","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=ccc9a9ef","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=677d0789","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=bcab4a87","./assets/page.js":"./assets/page.js?v=a85503b8","./assets/pindah.js":"./assets/pindah.js?v=8cc7f70f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=01e198c7","./assets/tamat.js":"./assets/tamat.js?v=59caa299","./assets/ui.js":"./assets/ui.js?v=7caf0b72"}}</script>
   <meta name="description" content="COUNT, AVG, GROUP BY, HAVING, dan CASE WHEN: PivotTable versi SQL.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');if(sessionStorage.getItem('bdh:masuk'))document.documentElement.classList.add('pernah');sessionStorage.setItem('bdh:masuk','1')}catch(e){}document.documentElement.classList.add('siap')</script>
+  <meta name="color-scheme" content="dark">
+  <script>try{if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');if(sessionStorage.getItem('bdh:masuk'))document.documentElement.classList.add('pernah');sessionStorage.setItem('bdh:masuk','1')}catch(e){}</script>
+  <script src="assets/pindah.js?v=8cc7f70f"></script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=38238dfa">
+  <link rel="stylesheet" href="assets/batu.css?v=463eb08d">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
+  <link rel="modulepreload" href="assets/progress-core.js?v=7dcfa794"><link rel="modulepreload" href="assets/store.js?v=01e198c7"><link rel="modulepreload" href="assets/catalog.js?v=864d31b7"><link rel="modulepreload" href="assets/level.js?v=98373746"><link rel="modulepreload" href="assets/batu.js?v=677d0789">
+  <script type="module" src="assets/ui.js?v=7caf0b72" blocking="render"></script>
+  <script type="module" src="assets/page.js?v=a85503b8" blocking="render"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e" blocking="render"></script><script type="module" src="assets/lab.js?v=3983a579"></script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="sq-02-meringkas-data" data-jalur="sq" data-minutes="75">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
-  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <div class="drawer-backdrop" id="nav-backdrop"></div>
   <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
     <div class="sidebar__head">
       <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
@@ -34,14 +41,13 @@
         <div class="topbar__kanan">
           <span class="topbar__reading" id="reading-time" hidden></span>
           <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
-          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
         </div>
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
     <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
-<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="sql.html">SQL</a><span>Beginner</span><span>Modul 2 dari 3</span></nav><h1>Meringkas data</h1><p class="bab__lead">Mengubah ratusan baris jadi tabel ringkasan, menyaring hasil ringkasan, dan membuat kategori sendiri. Setelah ini kamu bisa mengerjakan hampir semua yang dilakukan PivotTable di Excel.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Meringkas per kelompok dengan GROUP BY</li><li>Menyaring ringkasan dengan HAVING</li><li>Membuat kategori dengan CASE WHEN</li></ul></div><p class="bab__info">Sekitar 1 jam 15 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="sq"><img class="batu__siang" src="assets/batu/spiritus-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/spiritus-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="sq">Bongkahan</b><br><span data-langkah-untuk="sq">0 dari 28 langkah SQL</span></p></div></div></header>
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="sql.html">SQL</a><span>Beginner</span><span>Modul 2 dari 3</span></nav><h1>Meringkas data</h1><p class="bab__lead">Mengubah ratusan baris jadi tabel ringkasan, menyaring hasil ringkasan, dan membuat kategori sendiri. Setelah ini kamu bisa mengerjakan hampir semua yang dilakukan PivotTable di Excel.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Meringkas per kelompok dengan GROUP BY</li><li>Menyaring ringkasan dengan HAVING</li><li>Membuat kategori dengan CASE WHEN</li></ul></div><p class="bab__info">Sekitar 1 jam 15 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="sq"><img class="batu__siang" src="assets/batu/spiritus-0.webp" width="720" height="720" alt="" decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/spiritus-0-senter.webp" width="720" height="720" alt="" decoding="async"></span></span><p><b data-tahap-untuk="sq">Bongkahan</b><br><span data-langkah-untuk="sq">0 dari 28 langkah SQL</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#fungsi-agregat">Fungsi agregat</a></li><li><a class="toc__link" href="#group-by-satu-baris-per-kelompok">GROUP BY: satu baris per kelompok</a></li><li><a class="toc__link" href="#having-menyaring-hasil-ringkasan">HAVING: menyaring hasil ringkasan</a></li><li><a class="toc__link" href="#case-when-if-versi-sql">CASE WHEN: IF versi SQL</a></li><li><a class="toc__link" href="#null-di-dalam-rata-rata">NULL di dalam rata-rata</a></li><li><a class="toc__link" href="#mengelompokkan-menurut-hasil-hitungan">Mengelompokkan menurut hasil hitungan</a></li><li><a class="toc__link" href="#rata-rata-dari-rata-rata">Rata-rata dari rata-rata</a></li><li><a class="toc__link" href="#membaca-hasil-ringkasan">Membaca hasil ringkasan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><h2 id="fungsi-agregat">Fungsi agregat<a class="heading-anchor" href="#fungsi-agregat" aria-label="Tautan ke bagian Fungsi agregat">#</a></h2>
 <p>Fungsi agregat menerima banyak baris dan mengembalikan satu angka.</p>
 <div class="table-wrap tumpuk"><table>
@@ -220,8 +226,5 @@
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
-  <script type="module" src="assets/page.js?v=ccb7f4d0" blocking="render"></script>
-  <script type="module" src="assets/quiz.js?v=85e1131e"></script><script type="module" src="assets/lab.js?v=3983a579"></script>
 </body>
 </html>

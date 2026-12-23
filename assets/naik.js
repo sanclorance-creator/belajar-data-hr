@@ -40,7 +40,13 @@ export function naikLevel(j, setelah) {
   }
   const tutup = el('button', 'btn btn--ghost', setelah ? 'Lihat keempat cincinmu' : 'Tutup')
   tutup.type = 'button'
-  tutup.onclick = () => d.close()
+  const pamit = () => {
+    if (tenang || d.classList.contains('is-tutup')) return d.close()
+    d.classList.add('is-tutup')
+    setTimeout(() => d.close(), 170)
+  }
+  tutup.onclick = pamit
+  d.addEventListener('cancel', e => { e.preventDefault(); pamit() })
   aksi.append(tutup)
   kanan.append(aksi)
   isi.append(bingkai, kanan)

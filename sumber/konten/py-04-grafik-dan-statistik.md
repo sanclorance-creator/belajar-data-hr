@@ -46,6 +46,8 @@ ax.set_xticks([])
 plt.show()
 ```
 
+Di halaman ini semua grafik digelapkan supaya nyaman di mata. Di Colab latarnya putih, karena itu bawaannya. Kalau mau sama-sama gelap, jalankan `plt.style.use("dark_background")` sekali sebelum grafik pertama.
+
 Bagian-bagiannya:
 
 - `plt.subplots()` menyiapkan kertas (`fig`) dan bidang gambar (`ax`). Hampir semua perintah berikutnya ditujukan ke `ax`.

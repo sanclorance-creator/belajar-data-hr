@@ -102,7 +102,6 @@ function initDrawer() {
     if (isOpen || mq.matches) return;
     isOpen = true;
     drawer.classList.add('is-open');
-    if (backdrop) backdrop.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('is-drawer-open');
     setOutsideInert(true);
@@ -113,18 +112,17 @@ function initDrawer() {
       drawer.querySelector('.side-nav__link.is-current') ||
       drawer.querySelector('.app-nav__link.is-active') ||
       getFocusable(drawer)[0];
-    if (target) target.focus();
+    if (target) target.focus({ preventScroll: true });
   };
 
   const close = ({ restoreFocus = false } = {}) => {
     if (!isOpen) return;
     isOpen = false;
     drawer.classList.remove('is-open');
-    if (backdrop) backdrop.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('is-drawer-open');
     setOutsideInert(false);
-    if (restoreFocus && !mq.matches) toggle.focus();
+    if (restoreFocus && !mq.matches) toggle.focus({ preventScroll: true }); // tanpa ini halaman tergulir sendiri
   };
 
   toggle.addEventListener('click', () => {
@@ -566,21 +564,6 @@ function initCodeCopy() {
   });
 }
 
-/** Tombol mode gelap/terang. Pilihan disimpan di perangkat. */
-function initTema() {
-  const btn = document.getElementById('tema');
-  if (!btn) return;
-  const root = document.documentElement;
-  const sync = () => btn.setAttribute('aria-pressed', String(root.dataset.tema === 'gelap'));
-  btn.addEventListener('click', () => {
-    if (root.dataset.tema === 'gelap') delete root.dataset.tema;
-    else root.dataset.tema = 'gelap';
-    try { localStorage.setItem('bdh:tema', root.dataset.tema || 'terang'); } catch { /* mode privat */ }
-    sync();
-  });
-  sync();
-}
-
 /** Info "paling nyaman di laptop" di layar kecil. Sekali ditutup, tidak muncul lagi di perangkat itu. */
 function initInfoHp() {
   document.querySelector('#info-hp button')?.addEventListener('click', () => {
@@ -636,7 +619,6 @@ function initGeser() {
   document.querySelectorAll('.lab__hasil').forEach((e) => pantau.observe(e, { childList: true, subtree: true }));
 }
 
-initTema();
 initGeser();
 initInfoHp();
 initPembesar();

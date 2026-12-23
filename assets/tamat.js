@@ -54,7 +54,7 @@ export async function tamat(h) {
   const c = kanvas.getContext('2d')
   let L, T, r
   function ukur() {
-    r = Math.min(devicePixelRatio || 1, 2)
+    r = Math.min(devicePixelRatio || 1, 1.5)
     L = d.clientWidth; T = d.clientHeight
     kanvas.width = L * r; kanvas.height = T * r
   }
@@ -136,7 +136,7 @@ export async function tamat(h) {
     debu(t)
     if (t < LEDAK) {
       const rapat = mulus(jepit((t - 2.6) / (PUTAR - 2.6)))
-      cahaya(L / 2, T * 0.44, Math.min(L, T) * (0.15 + 0.75 * rapat), [255, 246, 228], 0.95 * rapat ** 2)
+      cahaya(L / 2, T * 0.44, Math.min(L, T) * (0.15 + 0.75 * rapat), [255, 224, 180], 0.72 * rapat ** 2)
       URUT.forEach((j, i) => {
         const p = posisi(i, t)
         const J = jejak[j]
@@ -180,7 +180,8 @@ export async function tamat(h) {
       }
       gambarJajar(t)
       const kilat = 1 - jepit(u / 0.55)
-      if (kilat > 0) { c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(255,252,244,' + kilat ** 1.5 + ')'; c.fillRect(0, 0, L, T) }
+      // Ledakannya hangat dan hanya di tengah. Tidak ada kilatan putih satu layar.
+      if (kilat > 0) { c.globalCompositeOperation = 'lighter'; cahaya(L / 2, T * 0.44, Math.hypot(L, T) * (0.62 - 0.2 * kilat), [255, 214, 158], 0.62 * kilat ** 1.4) }
     }
     if (t > JAJAR) d.classList.add('is-selesai')
   }

@@ -1,87 +1,121 @@
 // Senter: arahkan kursor (atau jari) ke batu, cahayanya tembus dari belakang. Seperti orang memeriksa batu akik.
+// Yang bergerak hanya posisi dan keterangan lapisan yang sudah jadi (transform dan opacity), jadi halaman tidak dilukis ulang.
 const tenang = matchMedia('(prefers-reduced-motion: reduce)')
-const tunggu = ms => new Promise(r => setTimeout(r, ms))
-
-function sorot(batu, x, y, kuat) {
-  const k = batu.getBoundingClientRect()
-  if (!k.width) return
-  batu.style.setProperty('--sx', ((x - k.left) / k.width * 100).toFixed(1) + '%')
-  batu.style.setProperty('--sy', ((y - k.top) / k.height * 100).toFixed(1) + '%')
-  batu.style.setProperty('--nyala', kuat.toFixed(3))
-}
+const batas = (n, a, b) => Math.min(b, Math.max(a, n))
 
 export function pasangSenter() {
-  const batu = [...document.querySelectorAll('.batu')].filter(b => b.querySelector('.batu__senter'))
-  if (!batu.length) return
   const panggung = document.querySelector('[data-panggung]')
-  let bingkai = 0
+  const cahaya = panggung?.querySelector('.panggung__cahaya')
+  // x, y = pusat cahaya dihitung dari tengah batu, dalam satuan lebar batu. n = terangnya, 0 sampai 1.
+  const batu = [...document.querySelectorAll('.batu')].filter(b => b.querySelector('.batu__jendela'))
+    .map(el => ({ el, jendela: el.querySelector('.batu__jendela'), gambar: el.querySelector('.batu__senter'), kini: { x: 0, y: 0, n: 0 }, tuju: { x: 0, y: 0, n: 0 } }))
+  if (!batu.length) return
+  const lampu = { kini: { x: 0, y: 0, n: 0 }, tuju: { x: 0, y: 0, n: 0 } }
   let titik = null
-  let disentuh = false
-  function gambar() {
-    bingkai = 0
+  let bingkai = 0
+  let lalu = 0
+
+  // Kejar tujuannya sedikit demi sedikit. Hasilnya sama di layar 60 Hz maupun 144 Hz.
+  function kejar(s, dt, laju) {
+    const p = 1 - Math.exp(-dt * laju)
+    let sisa = 0
+    if (s.kini.n < 0.02 && s.tuju.n > 0) { s.kini.x = s.tuju.x; s.kini.y = s.tuju.y }
+    for (const k of ['x', 'y', 'n']) {
+      const beda = s.tuju[k] - s.kini[k]
+      s.kini[k] += beda * p
+      sisa = Math.max(sisa, Math.abs(beda))
+    }
+    return sisa
+  }
+  function bidik(b, k, x, y, n) {
+    b.tuju.x = batas((x - k.left) / k.width - 0.5, -1.2, 1.2)
+    b.tuju.y = batas((y - k.top) / k.height - 0.5, -1.2, 1.2)
+    b.tuju.n = n
+  }
+  function arahkan() {
     if (!titik) return
     const [x, y] = titik
     for (const b of batu) {
-      const k = b.getBoundingClientRect()
-      if (k.bottom < -200 || k.top > innerHeight + 200) continue
-      const dx = Math.max(k.left - x, 0, x - k.right)
-      const dy = Math.max(k.top - y, 0, y - k.bottom)
-      const jarak = Math.hypot(dx, dy) / k.width
-      sorot(b, x, y, Math.max(0, 1 - jarak * 1.6))
+      const k = b.el.getBoundingClientRect()
+      if (!k.width || k.bottom < -200 || k.top > innerHeight + 200) { b.tuju.n = 0; continue }
+      const jarak = Math.hypot(Math.max(k.left - x, 0, x - k.right), Math.max(k.top - y, 0, y - k.bottom)) / k.width
+      const n = Math.max(0, 1 - jarak * 1.6)
+      if (n) bidik(b, k, x, y, n)
+      else b.tuju.n = 0
     }
-    if (panggung) {
+    if (cahaya) {
       const k = panggung.getBoundingClientRect()
-      const ada = y < k.bottom
-      panggung.style.setProperty('--px', x - k.left + 'px')
-      panggung.style.setProperty('--py', y - k.top + 'px')
-      panggung.style.setProperty('--ada', ada ? 1 : 0)
+      lampu.tuju.x = x - k.left
+      lampu.tuju.y = y - k.top
+      lampu.tuju.n = y < k.bottom ? 1 : 0
     }
   }
-  const catat = e => { disentuh = true; titik = [e.clientX, e.clientY]; bingkai ||= requestAnimationFrame(gambar) }
+  function gambar(t) {
+    const dt = batas((t - lalu) / 1000, 0.001, 0.05)
+    lalu = t
+    arahkan()
+    let sisa = 0
+    for (const b of batu) {
+      if (!b.kini.n && !b.tuju.n) continue
+      const s = kejar(b, dt, 16)
+      if (!b.tuju.n && b.kini.n < 0.004) b.kini.n = 0
+      else sisa = Math.max(sisa, s)
+      // Jendelanya bergeser ke arah kursor, gambarnya digeser balik sebesar itu juga: batunya diam, cahayanya yang jalan.
+      const { x, y, n } = b.kini
+      b.jendela.style.transform = 'translate3d(' + (x * 100 / 1.4).toFixed(2) + '%,' + (y * 100 / 1.4).toFixed(2) + '%,0)'
+      b.gambar.style.transform = 'translate3d(' + (-x * 100).toFixed(2) + '%,' + (-y * 100).toFixed(2) + '%,0)'
+      b.jendela.style.opacity = n.toFixed(3)
+    }
+    if (cahaya) {
+      const s = kejar(lampu, dt, 9)
+      sisa = Math.max(sisa, Math.min(1, s / 200))
+      cahaya.style.transform = 'translate3d(' + lampu.kini.x.toFixed(1) + 'px,' + lampu.kini.y.toFixed(1) + 'px,0)'
+      cahaya.style.opacity = lampu.kini.n.toFixed(3)
+    }
+    bingkai = sisa > 0.003 ? requestAnimationFrame(gambar) : 0
+  }
+  const jalan = () => { if (!bingkai) { lalu = performance.now(); bingkai = requestAnimationFrame(gambar) } }
+  let sapuan = null
+  const catat = e => { sapuan?.(); titik = [e.clientX, e.clientY]; jalan() }
   addEventListener('pointermove', catat, { passive: true })
   addEventListener('pointerdown', catat, { passive: true })
-  const padam = () => { titik = null; for (const b of batu) b.style.setProperty('--nyala', 0); panggung?.style.setProperty('--ada', 0) }
+  const padam = () => { titik = null; lampu.tuju.n = 0; for (const b of batu) b.tuju.n = 0; jalan() }
   document.documentElement.addEventListener('pointerleave', padam)
   // Di layar sentuh, cahaya padam saat jari diangkat atau halaman digulir. Menekan lama tidak memunculkan menu gambar.
   let sentuh = false
   addEventListener('pointerdown', e => { sentuh = e.pointerType !== 'mouse' }, { passive: true })
-  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType !== 'mouse') { cancelAnimationFrame(bingkai); bingkai = 0; padam() } }, { passive: true })
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType !== 'mouse') padam() }, { passive: true })
   addEventListener('contextmenu', e => { if (sentuh && e.target.closest?.('.batu')) e.preventDefault() })
 
-  // Sapuan pembuka di beranda: cahaya lewat dari batu pertama ke batu terakhir, judul ikut tersapu.
-  if (!panggung) return
-  const judul = panggung.querySelector('.sapu')
-  if (tenang.matches || document.documentElement.classList.contains('pernah')) { judul.style.backgroundPosition = '0 0'; return }
-  judul.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0 0' }], { duration: 2600, delay: 350, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' })
-  const deret = batu.filter(b => panggung.contains(b))
-  ;(async () => {
-    await tunggu(500)
-    const mulai = performance.now()
-    const lama = 2300
-    ;(function langkah(t) {
-      if (disentuh) return
-      const p = Math.min(1, (t - mulai) / lama)
-      const e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2
-      const a = deret[0].getBoundingClientRect()
-      const z = deret.at(-1).getBoundingClientRect()
-      const x = a.left - a.width * 0.6 + e * (z.right + z.width * 0.6 - (a.left - a.width * 0.6))
-      for (const b of deret) {
-        const k = b.getBoundingClientRect()
-        const jarak = Math.abs(x - (k.left + k.width / 2)) / k.width
-        sorot(b, x, k.top + k.height * 0.52, Math.max(0, 1 - jarak * 0.95))
-      }
-      if (p < 1) requestAnimationFrame(langkah)
-    })(mulai)
-  })()
+  // Sapuan pembuka di beranda, sekali tiap kunjungan: cahaya lewat dari batu pertama ke batu terakhir.
+  if (!panggung || tenang.matches || document.documentElement.classList.contains('pernah')) return
+  const deret = batu.filter(b => panggung.contains(b.el))
+  const kotak = deret.map(b => b.el.getBoundingClientRect())
+  if (!kotak[0]?.width) return
+  const awal = kotak[0].left - kotak[0].width * 0.6
+  const akhir = kotak.at(-1).right + kotak[0].width * 0.6
+  const mulai = performance.now() + 450
+  let hidup = true
+  sapuan = () => { hidup = false; sapuan = null }
+  requestAnimationFrame(function langkah(t) {
+    if (!hidup) return
+    const p = batas((t - mulai) / 2200, 0, 1)
+    const x = awal + (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2) * (akhir - awal)
+    deret.forEach((b, i) => { const k = kotak[i]; bidik(b, k, x, k.top + k.height * 0.52, p < 1 ? Math.max(0, 1 - Math.abs(x - k.left - k.width / 2) / k.width * 0.95) : 0) })
+    jalan()
+    if (p < 1) requestAnimationFrame(langkah)
+    else sapuan = null
+  })
 }
 
-// Kurva menggambar dirinya sendiri saat kotaknya masuk layar.
+// Kurva menggambar dirinya sendiri setelah perpindahan halamannya selesai dan kurvanya terlihat.
 export function pasangKurva() {
   const kotak = document.querySelectorAll('.kotak')
   if (!kotak.length) return
-  if (!('IntersectionObserver' in window)) { kotak.forEach(k => k.classList.add('tampak')); return }
+  const buka = k => (window.bdhSampai || Promise.resolve()).then(() => k.classList.add('tampak'))
+  if (!('IntersectionObserver' in window)) { kotak.forEach(buka); return }
   const io = new IntersectionObserver(isi => {
-    for (const { target, isIntersecting } of isi) if (isIntersecting) { target.closest('.kotak').classList.add('tampak'); io.unobserve(target) }
+    for (const { target, isIntersecting } of isi) if (isIntersecting) { io.unobserve(target); buka(target.closest('.kotak')) }
   }, { threshold: 0.3 })
   kotak.forEach(k => io.observe(k.querySelector('.kurva')))
 }

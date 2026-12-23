@@ -1,11 +1,37 @@
 """Menjalankan potongan Python di materi secara berurutan (seperti notebook) dan mengubah hasilnya jadi HTML."""
-import ast, shutil, tempfile, io, contextlib, html, traceback, os, warnings, base64
+import ast, shutil, tempfile, io, contextlib, html, traceback, os, warnings, base64, colorsys
 import pandas as pd
 import requests
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 E = html.escape
 plt.rcParams.update({'figure.dpi':150,'savefig.bbox':'tight','font.size':11})
+
+# Situsnya gelap, jadi grafiknya digelapkan setelah kodenya jalan. Kode yang dibaca pembelajar tidak ikut diubah.
+LATAR = '#26251d'   # sama dengan --raised di halaman Python
+def _warna(c, garis=False):
+    from matplotlib.colors import to_rgba
+    r, g, b, a = to_rgba(c)
+    if not a: return (r, g, b, a)
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    if s < 0.16 or (l < 0.25 and s < 0.35): s = min(s, 0.06); l = 0.13 if l > 0.97 else 0.86 if l < 0.35 else 0.42 if l > 0.7 else l   # putih jadi latar, hitam jadi tinta, abu terang jadi abu gelap
+    elif l < 0.62: l = min(0.66, l+0.12); s = min(s, 0.78)                                  # warna pekat sedikit diterangkan supaya terbaca
+    else: l = l*0.78
+    if l == 0.13: return to_rgba(LATAR)
+    return (*colorsys.hls_to_rgb(h, l, s), a)
+def gelapkan(fig):
+    from matplotlib import collections as C, lines, patches, text
+    kotak = {ax.patch for ax in fig.axes} | {fig.patch}
+    for o in fig.findobj():
+        if o in kotak: o.set_facecolor(LATAR)
+        elif isinstance(o, text.Text): o.set_color(_warna(o.get_color()))
+        elif isinstance(o, lines.Line2D):
+            for sifat, v in [(x, getattr(o, 'get_'+x)()) for x in ('color', 'markeredgecolor', 'markerfacecolor')]:
+                if not (isinstance(v, str) and v in ('none', 'auto')): getattr(o, 'set_'+sifat)(_warna(v))
+        elif isinstance(o, C.Collection):
+            o.set_facecolor([_warna(c) for c in o.get_facecolor()]); o.set_edgecolor([_warna(c) for c in o.get_edgecolor()])
+        elif isinstance(o, patches.Patch):
+            o.set_edgecolor(_warna(o.get_edgecolor())); o.set_facecolor(_warna(o.get_facecolor()))
 
 SITUS = 'https://sanclorance-creator.github.io/belajar-data-hr/'
 def ambil_palsu(akar):
@@ -47,7 +73,7 @@ class Sesi:
         for n in plt.get_fignums():
             Sesi.nomor += 1; d = s.akar/'assets/gambar'; d.mkdir(exist_ok=True); f = d/f'grafik-{Sesi.nomor}.png'
             fig = plt.figure(n); w,h = fig.get_size_inches(); alt = fig.axes[0].get_title(loc='left') or fig.axes[0].get_title() or 'Grafik'
-            fig.savefig(f, facecolor='white', metadata={'Software':None}); plt.close(fig)
+            fig.canvas.draw(); gelapkan(fig); fig.savefig(f, facecolor=LATAR, metadata={'Software':None}); plt.close(fig)
             out += f'<img class="py__grafik" src="assets/gambar/{f.name}" width="{int(w*100)}" height="{int(h*100)}" alt="{E(alt)}" loading="lazy">'
             nilai = None
         if isinstance(nilai, pd.DataFrame): out += f'<div class="lab__tabel">{nilai.to_html(border=0, max_rows=14, justify="left")}</div>'

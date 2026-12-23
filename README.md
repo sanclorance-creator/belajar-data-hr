@@ -27,6 +27,7 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 | Beranda, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
 | Halaman tiap batu: `excel`, `sql`, `python`, `hr` | fungsi `kotak()` di `sumber/bangun.py` |
 | Warna, huruf, tata letak | `assets/batu.css`, dijelaskan di `DESIGN.md` |
+| Pindah halaman | `assets/pindah.js`, dan bagian 2b di `assets/batu.css` |
 | Animasi penutup | `assets/tamat.js` |
 
 Setelah mengubah, bangun ulang:

@@ -182,7 +182,7 @@ def daftar_isi(isi, ada_kuis):
 # ---------- batu ----------
 def batu(j, t=0, ukur=720, malas=True, kelas=''):
     b = K.JALUR[j]['batu']; l = ' loading="lazy"' if malas else ''
-    return f'<span class="batu{" "+kelas if kelas else ""}" data-batu-untuk="{j}"><img class="batu__siang" src="assets/batu/{b}-{t}.webp" width="{ukur}" height="{ukur}" alt=""{l} decoding="async"><img class="batu__senter" src="assets/batu/{b}-{t}-senter.webp" width="{ukur}" height="{ukur}" alt=""{l} decoding="async"></span>'
+    return f'<span class="batu{" "+kelas if kelas else ""}" data-batu-untuk="{j}"><img class="batu__siang" src="assets/batu/{b}-{t}.webp" width="{ukur}" height="{ukur}" alt=""{l} decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/{b}-{t}-senter.webp" width="{ukur}" height="{ukur}" alt=""{l} decoding="async"></span></span>'
 def kecil(j, t): return f'<img src="assets/batu/{K.JALUR[j]["batu"]}-{t}-k.webp" width="240" height="240" alt="" loading="lazy" decoding="async">'
 
 # kurva S: x 60..960 = langkah 0..28, y naik seperti kurva belajar. Rumus yang sama ada di assets/level.js
@@ -191,7 +191,7 @@ def kurva(j):
     tt = [(x, ky(x)) for x in range(60, 961, 10)]; d = 'M'+'L'.join(f'{x} {y:.1f}' for x,y in tt)
     luas = d+'L960 440L60 440Z'
     tegak = ''.join(f'<path class="kurva__tegak" d="M{x:g} 440V{ky(x):.0f}"/>' for x in (60,285,510,735,960))
-    svg = f'<svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">{tegak}<g class="kurva__semua"><path class="kurva__garis" d="{d}"/></g><g class="kurva__potong"><path class="kurva__luas" d="{luas}"/><path class="kurva__isi" d="{d}"/></g></svg>'
+    svg = f'<svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">{tegak}</svg><div class="kurva__tirai"><div><svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true"><path class="kurva__garis" d="{d}"/><g class="kurva__potong"><path class="kurva__luas" d="{luas}"/><path class="kurva__sinar" d="{d}"/><path class="kurva__isi" d="{d}"/></g></svg></div></div>'
     b = ''.join(f'<span class="kurva__batu{" is-punya" if t==0 else ""}" data-tahap="{t}" style="left:{x/10:g}%;top:{(ky(x)-14-46*(400-ky(x))*(ky(x)-70)/330/125)/4.4:.1f}%;--i:{t}">{kecil(j,t)}{K.TAHAP[t][0]}</span>' for t,x in enumerate((60,285,510,735,960)))
     jam = [round(sum(m[1] for m in L)/60) for L in K.MODUL[j]]
     sumbu = ''.join(f'<span data-sumbu="{i+1}"{" class=is-kini" if i==0 else ""}>{n}<small>{jam[i]} jam</small></span>' for i,n in enumerate(K.LEVEL))
@@ -305,7 +305,7 @@ def halaman_materi(h, G):
         jejak = bisa = info = ''; sisi = '' if h is KJ else '<div class="bab__batu bab__empat">'+''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{batu(k, malas=False)}{NAMA[k]}</a>' for k in K.JALUR)+'</div>'; ekor = '' if h is KJ else '<section class="selesai"><h2>Siap mulai?</h2><p>Pilih satu batu dulu. Kalau bingung, mulai dari Excel.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="excel.html">Buka Excel</a></div></section>'
     utama = f"""<header class="bab"><div class="wadah bab__isi"><div>{jejak}<h1>{judul}</h1><p class="bab__lead">{lead}</p>{bisa}{info}</div>{sisi}</div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi">{daftar_isi(isi, bool(j))}</aside><div><article class="prose">{isi}</article>{ekor}{pager(h)}</div></div></div>"""
-    skrip = ('<script type="module" src="assets/quiz.js"></script>' if j else '')+('<script type="module" src="assets/lab.js"></script>' if 'data-lab=' in isi else '')
+    skrip = ('<script type="module" src="assets/quiz.js" blocking="render"></script>' if j else '')+('<script type="module" src="assets/lab.js"></script>' if 'data-lab=' in isi else '')
     rakit(h['slug'], f'{judul} | {NAMA[j] if j else "Belajar Data &amp; HR"}', E(html.unescape(re.sub('<[^>]+>','',meta['ringkas']))), j, utama, h['menit'] or '', skrip)
 
 def kunci_baru():
@@ -334,7 +334,7 @@ def bangun(hanya=None):
         u = (S/f'halaman/{s}.html').read_text('utf8')
         for a,b in dict(slot=slot, empat=empat, pilih=pilih, jml_soal=str(n), jam=str(sum(m['menit'] for m in MOD)//60)).items(): u = u.replace('{{'+a+'}}', b)
         u = re.sub(r'\{\{ukuran:([^}]+)\}\}', lambda m: (lambda b: f'{b/1024:.0f} KB' if b >= 1024 else f'{b} byte')((A/m[1]).stat().st_size), u)
-        rakit(s, ju, r, '', u, skrip='<script type="module" src="assets/quiz.js"></script>' if s=='ujian' else '')
+        rakit(s, ju, r, '', u, skrip='<script type="module" src="assets/quiz.js" blocking="render"></script>' if s=='ujian' else '')
     for j,s in RUMAH.items(): rakit(s, f'{NAMA[j]} | Belajar Data &amp; HR', E(K.JALUR[j]['kekuatan']+' '+K.JALUR[j]['desk']), j, kotak(j))
     (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
     notebook(); katalog(); untuk_hp(); versi(); sw(); print('selesai:',len(MOD)-len(kurang),'modul,',n,'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')

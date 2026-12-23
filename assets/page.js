@@ -32,7 +32,7 @@ export const gambarBatu = (jalur, tahap, akhiran = '') => 'assets/batu/' + JALUR
 function gantiBatu(h) {
   for (const b of semua('[data-batu-untuk]')) {
     const j = h.jalur[b.dataset.batuUntuk]
-    const [siang, senter] = b.children
+    const [siang, senter] = b.querySelectorAll('img')
     for (const [img, akhiran] of [[siang, ''], [senter, '-senter']]) {
       const url = gambarBatu(j.jalur, j.tahap, akhiran)
       if (img && img.getAttribute('src') !== url) img.src = url
@@ -55,6 +55,7 @@ function beranda(state, h) {
   const tuju = akhir ? h.jalur[akhir.jalur].berikut ?? Object.values(h.jalur).find(j => j.berikut)?.berikut : null
   if (akhir && tuju) {
     byId('continue-link').href = tuju.url
+    byId('continue-link').dataset.jalur = PAGES.find(p => tuju.url.startsWith(p.slug))?.jalur ?? new URLSearchParams(tuju.url.split('?')[1]).get('level')?.slice(0, 2) ?? akhir.jalur
     byId('continue-label').textContent = 'Lanjut ' + JALUR[akhir.jalur].nama
     byId('continue-link').title = tuju.teks
   }
@@ -117,7 +118,7 @@ function pilihTab(k, level, fokus) {
   }
 }
 for (const k of semua('.kotak')) {
-  k.querySelector('.tab').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) { k.classList.add('gerak'); pilihTab(k, Number(t.dataset.level)) } })
+  k.querySelector('.tab').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) { pilihTab(k, Number(t.dataset.level)) } })
   k.querySelector('.tab').addEventListener('keydown', e => {
     const kini = Number(k.querySelector('[aria-selected=true]').dataset.level)
     const ke = { ArrowRight: kini % 4 + 1, ArrowLeft: (kini + 2) % 4 + 1, Home: 1, End: 4 }[e.key]
@@ -221,6 +222,7 @@ function perbarui(state) {
 let lalu = perbarui(store.getState())
 store.subscribe(state => {
   const kini = perbarui(state)
+  if (document.prerendering) { lalu = kini; return }
   const naik = Object.values(kini.jalur).find(j => j.tahap > lalu.jalur[j.jalur].tahap)
   const maju = Object.values(kini.jalur).find(j => j.langkah > lalu.jalur[j.jalur].langkah)
   const lengkap = kini.cincin === 4 && lalu.cincin < 4
@@ -249,17 +251,21 @@ function kabar(j) {
   jeda = setTimeout(() => { k.classList.add('is-pergi'); setTimeout(() => k.remove(), 400) }, 7000)
 }
 
+// Halaman yang disiapkan sebelum diklik, atau dibuka lagi lewat tombol kembali, memakai progres terbaru.
+const sekarang = () => { lalu = perbarui(store.segarkan()) }
+if (document.prerendering) document.addEventListener('prerenderingchange', () => { sekarang(); if (halaman) store.setLast(slug) }, { once: true })
+else if (halaman) store.setLast(slug)
+addEventListener('pageshow', e => { if (e.persisted) { sekarang(); if (halaman) store.setLast(slug) } })
 if (halaman) {
-  store.setLast(slug)
   if (mark) mark.onclick = () => store.setDone(slug, !store.getState().done[slug])
 }
 // Animasi empat batu hanya bisa dibuka kalau keempatnya sudah jadi cincin.
 const bukaTamat = () => { if (lalu.cincin === 4) import('./tamat.js').then(t => t.tamat(lalu)) }
 byId('lihat-tamat')?.addEventListener('click', bukaTamat)
-if (slug === 'home' && new URLSearchParams(location.search).has('tamat')) bukaTamat()
+if (slug === 'home' && new URLSearchParams(location.search).has('tamat') && !document.prerendering) bukaTamat()
 // Tautan lama ke kotak di beranda
 const lama = slug === 'home' && { '#kotak-da': 'excel', '#kotak-sq': 'sql', '#kotak-py': 'python', '#kotak-hr': 'hr' }[location.hash]
-if (lama) location.replace(lama + '.html')
+if (lama && !document.prerendering) location.replace(lama + '.html')
 
 function pesan(teks, ok = true, x = byId('sync-msg')) {
   x.classList.toggle('is-ok', ok)

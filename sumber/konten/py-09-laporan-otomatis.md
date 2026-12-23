@@ -149,6 +149,8 @@ print(Path("laporan-rekrutmen.xlsx").stat().st_size // 1024, "KB")
 
 ![Hasil laporan Excel: dua tabel ringkasan di atas dan grafik batang pelamar per bulan di bawahnya](assets/foto/laporan-excel.webp){width=1096 height=820 loading=lazy class=foto}
 
+Gambar di atas digelapkan supaya nyaman dilihat. Di Excel, latarnya tetap putih.
+
 Kodenya panjang karena mengatur tampilan memang banyak detailnya. Untungnya cukup ditulis sekali. Tiga pilihan yang paling terasa manfaatnya: `freeze_panes` supaya judul kolom tetap terlihat, `autofilter` supaya penerima bisa menyaring sendiri, dan format persen supaya tidak ada yang membaca 0,2758.
 
 ## Dari notebook ke skrip

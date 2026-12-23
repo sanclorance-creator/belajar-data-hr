@@ -45,6 +45,8 @@ export function createStore(storage, { now = () => new Date() } = {}) {
   }
   return {
     getState,
+    // Baca ulang tanpa memberi kabar: dipakai halaman yang disiapkan lebih dulu atau dibuka lagi lewat tombol kembali.
+    segarkan() { state = load(); return getState() },
     setDone(slug, done) {
       if (!PAGES.some(p => p.slug === slug) || Boolean(state.done[slug]) === done) return
       save({ ...state, done: { ...state.done, [slug]: done } })

@@ -1,20 +1,19 @@
 # Desain: empat batu
 
-Panggungnya gelap supaya cahaya dari batunya terlihat. Isinya dibaca di lembar terang supaya mata tidak lelah. Warna selalu datang dari batu, tidak pernah dari hiasan.
+Seluruh situs gelap, dan itu satu-satunya tema. Cahaya dan warna hanya datang dari batunya, tidak pernah dari hiasan. Tidak ada bidang putih: yang paling terang di layar selalu permatanya.
 
 ## Warna
 
 | Token | Bacan, Excel | Spiritus, SQL | Fire Opal, Python | Raflesia, HR | Dipakai untuk |
 |---|---|---|---|---|---|
-| `--c` | `#19c98b` | `#4a82ff` | `#ff9c1a` | `#ff5238` | cahaya, tombol di panggung |
+| `--c` | `#19c98b` | `#4a82ff` | `#ff9c1a` | `#ff5238` | cahaya, garis, tepi tombol |
 | `--c-terang` | `#86f3c9` | `#a9c5ff` | `#ffcf87` | `#ffa899` | teks berwarna di atas gelap |
-| `--c-tua` | `#075c3f` | `#1b3fae` | `#7f4300` | `#9c1c0b` | tautan dan tombol di lembar terang |
-| `--c-lembar` | `#e4f3ec` | `#e6edfc` | `#fbefdd` | `#fbe9e4` | rona lembar baca |
-| `--c-malam` | `#04130e` | `#050b1c` | `#160c02` | `#180604` | latar panggung |
+| `--c-tua` | `#075c3f` | `#1b3fae` | `#7f4300` | `#8c1b0c` | isi tombol utama dan kotak yang ditonjolkan |
+| `--c-malam` | `#04130e` | `#050b1c` | `#160c02` | `#180604` | latar panggung, rona lembar baca |
 
-Panggung `#070808`, teks di atasnya `#f3f6f4`. Pasang `data-jalur="da|sq|py|hr"` di elemen mana pun, dan semua yang di dalamnya ikut berwarna batu itu. Kontras teks minimal 4,5:1 di kedua tema.
+Panggung `#070808`, lembar baca sekitar `#0d1312`, teks `#d6ddda` sampai `#eef2f0`. Tidak ada teks putih penuh. Pasang `data-jalur="da|sq|py|hr"` di elemen mana pun, dan semua yang di dalamnya ikut berwarna batu itu. Kontras teks minimal 4,5:1.
 
-Di dalam `.lembar`, pakai token isi: `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--line`, `--aksen`. Jangan menulis warna langsung.
+Di dalam `.lembar`, pakai token isi: `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--line`, `--aksen`. Jangan menulis warna langsung. Grafik matplotlib digelapkan saat membangun oleh `gelapkan()` di `sumber/jalan_py.py`; kode yang dibaca pembelajar tidak diubah. Versi terang hanya dipakai saat dicetak.
 
 ## Huruf
 
@@ -34,10 +33,15 @@ Beranda hanya empat menu, satu untuk tiap batu. Kurva, posisi, level, dan modul 
 
 ## Gerak
 
-- Pindah halaman memakai view transition: batunya bergerak ke tempatnya di halaman tujuan, sisanya melebur 0,22 detik. Halaman di dalam situs diambil dari simpanan offline, jadi tidak ada jeda.
+- Pindah halaman: halaman lama padam 0,1 detik, baru yang baru muncul. Tidak dilebur bersamaan, supaya dua judul tidak terbaca bertumpuk.
+- Yang ikut berpindah hanya satu batu, yaitu batu yang ada di kedua halaman dan terlihat di layar. Aturannya di `assets/pindah.js`.
+- Halaman tujuan disiapkan browser begitu kursor berhenti di tautannya (speculation rules), lalu diambil dari simpanan offline. Karena itu `page.js` membaca ulang progres saat halamannya benar-benar dibuka.
+- Yang boleh dianimasikan hanya `transform` dan `opacity`. Senter dan kurva digerakkan dengan menggeser lapisan, tidak dengan `mask-position`, `filter`, atau `left`, karena itu memaksa seluruh panggung dilukis ulang tiap kursor bergerak.
+- Animasi lain menunggu `window.bdhSampai`, supaya tidak berebut dengan pindah halaman.
+- Tinggi kotak level tetap saat berganti tab, dan tempat bilah gulir selalu disediakan, jadi isinya tidak bergeser.
 - Bergerak hanya sebagai jawaban atas tindakan: senter, membuka laci, naik level.
 - Teks tidak pernah mengikuti guliran. Yang tetap di tempat hanya bilah atas dan daftar isi di samping materi.
-- Animasi penutup tampil saat empat batu lengkap, lalu bisa diputar ulang dari beranda. Sebelum itu tidak disebut dan tidak bisa dibuka.
+- Animasi penutup tidak punya kilatan putih. Tampil saat empat batu lengkap, lalu bisa diputar ulang dari beranda. Sebelum itu tidak disebut dan tidak bisa dibuka.
 - Kalau perangkat meminta gerakan dikurangi, semuanya langsung tampil di posisi akhir.
 
 ## Di HP
