@@ -418,7 +418,7 @@ dialog { border: 0; padding: 0; color: var(--putih); } dialog::backdrop { backgr
 /* ---------- 13 layar kecil ---------- */
 @media (max-width: 1240px) { .topbar__reading { display: none; } .isi-level { grid-template-columns: repeat(2, minmax(0, 1fr)); } .modul:nth-child(3) { border-left: 0; } .modul:nth-child(n + 3) { border-top: 1px solid var(--line); } .posisi { grid-template-columns: 1fr 1fr; } .posisi > div:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--garis); padding-left: clamp(1.25rem, 3vw, 3rem); } }
 @media (max-width: 1080px) {
-  .menu { display: none; } .topbar__isi { display: flex; } .topbar__kanan { margin-left: auto; } .sidebar .app-nav { display: flex; }
+  .menu { display: none; } .menu + .topbar__kanan { margin-left: auto; } .sidebar .app-nav { display: flex; }
   .baca__kisi { grid-template-columns: minmax(0, 47rem); } .toc-shell { position: static; max-height: none; padding: 0.35rem 1.1rem; border: 1px solid var(--line-2); border-radius: 10px; }
   .toc-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 2.75rem; border: 0; background: none; font: 450 1.05rem/1 var(--font-judul); cursor: pointer; } .toc-toggle[aria-expanded="true"] svg { rotate: 180deg; } .toc__title { display: none; } .toc.is-collapsible:not(.is-open) { display: none; } .toc { padding: 0.4rem 0 0.8rem; }
 }

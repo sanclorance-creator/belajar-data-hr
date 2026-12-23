@@ -354,8 +354,8 @@ def notebook():
             for m in pola.finditer(t):
                 if m[1]: tunda=m[1]; continue
                 if tunda: tambah('markdown',tunda); tunda=''
-                if m[2]: tambah('markdown',f'**{m[2]}** '+m[3].strip()); tambah('code','# tulis jawabanmu di sini')
-                else: tambah('code','# Hapus tanda pagar di bawah untuk melihat pesan errornya.\n'+''.join('# '+x+'\n' for x in m[5].rstrip().split('\n')) if m[4] else m[5])
+                if m[2]: tambah('markdown',f'**Soal {m[2].split(".")[-1]}.** '+m[3].strip()); tambah('code','# tulis jawabanmu di sini')
+                else: tambah('code','# Hapus tanda pagar di bawah untuk melihat pesan errornya.\n'+''.join(('' if re.match(r'(import|from) ',x) else '# ')+x+'\n' for x in m[5].rstrip().split('\n')) if m[4] else m[5])
         nb={'cells':sel,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'}},'nbformat':4,'nbformat_minor':5}
         (A/NB[lv]).write_text(json.dumps(nb,ensure_ascii=False,indent=1),'utf8')
 
