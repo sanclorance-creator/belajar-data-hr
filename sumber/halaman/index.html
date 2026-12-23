@@ -3,7 +3,7 @@
     <div class="sambut">
       <h1 id="jdl-beranda" class="sapu">Empat batu akik, empat kekuatan.</h1>
       <div class="sambut__isi">
-        <p>Tiap modul yang kamu selesaikan mengasah batunya, dari bongkahan sampai jadi cincin. Materinya {{jam}} jam, dari Beginner sampai Senior, dan semuanya ada di sini.</p>
+        <p>Pilih satu batu untuk masuk. Tiap modul yang selesai mengasahnya, dari bongkahan sampai jadi cincin. Materinya {{jam}} jam, dari nol sampai Senior.</p>
         <div class="sambut__aksi"><a class="btn btn--primary btn--lg" id="continue-link" href="da-01-apa-itu-data-analyst.html"><span id="continue-label">Mulai asah dari Excel</span></a><a class="btn btn--ghost btn--lg" href="00-mulai-di-sini.html">Cara main</a></div>
       </div>
     </div>
@@ -11,9 +11,7 @@
   </div>
 </section>
 <div class="wadah">
-  <div class="deret">{{kotak}}
-    <section class="tamat-ajak" aria-labelledby="jdl-empat"><div class="tamat-ajak__isi"><div><h2 id="jdl-empat">Kalau keempatnya jadi cincin</h2><p id="empat-ket">Belum ada batu yang jadi cincin. Luluskan level Senior di satu jalur untuk mendapat yang pertama.</p><button type="button" class="btn btn--ghost" id="lihat-tamat">Lihat pratinjau animasinya</button></div><ul class="empat">{{empat}}</ul></div></section>
-  </div>
+  <section class="tamat-ajak" id="empat-lengkap" aria-labelledby="jdl-empat" hidden><div class="tamat-ajak__isi"><div><h2 id="jdl-empat">Empat batu, lengkap</h2><p>Keempatnya sudah jadi cincin. Kerja bagus.</p><button type="button" class="btn btn--ghost" id="lihat-tamat">Putar lagi animasinya</button></div><ul class="empat">{{empat}}</ul></div></section>
   <nav class="bekal" aria-label="Bekal belajar">
     <a href="unduhan.html"><b>Unduhan</b><span>Tautan resmi Python, SQL, dan Excel, lengkap dengan mana yang cocok untuk laptopmu.</span></a>
     <a href="lembar-kerja.html"><b>Lembar kerja Excel</b><span>12 file latihan yang memeriksa jawabanmu sendiri.</span></a>

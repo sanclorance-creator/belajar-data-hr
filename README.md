@@ -4,7 +4,7 @@ Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. 
 
 **Situs:** https://sanclorance-creator.github.io/belajar-data-hr/
 
-Setiap jalur adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tiap kali satu level lulus, sampai jadi cincin. Kalau keempatnya jadi, ada animasi penutup.
+Setiap jalur adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tiap kali satu level lulus, sampai jadi cincin. Kalau keempatnya jadi, ada animasi penutup yang tidak bisa dibuka sebelum itu.
 
 | Batu | Jalur | Kekuatan |
 |---|---|---|
@@ -25,6 +25,7 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 | Soal kuis | bagian `===KUIS===` di akhir file `.md`, atau `sumber/kuis/*.json` untuk modul HTML |
 | Diagram | `sumber/gambar.py` |
 | Beranda, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
+| Halaman tiap batu: `excel`, `sql`, `python`, `hr` | fungsi `kotak()` di `sumber/bangun.py` |
 | Warna, huruf, tata letak | `assets/batu.css`, dijelaskan di `DESIGN.md` |
 | Animasi penutup | `assets/tamat.js` |
 

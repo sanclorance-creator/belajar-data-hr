@@ -6,7 +6,7 @@
   <title>{{judul}}</title>
   <meta name="description" content="{{ringkas}}">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');if(sessionStorage.getItem('bdh:masuk'))document.documentElement.classList.add('pernah');sessionStorage.setItem('bdh:masuk','1')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css">
   <link rel="stylesheet" href="assets/batu.css">
@@ -46,7 +46,7 @@
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
   <script type="module" src="assets/ui.js"></script>
-  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/page.js" blocking="render"></script>
   {{skrip}}
 </body>
 </html>

@@ -28,11 +28,16 @@ Lima tahap: Bongkahan, Dipotong, Dibentuk, Digosok, Jadi cincin. Tiap tahap puny
 
 Batu adalah satu-satunya tempat efek berlebih. Bagian lain sengaja polos: garis tipis, sudut 4 sampai 12px, tanpa bayangan kartu.
 
+## Susunan
+
+Beranda hanya empat menu, satu untuk tiap batu. Kurva, posisi, level, dan modul ada di dalam halaman batunya.
+
 ## Gerak
 
+- Pindah halaman memakai view transition: batunya bergerak ke tempatnya di halaman tujuan, sisanya melebur 0,22 detik. Halaman di dalam situs diambil dari simpanan offline, jadi tidak ada jeda.
 - Bergerak hanya sebagai jawaban atas tindakan: senter, membuka laci, naik level.
 - Teks tidak pernah mengikuti guliran. Yang tetap di tempat hanya bilah atas dan daftar isi di samping materi.
-- Animasi penutup tampil sekali saat empat batu lengkap, dan bisa diputar ulang dari halaman Progres.
+- Animasi penutup tampil saat empat batu lengkap, lalu bisa diputar ulang dari beranda. Sebelum itu tidak disebut dan tidak bisa dibuka.
 - Kalau perangkat meminta gerakan dikurangi, semuanya langsung tampil di posisi akhir.
 
 ## Di HP

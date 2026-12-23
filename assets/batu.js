@@ -51,7 +51,7 @@ export function pasangSenter() {
   // Sapuan pembuka di beranda: cahaya lewat dari batu pertama ke batu terakhir, judul ikut tersapu.
   if (!panggung) return
   const judul = panggung.querySelector('.sapu')
-  if (tenang.matches) { judul.style.backgroundPosition = '0 0'; return }
+  if (tenang.matches || document.documentElement.classList.contains('pernah')) { judul.style.backgroundPosition = '0 0'; return }
   judul.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0 0' }], { duration: 2600, delay: 350, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' })
   const deret = batu.filter(b => panggung.contains(b))
   ;(async () => {

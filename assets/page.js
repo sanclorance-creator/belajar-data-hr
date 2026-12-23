@@ -50,9 +50,7 @@ const ketTahap = j => {
 
 // ---------- beranda ----------
 function beranda(state, h) {
-  for (const s of semua('[data-level-untuk]')) { const j = h.jalur[s.dataset.levelUntuk]; s.textContent = j.tahap === 4 ? 'Jadi cincin' : j.namaLevel }
   for (const u of semua('[data-ukur]')) { const j = h.jalur[u.dataset.ukur]; u.style.setProperty('--maju', j.maju); u.setAttribute('aria-label', 'Kemajuan ' + JALUR[j.jalur].nama + ': ' + Math.round(j.maju * 100) + ' persen') }
-  for (const k of semua('.kotak')) kotak(k, h.jalur[k.dataset.jalur])
   const akhir = PAGES.find(p => p.slug === state.last && p.jalur)
   const tuju = akhir ? h.jalur[akhir.jalur].berikut ?? Object.values(h.jalur).find(j => j.berikut)?.berikut : null
   if (akhir && tuju) {
@@ -61,10 +59,7 @@ function beranda(state, h) {
     byId('continue-link').title = tuju.teks
   }
   for (const li of semua('[data-empat]')) li.classList.toggle('is-punya', h.jalur[li.dataset.empat].tahap === 4)
-  byId('empat-ket').textContent = h.cincin === 4 ? 'Keempatnya sudah jadi cincin. Kerja bagus.'
-    : h.cincin ? h.cincin + ' dari 4 batu sudah jadi cincin. Tinggal ' + (4 - h.cincin) + ' lagi.'
-      : 'Belum ada batu yang jadi cincin. Luluskan level Senior di satu jalur untuk mendapat yang pertama.'
-  byId('lihat-tamat').textContent = h.cincin === 4 ? 'Putar lagi animasinya' : 'Lihat pratinjau animasinya'
+  byId('empat-lengkap').hidden = h.cincin < 4
 }
 
 function kotak(k, j) {
@@ -122,7 +117,7 @@ function pilihTab(k, level, fokus) {
   }
 }
 for (const k of semua('.kotak')) {
-  k.querySelector('.tab').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) pilihTab(k, Number(t.dataset.level)) })
+  k.querySelector('.tab').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) { k.classList.add('gerak'); pilihTab(k, Number(t.dataset.level)) } })
   k.querySelector('.tab').addEventListener('keydown', e => {
     const kini = Number(k.querySelector('[aria-selected=true]').dataset.level)
     const ke = { ArrowRight: kini % 4 + 1, ArrowLeft: (kini + 2) % 4 + 1, Home: 1, End: 4 }[e.key]
@@ -209,6 +204,7 @@ function perbarui(state) {
     const p = PAGES.find(q => q.slug === x.dataset.slug)
     x.classList.toggle('is-done', p?.jalur ? h.jalur[p.jalur].kuasai.some(m => m.slug === p.slug) : !!state.done[x.dataset.slug])
   }
+  for (const k of semua('.kotak')) kotak(k, h.jalur[k.dataset.jalur])
   if (slug === 'home') beranda(state, h)
   else if (slug === 'progres') rapor(state, h)
   else materi(state, h)
@@ -257,8 +253,13 @@ if (halaman) {
   store.setLast(slug)
   if (mark) mark.onclick = () => store.setDone(slug, !store.getState().done[slug])
 }
-byId('lihat-tamat')?.addEventListener('click', () => import('./tamat.js').then(t => t.tamat(lalu, lalu.cincin < 4)))
-if (slug === 'home' && new URLSearchParams(location.search).has('tamat')) import('./tamat.js').then(t => t.tamat(lalu, lalu.cincin < 4))
+// Animasi empat batu hanya bisa dibuka kalau keempatnya sudah jadi cincin.
+const bukaTamat = () => { if (lalu.cincin === 4) import('./tamat.js').then(t => t.tamat(lalu)) }
+byId('lihat-tamat')?.addEventListener('click', bukaTamat)
+if (slug === 'home' && new URLSearchParams(location.search).has('tamat')) bukaTamat()
+// Tautan lama ke kotak di beranda
+const lama = slug === 'home' && { '#kotak-da': 'excel', '#kotak-sq': 'sql', '#kotak-py': 'python', '#kotak-hr': 'hr' }[location.hash]
+if (lama) location.replace(lama + '.html')
 
 function pesan(teks, ok = true, x = byId('sync-msg')) {
   x.classList.toggle('is-ok', ok)

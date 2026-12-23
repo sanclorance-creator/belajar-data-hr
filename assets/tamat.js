@@ -17,8 +17,8 @@ function el(tag, kelas = '', teks = '') {
 }
 
 let aktif = false
-export async function tamat(h, pratinjau = false) {
-  if (aktif) return
+export async function tamat(h) {
+  if (aktif || h.cincin < 4) return
   aktif = true
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches
   const d = el('dialog', 'tamat')
@@ -31,18 +31,14 @@ export async function tamat(h, pratinjau = false) {
   const judul = el('h2', '', 'Empat batu, lengkap.')
   judul.id = 'tamat-judul'
   const jam = Math.round(h.menit / 60)
-  const ket = el('p', '', pratinjau ? 'Ini pratinjau. Animasi aslinya muncul sendiri begitu keempat batumu lulus level Senior.'
-    : 'Excel, SQL, Python, dan HR sudah di tanganmu. ' + h.kuasai + ' modul, sekitar ' + jam + ' jam belajar, selesai ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.')
+  const ket = el('p', '', 'Excel, SQL, Python, dan HR sudah di tanganmu. ' + h.kuasai + ' modul, sekitar ' + jam + ' jam belajar, selesai ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.')
   const aksi = el('div', 'baris-aksi')
   const ulang = el('button', 'btn btn--ghost', 'Putar lagi')
   ulang.type = 'button'
-  aksi.append(ulang)
-  if (!pratinjau) {
-    const simpan = el('button', 'btn btn--primary', 'Simpan gambar')
-    simpan.type = 'button'
-    simpan.onclick = () => kanvas.toBlob(b => { const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'empat-batu.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) })
-    aksi.prepend(simpan)
-  }
+  const simpan = el('button', 'btn btn--primary', 'Simpan gambar')
+  simpan.type = 'button'
+  simpan.onclick = () => kanvas.toBlob(b => { const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'empat-batu.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) })
+  aksi.append(simpan, ulang)
   teks.append(judul, ket, aksi)
   d.append(kanvas, tutup, teks)
   document.body.append(d)

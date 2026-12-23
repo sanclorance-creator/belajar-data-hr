@@ -19,7 +19,7 @@ Masing-masing kuat sendirian. Digabung, keempatnya jadi satu keahlian yang jaran
 
 ## Bagaimana batunya naik
 
-Tiap batu punya empat level, dan tiap level berisi tiga modul ditambah satu ujian.
+Pilih satu batu di beranda untuk masuk ke dalamnya. Tiap batu punya empat level, dan tiap level berisi tiga modul ditambah satu ujian.
 
 | Level | Batunya | Setelah lulus kamu bisa |
 |---|---|---|

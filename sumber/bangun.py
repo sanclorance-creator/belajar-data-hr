@@ -210,20 +210,24 @@ def lama(h):
     j, m = divmod(h['menit'], 60)
     return f'{h["menit"]} menit' if h['menit']<=60 else f'{j} jam'+(f' {m} menit' if m else '')
 
+# tiap batu punya halaman sendiri; beranda hanya empat menu
+RUMAH = {'da':'excel','sq':'sql','py':'python','hr':'hr'}
 def kotak(j):
     v = K.JALUR[j]
     tab = ''.join(f'<button type="button" role="tab" id="tab-{j}-{i+1}" aria-controls="lv-{j}-{i+1}" aria-selected="{"true" if i==0 else "false"}"{"" if i==0 else " tabindex=-1"} data-level="{i+1}">{n} <span class="tab__hitung" data-hitung="{j}-{i+1}">0/3</span></button>' for i,n in enumerate(K.LEVEL))
     panel = ''.join(f'<div class="isi-level" role="tabpanel" id="lv-{j}-{i+1}" aria-labelledby="tab-{j}-{i+1}"{"" if i==0 else " hidden"}>{isi_level(j,i+1)}</div>' for i in range(4))
     M = [m for m in MOD if m['jalur']==j]
-    return f"""<section class="kotak" id="kotak-{j}" data-jalur="{j}" aria-labelledby="jdl-{j}">
-<div class="kotak__atas"><div class="kotak__judul"><h2 id="jdl-{j}">{v['nama']}</h2><p>{v['kekuatan']} {v['desk']}</p>{batu(j)}<p class="kotak__asal"><b>{v['nama_batu']}</b>, {v['asal']}</p></div>{kurva(j)}</div>
+    lain = ''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{batu(k)}<span><b>{w["nama"]}</b>{w["kekuatan"]}</span></a>' for k,w in K.JALUR.items() if k!=j)
+    return f"""<section class="kotak" data-jalur="{j}" aria-labelledby="jdl-{j}">
+<div class="kotak__atas"><div class="kotak__judul"><nav class="jejak" aria-label="Posisi"><a href="index.html">Beranda</a><span>{v['nama']}</span></nav><h1 id="jdl-{j}">{v['nama']}</h1><p>{v['kekuatan']} {v['desk']}</p>{batu(j, malas=False)}<p class="kotak__asal"><b>{v['nama_batu']}</b>, {v['asal']}</p></div>{kurva(j)}</div>
 <div class="posisi" data-posisi="{j}"><div><h3>Posisimu</h3><p class="posisi__besar" data-isi="level">Beginner</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div class="posisi__bisa kosong"><h3 data-isi="judul-bisa">Yang sudah kamu bisa</h3><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h3 data-isi="judul-lanjut">Supaya naik ke Junior</h3><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
-<div class="tab" role="tablist" aria-label="Level {v['nama']}">{tab}</div><div class="lembar">{panel}</div></section>"""
+<div class="tab" role="tablist" aria-label="Level {v['nama']}">{tab}</div><div class="lembar">{panel}</div></section>
+<nav class="saudara wadah" aria-label="Batu lain">{lain}</nav>"""
 
 def beranda():
-    slot = ''.join(f'<a class="slot" data-jalur="{j}" href="#kotak-{j}">{batu(j, malas=False)}<span class="slot__nama">{v["nama"]} <small data-level-untuk="{j}">Beginner</small></span><span class="slot__kuat">{v["kekuatan"]}</span><span class="ukur" data-ukur="{j}" role="img" aria-label="Kemajuan {v["nama"]}: 0 persen"><i></i></span></a>' for j,v in K.JALUR.items())
+    slot = ''.join(f'<a class="slot" data-jalur="{j}" href="{RUMAH[j]}.html">{batu(j, malas=False)}<span class="slot__nama">{v["nama"]}</span><span class="slot__kuat">{v["kekuatan"]}</span><span class="ukur" data-ukur="{j}" role="img" aria-label="Kemajuan {v["nama"]}: 0 persen"><i></i></span></a>' for j,v in K.JALUR.items())
     empat = ''.join(f'<li data-empat="{j}"><img src="assets/batu/{v["batu"]}-4-k.webp" width="240" height="240" alt="" loading="lazy">{v["nama"]}</li>' for j,v in K.JALUR.items())
-    return slot, ''.join(kotak(j) for j in K.JALUR), empat
+    return slot, empat
 
 def navigasi(slug):
     def link(h, no):
@@ -291,14 +295,14 @@ def halaman_materi(h, G):
     else: lead = E(meta['ringkas'])
     isi = siapkan(tautkan(isi, h), G); j = h['jalur']
     if j:
-        q = muat_kuis(h, soal); jejak = f'<nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-{j}">{NAMA[j]}</a><span>{K.LEVEL[h["level"]-1]}</span><span>Modul {h["nomor"]} dari 3</span></nav>'
+        q = muat_kuis(h, soal); jejak = f'<nav class="jejak" aria-label="Posisi"><a href="{RUMAH[j]}.html">{NAMA[j]}</a><span>{K.LEVEL[h["level"]-1]}</span><span>Modul {h["nomor"]} dari 3</span></nav>'
         bisa = f'<div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul>{"".join(f"<li>{E(x)}</li>" for x in h["bisa"])}</ul></div>'
         sisi = f'<div class="bab__batu">{batu(j, malas=False)}<p><b data-tahap-untuk="{j}">Bongkahan</b><br><span data-langkah-untuk="{j}">0 dari 28 langkah {NAMA[j]}</span></p></div>'
         info = f'<p class="bab__info">Sekitar {lama(h)}, sudah termasuk latihan dan kuis.</p>'
         selesai = f'<section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal {K.AMBANG_KUIS} dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section>'
         ekor = selesai + kuis_html(h, q)
     else:
-        jejak = bisa = info = sisi = ''; ekor = '' if h is KJ else '<section class="selesai"><h2>Siap mulai?</h2><p>Pilih satu batu dulu. Kalau bingung, mulai dari Excel.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="index.html#kotak-da">Ke kotak Excel</a></div></section>'
+        jejak = bisa = info = ''; sisi = '' if h is KJ else '<div class="bab__batu bab__empat">'+''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{batu(k, malas=False)}{NAMA[k]}</a>' for k in K.JALUR)+'</div>'; ekor = '' if h is KJ else '<section class="selesai"><h2>Siap mulai?</h2><p>Pilih satu batu dulu. Kalau bingung, mulai dari Excel.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="excel.html">Buka Excel</a></div></section>'
     utama = f"""<header class="bab"><div class="wadah bab__isi"><div>{jejak}<h1>{judul}</h1><p class="bab__lead">{lead}</p>{bisa}{info}</div>{sisi}</div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi">{daftar_isi(isi, bool(j))}</aside><div><article class="prose">{isi}</article>{ekor}{pager(h)}</div></div></div>"""
     skrip = ('<script type="module" src="assets/quiz.js"></script>' if j else '')+('<script type="module" src="assets/lab.js"></script>' if 'data-lab=' in isi else '')
@@ -324,13 +328,14 @@ def bangun(hanya=None):
         halaman_materi(h, G)
     if hanya: return print('sebagian:', hanya)
     for h in (MULAI, KJ): halaman_materi(h, G)
-    slot, kotak_, empat = beranda(); n = sum(len(x) for x in BANK.values())
+    slot, empat = beranda(); n = sum(len(x) for x in BANK.values())
     pilih = ''.join(f'<div data-jalur="{j}"><h3>{NAMA[j]}</h3><ul>'+''.join(f'<li data-pilih="{j}-l{i+1}"><a href="ujian.html?level={j}-l{i+1}">{l}<small>Belum</small></a></li>' for i,l in enumerate(K.LEVEL))+'</ul></div>' for j in K.JALUR)
     for s,(ju,r) in JUDUL.items():
         u = (S/f'halaman/{s}.html').read_text('utf8')
-        for a,b in dict(slot=slot, kotak=kotak_, empat=empat, pilih=pilih, jml_soal=str(n), jam=str(sum(m['menit'] for m in MOD)//60)).items(): u = u.replace('{{'+a+'}}', b)
+        for a,b in dict(slot=slot, empat=empat, pilih=pilih, jml_soal=str(n), jam=str(sum(m['menit'] for m in MOD)//60)).items(): u = u.replace('{{'+a+'}}', b)
         u = re.sub(r'\{\{ukuran:([^}]+)\}\}', lambda m: (lambda b: f'{b/1024:.0f} KB' if b >= 1024 else f'{b} byte')((A/m[1]).stat().st_size), u)
         rakit(s, ju, r, '', u, skrip='<script type="module" src="assets/quiz.js"></script>' if s=='ujian' else '')
+    for j,s in RUMAH.items(): rakit(s, f'{NAMA[j]} | Belajar Data &amp; HR', E(K.JALUR[j]['kekuatan']+' '+K.JALUR[j]['desk']), j, kotak(j))
     (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
     notebook(); katalog(); untuk_hp(); versi(); sw(); print('selesai:',len(MOD)-len(kurang),'modul,',n,'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
 
