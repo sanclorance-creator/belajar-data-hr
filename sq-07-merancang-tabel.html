@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Merancang tabel | SQL</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Membuat tabel dengan kunci dan aturan, mengubah isinya dengan aman, dan memecah tabel supaya datanya tidak berulang.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="sq-07-merancang-tabel" data-jalur="sq" data-minutes="85">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-sq">SQL</a><span>Junior</span><span>Modul 3 dari 3</span></nav><h1>Merancang tabel</h1><p class="bab__lead">Berpindah dari pembaca data jadi perancang data. Kamu membuat tabel sendiri, memasang aturan supaya data salah ditolak di pintu, mengubah isinya tanpa merusak, dan tahu kapan satu tabel harus dipecah jadi beberapa.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membuat tabel dengan kunci dan aturan</li><li>Menambah, mengubah, dan menghapus baris dengan aman</li><li>Memecah tabel supaya tidak berulang</li></ul></div><p class="bab__info">Sekitar 1 jam 25 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="sq"><img class="batu__siang" src="assets/batu/spiritus-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/spiritus-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="sq">Bongkahan</b><br><span data-langkah-untuk="sq">0 dari 28 langkah SQL</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kenapa-tidak-cukup-satu-tabel-besar">Kenapa tidak cukup satu tabel besar</a></li><li><a class="toc__link" href="#create-table">CREATE TABLE</a></li><li><a class="toc__link" href="#memilih-tipe-data">Memilih tipe data</a></li><li><a class="toc__link" href="#foreign-key-aturan-antar-tabel">Foreign key: aturan antar tabel</a></li><li><a class="toc__link" href="#update-dan-delete-tanpa-penyesalan">UPDATE dan DELETE tanpa penyesalan</a></li><li><a class="toc__link" href="#transaksi">Transaksi</a></li><li><a class="toc__link" href="#tiga-pertanyaan-untuk-memecah-tabel">Tiga pertanyaan untuk memecah tabel</a></li><li><a class="toc__link" href="#mengubah-bentuk-tabel">Mengubah bentuk tabel</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p>Kotak query di modul ini boleh kamu ubah sesukanya. Setiap kali tombol Jalankan ditekan, perintahnya dikerjakan di salinan database yang baru, jadi tidak ada yang bisa rusak.</p>
@@ -67,8 +68,8 @@
 <span class="k-w">  </span><span class="k-p">(</span><span class="k-s1">'Wawancara Terstruktur'</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-s1">'Vendor A'</span><span class="k-p">,</span><span class="k-w">  </span><span class="k-mi">8</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-mi">1500000</span><span class="k-p">);</span>
 
 <span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-o">*</span><span class="k-w"> </span><span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">kursus</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th class=num>kursus_id</th><th>nama</th><th>penyedia</th><th class=num>jam</th><th class=num>biaya</th></tr></thead><tbody><tr><td class=num>1</td><td>Excel Lanjutan</td><td>Internal</td><td class=num>12</td><td class=num>0</td></tr><tr><td class=num>2</td><td>SQL Dasar</td><td>Internal</td><td class=num>16</td><td class=num>0</td></tr><tr><td class=num>3</td><td>Wawancara Terstruktur</td><td>Vendor A</td><td class=num>8</td><td class=num>1500000</td></tr></tbody></table></div><p class="lab__jumlah">3 baris</p></div></div>
-<p><code>kursus_id</code> terisi sendiri karena ia <code>INTEGER PRIMARY KEY</code>. Kamu tidak perlu, dan sebaiknya tidak, mengisinya manual.</p>
-<div class="table-wrap"><table>
+<p><code class="utuh">kursus_id</code> terisi sendiri karena ia <code class="utuh">INTEGER PRIMARY KEY</code>. Kamu tidak perlu, dan sebaiknya tidak, mengisinya manual.</p>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Aturan</th>
@@ -78,36 +79,36 @@
 </thead>
 <tbody>
 <tr>
-<td><code>PRIMARY KEY</code></td>
-<td>pengenal baris, unik dan tidak kosong</td>
-<td>dua baris dengan id sama</td>
+<td><span class="sel"><code class="utuh">PRIMARY KEY</code></span></td>
+<td data-k="Artinya"><span class="sel">pengenal baris, unik dan tidak kosong</span></td>
+<td data-k="Contoh pelanggaran yang ditolak"><span class="sel">dua baris dengan id sama</span></td>
 </tr>
 <tr>
-<td><code>NOT NULL</code></td>
-<td>wajib diisi</td>
-<td>kursus tanpa nama</td>
+<td><span class="sel"><code class="utuh">NOT NULL</code></span></td>
+<td data-k="Artinya"><span class="sel">wajib diisi</span></td>
+<td data-k="Contoh pelanggaran yang ditolak"><span class="sel">kursus tanpa nama</span></td>
 </tr>
 <tr>
-<td><code>UNIQUE</code></td>
-<td>tidak boleh kembar</td>
-<td>dua kursus bernama SQL Dasar</td>
+<td><span class="sel"><code class="utuh">UNIQUE</code></span></td>
+<td data-k="Artinya"><span class="sel">tidak boleh kembar</span></td>
+<td data-k="Contoh pelanggaran yang ditolak"><span class="sel">dua kursus bernama SQL Dasar</span></td>
 </tr>
 <tr>
-<td><code>CHECK (...)</code></td>
-<td>isi harus memenuhi syarat</td>
-<td>jam pelatihan -5</td>
+<td><span class="sel"><code class="utuh">CHECK (...)</code></span></td>
+<td data-k="Artinya"><span class="sel">isi harus memenuhi syarat</span></td>
+<td data-k="Contoh pelanggaran yang ditolak"><span class="sel">jam pelatihan -5</span></td>
 </tr>
 <tr>
-<td><code>DEFAULT x</code></td>
-<td>nilai kalau tidak diisi</td>
-<td>tidak menolak apa pun, hanya mengisi</td>
+<td><span class="sel"><code class="utuh">DEFAULT x</code></span></td>
+<td data-k="Artinya"><span class="sel">nilai kalau tidak diisi</span></td>
+<td data-k="Contoh pelanggaran yang ditolak"><span class="sel">tidak menolak apa pun, hanya mengisi</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Aturan ini kelihatan merepotkan sampai kamu sadar bandingannya: membersihkan data kotor berbulan-bulan kemudian, seperti di modul sebelumnya. Coba buktikan sendiri. Di kotak atas, ganti <code>16</code> jadi <code>-16</code> lalu jalankan. Database menolak, dan memberi tahu aturan mana yang dilanggar.</p>
+<p>Aturan ini kelihatan merepotkan sampai kamu sadar bandingannya: membersihkan data kotor berbulan-bulan kemudian, seperti di modul sebelumnya. Coba buktikan sendiri. Di kotak atas, ganti <code class="utuh">16</code> jadi <code class="utuh">-16</code> lalu jalankan. Database menolak, dan memberi tahu aturan mana yang dilanggar.</p>
 <h2 id="memilih-tipe-data">Memilih tipe data<a class="heading-anchor" href="#memilih-tipe-data" aria-label="Tautan ke bagian Memilih tipe data">#</a></h2>
 <p>SQLite longgar soal tipe. Database lain ketat, dan pilihanmu berpengaruh pada ukuran, kecepatan, dan ketepatan hitungan.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Isinya</th>
@@ -118,41 +119,41 @@
 </thead>
 <tbody>
 <tr>
-<td>Bilangan bulat</td>
-<td><code>integer</code>, <code>bigint</code></td>
-<td><code>INT</code>, <code>BIGINT</code></td>
-<td><code>INTEGER</code></td>
+<td><span class="sel">Bilangan bulat</span></td>
+<td data-k="PostgreSQL"><span class="sel"><code class="utuh">integer</code>, <code class="utuh">bigint</code></span></td>
+<td data-k="MySQL"><span class="sel"><code class="utuh">INT</code>, <code class="utuh">BIGINT</code></span></td>
+<td data-k="SQLite"><span class="sel"><code class="utuh">INTEGER</code></span></td>
 </tr>
 <tr>
-<td>Uang</td>
-<td><code>numeric(14,2)</code></td>
-<td><code>DECIMAL(14,2)</code></td>
-<td><code>INTEGER</code> dalam rupiah</td>
+<td><span class="sel">Uang</span></td>
+<td data-k="PostgreSQL"><span class="sel"><code class="utuh">numeric(14,2)</code></span></td>
+<td data-k="MySQL"><span class="sel"><code class="utuh">DECIMAL(14,2)</code></span></td>
+<td data-k="SQLite"><span class="sel"><code class="utuh">INTEGER</code> dalam rupiah</span></td>
 </tr>
 <tr>
-<td>Teks</td>
-<td><code>text</code>, <code>varchar(100)</code></td>
-<td><code>VARCHAR(100)</code></td>
-<td><code>TEXT</code></td>
+<td><span class="sel">Teks</span></td>
+<td data-k="PostgreSQL"><span class="sel"><code class="utuh">text</code>, <code class="utuh">varchar(100)</code></span></td>
+<td data-k="MySQL"><span class="sel"><code class="utuh">VARCHAR(100)</code></span></td>
+<td data-k="SQLite"><span class="sel"><code class="utuh">TEXT</code></span></td>
 </tr>
 <tr>
-<td>Tanggal</td>
-<td><code>date</code></td>
-<td><code>DATE</code></td>
-<td><code>TEXT</code> bentuk <code>2026-12-31</code></td>
+<td><span class="sel">Tanggal</span></td>
+<td data-k="PostgreSQL"><span class="sel"><code class="utuh">date</code></span></td>
+<td data-k="MySQL"><span class="sel"><code class="utuh">DATE</code></span></td>
+<td data-k="SQLite"><span class="sel"><code class="utuh">TEXT</code> bentuk <code class="utuh">2026-12-31</code></span></td>
 </tr>
 <tr>
-<td>Ya atau tidak</td>
-<td><code>boolean</code></td>
-<td><code>TINYINT(1)</code></td>
-<td><code>INTEGER</code> 0 atau 1</td>
+<td><span class="sel">Ya atau tidak</span></td>
+<td data-k="PostgreSQL"><span class="sel"><code class="utuh">boolean</code></span></td>
+<td data-k="MySQL"><span class="sel"><code class="utuh">TINYINT(1)</code></span></td>
+<td data-k="SQLite"><span class="sel"><code class="utuh">INTEGER</code> 0 atau 1</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Uang jangan disimpan sebagai <code>REAL</code> atau <code>FLOAT</code>. Bilangan pecahan di komputer tidak persis: <code>0.1 + 0.2</code> menghasilkan <code>0.30000000000000004</code>. Selisih sekecil itu cukup untuk membuat laporan keuangan tidak pernah cocok.</p>
+<p>Uang jangan disimpan sebagai <code class="utuh">REAL</code> atau <code class="utuh">FLOAT</code>. Bilangan pecahan di komputer tidak persis: <code class="utuh">0.1 + 0.2</code> menghasilkan <code class="utuh">0.30000000000000004</code>. Selisih sekecil itu cukup untuk membuat laporan keuangan tidak pernah cocok.</p>
 <p>Nomor telepon, NIK, dan kode pos adalah teks walaupun isinya angka. Patokannya sederhana: kalau tidak masuk akal untuk dijumlahkan, simpan sebagai teks. Nol di depan juga selamat.</p>
 <h2 id="foreign-key-aturan-antar-tabel">Foreign key: aturan antar tabel<a class="heading-anchor" href="#foreign-key-aturan-antar-tabel" aria-label="Tautan ke bagian Foreign key: aturan antar tabel">#</a></h2>
-<p>Tabel <code>pendaftaran</code> mencatat siapa ikut kursus apa. Ia tidak menyimpan nama orang atau nama kursus, cukup id-nya.</p>
+<p>Tabel <code class="utuh">pendaftaran</code> mencatat siapa ikut kursus apa. Ia tidak menyimpan nama orang atau nama kursus, cukup id-nya.</p>
 <div class="lab" data-lab="sql"><div class="lab__kode"><pre><code><span class="k-k">CREATE</span><span class="k-w"> </span><span class="k-k">TABLE</span><span class="k-w"> </span><span class="k-n">kursus</span><span class="k-w"> </span><span class="k-p">(</span>
 <span class="k-w">  </span><span class="k-n">kursus_id</span><span class="k-w"> </span><span class="k-nb">INTEGER</span><span class="k-w"> </span><span class="k-k">PRIMARY</span><span class="k-w"> </span><span class="k-k">KEY</span><span class="k-p">,</span>
 <span class="k-w">  </span><span class="k-n">nama</span><span class="k-w">      </span><span class="k-nb">TEXT</span><span class="k-w"> </span><span class="k-k">NOT</span><span class="k-w"> </span><span class="k-k">NULL</span><span class="k-w"> </span><span class="k-k">UNIQUE</span>
@@ -177,12 +178,12 @@
 <span class="k-k">JOIN</span><span class="k-w"> </span><span class="k-n">kursus</span><span class="k-w">   </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-k">c</span><span class="k-w"> </span><span class="k-k">ON</span><span class="k-w"> </span><span class="k-k">c</span><span class="k-p">.</span><span class="k-n">kursus_id</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">p</span><span class="k-p">.</span><span class="k-n">kursus_id</span>
 <span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">k</span><span class="k-p">.</span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">p</span><span class="k-p">.</span><span class="k-n">tanggal</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>nama</th><th>kursus</th><th>tanggal</th><th class=num>nilai</th></tr></thead><tbody><tr><td>Bagas Harahap</td><td>Excel Lanjutan</td><td>2026-09-10</td><td class=num>88</td></tr><tr><td>Bagas Harahap</td><td>SQL Dasar</td><td>2026-10-02</td><td><i class="kosong">NULL</i></td></tr><tr><td>Hendra Sembiring</td><td>SQL Dasar</td><td>2026-10-02</td><td class=num>74</td></tr></tbody></table></div><p class="lab__jumlah">3 baris</p></div></div>
 <p>Ada tiga hal di sini.</p>
-<p><code>REFERENCES</code> membuat database menolak pendaftaran untuk karyawan yang tidak ada. Coba ganti <code>KRY-0090</code> jadi <code>KRY-9999</code>.</p>
-<p><code>PRIMARY KEY (karyawan_id, kursus_id)</code> memakai dua kolom sekaligus. Satu orang boleh ikut banyak kursus, satu kursus boleh diikuti banyak orang, tapi pasangan yang sama hanya boleh sekali.</p>
+<p><code class="utuh">REFERENCES</code> membuat database menolak pendaftaran untuk karyawan yang tidak ada. Coba ganti <code class="utuh">KRY-0090</code> jadi <code class="utuh">KRY-9999</code>.</p>
+<p><code>PRIMARY KEY (<wbr>karyawan_id, kursus_id)</code> memakai dua kolom sekaligus. Satu orang boleh ikut banyak kursus, satu kursus boleh diikuti banyak orang, tapi pasangan yang sama hanya boleh sekali.</p>
 <p>Tabel penghubung seperti ini jawaban baku untuk hubungan banyak ke banyak. Pelamar dan lowongan, karyawan dan proyek, produk dan pesanan, semuanya memakai pola yang sama.</p>
 <p>Satu catatan khusus SQLite: aturan foreign key baru diperiksa setelah <code>PRAGMA foreign_keys = ON</code> dijalankan. Kotak di halaman ini sudah menyalakannya. Di DB Browser for SQLite, centangnya ada di Edit Pragmas. PostgreSQL dan MySQL menyalakannya sejak awal.</p>
 <h2 id="update-dan-delete-tanpa-penyesalan">UPDATE dan DELETE tanpa penyesalan<a class="heading-anchor" href="#update-dan-delete-tanpa-penyesalan" aria-label="Tautan ke bagian UPDATE dan DELETE tanpa penyesalan">#</a></h2>
-<p>Dua perintah ini tidak punya tombol undo. Kebiasaan yang menyelamatkan banyak orang: tulis <code>SELECT</code> dulu dengan <code>WHERE</code> yang sama, lihat baris mana yang kena, baru ganti jadi <code>UPDATE</code> atau <code>DELETE</code>.</p>
+<p>Dua perintah ini tidak punya tombol undo. Kebiasaan yang menyelamatkan banyak orang: tulis <code class="utuh">SELECT</code> dulu dengan <code class="utuh">WHERE</code> yang sama, lihat baris mana yang kena, baru ganti jadi <code class="utuh">UPDATE</code> atau <code class="utuh">DELETE</code>.</p>
 <div class="lab" data-lab="sql"><div class="lab__kode"><pre><code><span class="k-c1">-- langkah 1: lihat dulu siapa yang kena</span>
 <span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">id</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">nama</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">kota</span><span class="k-w"> </span><span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span><span class="k-w"> </span><span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">kota</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Makassar'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'IT'</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>id</th><th>nama</th><th>kota</th></tr></thead><tbody><tr><td>KRY-0202</td><td>Reza Lubis</td><td>Makassar</td></tr></tbody></table></div><p class="lab__jumlah">1 baris</p></div></div>
 <div class="lab" data-lab="sql"><div class="lab__kode"><pre><code><span class="k-c1">-- langkah 2: syaratnya sama persis, perintahnya diganti</span>
@@ -194,7 +195,7 @@
 <span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">karyawan</span>
 <span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">status</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Aktif'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'IT'</span>
 <span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">kota</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>kota</th><th class=num>n</th></tr></thead><tbody><tr><td>Bandung</td><td class=num>5</td></tr><tr><td>Jakarta</td><td class=num>11</td></tr><tr><td>Medan</td><td class=num>3</td></tr><tr><td>Surabaya</td><td class=num>4</td></tr></tbody></table></div><p class="lab__jumlah">4 baris</p></div></div>
-<p><code>UPDATE</code> tanpa <code>WHERE</code> mengubah seluruh tabel. Kalau kamu pernah mendengar cerita orang memindahkan semua karyawan ke satu kota dalam satu detik, itulah sebabnya.</p>
+<p><code class="utuh">UPDATE</code> tanpa <code class="utuh">WHERE</code> mengubah seluruh tabel. Kalau kamu pernah mendengar cerita orang memindahkan semua karyawan ke satu kota dalam satu detik, itulah sebabnya.</p>
 <h2 id="transaksi">Transaksi<a class="heading-anchor" href="#transaksi" aria-label="Tautan ke bagian Transaksi">#</a></h2>
 <p>Kadang dua perubahan harus berhasil bersama atau tidak sama sekali. Contohnya memindahkan anggaran antar departemen: yang satu dikurangi, yang lain ditambah. Kalau listrik mati di tengahnya, uangnya hilang.</p>
 <div class="lab" data-lab="sql"><div class="lab__kode"><pre><code><span class="k-k">BEGIN</span><span class="k-p">;</span>
@@ -205,12 +206,12 @@
 <span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">target_headcount</span>
 <span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">departemen</span>
 <span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">IN</span><span class="k-w"> </span><span class="k-p">(</span><span class="k-s1">'IT'</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-s1">'Operasional'</span><span class="k-p">);</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th class=num>target_headcount</th></tr></thead><tbody><tr><td>IT</td><td class=num>29</td></tr><tr><td>Operasional</td><td class=num>52</td></tr></tbody></table></div><p class="lab__jumlah">2 baris</p></div></div>
-<p><code>BEGIN</code> membuka transaksi, <code>COMMIT</code> mengesahkan semuanya. Kalau di tengah jalan kamu melihat ada yang salah, tulis <code>ROLLBACK</code> dan semua kembali seperti sebelum <code>BEGIN</code>. Saat bekerja di database sungguhan, biasakan: <code>BEGIN</code>, jalankan perubahan, <code>SELECT</code> untuk memeriksa, baru <code>COMMIT</code> atau <code>ROLLBACK</code>.</p>
+<p><code class="utuh">BEGIN</code> membuka transaksi, <code class="utuh">COMMIT</code> mengesahkan semuanya. Kalau di tengah jalan kamu melihat ada yang salah, tulis <code class="utuh">ROLLBACK</code> dan semua kembali seperti sebelum <code class="utuh">BEGIN</code>. Saat bekerja di database sungguhan, biasakan: <code class="utuh">BEGIN</code>, jalankan perubahan, <code class="utuh">SELECT</code> untuk memeriksa, baru <code class="utuh">COMMIT</code> atau <code class="utuh">ROLLBACK</code>.</p>
 <h2 id="tiga-pertanyaan-untuk-memecah-tabel">Tiga pertanyaan untuk memecah tabel<a class="heading-anchor" href="#tiga-pertanyaan-untuk-memecah-tabel" aria-label="Tautan ke bagian Tiga pertanyaan untuk memecah tabel">#</a></h2>
 <p>Istilah resminya normalisasi. Kamu tidak perlu menghafal bentuk normal satu sampai lima. Tiga pertanyaan ini mencakup hampir semua kasus:</p>
 <ol>
-<li><strong>Apakah satu sel berisi lebih dari satu nilai?</strong> Kolom <code>keahlian</code> berisi <code>Excel, SQL, Python</code> harus dipecah jadi tabel sendiri, satu keahlian satu baris.</li>
-<li><strong>Apakah ada kolom yang nilainya mengikuti kolom lain, bukan mengikuti kuncinya?</strong> Kalau <code>penyedia</code> selalu mengikuti <code>kursus</code>, ia milik tabel kursus.</li>
+<li><strong>Apakah satu sel berisi lebih dari satu nilai?</strong> Kolom <code class="utuh">keahlian</code> berisi <code class="utuh">Excel, SQL, Python</code> harus dipecah jadi tabel sendiri, satu keahlian satu baris.</li>
+<li><strong>Apakah ada kolom yang nilainya mengikuti kolom lain, bukan mengikuti kuncinya?</strong> Kalau <code class="utuh">penyedia</code> selalu mengikuti <code class="utuh">kursus</code>, ia milik tabel kursus.</li>
 <li><strong>Apakah ada kolom yang bisa dihitung dari kolom lain?</strong> Usia bisa dihitung dari tanggal lahir. Jangan disimpan, karena besok sudah salah.</li>
 </ol>
 <p>Pengecualiannya tabel untuk laporan. Di sana data sengaja digabung lagi supaya query analis pendek. Itu dibahas di level Senior.</p>
@@ -218,9 +219,9 @@
 <div class="lab" data-lab="sql"><div class="lab__kode"><pre><code><span class="k-k">ALTER</span><span class="k-w"> </span><span class="k-k">TABLE</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">ADD</span><span class="k-w"> </span><span class="k-k">COLUMN</span><span class="k-w"> </span><span class="k-n">lantai</span><span class="k-w"> </span><span class="k-nb">INTEGER</span><span class="k-p">;</span>
 <span class="k-k">UPDATE</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">SET</span><span class="k-w"> </span><span class="k-n">lantai</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-mi">3</span><span class="k-w"> </span><span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">IN</span><span class="k-w"> </span><span class="k-p">(</span><span class="k-s1">'IT'</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-s1">'HR'</span><span class="k-p">);</span>
 <span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">target_headcount</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">lantai</span><span class="k-w"> </span><span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th class=num>target_headcount</th><th class=num>lantai</th></tr></thead><tbody><tr><td>HR</td><td class=num>20</td><td class=num>3</td></tr><tr><td>IT</td><td class=num>26</td><td class=num>3</td></tr><tr><td>Keuangan</td><td class=num>22</td><td><i class="kosong">NULL</i></td></tr><tr><td>Legal</td><td class=num>3</td><td><i class="kosong">NULL</i></td></tr><tr><td>Marketing</td><td class=num>34</td><td><i class="kosong">NULL</i></td></tr><tr><td>Operasional</td><td class=num>55</td><td><i class="kosong">NULL</i></td></tr><tr><td>Sales</td><td class=num>35</td><td><i class="kosong">NULL</i></td></tr></tbody></table></div><p class="lab__jumlah">7 baris</p></div></div>
-<p>Kolom baru terisi <code>NULL</code> untuk semua baris lama. Menambah kolom aman. Menghapus atau mengganti nama kolom berbahaya, karena laporan dan aplikasi yang memakainya langsung rusak.</p>
+<p>Kolom baru terisi <code class="utuh">NULL</code> untuk semua baris lama. Menambah kolom aman. Menghapus atau mengganti nama kolom berbahaya, karena laporan dan aplikasi yang memakainya langsung rusak.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -230,43 +231,43 @@
 </thead>
 <tbody>
 <tr>
-<td>Semua baris berubah</td>
-<td><code>UPDATE</code> tanpa <code>WHERE</code></td>
-<td><code>SELECT</code> dulu, pakai transaksi</td>
+<td><span class="sel">Semua baris berubah</span></td>
+<td data-k="Penyebab"><span class="sel"><code class="utuh">UPDATE</code> tanpa <code class="utuh">WHERE</code></span></td>
+<td data-k="Perbaikan"><span class="sel"><code class="utuh">SELECT</code> dulu, pakai transaksi</span></td>
 </tr>
 <tr>
-<td>Data anak menggantung tanpa induk</td>
-<td>foreign key tidak dipasang</td>
-<td><code>REFERENCES</code>, dan nyalakan pragma di SQLite</td>
+<td><span class="sel">Data anak menggantung tanpa induk</span></td>
+<td data-k="Penyebab"><span class="sel">foreign key tidak dipasang</span></td>
+<td data-k="Perbaikan"><span class="sel"><code class="utuh">REFERENCES</code>, dan nyalakan pragma di SQLite</span></td>
 </tr>
 <tr>
-<td>Nol di depan nomor telepon hilang</td>
-<td>disimpan sebagai angka</td>
-<td>simpan sebagai teks</td>
+<td><span class="sel">Nol di depan nomor telepon hilang</span></td>
+<td data-k="Penyebab"><span class="sel">disimpan sebagai angka</span></td>
+<td data-k="Perbaikan"><span class="sel">simpan sebagai teks</span></td>
 </tr>
 <tr>
-<td>Selisih beberapa rupiah</td>
-<td>uang disimpan sebagai <code>REAL</code></td>
-<td><code>INTEGER</code> atau <code>numeric</code></td>
+<td><span class="sel">Selisih beberapa rupiah</span></td>
+<td data-k="Penyebab"><span class="sel">uang disimpan sebagai <code class="utuh">REAL</code></span></td>
+<td data-k="Perbaikan"><span class="sel"><code class="utuh">INTEGER</code> atau <code class="utuh">numeric</code></span></td>
 </tr>
 <tr>
-<td>Harus mengubah banyak baris untuk satu fakta</td>
-<td>tabel belum dipecah</td>
-<td>pindahkan fakta itu ke tabelnya sendiri</td>
+<td><span class="sel">Harus mengubah banyak baris untuk satu fakta</span></td>
+<td data-k="Penyebab"><span class="sel">tabel belum dipecah</span></td>
+<td data-k="Perbaikan"><span class="sel">pindahkan fakta itu ke tabelnya sendiri</span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-7.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat tabel <code>ruang</code> dengan kolom <code>ruang_id</code> (kunci), <code>nama</code> (wajib, unik), dan <code>kapasitas</code> (wajib, lebih dari 0). Isi dua ruang: <code>Merapi</code> untuk 8 orang dan <code>Bromo</code> untuk 20 orang. Lalu tampilkan <code>nama</code> dan <code>kapasitas</code>, urut dari kapasitas terbesar.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.1"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["nama", "kapasitas"], "baris": [["Bromo", 20], ["Merapi", 8]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
-<div class="soal" id="soal-7.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Naikkan gaji semua Staff IT yang aktif sebesar 5 persen, dibulatkan ke rupiah penuh dengan <code>CAST(ROUND(...) AS INTEGER)</code>. Lalu tampilkan <code>nama</code> dan <code>gaji_pokok</code> mereka, urut dari gaji terbesar.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.2"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["nama", "gaji_pokok"], "baris": [["Eko Sembiring", 13177500], ["Eko Hartono", 13125000], ["Ilham Nugroho", 12337500], ["Citra Pohan", 12127500], ["Lestari Ramadhan", 11970000], ["Andi Hidayat", 11655000], ["Zahra Saputra", 11392500], ["Dinda Ramadhan", 10867500], ["Eka Firmansyah", 10710000], ["Yusuf Susanto", 10552500], ["Rizky Simanjuntak", 10290000], ["Teguh Sinaga", 10237500], ["Gilang Halim", 10132500], ["Zahra Hartono", 9397500], ["Reza Lubis", 9345000], ["Reza Rahman", 9135000], ["Aditya Harahap", 8505000], ["Oki Harahap", 7875000]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
-<div class="soal" id="soal-7.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Hapus dari <code>data_kotor</code> semua baris yang kotanya kosong, lalu tampilkan sisa barisnya sebagai <code>sisa</code>.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.3"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["sisa"], "baris": [[43]], "urut": false}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
-<div class="soal" id="soal-7.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>Buat tabel <code>mentor</code> yang menghubungkan karyawan dengan mentornya: <code>karyawan_id</code> (kunci, merujuk <code>karyawan</code>) dan <code>mentor_id</code> (wajib, merujuk <code>karyawan</code>), dengan aturan orang tidak boleh jadi mentor dirinya sendiri. Isi satu baris: <code>KRY-0226</code> dimentori <code>KRY-0290</code>. Tampilkan nama keduanya sebagai <code>karyawan</code> dan <code>mentor</code>.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.4"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["karyawan", "mentor"], "baris": [["Teguh Purnomo", "Putri Harahap"]], "urut": false}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="sq-07" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Merancang tabel</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "sq-07", "title": "Merancang tabel", "questions": [{"id": "sq-07-01", "q": "Apa yang dijamin oleh `PRIMARY KEY`?", "options": ["Kolomnya selalu berisi angka yang berurutan", "Barisnya tidak bisa dihapus oleh orang lain", "Tabelnya selalu tersimpan urut menurut kolom itu", "Nilainya unik dan mengenali tepat satu baris"], "answer": 3, "explain": "Kunci utama mengenali satu baris. Isinya boleh angka atau teks, yang penting unik dan tidak kosong."}, {"id": "sq-07-02", "q": "Kenapa gaji sebaiknya tidak disimpan sebagai `REAL` atau `FLOAT`?", "options": ["Tidak bisa diurutkan dari yang terbesar", "Ukurannya dua kali lebih besar daripada teks", "Tidak bisa menyimpan angka di atas satu juta", "Bilangan pecahan di komputer tidak persis, jadi muncul selisih kecil"], "answer": 3, "explain": "`0.1 + 0.2` tidak persis 0,3 dalam bentuk pecahan biner. Untuk uang pakai `INTEGER` atau `numeric`."}, {"id": "sq-07-03", "q": "Sebelum menjalankan `DELETE ... WHERE ...` di database kerja, langkah aman apa yang dilakukan lebih dulu?", "options": ["`SELECT` dengan `WHERE` yang sama untuk melihat baris yang kena", "Menghapus indeks supaya prosesnya cepat", "Menjalankan `DELETE` tanpa `WHERE` di salinannya", "Mengubah nama tabel supaya tidak dipakai orang lain"], "answer": 0, "explain": "Lihat dulu baris mana yang akan hilang. Kalau bisa, bungkus dengan `BEGIN` supaya masih bisa `ROLLBACK`."}, {"id": "sq-07-04", "q": "Hubungan karyawan dan kursus: satu orang bisa ikut banyak kursus, satu kursus diikuti banyak orang. Rancangannya?", "options": ["Tabel penghubung berisi pasangan `karyawan_id` dan `kursus_id`", "Kolom `kursus` berisi daftar yang dipisah koma", "Kolom `kursus_1`, `kursus_2`, `kursus_3` di tabel karyawan", "Kolom `karyawan_id` di tabel kursus"], "answer": 0, "explain": "Hubungan banyak ke banyak selalu diselesaikan dengan tabel ketiga yang menyimpan pasangannya."}, {"id": "sq-07-05", "q": "Aturan mana yang menolak jam pelatihan bernilai negatif?", "options": ["`DEFAULT 0`", "`NOT NULL`", "`UNIQUE (jam)`", "`CHECK (jam > 0)`"], "answer": 3, "explain": "`CHECK` memeriksa syarat pada isinya. `NOT NULL` hanya memastikan ada isinya."}, {"id": "sq-07-06", "q": "Kolom mana yang sebaiknya tidak disimpan di tabel karyawan?", "options": ["Usia, karena bisa dihitung dari tanggal lahir", "Nama, karena bisa ada yang kembar", "Tanggal masuk, karena jarang berubah", "Id departemen, karena ada di tabel lain"], "answer": 0, "explain": "Nilai yang bisa dihitung akan basi. Simpan tanggal lahirnya, hitung usianya saat dibutuhkan."}, {"id": "sq-07-07", "q": "Apa fungsi `ROLLBACK`?", "options": ["Menyimpan perubahan ke tabel cadangan", "Mengembalikan tabel yang dihapus minggu lalu", "Mengulang perintah terakhir yang gagal", "Membatalkan semua perubahan sejak `BEGIN`"], "answer": 3, "explain": "`ROLLBACK` hanya berlaku untuk transaksi yang belum di-`COMMIT`. Setelah `COMMIT`, perubahan sudah sah."}, {"id": "sq-07-08", "q": "Nomor telepon `081234567890` disimpan sebagai apa?", "options": ["`INTEGER`, karena isinya angka semua", "Teks, supaya nol di depan tidak hilang", "`REAL`, karena angkanya panjang", "`DATE`, karena panjangnya tetap"], "answer": 1, "explain": "Kalau tidak masuk akal untuk dijumlahkan, simpan sebagai teks."}, {"id": "sq-07-09", "q": "Apa yang terjadi kalau `REFERENCES karyawan (id)` aktif dan kamu mendaftarkan `KRY-9999` yang tidak ada?", "options": ["Ditolak, karena induknya tidak ditemukan", "Diterima, dengan `karyawan_id` diganti `NULL`", "Diterima, dan karyawan baru dibuat otomatis", "Ditolak, karena teks tidak boleh jadi kunci"], "answer": 0, "explain": "Itulah gunanya foreign key: tidak ada baris anak yang menunjuk ke induk yang tidak ada."}, {"id": "sq-07-10", "q": "Data pelatihan disimpan di satu tabel besar. Peserta terakhir sebuah kursus dihapus, dan informasi kursusnya ikut hilang. Apa akar masalahnya?", "options": ["Kursusnya tidak punya indeks", "Fakta tentang kursus menumpang di baris peserta", "Tabelnya tidak punya cukup banyak kolom", "`DELETE` seharusnya diganti dengan `UPDATE`"], "answer": 1, "explain": "Fakta tentang kursus harus punya tabel sendiri supaya tetap ada walaupun pesertanya kosong."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="sq-06-subquery-dan-himpunan.html"><span class="pager__hint">Sebelumnya, Junior</span><span class="pager__title">Subquery &amp; himpunan</span></a><a class="pager__link pager__link--next" href="sq-04-query-bertingkat.html"><span class="pager__hint">Berikutnya, Intermediate</span><span class="pager__title">Query bertingkat &amp; studi kasus</span></a></nav></div></div></div>
+<div class="soal" id="soal-7.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat tabel <code class="utuh">ruang</code> dengan kolom <code class="utuh">ruang_id</code> (kunci), <code class="utuh">nama</code> (wajib, unik), dan <code class="utuh">kapasitas</code> (wajib, lebih dari 0). Isi dua ruang: <code class="utuh">Merapi</code> untuk 8 orang dan <code class="utuh">Bromo</code> untuk 20 orang. Lalu tampilkan <code class="utuh">nama</code> dan <code class="utuh">kapasitas</code>, urut dari kapasitas terbesar.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.1"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["nama", "kapasitas"], "baris": [["Bromo", 20], ["Merapi", 8]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
+<div class="soal" id="soal-7.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Naikkan gaji semua Staff IT yang aktif sebesar 5 persen, dibulatkan ke rupiah penuh dengan <code>CAST(<wbr>ROUND(<wbr>...) AS INTEGER)</code>. Lalu tampilkan <code class="utuh">nama</code> dan <code class="utuh">gaji_pokok</code> mereka, urut dari gaji terbesar.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.2"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["nama", "gaji_pokok"], "baris": [["Eko Sembiring", 13177500], ["Eko Hartono", 13125000], ["Ilham Nugroho", 12337500], ["Citra Pohan", 12127500], ["Lestari Ramadhan", 11970000], ["Andi Hidayat", 11655000], ["Zahra Saputra", 11392500], ["Dinda Ramadhan", 10867500], ["Eka Firmansyah", 10710000], ["Yusuf Susanto", 10552500], ["Rizky Simanjuntak", 10290000], ["Teguh Sinaga", 10237500], ["Gilang Halim", 10132500], ["Zahra Hartono", 9397500], ["Reza Lubis", 9345000], ["Reza Rahman", 9135000], ["Aditya Harahap", 8505000], ["Oki Harahap", 7875000]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
+<div class="soal" id="soal-7.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Hapus dari <code class="utuh">data_kotor</code> semua baris yang kotanya kosong, lalu tampilkan sisa barisnya sebagai <code class="utuh">sisa</code>.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.3"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["sisa"], "baris": [[43]], "urut": false}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
+<div class="soal" id="soal-7.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>Buat tabel <code class="utuh">mentor</code> yang menghubungkan karyawan dengan mentornya: <code class="utuh">karyawan_id</code> (kunci, merujuk <code class="utuh">karyawan</code>) dan <code class="utuh">mentor_id</code> (wajib, merujuk <code class="utuh">karyawan</code>), dengan aturan orang tidak boleh jadi mentor dirinya sendiri. Isi satu baris: <code class="utuh">KRY-0226</code> dimentori <code class="utuh">KRY-0290</code>. Tampilkan nama keduanya sebagai <code class="utuh">karyawan</code> dan <code class="utuh">mentor</code>.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="7.4"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["karyawan", "mentor"], "baris": [["Teguh Purnomo", "Putri Harahap"]], "urut": false}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="sq-07" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Merancang tabel</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "sq-07", "title": "Merancang tabel", "questions": [{"id": "sq-07-01", "q": "Apa yang dijamin oleh `PRIMARY KEY`?", "options": ["Kolomnya selalu berisi angka yang berurutan", "Barisnya tidak bisa dihapus oleh orang lain", "Tabelnya selalu tersimpan urut menurut kolom itu", "Nilainya unik dan mengenali tepat satu baris"], "answer": 3, "explain": "Kunci utama mengenali satu baris. Isinya boleh angka atau teks, yang penting unik dan tidak kosong."}, {"id": "sq-07-02", "q": "Kenapa gaji sebaiknya tidak disimpan sebagai `REAL` atau `FLOAT`?", "options": ["Tidak bisa diurutkan dari yang terbesar", "Ukurannya dua kali lebih besar daripada teks", "Tidak bisa menyimpan angka di atas satu juta", "Bilangan pecahan di komputer tidak persis, jadi muncul selisih kecil"], "answer": 3, "explain": "`0.1 + 0.2` tidak persis 0,3 dalam bentuk pecahan biner. Untuk uang pakai `INTEGER` atau `numeric`."}, {"id": "sq-07-03", "q": "Sebelum menjalankan `DELETE ... WHERE ...` di database kerja, langkah aman apa yang dilakukan lebih dulu?", "options": ["`SELECT` dengan `WHERE` yang sama untuk melihat baris yang kena", "Menghapus indeks supaya prosesnya cepat", "Menjalankan `DELETE` tanpa `WHERE` di salinannya", "Mengubah nama tabel supaya tidak dipakai orang lain"], "answer": 0, "explain": "Lihat dulu baris mana yang akan hilang. Kalau bisa, bungkus dengan `BEGIN` supaya masih bisa `ROLLBACK`."}, {"id": "sq-07-04", "q": "Hubungan karyawan dan kursus: satu orang bisa ikut banyak kursus, satu kursus diikuti banyak orang. Rancangannya?", "options": ["Tabel penghubung berisi pasangan `karyawan_id` dan `kursus_id`", "Kolom `kursus` berisi daftar yang dipisah koma", "Kolom `kursus_1`, `kursus_2`, `kursus_3` di tabel karyawan", "Kolom `karyawan_id` di tabel kursus"], "answer": 0, "explain": "Hubungan banyak ke banyak selalu diselesaikan dengan tabel ketiga yang menyimpan pasangannya."}, {"id": "sq-07-05", "q": "Aturan mana yang menolak jam pelatihan bernilai negatif?", "options": ["`DEFAULT 0`", "`NOT NULL`", "`UNIQUE (jam)`", "`CHECK (jam > 0)`"], "answer": 3, "explain": "`CHECK` memeriksa syarat pada isinya. `NOT NULL` hanya memastikan ada isinya."}, {"id": "sq-07-06", "q": "Kolom mana yang sebaiknya tidak disimpan di tabel karyawan?", "options": ["Usia, karena bisa dihitung dari tanggal lahir", "Nama, karena bisa ada yang kembar", "Tanggal masuk, karena jarang berubah", "Id departemen, karena ada di tabel lain"], "answer": 0, "explain": "Nilai yang bisa dihitung akan basi. Simpan tanggal lahirnya, hitung usianya saat dibutuhkan."}, {"id": "sq-07-07", "q": "Apa fungsi `ROLLBACK`?", "options": ["Menyimpan perubahan ke tabel cadangan", "Mengembalikan tabel yang dihapus minggu lalu", "Mengulang perintah terakhir yang gagal", "Membatalkan semua perubahan sejak `BEGIN`"], "answer": 3, "explain": "`ROLLBACK` hanya berlaku untuk transaksi yang belum di-`COMMIT`. Setelah `COMMIT`, perubahan sudah sah."}, {"id": "sq-07-08", "q": "Nomor telepon `081234567890` disimpan sebagai apa?", "options": ["`INTEGER`, karena isinya angka semua", "Teks, supaya nol di depan tidak hilang", "`REAL`, karena angkanya panjang", "`DATE`, karena panjangnya tetap"], "answer": 1, "explain": "Kalau tidak masuk akal untuk dijumlahkan, simpan sebagai teks."}, {"id": "sq-07-09", "q": "Apa yang terjadi kalau `REFERENCES karyawan (id)` aktif dan kamu mendaftarkan `KRY-9999` yang tidak ada?", "options": ["Ditolak, karena induknya tidak ditemukan", "Diterima, dengan `karyawan_id` diganti `NULL`", "Diterima, dan karyawan baru dibuat otomatis", "Ditolak, karena teks tidak boleh jadi kunci"], "answer": 0, "explain": "Itulah gunanya foreign key: tidak ada baris anak yang menunjuk ke induk yang tidak ada."}, {"id": "sq-07-10", "q": "Data pelatihan disimpan di satu tabel besar. Peserta terakhir sebuah kursus dihapus, dan informasi kursusnya ikut hilang. Apa akar masalahnya?", "options": ["Kursusnya tidak punya indeks", "Fakta tentang kursus menumpang di baris peserta", "Tabelnya tidak punya cukup banyak kolom", "`DELETE` seharusnya diganti dengan `UPDATE`"], "answer": 1, "explain": "Fakta tentang kursus harus punya tabel sendiri supaya tetap ada walaupun pesertanya kosong."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="sq-06-subquery-dan-himpunan.html"><span class="pager__hint">Sebelumnya, Junior</span><span class="pager__title">Subquery &amp; himpunan</span></a><a class="pager__link pager__link--next" href="sq-04-query-bertingkat.html"><span class="pager__hint">Berikutnya, Intermediate</span><span class="pager__title">Query bertingkat &amp; studi kasus</span></a></nav></div></div></div>
     </main>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script><script type="module" src="assets/lab.js?v=3983a579"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script><script type="module" src="assets/lab.js?v=3983a579"></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Model &amp; kualitas data | SQL</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Merancang tabel fakta dan dimensi, menulis definisi metrik di satu tempat, menyimpan riwayat, dan menguji data sebelum dipakai.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="sq-11-model-dan-kualitas-data" data-jalur="sq" data-minutes="95">
@@ -39,11 +39,12 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-sq">SQL</a><span>Senior</span><span>Modul 2 dari 3</span></nav><h1>Model &amp; kualitas data</h1><p class="bab__lead">Membangun data yang dipercaya satu perusahaan. Analis junior menulis query yang benar. Analis senior membuat orang lain sulit menulis query yang salah.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Merancang tabel fakta dan dimensi</li><li>Membuat view untuk definisi metrik</li><li>Menulis tes kualitas data</li></ul></div><p class="bab__info">Sekitar 1 jam 35 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="sq"><img class="batu__siang" src="assets/batu/spiritus-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/spiritus-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="sq">Bongkahan</b><br><span data-langkah-untuk="sq">0 dari 28 langkah SQL</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#dua-jenis-database">Dua jenis database</a></li><li><a class="toc__link" href="#fakta-dan-dimensi">Fakta dan dimensi</a></li><li><a class="toc__link" href="#satu-definisi-satu-tempat">Satu definisi, satu tempat</a></li><li><a class="toc__link" href="#menyimpan-riwayat">Menyimpan riwayat</a></li><li><a class="toc__link" href="#menguji-data-seperti-menguji-kode">Menguji data seperti menguji kode</a></li><li><a class="toc__link" href="#pipa-data-yang-boleh-dijalankan-dua-kali">Pipa data yang boleh dijalankan dua kali</a></li><li><a class="toc__link" href="#yang-ditulis-di-dokumentasi">Yang ditulis di dokumentasi</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><h2 id="dua-jenis-database">Dua jenis database<a class="heading-anchor" href="#dua-jenis-database" aria-label="Tautan ke bagian Dua jenis database">#</a></h2>
 <p>Aplikasi absensi, kasir, dan rekrutmen menyimpan data untuk mencatat kejadian secepat mungkin. Tabelnya banyak dan kecil-kecil, sesuai aturan normalisasi di modul Merancang tabel. Laporan butuh kebalikannya: sedikit tabel, mudah digabung, cepat dihitung untuk jutaan baris.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th></th>
@@ -53,24 +54,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Dipakai untuk</td>
-<td>mencatat satu transaksi</td>
-<td>meringkas banyak transaksi</td>
+<td><span class="sel">Dipakai untuk</span></td>
+<td data-k="Database aplikasi"><span class="sel">mencatat satu transaksi</span></td>
+<td data-k="Database analitik"><span class="sel">meringkas banyak transaksi</span></td>
 </tr>
 <tr>
-<td>Query khas</td>
-<td>cari pesanan nomor 1042</td>
-<td>total penjualan per kota per bulan</td>
+<td><span class="sel">Query khas</span></td>
+<td data-k="Database aplikasi"><span class="sel">cari pesanan nomor 1042</span></td>
+<td data-k="Database analitik"><span class="sel">total penjualan per kota per bulan</span></td>
 </tr>
 <tr>
-<td>Bentuk</td>
-<td>banyak tabel ternormalisasi</td>
-<td>fakta dan dimensi</td>
+<td><span class="sel">Bentuk</span></td>
+<td data-k="Database aplikasi"><span class="sel">banyak tabel ternormalisasi</span></td>
+<td data-k="Database analitik"><span class="sel">fakta dan dimensi</span></td>
 </tr>
 <tr>
-<td>Contoh</td>
-<td>PostgreSQL, MySQL</td>
-<td>BigQuery, Snowflake, DuckDB</td>
+<td><span class="sel">Contoh</span></td>
+<td data-k="Database aplikasi"><span class="sel">PostgreSQL, MySQL</span></td>
+<td data-k="Database analitik"><span class="sel">BigQuery, Snowflake, DuckDB</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -105,11 +106,11 @@
 <span class="k-k">JOIN</span><span class="k-w"> </span><span class="k-n">dim_bulan</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">b</span><span class="k-w"> </span><span class="k-k">ON</span><span class="k-w"> </span><span class="k-n">b</span><span class="k-p">.</span><span class="k-n">bulan_id</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">f</span><span class="k-p">.</span><span class="k-n">bulan_id</span>
 <span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">f</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-w"> </span><span class="k-k">IN</span><span class="k-w"> </span><span class="k-p">(</span><span class="k-s1">'IT'</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-s1">'Sales'</span><span class="k-p">)</span>
 <span class="k-k">GROUP</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">b</span><span class="k-p">.</span><span class="k-n">kuartal</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">f</span><span class="k-p">.</span><span class="k-n">departemen</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>kuartal</th><th>departemen</th><th class=num>bulan</th><th class=num>rata_karyawan</th></tr></thead><tbody><tr><td>K1</td><td>IT</td><td class=num>3</td><td class=num>20</td></tr><tr><td>K1</td><td>Sales</td><td class=num>3</td><td class=num>34</td></tr><tr><td>K2</td><td>IT</td><td class=num>3</td><td class=num>22.3</td></tr><tr><td>K2</td><td>Sales</td><td class=num>3</td><td class=num>32.3</td></tr><tr><td>K3</td><td>IT</td><td class=num>3</td><td class=num>24</td></tr><tr><td>K3</td><td>Sales</td><td class=num>3</td><td class=num>28.7</td></tr><tr><td>K4</td><td>IT</td><td class=num>1</td><td class=num>23</td></tr><tr><td>K4</td><td>Sales</td><td class=num>1</td><td class=num>28</td></tr></tbody></table></div><p class="lab__jumlah">8 baris</p></div></div>
-<p>Setelah tabel ini ada, pertanyaan "rata-rata karyawan Sales per kuartal" cukup satu <code>GROUP BY</code>. Orang yang tidak paham logika tanggal masuk dan keluar pun tidak bisa salah, karena logikanya sudah dikerjakan sekali di tempat yang benar.</p>
+<p>Setelah tabel ini ada, pertanyaan "rata-rata karyawan Sales per kuartal" cukup satu <code class="utuh">GROUP BY</code>. Orang yang tidak paham logika tanggal masuk dan keluar pun tidak bisa salah, karena logikanya sudah dikerjakan sekali di tempat yang benar.</p>
 <p>Perhatikan jebakan jumlah. Karyawan yang sama muncul di sepuluh bulan. Menjumlahkan semua baris untuk mendapat "total karyawan 2026" akan menghitung orang yang sama sepuluh kali. Fakta seperti ini disebut <em>semi-additive</em>: boleh dijumlahkan antar departemen, tidak boleh dijumlahkan antar bulan.</p>
 <h2 id="satu-definisi-satu-tempat">Satu definisi, satu tempat<a class="heading-anchor" href="#satu-definisi-satu-tempat" aria-label="Tautan ke bagian Satu definisi, satu tempat">#</a></h2>
 <p>Tanya tiga orang berapa turnover perusahaan, dan kamu bisa mendapat tiga angka. Yang satu menghitung karyawan yang diberhentikan, yang lain tidak. Yang satu memakai jumlah karyawan awal tahun, yang lain rata-rata. Semuanya merasa benar.</p>
-<p>Tulis definisinya sebagai <code>VIEW</code>. View adalah query yang diberi nama dan dipakai seperti tabel.</p>
+<p>Tulis definisinya sebagai <code class="utuh">VIEW</code>. View adalah query yang diberi nama dan dipakai seperti tabel.</p>
 <div class="lab" data-lab="sql"><div class="lab__kode"><pre><code><span class="k-k">CREATE</span><span class="k-w"> </span><span class="k-k">VIEW</span><span class="k-w"> </span><span class="k-n">v_turnover_2026</span><span class="k-w"> </span><span class="k-k">AS</span>
 <span class="k-k">WITH</span><span class="k-w"> </span><span class="k-n">dasar</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-p">(</span>
 <span class="k-w">  </span><span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">,</span>
@@ -129,7 +130,7 @@
 <span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">v_turnover_2026</span>
 <span class="k-k">ORDER</span><span class="k-w"> </span><span class="k-k">BY</span><span class="k-w"> </span><span class="k-n">turnover</span><span class="k-w"> </span><span class="k-k">DESC</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th class=num>keluar</th><th class=num>keluar_sukarela</th><th class=num>turnover</th><th class=num>turnover_sukarela</th></tr></thead><tbody><tr><td>Sales</td><td class=num>12</td><td class=num>12</td><td class=num>40</td><td class=num>40</td></tr><tr><td>Marketing</td><td class=num>5</td><td class=num>5</td><td class=num>15.4</td><td class=num>15.4</td></tr><tr><td>Keuangan</td><td class=num>2</td><td class=num>2</td><td class=num>10</td><td class=num>10</td></tr><tr><td>Operasional</td><td class=num>4</td><td class=num>4</td><td class=num>8</td><td class=num>8</td></tr><tr><td>HR</td><td class=num>1</td><td class=num>1</td><td class=num>5.3</td><td class=num>5.3</td></tr><tr><td>IT</td><td class=num>1</td><td class=num>1</td><td class=num>4.9</td><td class=num>4.9</td></tr></tbody></table></div><p class="lab__jumlah">6 baris</p></div></div>
 <p>Sekarang dashboard, laporan bulanan, dan Excel atasanmu mengambil dari view yang sama. Kalau definisinya disepakati berubah, kamu mengubahnya di satu tempat.</p>
-<p>Perlu dicatat, view tidak menyimpan hasil. Setiap dipanggil, query di dalamnya berjalan lagi. Kalau berat, simpan hasilnya jadi tabel yang diperbarui terjadwal. Di PostgreSQL ada <code>MATERIALIZED VIEW</code> untuk itu.</p>
+<p>Perlu dicatat, view tidak menyimpan hasil. Setiap dipanggil, query di dalamnya berjalan lagi. Kalau berat, simpan hasilnya jadi tabel yang diperbarui terjadwal. Di PostgreSQL ada <code class="utuh">MATERIALIZED VIEW</code> untuk itu.</p>
 <h2 id="menyimpan-riwayat">Menyimpan riwayat<a class="heading-anchor" href="#menyimpan-riwayat" aria-label="Tautan ke bagian Menyimpan riwayat">#</a></h2>
 <p>Bulan ini Ayu pindah dari Marketing ke Sales. Kamu mengubah barisnya. Besok, laporan tahun lalu ikut berubah: semua pencapaian Ayu di Marketing tiba-tiba tercatat di Sales.</p>
 <p>Caranya jangan menimpa. Beri setiap versi masa berlaku.</p>
@@ -150,7 +151,7 @@
 <span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">riwayat_jabatan</span>
 <span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">karyawan_id</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'KRY-0226'</span>
 <span class="k-w">  </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-s1">'2026-05-15'</span><span class="k-w"> </span><span class="k-k">BETWEEN</span><span class="k-w"> </span><span class="k-n">berlaku_dari</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">berlaku_sampai</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>departemen</th><th>level</th></tr></thead><tbody><tr><td>Sales</td><td>Staff</td></tr></tbody></table></div><p class="lab__jumlah">1 baris</p></div></div>
-<p>Pertanyaan "apa jabatannya pada 15 Mei 2026" sekarang punya jawaban yang tidak akan berubah. Teknik ini dikenal sebagai <em>slowly changing dimension</em> tipe 2. Tanggal <code>9999-12-31</code> hanya penanda bahwa versi itu masih berlaku, supaya <code>BETWEEN</code> tetap bekerja tanpa menangani <code>NULL</code>.</p>
+<p>Pertanyaan "apa jabatannya pada 15 Mei 2026" sekarang punya jawaban yang tidak akan berubah. Teknik ini dikenal sebagai <em>slowly changing dimension</em> tipe 2. Tanggal <code class="utuh">9999-12-31</code> hanya penanda bahwa versi itu masih berlaku, supaya <code class="utuh">BETWEEN</code> tetap bekerja tanpa menangani <code class="utuh">NULL</code>.</p>
 <h2 id="menguji-data-seperti-menguji-kode">Menguji data seperti menguji kode<a class="heading-anchor" href="#menguji-data-seperti-menguji-kode" aria-label="Tautan ke bagian Menguji data seperti menguji kode">#</a></h2>
 <p>Data rusak jarang berteriak. Ia menyelinap lewat file yang kolomnya bergeser, id yang kembar, atau tanggal keluar yang lebih awal daripada tanggal masuk. Tulis tesnya sebagai query, dan jalankan setiap kali data baru datang.</p>
 <p>Polanya: setiap tes menghitung baris yang melanggar. Hasil yang diharapkan selalu nol.</p>
@@ -171,7 +172,7 @@
 <span class="k-w"> </span><span class="k-k">WHERE</span><span class="k-w"> </span><span class="k-n">tahap_terakhir</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-s1">'Offering'</span><span class="k-w"> </span><span class="k-k">AND</span><span class="k-w"> </span><span class="k-n">tgl_offer</span><span class="k-w"> </span><span class="k-k">IS</span><span class="k-w"> </span><span class="k-k">NULL</span>
 <span class="k-k">UNION</span><span class="k-w"> </span><span class="k-k">ALL</span>
 <span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-s1">'id kembar di data_kotor'</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-o">-</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-k">DISTINCT</span><span class="k-w"> </span><span class="k-n">id</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">data_kotor</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th>tes</th><th class=num>pelanggaran</th></tr></thead><tbody><tr><td>id karyawan kembar</td><td class=num>0</td></tr><tr><td>keluar sebelum masuk</td><td class=num>0</td></tr><tr><td>status dan tanggal tidak cocok</td><td class=num>0</td></tr><tr><td>departemen tidak dikenal</td><td class=num>0</td></tr><tr><td>gaji di luar kewajaran</td><td class=num>0</td></tr><tr><td>tahap Offering tanpa tanggal</td><td class=num>0</td></tr><tr><td>id kembar di data_kotor</td><td class=num>5</td></tr></tbody></table></div><p class="lab__jumlah">7 baris</p></div></div>
-<p>Enam tes pertama lulus. Yang terakhir menemukan 5 baris kembar di <code>data_kotor</code>, persis tugas tes itu.</p>
+<p>Enam tes pertama lulus. Yang terakhir menemukan 5 baris kembar di <code class="utuh">data_kotor</code>, persis tugas tes itu.</p>
 <p>Enam jenis pemeriksaan yang layak dimiliki setiap tabel penting:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -227,7 +228,7 @@
 <span class="k-k">ON</span><span class="k-w"> </span><span class="k-n">CONFLICT</span><span class="k-w"> </span><span class="k-p">(</span><span class="k-n">bulan</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">departemen</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">DO</span><span class="k-w"> </span><span class="k-k">UPDATE</span><span class="k-w"> </span><span class="k-k">SET</span><span class="k-w"> </span><span class="k-n">pelamar</span><span class="k-w"> </span><span class="k-o">=</span><span class="k-w"> </span><span class="k-n">excluded</span><span class="k-p">.</span><span class="k-n">pelamar</span><span class="k-p">;</span>
 
 <span class="k-k">SELECT</span><span class="k-w"> </span><span class="k-k">COUNT</span><span class="k-p">(</span><span class="k-o">*</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">baris</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-k">SUM</span><span class="k-p">(</span><span class="k-n">pelamar</span><span class="k-p">)</span><span class="k-w"> </span><span class="k-k">AS</span><span class="k-w"> </span><span class="k-n">total_pelamar</span><span class="k-w"> </span><span class="k-k">FROM</span><span class="k-w"> </span><span class="k-n">ringkasan</span><span class="k-p">;</span></code></pre></div><div class="lab__hasil"><div class="lab__tabel"><table><thead><tr><th class=num>baris</th><th class=num>total_pelamar</th></tr></thead><tbody><tr><td class=num>52</td><td class=num>240</td></tr></tbody></table></div><p class="lab__jumlah">1 baris</p></div></div>
-<p>Totalnya tetap 240, sama dengan jumlah baris di <code>rekrutmen</code>. <code>excluded</code> adalah nama untuk baris yang baru saja ditolak karena kuncinya sudah ada. Sintaks yang sama berlaku di PostgreSQL. MySQL memakai <code>ON DUPLICATE KEY UPDATE</code>.</p>
+<p>Totalnya tetap 240, sama dengan jumlah baris di <code class="utuh">rekrutmen</code>. <code class="utuh">excluded</code> adalah nama untuk baris yang baru saja ditolak karena kuncinya sudah ada. Sintaks yang sama berlaku di PostgreSQL. MySQL memakai <code>ON DUPLICATE KEY UPDATE</code>.</p>
 <h2 id="yang-ditulis-di-dokumentasi">Yang ditulis di dokumentasi<a class="heading-anchor" href="#yang-ditulis-di-dokumentasi" aria-label="Tautan ke bagian Yang ditulis di dokumentasi">#</a></h2>
 <p>Tabel tanpa keterangan akan ditafsirkan sesuka pembacanya. Cukup lima hal per tabel:</p>
 <ol>
@@ -238,7 +239,7 @@
 <li>Siapa yang bisa ditanya.</li>
 </ol>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -248,38 +249,38 @@
 </thead>
 <tbody>
 <tr>
-<td>Total membengkak setelah digabung</td>
-<td><em>grain</em> kedua tabel berbeda</td>
-<td>ringkas sampai <em>grain</em>-nya sama, baru gabungkan</td>
+<td><span class="sel">Total membengkak setelah digabung</span></td>
+<td data-k="Penyebab"><span class="sel"><em>grain</em> kedua tabel berbeda</span></td>
+<td data-k="Perbaikan"><span class="sel">ringkas sampai <em>grain</em>-nya sama, baru gabungkan</span></td>
 </tr>
 <tr>
-<td>Angka yang sama berbeda di dua laporan</td>
-<td>definisi ditulis ulang di tiap laporan</td>
-<td>satu view untuk satu metrik</td>
+<td><span class="sel">Angka yang sama berbeda di dua laporan</span></td>
+<td data-k="Penyebab"><span class="sel">definisi ditulis ulang di tiap laporan</span></td>
+<td data-k="Perbaikan"><span class="sel">satu view untuk satu metrik</span></td>
 </tr>
 <tr>
-<td>Laporan lama berubah sendiri</td>
-<td>riwayat ditimpa</td>
-<td>simpan versi dengan masa berlaku</td>
+<td><span class="sel">Laporan lama berubah sendiri</span></td>
+<td data-k="Penyebab"><span class="sel">riwayat ditimpa</span></td>
+<td data-k="Perbaikan"><span class="sel">simpan versi dengan masa berlaku</span></td>
 </tr>
 <tr>
-<td>Data dobel setelah skrip diulang</td>
-<td>hanya <code>INSERT</code></td>
-<td>hapus per periode, atau <em>upsert</em></td>
+<td><span class="sel">Data dobel setelah skrip diulang</span></td>
+<td data-k="Penyebab"><span class="sel">hanya <code class="utuh">INSERT</code></span></td>
+<td data-k="Perbaikan"><span class="sel">hapus per periode, atau <em>upsert</em></span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-11.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat view <code>v_funnel_sumber</code> berisi <code>sumber</code>, <code>pelamar</code>, dan <code>diterima</code> dari tabel <code>rekrutmen</code>, lalu tampilkan isinya urut dari <code>diterima</code> terbanyak, kemudian <code>sumber</code>.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="11.1"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["sumber", "pelamar", "diterima"], "baris": [["Jobstreet", 73, 8], ["Referral", 29, 8], ["LinkedIn", 71, 6], ["Kampus", 35, 3], ["Website", 32, 1]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
-<div class="soal" id="soal-11.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Tulis dua tes untuk <code>rekrutmen</code>, digabung dengan <code>UNION ALL</code>, kolomnya <code>tes</code> dan <code>pelanggaran</code>: (1) <code>offer sebelum melamar</code>, tanggal offer lebih awal daripada tanggal melamar; (2) <code>diterima tanpa tanggal mulai</code>, status Diterima tapi <code>tgl_mulai_kerja</code> kosong.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="11.2"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["tes", "pelanggaran"], "baris": [["offer sebelum melamar", 0], ["diterima tanpa tanggal mulai", 0]], "urut": false}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
-<div class="soal" id="soal-11.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Buat <code>fakta_keluar</code> dari <code>karyawan</code> dengan <em>grain</em> satu baris per orang yang keluar: <code>karyawan_id</code>, <code>departemen</code>, <code>bulan</code> (bentuk <code>2026-01</code>), dan <code>masa_kerja_hari</code> (bilangan bulat). Lalu tampilkan rata-rata <code>masa_kerja_hari</code> per departemen sebagai <code>rata_hari</code> (dibulatkan), urut dari yang terpendek.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="11.3"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["departemen", "rata_hari"], "baris": [["IT", 503.0], ["Operasional", 507.0], ["Sales", 793.0], ["Marketing", 863.0], ["HR", 942.0], ["Keuangan", 1206.0]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
+<div class="soal" id="soal-11.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat view <code class="utuh">v_funnel_sumber</code> berisi <code class="utuh">sumber</code>, <code class="utuh">pelamar</code>, dan <code class="utuh">diterima</code> dari tabel <code class="utuh">rekrutmen</code>, lalu tampilkan isinya urut dari <code class="utuh">diterima</code> terbanyak, kemudian <code class="utuh">sumber</code>.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="11.1"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["sumber", "pelamar", "diterima"], "baris": [["Jobstreet", 73, 8], ["Referral", 29, 8], ["LinkedIn", 71, 6], ["Kampus", 35, 3], ["Website", 32, 1]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
+<div class="soal" id="soal-11.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Tulis dua tes untuk <code class="utuh">rekrutmen</code>, digabung dengan <code class="utuh">UNION ALL</code>, kolomnya <code class="utuh">tes</code> dan <code class="utuh">pelanggaran</code>: (1) <code class="utuh">offer sebelum melamar</code>, tanggal offer lebih awal daripada tanggal melamar; (2) <code>diterima tanpa tanggal mulai</code>, status Diterima tapi <code class="utuh">tgl_mulai_kerja</code> kosong.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="11.2"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["tes", "pelanggaran"], "baris": [["offer sebelum melamar", 0], ["diterima tanpa tanggal mulai", 0]], "urut": false}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
+<div class="soal" id="soal-11.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Buat <code class="utuh">fakta_keluar</code> dari <code class="utuh">karyawan</code> dengan <em>grain</em> satu baris per orang yang keluar: <code class="utuh">karyawan_id</code>, <code class="utuh">departemen</code>, <code class="utuh">bulan</code> (bentuk <code class="utuh">2026-01</code>), dan <code class="utuh">masa_kerja_hari</code> (bilangan bulat). Lalu tampilkan rata-rata <code class="utuh">masa_kerja_hari</code> per departemen sebagai <code class="utuh">rata_hari</code> (dibulatkan), urut dari yang terpendek.</p></div><div class="lab lab--soal" data-lab="sql" data-soal="11.3"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{"kolom": ["departemen", "rata_hari"], "baris": [["IT", 503.0], ["Operasional", 507.0], ["Sales", 793.0], ["Marketing", 863.0], ["HR", 942.0], ["Keuangan", 1206.0]], "urut": true}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div></div>
 <p><strong>11.4 (rancangan)</strong> Pilih satu proses di kampus atau kantormu, misalnya peminjaman buku atau cuti. Tulis <em>grain</em> tabel faktanya dalam satu kalimat, sebutkan tiga dimensinya, dan tiga tes kualitas data yang akan kamu pasang. Bandingkan dengan daftar enam pemeriksaan di atas.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="sq-11" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Model &amp; kualitas data</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "sq-11", "title": "Model & kualitas data", "questions": [{"id": "sq-11-01", "q": "Apa yang dimaksud *grain* sebuah tabel fakta?", "options": ["Tingkat kecepatan query di tabel itu", "Kolom yang dipakai sebagai kunci utama", "Apa yang diwakili oleh satu baris", "Jumlah baris di dalam tabelnya"], "answer": 2, "explain": "Kalimat \"satu baris mewakili ...\" harus bisa diselesaikan sebelum tabelnya dibuat."}, {"id": "sq-11-02", "q": "Mana yang termasuk dimensi, bukan fakta?", "options": ["Lama proses rekrutmen dalam hari", "Jumlah jam lembur per hari", "Nama dan level karyawan", "Nilai penjualan per transaksi"], "answer": 2, "explain": "Dimensi berisi keterangan untuk menyaring dan mengelompokkan. Fakta berisi angka yang diukur."}, {"id": "sq-11-03", "q": "Kenapa definisi turnover sebaiknya ditulis sebagai view?", "options": ["Supaya hasilnya tersimpan dan tidak dihitung lagi", "Supaya datanya tidak bisa dibaca orang lain", "Supaya tabel aslinya boleh dihapus", "Supaya semua laporan memakai rumus yang sama"], "answer": 3, "explain": "Kalau rumusnya berubah, cukup diubah di satu tempat dan semua laporan ikut."}, {"id": "sq-11-04", "q": "Tabel `fakta_headcount` berisi satu baris per karyawan per akhir bulan. Hitungan mana yang salah?", "options": ["Menjumlahkan semua baris untuk mendapat jumlah karyawan setahun", "Merata-ratakan jumlah per bulan untuk mendapat rata-rata setahun", "Menghitung baris per departemen di satu bulan", "Menghitung baris satu bulan untuk mendapat jumlah karyawan bulan itu"], "answer": 0, "explain": "Orang yang sama muncul di banyak bulan. Fakta ini tidak boleh dijumlahkan antar waktu."}, {"id": "sq-11-05", "q": "Karyawan pindah departemen. Cara mencatat supaya laporan tahun lalu tidak berubah?", "options": ["Mengubah kolom departemen di baris yang ada", "Menulis departemen lama di kolom catatan", "Menambah baris baru dengan masa berlaku, baris lama ditutup", "Menghapus baris lama lalu menambah baris baru"], "answer": 2, "explain": "Itu inti *slowly changing dimension* tipe 2: setiap versi punya tanggal mulai dan tanggal selesai."}, {"id": "sq-11-06", "q": "Tes kualitas data yang baik menghasilkan apa kalau datanya sehat?", "options": ["Satu baris berisi kata lulus", "Daftar kolom yang terisi", "Nol baris pelanggaran", "Jumlah seluruh baris tabel"], "answer": 2, "explain": "Tes menghitung pelanggaran. Nol berarti aman, dan angka selain nol langsung menunjukkan seberapa besar masalahnya."}, {"id": "sq-11-07", "q": "Skrip harian gagal di tengah dan dijalankan ulang. Sifat apa yang mencegah data jadi dobel?", "options": ["*Idempotent*, hasilnya sama walaupun diulang", "*Correlated*, bergantung pada baris luar", "*Covering*, semua kolomnya ada di indeks", "*Normalized*, tiap fakta di satu tempat"], "answer": 0, "explain": "Caranya hapus per periode sebelum mengisi, atau pakai `ON CONFLICT DO UPDATE`."}, {"id": "sq-11-08", "q": "Menggabungkan tabel bulanan dengan tabel harian membuat totalnya membengkak. Penyebabnya?", "options": ["Tabel harian selalu berisi data yang salah", "`JOIN` tidak boleh dipakai pada kolom tanggal", "*Grain* keduanya berbeda sehingga baris bulanan terulang", "Tabel bulanan tidak punya indeks"], "answer": 2, "explain": "Ringkas tabel harian ke tingkat bulan dulu, baru gabungkan."}, {"id": "sq-11-09", "q": "Tes `(status = 'Aktif') \u003c> (tanggal_keluar IS NULL)` memeriksa jenis kualitas yang mana?", "options": ["Keunikan kunci utamanya", "Rentang nilai yang wajar", "Konsistensi antara dua kolom yang berkaitan", "Kesegaran data terakhir"], "answer": 2, "explain": "Karyawan aktif seharusnya tidak punya tanggal keluar. Kalau tidak cocok, salah satu kolomnya salah."}, {"id": "sq-11-10", "q": "Apa beda utama database aplikasi dan database analitik?", "options": ["Yang satu memakai SQL, yang lain tidak", "Yang satu menyimpan teks, yang lain hanya angka", "Yang satu gratis, yang lain selalu berbayar", "Yang satu dioptimalkan untuk mencatat, yang lain untuk meringkas"], "answer": 3, "explain": "Bentuk tabelnya mengikuti pekerjaannya: banyak tabel kecil untuk mencatat, fakta dan dimensi untuk laporan."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="sq-10-query-cepat.html"><span class="pager__hint">Sebelumnya, Senior</span><span class="pager__title">Query cepat</span></a><a class="pager__link pager__link--next" href="sq-12-kasus-senior.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Kasus senior &amp; wawancara</span></a></nav></div></div></div>
     </main>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script><script type="module" src="assets/lab.js?v=3983a579"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script><script type="module" src="assets/lab.js?v=3983a579"></script>
 </body>
 </html>

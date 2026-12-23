@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lookup, tanggal, teks | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Tujuan modul: mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-04-excel-lookup-tanggal-teks" data-jalur="da" data-minutes="180">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Junior</span><span>Modul 1 dari 3</span></nav><h1>Lookup, tanggal, teks</h1><p class="bab__lead">Mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Mengambil data antartabel dengan VLOOKUP dan INDEX MATCH</li><li>Menghitung usia dan masa kerja</li><li>Memecah dan menggabungkan teks</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#lookup-mencari-data-berdasarkan-kunci">Lookup: mencari data berdasarkan kunci</a></li><li><a class="toc__link" href="#tanggal">Tanggal</a></li><li><a class="toc__link" href="#teks">Teks</a></li><li><a class="toc__link" href="#rumus-dinamis-unique-sort-filter">Rumus dinamis: UNIQUE, SORT, FILTER</a></li><li><a class="toc__link" href="#lookup-dengan-dua-syarat">Lookup dengan dua syarat</a></li><li><a class="toc__link" href="#hari-kerja-dan-akhir-bulan">Hari kerja dan akhir bulan</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-04">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
@@ -51,7 +52,7 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
-<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> dan sheet <strong>Jawaban</strong> dari <a href="da-03-excel-rumus-inti.html">Rumus inti</a>.</p>
+<p><strong>Siapkan:</strong> <code class="utuh">latihan-kerja.xlsx</code> dan sheet <strong>Jawaban</strong> dari <a href="da-03-excel-rumus-inti.html">Rumus inti</a>.</p>
 <blockquote>
 <p>Contoh di modul ini memakai karyawan yang <strong>bukan</strong> bagian soal latihan (terutama KRY-0123), jadi hasilnya boleh kamu cocokkan tanpa membocorkan jawaban.</p>
 </blockquote>
@@ -62,14 +63,14 @@
 <h3 id="cara-berpikir-lookup">Cara berpikir lookup<a class="heading-anchor" href="#cara-berpikir-lookup" aria-label="Tautan ke bagian Cara berpikir lookup">#</a></h3>
 <p>Setiap lookup menjawab tiga pertanyaan:</p>
 <ol>
-<li><strong>Apa yang dicari?</strong> Misalnya <code>KRY-0123</code>.</li>
-<li><strong>Dicari di kolom mana?</strong> Kolom ID (<code>Karyawan!A:A</code>).</li>
-<li><strong>Hasilnya diambil dari kolom mana?</strong> Misalnya kolom gaji (<code>Karyawan!M:M</code>).</li>
+<li><strong>Apa yang dicari?</strong> Misalnya <code class="utuh">KRY-0123</code>.</li>
+<li><strong>Dicari di kolom mana?</strong> Kolom ID (<code class="utuh">Karyawan!A:A</code>).</li>
+<li><strong>Hasilnya diambil dari kolom mana?</strong> Misalnya kolom gaji (<code class="utuh">Karyawan!M:M</code>).</li>
 </ol>
 <p>Excel menemukan baris tempat ID itu berada, lalu mengambil isi kolom hasil <strong>di baris yang sama</strong>.</p>
 <h3 id="xlookup-cara-modern-pakai-ini">XLOOKUP (cara modern, pakai ini)<a class="heading-anchor" href="#xlookup-cara-modern-pakai-ini" aria-label="Tautan ke bagian XLOOKUP (cara modern, pakai ini)">#</a></h3>
 <figure class="diagram" aria-label="Anatomi rumus XLOOKUP">
-<p class="formula__syntax">Bentuk umum: <code>=XLOOKUP(yang_dicari, kolom_tempat_mencari, kolom_hasil, [kalau_tidak_ketemu], [mode_cocok])</code></p>
+<p class="formula__syntax">Bentuk umum: <code>=XLOOKUP(<wbr>yang_dicari, kolom_tempat_mencari, kolom_hasil, [kalau_tidak_ketemu], [mode_cocok])</code></p>
 <p class="formula__line"><code>=XLOOKUP(<span data-n="1">"KRY-0123"</span>, <span data-n="2">Karyawan!A:A</span>, <span data-n="3">Karyawan!M:M</span>)</code><span class="formula__result">→ 8,550,000</span></p>
 <ol class="formula__legend">
 <li data-n="1"><span><b>Cari ini</b>ID karyawan yang dicari.</span></li>
@@ -81,22 +82,22 @@
 
 <p><strong>Langkah demi langkah dengan sel:</strong></p>
 <ol>
-<li>Di sheet Jawaban, ketik <code>KRY-0123</code> di <code>D2</code>.</li>
-<li>Di <code>E2</code> ketik <code>=XLOOKUP(D2,Karyawan!A:A,Karyawan!B:B,&quot;Tidak ada&quot;)</code>, lalu Enter. Hasilnya <strong>Yoga Pratama</strong>.</li>
-<li>Ganti isi <code>D2</code> jadi <code>KRY-0007</code>. Nama di <code>E2</code> langsung berubah. Itulah gunanya merujuk ke sel, bukan mengetik ID langsung di rumus.</li>
-<li>Ganti <code>D2</code> jadi <code>KRY-9999</code>. Hasilnya &quot;Tidak ada&quot;, bukan error.</li>
+<li>Di sheet Jawaban, ketik <code class="utuh">KRY-0123</code> di <code class="utuh">D2</code>.</li>
+<li>Di <code class="utuh">E2</code> ketik <code>=XLOOKUP(<wbr>D2,<wbr>Karyawan!A:A,<wbr>Karyawan!B:B,<wbr>&quot;Tidak ada&quot;)</code>, lalu Enter. Hasilnya <strong>Yoga Pratama</strong>.</li>
+<li>Ganti isi <code class="utuh">D2</code> jadi <code class="utuh">KRY-0007</code>. Nama di <code class="utuh">E2</code> langsung berubah. Itulah gunanya merujuk ke sel, bukan mengetik ID langsung di rumus.</li>
+<li>Ganti <code class="utuh">D2</code> jadi <code class="utuh">KRY-9999</code>. Hasilnya &quot;Tidak ada&quot;, bukan error.</li>
 </ol>
 <p>Kelebihan XLOOKUP:</p>
 <ul>
 <li>Kolom hasil boleh di <strong>kiri</strong> kolom pencarian.</li>
 <li>Defaultnya <strong>cocok persis</strong>, jadi lebih aman.</li>
 <li>Ada argumen &quot;kalau tidak ketemu&quot;, tidak perlu IFERROR.</li>
-<li>Bisa mengembalikan beberapa kolom sekaligus: <code>=XLOOKUP(&quot;KRY-0123&quot;,Karyawan!A:A,Karyawan!F:H)</code> menghasilkan tiga sel berdampingan: <strong>Sales | Staff | Surabaya</strong> (Departemen, Level, Kota).</li>
+<li>Bisa mengembalikan beberapa kolom sekaligus: <code>=XLOOKUP(<wbr>&quot;KRY-0123&quot;,<wbr>Karyawan!A:A,<wbr>Karyawan!F:H)</code> menghasilkan tiga sel berdampingan: <strong>Sales | Staff | Surabaya</strong> (Departemen, Level, Kota).</li>
 </ul>
 <h3 id="vlookup-cara-lama-tetap-wajib-paham">VLOOKUP (cara lama, tetap wajib paham)<a class="heading-anchor" href="#vlookup-cara-lama-tetap-wajib-paham" aria-label="Tautan ke bagian VLOOKUP (cara lama, tetap wajib paham)">#</a></h3>
 <p>Masih sangat banyak dipakai di file perusahaan dan <strong>sering muncul di tes Excel saat rekrutmen</strong>.</p>
 <figure class="diagram" aria-label="Anatomi rumus VLOOKUP">
-<p class="formula__syntax">Bentuk umum: <code>=VLOOKUP(yang_dicari, tabel, nomor_kolom, FALSE)</code></p>
+<p class="formula__syntax">Bentuk umum: <code>=VLOOKUP(<wbr>yang_dicari, tabel, nomor_kolom, FALSE)</code></p>
 <p class="formula__line"><code>=VLOOKUP(<span data-n="1">"KRY-0123"</span>, <span data-n="2">Karyawan!A:Q</span>, <span data-n="3">7</span>, <span data-n="4">FALSE</span>)</code><span class="formula__result">→ Staff</span></p>
 <ol class="formula__legend">
 <li data-n="1"><span><b>Yang dicari</b>ID karyawan; harus ada di kolom paling kiri tabel.</span></li>
@@ -106,8 +107,8 @@
 </ol>
 </figure>
 
-<p><strong>Cara menghitung nomor kolom:</strong> hitung dari kolom <strong>pertama tabel</strong> (bukan dari kolom A lembar kerja), mulai dari 1. Kalau tabelnya <code>Karyawan!A:Q</code>, maka A = 1, B = 2, ..., G = 7, M = 13. Kalau tabelnya dimulai dari kolom C (<code>Karyawan!C:Q</code>), maka C = 1.</p>
-<div class="table-wrap"><table>
+<p><strong>Cara menghitung nomor kolom:</strong> hitung dari kolom <strong>pertama tabel</strong> (bukan dari kolom A lembar kerja), mulai dari 1. Kalau tabelnya <code class="utuh">Karyawan!A:Q</code>, maka A = 1, B = 2, ..., G = 7, M = 13. Kalau tabelnya dimulai dari kolom C (<code class="utuh">Karyawan!C:Q</code>), maka C = 1.</p>
+<div class="table-wrap lebar"><table>
 <thead>
 <tr>
 <th>Kolom</th>
@@ -137,7 +138,7 @@
 <td>Gaji</td>
 </tr>
 <tr>
-<td>Nomor di <code>A:Q</code></td>
+<td>Nomor di <code class="utuh">A:Q</code></td>
 <td>1</td>
 <td>2</td>
 <td>3</td>
@@ -154,7 +155,7 @@
 <ol>
 <li>Kolom yang dicari <strong>harus paling kiri</strong> di tabel.</li>
 <li>Nomor kolom ditulis manual. Kalau ada kolom baru disisipkan, hasilnya bisa diam-diam salah.</li>
-<li><strong>Lupa menulis <code>FALSE</code></strong> adalah kesalahan klasik. Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error.</li>
+<li><strong>Lupa menulis <code class="utuh">FALSE</code></strong> adalah kesalahan klasik. Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error.</li>
 </ol>
 <h3 id="index-match">INDEX + MATCH<a class="heading-anchor" href="#index-match" aria-label="Tautan ke bagian INDEX + MATCH">#</a></h3>
 <p>Kombinasi lama yang fleksibel, sering ditemui di file lama:</p>
@@ -162,10 +163,10 @@
 </code></pre>
 <p>Baca dari dalam ke luar:</p>
 <ol>
-<li><code>MATCH(&quot;KRY-0123&quot;, Karyawan!A:A, 0)</code> mencari <strong>posisi</strong> KRY-0123 di kolom A. Hasilnya <strong>124</strong> (baris 124, karena baris 1 adalah header). Angka <code>0</code> artinya cocok persis.</li>
-<li><code>INDEX(Karyawan!M:M, 124)</code> mengambil isi baris ke-124 dari kolom M: <strong>8,550,000</strong>.</li>
+<li><code>MATCH(<wbr>&quot;KRY-0123&quot;, Karyawan!A:A, 0)</code> mencari <strong>posisi</strong> KRY-0123 di kolom A. Hasilnya <strong>124</strong> (baris 124, karena baris 1 adalah header). Angka <code class="utuh">0</code> artinya cocok persis.</li>
+<li><code>INDEX(<wbr>Karyawan!M:M, 124)</code> mengambil isi baris ke-124 dari kolom M: <strong>8,550,000</strong>.</li>
 </ol>
-<p>Coba blok bagian <code>MATCH(...)</code> di formula bar lalu tekan <strong>F9</strong> untuk melihat angka 124, kemudian tekan <strong>Esc</strong>.</p>
+<p>Coba blok bagian <code class="utuh">MATCH(...)</code> di formula bar lalu tekan <strong>F9</strong> untuk melihat angka 124, kemudian tekan <strong>Esc</strong>.</p>
 <h3 id="lookup-perkiraan-untuk-tabel-rentang">Lookup perkiraan untuk tabel rentang<a class="heading-anchor" href="#lookup-perkiraan-untuk-tabel-rentang" aria-label="Tautan ke bagian Lookup perkiraan untuk tabel rentang">#</a></h3>
 <p>Ada satu kasus di mana pencocokan perkiraan justru yang kita mau, yaitu tabel rentang. Contoh: menentukan grade berdasarkan gaji.</p>
 <div class="table-wrap"><table>
@@ -195,7 +196,7 @@
 <pre><code>=XLOOKUP(M2, $V$2:$V$5, $W$2:$W$5, , -1)
 =VLOOKUP(M2, $V$2:$W$5, 2, TRUE)              ← versi lama, hasilnya sama
 </code></pre>
-<p>Argumen terakhir <code>-1</code> artinya &quot;kalau tidak ada yang persis sama, ambil yang lebih kecil terdekat&quot;. Contoh:</p>
+<p>Argumen terakhir <code class="utuh">-1</code> artinya &quot;kalau tidak ada yang persis sama, ambil yang lebih kecil terdekat&quot;. Contoh:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -221,11 +222,11 @@
 </tr>
 </tbody></table></div>
 <p>Ini lebih rapi daripada IF bertingkat kalau kategorinya banyak, dan batasnya bisa diubah tanpa menyentuh rumus.</p>
-<p>Syarat untuk versi <code>VLOOKUP(..., TRUE)</code>: kolom batas bawah <strong>harus urut dari kecil ke besar</strong>. XLOOKUP dengan <code>-1</code> tidak butuh syarat ini, tapi tetap lebih mudah dibaca kalau urut.</p>
-<p><strong>Jangan lupa <code>$</code>.</strong> Tabel grade harus dikunci (<code>$V$2:$V$5</code>) supaya tidak bergeser saat rumus disalin ke 300 baris.</p>
+<p>Syarat untuk versi <code class="utuh">VLOOKUP(..., TRUE)</code>: kolom batas bawah <strong>harus urut dari kecil ke besar</strong>. XLOOKUP dengan <code class="utuh">-1</code> tidak butuh syarat ini, tapi tetap lebih mudah dibaca kalau urut.</p>
+<p><strong>Jangan lupa <code class="utuh">$</code>.</strong> Tabel grade harus dikunci (<code class="utuh">$V$2:$V$5</code>) supaya tidak bergeser saat rumus disalin ke 300 baris.</p>
 <h2 id="tanggal">Tanggal<a class="heading-anchor" href="#tanggal" aria-label="Tautan ke bagian Tanggal">#</a></h2>
 <p>Ingat dari <a href="da-02-excel-fondasi.html">Fondasi Excel</a>: tanggal adalah angka (nomor urut hari). Semua fungsi tanggal berangkat dari situ.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Fungsi</th>
@@ -235,64 +236,64 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>DATE(th,bl,tgl)</code></td>
-<td>Membuat tanggal</td>
-<td><code>=DATE(2026,12,1)</code></td>
-<td>1 Des 2026 (angka 46357)</td>
+<td><span class="sel"><code class="utuh">DATE(th,bl,tgl)</code></span></td>
+<td data-k="Hasil"><span class="sel">Membuat tanggal</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=DATE(2026,12,1)</code></span></td>
+<td data-k="Hasil contoh"><span class="sel">1 Des 2026 (angka 46357)</span></td>
 </tr>
 <tr>
-<td><code>TODAY()</code></td>
-<td>Tanggal hari ini (berubah setiap hari)</td>
-<td><code>=TODAY()</code></td>
-<td></td>
+<td><span class="sel"><code class="utuh">TODAY()</code></span></td>
+<td data-k="Hasil"><span class="sel">Tanggal hari ini (berubah setiap hari)</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=TODAY()</code></span></td>
+<td data-k="Hasil contoh"><span class="sel"></span></td>
 </tr>
 <tr>
-<td><code>YEAR</code>, <code>MONTH</code>, <code>DAY</code></td>
-<td>Mengambil bagian tanggal</td>
-<td><code>=YEAR(I124)</code></td>
-<td>2023 (tahun masuk KRY-0123)</td>
+<td><span class="sel"><code class="utuh">YEAR</code>, <code class="utuh">MONTH</code>, <code class="utuh">DAY</code></span></td>
+<td data-k="Hasil"><span class="sel">Mengambil bagian tanggal</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=YEAR(I124)</code></span></td>
+<td data-k="Hasil contoh"><span class="sel">2023 (tahun masuk KRY-0123)</span></td>
 </tr>
 <tr>
-<td><code>DATEDIF(awal,akhir,&quot;y&quot;)</code></td>
-<td>Selisih tahun penuh</td>
-<td>Usia, masa kerja</td>
-<td></td>
+<td><span class="sel"><code>DATEDIF(<wbr>awal,<wbr>akhir,<wbr>&quot;y&quot;)</code></span></td>
+<td data-k="Hasil"><span class="sel">Selisih tahun penuh</span></td>
+<td data-k="Contoh"><span class="sel">Usia, masa kerja</span></td>
+<td data-k="Hasil contoh"><span class="sel"></span></td>
 </tr>
 <tr>
-<td><code>DATEDIF(awal,akhir,&quot;m&quot;)</code></td>
-<td>Selisih bulan penuh</td>
-<td>Masa kerja dalam bulan</td>
-<td></td>
+<td><span class="sel"><code>DATEDIF(<wbr>awal,<wbr>akhir,<wbr>&quot;m&quot;)</code></span></td>
+<td data-k="Hasil"><span class="sel">Selisih bulan penuh</span></td>
+<td data-k="Contoh"><span class="sel">Masa kerja dalam bulan</span></td>
+<td data-k="Hasil contoh"><span class="sel"></span></td>
 </tr>
 <tr>
-<td><code>EOMONTH(tgl,0)</code></td>
-<td>Akhir bulan</td>
-<td><code>=EOMONTH(DATE(2020,3,1),0)</code></td>
-<td>31 Mar 2020</td>
+<td><span class="sel"><code class="utuh">EOMONTH(tgl,0)</code></span></td>
+<td data-k="Hasil"><span class="sel">Akhir bulan</span></td>
+<td data-k="Contoh"><span class="sel"><code>=EOMONTH(<wbr>DATE(<wbr>2020,<wbr>3,<wbr>1),<wbr>0)</code></span></td>
+<td data-k="Hasil contoh"><span class="sel">31 Mar 2020</span></td>
 </tr>
 <tr>
-<td><code>NETWORKDAYS(awal,akhir,[libur])</code></td>
-<td>Jumlah hari kerja (Senin–Jumat), bisa dikurangi daftar libur</td>
-<td><code>=NETWORKDAYS(DATE(2026,12,1),DATE(2026,12,31))</code></td>
-<td>23</td>
+<td><span class="sel"><code>NETWORKDAYS(<wbr>awal,<wbr>akhir,<wbr>[libur])</code></span></td>
+<td data-k="Hasil"><span class="sel">Jumlah hari kerja (Senin–Jumat), bisa dikurangi daftar libur</span></td>
+<td data-k="Contoh"><span class="sel"><code>=NETWORKDAYS(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>DATE(<wbr>2026,<wbr>12,<wbr>31))</code></span></td>
+<td data-k="Hasil contoh"><span class="sel">23</span></td>
 </tr>
 <tr>
-<td><code>TEXT(tgl,&quot;mmmm yyyy&quot;)</code></td>
-<td>Tanggal jadi teks</td>
-<td><code>=TEXT(DATE(2026,12,1),&quot;mmmm yyyy&quot;)</code></td>
-<td>December 2026</td>
+<td><span class="sel"><code>TEXT(<wbr>tgl,<wbr>&quot;mmmm yyyy&quot;)</code></span></td>
+<td data-k="Hasil"><span class="sel">Tanggal jadi teks</span></td>
+<td data-k="Contoh"><span class="sel"><code>=TEXT(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;mmmm yyyy&quot;)</code></span></td>
+<td data-k="Hasil contoh"><span class="sel">December 2026</span></td>
 </tr>
 <tr>
-<td><code>WEEKDAY(tgl,2)</code></td>
-<td>Hari ke berapa (1 = Senin)</td>
-<td><code>=WEEKDAY(DATE(2026,12,1),2)</code></td>
-<td>2 (Selasa)</td>
+<td><span class="sel"><code class="utuh">WEEKDAY(tgl,2)</code></span></td>
+<td data-k="Hasil"><span class="sel">Hari ke berapa (1 = Senin)</span></td>
+<td data-k="Contoh"><span class="sel"><code>=WEEKDAY(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>2)</code></span></td>
+<td data-k="Hasil contoh"><span class="sel">2 (Selasa)</span></td>
 </tr>
 </tbody></table></div>
-<p>Contoh NETWORKDAYS dengan libur: kalau sel <code>X1</code> berisi tanggal 25 Desember 2026 (Jumat), <code>=NETWORKDAYS(DATE(2026,12,1),DATE(2026,12,31),X1)</code> menghasilkan 22.</p>
+<p>Contoh NETWORKDAYS dengan libur: kalau sel <code class="utuh">X1</code> berisi tanggal 25 Desember 2026 (Jumat), <code>=NETWORKDAYS(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>DATE(<wbr>2026,<wbr>12,<wbr>31),<wbr>X1)</code> menghasilkan 22.</p>
 <h3 id="datedif-fungsi-tersembunyi">DATEDIF: fungsi tersembunyi<a class="heading-anchor" href="#datedif-fungsi-tersembunyi" aria-label="Tautan ke bagian DATEDIF: fungsi tersembunyi">#</a></h3>
-<p><code>DATEDIF</code> tidak muncul di daftar saran saat diketik, tapi berfungsi. Ini peninggalan versi lama yang tetap dipertahankan. Kamu harus mengetik seluruh argumennya sendiri.</p>
-<pre><code>Usia per 1 Desember 2026
+<p><code class="utuh">DATEDIF</code> tidak muncul di daftar saran saat diketik, tapi berfungsi. Ini peninggalan versi lama yang tetap dipertahankan. Kamu harus mengetik seluruh argumennya sendiri.</p>
+<pre class="lunak"><code>Usia per 1 Desember 2026
 =DATEDIF(D2, DATE(2026,12,1), &quot;y&quot;)
 
 Masa kerja dalam tahun (dengan desimal), untuk karyawan aktif
@@ -309,27 +310,27 @@ Masa kerja dalam tahun (dengan desimal), untuk karyawan aktif
 </thead>
 <tbody><tr>
 <td>Usia</td>
-<td><code>=DATEDIF(D8,DATE(2026,12,1),&quot;y&quot;)</code></td>
+<td><code>=DATEDIF(<wbr>D8,<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;y&quot;)</code></td>
 <td class="num">36</td>
 </tr>
 <tr>
 <td>Masa kerja (bulan)</td>
-<td><code>=DATEDIF(I8,DATE(2026,12,1),&quot;m&quot;)</code></td>
+<td><code>=DATEDIF(<wbr>I8,<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;m&quot;)</code></td>
 <td class="num">81</td>
 </tr>
 <tr>
 <td>Masa kerja (tahun)</td>
-<td><code>=DATEDIF(I8,DATE(2026,12,1),&quot;m&quot;)/12</code></td>
+<td><code>=DATEDIF(<wbr>I8,<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;m&quot;)/12</code></td>
 <td class="num">6.75</td>
 </tr>
 </tbody></table></div>
-<p>Kenapa masa kerja dihitung dari <strong>bulan dibagi 12</strong>, bukan <code>&quot;y&quot;</code>? Karena <code>&quot;y&quot;</code> membulatkan ke bawah: 6 tahun 9 bulan jadi 6. Untuk rata-rata, 6.75 lebih akurat.</p>
-<p>Urutan argumen DATEDIF harus <strong>awal dulu, lalu akhir</strong>. Kalau terbalik, hasilnya <code>#NUM!</code>.</p>
+<p>Kenapa masa kerja dihitung dari <strong>bulan dibagi 12</strong>, bukan <code class="utuh">&quot;y&quot;</code>? Karena <code class="utuh">&quot;y&quot;</code> membulatkan ke bawah: 6 tahun 9 bulan jadi 6. Untuk rata-rata, 6.75 lebih akurat.</p>
+<p>Urutan argumen DATEDIF harus <strong>awal dulu, lalu akhir</strong>. Kalau terbalik, hasilnya <code class="utuh">#NUM!</code>.</p>
 <h3 id="kenapa-memakai-tanggal-acuan-bukan-today">Kenapa memakai tanggal acuan, bukan TODAY()?<a class="heading-anchor" href="#kenapa-memakai-tanggal-acuan-bukan-today" aria-label="Tautan ke bagian Kenapa memakai tanggal acuan, bukan TODAY()?">#</a></h3>
-<p><code>TODAY()</code> berubah setiap hari. Laporan yang kamu buat hari ini akan menunjukkan angka berbeda kalau dibuka bulan depan. Di laporan resmi, biasanya ada <strong>tanggal cut-off</strong> (&quot;data per 1 Desember 2026&quot;). Taruh tanggal itu di satu sel, misalnya <code>Simulasi!C2</code>, dan rujuk dengan <code>$</code>. Semua soal di materi ini memakai 1 Desember 2026.</p>
+<p><code class="utuh">TODAY()</code> berubah setiap hari. Laporan yang kamu buat hari ini akan menunjukkan angka berbeda kalau dibuka bulan depan. Di laporan resmi, biasanya ada <strong>tanggal cut-off</strong> (&quot;data per 1 Desember 2026&quot;). Taruh tanggal itu di satu sel, misalnya <code class="utuh">Simulasi!C2</code>, dan rujuk dengan <code class="utuh">$</code>. Semua soal di materi ini memakai 1 Desember 2026.</p>
 <h3 id="masa-kerja-untuk-yang-sudah-keluar">Masa kerja untuk yang sudah keluar<a class="heading-anchor" href="#masa-kerja-untuk-yang-sudah-keluar" aria-label="Tautan ke bagian Masa kerja untuk yang sudah keluar">#</a></h3>
 <p>Karyawan yang sudah keluar masa kerjanya dihitung sampai tanggal keluar, bukan sampai hari ini:</p>
-<pre><code>=DATEDIF(I2, IF(J2=&quot;&quot;, DATE(2026,12,1), J2), &quot;m&quot;)/12
+<pre class="lunak"><code>=DATEDIF(I2, IF(J2=&quot;&quot;, DATE(2026,12,1), J2), &quot;m&quot;)/12
 </code></pre>
 <p>Contoh KRY-0001: masuk 26 Okt 2017, keluar 18 Sep 2024. Rumus di atas menghasilkan 82 bulan, atau sekitar 6.83 tahun.</p>
 <h3 id="menghitung-kejadian-per-tahun">Menghitung kejadian per tahun<a class="heading-anchor" href="#menghitung-kejadian-per-tahun" aria-label="Tautan ke bagian Menghitung kejadian per tahun">#</a></h3>
@@ -340,10 +341,10 @@ Masa kerja dalam tahun (dengan desimal), untuk karyawan aktif
 Cara 2 (kolom bantu Tahun_Masuk = YEAR(I2), lalu COUNTIFS)
 =COUNTIFS(Karyawan!S:S,2024)
 </code></pre>
-<p>Perhatikan batas atas memakai <code>&quot;&lt;&quot;&amp;DATE(2025,1,1)</code>, bukan <code>&quot;&lt;=&quot;&amp;DATE(2024,12,31)</code>. Keduanya sama untuk tanggal tanpa jam, tapi pola &quot;kurang dari awal periode berikutnya&quot; lebih aman kalau suatu saat datanya punya jam.</p>
+<p>Perhatikan batas atas memakai <code>&quot;&lt;&quot;&amp;DATE(<wbr>2025,<wbr>1,<wbr>1)</code>, bukan <code>&quot;&lt;=&quot;&amp;DATE(<wbr>2024,<wbr>12,<wbr>31)</code>. Keduanya sama untuk tanggal tanpa jam, tapi pola &quot;kurang dari awal periode berikutnya&quot; lebih aman kalau suatu saat datanya punya jam.</p>
 <p>Dengan pola yang sama, jumlah karyawan yang <strong>keluar</strong> sepanjang 2025 adalah 19 (kolom J).</p>
 <h2 id="teks">Teks<a class="heading-anchor" href="#teks" aria-label="Tautan ke bagian Teks">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Fungsi</th>
@@ -352,52 +353,52 @@ Cara 2 (kolom bantu Tahun_Masuk = YEAR(I2), lalu COUNTIFS)
 </tr>
 </thead>
 <tbody><tr>
-<td><code>TRIM</code></td>
-<td>Hapus spasi berlebih</td>
-<td><code>TRIM(&quot;  Kevin Tanjung&quot;)</code> → <code>Kevin Tanjung</code></td>
+<td><span class="sel"><code class="utuh">TRIM</code></span></td>
+<td data-k="Hasil"><span class="sel">Hapus spasi berlebih</span></td>
+<td data-k="Contoh"><span class="sel"><code>TRIM(<wbr>&quot;  Kevin Tanjung&quot;)</code> → <code class="utuh">Kevin Tanjung</code></span></td>
 </tr>
 <tr>
-<td><code>PROPER</code> / <code>UPPER</code> / <code>LOWER</code></td>
-<td>Ubah huruf besar-kecil</td>
-<td><code>PROPER(&quot;AYU WIJAYA&quot;)</code> → <code>Ayu Wijaya</code></td>
+<td><span class="sel"><code class="utuh">PROPER</code> / <code class="utuh">UPPER</code> / <code class="utuh">LOWER</code></span></td>
+<td data-k="Hasil"><span class="sel">Ubah huruf besar-kecil</span></td>
+<td data-k="Contoh"><span class="sel"><code>PROPER(<wbr>&quot;AYU WIJAYA&quot;)</code> → <code class="utuh">Ayu Wijaya</code></span></td>
 </tr>
 <tr>
-<td><code>LEN</code></td>
-<td>Panjang teks</td>
-<td><code>LEN(&quot;KRY-0123&quot;)</code> → 8</td>
+<td><span class="sel"><code class="utuh">LEN</code></span></td>
+<td data-k="Hasil"><span class="sel">Panjang teks</span></td>
+<td data-k="Contoh"><span class="sel"><code>LEN(<wbr>&quot;KRY-0123&quot;)</code> → 8</span></td>
 </tr>
 <tr>
-<td><code>LEFT</code> / <code>RIGHT</code> / <code>MID</code></td>
-<td>Ambil sebagian teks</td>
-<td><code>RIGHT(&quot;KRY-0123&quot;,4)</code> → <code>0123</code></td>
+<td><span class="sel"><code class="utuh">LEFT</code> / <code class="utuh">RIGHT</code> / <code class="utuh">MID</code></span></td>
+<td data-k="Hasil"><span class="sel">Ambil sebagian teks</span></td>
+<td data-k="Contoh"><span class="sel"><code>RIGHT(<wbr>&quot;KRY-0123&quot;,<wbr>4)</code> → <code class="utuh">0123</code></span></td>
 </tr>
 <tr>
-<td><code>FIND</code> / <code>SEARCH</code></td>
-<td>Posisi suatu karakter (SEARCH tidak peduli huruf besar-kecil)</td>
-<td><code>FIND(&quot; &quot;,&quot;Yoga Pratama&quot;)</code> → 5</td>
+<td><span class="sel"><code class="utuh">FIND</code> / <code class="utuh">SEARCH</code></span></td>
+<td data-k="Hasil"><span class="sel">Posisi suatu karakter (SEARCH tidak peduli huruf besar-kecil)</span></td>
+<td data-k="Contoh"><span class="sel"><code>FIND(<wbr>&quot; &quot;,<wbr>&quot;Yoga Pratama&quot;)</code> → 5</span></td>
 </tr>
 <tr>
-<td><code>TEXTBEFORE</code> / <code>TEXTAFTER</code></td>
-<td>Ambil teks sebelum/sesudah pemisah</td>
-<td><code>TEXTAFTER(&quot;Yoga Pratama&quot;,&quot; &quot;)</code> → <code>Pratama</code></td>
+<td><span class="sel"><code class="utuh">TEXTBEFORE</code> / <code class="utuh">TEXTAFTER</code></span></td>
+<td data-k="Hasil"><span class="sel">Ambil teks sebelum/sesudah pemisah</span></td>
+<td data-k="Contoh"><span class="sel"><code>TEXTAFTER(<wbr>&quot;Yoga Pratama&quot;,<wbr>&quot; &quot;)</code> → <code class="utuh">Pratama</code></span></td>
 </tr>
 <tr>
-<td><code>SUBSTITUTE</code></td>
-<td>Ganti teks</td>
-<td><code>SUBSTITUTE(&quot;Rp 7.500.000&quot;,&quot;.&quot;,&quot;&quot;)</code> → <code>Rp 7500000</code></td>
+<td><span class="sel"><code class="utuh">SUBSTITUTE</code></span></td>
+<td data-k="Hasil"><span class="sel">Ganti teks</span></td>
+<td data-k="Contoh"><span class="sel"><code>SUBSTITUTE(<wbr>&quot;Rp 7.500.000&quot;,<wbr>&quot;.&quot;,<wbr>&quot;&quot;)</code> → <code class="utuh">Rp 7500000</code></span></td>
 </tr>
 <tr>
-<td><code>&amp;</code> / <code>CONCAT</code> / <code>TEXTJOIN</code></td>
-<td>Sambung teks</td>
-<td><code>=B2&amp;&quot; - &quot;&amp;F2</code> → <code>Ayu Santoso - HR</code></td>
+<td><span class="sel"><code class="utuh">&amp;</code> / <code class="utuh">CONCAT</code> / <code class="utuh">TEXTJOIN</code></span></td>
+<td data-k="Hasil"><span class="sel">Sambung teks</span></td>
+<td data-k="Contoh"><span class="sel"><code>=B2&amp;&quot; - &quot;&amp;F2</code> → <code class="utuh">Ayu Santoso - HR</code></span></td>
 </tr>
 <tr>
-<td><code>VALUE</code></td>
-<td>Teks angka jadi angka</td>
-<td><code>VALUE(&quot;0123&quot;)</code> → 123</td>
+<td><span class="sel"><code class="utuh">VALUE</code></span></td>
+<td data-k="Hasil"><span class="sel">Teks angka jadi angka</span></td>
+<td data-k="Contoh"><span class="sel"><code>VALUE(<wbr>&quot;0123&quot;)</code> → 123</span></td>
 </tr>
 </tbody></table></div>
-<p>Contoh <code>TRIM</code> dan <code>PROPER</code> di atas diambil dari sheet <strong>Data_Kotor</strong>, yang akan kamu bersihkan di <a href="da-05-excel-data-cleaning.html">Data cleaning</a>.</p>
+<p>Contoh <code class="utuh">TRIM</code> dan <code class="utuh">PROPER</code> di atas diambil dari sheet <strong>Data_Kotor</strong>, yang akan kamu bersihkan di <a href="da-05-excel-data-cleaning.html">Data cleaning</a>.</p>
 <h3 id="membedah-left-find-langkah-demi-langkah">Membedah LEFT + FIND langkah demi langkah<a class="heading-anchor" href="#membedah-left-find-langkah-demi-langkah" aria-label="Tautan ke bagian Membedah LEFT + FIND langkah demi langkah">#</a></h3>
 <p>Cara lama mengambil nama depan (masih sering ditemui):</p>
 <pre><code>=LEFT(B124, FIND(&quot; &quot;,B124)-1)        → Yoga
@@ -412,23 +413,23 @@ Cara 2 (kolom bantu Tahun_Masuk = YEAR(I2), lalu COUNTIFS)
 </thead>
 <tbody><tr>
 <td class="num">1</td>
-<td><code>B124</code></td>
-<td><code>Yoga Pratama</code></td>
+<td><code class="utuh">B124</code></td>
+<td><code class="utuh">Yoga Pratama</code></td>
 </tr>
 <tr>
 <td class="num">2</td>
-<td><code>FIND(&quot; &quot;,B124)</code></td>
+<td><code>FIND(<wbr>&quot; &quot;,<wbr>B124)</code></td>
 <td>5 (spasi ada di karakter ke-5)</td>
 </tr>
 <tr>
 <td class="num">3</td>
-<td><code>5-1</code></td>
+<td><code class="utuh">5-1</code></td>
 <td>4</td>
 </tr>
 <tr>
 <td class="num">4</td>
-<td><code>LEFT(B124,4)</code></td>
-<td><code>Yoga</code></td>
+<td><code class="utuh">LEFT(B124,4)</code></td>
+<td><code class="utuh">Yoga</code></td>
 </tr>
 </tbody></table></div>
 <p>Nama belakang dengan cara lama:</p>
@@ -436,7 +437,7 @@ Cara 2 (kolom bantu Tahun_Masuk = YEAR(I2), lalu COUNTIFS)
 </code></pre>
 <p>MID mulai mengambil dari karakter <strong>setelah</strong> spasi (posisi 6), sebanyak 100 karakter. Angka 100 hanya &quot;cukup besar&quot;; MID berhenti sendiri di akhir teks.</p>
 <h3 id="teks-yang-terlihat-seperti-angka">Teks yang terlihat seperti angka<a class="heading-anchor" href="#teks-yang-terlihat-seperti-angka" aria-label="Tautan ke bagian Teks yang terlihat seperti angka">#</a></h3>
-<p><code>RIGHT(&quot;KRY-0123&quot;,4)</code> menghasilkan <code>0123</code>, tapi itu <strong>teks</strong>, rata kiri, dan tidak bisa dijumlahkan. Bungkus dengan <code>VALUE(...)</code> supaya jadi angka 123. Masalah teks vs angka ini akan muncul terus di <a href="da-05-excel-data-cleaning.html">Data cleaning</a>.</p>
+<p><code>RIGHT(<wbr>&quot;KRY-0123&quot;,<wbr>4)</code> menghasilkan <code class="utuh">0123</code>, tapi itu <strong>teks</strong>, rata kiri, dan tidak bisa dijumlahkan. Bungkus dengan <code class="utuh">VALUE(...)</code> supaya jadi angka 123. Masalah teks vs angka ini akan muncul terus di <a href="da-05-excel-data-cleaning.html">Data cleaning</a>.</p>
 <h2 id="rumus-dinamis-unique-sort-filter">Rumus dinamis: UNIQUE, SORT, FILTER<a class="heading-anchor" href="#rumus-dinamis-unique-sort-filter" aria-label="Tautan ke bagian Rumus dinamis: UNIQUE, SORT, FILTER">#</a></h2>
 <p>Excel 365 punya rumus yang hasilnya <strong>&quot;tumpah&quot;</strong> (<em>spill</em>) ke banyak sel sekaligus. Cukup tulis di satu sel. Hasilnya diberi garis biru tipis; hanya sel pertama yang berisi rumus.</p>
 <pre><code>Daftar kota unik (5 kota):
@@ -456,25 +457,25 @@ Median gaji karyawan aktif:
 </code></pre>
 <p>Catatan:</p>
 <ul>
-<li>Di FILTER, tanda <code>*</code> berarti <strong>DAN</strong>, tanda <code>+</code> berarti <strong>ATAU</strong>. Setiap syarat ditulis dalam kurung sendiri.</li>
-<li>Kalau muncul <code>#SPILL!</code>, ada sel di area tumpahan yang sudah terisi. Kosongkan area di bawah/kanan rumus.</li>
-<li>Kalau FILTER tidak menemukan apa pun, hasilnya <code>#CALC!</code>. Tambahkan argumen ketiga: <code>=FILTER(..., ..., &quot;Tidak ada&quot;)</code>.</li>
-<li>Rumus dinamis lebih aman memakai range yang jelas (<code>F2:F301</code>) daripada satu kolom penuh (<code>F:F</code>), supaya tidak memproses sejuta baris kosong.</li>
-<li>Excel versi lama (2016/2019) belum punya fungsi ini dan menampilkan <code>#NAME?</code>. Lembar kerja Excel menyediakan rumus alternatif klasik untuk setiap soal.</li>
+<li>Di FILTER, tanda <code class="utuh">*</code> berarti <strong>DAN</strong>, tanda <code class="utuh">+</code> berarti <strong>ATAU</strong>. Setiap syarat ditulis dalam kurung sendiri.</li>
+<li>Kalau muncul <code class="utuh">#SPILL!</code>, ada sel di area tumpahan yang sudah terisi. Kosongkan area di bawah/kanan rumus.</li>
+<li>Kalau FILTER tidak menemukan apa pun, hasilnya <code class="utuh">#CALC!</code>. Tambahkan argumen ketiga: <code>=FILTER(<wbr>..., ..., &quot;Tidak ada&quot;)</code>.</li>
+<li>Rumus dinamis lebih aman memakai range yang jelas (<code class="utuh">F2:F301</code>) daripada satu kolom penuh (<code class="utuh">F:F</code>), supaya tidak memproses sejuta baris kosong.</li>
+<li>Excel versi lama (2016/2019) belum punya fungsi ini dan menampilkan <code class="utuh">#NAME?</code>. Lembar kerja Excel menyediakan rumus alternatif klasik untuk setiap soal.</li>
 </ul>
 <h2 id="lookup-dengan-dua-syarat">Lookup dengan dua syarat<a class="heading-anchor" href="#lookup-dengan-dua-syarat" aria-label="Tautan ke bagian Lookup dengan dua syarat">#</a></h2>
 <p>Tabel target berisi satu baris untuk tiap toko <strong>dan</strong> bulan. Satu kunci tidak cukup. Ada tiga cara, dari yang paling mudah:</p>
-<p><strong>1. Yang dicari berupa angka? Pakai <code>SUMIFS</code>.</strong> Kalau kombinasinya unik, jumlahnya sama dengan nilainya.</p>
-<pre><code>=SUMIFS(Target!C:C, Target!A:A, $A2, Target!B:B, B$1)</code></pre>
-<p><strong>2. Kunci gabungan.</strong> Tambah kolom bantu di tabel sumber berisi <code>=A2&amp;"|"&amp;B2</code>, lalu cari dengan kunci yang sama:</p>
-<pre><code>=INDEX(Target!D:D, MATCH($A2&amp;&quot;|&quot;&amp;B$1, Target!E:E, 0))</code></pre>
-<p>Tanda <code>|</code> mencegah tabrakan. Tanpa pemisah, <code>A1</code> dan <code>2</code> sama dengan <code>A</code> dan <code>12</code>.</p>
-<p><strong>3. <code>XLOOKUP</code> atau <code>INDEX MATCH</code> dengan perkalian</strong>, tanpa kolom bantu:</p>
-<pre><code>=INDEX(Target!C2:C200, MATCH(1, (Target!A2:A200=$A2)*(Target!B2:B200=B$1), 0))</code></pre>
+<p><strong>1. Yang dicari berupa angka? Pakai <code class="utuh">SUMIFS</code>.</strong> Kalau kombinasinya unik, jumlahnya sama dengan nilainya.</p>
+<pre class="lunak"><code>=SUMIFS(<wbr>Target!C:C, Target!A:A, $A2, Target!B:B, B$1)</code></pre>
+<p><strong>2. Kunci gabungan.</strong> Tambah kolom bantu di tabel sumber berisi <code class="utuh">=A2&amp;"|"&amp;B2</code>, lalu cari dengan kunci yang sama:</p>
+<pre class="lunak"><code>=INDEX(<wbr>Target!D:D, MATCH(<wbr>$A2&amp;&quot;|<wbr>&quot;&amp;B$1, Target!E:E, 0))</code></pre>
+<p>Tanda <code class="utuh">|</code> mencegah tabrakan. Tanpa pemisah, <code class="utuh">A1</code> dan <code class="utuh">2</code> sama dengan <code class="utuh">A</code> dan <code class="utuh">12</code>.</p>
+<p><strong>3. <code class="utuh">XLOOKUP</code> atau <code class="utuh">INDEX MATCH</code> dengan perkalian</strong>, tanpa kolom bantu:</p>
+<pre class="lunak"><code>=INDEX(<wbr>Target!C2:C200, MATCH(<wbr>1, (<wbr>Target!A2:A200=$A2)*(<wbr>Target!B2:B200=B$1), 0))</code></pre>
 <p>Di Excel 2016 akhiri dengan <strong>Ctrl+Shift+Enter</strong>, bukan Enter biasa.</p>
 <h2 id="hari-kerja-dan-akhir-bulan">Hari kerja dan akhir bulan<a class="heading-anchor" href="#hari-kerja-dan-akhir-bulan" aria-label="Tautan ke bagian Hari kerja dan akhir bulan">#</a></h2>
 <p>Lima rumus tanggal yang paling sering dipakai HR dan keuangan:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Keperluan</th>
@@ -484,35 +485,35 @@ Median gaji karyawan aktif:
 </thead>
 <tbody>
 <tr>
-<td>Hari kerja di antara dua tanggal</td>
-<td><code>=NETWORKDAYS(A2,B2,libur)</code></td>
-<td>November 2026: 21 hari</td>
+<td><span class="sel">Hari kerja di antara dua tanggal</span></td>
+<td data-k="Rumus"><span class="sel"><code>=NETWORKDAYS(<wbr>A2,<wbr>B2,<wbr>libur)</code></span></td>
+<td data-k="Contoh hasil"><span class="sel">November 2026: 21 hari</span></td>
 </tr>
 <tr>
-<td>Tanggal setelah 10 hari kerja</td>
-<td><code>=WORKDAY(A2,10,libur)</code></td>
-<td></td>
+<td><span class="sel">Tanggal setelah 10 hari kerja</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=WORKDAY(A2,10,libur)</code></span></td>
+<td data-k="Contoh hasil"><span class="sel"></span></td>
 </tr>
 <tr>
-<td>Akhir bulan</td>
-<td><code>=EOMONTH(A2,0)</code></td>
-<td>30/11/2026</td>
+<td><span class="sel">Akhir bulan</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=EOMONTH(A2,0)</code></span></td>
+<td data-k="Contoh hasil"><span class="sel">30/11/2026</span></td>
 </tr>
 <tr>
-<td>Tanggal 1 bulan ini</td>
-<td><code>=EOMONTH(A2,-1)+1</code></td>
-<td>01/11/2026</td>
+<td><span class="sel">Tanggal 1 bulan ini</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=EOMONTH(A2,-1)+1</code></span></td>
+<td data-k="Contoh hasil"><span class="sel">01/11/2026</span></td>
 </tr>
 <tr>
-<td>Tiga bulan lagi</td>
-<td><code>=EDATE(A2,3)</code></td>
-<td>akhir masa percobaan</td>
+<td><span class="sel">Tiga bulan lagi</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=EDATE(A2,3)</code></span></td>
+<td data-k="Contoh hasil"><span class="sel">akhir masa percobaan</span></td>
 </tr>
 </tbody>
 </table></div>
-<p><code>libur</code> adalah rentang berisi daftar tanggal merah. Simpan di satu lembar, beri nama, dan perbarui sekali setahun dari SKB libur nasional.</p>
-<p><code>NETWORKDAYS</code> menghitung kedua ujungnya. Dari Senin sampai Senin berikutnya hasilnya 6, bukan 5. Kurangi satu kalau yang kamu cari selisih harinya.</p><h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
-<div class="table-wrap"><table>
+<p><code class="utuh">libur</code> adalah rentang berisi daftar tanggal merah. Simpan di satu lembar, beri nama, dan perbarui sekali setahun dari SKB libur nasional.</p>
+<p><code class="utuh">NETWORKDAYS</code> menghitung kedua ujungnya. Dari Senin sampai Senin berikutnya hasilnya 6, bukan 5. Kurangi satu kalau yang kamu cari selisih harinya.</p><h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -521,60 +522,60 @@ Median gaji karyawan aktif:
 </tr>
 </thead>
 <tbody><tr>
-<td><code>#N/A</code> padahal ID-nya ada</td>
-<td>Spasi tersembunyi (<code>&quot;KRY-0123 &quot;</code>), atau format beda (<code>KRY-123</code> vs <code>KRY-0123</code>)</td>
-<td>Cek <code>=LEN(sel)</code>. Bersihkan dengan TRIM</td>
+<td><span class="sel"><code class="utuh">#N/A</code> padahal ID-nya ada</span></td>
+<td data-k="Penyebab"><span class="sel">Spasi tersembunyi (<code class="utuh">&quot;KRY-0123 &quot;</code>), atau format beda (<code class="utuh">KRY-123</code> vs <code class="utuh">KRY-0123</code>)</span></td>
+<td data-k="Perbaikan"><span class="sel">Cek <code class="utuh">=LEN(sel)</code>. Bersihkan dengan TRIM</span></td>
 </tr>
 <tr>
-<td><code>#N/A</code> untuk ID berupa angka</td>
-<td>Satu sisi angka, sisi lain teks (<code>123</code> vs <code>&quot;123&quot;</code>)</td>
-<td>Samakan tipenya dengan VALUE atau <code>&amp;&quot;&quot;</code></td>
+<td><span class="sel"><code class="utuh">#N/A</code> untuk ID berupa angka</span></td>
+<td data-k="Penyebab"><span class="sel">Satu sisi angka, sisi lain teks (<code class="utuh">123</code> vs <code class="utuh">&quot;123&quot;</code>)</span></td>
+<td data-k="Perbaikan"><span class="sel">Samakan tipenya dengan VALUE atau <code class="utuh">&amp;&quot;&quot;</code></span></td>
 </tr>
 <tr>
-<td>VLOOKUP mengambil data orang lain</td>
-<td>Lupa <code>FALSE</code>, jadi pakai cocok perkiraan</td>
-<td>Selalu tulis <code>FALSE</code> (atau pakai XLOOKUP)</td>
+<td><span class="sel">VLOOKUP mengambil data orang lain</span></td>
+<td data-k="Penyebab"><span class="sel">Lupa <code class="utuh">FALSE</code>, jadi pakai cocok perkiraan</span></td>
+<td data-k="Perbaikan"><span class="sel">Selalu tulis <code class="utuh">FALSE</code> (atau pakai XLOOKUP)</span></td>
 </tr>
 <tr>
-<td>Hasil VLOOKUP salah kolom setelah ada kolom baru</td>
-<td>Nomor kolom ditulis manual</td>
-<td>Pakai XLOOKUP atau INDEX + MATCH</td>
+<td><span class="sel">Hasil VLOOKUP salah kolom setelah ada kolom baru</span></td>
+<td data-k="Penyebab"><span class="sel">Nomor kolom ditulis manual</span></td>
+<td data-k="Perbaikan"><span class="sel">Pakai XLOOKUP atau INDEX + MATCH</span></td>
 </tr>
 <tr>
-<td>Rumus benar di baris 1, salah di baris bawah</td>
-<td>Tabel lookup tidak dikunci <code>$</code></td>
-<td>Kunci dengan F4: <code>$V$2:$W$5</code></td>
+<td><span class="sel">Rumus benar di baris 1, salah di baris bawah</span></td>
+<td data-k="Penyebab"><span class="sel">Tabel lookup tidak dikunci <code class="utuh">$</code></span></td>
+<td data-k="Perbaikan"><span class="sel">Kunci dengan F4: <code class="utuh">$V$2:$W$5</code></span></td>
 </tr>
 <tr>
-<td><code>#NUM!</code> di DATEDIF</td>
-<td>Tanggal awal lebih besar dari tanggal akhir</td>
-<td>Tukar urutan argumen</td>
+<td><span class="sel"><code class="utuh">#NUM!</code> di DATEDIF</span></td>
+<td data-k="Penyebab"><span class="sel">Tanggal awal lebih besar dari tanggal akhir</span></td>
+<td data-k="Perbaikan"><span class="sel">Tukar urutan argumen</span></td>
 </tr>
 <tr>
-<td><code>#VALUE!</code> di fungsi tanggal</td>
-<td>Tanggal tersimpan sebagai teks</td>
-<td>Ubah ke tanggal asli (<a href="da-05-excel-data-cleaning.html">Data cleaning</a>)</td>
+<td><span class="sel"><code class="utuh">#VALUE!</code> di fungsi tanggal</span></td>
+<td data-k="Penyebab"><span class="sel">Tanggal tersimpan sebagai teks</span></td>
+<td data-k="Perbaikan"><span class="sel">Ubah ke tanggal asli (<a href="da-05-excel-data-cleaning.html">Data cleaning</a>)</span></td>
 </tr>
 <tr>
-<td>Angka laporan berubah sendiri</td>
-<td>Memakai <code>TODAY()</code></td>
-<td>Pakai tanggal cut-off yang tetap</td>
+<td><span class="sel">Angka laporan berubah sendiri</span></td>
+<td data-k="Penyebab"><span class="sel">Memakai <code class="utuh">TODAY()</code></span></td>
+<td data-k="Perbaikan"><span class="sel">Pakai tanggal cut-off yang tetap</span></td>
 </tr>
 <tr>
-<td><code>#SPILL!</code></td>
-<td>Area hasil tumpahan terhalang</td>
-<td>Kosongkan sel di bawah/kanan</td>
+<td><span class="sel"><code class="utuh">#SPILL!</code></span></td>
+<td data-k="Penyebab"><span class="sel">Area hasil tumpahan terhalang</span></td>
+<td data-k="Perbaikan"><span class="sel">Kosongkan sel di bawah/kanan</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="cek-pemahaman">Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian Cek pemahaman">#</a></h2>
 <details>
-<summary><strong>1. Kenapa <code>=VLOOKUP(D2,Karyawan!A:Q,7)</code> berbahaya walaupun tidak error?</strong></summary>
+<summary><strong>1. Kenapa <code>=VLOOKUP(<wbr>D2,<wbr>Karyawan!A:Q,<wbr>7)</code> berbahaya walaupun tidak error?</strong></summary>
 
-<p>Argumen keempat tidak ditulis, sehingga VLOOKUP memakai pencocokan <strong>perkiraan</strong> (TRUE). Kalau ID yang dicari tidak persis ada, VLOOKUP diam-diam mengambil baris lain yang &quot;terdekat&quot;. Hasilnya terlihat wajar padahal milik orang lain. Selalu tulis <code>FALSE</code> untuk lookup ID.</p>
+<p>Argumen keempat tidak ditulis, sehingga VLOOKUP memakai pencocokan <strong>perkiraan</strong> (TRUE). Kalau ID yang dicari tidak persis ada, VLOOKUP diam-diam mengambil baris lain yang &quot;terdekat&quot;. Hasilnya terlihat wajar padahal milik orang lain. Selalu tulis <code class="utuh">FALSE</code> untuk lookup ID.</p>
 </details>
 
 <details>
-<summary><strong>2. Di tabel <code>Karyawan!C:Q</code>, kolom Departemen (F) adalah kolom ke berapa?</strong></summary>
+<summary><strong>2. Di tabel <code class="utuh">Karyawan!C:Q</code>, kolom Departemen (F) adalah kolom ke berapa?</strong></summary>
 
 <p>Ke-4. Hitungan dimulai dari kolom pertama tabel: C = 1, D = 2, E = 3, F = 4.</p>
 </details>
@@ -582,7 +583,7 @@ Median gaji karyawan aktif:
 <details>
 <summary><strong>3. Masuk 1 Maret 2020, per 1 Des 2026. Kenapa DATEDIF "y" memberi 6, sedangkan "m"/12 memberi 6.75?</strong></summary>
 
-<p><code>&quot;y&quot;</code> hanya menghitung tahun <strong>penuh</strong> (6 tahun), sisa 9 bulan dibuang. <code>&quot;m&quot;</code> menghitung 81 bulan penuh, dibagi 12 = 6.75 tahun. Untuk rata-rata masa kerja, versi desimal lebih tepat.</p>
+<p><code class="utuh">&quot;y&quot;</code> hanya menghitung tahun <strong>penuh</strong> (6 tahun), sisa 9 bulan dibuang. <code class="utuh">&quot;m&quot;</code> menghitung 81 bulan penuh, dibagi 12 = 6.75 tahun. Untuk rata-rata masa kerja, versi desimal lebih tepat.</p>
 </details>
 
 <details>
@@ -601,35 +602,35 @@ Median gaji karyawan aktif:
 </thead>
 <tbody><tr>
 <td>Ambil data berdasarkan ID</td>
-<td><code>=XLOOKUP(id, kolom_ID, kolom_hasil, &quot;Tidak ada&quot;)</code></td>
+<td><code>=XLOOKUP(<wbr>id, kolom_ID, kolom_hasil, &quot;Tidak ada&quot;)</code></td>
 </tr>
 <tr>
 <td>Versi lama</td>
-<td><code>=VLOOKUP(id, tabel, no_kolom, FALSE)</code> / <code>=INDEX(hasil, MATCH(id, kolom_ID, 0))</code></td>
+<td><code>=VLOOKUP(<wbr>id, tabel, no_kolom, FALSE)</code> / <code>=INDEX(<wbr>hasil, MATCH(<wbr>id, kolom_ID, 0))</code></td>
 </tr>
 <tr>
 <td>Kategori dari tabel batas</td>
-<td><code>=XLOOKUP(nilai, batas, kategori, , -1)</code></td>
+<td><code>=XLOOKUP(<wbr>nilai, batas, kategori, , -1)</code></td>
 </tr>
 <tr>
 <td>Usia / masa kerja</td>
-<td><code>=DATEDIF(awal, akhir, &quot;y&quot;)</code> / <code>&quot;m&quot;</code> dibagi 12</td>
+<td><code>=DATEDIF(<wbr>awal, akhir, &quot;y&quot;)</code> / <code class="utuh">&quot;m&quot;</code> dibagi 12</td>
 </tr>
 <tr>
 <td>Hitung per tahun</td>
-<td><code>COUNTIFS(kolom,&quot;&gt;=&quot;&amp;DATE(th,1,1),kolom,&quot;&lt;&quot;&amp;DATE(th+1,1,1))</code></td>
+<td><code>COUNTIFS(<wbr>kolom,<wbr>&quot;&gt;=&quot;&amp;DATE(<wbr>th,<wbr>1,<wbr>1),<wbr>kolom,<wbr>&quot;&lt;&quot;&amp;DATE(<wbr>th+1,<wbr>1,<wbr>1))</code></td>
 </tr>
 <tr>
 <td>Rapikan teks</td>
-<td><code>TRIM</code>, <code>PROPER</code>, <code>SUBSTITUTE</code></td>
+<td><code class="utuh">TRIM</code>, <code class="utuh">PROPER</code>, <code class="utuh">SUBSTITUTE</code></td>
 </tr>
 <tr>
 <td>Potong teks</td>
-<td><code>TEXTBEFORE</code>/<code>TEXTAFTER</code>, atau <code>LEFT</code>/<code>MID</code> + <code>FIND</code></td>
+<td><code class="utuh">TEXTBEFORE</code>/<code class="utuh">TEXTAFTER</code>, atau <code class="utuh">LEFT</code>/<code class="utuh">MID</code> + <code class="utuh">FIND</code></td>
 </tr>
 <tr>
 <td>Daftar unik, saring</td>
-<td><code>UNIQUE</code>, <code>SORT</code>, <code>FILTER</code></td>
+<td><code class="utuh">UNIQUE</code>, <code class="utuh">SORT</code>, <code class="utuh">FILTER</code></td>
 </tr>
 </tbody></table></div>
 <h2 id="latihan-da-04">Latihan<a class="heading-anchor" href="#latihan-da-04" aria-label="Tautan ke bagian Latihan">#</a></h2>
@@ -641,14 +642,14 @@ Median gaji karyawan aktif:
 <p><strong>4.2</strong> KRY-0042 bekerja di departemen apa? (XLOOKUP)</p>
 <p><strong>4.3</strong> Kerjakan 4.2 dengan VLOOKUP. Kolom ke berapa yang harus kamu tulis?</p>
 <p><strong>4.4</strong> Berapa usia KRY-0001 per 1 Desember 2026?</p>
-<p><strong>4.5</strong> Buat kolom bantu <code>Usia</code>. Berapa rata-rata usia karyawan aktif?</p>
-<p><strong>4.6</strong> Buat kolom bantu <code>Masa_Kerja</code> (tahun, pakai DATEDIF bulan dibagi 12). Berapa rata-rata masa kerja karyawan aktif?</p>
+<p><strong>4.5</strong> Buat kolom bantu <code class="utuh">Usia</code>. Berapa rata-rata usia karyawan aktif?</p>
+<p><strong>4.6</strong> Buat kolom bantu <code class="utuh">Masa_Kerja</code> (tahun, pakai DATEDIF bulan dibagi 12). Berapa rata-rata masa kerja karyawan aktif?</p>
 <p><strong>4.7</strong> Berapa orang yang masuk (direkrut) sepanjang 2025?</p>
 <p><strong>4.8</strong> Berapa orang yang keluar sepanjang 2026 (sampai 30 November)?</p>
 <p><strong>4.9</strong> Ambil nama depan KRY-0007 dengan TEXTBEFORE.</p>
 <p><strong>4.10</strong> Kerjakan 4.9 dengan LEFT + FIND.</p>
 <p><strong>4.11 (tanpa kunci angka)</strong> Di sheet baru, buat daftar 5 ID: KRY-0010, KRY-0020, KRY-0030, KRY-0040, KRY-9999. Ambil nama, departemen, dan status mereka dengan <strong>satu</strong> XLOOKUP per baris yang mengembalikan beberapa kolom sekaligus. Apa yang terjadi pada KRY-9999? Buat supaya tampil &quot;ID tidak ditemukan&quot;.</p>
-<p><strong>4.12 (tanpa kunci angka)</strong> Pakai <code>FILTER</code> untuk menampilkan semua karyawan aktif yang engagement-nya di bawah 3 <strong>dan</strong> rating kinerjanya 4 ke atas. Ini kelompok yang di HR sering disebut &quot;<em>talent at risk</em>&quot;: berkinerja bagus tapi mulai tidak betah. Ada berapa orang? Dari departemen mana saja?</p>
+<p><strong>4.12 (tanpa kunci angka)</strong> Pakai <code class="utuh">FILTER</code> untuk menampilkan semua karyawan aktif yang engagement-nya di bawah 3 <strong>dan</strong> rating kinerjanya 4 ke atas. Ini kelompok yang di HR sering disebut &quot;<em>talent at risk</em>&quot;: berkinerja bagus tapi mulai tidak betah. Ada berapa orang? Dari departemen mana saja?</p>
 <p><strong>4.13 (refleksi)</strong> Kenapa nama karyawan bukan kunci lookup yang baik? Tuliskan satu kejadian nyata yang bisa terjadi kalau kamu memakai nama sebagai kunci.</p>
 <p>Lanjut ke <strong><a href="da-05-excel-data-cleaning.html">Data cleaning</a></strong>.</p>
 </article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-04" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Lookup, tanggal, teks</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-04", "title": "Lookup, tanggal, teks", "questions": [{"id": "da-04-01", "q": "Kelebihan XLOOKUP dibanding VLOOKUP adalah...", "options": ["XLOOKUP hanya bisa mencari angka", "XLOOKUP lebih cepat diketik karena argumennya lebih sedikit", "XLOOKUP otomatis membersihkan spasi", "Kolom hasil boleh di kiri kolom pencarian dan defaultnya mencari yang cocok persis"], "answer": 3, "explain": "VLOOKUP mewajibkan kolom yang dicari di paling kiri dan rawan salah kalau lupa FALSE. XLOOKUP lebih fleksibel dan lebih aman."}, {"id": "da-04-02", "q": "Pada `=VLOOKUP(\"KRY-0042\",Karyawan!A:Q,6,FALSE)`, angka 6 artinya...", "options": ["Ambil kolom ke-6 dari kiri tabel A:Q", "Cari di baris ke-6", "Ambil 6 hasil sekaligus", "Ambil kolom F dari sheet mana pun"], "answer": 0, "explain": "Nomor kolom dihitung dari kolom pertama tabel. Kolom ke-6 dari A adalah F (Departemen)."}, {"id": "da-04-03", "q": "Apa yang terjadi kalau argumen `FALSE` di VLOOKUP lupa ditulis?", "options": ["Selalu muncul error #N/A", "VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error", "Excel otomatis menambahkan FALSE", "Hasilnya selalu nol"], "answer": 1, "explain": "Tanpa FALSE, VLOOKUP memakai pencocokan perkiraan. Ini kesalahan klasik yang berbahaya karena hasilnya terlihat wajar."}, {"id": "da-04-04", "q": "Rumus mana yang menghitung usia per 1 Desember 2026 dari tanggal lahir di D2?", "options": ["`=YEAR(D2)-2026`", "`=DATEDIF(DATE(2026,12,1),D2,\"y\")`", "`=DATEDIF(D2,DATE(2026,12,1),\"y\")`", "`=D2-DATE(2026,12,1)`"], "answer": 2, "explain": "DATEDIF menerima tanggal awal dulu, lalu tanggal akhir, lalu satuan. \"y\" = tahun penuh."}, {"id": "da-04-05", "q": "Kenapa laporan resmi sebaiknya memakai tanggal acuan (cut-off) seperti 1 Des 2026 daripada `TODAY()`?", "options": ["Karena TODAY() tidak ada di Excel 365", "Karena TODAY() lebih lambat", "Karena DATEDIF tidak bisa dipakai bersama TODAY()", "Supaya angka di laporan tidak berubah setiap kali file dibuka di hari berbeda"], "answer": 3, "explain": "TODAY() berubah setiap hari, jadi usia dan masa kerja di laporan ikut berubah. Tanggal cut-off membuat laporan konsisten."}, {"id": "da-04-06", "q": "Rumus mana yang mengambil nama depan dari \"Andi Pratama\" di sel B2?", "options": ["`=TEXTBEFORE(B2,\" \")`", "`=TEXTAFTER(B2,\" \")`", "`=RIGHT(B2,4)`", "`=TRIM(B2)`"], "answer": 0, "explain": "TEXTBEFORE mengambil teks sebelum pemisah pertama (spasi). Cara lama: `=LEFT(B2,FIND(\" \",B2)-1)`."}, {"id": "da-04-07", "q": "Muncul error `#SPILL!` pada rumus `=UNIQUE(Karyawan!F2:F301)`. Penyebab paling mungkin adalah...", "options": ["Data departemen terlalu sedikit", "Area tempat hasil \"tumpah\" terhalang sel yang sudah berisi", "UNIQUE hanya bisa dipakai di sheet yang sama", "Ada departemen yang namanya sama"], "answer": 1, "explain": "Rumus dinamis menuliskan hasil ke banyak sel. Kosongkan sel di bawah/kanan rumus supaya hasilnya bisa tumpah."}, {"id": "da-04-08", "q": "Pada `FILTER(data,(F2:F301=\"IT\")*(K2:K301=\"Aktif\"))`, tanda `*` antara dua syarat berarti...", "options": ["ATAU", "Kalikan gaji", "Wildcard", "DAN"], "answer": 3, "explain": "Di FILTER, `*` berarti kedua syarat harus benar (DAN). Tanda `+` berarti salah satu benar (ATAU)."}, {"id": "da-04-09", "q": "Tabel grade: batas bawah 0 = G1, 8 juta = G2, 15 juta = G3, 25 juta = G4. Dengan `XLOOKUP(M2,batas,grade,,-1)`, gaji 9.5 juta masuk grade apa?", "options": ["G1", "G2", "G3", "#N/A"], "answer": 1, "explain": "Mode -1 mengambil nilai persis atau yang lebih kecil terdekat. Batas terdekat di bawah 9.5 juta adalah 8 juta, yaitu G2."}, {"id": "da-04-10", "q": "Kenapa nama karyawan bukan kunci lookup yang baik?", "options": ["Karena nama terlalu panjang untuk Excel", "Karena XLOOKUP tidak bisa mencari teks", "Karena bisa ada dua orang bernama sama dan penulisan nama sering berbeda-beda", "Karena nama selalu huruf kapital"], "answer": 2, "explain": "Kunci lookup harus unik dan konsisten. ID karyawan memenuhi syarat itu; nama tidak."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-03-excel-rumus-inti.html"><span class="pager__hint">Sebelumnya, Beginner</span><span class="pager__title">Rumus inti</span></a><a class="pager__link pager__link--next" href="da-05-excel-data-cleaning.html"><span class="pager__hint">Berikutnya, Junior</span><span class="pager__title">Data cleaning</span></a></nav></div></div></div>
@@ -656,8 +657,8 @@ Median gaji karyawan aktif:
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

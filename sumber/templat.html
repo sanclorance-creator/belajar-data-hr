@@ -6,7 +6,7 @@
   <title>{{judul}}</title>
   <meta name="description" content="{{ringkas}}">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css">
   <link rel="stylesheet" href="assets/batu.css">
@@ -38,6 +38,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 {{utama}}
     </main>

@@ -581,7 +581,65 @@ function initTema() {
   sync();
 }
 
+/** Info "paling nyaman di laptop" di layar kecil. Sekali ditutup, tidak muncul lagi di perangkat itu. */
+function initInfoHp() {
+  document.querySelector('#info-hp button')?.addEventListener('click', () => {
+    document.documentElement.classList.add('info-tutup');
+    try { localStorage.setItem('bdh:info-hp', '1'); } catch { /* mode privat */ }
+  });
+}
+
+/** Di HP, diagram dan grafik dipaskan ke lebar layar. Ketuk untuk melihatnya besar. */
+function initPembesar() {
+  const gambar = document.querySelectorAll('.gambar__gulir, .prose img.py__grafik');
+  if (!gambar.length || !window.HTMLDialogElement) return;
+  const kotak = document.createElement('dialog');
+  kotak.className = 'besar lembar';
+  kotak.setAttribute('aria-label', 'Gambar diperbesar');
+  kotak.innerHTML = '<button type="button" class="besar__tutup">Tutup</button><div class="besar__isi" tabindex="0"></div>';
+  document.body.append(kotak);
+  const isi = kotak.querySelector('.besar__isi');
+  const tutup = () => kotak.close();
+  kotak.querySelector('button').addEventListener('click', tutup);
+  kotak.addEventListener('close', () => isi.replaceChildren());
+  for (const g of gambar) {
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'perbesar';
+    tombol.textContent = 'Perbesar gambar';
+    const buka = () => {
+      const bungkus = document.createElement('div');
+      bungkus.className = 'gambar';
+      bungkus.append((g.querySelector('svg') || g).cloneNode(true));
+      isi.replaceChildren(bungkus);
+      kotak.showModal();
+      isi.scrollTo(0, 0);
+    };
+    tombol.addEventListener('click', buka);
+    g.addEventListener('click', () => { if (tombol.offsetParent) buka(); });
+    g.after(tombol);
+  }
+}
+
+/** Beri bayangan di tepi hanya pada tabel dan kode yang memang masih bisa digeser ke samping. */
+function initGeser() {
+  const cek = () => document.querySelectorAll('.table-wrap:not(.tumpuk), .lab__tabel, .prose pre:not(.lunak)').forEach((e) => {
+    e.classList.toggle('geser', e.scrollWidth - e.clientWidth > 3 && getComputedStyle(e).overflowX !== 'hidden');
+  });
+  let nanti = 0;
+  const jadwal = () => { cancelAnimationFrame(nanti); nanti = requestAnimationFrame(cek); };
+  cek();
+  window.addEventListener('resize', jadwal);
+  document.fonts?.ready.then(jadwal);
+  document.addEventListener('toggle', jadwal, true);
+  const pantau = new MutationObserver(jadwal);
+  document.querySelectorAll('.lab__hasil').forEach((e) => pantau.observe(e, { childList: true, subtree: true }));
+}
+
 initTema();
+initGeser();
+initInfoHp();
+initPembesar();
 initActiveAppNav();
 initDrawer();
 initModuleFilter();

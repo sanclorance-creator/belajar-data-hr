@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PivotTable | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Tujuan modul: meringkas ratusan sampai ribuan baris data menjadi tabel jawaban dalam hitungan detik, tanpa menulis rumus.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-06-excel-pivottable" data-jalur="da" data-minutes="150">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Junior</span><span>Modul 3 dari 3</span></nav><h1>PivotTable</h1><p class="bab__lead">Meringkas ratusan sampai ribuan baris data menjadi tabel jawaban dalam hitungan detik, tanpa menulis rumus.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Meringkas ribuan baris tanpa rumus</li><li>Menampilkan persentase dan kelompok umur</li><li>Menghitung turnover rate dengan benar</li></ul></div><p class="bab__info">Sekitar 2 jam 30 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#apa-itu-pivottable">Apa itu PivotTable?</a></li><li><a class="toc__link" href="#membuat-pivottable-pertama-langkah-demi-langkah">Membuat PivotTable pertama, langkah demi langkah</a></li><li><a class="toc__link" href="#mengatur-values-count-sum-average">Mengatur Values: Count, Sum, Average</a></li><li><a class="toc__link" href="#show-values-as-persentase">Show Values As: persentase</a></li><li><a class="toc__link" href="#grouping-tanggal-dan-angka">Grouping: tanggal dan angka</a></li><li><a class="toc__link" href="#slicer-dan-timeline-filter-yang-bisa-diklik">Slicer dan Timeline: filter yang bisa diklik</a></li><li><a class="toc__link" href="#refresh-hal-yang-paling-sering-terlupa">Refresh: hal yang paling sering terlupa</a></li><li><a class="toc__link" href="#turnover-rate-metrik-hr-yang-butuh-lebih-dari-pivot">Turnover rate: metrik HR yang butuh lebih dari Pivot</a></li><li><a class="toc__link" href="#calculated-field-dan-batasnya">Calculated Field dan batasnya</a></li><li><a class="toc__link" href="#menghitung-yang-berbeda">Menghitung yang berbeda</a></li><li><a class="toc__link" href="#mengambil-angka-dari-pivottable">Mengambil angka dari PivotTable</a></li><li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-06">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
@@ -51,7 +52,7 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
-<p><strong>Siapkan:</strong> sheet <strong>Karyawan</strong> di <code>latihan-kerja.xlsx</code> (300 baris). Sebaiknya sudah dijadikan Excel Table (Ctrl+T) di <a href="da-02-excel-fondasi.html">Fondasi Excel</a>.</p>
+<p><strong>Siapkan:</strong> sheet <strong>Karyawan</strong> di <code class="utuh">latihan-kerja.xlsx</code> (300 baris). Sebaiknya sudah dijadikan Excel Table (Ctrl+T) di <a href="da-02-excel-fondasi.html">Fondasi Excel</a>.</p>
 <h2 id="apa-itu-pivottable">Apa itu PivotTable?<a class="heading-anchor" href="#apa-itu-pivottable" aria-label="Tautan ke bagian Apa itu PivotTable?">#</a></h2>
 <p>PivotTable menjawab pertanyaan berbentuk <strong>&quot;[ukuran] per [kelompok]&quot;</strong>:</p>
 <ul>
@@ -65,9 +66,9 @@
 <p>Pertanyaan: <strong>berapa karyawan aktif di tiap kota?</strong></p>
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 530 212" role="img" aria-label="Field Kota di Rows, Count of ID di Values, dan Status di Filters menghasilkan tabel karyawan aktif per kota dengan total 179."><defs><marker id="pn20" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><text class="g-tb" x="0" y="16" text-anchor="start">Panel PivotTable Fields</text><rect class="g-sel" x="0" y="28" width="118" height="70" rx="3"/><text class="g-ts" x="10" y="48" text-anchor="start">Filters</text><rect class="g-w3" x="8" y="60" width="102" height="26" rx="2"/><text class="g-tm" x="17" y="77" text-anchor="start">Status</text><rect class="g-sel" x="124" y="28" width="118" height="70" rx="3"/><text class="g-ts" x="134" y="48" text-anchor="start">Columns</text><rect class="g-sel" x="0" y="104" width="118" height="70" rx="3"/><text class="g-ts" x="10" y="124" text-anchor="start">Rows</text><rect class="g-w1" x="8" y="136" width="102" height="26" rx="2"/><text class="g-tm" x="17" y="153" text-anchor="start">Kota</text><rect class="g-sel" x="124" y="104" width="118" height="70" rx="3"/><text class="g-ts" x="134" y="124" text-anchor="start">Values</text><rect class="g-pil" x="132" y="136" width="102" height="26" rx="2"/><text class="g-tm" x="141" y="153" text-anchor="start">Count of ID</text><path class="g-pan" d="M250 100H306" marker-end="url(#pn20)"/><text class="g-tb" x="320" y="16" text-anchor="start">Hasil di sheet</text><rect class="g-w3" x="320" y="28" width="98" height="24" rx="2"/><text class="g-tm" x="328" y="44" text-anchor="start">Status</text><rect class="g-w3" x="420" y="28" width="98" height="24" rx="2"/><text class="g-tm" x="428" y="44" text-anchor="start">Aktif</text><rect class="g-w1" x="320" y="62" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="77.5" text-anchor="start">Bandung</text><rect class="g-pil" x="420" y="62" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="77.5" text-anchor="end">22</text><rect class="g-w1" x="320" y="86" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="101.5" text-anchor="start">Jakarta</text><rect class="g-pil" x="420" y="86" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="101.5" text-anchor="end">84</text><rect class="g-w1" x="320" y="110" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="125.5" text-anchor="start">Makassar</text><rect class="g-pil" x="420" y="110" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="125.5" text-anchor="end">17</text><rect class="g-w1" x="320" y="134" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="149.5" text-anchor="start">Medan</text><rect class="g-pil" x="420" y="134" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="149.5" text-anchor="end">20</text><rect class="g-w1" x="320" y="158" width="98" height="22" rx="2"/><text class="g-tm" x="328" y="173.5" text-anchor="start">Surabaya</text><rect class="g-pil" x="420" y="158" width="98" height="22" rx="2"/><text class="g-tm" x="508" y="173.5" text-anchor="end">36</text><rect class="g-kep" x="320" y="184" width="98" height="22" rx="2"/><text class="g-tk" x="328" y="199" text-anchor="start">Grand Total</text><rect class="g-kep" x="420" y="184" width="98" height="22" rx="2"/><text class="g-tk" x="508" y="199" text-anchor="end">179</text></svg></div><figcaption>Warna yang sama menunjukkan field mana menjadi bagian mana di hasilnya. Ini PivotTable dari contoh di bawah.</figcaption></figure>
 <ol>
-<li>Klik satu sel mana saja di dalam data Karyawan (atau tabel <code>tblKaryawan</code>).</li>
+<li>Klik satu sel mana saja di dalam data Karyawan (atau tabel <code class="utuh">tblKaryawan</code>).</li>
 <li><strong>Insert &gt; PivotTable</strong>. Di Excel 365 pilih <strong>From Table/Range</strong>; di Excel 2016 langsung muncul jendela <em>Create PivotTable</em>.</li>
-<li>Pastikan <em>Table/Range</em> berisi seluruh data (misalnya <code>Karyawan!$A$1:$Q$301</code> atau <code>tblKaryawan</code>), pilih <strong>New Worksheet</strong>, klik OK.</li>
+<li>Pastikan <em>Table/Range</em> berisi seluruh data (misalnya <code class="utuh">Karyawan!$A$1:$Q$301</code> atau <code class="utuh">tblKaryawan</code>), pilih <strong>New Worksheet</strong>, klik OK.</li>
 <li>Sheet baru muncul. Di kanan ada panel <strong>PivotTable Fields</strong>: daftar kolom di atas, empat area di bawah.</li>
 </ol>
 <div class="table-wrap"><table>
@@ -137,7 +138,7 @@
 <td class="num"><strong>179</strong></td>
 </tr>
 </tbody></table></div>
-<p>Grand Total 179 sama dengan jumlah karyawan aktif yang kamu hitung dengan <code>COUNTIF</code> di <a href="da-03-excel-rumus-inti.html">Rumus inti</a>. <strong>Selalu cocokkan Grand Total dengan angka yang sudah kamu tahu.</strong> Ini cara tercepat mendeteksi filter yang lupa dipasang.</p>
+<p>Grand Total 179 sama dengan jumlah karyawan aktif yang kamu hitung dengan <code class="utuh">COUNTIF</code> di <a href="da-03-excel-rumus-inti.html">Rumus inti</a>. <strong>Selalu cocokkan Grand Total dengan angka yang sudah kamu tahu.</strong> Ini cara tercepat mendeteksi filter yang lupa dipasang.</p>
 <p>Sekarang coba ganti Kota dengan Departemen di Rows (seret Kota keluar dari panel, seret Departemen masuk). Hasilnya harus sama persis dengan tabel 3.12 yang kamu buat dengan rumus di <a href="da-03-excel-rumus-inti.html">Rumus inti</a>.</p>
 <p><strong>Mengurutkan:</strong> klik kanan salah satu angka &gt; <strong>Sort &gt; Sort Largest to Smallest</strong>. Jakarta naik ke atas.</p>
 <p><strong>Melihat isi angka (drill down):</strong> klik dua kali angka 17 di baris Makassar. Excel membuat sheet baru berisi 17 baris karyawan aktif di Makassar. Berguna untuk mengecek &quot;siapa saja sih orangnya&quot;. Hapus sheet itu setelah selesai.</p>
@@ -193,7 +194,7 @@
 <p><strong>Tips nama kolom:</strong> klik sel &quot;Sum of Rating_Kinerja&quot; dan ketik nama baru, misalnya &quot;Rata-rata rating &quot;. Excel tidak mengizinkan nama yang persis sama dengan nama kolom asli; tambahkan spasi di akhir kalau perlu.</p>
 <h2 id="show-values-as-persentase">Show Values As: persentase<a class="heading-anchor" href="#show-values-as-persentase" aria-label="Tautan ke bagian Show Values As: persentase">#</a></h2>
 <p>Klik kanan angka di Pivot &gt; <strong>Show Values As</strong>:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Pilihan</th>
@@ -202,24 +203,24 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>% of Grand Total</strong></td>
-<td>Bagian dari total keseluruhan</td>
-<td>Karyawan aktif di Jakarta: 84 dari 179 = <strong>46.9%</strong></td>
+<td><span class="sel"><strong>% of Grand Total</strong></span></td>
+<td data-k="Artinya"><span class="sel">Bagian dari total keseluruhan</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Karyawan aktif di Jakarta: 84 dari 179 = <strong>46.9%</strong></span></td>
 </tr>
 <tr>
-<td><strong>% of Column Total</strong></td>
-<td>Bagian dari total kolomnya</td>
-<td>Dari 121 orang yang pernah keluar, <strong>77.7%</strong> level Staff</td>
+<td><span class="sel"><strong>% of Column Total</strong></span></td>
+<td data-k="Artinya"><span class="sel">Bagian dari total kolomnya</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Dari 121 orang yang pernah keluar, <strong>77.7%</strong> level Staff</span></td>
 </tr>
 <tr>
-<td><strong>% of Row Total</strong></td>
-<td>Bagian dari total barisnya</td>
-<td>Di Marketing (aktif), <strong>29.4%</strong> adalah Supervisor</td>
+<td><span class="sel"><strong>% of Row Total</strong></span></td>
+<td data-k="Artinya"><span class="sel">Bagian dari total barisnya</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Di Marketing (aktif), <strong>29.4%</strong> adalah Supervisor</span></td>
 </tr>
 <tr>
-<td><strong>Difference From</strong></td>
-<td>Selisih dengan item lain</td>
-<td>Berapa selisih keluar tahun ini dibanding tahun lalu?</td>
+<td><span class="sel"><strong>Difference From</strong></span></td>
+<td data-k="Artinya"><span class="sel">Selisih dengan item lain</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Berapa selisih keluar tahun ini dibanding tahun lalu?</span></td>
 </tr>
 </tbody></table></div>
 <p>Perhatikan bedanya: <strong>pembagi</strong>. % of Grand Total membagi dengan total seluruh tabel. % of Column Total membagi dengan total kolomnya sendiri. % of Row Total membagi dengan total barisnya sendiri. Kalau tabelmu hanya punya satu kolom angka, % of Grand Total dan % of Column Total hasilnya sama.</p>
@@ -299,7 +300,7 @@
 <p>Kalau datamu berupa Excel Table (Ctrl+T), baris baru otomatis masuk setelah Refresh. Kalau bukan Table dan kamu menambah baris di bawah, baris itu <strong>tidak</strong> ikut, kecuali kamu mengubah sumbernya lewat <em>Change Data Source</em>. Satu lagi alasan untuk selalu memakai Ctrl+T.</p>
 <h2 id="turnover-rate-metrik-hr-yang-butuh-lebih-dari-pivot">Turnover rate: metrik HR yang butuh lebih dari Pivot<a class="heading-anchor" href="#turnover-rate-metrik-hr-yang-butuh-lebih-dari-pivot" aria-label="Tautan ke bagian Turnover rate: metrik HR yang butuh lebih dari Pivot">#</a></h2>
 <p>Turnover rate adalah metrik HR yang paling sering diminta. Rumus yang umum dipakai:</p>
-<pre><code>Turnover rate (periode) = Jumlah karyawan keluar dalam periode
+<pre class="lunak"><code>Turnover rate (periode) = Jumlah karyawan keluar dalam periode
                           ÷ Rata-rata headcount periode itu
                           × 100%
 
@@ -312,7 +313,7 @@ Rata-rata headcount = (Headcount awal periode + Headcount akhir periode) ÷ 2
 <li><strong>Keluar</strong> = karyawan dengan Tanggal_Keluar di 2026.</li>
 </ul>
 <p>PivotTable bisa menghitung jumlah keluar per departemen dengan mudah, tapi headcount awal butuh syarat tanggal yang lebih rumit. Di sini kombinasi Pivot + COUNTIFS berguna. Contoh untuk satu departemen (departemen ditulis di sel A2):</p>
-<pre><code>Headcount awal:
+<pre class="lunak"><code>Headcount awal:
 =COUNTIFS(Karyawan!$F:$F,$A2,Karyawan!$I:$I,&quot;&lt;&quot;&amp;DATE(2026,1,1),Karyawan!$J:$J,&quot;&quot;)
 +COUNTIFS(Karyawan!$F:$F,$A2,Karyawan!$I:$I,&quot;&lt;&quot;&amp;DATE(2026,1,1),Karyawan!$J:$J,&quot;&gt;=&quot;&amp;DATE(2026,1,1))
 
@@ -358,8 +359,8 @@ Keluar 2026:
 <p>Definisi turnover berbeda-beda antar perusahaan: ada yang memakai headcount rata-rata bulanan, ada yang hanya menghitung resign sukarela (<em>voluntary</em>). Yang penting: <strong>tulis definisimu di laporan</strong> dan konsisten dari waktu ke waktu.</p>
 </blockquote>
 <h2 id="calculated-field-dan-batasnya">Calculated Field dan batasnya<a class="heading-anchor" href="#calculated-field-dan-batasnya" aria-label="Tautan ke bagian Calculated Field dan batasnya">#</a></h2>
-<p>PivotTable bisa punya kolom hitungan sendiri: <strong>PivotTable Analyze &gt; Fields, Items &amp; Sets &gt; Calculated Field</strong>. Misalnya <code>Gaji_Setahun</code> dengan rumus <code>=Gaji_Pokok*12</code>.</p>
-<p>Yang perlu kamu tahu: Calculated Field menghitung dari <strong>jumlah</strong>, bukan per baris. Untuk perkalian dengan angka tetap tidak masalah. Untuk rasio justru itu yang kamu inginkan: <code>=Laba/Penjualan</code> menghasilkan total laba dibagi total penjualan, bukan rata-rata persentase tiap baris.</p>
+<p>PivotTable bisa punya kolom hitungan sendiri: <strong>PivotTable Analyze &gt; Fields, Items &amp; Sets &gt; Calculated Field</strong>. Misalnya <code class="utuh">Gaji_Setahun</code> dengan rumus <code class="utuh">=Gaji_Pokok*12</code>.</p>
+<p>Yang perlu kamu tahu: Calculated Field menghitung dari <strong>jumlah</strong>, bukan per baris. Untuk perkalian dengan angka tetap tidak masalah. Untuk rasio justru itu yang kamu inginkan: <code class="utuh">=Laba/Penjualan</code> menghasilkan total laba dibagi total penjualan, bukan rata-rata persentase tiap baris.</p>
 <p>Tapi untuk "harga kali jumlah" hasilnya salah total, karena yang dikalikan adalah jumlah harga dengan jumlah barang. Hitungan seperti itu harus dibuat sebagai kolom di data sumbernya.</p>
 <h2 id="menghitung-yang-berbeda">Menghitung yang berbeda<a class="heading-anchor" href="#menghitung-yang-berbeda" aria-label="Tautan ke bagian Menghitung yang berbeda">#</a></h2>
 <p>Berapa <strong>pelanggan</strong> yang berbelanja, bukan berapa transaksi? Count biasa menghitung baris. Untuk menghitung nilai yang berbeda:</p>
@@ -369,12 +370,12 @@ Keluar 2026:
 </ol>
 <p>Pilihan itu tidak muncul kalau langkah pertama terlewat. Data Model dibahas lengkap di level Senior.</p>
 <h2 id="mengambil-angka-dari-pivottable">Mengambil angka dari PivotTable<a class="heading-anchor" href="#mengambil-angka-dari-pivottable" aria-label="Tautan ke bagian Mengambil angka dari PivotTable">#</a></h2>
-<p>Kalau kamu mengetik <code>=</code> lalu mengklik sel di PivotTable, Excel menulis rumus panjang bernama <code>GETPIVOTDATA</code>:</p>
-<pre><code>=GETPIVOTDATA(&quot;Count of ID&quot;,$A$3,&quot;Kota&quot;,&quot;Jakarta&quot;)</code></pre>
-<p>Banyak orang kesal lalu mematikannya. Padahal rumus ini mengambil angka berdasarkan <strong>nama</strong>, bukan posisi. Walaupun PivotTable-nya diurutkan ulang atau bertambah baris, hasilnya tetap Jakarta. Untuk dashboard, itu yang kamu butuhkan. Ganti <code>"Jakarta"</code> dengan rujukan sel supaya bisa disalin:</p>
-<pre><code>=IFERROR(GETPIVOTDATA(&quot;Count of ID&quot;,Pivot!$A$3,&quot;Kota&quot;,A5),0)</code></pre>
-<p><code>IFERROR</code> berjaga-jaga kalau kota itu sedang tersaring dan tidak muncul di PivotTable.</p><h2 id="kesalahan-umum">Kesalahan umum<a class="heading-anchor" href="#kesalahan-umum" aria-label="Tautan ke bagian Kesalahan umum">#</a></h2>
-<div class="table-wrap"><table>
+<p>Kalau kamu mengetik <code class="utuh">=</code> lalu mengklik sel di PivotTable, Excel menulis rumus panjang bernama <code class="utuh">GETPIVOTDATA</code>:</p>
+<pre class="lunak"><code>=GETPIVOTDATA(<wbr>&quot;Count of ID&quot;,<wbr>$A$3,<wbr>&quot;Kota&quot;,<wbr>&quot;Jakarta&quot;)</code></pre>
+<p>Banyak orang kesal lalu mematikannya. Padahal rumus ini mengambil angka berdasarkan <strong>nama</strong>, bukan posisi. Walaupun PivotTable-nya diurutkan ulang atau bertambah baris, hasilnya tetap Jakarta. Untuk dashboard, itu yang kamu butuhkan. Ganti <code class="utuh">"Jakarta"</code> dengan rujukan sel supaya bisa disalin:</p>
+<pre class="lunak"><code>=IFERROR(<wbr>GETPIVOTDATA(<wbr>&quot;Count of ID&quot;,<wbr>Pivot!$A$3,<wbr>&quot;Kota&quot;,<wbr>A5),<wbr>0)</code></pre>
+<p><code class="utuh">IFERROR</code> berjaga-jaga kalau kota itu sedang tersaring dan tidak muncul di PivotTable.</p><h2 id="kesalahan-umum">Kesalahan umum<a class="heading-anchor" href="#kesalahan-umum" aria-label="Tautan ke bagian Kesalahan umum">#</a></h2>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -383,44 +384,44 @@ Keluar 2026:
 </tr>
 </thead>
 <tbody><tr>
-<td>Angka tidak berubah setelah data diedit</td>
-<td>Belum Refresh</td>
-<td>Data &gt; Refresh All</td>
+<td><span class="sel">Angka tidak berubah setelah data diedit</span></td>
+<td data-k="Penyebab"><span class="sel">Belum Refresh</span></td>
+<td data-k="Solusi"><span class="sel">Data &gt; Refresh All</span></td>
 </tr>
 <tr>
-<td>Ada &quot;Sales&quot; dan &quot;sales&quot; sebagai baris terpisah</td>
-<td>Data belum dibersihkan</td>
-<td>Kembali ke <a href="da-05-excel-data-cleaning.html">Data cleaning</a></td>
+<td><span class="sel">Ada &quot;Sales&quot; dan &quot;sales&quot; sebagai baris terpisah</span></td>
+<td data-k="Penyebab"><span class="sel">Data belum dibersihkan</span></td>
+<td data-k="Solusi"><span class="sel">Kembali ke <a href="da-05-excel-data-cleaning.html">Data cleaning</a></span></td>
 </tr>
 <tr>
-<td>Muncul baris &quot;(blank)&quot;</td>
-<td>Ada sel kosong di kolom itu</td>
-<td>Filter, atau isi datanya</td>
+<td><span class="sel">Muncul baris &quot;(blank)&quot;</span></td>
+<td data-k="Penyebab"><span class="sel">Ada sel kosong di kolom itu</span></td>
+<td data-k="Solusi"><span class="sel">Filter, atau isi datanya</span></td>
 </tr>
 <tr>
-<td>Rata-rata terlihat aneh</td>
-<td>Pakai Sum, bukan Average</td>
-<td>Value Field Settings</td>
+<td><span class="sel">Rata-rata terlihat aneh</span></td>
+<td data-k="Penyebab"><span class="sel">Pakai Sum, bukan Average</span></td>
+<td data-k="Solusi"><span class="sel">Value Field Settings</span></td>
 </tr>
 <tr>
-<td>Grand Total tidak sama dengan angka yang kamu tahu</td>
-<td>Filter lupa dipasang, atau sumber data tidak mencakup semua baris</td>
-<td>Cek filter di B1 dan <em>Change Data Source</em></td>
+<td><span class="sel">Grand Total tidak sama dengan angka yang kamu tahu</span></td>
+<td data-k="Penyebab"><span class="sel">Filter lupa dipasang, atau sumber data tidak mencakup semua baris</span></td>
+<td data-k="Solusi"><span class="sel">Cek filter di B1 dan <em>Change Data Source</em></span></td>
 </tr>
 <tr>
-<td>Format angka hilang setelah Refresh</td>
-<td>Format diatur lewat Home, bukan Number Format di Value Field Settings</td>
-<td>Atur ulang lewat Value Field Settings</td>
+<td><span class="sel">Format angka hilang setelah Refresh</span></td>
+<td data-k="Penyebab"><span class="sel">Format diatur lewat Home, bukan Number Format di Value Field Settings</span></td>
+<td data-k="Solusi"><span class="sel">Atur ulang lewat Value Field Settings</span></td>
 </tr>
 <tr>
-<td>Group tanggal menolak (<em>Cannot group that selection</em>)</td>
-<td>Ada sel kosong atau teks di kolom tanggal</td>
-<td>Filter dulu, atau buat Pivot dari baris yang tanggalnya terisi</td>
+<td><span class="sel">Group tanggal menolak (<em>Cannot group that selection</em>)</span></td>
+<td data-k="Penyebab"><span class="sel">Ada sel kosong atau teks di kolom tanggal</span></td>
+<td data-k="Solusi"><span class="sel">Filter dulu, atau buat Pivot dari baris yang tanggalnya terisi</span></td>
 </tr>
 <tr>
-<td>Rumus yang merujuk ke Pivot berubah jadi GETPIVOTDATA</td>
-<td>Fitur bawaan Excel saat mengklik sel Pivot</td>
-<td>Ketik alamat sel manual, atau matikan di PivotTable Analyze &gt; Options &gt; Generate GetPivotData</td>
+<td><span class="sel">Rumus yang merujuk ke Pivot berubah jadi GETPIVOTDATA</span></td>
+<td data-k="Penyebab"><span class="sel">Fitur bawaan Excel saat mengklik sel Pivot</span></td>
+<td data-k="Solusi"><span class="sel">Ketik alamat sel manual, atau matikan di PivotTable Analyze &gt; Options &gt; Generate GetPivotData</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="cek-pemahaman">Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian Cek pemahaman">#</a></h2>
@@ -505,8 +506,8 @@ Keluar 2026:
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

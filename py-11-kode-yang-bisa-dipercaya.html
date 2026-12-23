@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kode yang bisa dipercaya | Python</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Menata proyek, memisahkan lingkungan Python, menulis tes otomatis, dan menyimpan riwayat kerja dengan Git.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="py-11-kode-yang-bisa-dipercaya" data-jalur="py" data-minutes="95">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Senior</span><span>Modul 2 dari 3</span></nav><h1>Kode yang bisa dipercaya</h1><p class="bab__lead">Membuat kode yang masih bisa kamu jalankan enam bulan lagi, yang bisa dilanjutkan orang lain, dan yang memberi tahu kamu begitu ada rumus yang rusak.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menyusun proyek dan lingkungan Python</li><li>Menulis tes otomatis dengan pytest</li><li>Menyimpan riwayat kerja dengan Git</li></ul></div><p class="bab__info">Sekitar 1 jam 35 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kapan-notebook-tidak-cukup-lagi">Kapan notebook tidak cukup lagi</a></li><li><a class="toc__link" href="#susunan-folder">Susunan folder</a></li><li><a class="toc__link" href="#satu-proyek-satu-lingkungan">Satu proyek, satu lingkungan</a></li><li><a class="toc__link" href="#fungsi-yang-mudah-dites">Fungsi yang mudah dites</a></li><li><a class="toc__link" href="#tes-otomatis-dengan-pytest">Tes otomatis dengan pytest</a></li><li><a class="toc__link" href="#menguji-data-bukan-cuma-kode">Menguji data, bukan cuma kode</a></li><li><a class="toc__link" href="#git-riwayat-yang-bisa-diputar-balik">Git: riwayat yang bisa diputar balik</a></li><li><a class="toc__link" href="#yang-tidak-boleh-masuk-ke-git">Yang tidak boleh masuk ke Git</a></li><li><a class="toc__link" href="#menaruh-di-github">Menaruh di GitHub</a></li><li><a class="toc__link" href="#merapikan-tanpa-berdebat">Merapikan tanpa berdebat</a></li><li><a class="toc__link" href="#memeriksa-kode-dari-ai">Memeriksa kode dari AI</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p>Modul ini dikerjakan di laptop, bukan di Colab. Pasang Python, VS Code, dan Git lebih dulu dari <a href="unduhan.html">halaman unduhan</a>.</p>
@@ -49,7 +50,7 @@
 <li>rumus yang sama tersalin di lima notebook dan satu di antaranya beda,</li>
 <li>orang lain perlu menjalankannya setiap minggu.</li>
 </ul>
-<p>Polanya: jelajahi di notebook, lalu pindahkan rumus yang sudah pasti ke file <code>.py</code>. Notebook tinggal mengimpornya.</p>
+<p>Polanya: jelajahi di notebook, lalu pindahkan rumus yang sudah pasti ke file <code class="utuh">.py</code>. Notebook tinggal mengimpornya.</p>
 <h2 id="susunan-folder">Susunan folder<a class="heading-anchor" href="#susunan-folder" aria-label="Tautan ke bagian Susunan folder">#</a></h2>
 <pre><code>laporan-sdm/
     README.md            apa ini, dan cara menjalankannya
@@ -62,18 +63,18 @@
     data/
         mentah/          asli dari sumbernya, tidak pernah diubah
         bersih/          hasil olahan, boleh dihapus kapan saja</code></pre>
-<p>Satu aturan yang paling berharga: <strong>folder <code>mentah</code> hanya dibaca.</strong> Semua perubahan ditulis ke <code>bersih</code>. Selama aturan itu dijaga, kamu selalu bisa mengulang dari nol.</p>
+<p>Satu aturan yang paling berharga: <strong>folder <code class="utuh">mentah</code> hanya dibaca.</strong> Semua perubahan ditulis ke <code class="utuh">bersih</code>. Selama aturan itu dijaga, kamu selalu bisa mengulang dari nol.</p>
 <h2 id="satu-proyek-satu-lingkungan">Satu proyek, satu lingkungan<a class="heading-anchor" href="#satu-proyek-satu-lingkungan" aria-label="Tautan ke bagian Satu proyek, satu lingkungan">#</a></h2>
 <p>Proyek A butuh pandas versi 2, proyek B butuh versi 3. Kalau semuanya dipasang di satu tempat, memperbaiki yang satu merusak yang lain. <em>Virtual environment</em> memberi tiap proyek laci sendiri. Jalankan di Command Prompt, di dalam folder proyeknya:</p>
-<pre><code>py -m venv .venv
+<pre class="lunak"><code>py -m venv .venv
 .venv\Scripts\activate.bat
 pip install pandas openpyxl pytest
 pip freeze &gt; requirements.txt</code></pre>
-<p>Tanda <code>(.venv)</code> muncul di awal baris kalau lingkungannya aktif. <code>requirements.txt</code> mencatat semua versi yang terpasang, sehingga di komputer lain cukup:</p>
-<pre><code>py -m venv .venv
+<p>Tanda <code class="utuh">(.venv)</code> muncul di awal baris kalau lingkungannya aktif. <code class="utuh">requirements.txt</code> mencatat semua versi yang terpasang, sehingga di komputer lain cukup:</p>
+<pre class="lunak"><code>py -m venv .venv
 .venv\Scripts\activate.bat
 pip install -r requirements.txt</code></pre>
-<p>Di VS Code, tekan <code>Ctrl+Shift+P</code>, pilih <strong>Python: Select Interpreter</strong>, lalu pilih yang berada di folder <code>.venv</code>.</p>
+<p>Di VS Code, tekan <code class="utuh">Ctrl+Shift+P</code>, pilih <strong>Python: Select Interpreter</strong>, lalu pilih yang berada di folder <code class="utuh">.venv</code>.</p>
 <h2 id="fungsi-yang-mudah-dites">Fungsi yang mudah dites<a class="heading-anchor" href="#fungsi-yang-mudah-dites" aria-label="Tautan ke bagian Fungsi yang mudah dites">#</a></h2>
 <p>Fungsi yang baik menerima semua yang ia butuhkan lewat parameter, lalu mengembalikan hasil. Ia tidak membaca file, tidak mencetak, dan tidak mengubah apa pun di luar dirinya.</p>
 <div class="py"><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">turnover</span><span class="k-p">(</span><span class="k-n">keluar</span><span class="k-p">:</span> <span class="k-nb">int</span><span class="k-p">,</span> <span class="k-n">awal</span><span class="k-p">:</span> <span class="k-nb">int</span><span class="k-p">,</span> <span class="k-n">akhir</span><span class="k-p">:</span> <span class="k-nb">int</span><span class="k-p">)</span> <span class="k-o">-&gt;</span> <span class="k-nb">float</span><span class="k-p">:</span>
@@ -97,10 +98,10 @@ pip install -r requirements.txt</code></pre>
 
 
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">turnover</span><span class="k-p">(</span><span class="k-mi">12</span><span class="k-p">,</span> <span class="k-mi">32</span><span class="k-p">,</span> <span class="k-mi">28</span><span class="k-p">),</span> <span class="k-n">kategori_enps</span><span class="k-p">(</span><span class="k-mi">7</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">40.0 passive</pre></div></div>
-<p><code>keluar: int</code> dan <code>-&gt; float</code> adalah <em>type hint</em>. Python tidak memaksanya, tapi VS Code memakainya untuk memberi peringatan saat kamu salah memasukkan jenis data. Bagi pembaca, itu dokumentasi yang tidak pernah basi.</p>
+<p><code class="utuh">keluar: int</code> dan <code class="utuh">-&gt; float</code> adalah <em>type hint</em>. Python tidak memaksanya, tapi VS Code memakainya untuk memberi peringatan saat kamu salah memasukkan jenis data. Bagi pembaca, itu dokumentasi yang tidak pernah basi.</p>
 <h2 id="tes-otomatis-dengan-pytest">Tes otomatis dengan pytest<a class="heading-anchor" href="#tes-otomatis-dengan-pytest" aria-label="Tautan ke bagian Tes otomatis dengan pytest">#</a></h2>
-<p>Tes adalah contoh yang jawabannya sudah kamu ketahui. Simpan sebagai <code>tests/test_sdm.py</code>:</p>
-<pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pytest</span>
+<p>Tes adalah contoh yang jawabannya sudah kamu ketahui. Simpan sebagai <code class="utuh">tests/test_sdm.py</code>:</p>
+<pre class="lunak"><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pytest</span>
 <span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">sdm</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">kategori_enps</span><span class="k-p">,</span> <span class="k-n">turnover</span>
 
 
@@ -124,10 +125,10 @@ pip install -r requirements.txt</code></pre>
 <span class="k-p">])</span>
 <span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">test_batas_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">,</span> <span class="k-n">harapan</span><span class="k-p">):</span>
     <span class="k-k">assert</span> <span class="k-n">kategori_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-n">harapan</span></code></pre>
-<p>Jalankan dari folder proyek dengan <code>py -m pytest -q</code>:</p>
+<p>Jalankan dari folder proyek dengan <code class="utuh">py -m pytest -q</code>:</p>
 <pre><code>.........                                                 [100%]
 9 passed in 0.02s</code></pre>
-<p>Titik berarti lulus. Sekarang bayangkan seseorang "merapikan" <code>&gt;= 7</code> jadi <code>&gt; 7</code>:</p>
+<p>Titik berarti lulus. Sekarang bayangkan seseorang "merapikan" <code class="utuh">&gt;= 7</code> jadi <code class="utuh">&gt; 7</code>:</p>
 <pre><code>......F..                                                 [100%]
 FAILED tests/test_sdm.py::test_batas_enps[7-passive]
 E       AssertionError: assert &#x27;detractor&#x27; == &#x27;passive&#x27;
@@ -151,9 +152,9 @@ E       AssertionError: assert &#x27;detractor&#x27; == &#x27;passive&#x27;
 <span class="k-n">rusak</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-mi">3</span><span class="k-p">,</span> <span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2001-01-01"</span><span class="k-p">)</span>
 <span class="k-n">wajib_benar</span><span class="k-p">(</span><span class="k-n">rusak</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks py__galat">AssertionError: 1 orang keluar sebelum masuk</pre></div></div>
 <h2 id="git-riwayat-yang-bisa-diputar-balik">Git: riwayat yang bisa diputar balik<a class="heading-anchor" href="#git-riwayat-yang-bisa-diputar-balik" aria-label="Tautan ke bagian Git: riwayat yang bisa diputar balik">#</a></h2>
-<p>Tanpa Git, folder proyek berakhir penuh dengan <code>laporan_final.py</code>, <code>laporan_final2.py</code>, dan <code>laporan_final_beneran.py</code>. Git menyimpan riwayatnya di satu tempat. Setiap titik simpan disebut <em>commit</em>.</p>
+<p>Tanpa Git, folder proyek berakhir penuh dengan <code class="utuh">laporan_final.py</code>, <code class="utuh">laporan_final2.py</code>, dan <code>laporan_final_beneran.py</code>. Git menyimpan riwayatnya di satu tempat. Setiap titik simpan disebut <em>commit</em>.</p>
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 640 170" role="img" aria-label="Garis main berisi titik simpan. Cabang coba-model berpisah lalu digabung kembali."><defs><marker id="pn35" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><path class="g-grs" d="M40 60H600"/><path class="g-pan" d="M200 60C240 60 230 130 270 130H390C430 130 420 60 460 60"/><circle class="g-isi" cx="40" cy="60" r="11"/><text class="g-tb" x="30" y="38" text-anchor="start">awal</text><text class="g-ts" x="30" y="92" text-anchor="start">README</text><circle class="g-isi" cx="200" cy="60" r="11"/><text class="g-tb" x="200" y="38" text-anchor="middle">rumus</text><text class="g-ts" x="206" y="92" text-anchor="end">turnover + tes</text><circle class="g-isi" cx="460" cy="60" r="11"/><text class="g-tb" x="460" y="38" text-anchor="middle">gabung</text><text class="g-ts" x="466" y="92" text-anchor="start">git merge</text><circle class="g-isi" cx="600" cy="60" r="11"/><text class="g-tb" x="600" y="38" text-anchor="end">rilis</text><text class="g-ts" x="611" y="92" text-anchor="end">git push</text><circle class="g-pil" cx="290" cy="130" r="9"/><text class="g-ts" x="290" y="158" text-anchor="middle">coba</text><circle class="g-pil" cx="370" cy="130" r="9"/><text class="g-ts" x="370" y="158" text-anchor="middle">perbaiki</text><text class="g-ts" x="330" y="112" text-anchor="middle">cabang coba-model</text><text class="g-ts" x="330" y="50" text-anchor="middle">main</text></svg></div><figcaption>Setiap titik adalah commit, keadaan yang bisa kamu datangi lagi. Percobaan dikerjakan di cabang, jadi garis utama selalu bisa dipakai.</figcaption></figure>
-<pre><code>git init
+<pre class="lunak"><code>git init
 git add sdm.py tests requirements.txt .gitignore
 git commit -m &quot;Tambah rumus turnover dan eNPS beserta tesnya&quot;
 git log --oneline</code></pre>
@@ -167,27 +168,27 @@ git log --oneline</code></pre>
 </thead>
 <tbody>
 <tr>
-<td><code>git status</code></td>
+<td><code class="utuh">git status</code></td>
 <td>apa yang berubah dan belum disimpan</td>
 </tr>
 <tr>
-<td><code>git diff</code></td>
+<td><code class="utuh">git diff</code></td>
 <td>melihat perubahannya baris demi baris</td>
 </tr>
 <tr>
-<td><code>git add nama.py</code></td>
+<td><code class="utuh">git add nama.py</code></td>
 <td>memilih file untuk commit berikutnya</td>
 </tr>
 <tr>
-<td><code>git commit -m "pesan"</code></td>
+<td><code class="utuh">git commit -m "pesan"</code></td>
 <td>menyimpan titik</td>
 </tr>
 <tr>
-<td><code>git log --oneline</code></td>
+<td><code class="utuh">git log --oneline</code></td>
 <td>daftar titik simpan</td>
 </tr>
 <tr>
-<td><code>git restore nama.py</code></td>
+<td><code class="utuh">git restore nama.py</code></td>
 <td>membuang perubahan yang belum disimpan</td>
 </tr>
 <tr>
@@ -199,14 +200,14 @@ git log --oneline</code></pre>
 <td>membuat cabang untuk mencoba-coba</td>
 </tr>
 <tr>
-<td><code>git merge coba-model</code></td>
+<td><code class="utuh">git merge coba-model</code></td>
 <td>menggabungkan cabang ke yang utama</td>
 </tr>
 </tbody>
 </table></div>
 <p>Tulis pesan commit sebagai perintah yang menjelaskan <strong>kenapa</strong>, misalnya "Hitung headcount pada akhir hari supaya cocok dengan payroll". Pesan "update" tidak menolong siapa pun, termasuk kamu bulan depan.</p>
 <h2 id="yang-tidak-boleh-masuk-ke-git">Yang tidak boleh masuk ke Git<a class="heading-anchor" href="#yang-tidak-boleh-masuk-ke-git" aria-label="Tautan ke bagian Yang tidak boleh masuk ke Git">#</a></h2>
-<pre><code># isi .gitignore
+<pre class="lunak"><code># isi .gitignore
 .venv/
 __pycache__/
 data/mentah/
@@ -218,10 +219,10 @@ data/mentah/
 <li>Buat repositori kosong di github.com, tanpa README.</li>
 <li>Hubungkan dan kirim:</li>
 </ol>
-<pre><code>git remote add origin https://github.com/namamu/laporan-sdm.git
+<pre class="lunak"><code>git remote add origin https://github.com/namamu/laporan-sdm.git
 git push -u origin main</code></pre>
 <p>GitHub juga bisa menjalankan tesmu setiap kali ada perubahan. Simpan sebagai <code>.github/workflows/tes.yml</code>:</p>
-<pre><code>name: tes
+<pre class="lunak"><code>name: tes
 on: [push, pull_request]
 jobs:
   tes:
@@ -235,8 +236,8 @@ jobs:
       - run: python -m pytest -q</code></pre>
 <p>Tanda centang hijau di repositori memberi tahu perekrut bahwa kodenya benar-benar berjalan.</p>
 <h2 id="merapikan-tanpa-berdebat">Merapikan tanpa berdebat<a class="heading-anchor" href="#merapikan-tanpa-berdebat" aria-label="Tautan ke bagian Merapikan tanpa berdebat">#</a></h2>
-<p>Alat bernama <code>ruff</code> merapikan spasi, mengurutkan impor, dan menunjukkan variabel yang tidak dipakai:</p>
-<pre><code>pip install ruff
+<p>Alat bernama <code class="utuh">ruff</code> merapikan spasi, mengurutkan impor, dan menunjukkan variabel yang tidak dipakai:</p>
+<pre class="lunak"><code>pip install ruff
 ruff check .
 ruff format .</code></pre>
 <p>Contoh temuannya: <code>F841 Local variable y is assigned to but never used</code>. Sering kali itu bukan soal kerapian, melainkan bug: kamu menghitung sesuatu lalu lupa memakainya.</p>
@@ -250,7 +251,7 @@ ruff format .</code></pre>
 </ul>
 <p>Yang bertanggung jawab atas angkanya tetap kamu, bukan alatnya.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -260,42 +261,42 @@ ruff format .</code></pre>
 </thead>
 <tbody>
 <tr>
-<td><code>ModuleNotFoundError</code> padahal sudah dipasang</td>
-<td>lingkungannya beda</td>
-<td>aktifkan <code>.venv</code>, periksa interpreter di VS Code</td>
+<td><span class="sel"><code class="utuh">ModuleNotFoundError</code> padahal sudah dipasang</span></td>
+<td data-k="Penyebab"><span class="sel">lingkungannya beda</span></td>
+<td data-k="Perbaikan"><span class="sel">aktifkan <code class="utuh">.venv</code>, periksa interpreter di VS Code</span></td>
 </tr>
 <tr>
-<td><code>No module named 'sdm'</code> saat tes</td>
-<td>dijalankan dari folder <code>tests</code></td>
-<td>jalankan <code>py -m pytest</code> dari folder proyek</td>
+<td><span class="sel"><code class="utuh">No module named 'sdm'</code> saat tes</span></td>
+<td data-k="Penyebab"><span class="sel">dijalankan dari folder <code class="utuh">tests</code></span></td>
+<td data-k="Perbaikan"><span class="sel">jalankan <code class="utuh">py -m pytest</code> dari folder proyek</span></td>
 </tr>
 <tr>
-<td><code>git push</code> ditolak</td>
-<td>ada perubahan baru di GitHub</td>
-<td><code>git pull</code>, selesaikan bentroknya, lalu kirim lagi</td>
+<td><span class="sel"><code class="utuh">git push</code> ditolak</span></td>
+<td data-k="Penyebab"><span class="sel">ada perubahan baru di GitHub</span></td>
+<td data-k="Perbaikan"><span class="sel"><code class="utuh">git pull</code>, selesaikan bentroknya, lalu kirim lagi</span></td>
 </tr>
 <tr>
-<td>Repositori berukuran ratusan MB</td>
-<td>data ikut disimpan</td>
-<td><code>.gitignore</code> sejak hari pertama</td>
+<td><span class="sel">Repositori berukuran ratusan MB</span></td>
+<td data-k="Penyebab"><span class="sel">data ikut disimpan</span></td>
+<td data-k="Perbaikan"><span class="sel"><code class="utuh">.gitignore</code> sejak hari pertama</span></td>
 </tr>
 <tr>
-<td>Tes lulus semua, hasil tetap salah</td>
-<td>yang dites bukan bagian yang rawan</td>
-<td>tambahkan nilai di batas dan data kosong</td>
+<td><span class="sel">Tes lulus semua, hasil tetap salah</span></td>
+<td data-k="Penyebab"><span class="sel">yang dites bukan bagian yang rawan</span></td>
+<td data-k="Perbaikan"><span class="sel">tambahkan nilai di batas dan data kosong</span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-11.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Fungsi ini punya bug di batasnya. Temukan dengan tiga <code>assert</code>, lalu perbaiki. Aturannya: masa kerja 1 tahun ke atas dapat cuti 12 hari, di bawahnya 0.</p>
-<p><code>def cuti(tahun): return 12 if tahun &gt; 1 else 0</code></p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">cuti</span><span class="k-p">(</span><span class="k-n">tahun</span><span class="k-p">):</span>
+<div class="soal" id="soal-11.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Fungsi ini punya bug di batasnya. Temukan dengan tiga <code class="utuh">assert</code>, lalu perbaiki. Aturannya: masa kerja 1 tahun ke atas dapat cuti 12 hari, di bawahnya 0.</p>
+<p><code>def cuti(<wbr>tahun): return 12 if tahun &gt; 1 else 0</code></p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">cuti</span><span class="k-p">(</span><span class="k-n">tahun</span><span class="k-p">):</span>
     <span class="k-k">return</span> <span class="k-mi">12</span> <span class="k-k">if</span> <span class="k-n">tahun</span> <span class="k-o">&gt;=</span> <span class="k-mi">1</span> <span class="k-k">else</span> <span class="k-mi">0</span>
 
 <span class="k-k">assert</span> <span class="k-n">cuti</span><span class="k-p">(</span><span class="k-mf">0.5</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">0</span>
 <span class="k-k">assert</span> <span class="k-n">cuti</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">12</span>       <span class="k-c1"># versi lama gagal di sini</span>
 <span class="k-k">assert</span> <span class="k-n">cuti</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">12</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"lulus"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">lulus</pre></div></details></div></div>
-<div class="soal" id="soal-11.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Tulis fungsi murni <code>rata_tertimbang(nilai, bobot)</code> beserta pemeriksaannya: panjang keduanya harus sama, dan jumlah bobot tidak boleh nol. Uji dengan nilai <code>[80, 90]</code> dan bobot <code>[1, 3]</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">rata_tertimbang</span><span class="k-p">(</span><span class="k-n">nilai</span><span class="k-p">,</span> <span class="k-n">bobot</span><span class="k-p">):</span>
+<div class="soal" id="soal-11.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Tulis fungsi murni <code>rata_tertimbang(<wbr>nilai, bobot)</code> beserta pemeriksaannya: panjang keduanya harus sama, dan jumlah bobot tidak boleh nol. Uji dengan nilai <code class="utuh">[80, 90]</code> dan bobot <code class="utuh">[1, 3]</code>.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">rata_tertimbang</span><span class="k-p">(</span><span class="k-n">nilai</span><span class="k-p">,</span> <span class="k-n">bobot</span><span class="k-p">):</span>
     <span class="k-k">if</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">nilai</span><span class="k-p">)</span> <span class="k-o">!=</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">bobot</span><span class="k-p">):</span>
         <span class="k-k">raise</span> <span class="k-ne">ValueError</span><span class="k-p">(</span><span class="k-s2">"panjang nilai dan bobot harus sama"</span><span class="k-p">)</span>
     <span class="k-k">if</span> <span class="k-nb">sum</span><span class="k-p">(</span><span class="k-n">bobot</span><span class="k-p">)</span> <span class="k-o">==</span> <span class="k-mi">0</span><span class="k-p">:</span>
@@ -304,14 +305,14 @@ ruff format .</code></pre>
 
 <span class="k-k">assert</span> <span class="k-n">rata_tertimbang</span><span class="k-p">([</span><span class="k-mi">80</span><span class="k-p">,</span> <span class="k-mi">90</span><span class="k-p">],</span> <span class="k-p">[</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">3</span><span class="k-p">])</span> <span class="k-o">==</span> <span class="k-mf">87.5</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">rata_tertimbang</span><span class="k-p">([</span><span class="k-mi">80</span><span class="k-p">,</span> <span class="k-mi">90</span><span class="k-p">],</span> <span class="k-p">[</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">3</span><span class="k-p">]))</span></code></pre><div class="py__hasil"><pre class="py__teks">87.5</pre></div></details></div></div>
-<div class="soal" id="soal-11.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Rekanmu mengunggah file <code>.env</code> berisi kata sandi database ke GitHub, lalu menghapusnya lima menit kemudian. Apa yang harus dilakukan, dan dengan urutan apa?</p><details><summary>Lihat jawaban</summary><p>Pertama, ganti kata sandinya sekarang juga, karena isinya masih bisa dibaca di riwayat dan robot pemindai bekerja dalam hitungan menit. Kedua, periksa catatan akses database untuk melihat apakah ada yang masuk. Ketiga, tambahkan <code>.env</code> ke <code>.gitignore</code>. Membersihkan riwayat Git boleh dilakukan, tapi bukan pengganti langkah pertama.</p></details></div></div>
-<p><strong>11.4 (praktik)</strong> Ambil satu notebook lamamu. Pindahkan dua rumusnya ke <code>rumus.py</code>, tulis masing-masing dua tes, simpan dengan Git, lalu kirim ke GitHub. Ini langkah pertama untuk proyek akhir.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="py-11" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Kode yang bisa dipercaya</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "py-11", "title": "Kode yang bisa dipercaya", "questions": [{"id": "py-11-01", "q": "Kenapa setiap proyek sebaiknya punya *virtual environment* sendiri?", "options": ["Versi library satu proyek tidak merusak proyek lain", "Tes hanya bisa dijalankan di dalamnya", "Kodenya otomatis tersimpan di GitHub", "Python berjalan lebih cepat di dalamnya"], "answer": 0, "explain": "Setiap proyek mengunci versi library-nya sendiri lewat `requirements.txt`."}, {"id": "py-11-02", "q": "Apa isi folder `data/mentah`?", "options": ["Data asli dari sumbernya, yang tidak pernah diubah", "Salinan harian dari hasil akhir", "Data yang sudah dibersihkan", "Data yang gagal diproses"], "answer": 0, "explain": "Selama data mentah utuh, semua langkah berikutnya bisa diulang dari nol."}, {"id": "py-11-03", "q": "Fungsi mana yang paling mudah dites?", "options": ["Yang mengirim email setelah menghitung", "Yang menerima angka dan mengembalikan angka", "Yang mengubah variabel di luar dirinya", "Yang membaca Excel lalu mencetak hasilnya"], "answer": 1, "explain": "Tidak ada persiapan, tidak ada efek samping. Masukkan nilai, bandingkan hasilnya."}, {"id": "py-11-04", "q": "Nilai mana yang paling penting dites untuk aturan \"7 ke atas adalah passive\"?", "options": ["Tepat 7, dan 6 di bawahnya", "1 dan 10", "7,5 dan 8,5", "Nilai acak sebanyak seratus"], "answer": 0, "explain": "Kesalahan hampir selalu bersembunyi di batas: `>` atau `>=`."}, {"id": "py-11-05", "q": "Kamu menemukan bug di rumus. Urutan yang paling baik?", "options": ["Tulis tes yang menunjukkan bug itu, lalu perbaiki sampai tesnya lulus", "Catat di README bahwa rumusnya kadang salah", "Hapus fungsinya dan tulis ulang dari awal", "Perbaiki, lalu lanjut bekerja"], "answer": 0, "explain": "Tes itu menjaga supaya bug yang sama tidak kembali."}, {"id": "py-11-06", "q": "Apa gunanya `requirements.txt`?", "options": ["Mencatat kebutuhan pengguna terhadap aplikasi", "Mencatat hasil tes terakhir", "Mencatat ukuran minimum komputer", "Mencatat library dan versinya supaya bisa dipasang ulang di tempat lain"], "answer": 3, "explain": "`pip install -r requirements.txt` membangun lingkungan yang sama."}, {"id": "py-11-07", "q": "Kata sandi terlanjur masuk ke commit yang sudah dikirim. Langkah pertama?", "options": ["Mengubah repositori jadi privat", "Menghapus filenya di commit berikutnya", "Mengganti kata sandinya", "Menambahkan nama filenya ke `.gitignore`"], "answer": 2, "explain": "Riwayat Git menyimpan isinya. Hanya kata sandi yang sudah diganti yang tidak berbahaya lagi."}, {"id": "py-11-08", "q": "Perintah untuk membatalkan perubahan di satu file yang belum di-commit?", "options": ["`git log nama.py`", "`git push nama.py`", "`git merge nama.py`", "`git restore nama.py`"], "answer": 3, "explain": "Perubahan yang belum disimpan hilang permanen, jadi lihat `git diff` dulu."}, {"id": "py-11-09", "q": "Pesan commit mana yang paling berguna?", "options": ["Final beneran", "Perbaikan kecil lagi", "Hitung headcount pada akhir hari supaya cocok dengan payroll", "Update"], "answer": 2, "explain": "Pesan yang baik menjelaskan alasannya, bukan sekadar mengatakan ada perubahan."}, {"id": "py-11-10", "q": "AI menulis fungsi turnover untukmu. Pemeriksaan pertama yang paling berguna?", "options": ["Memastikan kodenya panjang dan lengkap", "Menjalankannya dengan angka yang jawabannya sudah kamu tahu", "Mengecek apakah komentarnya berbahasa Inggris", "Meminta AI yang sama menilai kodenya sendiri"], "answer": 1, "explain": "Satu contoh dengan jawaban pasti langsung menunjukkan apakah rumusnya sesuai definisi yang kamu pakai."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="py-10-machine-learning.html"><span class="pager__hint">Sebelumnya, Senior</span><span class="pager__title">Machine learning</span></a><a class="pager__link pager__link--next" href="py-12-proyek-akhir.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Proyek akhir</span></a></nav></div></div></div>
+<div class="soal" id="soal-11.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Rekanmu mengunggah file <code class="utuh">.env</code> berisi kata sandi database ke GitHub, lalu menghapusnya lima menit kemudian. Apa yang harus dilakukan, dan dengan urutan apa?</p><details><summary>Lihat jawaban</summary><p>Pertama, ganti kata sandinya sekarang juga, karena isinya masih bisa dibaca di riwayat dan robot pemindai bekerja dalam hitungan menit. Kedua, periksa catatan akses database untuk melihat apakah ada yang masuk. Ketiga, tambahkan <code class="utuh">.env</code> ke <code class="utuh">.gitignore</code>. Membersihkan riwayat Git boleh dilakukan, tapi bukan pengganti langkah pertama.</p></details></div></div>
+<p><strong>11.4 (praktik)</strong> Ambil satu notebook lamamu. Pindahkan dua rumusnya ke <code class="utuh">rumus.py</code>, tulis masing-masing dua tes, simpan dengan Git, lalu kirim ke GitHub. Ini langkah pertama untuk proyek akhir.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="py-11" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Kode yang bisa dipercaya</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "py-11", "title": "Kode yang bisa dipercaya", "questions": [{"id": "py-11-01", "q": "Kenapa setiap proyek sebaiknya punya *virtual environment* sendiri?", "options": ["Versi library satu proyek tidak merusak proyek lain", "Tes hanya bisa dijalankan di dalamnya", "Kodenya otomatis tersimpan di GitHub", "Python berjalan lebih cepat di dalamnya"], "answer": 0, "explain": "Setiap proyek mengunci versi library-nya sendiri lewat `requirements.txt`."}, {"id": "py-11-02", "q": "Apa isi folder `data/mentah`?", "options": ["Data asli dari sumbernya, yang tidak pernah diubah", "Salinan harian dari hasil akhir", "Data yang sudah dibersihkan", "Data yang gagal diproses"], "answer": 0, "explain": "Selama data mentah utuh, semua langkah berikutnya bisa diulang dari nol."}, {"id": "py-11-03", "q": "Fungsi mana yang paling mudah dites?", "options": ["Yang mengirim email setelah menghitung", "Yang menerima angka dan mengembalikan angka", "Yang mengubah variabel di luar dirinya", "Yang membaca Excel lalu mencetak hasilnya"], "answer": 1, "explain": "Tidak ada persiapan, tidak ada efek samping. Masukkan nilai, bandingkan hasilnya."}, {"id": "py-11-04", "q": "Nilai mana yang paling penting dites untuk aturan \"7 ke atas adalah passive\"?", "options": ["Tepat 7, dan 6 di bawahnya", "1 dan 10", "7,5 dan 8,5", "Nilai acak sebanyak seratus"], "answer": 0, "explain": "Kesalahan hampir selalu bersembunyi di batas: `>` atau `>=`."}, {"id": "py-11-05", "q": "Kamu menemukan bug di rumus. Urutan yang paling baik?", "options": ["Tulis tes yang menunjukkan bug itu, lalu perbaiki sampai tesnya lulus", "Catat di README bahwa rumusnya kadang salah", "Hapus fungsinya dan tulis ulang dari awal", "Perbaiki, lalu lanjut bekerja"], "answer": 0, "explain": "Tes itu menjaga supaya bug yang sama tidak kembali."}, {"id": "py-11-06", "q": "Apa gunanya `requirements.txt`?", "options": ["Mencatat kebutuhan pengguna terhadap aplikasi", "Mencatat hasil tes terakhir", "Mencatat ukuran minimum komputer", "Mencatat library dan versinya supaya bisa dipasang ulang di tempat lain"], "answer": 3, "explain": "`pip install -r requirements.txt` membangun lingkungan yang sama."}, {"id": "py-11-07", "q": "Kata sandi terlanjur masuk ke commit yang sudah dikirim. Langkah pertama?", "options": ["Mengubah repositori jadi privat", "Menghapus filenya di commit berikutnya", "Mengganti kata sandinya", "Menambahkan nama filenya ke `.gitignore`"], "answer": 2, "explain": "Riwayat Git menyimpan isinya. Hanya kata sandi yang sudah diganti yang tidak berbahaya lagi."}, {"id": "py-11-08", "q": "Perintah untuk membatalkan perubahan di satu file yang belum di-commit?", "options": ["`git log nama.py`", "`git push nama.py`", "`git merge nama.py`", "`git restore nama.py`"], "answer": 3, "explain": "Perubahan yang belum disimpan hilang permanen, jadi lihat `git diff` dulu."}, {"id": "py-11-09", "q": "Pesan commit mana yang paling berguna?", "options": ["Final beneran", "Perbaikan kecil lagi", "Hitung headcount pada akhir hari supaya cocok dengan payroll", "Update"], "answer": 2, "explain": "Pesan yang baik menjelaskan alasannya, bukan sekadar mengatakan ada perubahan."}, {"id": "py-11-10", "q": "AI menulis fungsi turnover untukmu. Pemeriksaan pertama yang paling berguna?", "options": ["Memastikan kodenya panjang dan lengkap", "Menjalankannya dengan angka yang jawabannya sudah kamu tahu", "Mengecek apakah komentarnya berbahasa Inggris", "Meminta AI yang sama menilai kodenya sendiri"], "answer": 1, "explain": "Satu contoh dengan jawaban pasti langsung menunjukkan apakah rumusnya sesuai definisi yang kamu pakai."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="py-10-machine-learning.html"><span class="pager__hint">Sebelumnya, Senior</span><span class="pager__title">Machine learning</span></a><a class="pager__link pager__link--next" href="py-12-proyek-akhir.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Proyek akhir</span></a></nav></div></div></div>
     </main>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Visualisasi &amp; dashboard | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Tujuan modul: memilih grafik yang tepat untuk pertanyaan yang tepat, membuat grafik yang jujur dan mudah dibaca, lalu menyusunnya jadi dashboard satu halaman.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-07-excel-visualisasi-dashboard" data-jalur="da" data-minutes="180">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Intermediate</span><span>Modul 1 dari 3</span></nav><h1>Visualisasi &amp; dashboard</h1><p class="bab__lead">Memilih grafik yang tepat untuk pertanyaan yang tepat, membuat grafik yang jujur dan mudah dibaca, lalu menyusunnya jadi dashboard satu halaman.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Memilih grafik dari pertanyaannya</li><li>Merancang dashboard satu halaman</li><li>Mengenali grafik yang menipu</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#grafik-itu-untuk-menjawab-bukan-menghias">Grafik itu untuk menjawab, bukan menghias</a></li><li><a class="toc__link" href="#memilih-jenis-grafik">Memilih jenis grafik</a></li><li><a class="toc__link" href="#membuat-grafik-pertama-langkah-demi-langkah">Membuat grafik pertama, langkah demi langkah</a></li><li><a class="toc__link" href="#prinsip-grafik-yang-jujur-dan-jelas">Prinsip grafik yang jujur dan jelas</a></li><li><a class="toc__link" href="#histogram-dan-grafik-garis">Histogram dan grafik garis</a></li><li><a class="toc__link" href="#conditional-formatting-dan-sparkline">Conditional Formatting dan Sparkline</a></li><li><a class="toc__link" href="#merancang-dashboard-satu-halaman">Merancang dashboard satu halaman</a></li><li><a class="toc__link" href="#dari-grafik-bawaan-ke-grafik-siap-rapat">Dari grafik bawaan ke grafik siap rapat</a></li><li><a class="toc__link" href="#judul-yang-berisi-temuan">Judul yang berisi temuan</a></li><li><a class="toc__link" href="#memilih-warna">Memilih warna</a></li><li><a class="toc__link" href="#kesalahan-umum">Kesalahan umum</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-07">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
@@ -51,7 +52,7 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
-<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> dan hasil PivotTable dari <a href="da-06-excel-pivottable.html">PivotTable</a>.</p>
+<p><strong>Siapkan:</strong> <code class="utuh">latihan-kerja.xlsx</code> dan hasil PivotTable dari <a href="da-06-excel-pivottable.html">PivotTable</a>.</p>
 <h2 id="grafik-itu-untuk-menjawab-bukan-menghias">Grafik itu untuk menjawab, bukan menghias<a class="heading-anchor" href="#grafik-itu-untuk-menjawab-bukan-menghias" aria-label="Tautan ke bagian Grafik itu untuk menjawab, bukan menghias">#</a></h2>
 <p>Sebelum membuat grafik, tulis dulu <strong>satu kalimat</strong> yang ingin kamu sampaikan. Grafik yang baik membuat pembaca menangkap kalimat itu dalam 5 detik.</p>
 <ul>
@@ -60,7 +61,7 @@
 </ul>
 <p>Kalau kamu belum bisa menulis kalimatnya, berarti analisisnya belum selesai. Kembali ke data dulu.</p>
 <h2 id="memilih-jenis-grafik">Memilih jenis grafik<a class="heading-anchor" href="#memilih-jenis-grafik" aria-label="Tautan ke bagian Memilih jenis grafik">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Pertanyaan</th>
@@ -69,39 +70,39 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Membandingkan</strong> kategori</td>
-<td><strong>Bar</strong> (horizontal kalau nama kategorinya panjang)</td>
-<td>Headcount per departemen, turnover per departemen</td>
+<td><span class="sel"><strong>Membandingkan</strong> kategori</span></td>
+<td data-k="Grafik"><span class="sel"><strong>Bar</strong> (horizontal kalau nama kategorinya panjang)</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Headcount per departemen, turnover per departemen</span></td>
 </tr>
 <tr>
-<td><strong>Tren</strong> dari waktu ke waktu</td>
-<td><strong>Line</strong></td>
-<td>Jumlah karyawan masuk dan keluar per tahun 2017–2026</td>
+<td><span class="sel"><strong>Tren</strong> dari waktu ke waktu</span></td>
+<td data-k="Grafik"><span class="sel"><strong>Line</strong></span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Jumlah karyawan masuk dan keluar per tahun 2017–2026</span></td>
 </tr>
 <tr>
-<td><strong>Komposisi</strong> (bagian dari keseluruhan)</td>
-<td><strong>Stacked bar / 100% stacked bar</strong>; pie hanya kalau ≤ 4 bagian</td>
-<td>Proporsi alasan keluar</td>
+<td><span class="sel"><strong>Komposisi</strong> (bagian dari keseluruhan)</span></td>
+<td data-k="Grafik"><span class="sel"><strong>Stacked bar / 100% stacked bar</strong>; pie hanya kalau ≤ 4 bagian</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Proporsi alasan keluar</span></td>
 </tr>
 <tr>
-<td><strong>Distribusi</strong> (sebaran nilai)</td>
-<td><strong>Histogram</strong> atau <strong>box plot</strong></td>
-<td>Sebaran gaji, sebaran hari absen</td>
+<td><span class="sel"><strong>Distribusi</strong> (sebaran nilai)</span></td>
+<td data-k="Grafik"><span class="sel"><strong>Histogram</strong> atau <strong>box plot</strong></span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Sebaran gaji, sebaran hari absen</span></td>
 </tr>
 <tr>
-<td><strong>Hubungan</strong> dua variabel angka</td>
-<td><strong>Scatter</strong></td>
-<td>Engagement vs rating kinerja</td>
+<td><span class="sel"><strong>Hubungan</strong> dua variabel angka</span></td>
+<td data-k="Grafik"><span class="sel"><strong>Scatter</strong></span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Engagement vs rating kinerja</span></td>
 </tr>
 <tr>
-<td><strong>Tahapan</strong> yang menyusut</td>
-<td><strong>Funnel</strong> (atau bar yang diurutkan)</td>
-<td>Funnel rekrutmen: pelamar → psikotes → ... → diterima</td>
+<td><span class="sel"><strong>Tahapan</strong> yang menyusut</span></td>
+<td data-k="Grafik"><span class="sel"><strong>Funnel</strong> (atau bar yang diurutkan)</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Funnel rekrutmen: pelamar → psikotes → ... → diterima</span></td>
 </tr>
 <tr>
-<td><strong>Satu angka penting</strong></td>
-<td><strong>Kartu KPI</strong> (angka besar + pembanding)</td>
-<td>Turnover 2026: 14.5%</td>
+<td><span class="sel"><strong>Satu angka penting</strong></span></td>
+<td data-k="Grafik"><span class="sel"><strong>Kartu KPI</strong> (angka besar + pembanding)</span></td>
+<td data-k="Contoh dari data latihan"><span class="sel">Turnover 2026: 14.5%</span></td>
 </tr>
 </tbody></table></div>
 <p>Di Excel: blok data atau klik Pivot &gt; <strong>Insert &gt; Recommended Charts</strong>, atau pilih langsung dari grup Charts. Histogram, Box &amp; Whisker, dan Funnel ada di <strong>Insert &gt; Insert Statistic Chart</strong> dan <strong>Insert Waterfall/Funnel</strong> (Excel 2016 ke atas; Funnel butuh Excel 2019/365).</p>
@@ -210,7 +211,7 @@
 <li>Klik kanan sumbu bawah &gt; Format Axis &gt; <strong>Bin width</strong> = 1 (satu batang per jumlah hari).</li>
 </ol>
 <p>Hasil (karyawan aktif):</p>
-<div class="table-wrap"><table>
+<div class="table-wrap lebar"><table>
 <thead>
 <tr>
 <th>Hari absen</th>
@@ -239,10 +240,10 @@
 </tr>
 </tbody></table></div>
 <p>Cara membaca: kebanyakan orang absen 0–4 hari, lalu batangnya menipis ke kanan sampai 8 hari. Ini <strong>condong ke kanan</strong> (<em>right-skewed</em>): sedikit orang dengan nilai besar menarik rata-rata ke atas. Buktinya: rata-ratanya 2.58 hari, mediannya 2 hari. Kalau mean &gt; median, curigai ekor di kanan. Kamu akan memakai cara baca yang sama untuk gaji di latihan 7.3.</p>
-<p><strong>Versi rumus (Excel lama tanpa Histogram chart):</strong> buat kolom angka 0 sampai 8, lalu di sebelahnya <code>=COUNTIFS(Karyawan!$P$2:$P$301,A2,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)</code>. Buat Column chart dari tabel itu dan atur <strong>Gap Width</strong> = 0 % (Format Data Series) supaya batangnya rapat seperti histogram.</p>
+<p><strong>Versi rumus (Excel lama tanpa Histogram chart):</strong> buat kolom angka 0 sampai 8, lalu di sebelahnya <code>=COUNTIFS(<wbr>Karyawan!$P$2:$P$301,<wbr>A2,<wbr>Karyawan!$K$2:$K$301,<wbr>&quot;Aktif&quot;)</code>. Buat Column chart dari tabel itu dan atur <strong>Gap Width</strong> = 0 % (Format Data Series) supaya batangnya rapat seperti histogram.</p>
 <h3 id="grafik-garis-tren-dari-waktu-ke-waktu">Grafik garis: tren dari waktu ke waktu<a class="heading-anchor" href="#grafik-garis-tren-dari-waktu-ke-waktu" aria-label="Tautan ke bagian Grafik garis: tren dari waktu ke waktu">#</a></h3>
 <p>Contoh: <strong>karyawan masuk per tahun</strong> (Tanggal_Masuk dikelompokkan per tahun, Pivot + Group &gt; Years):</p>
-<div class="table-wrap"><table>
+<div class="table-wrap lebar"><table>
 <thead>
 <tr>
 <th>Tahun</th>
@@ -314,7 +315,7 @@
 
 <h3 id="langkah-membuat-di-excel">Langkah membuat di Excel<a class="heading-anchor" href="#langkah-membuat-di-excel" aria-label="Tautan ke bagian Langkah membuat di Excel">#</a></h3>
 <ol>
-<li><strong>Sheet perhitungan terpisah.</strong> Buat sheet <code>Calc</code> berisi semua PivotTable dan rumus. Sheet <code>Dashboard</code> hanya berisi grafik, kartu, dan slicer. Pembaca tidak perlu melihat dapurnya.</li>
+<li><strong>Sheet perhitungan terpisah.</strong> Buat sheet <code class="utuh">Calc</code> berisi semua PivotTable dan rumus. Sheet <code class="utuh">Dashboard</code> hanya berisi grafik, kartu, dan slicer. Pembaca tidak perlu melihat dapurnya.</li>
 <li><strong>Kartu KPI:</strong> di sheet Dashboard, buat sel besar (lebarkan kolom dan tinggikan baris, jangan merge di area data) yang merujuk ke hasil di Calc. Perbesar font (28–36), tambahkan label kecil di atasnya.</li>
 <li><strong>Grafik dari Pivot:</strong> klik Pivot &gt; PivotTable Analyze &gt; <strong>PivotChart</strong>. Pindahkan grafik ke sheet Dashboard (klik kanan &gt; Move Chart). Sembunyikan tombol field: PivotChart Analyze &gt; Field Buttons &gt; Hide All.</li>
 <li><strong>Slicer:</strong> buat slicer dari satu Pivot, lalu <strong>Report Connections</strong> ke semua Pivot yang relevan, supaya satu klik mengubah semua grafik.</li>
@@ -333,7 +334,7 @@
 <tbody><tr>
 <td>A2</td>
 <td>Headcount aktif</td>
-<td><code>=COUNTIF(Karyawan!$K$2:$K$301,&quot;Aktif&quot;)</code></td>
+<td><code>=COUNTIF(<wbr>Karyawan!$K$2:$K$301,<wbr>&quot;Aktif&quot;)</code></td>
 </tr>
 <tr>
 <td>A3</td>
@@ -343,7 +344,7 @@
 <tr>
 <td>A4</td>
 <td>Diterima 2026</td>
-<td><code>=COUNTIF(Rekrutmen!$J$2:$J$241,&quot;Diterima&quot;)</code></td>
+<td><code>=COUNTIF(<wbr>Rekrutmen!$J$2:$J$241,<wbr>&quot;Diterima&quot;)</code></td>
 </tr>
 <tr>
 <td>A5</td>
@@ -352,12 +353,12 @@
 </tr>
 </tbody></table></div>
 <p>(Rumus di kolom B, label di kolom A.)</p>
-<p>Di sheet Dashboard, kartu turnover cukup <code>=Calc!B3</code> dengan format persen. Kalau kartunya berupa Text Box atau ingin menggabungkan teks dan angka, pakai TEXT supaya formatnya tidak hilang:</p>
-<pre><code>=&quot;Turnover 2026: &quot;&amp;TEXT(Calc!B3,&quot;0.0%&quot;)
+<p>Di sheet Dashboard, kartu turnover cukup <code class="utuh">=Calc!B3</code> dengan format persen. Kalau kartunya berupa Text Box atau ingin menggabungkan teks dan angka, pakai TEXT supaya formatnya tidak hilang:</p>
+<pre class="lunak"><code>=&quot;Turnover 2026: &quot;&amp;TEXT(Calc!B3,&quot;0.0%&quot;)
 </code></pre>
-<p>Tanpa TEXT, hasilnya &quot;Turnover 2026: 0.145348837...&quot; karena <code>&amp;</code> mengubah angka jadi teks mentah.</p>
+<p>Tanpa TEXT, hasilnya &quot;Turnover 2026: 0.145348837...&quot; karena <code class="utuh">&amp;</code> mengubah angka jadi teks mentah.</p>
 <blockquote>
-<p>Kartu KPI yang dihitung dengan rumus COUNTIFS biasa <strong>tidak ikut berubah</strong> saat slicer diklik, karena slicer hanya mengendalikan PivotTable. Kalau ingin kartu ikut berubah, ambil angkanya dari Pivot yang terhubung dengan slicer (misalnya <code>=GETPIVOTDATA(&quot;ID&quot;,Calc!$E$3)</code>, atau rujuk sel Grand Total Pivot tersebut).</p>
+<p>Kartu KPI yang dihitung dengan rumus COUNTIFS biasa <strong>tidak ikut berubah</strong> saat slicer diklik, karena slicer hanya mengendalikan PivotTable. Kalau ingin kartu ikut berubah, ambil angkanya dari Pivot yang terhubung dengan slicer (misalnya <code>=GETPIVOTDATA(<wbr>&quot;ID&quot;,<wbr>Calc!$E$3)</code>, atau rujuk sel Grand Total Pivot tersebut).</p>
 </blockquote>
 <h2 id="dari-grafik-bawaan-ke-grafik-siap-rapat">Dari grafik bawaan ke grafik siap rapat<a class="heading-anchor" href="#dari-grafik-bawaan-ke-grafik-siap-rapat" aria-label="Tautan ke bagian Dari grafik bawaan ke grafik siap rapat">#</a></h2>
 <p>Grafik bawaan Excel dibuat supaya cocok untuk semua orang, jadi tidak cocok benar untuk siapa pun. Delapan langkah, sekitar dua menit:</p>
@@ -405,7 +406,7 @@
 <li><strong>Coba cetak hitam putih.</strong> Kalau masih terbaca, pilihan warnamu sudah kuat.</li>
 </ul>
 <p>Hindari dua sumbu tegak dalam satu grafik. Dengan mengatur skalanya, dua garis apa pun bisa dibuat terlihat berjalan bersama. Lebih jujur dibuat dua grafik yang ditumpuk.</p><h2 id="kesalahan-umum">Kesalahan umum<a class="heading-anchor" href="#kesalahan-umum" aria-label="Tautan ke bagian Kesalahan umum">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -414,44 +415,44 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Bar terbesar ada di bawah</td>
-<td>Bar horizontal menggambar baris pertama di bawah</td>
-<td>Format Axis &gt; Categories in reverse order</td>
+<td><span class="sel">Bar terbesar ada di bawah</span></td>
+<td data-k="Penyebab"><span class="sel">Bar horizontal menggambar baris pertama di bawah</span></td>
+<td data-k="Perbaikan"><span class="sel">Format Axis &gt; Categories in reverse order</span></td>
 </tr>
 <tr>
-<td>Selisih kecil terlihat besar</td>
-<td>Sumbu bar tidak mulai dari nol</td>
-<td>Format Axis &gt; Minimum = Auto (0)</td>
+<td><span class="sel">Selisih kecil terlihat besar</span></td>
+<td data-k="Penyebab"><span class="sel">Sumbu bar tidak mulai dari nol</span></td>
+<td data-k="Perbaikan"><span class="sel">Format Axis &gt; Minimum = Auto (0)</span></td>
 </tr>
 <tr>
-<td>Semua bar beda warna</td>
-<td>Vary colors by point aktif, atau diwarnai manual</td>
-<td>Satu warna abu-abu, satu sorotan</td>
+<td><span class="sel">Semua bar beda warna</span></td>
+<td data-k="Penyebab"><span class="sel">Vary colors by point aktif, atau diwarnai manual</span></td>
+<td data-k="Perbaikan"><span class="sel">Satu warna abu-abu, satu sorotan</span></td>
 </tr>
 <tr>
-<td>Color Scale tidak terlihat bedanya</td>
-<td>Grand Total ikut diblok sehingga skalanya melebar</td>
-<td>Blok hanya angka per kelompok</td>
+<td><span class="sel">Color Scale tidak terlihat bedanya</span></td>
+<td data-k="Penyebab"><span class="sel">Grand Total ikut diblok sehingga skalanya melebar</span></td>
+<td data-k="Perbaikan"><span class="sel">Blok hanya angka per kelompok</span></td>
 </tr>
 <tr>
-<td>Kartu KPI tidak berubah saat slicer diklik</td>
-<td>Kartu dihitung dengan COUNTIFS biasa</td>
-<td>Rujuk ke Pivot yang terhubung slicer</td>
+<td><span class="sel">Kartu KPI tidak berubah saat slicer diklik</span></td>
+<td data-k="Penyebab"><span class="sel">Kartu dihitung dengan COUNTIFS biasa</span></td>
+<td data-k="Perbaikan"><span class="sel">Rujuk ke Pivot yang terhubung slicer</span></td>
 </tr>
 <tr>
-<td>Angka di kartu tampil 0.145348...</td>
-<td>Angka digabung teks dengan &amp; tanpa TEXT</td>
-<td><code>TEXT(angka,&quot;0.0%&quot;)</code></td>
+<td><span class="sel">Angka di kartu tampil 0.145348...</span></td>
+<td data-k="Penyebab"><span class="sel">Angka digabung teks dengan &amp; tanpa TEXT</span></td>
+<td data-k="Perbaikan"><span class="sel"><code>TEXT(<wbr>angka,<wbr>&quot;0.0%&quot;)</code></span></td>
 </tr>
 <tr>
-<td>Histogram tidak ada di menu</td>
-<td>Excel 2013 atau lebih lama</td>
-<td>Pakai COUNTIFS per kelompok + Column chart, Gap Width 0 %</td>
+<td><span class="sel">Histogram tidak ada di menu</span></td>
+<td data-k="Penyebab"><span class="sel">Excel 2013 atau lebih lama</span></td>
+<td data-k="Perbaikan"><span class="sel">Pakai COUNTIFS per kelompok + Column chart, Gap Width 0 %</span></td>
 </tr>
 <tr>
-<td>Grafik tahun berjalan terlihat turun</td>
-<td>Tahun terakhir belum penuh</td>
-<td>Beri catatan periode, atau bandingkan periode yang sama (Jan–Nov)</td>
+<td><span class="sel">Grafik tahun berjalan terlihat turun</span></td>
+<td data-k="Penyebab"><span class="sel">Tahun terakhir belum penuh</span></td>
+<td data-k="Perbaikan"><span class="sel">Beri catatan periode, atau bandingkan periode yang sama (Jan–Nov)</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="cek-pemahaman">Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian Cek pemahaman">#</a></h2>
@@ -534,8 +535,8 @@
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

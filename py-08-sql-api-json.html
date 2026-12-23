@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SQL, API, dan JSON | Python</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Mengambil data langsung dari database dan dari internet, lalu meratakannya jadi tabel.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="py-08-sql-api-json" data-jalur="py" data-minutes="85">
@@ -39,10 +39,11 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Intermediate</span><span>Modul 2 dari 3</span></nav><h1>SQL, API, dan JSON</h1><p class="bab__lead">Berhenti mengunduh file satu per satu. Kamu akan menarik data langsung dari database dan dari API, menangani kegagalan jaringan, dan mengubah JSON yang bersarang jadi tabel.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menjalankan SQL dari Python</li><li>Mengambil data dari API</li><li>Meratakan JSON jadi tabel</li></ul></div><p class="bab__info">Sekitar 1 jam 25 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#menjalankan-sql-dari-python">Menjalankan SQL dari Python</a></li><li><a class="toc__link" href="#menyisipkan-nilai-dengan-aman">Menyisipkan nilai dengan aman</a></li><li><a class="toc__link" href="#menyimpan-hasil-ke-database">Menyimpan hasil ke database</a></li><li><a class="toc__link" href="#apa-itu-api">Apa itu API</a></li><li><a class="toc__link" href="#mengambil-semua-halaman">Mengambil semua halaman</a></li><li><a class="toc__link" href="#mencoba-lagi-dengan-sabar">Mencoba lagi dengan sabar</a></li><li><a class="toc__link" href="#json-yang-bersarang">JSON yang bersarang</a></li><li><a class="toc__link" href="#simpan-yang-mentah-dulu">Simpan yang mentah dulu</a></li><li><a class="toc__link" href="#kunci-api-dan-sopan-santun">Kunci API dan sopan santun</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><h2 id="menjalankan-sql-dari-python">Menjalankan SQL dari Python<a class="heading-anchor" href="#menjalankan-sql-dari-python" aria-label="Tautan ke bagian Menjalankan SQL dari Python">#</a></h2>
-<p>Database <code>kantor.db</code> yang kamu pakai di jalur SQL bisa dibuka dari Python tanpa memasang apa pun:</p>
+<p>Database <code class="utuh">kantor.db</code> yang kamu pakai di jalur SQL bisa dibuka dari Python tanpa memasang apa pun:</p>
 <div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">sqlite3</span>
 <span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
 
@@ -103,9 +104,9 @@
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Pembagian kerjanya enak: SQL menyaring dan meringkas di tempat datanya berada, pandas melanjutkan untuk statistik dan grafik. Jangan <code>SELECT *</code> satu juta baris lalu menyaringnya di pandas.</p>
+<p>Pembagian kerjanya enak: SQL menyaring dan meringkas di tempat datanya berada, pandas melanjutkan untuk statistik dan grafik. Jangan <code class="utuh">SELECT *</code> satu juta baris lalu menyaringnya di pandas.</p>
 <p>Untuk PostgreSQL atau MySQL, yang berubah hanya cara menyambungnya. pandas memakai SQLAlchemy:</p>
-<pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">sqlalchemy</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">create_engine</span>
+<pre class="lunak"><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">sqlalchemy</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">create_engine</span>
 <span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">os</span>
 
 <span class="k-n">mesin</span> <span class="k-o">=</span> <span class="k-n">create_engine</span><span class="k-p">(</span><span class="k-n">os</span><span class="k-o">.</span><span class="k-n">environ</span><span class="k-p">[</span><span class="k-s2">"DATABASE_URL"</span><span class="k-p">])</span>
@@ -131,7 +132,7 @@ jumlah baris: 300</pre></div></div>
 <span class="k-n">ringkas</span><span class="k-o">.</span><span class="k-n">to_sql</span><span class="k-p">(</span><span class="k-s2">"ringkasan_keluar"</span><span class="k-p">,</span> <span class="k-n">con</span><span class="k-p">,</span> <span class="k-n">if_exists</span><span class="k-o">=</span><span class="k-s2">"replace"</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
 <span class="k-n">cek</span> <span class="k-o">=</span> <span class="k-s2">"SELECT * FROM ringkasan_keluar ORDER BY tahun DESC LIMIT 2"</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">con</span><span class="k-o">.</span><span class="k-n">execute</span><span class="k-p">(</span><span class="k-n">cek</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">fetchall</span><span class="k-p">())</span></code></pre><div class="py__hasil"><pre class="py__teks">[(&#x27;2026&#x27;, 25), (&#x27;2025&#x27;, 19)]</pre></div></div>
-<p><code>if_exists</code> menentukan nasib tabel lama: <code>"fail"</code> menolak, <code>"replace"</code> mengganti, <code>"append"</code> menambah di belakang. Untuk skrip harian, <code>"append"</code> tanpa pemeriksaan akan membuat data dobel saat skripnya terpaksa dijalankan ulang.</p>
+<p><code class="utuh">if_exists</code> menentukan nasib tabel lama: <code class="utuh">"fail"</code> menolak, <code class="utuh">"replace"</code> mengganti, <code class="utuh">"append"</code> menambah di belakang. Untuk skrip harian, <code class="utuh">"append"</code> tanpa pemeriksaan akan membuat data dobel saat skripnya terpaksa dijalankan ulang.</p>
 <h2 id="apa-itu-api">Apa itu API<a class="heading-anchor" href="#apa-itu-api" aria-label="Tautan ke bagian Apa itu API">#</a></h2>
 <p>API adalah alamat web yang dibuat untuk program, bukan untuk mata manusia. Kamu meminta sebuah alamat, dan yang datang bukan halaman, melainkan data. Kurs mata uang, cuaca, data BPS, isi Google Sheets, semuanya punya API.</p>
 <p>Situs ini menyediakan API kecil untuk latihan:</p>
@@ -151,8 +152,8 @@ application/json
 dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27;, &#x27;berikutnya&#x27;, &#x27;data&#x27;])
 1 dari 4 | total 179
 {&#x27;id&#x27;: &#x27;KRY-0003&#x27;, &#x27;nama&#x27;: &#x27;Agus Purnomo&#x27;, &#x27;departemen&#x27;: &#x27;Operasional&#x27;, &#x27;level&#x27;: &#x27;Staff&#x27;, &#x27;kota&#x27;: &#x27;Bandung&#x27;, &#x27;tanggal_masuk&#x27;: &#x27;2019-02-19&#x27;}</pre></div></div>
-<p><code>requests.get</code> meminta datanya, dan <code>r.json()</code> mengubah jawabannya jadi dict dan list Python. <code>timeout=20</code> membuat program menyerah setelah 20 detik. Tanpa itu, skrip yang dijadwalkan bisa menggantung semalaman.</p>
-<p>Angka <code>status_code</code> memberi tahu nasib permintaanmu:</p>
+<p><code class="utuh">requests.get</code> meminta datanya, dan <code class="utuh">r.json()</code> mengubah jawabannya jadi dict dan list Python. <code class="utuh">timeout=20</code> membuat program menyerah setelah 20 detik. Tanpa itu, skrip yang dijadwalkan bisa menggantung semalaman.</p>
+<p>Angka <code class="utuh">status_code</code> memberi tahu nasib permintaanmu:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -247,7 +248,7 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Dua baris yang paling berharga di sini bukan yang mengambil data, melainkan yang memeriksanya. <code>raise_for_status()</code> menghentikan program kalau kodenya bukan 200. Pembandingan jumlah di akhir memastikan tidak ada halaman yang terlewat diam-diam.</p>
+<p>Dua baris yang paling berharga di sini bukan yang mengambil data, melainkan yang memeriksanya. <code class="utuh">raise_for_status()</code> menghentikan program kalau kodenya bukan 200. Pembandingan jumlah di akhir memastikan tidak ada halaman yang terlewat diam-diam.</p>
 <p>Lihat apa yang terjadi kalau alamatnya salah:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">r</span> <span class="k-o">=</span> <span class="k-n">requests</span><span class="k-o">.</span><span class="k-n">get</span><span class="k-p">(</span><span class="k-n">ALAMAT</span> <span class="k-o">+</span> <span class="k-s2">"karyawan-99.json"</span><span class="k-p">,</span> <span class="k-n">timeout</span><span class="k-o">=</span><span class="k-mi">20</span><span class="k-p">)</span>
 <span class="k-n">r</span><span class="k-o">.</span><span class="k-n">raise_for_status</span><span class="k-p">()</span></code></pre><div class="py__hasil"><pre class="py__teks py__galat">HTTPError: 404 Client Error: Not Found for url: https://sanclorance-creator.github.io/belajar-data-hr/latihan/api/karyawan-99.json</pre></div></div>
@@ -298,7 +299,7 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
     &quot;status&quot;: &quot;Diterima&quot;
   }
 }</pre></div></div>
-<p>Ada dict di dalam dict (<code>posisi</code>), dan list di dalam dict (<code>tes</code>). <code>json_normalize</code> meratakan dict dengan nama bertitik:</p>
+<p>Ada dict di dalam dict (<code class="utuh">posisi</code>), dan list di dalam dict (<code class="utuh">tes</code>). <code class="utuh">json_normalize</code> meratakan dict dengan nama bertitik:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">rata</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">json_normalize</span><span class="k-p">(</span><span class="k-n">pelamar</span><span class="k-p">)</span>
 <span class="k-n">rata</span><span class="k-p">[[</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-s2">"posisi.nama"</span><span class="k-p">,</span> <span class="k-s2">"posisi.departemen"</span><span class="k-p">,</span>
       <span class="k-s2">"sumber"</span><span class="k-p">,</span> <span class="k-s2">"offer.tanggal"</span><span class="k-p">,</span> <span class="k-s2">"offer.status"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">4</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
@@ -352,7 +353,7 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Untuk list di dalamnya, sebutkan lewat <code>record_path</code>, dan bawa kolom induknya lewat <code>meta</code>:</p>
+<p>Untuk list di dalamnya, sebutkan lewat <code class="utuh">record_path</code>, dan bawa kolom induknya lewat <code class="utuh">meta</code>:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">tes</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">json_normalize</span><span class="k-p">(</span><span class="k-n">pelamar</span><span class="k-p">,</span> <span class="k-n">record_path</span><span class="k-o">=</span><span class="k-s2">"tes"</span><span class="k-p">,</span>
                         <span class="k-n">meta</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-p">[</span><span class="k-s2">"posisi"</span><span class="k-p">,</span> <span class="k-s2">"departemen"</span><span class="k-p">]])</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">tes</span><span class="k-p">),</span> <span class="k-s2">"baris dari"</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">pelamar</span><span class="k-p">),</span> <span class="k-s2">"pelamar"</span><span class="k-p">)</span>
@@ -394,7 +395,7 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Polanya sama dengan merancang tabel di SQL: satu orang punya banyak tes, jadi tes adalah tabelnya sendiri dengan <code>id</code> sebagai penghubung.</p>
+<p>Polanya sama dengan merancang tabel di SQL: satu orang punya banyak tes, jadi tes adalah tabelnya sendiri dengan <code class="utuh">id</code> sebagai penghubung.</p>
 <h2 id="simpan-yang-mentah-dulu">Simpan yang mentah dulu<a class="heading-anchor" href="#simpan-yang-mentah-dulu" aria-label="Tautan ke bagian Simpan yang mentah dulu">#</a></h2>
 <p>Kebiasaan yang akan kamu syukuri suatu hari nanti: simpan jawaban asli dari API sebelum diolah.</p>
 <div class="py"><pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">pathlib</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">Path</span>
@@ -407,13 +408,13 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
 <p>Kalau besok kamu menemukan kesalahan di langkah pembersihan, kamu tidak perlu meminta ulang datanya. Data dari API juga bisa berubah, dan salinan mentah adalah satu-satunya bukti isinya hari itu.</p>
 <h2 id="kunci-api-dan-sopan-santun">Kunci API dan sopan santun<a class="heading-anchor" href="#kunci-api-dan-sopan-santun" aria-label="Tautan ke bagian Kunci API dan sopan santun">#</a></h2>
 <p>Banyak API meminta kunci. Kunci adalah kata sandi. <strong>Jangan pernah menulisnya di dalam kode</strong>, karena kode biasanya berakhir di GitHub.</p>
-<pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">os</span>
+<pre class="lunak"><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">os</span>
 <span class="k-n">kunci</span> <span class="k-o">=</span> <span class="k-n">os</span><span class="k-o">.</span><span class="k-n">environ</span><span class="k-p">[</span><span class="k-s2">"API_KEY"</span><span class="k-p">]</span>
 <span class="k-n">r</span> <span class="k-o">=</span> <span class="k-n">requests</span><span class="k-o">.</span><span class="k-n">get</span><span class="k-p">(</span><span class="k-n">url</span><span class="k-p">,</span> <span class="k-n">headers</span><span class="k-o">=</span><span class="k-p">{</span><span class="k-s2">"Authorization"</span><span class="k-p">:</span> <span class="k-sa">f</span><span class="k-s2">"Bearer </span><span class="k-si">{</span><span class="k-n">kunci</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">},</span> <span class="k-n">timeout</span><span class="k-o">=</span><span class="k-mi">20</span><span class="k-p">)</span></code></pre>
-<p>Di Colab, simpan di menu bergambar kunci (Secrets), lalu ambil dengan <code>userdata.get("API_KEY")</code>.</p>
+<p>Di Colab, simpan di menu bergambar kunci (Secrets), lalu ambil dengan <code>userdata.get(<wbr>"API_KEY")</code>.</p>
 <p>Aturan mainnya sederhana. Baca syarat pemakaiannya. Beri jeda antar permintaan. Jangan mengambil data pribadi orang tanpa dasar yang sah, walaupun datanya bisa dibuka. Kalau sebuah situs melarang pengambilan otomatis, cari sumber lain.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -423,34 +424,34 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
 </thead>
 <tbody>
 <tr>
-<td><code>JSONDecodeError</code></td>
-<td>jawabannya halaman error, bukan JSON</td>
-<td>periksa <code>status_code</code> dulu</td>
+<td><span class="sel"><code class="utuh">JSONDecodeError</code></span></td>
+<td data-k="Penyebab"><span class="sel">jawabannya halaman error, bukan JSON</span></td>
+<td data-k="Perbaikan"><span class="sel">periksa <code class="utuh">status_code</code> dulu</span></td>
 </tr>
 <tr>
-<td>Data hanya 50 atau 100 baris</td>
-<td>baru mengambil halaman pertama</td>
-<td>ikuti halaman berikutnya</td>
+<td><span class="sel">Data hanya 50 atau 100 baris</span></td>
+<td data-k="Penyebab"><span class="sel">baru mengambil halaman pertama</span></td>
+<td data-k="Perbaikan"><span class="sel">ikuti halaman berikutnya</span></td>
 </tr>
 <tr>
-<td><code>KeyError</code> pada sebagian data</td>
-<td>ada kunci yang tidak selalu muncul</td>
-<td><code>d.get("offer")</code></td>
+<td><span class="sel"><code class="utuh">KeyError</code> pada sebagian data</span></td>
+<td data-k="Penyebab"><span class="sel">ada kunci yang tidak selalu muncul</span></td>
+<td data-k="Perbaikan"><span class="sel"><code class="utuh">d.get("offer")</code></span></td>
 </tr>
 <tr>
-<td><code>database is locked</code></td>
-<td>file sedang ditulis program lain</td>
-<td>tutup DB Browser, atau <code>con.close()</code></td>
+<td><span class="sel"><code class="utuh">database is locked</code></span></td>
+<td data-k="Penyebab"><span class="sel">file sedang ditulis program lain</span></td>
+<td data-k="Perbaikan"><span class="sel">tutup DB Browser, atau <code class="utuh">con.close()</code></span></td>
 </tr>
 <tr>
-<td>Kunci API ikut terunggah</td>
-<td>ditulis di dalam kode</td>
-<td>ganti kuncinya sekarang juga, lalu pakai variabel lingkungan</td>
+<td><span class="sel">Kunci API ikut terunggah</span></td>
+<td data-k="Penyebab"><span class="sel">ditulis di dalam kode</span></td>
+<td data-k="Perbaikan"><span class="sel">ganti kuncinya sekarang juga, lalu pakai variabel lingkungan</span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-8.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tulis fungsi <code>karyawan_di(kota)</code> yang mengembalikan DataFrame berisi <code>nama</code> dan <code>departemen</code> karyawan aktif di kota itu, diambil dari <code>kantor.db</code> dengan cara yang aman. Coba untuk Medan, lalu cetak jumlahnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">karyawan_di</span><span class="k-p">(</span><span class="k-n">kota</span><span class="k-p">):</span>
+<div class="soal" id="soal-8.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tulis fungsi <code class="utuh">karyawan_di(kota)</code> yang mengembalikan DataFrame berisi <code class="utuh">nama</code> dan <code class="utuh">departemen</code> karyawan aktif di kota itu, diambil dari <code class="utuh">kantor.db</code> dengan cara yang aman. Coba untuk Medan, lalu cetak jumlahnya.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">karyawan_di</span><span class="k-p">(</span><span class="k-n">kota</span><span class="k-p">):</span>
     <span class="k-k">return</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_sql</span><span class="k-p">(</span><span class="k-s2">"SELECT nama, departemen FROM karyawan WHERE status = 'Aktif' AND kota = ? ORDER BY nama"</span><span class="k-p">,</span>
                        <span class="k-n">con</span><span class="k-p">,</span> <span class="k-n">params</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-n">kota</span><span class="k-p">])</span>
 
@@ -482,11 +483,11 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
     </tr>
   </tbody>
 </table></div></div></details></div></div>
-<div class="soal" id="soal-8.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Dari <code>orang</code> yang diambil lewat API, hitung jumlah karyawan per departemen, lalu cocokkan dengan hasil SQL di awal modul. Cetak <code>True</code> kalau semuanya sama.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">dari_api</span> <span class="k-o">=</span> <span class="k-n">orang</span><span class="k-p">[</span><span class="k-s2">"departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span>
+<div class="soal" id="soal-8.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Dari <code class="utuh">orang</code> yang diambil lewat API, hitung jumlah karyawan per departemen, lalu cocokkan dengan hasil SQL di awal modul. Cetak <code class="utuh">True</code> kalau semuanya sama.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">dari_api</span> <span class="k-o">=</span> <span class="k-n">orang</span><span class="k-p">[</span><span class="k-s2">"departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span>
 <span class="k-n">dari_sql</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_sql</span><span class="k-p">(</span><span class="k-s2">"SELECT departemen, COUNT(*) AS n FROM karyawan WHERE status = 'Aktif' GROUP BY departemen ORDER BY departemen"</span><span class="k-p">,</span>
                        <span class="k-n">con</span><span class="k-p">,</span> <span class="k-n">index_col</span><span class="k-o">=</span><span class="k-s2">"departemen"</span><span class="k-p">)[</span><span class="k-s2">"n"</span><span class="k-p">]</span>
 <span class="k-nb">print</span><span class="k-p">((</span><span class="k-n">dari_api</span> <span class="k-o">==</span> <span class="k-n">dari_sql</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">all</span><span class="k-p">())</span></code></pre><div class="py__hasil"><pre class="py__teks">True</pre></div></details></div></div>
-<div class="soal" id="soal-8.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Dari <code>pelamar</code>, buat tabel berisi <code>id</code>, departemen, skor psikotes, skor wawancara, dan status offer (<code>belum ada</code> kalau kosong). Berapa rata-rata skor wawancara mereka yang diterima?</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">skor</span> <span class="k-o">=</span> <span class="k-n">tes</span><span class="k-o">.</span><span class="k-n">pivot</span><span class="k-p">(</span><span class="k-n">index</span><span class="k-o">=</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-n">columns</span><span class="k-o">=</span><span class="k-s2">"jenis"</span><span class="k-p">,</span> <span class="k-n">values</span><span class="k-o">=</span><span class="k-s2">"skor"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">reset_index</span><span class="k-p">()</span>
+<div class="soal" id="soal-8.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Dari <code class="utuh">pelamar</code>, buat tabel berisi <code class="utuh">id</code>, departemen, skor psikotes, skor wawancara, dan status offer (<code class="utuh">belum ada</code> kalau kosong). Berapa rata-rata skor wawancara mereka yang diterima?</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">skor</span> <span class="k-o">=</span> <span class="k-n">tes</span><span class="k-o">.</span><span class="k-n">pivot</span><span class="k-p">(</span><span class="k-n">index</span><span class="k-o">=</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-n">columns</span><span class="k-o">=</span><span class="k-s2">"jenis"</span><span class="k-p">,</span> <span class="k-n">values</span><span class="k-o">=</span><span class="k-s2">"skor"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">reset_index</span><span class="k-p">()</span>
 <span class="k-n">info</span> <span class="k-o">=</span> <span class="k-n">rata</span><span class="k-p">[[</span><span class="k-s2">"id"</span><span class="k-p">,</span> <span class="k-s2">"posisi.departemen"</span><span class="k-p">,</span> <span class="k-s2">"offer.status"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">rename</span><span class="k-p">(</span>
     <span class="k-n">columns</span><span class="k-o">=</span><span class="k-p">{</span><span class="k-s2">"posisi.departemen"</span><span class="k-p">:</span> <span class="k-s2">"departemen"</span><span class="k-p">,</span> <span class="k-s2">"offer.status"</span><span class="k-p">:</span> <span class="k-s2">"offer"</span><span class="k-p">})</span>
 <span class="k-n">lengkap</span> <span class="k-o">=</span> <span class="k-n">info</span><span class="k-o">.</span><span class="k-n">merge</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">,</span> <span class="k-n">on</span><span class="k-o">=</span><span class="k-s2">"id"</span><span class="k-p">)</span>
@@ -500,8 +501,8 @@ belum ada          4  2.92</pre></div></details></div></div></article><section c
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

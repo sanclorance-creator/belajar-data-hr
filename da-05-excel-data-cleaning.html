@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data cleaning | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Tujuan modul: mengenali dan memperbaiki masalah data yang paling sering ditemui di dunia kerja, dengan tiga cara: rumus, fitur bawaan Excel, dan Power Query.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-05-excel-data-cleaning" data-jalur="da" data-minutes="180">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Junior</span><span>Modul 2 dari 3</span></nav><h1>Data cleaning</h1><p class="bab__lead">Mengenali dan memperbaiki masalah data yang paling sering ditemui di dunia kerja, dengan tiga cara: rumus, fitur bawaan Excel, dan Power Query.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menemukan duplikat, spasi liar, dan format campur</li><li>Menstandarkan kategori dengan tabel pemetaan</li><li>Mencatat perubahan supaya bisa diperiksa orang lain</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kenapa-ini-penting">Kenapa ini penting</a></li><li><a class="toc__link" href="#aturan-emas">Aturan emas</a></li><li><a class="toc__link" href="#daftar-periksa-masalah-data">Daftar periksa masalah data</a></li><li><a class="toc__link" href="#alat-alat-pembersih">Alat-alat pembersih</a></li><li><a class="toc__link" href="#alur-kerja-lengkap-langkah-demi-langkah">Alur kerja lengkap langkah demi langkah</a></li><li><a class="toc__link" href="#menemukan-angka-yang-tidak-wajar">Menemukan angka yang tidak wajar</a></li><li><a class="toc__link" href="#membuktikan-tidak-ada-yang-hilang">Membuktikan tidak ada yang hilang</a></li><li><a class="toc__link" href="#power-query-pembersihan-yang-bisa-diulang">Power Query: pembersihan yang bisa diulang</a></li><li><a class="toc__link" href="#mencegah-lebih-baik-daripada-membersihkan">Mencegah lebih baik daripada membersihkan</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-05">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
@@ -51,12 +52,12 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
-<p><strong>Siapkan:</strong> sheet <strong>Data_Kotor</strong> di <code>latihan-kerja.xlsx</code>. Isinya puluhan baris data karyawan yang sengaja dibuat berantakan, mirip data yang dikumpulkan dari beberapa cabang lewat Google Form atau diketik manual oleh beberapa orang berbeda.</p>
+<p><strong>Siapkan:</strong> sheet <strong>Data_Kotor</strong> di <code class="utuh">latihan-kerja.xlsx</code>. Isinya puluhan baris data karyawan yang sengaja dibuat berantakan, mirip data yang dikumpulkan dari beberapa cabang lewat Google Form atau diketik manual oleh beberapa orang berbeda.</p>
 <h2 id="kenapa-ini-penting">Kenapa ini penting<a class="heading-anchor" href="#kenapa-ini-penting" aria-label="Tautan ke bagian Kenapa ini penting">#</a></h2>
 <p>Prinsip lama di dunia data: <strong>garbage in, garbage out.</strong> Analisis secanggih apa pun akan salah kalau datanya kotor. Contoh nyata dari data latihan ini:</p>
 <ul>
-<li>Departemen Sales ditulis sebagai <code>Sales</code>, <code>sales</code>, <code>SALES</code>, dan <code>&quot; Sales &quot;</code> (dengan spasi). Kalau tidak disamakan, PivotTable akan menampilkan <strong>4 baris Sales</strong> dengan jumlah yang terpecah.</li>
-<li>Gaji ada yang tersimpan sebagai teks, misalnya <code>Rp 13.450.000</code> atau <code>Rp6.400.000</code>. <code>SUM</code> akan <strong>mengabaikannya tanpa peringatan</strong>. Total gajimu kurang, dan tidak ada yang sadar.</li>
+<li>Departemen Sales ditulis sebagai <code class="utuh">Sales</code>, <code class="utuh">sales</code>, <code class="utuh">SALES</code>, dan <code class="utuh">&quot; Sales &quot;</code> (dengan spasi). Kalau tidak disamakan, PivotTable akan menampilkan <strong>4 baris Sales</strong> dengan jumlah yang terpecah.</li>
+<li>Gaji ada yang tersimpan sebagai teks, misalnya <code class="utuh">Rp 13.450.000</code> atau <code class="utuh">Rp6.400.000</code>. <code class="utuh">SUM</code> akan <strong>mengabaikannya tanpa peringatan</strong>. Total gajimu kurang, dan tidak ada yang sadar.</li>
 <li>Ada baris duplikat, sehingga headcount jadi lebih besar dari kenyataan.</li>
 </ul>
 <p>Analis yang baik <strong>curiga dulu, percaya kemudian</strong>.</p>
@@ -70,7 +71,7 @@
 </ol>
 <h2 id="daftar-periksa-masalah-data">Daftar periksa masalah data<a class="heading-anchor" href="#daftar-periksa-masalah-data" aria-label="Tautan ke bagian Daftar periksa masalah data">#</a></h2>
 <p>Setiap menerima data baru, cek satu per satu. Semua contoh di tabel ini benar-benar ada di sheet Data_Kotor.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Masalah</th>
@@ -79,62 +80,62 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Duplikat</strong></td>
-<td>Conditional Formatting &gt; Highlight Cells Rules &gt; Duplicate Values (pada kolom ID); atau <code>=COUNTIF(A:A,A2)&gt;1</code></td>
-<td>Ada ID yang muncul dua kali dengan isi persis sama</td>
+<td><span class="sel"><strong>Duplikat</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel">Conditional Formatting &gt; Highlight Cells Rules &gt; Duplicate Values (pada kolom ID); atau <code class="utuh">=COUNTIF(A:A,A2)&gt;1</code></span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel">Ada ID yang muncul dua kali dengan isi persis sama</span></td>
 </tr>
 <tr>
-<td><strong>Spasi berlebih</strong></td>
-<td><code>=LEN(B2)&lt;&gt;LEN(TRIM(B2))</code></td>
-<td><code>&quot;  Kevin Tanjung&quot;</code>, <code>&quot;Raka   Nasution&quot;</code>, <code>&quot;tari gunawan &quot;</code></td>
+<td><span class="sel"><strong>Spasi berlebih</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel"><code>=LEN(<wbr>B2)&lt;&gt;LEN(<wbr>TRIM(<wbr>B2))</code></span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel"><code>&quot;  Kevin Tanjung&quot;</code>, <code>&quot;Raka   Nasution&quot;</code>, <code>&quot;tari gunawan &quot;</code></span></td>
 </tr>
 <tr>
-<td><strong>Huruf besar-kecil tidak konsisten</strong></td>
-<td>Filter kolom, lihat daftar nilai unik</td>
-<td><code>sales</code>, <code>SALES</code>, <code>Sales</code>; nama <code>AYU WIJAYA</code></td>
+<td><span class="sel"><strong>Huruf besar-kecil tidak konsisten</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel">Filter kolom, lihat daftar nilai unik</span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel"><code class="utuh">sales</code>, <code class="utuh">SALES</code>, <code class="utuh">Sales</code>; nama <code class="utuh">AYU WIJAYA</code></span></td>
 </tr>
 <tr>
-<td><strong>Singkatan / sinonim</strong></td>
-<td>Filter kolom, lihat daftar nilai unik</td>
-<td>Departemen <code>Mkt</code>, <code>Finance</code>, <code>Human Resources</code>; kota <code>JKT</code>, <code>SBY</code>, <code>Bdg</code>, <code>DKI Jakarta</code></td>
+<td><span class="sel"><strong>Singkatan / sinonim</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel">Filter kolom, lihat daftar nilai unik</span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel">Departemen <code class="utuh">Mkt</code>, <code class="utuh">Finance</code>, <code class="utuh">Human Resources</code>; kota <code class="utuh">JKT</code>, <code class="utuh">SBY</code>, <code class="utuh">Bdg</code>, <code class="utuh">DKI Jakarta</code></span></td>
 </tr>
 <tr>
-<td><strong>Salah ketik</strong></td>
-<td>Filter kolom, lihat daftar nilai unik</td>
-<td><code>makasar</code> (seharusnya Makassar)</td>
+<td><span class="sel"><strong>Salah ketik</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel">Filter kolom, lihat daftar nilai unik</span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel"><code class="utuh">makasar</code> (seharusnya Makassar)</span></td>
 </tr>
 <tr>
-<td><strong>Kategori tidak seragam</strong></td>
-<td>Filter kolom</td>
-<td>Gender: <code>L</code>, <code>Laki-laki</code>, <code>laki laki</code>, <code>Pria</code>, <code>P</code>, <code>Wanita</code>, <code>perempuan</code></td>
+<td><span class="sel"><strong>Kategori tidak seragam</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel">Filter kolom</span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel">Gender: <code class="utuh">L</code>, <code class="utuh">Laki-laki</code>, <code class="utuh">laki laki</code>, <code class="utuh">Pria</code>, <code class="utuh">P</code>, <code class="utuh">Wanita</code>, <code class="utuh">perempuan</code></span></td>
 </tr>
 <tr>
-<td><strong>Angka sebagai teks</strong></td>
-<td><code>=ISNUMBER(G2)</code> → FALSE; rata kiri; segitiga hijau</td>
-<td>Gaji <code>Rp 13.450.000</code>, <code>Rp6.400.000</code>, <code>7100000</code> (teks)</td>
+<td><span class="sel"><strong>Angka sebagai teks</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel"><code class="utuh">=ISNUMBER(G2)</code> → FALSE; rata kiri; segitiga hijau</span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel">Gaji <code class="utuh">Rp 13.450.000</code>, <code class="utuh">Rp6.400.000</code>, <code class="utuh">7100000</code> (teks)</span></td>
 </tr>
 <tr>
-<td><strong>Tanggal sebagai teks / format campur</strong></td>
-<td><code>=ISNUMBER(F2)</code> → FALSE</td>
-<td><code>27/06/2025</code>, <code>17 Mei 2023</code>, <code>2025-02-21</code></td>
+<td><span class="sel"><strong>Tanggal sebagai teks / format campur</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel"><code class="utuh">=ISNUMBER(F2)</code> → FALSE</span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel"><code class="utuh">27/06/2025</code>, <code class="utuh">17 Mei 2023</code>, <code class="utuh">2025-02-21</code></span></td>
 </tr>
 <tr>
-<td><strong>Data kosong</strong></td>
-<td>Ctrl+G &gt; Special &gt; Blanks; <code>COUNTBLANK</code></td>
-<td>Kota kosong (misalnya KRY-0229)</td>
+<td><span class="sel"><strong>Data kosong</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel">Ctrl+G &gt; Special &gt; Blanks; <code class="utuh">COUNTBLANK</code></span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel">Kota kosong (misalnya KRY-0229)</span></td>
 </tr>
 <tr>
-<td><strong>Nilai tidak masuk akal (outlier)</strong></td>
-<td>Sort terkecil/terbesar, <code>MIN</code>/<code>MAX</code></td>
-<td>Di data nyata: gaji 750 ribu atau 750 juta, usia 15 tahun</td>
+<td><span class="sel"><strong>Nilai tidak masuk akal (outlier)</strong></span></td>
+<td data-k="Cara mendeteksi"><span class="sel">Sort terkecil/terbesar, <code class="utuh">MIN</code>/<code class="utuh">MAX</code></span></td>
+<td data-k="Contoh di Data_Kotor"><span class="sel">Di data nyata: gaji 750 ribu atau 750 juta, usia 15 tahun</span></td>
 </tr>
 </tbody></table></div>
 <p><strong>Trik paling berguna:</strong> klik panah filter di header kolom. Daftar centang yang muncul adalah <strong>daftar semua nilai unik</strong> di kolom itu. Dalam 5 detik kamu bisa melihat semua variasi penulisan.</p>
-<p><strong>Kenapa <code>7100000</code> bisa jadi teks?</strong> Kalau data diekspor dari sistem atau Google Sheets, angka kadang dibungkus sebagai teks. Tampilannya sama persis dengan angka, tapi rata kiri. Inilah alasan selalu cek dengan <code>ISNUMBER</code>.</p>
+<p><strong>Kenapa <code class="utuh">7100000</code> bisa jadi teks?</strong> Kalau data diekspor dari sistem atau Google Sheets, angka kadang dibungkus sebagai teks. Tampilannya sama persis dengan angka, tapi rata kiri. Inilah alasan selalu cek dengan <code class="utuh">ISNUMBER</code>.</p>
 <h2 id="alat-alat-pembersih">Alat-alat pembersih<a class="heading-anchor" href="#alat-alat-pembersih" aria-label="Tautan ke bagian Alat-alat pembersih">#</a></h2>
 <h3 id="a-remove-duplicates">a. Remove Duplicates<a class="heading-anchor" href="#a-remove-duplicates" aria-label="Tautan ke bagian a. Remove Duplicates">#</a></h3>
 <p>Blok data &gt; <strong>Data &gt; Remove Duplicates</strong> &gt; pilih kolom yang menentukan duplikat. Untuk duplikat persis, centang semua kolom. Excel memberi tahu berapa baris yang dihapus. Catat angkanya.</p>
-<p><strong>Sebelum menghapus, lihat dulu.</strong> Pasang kolom bantu <code>=COUNTIFS(A:A,A2,B:B,B2,G:G,G2)</code> lalu filter yang nilainya lebih dari 1. Kamu bisa memeriksa pasangan duplikatnya satu per satu sebelum benar-benar dihapus.</p>
+<p><strong>Sebelum menghapus, lihat dulu.</strong> Pasang kolom bantu <code>=COUNTIFS(<wbr>A:A,<wbr>A2,<wbr>B:B,<wbr>B2,<wbr>G:G,<wbr>G2)</code> lalu filter yang nilainya lebih dari 1. Kamu bisa memeriksa pasangan duplikatnya satu per satu sebelum benar-benar dihapus.</p>
 <p>Hati-hati: kalau dua baris punya ID sama tapi isinya berbeda (misalnya gaji beda), itu <strong>bukan</strong> duplikat biasa. Itu konflik data yang harus diselidiki: mana yang benar?</p>
 <h3 id="b-rumus-pembersih-teks">b. Rumus pembersih teks<a class="heading-anchor" href="#b-rumus-pembersih-teks" aria-label="Tautan ke bagian b. Rumus pembersih teks">#</a></h3>
 <pre><code>Rapikan spasi dan huruf:              =PROPER(TRIM(B2))
@@ -142,7 +143,7 @@ Teks rupiah jadi angka:               =VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2
 Aman untuk campuran angka &amp; teks:     =IF(ISNUMBER(G2),G2,VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;)))
 </code></pre>
 <p><strong>Membedah rumus gaji untuk <code>&quot;Rp 13.450.000&quot;</code>:</strong></p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th class="num">Langkah</th>
@@ -151,30 +152,30 @@ Aman untuk campuran angka &amp; teks:     =IF(ISNUMBER(G2),G2,VALUE(SUBSTITUTE(S
 </tr>
 </thead>
 <tbody><tr>
-<td class="num">1</td>
-<td><code>SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;)</code></td>
-<td><code>&quot; 13.450.000&quot;</code></td>
+<td class="num"><span class="sel">1</span></td>
+<td data-k="Bagian rumus"><span class="sel"><code>SUBSTITUTE(<wbr>G2,<wbr>&quot;Rp&quot;,<wbr>&quot;&quot;)</code></span></td>
+<td data-k="Hasil"><span class="sel"><code>&quot; 13.450.000&quot;</code></span></td>
 </tr>
 <tr>
-<td class="num">2</td>
-<td><code>SUBSTITUTE(...,&quot;.&quot;,&quot;&quot;)</code></td>
-<td><code>&quot; 13450000&quot;</code></td>
+<td class="num"><span class="sel">2</span></td>
+<td data-k="Bagian rumus"><span class="sel"><code>SUBSTITUTE(<wbr>...,<wbr>&quot;.&quot;,<wbr>&quot;&quot;)</code></span></td>
+<td data-k="Hasil"><span class="sel"><code class="utuh">&quot; 13450000&quot;</code></span></td>
 </tr>
 <tr>
-<td class="num">3</td>
-<td><code>SUBSTITUTE(...,&quot; &quot;,&quot;&quot;)</code></td>
-<td><code>&quot;13450000&quot;</code> (masih teks)</td>
+<td class="num"><span class="sel">3</span></td>
+<td data-k="Bagian rumus"><span class="sel"><code>SUBSTITUTE(<wbr>...,<wbr>&quot; &quot;,<wbr>&quot;&quot;)</code></span></td>
+<td data-k="Hasil"><span class="sel"><code class="utuh">&quot;13450000&quot;</code> (masih teks)</span></td>
 </tr>
 <tr>
-<td class="num">4</td>
-<td><code>VALUE(...)</code></td>
-<td>13450000 (angka)</td>
+<td class="num"><span class="sel">4</span></td>
+<td data-k="Bagian rumus"><span class="sel"><code class="utuh">VALUE(...)</code></span></td>
+<td data-k="Hasil"><span class="sel">13450000 (angka)</span></td>
 </tr>
 </tbody></table></div>
 <p>Untuk <code>&quot;Rp6.400.000&quot;</code> (tanpa spasi) rumusnya tetap jalan, karena SUBSTITUTE yang tidak menemukan apa pun tidak mengubah apa-apa.</p>
-<p><strong>Membedah PROPER(TRIM()) untuk <code>&quot;Raka   Nasution&quot;</code>:</strong> TRIM membuang spasi di awal dan akhir <strong>serta</strong> menyisakan satu spasi di antara kata → <code>&quot;Raka Nasution&quot;</code>. PROPER membuat huruf awal tiap kata kapital. Jadi <code>&quot;AYU WIJAYA&quot;</code> → <code>&quot;Ayu Wijaya&quot;</code>, dan <code>&quot;tari gunawan &quot;</code> → <code>&quot;Tari Gunawan&quot;</code>.</p>
+<p><strong>Membedah PROPER(TRIM()) untuk <code>&quot;Raka   Nasution&quot;</code>:</strong> TRIM membuang spasi di awal dan akhir <strong>serta</strong> menyisakan satu spasi di antara kata → <code>&quot;Raka Nasution&quot;</code>. PROPER membuat huruf awal tiap kata kapital. Jadi <code class="utuh">&quot;AYU WIJAYA&quot;</code> → <code class="utuh">&quot;Ayu Wijaya&quot;</code>, dan <code>&quot;tari gunawan &quot;</code> → <code>&quot;Tari Gunawan&quot;</code>.</p>
 <h3 id="c-tabel-pemetaan-xlookup-cara-paling-rapi-untuk-kategori">c. Tabel pemetaan + XLOOKUP (cara paling rapi untuk kategori)<a class="heading-anchor" href="#c-tabel-pemetaan-xlookup-cara-paling-rapi-untuk-kategori" aria-label="Tautan ke bagian c. Tabel pemetaan + XLOOKUP (cara paling rapi untuk kategori)">#</a></h3>
-<p>Untuk menyamakan variasi seperti <code>Mkt</code>, <code>Finance</code>, <code>Human Resources</code>, buat tabel kecil di sheet baru bernama <strong>Peta</strong>:</p>
+<p>Untuk menyamakan variasi seperti <code class="utuh">Mkt</code>, <code class="utuh">Finance</code>, <code class="utuh">Human Resources</code>, buat tabel kecil di sheet baru bernama <strong>Peta</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -220,15 +221,15 @@ Aman untuk campuran angka &amp; teks:     =IF(ISNUMBER(G2),G2,VALUE(SUBSTITUTE(S
 </tr>
 </tbody></table></div>
 <p>Lalu di kolom baru Data_Kotor:</p>
-<pre><code>=XLOOKUP(LOWER(TRIM(D2)), Peta!$A:$A, Peta!$B:$B, &quot;CEK: &quot;&amp;D2)
+<pre class="lunak"><code>=XLOOKUP(LOWER(TRIM(D2)), Peta!$A:$A, Peta!$B:$B, &quot;CEK: &quot;&amp;D2)
 </code></pre>
-<p><code>LOWER(TRIM(...))</code> menyeragamkan dulu jadi huruf kecil tanpa spasi berlebih, jadi <code>SALES</code>, <code>&quot; Sales &quot;</code>, dan <code>sales</code> semuanya cocok dengan satu baris &quot;sales&quot;. Kalau ada variasi baru yang belum ada di tabel, hasilnya &quot;CEK: ...&quot; supaya mudah ditemukan, bukan diam-diam salah.</p>
+<p><code class="utuh">LOWER(TRIM(...))</code> menyeragamkan dulu jadi huruf kecil tanpa spasi berlebih, jadi <code class="utuh">SALES</code>, <code class="utuh">&quot; Sales &quot;</code>, dan <code class="utuh">sales</code> semuanya cocok dengan satu baris &quot;sales&quot;. Kalau ada variasi baru yang belum ada di tabel, hasilnya &quot;CEK: ...&quot; supaya mudah ditemukan, bukan diam-diam salah.</p>
 <p>Versi Excel lama (tanpa XLOOKUP):</p>
-<pre><code>=IFERROR(VLOOKUP(LOWER(TRIM(D2)), Peta!$A:$B, 2, FALSE), &quot;CEK: &quot;&amp;D2)
+<pre class="lunak"><code>=IFERROR(VLOOKUP(LOWER(TRIM(D2)), Peta!$A:$B, 2, FALSE), &quot;CEK: &quot;&amp;D2)
 </code></pre>
 <p>Kelebihan tabel pemetaan: bisa dipakai ulang bulan depan, dan orang lain bisa melihat aturan pembersihanmu.</p>
 <p>Alternatif tanpa tabel (cocok untuk sekali pakai, Excel 365):</p>
-<pre><code>=LET(d,LOWER(TRIM(D2)),
+<pre class="lunak"><code>=LET(d,LOWER(TRIM(D2)),
   IFS(d=&quot;operasional&quot;,&quot;Operasional&quot;,
       OR(d=&quot;finance&quot;,d=&quot;keuangan&quot;),&quot;Keuangan&quot;,
       OR(d=&quot;hr&quot;,d=&quot;human resources&quot;),&quot;HR&quot;,
@@ -237,23 +238,23 @@ Aman untuk campuran angka &amp; teks:     =IF(ISNUMBER(G2),G2,VALUE(SUBSTITUTE(S
       d=&quot;sales&quot;,&quot;Sales&quot;,
       TRUE,&quot;CEK: &quot;&amp;D2))
 </code></pre>
-<p><code>LET</code> memberi nama sementara (<code>d</code>) supaya <code>LOWER(TRIM(D2))</code> tidak perlu ditulis berulang.</p>
-<p><strong>Kota</strong> memakai cara yang sama dengan tabel kedua (misalnya sheet <strong>Peta_Kota</strong>): <code>jkt</code>, <code>dki jakarta</code>, <code>jakarta</code> → Jakarta; <code>sby</code>, <code>surabaya</code> → Surabaya; <code>bdg</code>, <code>bandung</code> → Bandung; <code>makasar</code>, <code>makassar</code> → Makassar; <code>medan</code> → Medan. Nama yang sudah benar juga harus masuk tabel, kalau tidak hasilnya &quot;CEK: ...&quot;. Kota yang kosong ditangani terpisah:</p>
-<pre><code>=IF(TRIM(E2)=&quot;&quot;, &quot;Tidak diketahui&quot;, XLOOKUP(LOWER(TRIM(E2)), Peta_Kota!$A:$A, Peta_Kota!$B:$B, &quot;CEK: &quot;&amp;E2))
+<p><code class="utuh">LET</code> memberi nama sementara (<code class="utuh">d</code>) supaya <code class="utuh">LOWER(TRIM(D2))</code> tidak perlu ditulis berulang.</p>
+<p><strong>Kota</strong> memakai cara yang sama dengan tabel kedua (misalnya sheet <strong>Peta_Kota</strong>): <code class="utuh">jkt</code>, <code class="utuh">dki jakarta</code>, <code class="utuh">jakarta</code> → Jakarta; <code class="utuh">sby</code>, <code class="utuh">surabaya</code> → Surabaya; <code class="utuh">bdg</code>, <code class="utuh">bandung</code> → Bandung; <code class="utuh">makasar</code>, <code class="utuh">makassar</code> → Makassar; <code class="utuh">medan</code> → Medan. Nama yang sudah benar juga harus masuk tabel, kalau tidak hasilnya &quot;CEK: ...&quot;. Kota yang kosong ditangani terpisah:</p>
+<pre class="lunak"><code>=IF(TRIM(E2)=&quot;&quot;, &quot;Tidak diketahui&quot;, XLOOKUP(LOWER(TRIM(E2)), Peta_Kota!$A:$A, Peta_Kota!$B:$B, &quot;CEK: &quot;&amp;E2))
 </code></pre>
 <p><strong>Gender</strong> cukup dengan logika, karena semua variasi laki-laki diawali huruf &quot;l&quot; atau berupa &quot;pria&quot;:</p>
-<pre><code>=IF(OR(LEFT(LOWER(TRIM(C2)),1)=&quot;l&quot;, LOWER(TRIM(C2))=&quot;pria&quot;), &quot;L&quot;, &quot;P&quot;)
+<pre class="lunak"><code>=IF(OR(LEFT(LOWER(TRIM(C2)),1)=&quot;l&quot;, LOWER(TRIM(C2))=&quot;pria&quot;), &quot;L&quot;, &quot;P&quot;)
 </code></pre>
-<p>Selalu cek hasilnya dengan filter: kolom baru hanya boleh berisi <code>L</code> dan <code>P</code>.</p>
+<p>Selalu cek hasilnya dengan filter: kolom baru hanya boleh berisi <code class="utuh">L</code> dan <code class="utuh">P</code>.</p>
 <h3 id="d-tanggal-dengan-format-campur-dan-jebakan-dd-mm">d. Tanggal dengan format campur, dan jebakan DD/MM<a class="heading-anchor" href="#d-tanggal-dengan-format-campur-dan-jebakan-dd-mm" aria-label="Tautan ke bagian d. Tanggal dengan format campur, dan jebakan DD/MM">#</a></h3>
 <p>Ini jebakan yang sangat sering terjadi di Indonesia. Kita menulis tanggal <strong>hari/bulan/tahun</strong> (05/03/2021 = 5 Maret). Excel di laptopmu memakai setting <strong>Amerika (en-US)</strong>, yang membaca <strong>bulan/hari/tahun</strong>. Jadi kalau teks &quot;05/03/2021&quot; dikonversi otomatis, Excel menganggapnya <strong>3 Mei 2021</strong>. Tidak ada error, tanggalnya diam-diam salah. Yang lebih parah, &quot;27/06/2025&quot; akan gagal dikonversi (tidak ada bulan ke-27), jadi dalam satu kolom sebagian tanggal salah dan sebagian error.</p>
-<p>Solusinya: jangan biarkan Excel menebak. Pecah sendiri dengan <code>DATE(tahun, bulan, hari)</code>:</p>
+<p>Solusinya: jangan biarkan Excel menebak. Pecah sendiri dengan <code>DATE(<wbr>tahun, bulan, hari)</code>:</p>
 <pre><code>Format 27/06/2025:   =DATE(RIGHT(F2,4), MID(F2,4,2), LEFT(F2,2))
 Format 2025-02-21:   =DATE(LEFT(F2,4), MID(F2,6,2), RIGHT(F2,2))
 </code></pre>
-<p><strong>Membedah <code>27/06/2025</code>:</strong> <code>RIGHT(F2,4)</code> = &quot;2025&quot;, <code>MID(F2,4,2)</code> = &quot;06&quot; (karakter ke-4 dan ke-5), <code>LEFT(F2,2)</code> = &quot;27&quot;. DATE menerima teks angka seperti ini dan menghasilkan tanggal 27 Juni 2025.</p>
+<p><strong>Membedah <code class="utuh">27/06/2025</code>:</strong> <code class="utuh">RIGHT(F2,4)</code> = &quot;2025&quot;, <code class="utuh">MID(F2,4,2)</code> = &quot;06&quot; (karakter ke-4 dan ke-5), <code class="utuh">LEFT(F2,2)</code> = &quot;27&quot;. DATE menerima teks angka seperti ini dan menghasilkan tanggal 27 Juni 2025.</p>
 <p>Untuk kolom yang isinya campuran tiga format (seperti di Data_Kotor), satu rumus yang menangani semuanya (Excel 365):</p>
-<pre><code>=LET(t,TRIM(F2),
+<pre class="lunak"><code>=LET(t,TRIM(F2),
   IF(ISNUMBER(FIND(&quot;-&quot;,t)), DATE(LEFT(t,4),MID(t,6,2),RIGHT(t,2)),
   IF(ISNUMBER(FIND(&quot;/&quot;,t)), DATE(RIGHT(t,4),MID(t,4,2),LEFT(t,2)),
   DATE(RIGHT(t,4),
@@ -262,14 +263,14 @@ Format 2025-02-21:   =DATE(LEFT(F2,4), MID(F2,6,2), RIGHT(F2,2))
 </code></pre>
 <p>Cara membacanya: kalau ada tanda &quot;-&quot; → format tahun-bulan-hari. Kalau ada &quot;/&quot; → hari/bulan/tahun. Selain itu → &quot;17 Mei 2023&quot;: tahun dari 4 karakter terakhir, bulan dicari posisinya di daftar nama bulan Indonesia (Mei = urutan ke-5), hari dari teks sebelum spasi pertama.</p>
 <p>Versi klasik yang jalan di semua Excel (memakai FIND dan MID sebagai pengganti LET/TEXTBEFORE):</p>
-<pre><code>=IF(ISNUMBER(FIND(&quot;-&quot;,F2)), DATE(LEFT(F2,4),MID(F2,6,2),RIGHT(F2,2)),
+<pre class="lunak"><code>=IF(ISNUMBER(FIND(&quot;-&quot;,F2)), DATE(LEFT(F2,4),MID(F2,6,2),RIGHT(F2,2)),
  IF(ISNUMBER(FIND(&quot;/&quot;,F2)), DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2)),
  DATE(RIGHT(F2,4),
       MATCH(MID(F2,FIND(&quot; &quot;,F2)+1,3),{&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;,&quot;Apr&quot;,&quot;Mei&quot;,&quot;Jun&quot;,&quot;Jul&quot;,&quot;Agu&quot;,&quot;Sep&quot;,&quot;Okt&quot;,&quot;Nov&quot;,&quot;Des&quot;},0),
       LEFT(F2,FIND(&quot; &quot;,F2)-1))))
 </code></pre>
-<p>Rumus ini mengandalkan dua hal yang benar untuk Data_Kotor: format garis miring selalu dua digit (<code>27/06/2025</code>), dan nama bulan selalu tiga huruf (<code>Mei</code>, <code>Sep</code>, <code>Des</code>). Kalau datamu berbeda, sesuaikan.</p>
-<p>Setelah itu, format kolomnya sebagai tanggal (Ctrl+1 &gt; Date) supaya tampil sebagai tanggal, bukan angka. Hasil yang benar untuk baris pertama (<code>27/06/2025</code>) adalah angka 45835.</p>
+<p>Rumus ini mengandalkan dua hal yang benar untuk Data_Kotor: format garis miring selalu dua digit (<code class="utuh">27/06/2025</code>), dan nama bulan selalu tiga huruf (<code class="utuh">Mei</code>, <code class="utuh">Sep</code>, <code class="utuh">Des</code>). Kalau datamu berbeda, sesuaikan.</p>
+<p>Setelah itu, format kolomnya sebagai tanggal (Ctrl+1 &gt; Date) supaya tampil sebagai tanggal, bukan angka. Hasil yang benar untuk baris pertama (<code class="utuh">27/06/2025</code>) adalah angka 45835.</p>
 <blockquote>
 <p>Kebiasaan baik: di laporan, tulis tanggal dengan format <strong>yyyy-mm-dd</strong> (2026-12-01). Format ini tidak ambigu di negara mana pun.</p>
 </blockquote>
@@ -283,13 +284,13 @@ Format 2025-02-21:   =DATE(LEFT(F2,4), MID(F2,6,2), RIGHT(F2,2))
 <h2 id="alur-kerja-lengkap-langkah-demi-langkah">Alur kerja lengkap langkah demi langkah<a class="heading-anchor" href="#alur-kerja-lengkap-langkah-demi-langkah" aria-label="Tautan ke bagian Alur kerja lengkap langkah demi langkah">#</a></h2>
 <p>Urutan ini bisa kamu pakai untuk data kotor apa pun:</p>
 <ol>
-<li><strong>Salin sheet.</strong> Klik kanan tab Data_Kotor &gt; Move or Copy &gt; centang <em>Create a copy</em>. Beri nama <code>Bersih</code>.</li>
-<li><strong>Hitung awal.</strong> Catat jumlah baris (<code>=COUNTA(A:A)-1</code>, dikurangi 1 untuk header), dan jumlah sel kosong per kolom.</li>
+<li><strong>Salin sheet.</strong> Klik kanan tab Data_Kotor &gt; Move or Copy &gt; centang <em>Create a copy</em>. Beri nama <code class="utuh">Bersih</code>.</li>
+<li><strong>Hitung awal.</strong> Catat jumlah baris (<code class="utuh">=COUNTA(A:A)-1</code>, dikurangi 1 untuk header), dan jumlah sel kosong per kolom.</li>
 <li><strong>Hapus duplikat persis.</strong> Lihat dulu pasangannya, lalu Remove Duplicates. Catat berapa yang terhapus.</li>
-<li><strong>Teks:</strong> kolom bantu Nama_Bersih dengan <code>PROPER(TRIM())</code>.</li>
+<li><strong>Teks:</strong> kolom bantu Nama_Bersih dengan <code class="utuh">PROPER(TRIM())</code>.</li>
 <li><strong>Kategori:</strong> Departemen, Kota, dan Gender lewat tabel pemetaan atau logika. Filter hasilnya; tidak boleh ada &quot;CEK: ...&quot;.</li>
-<li><strong>Angka dan tanggal:</strong> Gaji_Angka dan Tanggal_Asli. Cek dengan <code>=COUNT(kolom_baru)</code>: hasilnya harus sama dengan jumlah baris. Kalau kurang, masih ada yang berupa teks atau error.</li>
-<li><strong>Verifikasi ke sumber tepercaya.</strong> Ambil 3 ID acak, cocokkan dengan sheet Karyawan. Contoh: KRY-0225 di Data_Kotor masuk <code>27/06/2025</code>; di Karyawan, tanggal masuknya juga 27 Juni 2025.</li>
+<li><strong>Angka dan tanggal:</strong> Gaji_Angka dan Tanggal_Asli. Cek dengan <code class="utuh">=COUNT(kolom_baru)</code>: hasilnya harus sama dengan jumlah baris. Kalau kurang, masih ada yang berupa teks atau error.</li>
+<li><strong>Verifikasi ke sumber tepercaya.</strong> Ambil 3 ID acak, cocokkan dengan sheet Karyawan. Contoh: KRY-0225 di Data_Kotor masuk <code class="utuh">27/06/2025</code>; di Karyawan, tanggal masuknya juga 27 Juni 2025.</li>
 <li><strong>Tulis log.</strong></li>
 </ol>
 <p><strong>Contoh log pembersihan</strong> (isi angkanya dengan hasilmu):</p>
@@ -304,7 +305,7 @@ Jarak         =Q3-Q1                     4.325.000
 Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 <p>Di antara 179 karyawan aktif, 15 orang bergaji di atas batas itu. Apakah datanya salah? Tidak. Sepuluh di antaranya Manager dan lima Supervisor. Mereka memang bergaji tinggi.</p>
 <p>Jadi pakai batas ini sebagai <strong>daftar yang perlu dilihat</strong>, bukan daftar yang dihapus. Untuk setiap nilai yang aneh, hanya ada tiga kemungkinan:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Kemungkinan</th>
@@ -314,26 +315,26 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Salah catat</td>
-<td>gaji 85.000.000 untuk staf, kelebihan satu nol</td>
-<td>perbaiki ke sumbernya, catat</td>
+<td><span class="sel">Salah catat</span></td>
+<td data-k="Contoh"><span class="sel">gaji 85.000.000 untuk staf, kelebihan satu nol</span></td>
+<td data-k="Yang dilakukan"><span class="sel">perbaiki ke sumbernya, catat</span></td>
 </tr>
 <tr>
-<td>Benar, tapi kelompoknya berbeda</td>
-<td>gaji manajer di antara staf</td>
-<td>analisis terpisah per level</td>
+<td><span class="sel">Benar, tapi kelompoknya berbeda</span></td>
+<td data-k="Contoh"><span class="sel">gaji manajer di antara staf</span></td>
+<td data-k="Yang dilakukan"><span class="sel">analisis terpisah per level</span></td>
 </tr>
 <tr>
-<td>Benar dan memang langka</td>
-<td>bonus sekali seumur hidup</td>
-<td>biarkan, pakai median, sebutkan</td>
+<td><span class="sel">Benar dan memang langka</span></td>
+<td data-k="Contoh"><span class="sel">bonus sekali seumur hidup</span></td>
+<td data-k="Yang dilakukan"><span class="sel">biarkan, pakai median, sebutkan</span></td>
 </tr>
 </tbody>
 </table></div>
 <p>Menghapus angka hanya karena merusak grafik adalah cara tercepat kehilangan temuan yang penting.</p>
 <h2 id="membuktikan-tidak-ada-yang-hilang">Membuktikan tidak ada yang hilang<a class="heading-anchor" href="#membuktikan-tidak-ada-yang-hilang" aria-label="Tautan ke bagian Membuktikan tidak ada yang hilang">#</a></h2>
 <p>Pembersihan yang baik bisa dibuktikan. Buat tabel kecil berisi angka kontrol sebelum dan sesudah:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Kontrol</th>
@@ -344,28 +345,28 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Jumlah baris</td>
-<td style="text-align: right;">45</td>
-<td style="text-align: right;">40</td>
-<td>5 duplikat persis dihapus</td>
+<td><span class="sel">Jumlah baris</span></td>
+<td style="text-align: right;" data-k="Sebelum"><span class="sel">45</span></td>
+<td style="text-align: right;" data-k="Sesudah"><span class="sel">40</span></td>
+<td data-k="Penjelasan"><span class="sel">5 duplikat persis dihapus</span></td>
 </tr>
 <tr>
-<td>ID yang berbeda</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">40</td>
-<td>tidak ada orang yang hilang</td>
+<td><span class="sel">ID yang berbeda</span></td>
+<td style="text-align: right;" data-k="Sebelum"><span class="sel">40</span></td>
+<td style="text-align: right;" data-k="Sesudah"><span class="sel">40</span></td>
+<td data-k="Penjelasan"><span class="sel">tidak ada orang yang hilang</span></td>
 </tr>
 <tr>
-<td>Tulisan departemen yang berbeda</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">6</td>
-<td>variasi disatukan</td>
+<td><span class="sel">Tulisan departemen yang berbeda</span></td>
+<td style="text-align: right;" data-k="Sebelum"><span class="sel">16</span></td>
+<td style="text-align: right;" data-k="Sesudah"><span class="sel">6</span></td>
+<td data-k="Penjelasan"><span class="sel">variasi disatukan</span></td>
 </tr>
 <tr>
-<td>Total gaji</td>
-<td style="text-align: right;">tidak bisa dihitung</td>
-<td style="text-align: right;">384.900.000</td>
-<td>sebelumnya sebagian berupa teks</td>
+<td><span class="sel">Total gaji</span></td>
+<td style="text-align: right;" data-k="Sebelum"><span class="sel">tidak bisa dihitung</span></td>
+<td style="text-align: right;" data-k="Sesudah"><span class="sel">384.900.000</span></td>
+<td data-k="Penjelasan"><span class="sel">sebelumnya sebagian berupa teks</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -378,7 +379,7 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 <li>Catatan: Trim di Power Query hanya membuang spasi di awal dan akhir. Spasi ganda di tengah (&quot;Raka   Nasution&quot;) perlu <strong>Replace Values</strong> (ganti dua spasi jadi satu, ulangi sampai bersih).</li>
 </ul>
 </li>
-<li>Pilih kolom Departemen &gt; Format &gt; Lowercase, lalu klik kanan &gt; <strong>Replace Values</strong> untuk tiap variasi (<code>mkt</code> → <code>Marketing</code>, <code>finance</code> → <code>Keuangan</code>, dst.).</li>
+<li>Pilih kolom Departemen &gt; Format &gt; Lowercase, lalu klik kanan &gt; <strong>Replace Values</strong> untuk tiap variasi (<code class="utuh">mkt</code> → <code class="utuh">Marketing</code>, <code class="utuh">finance</code> → <code class="utuh">Keuangan</code>, dst.).</li>
 <li>Pilih kolom Tanggal_Masuk yang formatnya hari/bulan/tahun &gt; klik kanan &gt; <strong>Change Type &gt; Using Locale</strong> &gt; Data Type: <em>Date</em>, Locale: <em>Indonesian (Indonesia)</em>. Ini cara resmi memberi tahu &quot;teks ini memakai format Indonesia&quot;.</li>
 <li><strong>Home &gt; Remove Rows &gt; Remove Duplicates</strong> (setelah memilih semua kolom).</li>
 <li>Lihat panel <strong>Applied Steps</strong> di kanan: semua langkahmu tercatat dan bisa dihapus atau diubah urutannya.</li>
@@ -394,7 +395,7 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 <li>Sediakan kolom ID yang wajib diisi.</li>
 </ul>
 <h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -403,39 +404,39 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>VALUE</code> menghasilkan <code>#VALUE!</code></td>
-<td>Masih ada karakter lain (misalnya &quot;Rp&quot; dengan huruf kecil, atau koma desimal)</td>
-<td>Cek dengan LEN, tambah SUBSTITUTE untuk karakter itu</td>
+<td><span class="sel"><code class="utuh">VALUE</code> menghasilkan <code class="utuh">#VALUE!</code></span></td>
+<td data-k="Penyebab"><span class="sel">Masih ada karakter lain (misalnya &quot;Rp&quot; dengan huruf kecil, atau koma desimal)</span></td>
+<td data-k="Perbaikan"><span class="sel">Cek dengan LEN, tambah SUBSTITUTE untuk karakter itu</span></td>
 </tr>
 <tr>
-<td>Tanggal hasil konversi bergeser bulan dan hari</td>
-<td>Excel menebak format en-US</td>
-<td>Pecah sendiri dengan DATE, atau Change Type Using Locale</td>
+<td><span class="sel">Tanggal hasil konversi bergeser bulan dan hari</span></td>
+<td data-k="Penyebab"><span class="sel">Excel menebak format en-US</span></td>
+<td data-k="Perbaikan"><span class="sel">Pecah sendiri dengan DATE, atau Change Type Using Locale</span></td>
 </tr>
 <tr>
-<td>Jumlah baris berkurang terlalu banyak</td>
-<td>Remove Duplicates hanya mencentang kolom ID</td>
-<td>Centang semua kolom untuk duplikat persis</td>
+<td><span class="sel">Jumlah baris berkurang terlalu banyak</span></td>
+<td data-k="Penyebab"><span class="sel">Remove Duplicates hanya mencentang kolom ID</span></td>
+<td data-k="Perbaikan"><span class="sel">Centang semua kolom untuk duplikat persis</span></td>
 </tr>
 <tr>
-<td>Masih ada &quot;Sales&quot; dan &quot;Sales &quot; di PivotTable</td>
-<td>Lupa TRIM sebelum lookup</td>
-<td>Pakai <code>LOWER(TRIM())</code> di rumus pemetaan</td>
+<td><span class="sel">Masih ada &quot;Sales&quot; dan &quot;Sales &quot; di PivotTable</span></td>
+<td data-k="Penyebab"><span class="sel">Lupa TRIM sebelum lookup</span></td>
+<td data-k="Perbaikan"><span class="sel">Pakai <code class="utuh">LOWER(TRIM())</code> di rumus pemetaan</span></td>
 </tr>
 <tr>
-<td>COUNT kolom gaji lebih kecil dari jumlah baris</td>
-<td>Ada baris yang masih teks atau error</td>
-<td>Filter kolom gaji, cari yang rata kiri atau error</td>
+<td><span class="sel">COUNT kolom gaji lebih kecil dari jumlah baris</span></td>
+<td data-k="Penyebab"><span class="sel">Ada baris yang masih teks atau error</span></td>
+<td data-k="Perbaikan"><span class="sel">Filter kolom gaji, cari yang rata kiri atau error</span></td>
 </tr>
 <tr>
-<td>Hasil Flash Fill salah di beberapa baris</td>
-<td>Pola contoh terlalu sedikit</td>
-<td>Beri 2–3 contoh, lalu cek acak</td>
+<td><span class="sel">Hasil Flash Fill salah di beberapa baris</span></td>
+<td data-k="Penyebab"><span class="sel">Pola contoh terlalu sedikit</span></td>
+<td data-k="Perbaikan"><span class="sel">Beri 2–3 contoh, lalu cek acak</span></td>
 </tr>
 <tr>
-<td>Data asli ikut rusak</td>
-<td>Mengedit langsung di data mentah</td>
-<td>Selalu kerja di salinan atau kolom baru</td>
+<td><span class="sel">Data asli ikut rusak</span></td>
+<td data-k="Penyebab"><span class="sel">Mengedit langsung di data mentah</span></td>
+<td data-k="Perbaikan"><span class="sel">Selalu kerja di salinan atau kolom baru</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="cek-pemahaman">Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian Cek pemahaman">#</a></h2>
@@ -448,7 +449,7 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 <details>
 <summary><strong>2. Kenapa memakai LOWER(TRIM(D2)) sebelum XLOOKUP ke tabel Peta?</strong></summary>
 
-<p>Supaya semua variasi huruf besar-kecil dan spasi (<code>SALES</code>, <code>&quot; Sales &quot;</code>, <code>sales</code>) menjadi satu bentuk (<code>sales</code>) yang cocok dengan satu baris di tabel Peta.</p>
+<p>Supaya semua variasi huruf besar-kecil dan spasi (<code class="utuh">SALES</code>, <code class="utuh">&quot; Sales &quot;</code>, <code class="utuh">sales</code>) menjadi satu bentuk (<code class="utuh">sales</code>) yang cocok dengan satu baris di tabel Peta.</p>
 </details>
 
 <details>
@@ -473,23 +474,23 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 </thead>
 <tbody><tr>
 <td>Spasi dan huruf</td>
-<td><code>PROPER(TRIM())</code></td>
+<td><code class="utuh">PROPER(TRIM())</code></td>
 </tr>
 <tr>
 <td>Variasi kategori</td>
-<td>Tabel pemetaan + <code>XLOOKUP(LOWER(TRIM()))</code></td>
+<td>Tabel pemetaan + <code class="utuh">XLOOKUP(LOWER(TRIM()))</code></td>
 </tr>
 <tr>
 <td>Angka sebagai teks</td>
-<td><code>SUBSTITUTE</code> berlapis + <code>VALUE</code>, cek <code>ISNUMBER</code></td>
+<td><code class="utuh">SUBSTITUTE</code> berlapis + <code class="utuh">VALUE</code>, cek <code class="utuh">ISNUMBER</code></td>
 </tr>
 <tr>
 <td>Tanggal teks</td>
-<td><code>DATE(tahun, bulan, hari)</code> dari potongan teks</td>
+<td><code>DATE(<wbr>tahun, bulan, hari)</code> dari potongan teks</td>
 </tr>
 <tr>
 <td>Duplikat</td>
-<td>Lihat dulu dengan <code>COUNTIFS</code>, lalu Remove Duplicates</td>
+<td>Lihat dulu dengan <code class="utuh">COUNTIFS</code>, lalu Remove Duplicates</td>
 </tr>
 <tr>
 <td>Pekerjaan berulang tiap bulan</td>
@@ -505,10 +506,10 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
 <p><strong>5.1</strong> Ada berapa baris di Data_Kotor (tanpa header)?</p>
 <p><strong>5.2</strong> Tandai duplikat dengan Conditional Formatting pada kolom ID. Ada berapa baris duplikat persis? Hapus dengan Remove Duplicates. Sisa berapa baris?</p>
 <p><strong>5.3</strong> Rapikan kolom Departemen (tabel pemetaan + XLOOKUP). Berapa orang di Sales?</p>
-<p><strong>5.4</strong> Ubah kolom Gaji jadi angka. Berapa total gajinya (setelah duplikat dihapus)? Cek dengan <code>=SUM(...)</code> dan pastikan <code>=COUNT(...)</code> kolom barumu sama dengan jumlah baris.</p>
+<p><strong>5.4</strong> Ubah kolom Gaji jadi angka. Berapa total gajinya (setelah duplikat dihapus)? Cek dengan <code class="utuh">=SUM(...)</code> dan pastikan <code class="utuh">=COUNT(...)</code> kolom barumu sama dengan jumlah baris.</p>
 <p><strong>5.5</strong> Berapa baris yang Kota-nya kosong (setelah duplikat dihapus)? Apa yang sebaiknya dilakukan dengan baris ini: dihapus, diisi, atau dibiarkan? (Tidak ada jawaban tunggal; tulis alasanmu.)</p>
-<p><strong>5.6</strong> Rapikan Kota (<code>JKT</code>, <code>DKI Jakarta</code>, <code>jakarta</code> = Jakarta, <code>makasar</code> = Makassar, dst.). Berapa orang di Jakarta?</p>
-<p><strong>5.7 (tanpa kunci angka)</strong> Rapikan Gender jadi hanya <code>L</code> atau <code>P</code>.</p>
+<p><strong>5.6</strong> Rapikan Kota (<code class="utuh">JKT</code>, <code class="utuh">DKI Jakarta</code>, <code class="utuh">jakarta</code> = Jakarta, <code class="utuh">makasar</code> = Makassar, dst.). Berapa orang di Jakarta?</p>
+<p><strong>5.7 (tanpa kunci angka)</strong> Rapikan Gender jadi hanya <code class="utuh">L</code> atau <code class="utuh">P</code>.</p>
 <p><strong>5.8 (tanpa kunci angka)</strong> Ubah kolom Tanggal_Masuk jadi tanggal asli. Cek hasilnya: ambil 3 ID secara acak, cari tanggal masuk mereka di sheet <strong>Karyawan</strong> (yang bersih) dengan XLOOKUP, dan pastikan sama. Ini cara analis memverifikasi pembersihan: <strong>bandingkan dengan sumber yang dipercaya.</strong></p>
 <p><strong>5.9 (tantangan)</strong> Ulangi 5.2–5.6 dengan Power Query. Bandingkan hasilnya dengan cara rumus. Mana yang lebih cepat kalau data seperti ini datang setiap bulan?</p>
 <p><strong>5.10 (refleksi)</strong> Tulis log pembersihan (5–8 baris) seolah-olah akan dikirim ke atasan: apa yang ditemukan, apa yang diubah, berapa baris sebelum dan sesudah. Contoh formatnya ada di bagian <a href="#alur-kerja-lengkap-langkah-demi-langkah">Alur kerja lengkap langkah demi langkah</a>.</p>
@@ -518,8 +519,8 @@ Batas atas    =Q3+1.5*Jarak             17.987.500</code></pre>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

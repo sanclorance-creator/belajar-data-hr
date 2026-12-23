@@ -35,6 +35,10 @@ Batu adalah satu-satunya tempat efek berlebih. Bagian lain sengaja polos: garis 
 - Animasi penutup tampil sekali saat empat batu lengkap, dan bisa diputar ulang dari halaman Progres.
 - Kalau perangkat meminta gerakan dikurangi, semuanya langsung tampil di posisi akhir.
 
+## Di HP
+
+Belajar utamanya di laptop, dan itu ditulis di pita kecil yang bisa ditutup. Di layar sampai 720px, tabel berisi teks tampil sebagai kartu, diagram dipaskan ke lebar layar dan bisa diperbesar, dan yang masih bisa digeser diberi bayangan di tepinya. Pembangun yang menentukan tabel mana jadi kartu, lewat `tabel_hp()`.
+
 ## Dihindari
 
 Kartu kembar bersudut bulat, gradasi ungu, label kapital kecil di atas judul, satu kata berwarna di judul, emoji sebagai ikon, tanda panah di ujung tombol, dan meta yang disambung titik tengah.

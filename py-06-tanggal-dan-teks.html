@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tanggal &amp; teks | Python</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Mengolah tanggal dengan pandas, mencari pola teks dengan regex, dan mengubah tabel melebar jadi memanjang.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="py-06-tanggal-dan-teks" data-jalur="py" data-minutes="80">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Junior</span><span>Modul 2 dari 3</span></nav><h1>Tanggal &amp; teks</h1><p class="bab__lead">Menguasai tiga pekerjaan yang paling sering memakan waktu analis: menghitung dengan tanggal, mengambil informasi yang tersembunyi di dalam teks, dan mengubah bentuk tabel supaya bisa diringkas.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Mengolah tanggal dengan .dt dan resample</li><li>Mencari pola teks dengan regex</li><li>Mengubah bentuk tabel dengan melt dan pivot</li></ul></div><p class="bab__info">Sekitar 1 jam 20 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#mengambil-bagian-dari-tanggal">Mengambil bagian dari tanggal</a></li><li><a class="toc__link" href="#membaca-tanggal-yang-ditulis-macam-macam">Membaca tanggal yang ditulis macam-macam</a></li><li><a class="toc__link" href="#selisih-dan-masa-kerja">Selisih dan masa kerja</a></li><li><a class="toc__link" href="#hari-kerja">Hari kerja</a></li><li><a class="toc__link" href="#tren-per-bulan-dengan-resample">Tren per bulan dengan resample</a></li><li><a class="toc__link" href="#nama-bulan-dalam-bahasa-indonesia">Nama bulan dalam bahasa Indonesia</a></li><li><a class="toc__link" href="#mencari-pola-dengan-regex">Mencari pola dengan regex</a></li><li><a class="toc__link" href="#tabel-melebar-dan-memanjang">Tabel melebar dan memanjang</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
@@ -48,7 +49,7 @@
 <span class="k-n">rek</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Rekrutmen"</span><span class="k-p">)</span>
 <span class="k-n">hari_ini</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-12-01"</span><span class="k-p">)</span></code></pre></div>
 <h2 id="mengambil-bagian-dari-tanggal">Mengambil bagian dari tanggal<a class="heading-anchor" href="#mengambil-bagian-dari-tanggal" aria-label="Tautan ke bagian Mengambil bagian dari tanggal">#</a></h2>
-<p>Kolom bertipe tanggal punya pintu khusus bernama <code>.dt</code>:</p>
+<p>Kolom bertipe tanggal punya pintu khusus bernama <code class="utuh">.dt</code>:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">masuk</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">]</span>
 <span class="k-n">contoh</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">({</span>
     <span class="k-s2">"masuk"</span><span class="k-p">:</span> <span class="k-n">masuk</span><span class="k-p">,</span>
@@ -109,13 +110,13 @@
     </tr>
   </tbody>
 </table></div></div></div>
-<p><code>dayofweek</code> dimulai dari 0 untuk Senin. <code>to_period("M")</code> menghasilkan bulan sebagai satu kesatuan, bukan tanggal satu. Itu yang paling enak dipakai untuk mengelompokkan.</p>
-<p>Periksa dulu tipenya sebelum mulai. Kalau <code>df["Tanggal_Masuk"].dtype</code> menampilkan <code>object</code> atau <code>str</code>, isinya masih teks dan <code>.dt</code> akan menolak. Ubah dengan <code>pd.to_datetime</code>.</p>
+<p><code class="utuh">dayofweek</code> dimulai dari 0 untuk Senin. <code class="utuh">to_period("M")</code> menghasilkan bulan sebagai satu kesatuan, bukan tanggal satu. Itu yang paling enak dipakai untuk mengelompokkan.</p>
+<p>Periksa dulu tipenya sebelum mulai. Kalau <code>df["Tanggal_Masuk"].dtype</code> menampilkan <code class="utuh">object</code> atau <code class="utuh">str</code>, isinya masih teks dan <code class="utuh">.dt</code> akan menolak. Ubah dengan <code class="utuh">pd.to_datetime</code>.</p>
 <h2 id="membaca-tanggal-yang-ditulis-macam-macam">Membaca tanggal yang ditulis macam-macam<a class="heading-anchor" href="#membaca-tanggal-yang-ditulis-macam-macam" aria-label="Tautan ke bagian Membaca tanggal yang ditulis macam-macam">#</a></h2>
 <div class="py"><pre><code class="language-python"><span class="k-n">teks</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Series</span><span class="k-p">([</span><span class="k-s2">"31/12/2026"</span><span class="k-p">,</span> <span class="k-s2">"05/01/2027"</span><span class="k-p">,</span> <span class="k-s2">"2027-02-10"</span><span class="k-p">])</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">to_datetime</span><span class="k-p">(</span><span class="k-n">teks</span><span class="k-p">,</span> <span class="k-nb">format</span><span class="k-o">=</span><span class="k-s2">"</span><span class="k-si">%d</span><span class="k-s2">/%m/%Y"</span><span class="k-p">,</span> <span class="k-n">errors</span><span class="k-o">=</span><span class="k-s2">"coerce"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">tolist</span><span class="k-p">())</span></code></pre><div class="py__hasil"><pre class="py__teks">[Timestamp(&#x27;2026-12-31 00:00:00&#x27;), Timestamp(&#x27;2027-01-05 00:00:00&#x27;), NaT]</pre></div></div>
-<p><code>format</code> menyebut susunannya dengan pasti: <code>%d</code> hari, <code>%m</code> bulan, <code>%Y</code> tahun empat angka. Selalu sebutkan. Tanpa format, <code>05/01/2027</code> bisa dibaca 1 Mei, dan kamu baru sadar setelah laporannya terkirim.</p>
-<p><code>errors="coerce"</code> mengubah yang tidak cocok jadi kosong. Hitung berapa yang kosong setiap kali memakainya.</p>
+<p><code class="utuh">format</code> menyebut susunannya dengan pasti: <code class="utuh">%d</code> hari, <code class="utuh">%m</code> bulan, <code class="utuh">%Y</code> tahun empat angka. Selalu sebutkan. Tanpa format, <code class="utuh">05/01/2027</code> bisa dibaca 1 Mei, dan kamu baru sadar setelah laporannya terkirim.</p>
+<p><code class="utuh">errors="coerce"</code> mengubah yang tidak cocok jadi kosong. Hitung berapa yang kosong setiap kali memakainya.</p>
 <h2 id="selisih-dan-masa-kerja">Selisih dan masa kerja<a class="heading-anchor" href="#selisih-dan-masa-kerja" aria-label="Tautan ke bagian Selisih dan masa kerja">#</a></h2>
 <div class="py"><pre><code class="language-python"><span class="k-n">aktif</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Status"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Aktif"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">copy</span><span class="k-p">()</span>
 <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Masa_Kerja"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">hari_ini</span> <span class="k-o">-</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">days</span> <span class="k-o">/</span> <span class="k-mf">365.25</span>
@@ -159,8 +160,8 @@
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Mengurangkan dua tanggal menghasilkan <em>Timedelta</em>. <code>.dt.days</code> mengambil jumlah harinya.</p>
-<p>Untuk menambah bulan, jangan menambah 30 hari. Pakai <code>DateOffset</code>, yang tahu panjang tiap bulan:</p>
+<p>Mengurangkan dua tanggal menghasilkan <em>Timedelta</em>. <code class="utuh">.dt.days</code> mengambil jumlah harinya.</p>
+<p>Untuk menambah bulan, jangan menambah 30 hari. Pakai <code class="utuh">DateOffset</code>, yang tahu panjang tiap bulan:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">mulai</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-07-01"</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">mulai</span> <span class="k-o">+</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DateOffset</span><span class="k-p">(</span><span class="k-n">months</span><span class="k-o">=</span><span class="k-mi">3</span><span class="k-p">))</span>     <span class="k-c1"># akhir masa percobaan</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">mulai</span> <span class="k-o">+</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timedelta</span><span class="k-p">(</span><span class="k-n">days</span><span class="k-o">=</span><span class="k-mi">90</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">2026-10-01 00:00:00
@@ -207,7 +208,7 @@
 </table></div></div></div>
 <p>Daftar libur di atas hanya contoh. Salin tanggal merah yang resmi dari SKB libur nasional setiap tahun, karena tanggalnya berpindah.</p>
 <h2 id="tren-per-bulan-dengan-resample">Tren per bulan dengan resample<a class="heading-anchor" href="#tren-per-bulan-dengan-resample" aria-label="Tautan ke bagian Tren per bulan dengan resample">#</a></h2>
-<p><code>resample</code> adalah <code>groupby</code> khusus waktu. Keunggulannya: bulan yang kosong tetap muncul.</p>
+<p><code class="utuh">resample</code> adalah <code class="utuh">groupby</code> khusus waktu. Keunggulannya: bulan yang kosong tetap muncul.</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">keluar</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">df</span><span class="k-o">.</span><span class="k-n">dropna</span><span class="k-p">(</span><span class="k-n">subset</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">])</span>
             <span class="k-o">.</span><span class="k-n">set_index</span><span class="k-p">(</span><span class="k-s2">"Tanggal_Keluar"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">())</span>
 
@@ -230,8 +231,8 @@
 2026-09    2
 2026-10    4
 dtype: int64</pre></div></div>
-<p>Februari dan Juni muncul dengan nilai 0 tanpa kamu harus membuat kalender seperti di SQL. Tapi perhatikan November 2025: <code>resample</code> hanya mengisi celah di tengah, mulai dari kejadian pertama. Ujung yang kosong harus kamu tambahkan sendiri dengan <code>reindex</code>. Tanggalnya harus jadi indeks dan diurutkan dulu dengan <code>sort_index()</code>, supaya potongan seperti <code>.loc["2025-11":"2026-10"]</code> bekerja. <code>"MS"</code> artinya awal bulan. Pilihan lain yang sering dipakai: <code>"W"</code> per minggu, <code>"QS"</code> per kuartal, <code>"YS"</code> per tahun.</p>
-<p>Dua teman dekatnya, <code>rolling</code> untuk rata-rata bergerak dan <code>shift</code> untuk melihat periode sebelumnya:</p>
+<p>Februari dan Juni muncul dengan nilai 0 tanpa kamu harus membuat kalender seperti di SQL. Tapi perhatikan November 2025: <code class="utuh">resample</code> hanya mengisi celah di tengah, mulai dari kejadian pertama. Ujung yang kosong harus kamu tambahkan sendiri dengan <code class="utuh">reindex</code>. Tanggalnya harus jadi indeks dan diurutkan dulu dengan <code class="utuh">sort_index()</code>, supaya potongan seperti <code>.loc["2025-11":"2026-10"]</code> bekerja. <code class="utuh">"MS"</code> artinya awal bulan. Pilihan lain yang sering dipakai: <code class="utuh">"W"</code> per minggu, <code class="utuh">"QS"</code> per kuartal, <code class="utuh">"YS"</code> per tahun.</p>
+<p>Dua teman dekatnya, <code class="utuh">rolling</code> untuk rata-rata bergerak dan <code class="utuh">shift</code> untuk melihat periode sebelumnya:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">tren</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">({</span><span class="k-s2">"keluar"</span><span class="k-p">:</span> <span class="k-n">per_bulan</span><span class="k-p">})</span>
 <span class="k-n">tren</span><span class="k-p">[</span><span class="k-s2">"rata_3_bulan"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">tren</span><span class="k-p">[</span><span class="k-s2">"keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">rolling</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span>
 <span class="k-n">tren</span><span class="k-p">[</span><span class="k-s2">"bulan_lalu"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">tren</span><span class="k-p">[</span><span class="k-s2">"keluar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">shift</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">)</span>
@@ -284,7 +285,7 @@ dtype: int64</pre></div></div>
   </tbody>
 </table></div></div></div>
 <h2 id="nama-bulan-dalam-bahasa-indonesia">Nama bulan dalam bahasa Indonesia<a class="heading-anchor" href="#nama-bulan-dalam-bahasa-indonesia" aria-label="Tautan ke bagian Nama bulan dalam bahasa Indonesia">#</a></h2>
-<p><code>strftime("%B")</code> menghasilkan nama Inggris. Cara yang tidak bergantung pada pengaturan komputer adalah membuat daftarnya sendiri:</p>
+<p><code class="utuh">strftime("%B")</code> menghasilkan nama Inggris. Cara yang tidak bergantung pada pengaturan komputer adalah membuat daftarnya sendiri:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">BULAN</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"Januari"</span><span class="k-p">,</span> <span class="k-s2">"Februari"</span><span class="k-p">,</span> <span class="k-s2">"Maret"</span><span class="k-p">,</span> <span class="k-s2">"April"</span><span class="k-p">,</span> <span class="k-s2">"Mei"</span><span class="k-p">,</span> <span class="k-s2">"Juni"</span><span class="k-p">,</span> <span class="k-s2">"Juli"</span><span class="k-p">,</span>
          <span class="k-s2">"Agustus"</span><span class="k-p">,</span> <span class="k-s2">"September"</span><span class="k-p">,</span> <span class="k-s2">"Oktober"</span><span class="k-p">,</span> <span class="k-s2">"November"</span><span class="k-p">,</span> <span class="k-s2">"Desember"</span><span class="k-p">]</span>
 
@@ -304,44 +305,44 @@ dtype: int64</pre></div></div>
 </thead>
 <tbody>
 <tr>
-<td><code>\d</code></td>
+<td><code class="utuh">\d</code></td>
 <td>satu angka</td>
-<td><code>\d\d</code> cocok dengan <code>26</code></td>
+<td><code class="utuh">\d\d</code> cocok dengan <code class="utuh">26</code></td>
 </tr>
 <tr>
-<td><code>\w</code></td>
+<td><code class="utuh">\w</code></td>
 <td>huruf, angka, atau garis bawah</td>
 <td></td>
 </tr>
 <tr>
-<td><code>\s</code></td>
+<td><code class="utuh">\s</code></td>
 <td>spasi, tab, baris baru</td>
 <td></td>
 </tr>
 <tr>
-<td><code>+</code></td>
+<td><code class="utuh">+</code></td>
 <td>satu kali atau lebih</td>
-<td><code>\d+</code> cocok dengan <code>2026</code></td>
+<td><code class="utuh">\d+</code> cocok dengan <code class="utuh">2026</code></td>
 </tr>
 <tr>
-<td><code>*</code></td>
+<td><code class="utuh">*</code></td>
 <td>nol kali atau lebih</td>
 <td></td>
 </tr>
 <tr>
-<td><code>{4}</code></td>
+<td><code class="utuh">{4}</code></td>
 <td>tepat empat kali</td>
-<td><code>\d{4}</code></td>
+<td><code class="utuh">\d{4}</code></td>
 </tr>
 <tr>
-<td><code>[A-Z]</code></td>
+<td><code class="utuh">[A-Z]</code></td>
 <td>satu dari rentang ini</td>
 <td>huruf besar</td>
 </tr>
 <tr>
-<td><code>( )</code></td>
+<td><code class="utuh">( )</code></td>
 <td>bagian yang ingin diambil</td>
-<td><code>KRY-(\d+)</code></td>
+<td><code class="utuh">KRY-(\d+)</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -392,7 +393,7 @@ dtype: int64</pre></div></div>
     </tr>
   </tbody>
 </table></div></div></div>
-<p><code>str.extract</code> mengambil bagian di dalam kurung. Yang tidak ketemu jadi kosong. Setelah itu tinggal dirapikan tipenya:</p>
+<p><code class="utuh">str.extract</code> mengambil bagian di dalam kurung. Yang tidak ketemu jadi kosong. Setelah itu tinggal dirapikan tipenya:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">tanpa_titik</span> <span class="k-o">=</span> <span class="k-n">catatan</span><span class="k-p">[</span><span class="k-s2">"tawaran"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">replace</span><span class="k-p">(</span><span class="k-s2">"."</span><span class="k-p">,</span> <span class="k-s2">""</span><span class="k-p">,</span> <span class="k-n">regex</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
 <span class="k-n">catatan</span><span class="k-p">[</span><span class="k-s2">"tawaran"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">to_numeric</span><span class="k-p">(</span><span class="k-n">tanpa_titik</span><span class="k-p">)</span>
 <span class="k-n">catatan</span><span class="k-p">[</span><span class="k-s2">"tanggal"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">to_datetime</span><span class="k-p">(</span><span class="k-n">catatan</span><span class="k-p">[</span><span class="k-s2">"tanggal"</span><span class="k-p">],</span> <span class="k-nb">format</span><span class="k-o">=</span><span class="k-s2">"</span><span class="k-si">%d</span><span class="k-s2">/%m/%Y"</span><span class="k-p">)</span>
@@ -453,7 +454,7 @@ Gaji ditawari rp12.000.000, mulai 15/08/2026, hubungi [email]</pre></div></div>
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Enak diisi, sulit dianalisis. Untuk mencari pertanyaan dengan skor terendah di tiap departemen, kamu harus mengulang rumus tujuh kali. <code>melt</code> mengubahnya jadi memanjang: satu baris untuk satu jawaban.</p>
+<p>Enak diisi, sulit dianalisis. Untuk mencari pertanyaan dengan skor terendah di tiap departemen, kamu harus mengulang rumus tujuh kali. <code class="utuh">melt</code> mengubahnya jadi memanjang: satu baris untuk satu jawaban.</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">panjang</span> <span class="k-o">=</span> <span class="k-n">survei</span><span class="k-o">.</span><span class="k-n">melt</span><span class="k-p">(</span><span class="k-n">id_vars</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"Responden"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">],</span>
                       <span class="k-n">value_vars</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-sa">f</span><span class="k-s2">"Q</span><span class="k-si">{</span><span class="k-n">i</span><span class="k-si">}</span><span class="k-s2">"</span> <span class="k-k">for</span> <span class="k-n">i</span> <span class="k-ow">in</span> <span class="k-nb">range</span><span class="k-p">(</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">8</span><span class="k-p">)],</span>
                       <span class="k-n">var_name</span><span class="k-o">=</span><span class="k-s2">"soal"</span><span class="k-p">,</span> <span class="k-n">value_name</span><span class="k-o">=</span><span class="k-s2">"skor"</span><span class="k-p">)</span>
@@ -492,7 +493,7 @@ Gaji ditawari rp12.000.000, mulai 15/08/2026, hubungi [email]</pre></div></div>
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Dari 250 responden dan 7 pertanyaan jadi 1.750 baris. Sekarang semua pertanyaan bisa dijawab dengan satu <code>groupby</code>:</p>
+<p>Dari 250 responden dan 7 pertanyaan jadi 1.750 baris. Sekarang semua pertanyaan bisa dijawab dengan satu <code class="utuh">groupby</code>:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">kamus</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Kamus_Survei"</span><span class="k-p">)</span>
 <span class="k-n">panjang</span> <span class="k-o">=</span> <span class="k-n">panjang</span><span class="k-o">.</span><span class="k-n">merge</span><span class="k-p">(</span><span class="k-n">kamus</span><span class="k-p">,</span> <span class="k-n">left_on</span><span class="k-o">=</span><span class="k-s2">"soal"</span><span class="k-p">,</span> <span class="k-n">right_on</span><span class="k-o">=</span><span class="k-s2">"Kode"</span><span class="k-p">,</span> <span class="k-n">how</span><span class="k-o">=</span><span class="k-s2">"left"</span><span class="k-p">)</span>
 
@@ -584,7 +585,7 @@ Gaji ditawari rp12.000.000, mulai 15/08/2026, hubungi [email]</pre></div></div>
     </tr>
   </tbody>
 </table></div></div></div>
-<p><code>unstack</code> memutar kembali jadi melebar untuk dibaca manusia. Polanya selalu begini: <strong>memanjang untuk dihitung, melebar untuk ditampilkan.</strong></p>
+<p><code class="utuh">unstack</code> memutar kembali jadi melebar untuk dibaca manusia. Polanya selalu begini: <strong>memanjang untuk dihitung, melebar untuk ditampilkan.</strong></p>
 <p>Satu hal yang tidak boleh terlewat: Q5 di kuesioner ini bernada negatif, jadi skor tinggi berarti buruk. Balik dulu sebelum dirata-ratakan dengan pertanyaan lain:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">negatif</span> <span class="k-o">=</span> <span class="k-n">panjang</span><span class="k-p">[</span><span class="k-s2">"soal"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Q5"</span>
 <span class="k-n">panjang</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">negatif</span><span class="k-p">,</span> <span class="k-s2">"skor"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-mi">6</span> <span class="k-o">-</span> <span class="k-n">panjang</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">negatif</span><span class="k-p">,</span> <span class="k-s2">"skor"</span><span class="k-p">]</span>
@@ -597,9 +598,9 @@ Q5    3.30
 Q6    3.35
 Q7    2.91
 Name: skor, dtype: float64</pre></div></div>
-<p>Pada skala 1 sampai 5, <code>6 - skor</code> membalik arahnya. Untuk skala 1 sampai 7, pakai <code>8 - skor</code>.</p>
+<p>Pada skala 1 sampai 5, <code class="utuh">6 - skor</code> membalik arahnya. Untuk skala 1 sampai 7, pakai <code class="utuh">8 - skor</code>.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -609,34 +610,34 @@ Name: skor, dtype: float64</pre></div></div>
 </thead>
 <tbody>
 <tr>
-<td><code>Can only use .dt accessor with datetimelike values</code></td>
-<td>kolomnya masih teks</td>
-<td><code>pd.to_datetime(..., format=...)</code></td>
+<td><span class="sel"><code>Can only use .dt accessor with datetimelike values</code></span></td>
+<td data-k="Penyebab"><span class="sel">kolomnya masih teks</span></td>
+<td data-k="Perbaikan"><span class="sel"><code>pd.to_datetime(<wbr>..., format=...)</code></span></td>
 </tr>
 <tr>
-<td>Hari dan bulan tertukar</td>
-<td>format tidak disebutkan</td>
-<td>tulis <code>format="%d/%m/%Y"</code></td>
+<td><span class="sel">Hari dan bulan tertukar</span></td>
+<td data-k="Penyebab"><span class="sel">format tidak disebutkan</span></td>
+<td data-k="Perbaikan"><span class="sel">tulis <code class="utuh">format="%d/%m/%Y"</code></span></td>
 </tr>
 <tr>
-<td>Bulan kosong hilang dari grafik</td>
-<td>memakai <code>groupby</code> pada teks bulan</td>
-<td>pakai <code>resample</code></td>
+<td><span class="sel">Bulan kosong hilang dari grafik</span></td>
+<td data-k="Penyebab"><span class="sel">memakai <code class="utuh">groupby</code> pada teks bulan</span></td>
+<td data-k="Perbaikan"><span class="sel">pakai <code class="utuh">resample</code></span></td>
 </tr>
 <tr>
-<td>Regex menangkap terlalu banyak</td>
-<td><code>.*</code> rakus</td>
-<td>sebutkan bentuknya, misalnya <code>[\d.]+</code></td>
+<td><span class="sel">Regex menangkap terlalu banyak</span></td>
+<td data-k="Penyebab"><span class="sel"><code class="utuh">.*</code> rakus</span></td>
+<td data-k="Perbaikan"><span class="sel">sebutkan bentuknya, misalnya <code class="utuh">[\d.]+</code></span></td>
 </tr>
 <tr>
-<td>Skor survei tampak rata semua</td>
-<td>item negatif belum dibalik</td>
-<td>balik dengan <code>6 - skor</code></td>
+<td><span class="sel">Skor survei tampak rata semua</span></td>
+<td data-k="Penyebab"><span class="sel">item negatif belum dibalik</span></td>
+<td data-k="Perbaikan"><span class="sel">balik dengan <code class="utuh">6 - skor</code></span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-6.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Di hari apa pelamar paling sering mengirim lamaran? Hitung jumlah pelamar per hari dari Senin sampai Minggu, dengan nama hari berbahasa Indonesia.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">HARI</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"Senin"</span><span class="k-p">,</span> <span class="k-s2">"Selasa"</span><span class="k-p">,</span> <span class="k-s2">"Rabu"</span><span class="k-p">,</span> <span class="k-s2">"Kamis"</span><span class="k-p">,</span> <span class="k-s2">"Jumat"</span><span class="k-p">,</span> <span class="k-s2">"Sabtu"</span><span class="k-p">,</span> <span class="k-s2">"Minggu"</span><span class="k-p">]</span>
+<div class="soal" id="soal-6.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Di hari apa pelamar paling sering mengirim lamaran? Hitung jumlah pelamar per hari dari Senin sampai Minggu, dengan nama hari berbahasa Indonesia.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">HARI</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"Senin"</span><span class="k-p">,</span> <span class="k-s2">"Selasa"</span><span class="k-p">,</span> <span class="k-s2">"Rabu"</span><span class="k-p">,</span> <span class="k-s2">"Kamis"</span><span class="k-p">,</span> <span class="k-s2">"Jumat"</span><span class="k-p">,</span> <span class="k-s2">"Sabtu"</span><span class="k-p">,</span> <span class="k-s2">"Minggu"</span><span class="k-p">]</span>
 <span class="k-n">per_hari</span> <span class="k-o">=</span> <span class="k-n">rek</span><span class="k-p">[</span><span class="k-s2">"Tgl_Melamar"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">dayofweek</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span>
 <span class="k-n">per_hari</span><span class="k-o">.</span><span class="k-n">index</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-n">HARI</span><span class="k-p">[</span><span class="k-n">i</span><span class="k-p">]</span> <span class="k-k">for</span> <span class="k-n">i</span> <span class="k-ow">in</span> <span class="k-n">per_hari</span><span class="k-o">.</span><span class="k-n">index</span><span class="k-p">]</span>
 <span class="k-n">per_hari</span></code></pre><div class="py__hasil"><pre class="py__teks">Senin     37
@@ -647,7 +648,7 @@ Jumat     32
 Sabtu     38
 Minggu    39
 Name: count, dtype: int64</pre></div></details></div></div>
-<div class="soal" id="soal-6.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Buat tabel jumlah karyawan yang masuk per kuartal sejak 2024, termasuk kuartal yang kosong. Tampilkan indeksnya sebagai <code>2024Q1</code> dan seterusnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">q</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-o">.</span><span class="k-n">set_index</span><span class="k-p">(</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-s2">"2024"</span><span class="k-p">:]</span><span class="k-o">.</span><span class="k-n">resample</span><span class="k-p">(</span><span class="k-s2">"QS"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">size</span><span class="k-p">()</span>
+<div class="soal" id="soal-6.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Buat tabel jumlah karyawan yang masuk per kuartal sejak 2024, termasuk kuartal yang kosong. Tampilkan indeksnya sebagai <code class="utuh">2024Q1</code> dan seterusnya.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">q</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-o">.</span><span class="k-n">set_index</span><span class="k-p">(</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">sort_index</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-s2">"2024"</span><span class="k-p">:]</span><span class="k-o">.</span><span class="k-n">resample</span><span class="k-p">(</span><span class="k-s2">"QS"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">size</span><span class="k-p">()</span>
 <span class="k-n">q</span><span class="k-o">.</span><span class="k-n">index</span> <span class="k-o">=</span> <span class="k-n">q</span><span class="k-o">.</span><span class="k-n">index</span><span class="k-o">.</span><span class="k-n">to_period</span><span class="k-p">(</span><span class="k-s2">"Q"</span><span class="k-p">)</span>
 <span class="k-n">q</span></code></pre><div class="py__hasil"><pre class="py__teks">Tanggal_Masuk
 2024Q1     6
@@ -664,7 +665,7 @@ Name: count, dtype: int64</pre></div></details></div></div>
 2026Q4     4
 Freq: Q-DEC
 dtype: int64</pre></div></details></div></div>
-<div class="soal" id="soal-6.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Dari <code>kode = pd.Series(["INV/2026/11/0042", "INV/2026/12/0007", "inv-2026-12-8"])</code>, ambil tahun, bulan, dan nomor urutnya sebagai tiga kolom angka dengan satu pola regex.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">kode</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Series</span><span class="k-p">([</span><span class="k-s2">"INV/2026/11/0042"</span><span class="k-p">,</span> <span class="k-s2">"INV/2026/12/0007"</span><span class="k-p">,</span> <span class="k-s2">"inv-2026-12-8"</span><span class="k-p">])</span>
+<div class="soal" id="soal-6.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Dari <code>kode = pd.Series(<wbr>["INV/2026/11/0042", "INV/2026/12/0007", "inv-2026-12-8"])</code>, ambil tahun, bulan, dan nomor urutnya sebagai tiga kolom angka dengan satu pola regex.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">kode</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Series</span><span class="k-p">([</span><span class="k-s2">"INV/2026/11/0042"</span><span class="k-p">,</span> <span class="k-s2">"INV/2026/12/0007"</span><span class="k-p">,</span> <span class="k-s2">"inv-2026-12-8"</span><span class="k-p">])</span>
 <span class="k-n">hasil</span> <span class="k-o">=</span> <span class="k-n">kode</span><span class="k-o">.</span><span class="k-n">str</span><span class="k-o">.</span><span class="k-n">extract</span><span class="k-p">(</span><span class="k-sa">r</span><span class="k-s2">"(?P&lt;tahun&gt;\d</span><span class="k-si">{4}</span><span class="k-s2">)[/-](?P&lt;bulan&gt;\d</span><span class="k-si">{2}</span><span class="k-s2">)[/-](?P&lt;nomor&gt;\d+)"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">astype</span><span class="k-p">(</span><span class="k-nb">int</span><span class="k-p">)</span>
 <span class="k-n">hasil</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
@@ -696,7 +697,7 @@ dtype: int64</pre></div></details></div></div>
     </tr>
   </tbody>
 </table></div></div></details></div></div>
-<div class="soal" id="soal-6.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>Pertanyaan mana yang skornya paling rendah di Sales? Pakai tabel <code>panjang</code> yang Q5-nya sudah dibalik. Tampilkan <code>Pernyataan</code> dan rata-ratanya, tiga terendah.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">sales</span> <span class="k-o">=</span> <span class="k-n">panjang</span><span class="k-p">[</span><span class="k-n">panjang</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Sales"</span><span class="k-p">]</span>
+<div class="soal" id="soal-6.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>Pertanyaan mana yang skornya paling rendah di Sales? Pakai tabel <code class="utuh">panjang</code> yang Q5-nya sudah dibalik. Tampilkan <code class="utuh">Pernyataan</code> dan rata-ratanya, tiga terendah.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">sales</span> <span class="k-o">=</span> <span class="k-n">panjang</span><span class="k-p">[</span><span class="k-n">panjang</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Sales"</span><span class="k-p">]</span>
 <span class="k-n">terendah</span> <span class="k-o">=</span> <span class="k-n">sales</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"Pernyataan"</span><span class="k-p">)[</span><span class="k-s2">"skor"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">nsmallest</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span>
 <span class="k-k">for</span> <span class="k-n">kalimat</span><span class="k-p">,</span> <span class="k-n">skor</span> <span class="k-ow">in</span> <span class="k-n">terendah</span><span class="k-o">.</span><span class="k-n">items</span><span class="k-p">():</span>
     <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">,</span> <span class="k-n">kalimat</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">2.31 Atasan langsung saya memberi umpan balik yang membantu saya berkembang.
@@ -706,8 +707,8 @@ dtype: int64</pre></div></details></div></div>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

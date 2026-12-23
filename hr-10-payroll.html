@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Payroll dari absensi ke gaji | HR</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Menghitung lembur, BPJS, dan PPh 21 sampai jadi slip gaji, lalu memeriksanya sebelum uang ditransfer.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="hr-10-payroll" data-jalur="hr" data-minutes="95">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-hr">HR</a><span>Intermediate</span><span>Modul 2 dari 3</span></nav><h1>Payroll dari absensi ke gaji</h1><p class="bab__lead">Mengikuti satu gaji dari kartu absen sampai masuk rekening, dan bisa menjelaskan setiap angka di slipnya. Payroll adalah pekerjaan yang dianggap biasa saja kalau benar, dan langsung diprotes satu perusahaan kalau salah.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menghitung lembur, BPJS, dan PPh 21</li><li>Membuat slip gaji di Excel</li><li>Memeriksa payroll sebelum dibayar</li></ul></div><p class="bab__info">Sekitar 1 jam 35 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="hr"><img class="batu__siang" src="assets/batu/raflesia-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/raflesia-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="hr">Bongkahan</b><br><span data-langkah-untuk="hr">0 dari 28 langkah HR</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#alurnya">Alurnya</a></li><li><a class="toc__link" href="#yang-menambah-dan-yang-mengurangi">Yang menambah dan yang mengurangi</a></li><li><a class="toc__link" href="#menghitung-lembur">Menghitung lembur</a></li><li><a class="toc__link" href="#iuran-bpjs">Iuran BPJS</a></li><li><a class="toc__link" href="#pph-21-bulanan">PPh 21 bulanan</a></li><li><a class="toc__link" href="#sampai-ke-slip">Sampai ke slip</a></li><li><a class="toc__link" href="#kenapa-thr-terasa-dipotong-besar">Kenapa THR terasa dipotong besar</a></li><li><a class="toc__link" href="#hitungan-desember">Hitungan Desember</a></li><li><a class="toc__link" href="#memeriksa-sebelum-dibayar">Memeriksa sebelum dibayar</a></li><li><a class="toc__link" href="#setor-dan-lapor">Setor dan lapor</a></li><li><a class="toc__link" href="#menjaga-kerahasiaan">Menjaga kerahasiaan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> <a href="latihan/latihan-hr-lanjutan.xlsx">latihan-hr-lanjutan.xlsx</a>, sheet Lembur, Payroll, TER, dan Slip. Semua rumusnya terbuka untuk kamu bongkar.</p>
@@ -118,7 +119,7 @@
 <p>Upah pokok harus paling sedikit 75 persen dari jumlah upah pokok dan tunjangan tetap. Jadi gaji Rp6 juta tidak boleh dipecah jadi pokok Rp3 juta dan tunjangan Rp3 juta supaya lemburnya murah.</p>
 <h2 id="menghitung-lembur">Menghitung lembur<a class="heading-anchor" href="#menghitung-lembur" aria-label="Tautan ke bagian Menghitung lembur">#</a></h2>
 <p>UU Nomor 27 Tahun 2026 membatasi lembur paling banyak 4 jam sehari dan 18 jam seminggu, dengan persetujuan pekerja dan perintah tertulis atau digital. Tarifnya dihitung dari <strong>upah sejam</strong>:</p>
-<pre><code>Upah sejam = (gaji pokok + tunjangan tetap) / 173</code></pre>
+<pre class="lunak"><code>Upah sejam = (<wbr>gaji pokok + tunjangan tetap) / 173</code></pre>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -161,12 +162,12 @@
 Pengali       (1,5 + 2) + (1,5 + 2 + 2)     = 9
 Upah lembur   49.133 x 9                    = 442.197</code></pre>
 <p>Di Excel, satu rumus untuk pengalinya (hari di C, jam di D):</p>
-<pre><code>=IF(C2=&quot;Kerja&quot;, 1.5*MIN(D2,1)+2*MAX(D2-1,0),
+<pre class="lunak"><code>=IF(C2=&quot;Kerja&quot;, 1.5*MIN(D2,1)+2*MAX(D2-1,0),
     2*MIN(D2,8)+3*MAX(MIN(D2,9)-8,0)+4*MAX(D2-9,0))</code></pre>
 <p>Hitung per hari dulu, baru dijumlahkan. Lima jam dalam satu hari dan lima jam dalam dua hari tarifnya berbeda.</p>
 <h2 id="iuran-bpjs">Iuran BPJS<a class="heading-anchor" href="#iuran-bpjs" aria-label="Tautan ke bagian Iuran BPJS">#</a></h2>
 <p>Dasarnya gaji pokok ditambah tunjangan tetap, dengan batas atas untuk dua program.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Program</th>
@@ -177,39 +178,39 @@ Upah lembur   49.133 x 9                    = 442.197</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Kesehatan</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">1%</td>
-<td>Rp12.000.000</td>
+<td><span class="sel">Kesehatan</span></td>
+<td style="text-align: right;" data-k="Perusahaan"><span class="sel">4%</span></td>
+<td style="text-align: right;" data-k="Karyawan"><span class="sel">1%</span></td>
+<td data-k="Batas atas upah"><span class="sel">Rp12.000.000</span></td>
 </tr>
 <tr>
-<td>Jaminan Hari Tua</td>
-<td style="text-align: right;">3,7%</td>
-<td style="text-align: right;">2%</td>
-<td>tidak ada</td>
+<td><span class="sel">Jaminan Hari Tua</span></td>
+<td style="text-align: right;" data-k="Perusahaan"><span class="sel">3,7%</span></td>
+<td style="text-align: right;" data-k="Karyawan"><span class="sel">2%</span></td>
+<td data-k="Batas atas upah"><span class="sel">tidak ada</span></td>
 </tr>
 <tr>
-<td>Jaminan Pensiun</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">1%</td>
-<td>Rp11.086.300</td>
+<td><span class="sel">Jaminan Pensiun</span></td>
+<td style="text-align: right;" data-k="Perusahaan"><span class="sel">2%</span></td>
+<td style="text-align: right;" data-k="Karyawan"><span class="sel">1%</span></td>
+<td data-k="Batas atas upah"><span class="sel">Rp11.086.300</span></td>
 </tr>
 <tr>
-<td>Kecelakaan Kerja</td>
-<td style="text-align: right;">0,24% sampai 1,74%</td>
-<td style="text-align: right;"></td>
-<td>tidak ada</td>
+<td><span class="sel">Kecelakaan Kerja</span></td>
+<td style="text-align: right;" data-k="Perusahaan"><span class="sel">0,24% sampai 1,74%</span></td>
+<td style="text-align: right;" data-k="Karyawan"><span class="sel"></span></td>
+<td data-k="Batas atas upah"><span class="sel">tidak ada</span></td>
 </tr>
 <tr>
-<td>Kematian</td>
-<td style="text-align: right;">0,30%</td>
-<td style="text-align: right;"></td>
-<td>tidak ada</td>
+<td><span class="sel">Kematian</span></td>
+<td style="text-align: right;" data-k="Perusahaan"><span class="sel">0,30%</span></td>
+<td style="text-align: right;" data-k="Karyawan"><span class="sel"></span></td>
+<td data-k="Batas atas upah"><span class="sel">tidak ada</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Wahyu bergaji Rp12.500.000 dan tunjangan tetap Rp1.500.000, jumlahnya Rp14 juta. Potongan BPJS Kesehatannya bukan 1 persen dari Rp14 juta, melainkan dari Rp12 juta, yaitu Rp120.000. Rumusnya selalu memakai <code>MIN</code>:</p>
-<pre><code>=MIN(E2+F2, 12000000)*1%</code></pre>
+<p>Wahyu bergaji Rp12.500.000 dan tunjangan tetap Rp1.500.000, jumlahnya Rp14 juta. Potongan BPJS Kesehatannya bukan 1 persen dari Rp14 juta, melainkan dari Rp12 juta, yaitu Rp120.000. Rumusnya selalu memakai <code class="utuh">MIN</code>:</p>
+<pre class="lunak"><code>=MIN(<wbr>E2+F2, 12000000)*1%</code></pre>
 <p>Batas Jaminan Pensiun diperbarui setiap Maret. Simpan batas itu di sel tersendiri, jangan ditanam di dalam rumus.</p>
 <h2 id="pph-21-bulanan">PPh 21 bulanan<a class="heading-anchor" href="#pph-21-bulanan" aria-label="Tautan ke bagian PPh 21 bulanan">#</a></h2>
 <p>Dari Januari sampai November, pajaknya dihitung dengan <strong>tarif efektif rata-rata (TER)</strong>: penghasilan bruto sebulan dikali satu persentase dari tabel. Ada tiga tabel, dipilih menurut status keluarga:</p>
@@ -246,8 +247,8 @@ Iuran kena pajak       8.500.000 x (4% + 0,24% + 0,30%)         =    385.900
 Bruto pajak                                                     = 10.228.097
 Tarif kategori A       untuk 10.050.001 sampai 10.350.000       =       2,25%
 PPh 21                 10.228.097 x 2,25%                       =    230.132</code></pre>
-<p>Mengambil tarif dari tabel di Excel memakai <code>LOOKUP</code>, yang mencari batas bawah terdekat:</p>
-<pre><code>=LOOKUP(M2, TER!$A$2:$A$45, TER!$B$2:$B$45)</code></pre>
+<p>Mengambil tarif dari tabel di Excel memakai <code class="utuh">LOOKUP</code>, yang mencari batas bawah terdekat:</p>
+<pre class="lunak"><code>=LOOKUP(<wbr>M2, TER!$A$2:$A$45, TER!$B$2:$B$45)</code></pre>
 <h2 id="sampai-ke-slip">Sampai ke slip<a class="heading-anchor" href="#sampai-ke-slip" aria-label="Tautan ke bagian Sampai ke slip">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -284,7 +285,7 @@ PPh 21                 10.228.097 x 2,25%                       =    230.132</co
 </tbody>
 </table></div>
 <p>Biaya perusahaan untuk Rina bulan itu Rp10.712.597, karena iuran bagian perusahaan ditanggung di luar slip. Selisihnya sekitar Rp1,4 juta. Angka inilah yang dipakai saat menyusun anggaran.</p>
-<p>Buka sheet Slip dan ganti kode di sel kuning. Slipnya dibuat dengan <code>INDEX</code> dan <code>MATCH</code>, teknik yang sama dengan modul Lookup di jalur Excel.</p>
+<p>Buka sheet Slip dan ganti kode di sel kuning. Slipnya dibuat dengan <code class="utuh">INDEX</code> dan <code class="utuh">MATCH</code>, teknik yang sama dengan modul Lookup di jalur Excel.</p>
 <h2 id="kenapa-thr-terasa-dipotong-besar">Kenapa THR terasa dipotong besar<a class="heading-anchor" href="#kenapa-thr-terasa-dipotong-besar" aria-label="Tautan ke bagian Kenapa THR terasa dipotong besar">#</a></h2>
 <p>Pertanyaan yang paling sering datang ke HR setiap tahun. Bulan biasa tanpa lembur, bruto pajak Rina sekitar Rp9,79 juta dan tarifnya 2 persen. Di bulan THR, brutonya bertambah Rp8,5 juta jadi Rp18,29 juta, dan tarifnya melompat ke 8 persen. Pajaknya sekitar Rp1,46 juta, padahal biasanya kurang dari Rp200 ribu.</p>
 <p>Uangnya tidak hilang. Tarif bulanan hanya cicilan. Di bulan Desember pajak setahun dihitung ulang dengan tarif yang sebenarnya, dan kelebihannya dikembalikan. Jawaban singkat yang menenangkan:</p>
@@ -309,7 +310,7 @@ Dipotong di Desember                                       647.000</code></pre>
 <li><strong>Jumlah orang.</strong> Bulan lalu + masuk - keluar = bulan ini?</li>
 <li><strong>Selisih per orang.</strong> Siapa yang gajinya berubah lebih dari 10 persen dari bulan lalu? Setiap nama harus punya alasan.</li>
 <li><strong>Nilai aneh.</strong> Ada yang nol, negatif, atau di bawah upah minimum?</li>
-<li><strong>Rekening kembar.</strong> <code>=COUNTIF(rekening, A2)&gt;1</code>. Dua karyawan, satu rekening, adalah tanda kecurangan yang klasik.</li>
+<li><strong>Rekening kembar.</strong> <code>=COUNTIF(<wbr>rekening, A2)&gt;1</code>. Dua karyawan, satu rekening, adalah tanda kecurangan yang klasik.</li>
 <li><strong>Karyawan yang sudah keluar.</strong> Apakah masih ada di daftar?</li>
 <li><strong>Lembur melewati batas.</strong> Lebih dari 4 jam sehari di hari kerja, atau 18 jam seminggu?</li>
 <li><strong>Total biaya.</strong> Bandingkan dengan bulan lalu dan anggaran. Bedanya harus bisa dijelaskan dalam dua kalimat.</li>
@@ -347,7 +348,7 @@ Dipotong di Desember                                       647.000</code></pre>
 <h2 id="menjaga-kerahasiaan">Menjaga kerahasiaan<a class="heading-anchor" href="#menjaga-kerahasiaan" aria-label="Tautan ke bagian Menjaga kerahasiaan">#</a></h2>
 <p>Slip gaji dikirim ke satu orang, bukan ke grup. File payroll dikunci sandi, dan sandinya dikirim lewat jalur lain. Jangan menaruhnya di folder bersama. Kalau ada yang bertanya gaji rekannya, jawabannya selalu sama, siapa pun yang bertanya: "Maaf, itu tidak bisa saya sampaikan."</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -357,29 +358,29 @@ Dipotong di Desember                                       647.000</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Lembur kurang bayar</td>
-<td>tunjangan tetap tidak ikut dihitung</td>
-<td>dasar = pokok + tunjangan tetap</td>
+<td><span class="sel">Lembur kurang bayar</span></td>
+<td data-k="Penyebab"><span class="sel">tunjangan tetap tidak ikut dihitung</span></td>
+<td data-k="Perbaikan"><span class="sel">dasar = pokok + tunjangan tetap</span></td>
 </tr>
 <tr>
-<td>Potongan BPJS gaji tinggi terlalu besar</td>
-<td>batas atas upah lupa dipakai</td>
-<td>bungkus dengan <code>MIN</code></td>
+<td><span class="sel">Potongan BPJS gaji tinggi terlalu besar</span></td>
+<td data-k="Penyebab"><span class="sel">batas atas upah lupa dipakai</span></td>
+<td data-k="Perbaikan"><span class="sel">bungkus dengan <code class="utuh">MIN</code></span></td>
 </tr>
 <tr>
-<td>PPh 21 terlalu kecil</td>
-<td>iuran perusahaan tidak masuk bruto</td>
-<td>tambahkan BPJS Kesehatan, JKK, JKM</td>
+<td><span class="sel">PPh 21 terlalu kecil</span></td>
+<td data-k="Penyebab"><span class="sel">iuran perusahaan tidak masuk bruto</span></td>
+<td data-k="Perbaikan"><span class="sel">tambahkan BPJS Kesehatan, JKK, JKM</span></td>
 </tr>
 <tr>
-<td>Tarif TER salah kategori</td>
-<td>status keluarga tidak diperbarui</td>
-<td>minta pembaruan setiap Desember, berlaku Januari</td>
+<td><span class="sel">Tarif TER salah kategori</span></td>
+<td data-k="Penyebab"><span class="sel">status keluarga tidak diperbarui</span></td>
+<td data-k="Perbaikan"><span class="sel">minta pembaruan setiap Desember, berlaku Januari</span></td>
 </tr>
 <tr>
-<td>Karyawan baru digaji penuh</td>
-<td>tanggal masuknya di tengah bulan</td>
-<td>gaji x hari kerja yang dijalani / hari kerja sebulan</td>
+<td><span class="sel">Karyawan baru digaji penuh</span></td>
+<td data-k="Penyebab"><span class="sel">tanggal masuknya di tengah bulan</span></td>
+<td data-k="Perbaikan"><span class="sel">gaji x hari kerja yang dijalani / hari kerja sebulan</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -392,8 +393,8 @@ Dipotong di Desember                                       647.000</code></pre>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

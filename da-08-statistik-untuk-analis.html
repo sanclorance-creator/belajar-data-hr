@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Statistik untuk analis | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Tujuan modul: menghubungkan statistik yang sudah kamu pelajari di kuliah (dan di JASP) dengan pertanyaan bisnis, tahu kapan cukup pakai Excel dan kapan pindah ke JASP, dan menghindari jebakan kesimpulan yang paling sering terjadi.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-08-statistik-untuk-analis" data-jalur="da" data-minutes="180">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Intermediate</span><span>Modul 2 dari 3</span></nav><h1>Statistik untuk analis</h1><p class="bab__lead">Menghubungkan statistik yang sudah kamu pelajari di kuliah (dan di JASP) dengan pertanyaan bisnis, tahu kapan cukup pakai Excel dan kapan pindah ke JASP, dan menghindari jebakan kesimpulan yang paling sering terjadi.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membaca mean, median, dan simpangan baku</li><li>Menguji beda dua kelompok dengan T.TEST</li><li>Melaporkan effect size, bukan cuma p-value</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#bedanya-statistik-di-kuliah-dan-di-kantor">Bedanya statistik di kuliah dan di kantor</a></li><li><a class="toc__link" href="#statistik-deskriptif-tetap-jadi-menu-utama">Statistik deskriptif: tetap jadi menu utama</a></li><li><a class="toc__link" href="#korelasi">Korelasi</a></li><li><a class="toc__link" href="#uji-beda-dua-kelompok">Uji beda dua kelompok</a></li><li><a class="toc__link" href="#selang-kepercayaan-seberapa-pasti-angkanya">Selang kepercayaan: seberapa pasti angkanya</a></li><li><a class="toc__link" href="#dua-kategori-uji-chi-square">Dua kategori: uji chi-square</a></li><li><a class="toc__link" href="#garis-lurus-regresi-sederhana">Garis lurus: regresi sederhana</a></li><li><a class="toc__link" href="#kapan-pindah-ke-jasp">Kapan pindah ke JASP?</a></li><li><a class="toc__link" href="#survei-likert-hal-hal-yang-sering-terlewat">Survei Likert: hal-hal yang sering terlewat</a></li><li><a class="toc__link" href="#jebakan-kesimpulan-yang-paling-sering">Jebakan kesimpulan yang paling sering</a></li><li><a class="toc__link" href="#kesalahan-umum-di-excel">Kesalahan umum di Excel</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-08">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
@@ -51,7 +52,7 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
-<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (sheet Karyawan dan Survei). JASP opsional untuk latihan T.5–T.7.</p>
+<p><strong>Siapkan:</strong> <code class="utuh">latihan-kerja.xlsx</code> (sheet Karyawan dan Survei). JASP opsional untuk latihan T.5–T.7.</p>
 <h2 id="bedanya-statistik-di-kuliah-dan-di-kantor">Bedanya statistik di kuliah dan di kantor<a class="heading-anchor" href="#bedanya-statistik-di-kuliah-dan-di-kantor" aria-label="Tautan ke bagian Bedanya statistik di kuliah dan di kantor">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -84,7 +85,7 @@
 <p>Poin penting di baris ketiga: kalau kamu menganalisis <strong>semua</strong> 300 karyawan, kamu tidak sedang menebak populasi dari sampel. Rata-rata engagement Sales <em>memang</em> sekian. Uji signifikansi tetap berguna kalau kamu ingin tahu apakah pola itu kemungkinan akan bertahan (misalnya menganggap tahun ini sebagai sampel dari tahun-tahun lain), tapi jangan jadikan p-value satu-satunya dasar keputusan.</p>
 <h2 id="statistik-deskriptif-tetap-jadi-menu-utama">Statistik deskriptif: tetap jadi menu utama<a class="heading-anchor" href="#statistik-deskriptif-tetap-jadi-menu-utama" aria-label="Tautan ke bagian Statistik deskriptif: tetap jadi menu utama">#</a></h2>
 <p>Sebagian besar pekerjaan analis adalah statistik deskriptif yang disajikan dengan baik.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Ukuran</th>
@@ -93,45 +94,45 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Rata-rata</td>
-<td><code>AVERAGE</code></td>
-<td>Data simetris (skor engagement)</td>
+<td><span class="sel">Rata-rata</span></td>
+<td data-k="Excel"><span class="sel"><code class="utuh">AVERAGE</code></span></td>
+<td data-k="Pakai untuk"><span class="sel">Data simetris (skor engagement)</span></td>
 </tr>
 <tr>
-<td>Median</td>
-<td><code>MEDIAN</code></td>
-<td>Data menceng (gaji, masa kerja, time-to-hire)</td>
+<td><span class="sel">Median</span></td>
+<td data-k="Excel"><span class="sel"><code class="utuh">MEDIAN</code></span></td>
+<td data-k="Pakai untuk"><span class="sel">Data menceng (gaji, masa kerja, time-to-hire)</span></td>
 </tr>
 <tr>
-<td>Modus</td>
-<td><code>MODE.SNGL</code></td>
-<td>Kategori/skor yang paling sering</td>
+<td><span class="sel">Modus</span></td>
+<td data-k="Excel"><span class="sel"><code class="utuh">MODE.SNGL</code></span></td>
+<td data-k="Pakai untuk"><span class="sel">Kategori/skor yang paling sering</span></td>
 </tr>
 <tr>
-<td>Simpangan baku</td>
-<td><code>STDEV.S</code></td>
-<td>Seberapa tersebar datanya</td>
+<td><span class="sel">Simpangan baku</span></td>
+<td data-k="Excel"><span class="sel"><code class="utuh">STDEV.S</code></span></td>
+<td data-k="Pakai untuk"><span class="sel">Seberapa tersebar datanya</span></td>
 </tr>
 <tr>
-<td>Persentil</td>
-<td><code>PERCENTILE.INC(range, 0.9)</code></td>
-<td>&quot;90% karyawan gajinya di bawah X&quot;</td>
+<td><span class="sel">Persentil</span></td>
+<td data-k="Excel"><span class="sel"><code>PERCENTILE.INC(<wbr>range, 0.9)</code></span></td>
+<td data-k="Pakai untuk"><span class="sel">&quot;90% karyawan gajinya di bawah X&quot;</span></td>
 </tr>
 <tr>
-<td>Kuartil</td>
-<td><code>QUARTILE.INC(range, 1)</code></td>
-<td>Batas 25% terbawah</td>
+<td><span class="sel">Kuartil</span></td>
+<td data-k="Excel"><span class="sel"><code class="utuh">QUARTILE.INC(range, 1)</code></span></td>
+<td data-k="Pakai untuk"><span class="sel">Batas 25% terbawah</span></td>
 </tr>
 <tr>
-<td>Jumlah data</td>
-<td><code>COUNT</code></td>
-<td><strong>Selalu laporkan n</strong></td>
+<td><span class="sel">Jumlah data</span></td>
+<td data-k="Excel"><span class="sel"><code class="utuh">COUNT</code></span></td>
+<td data-k="Pakai untuk"><span class="sel"><strong>Selalu laporkan n</strong></span></td>
 </tr>
 </tbody></table></div>
 <p><strong>Kebiasaan analis yang baik:</strong> setiap rata-rata disertai <strong>n</strong>. &quot;Rata-rata engagement HR 3.63 (n = 16)&quot; jauh lebih jujur daripada &quot;3.63&quot; saja.</p>
 <h3 id="contoh-lengkap-hari-absen-2026-karyawan-aktif">Contoh lengkap: hari absen 2026, karyawan aktif<a class="heading-anchor" href="#contoh-lengkap-hari-absen-2026-karyawan-aktif" aria-label="Tautan ke bagian Contoh lengkap: hari absen 2026, karyawan aktif">#</a></h3>
-<p>Supaya rumusnya pendek, salin dulu kolom Hari_Absen_2026 milik karyawan aktif ke sheet baru (filter Status = Aktif, blok kolom P yang terlihat, Ctrl+C, tempel di <code>A2</code> sheet baru). Hasilnya 179 angka di A2:A180.</p>
-<div class="table-wrap"><table>
+<p>Supaya rumusnya pendek, salin dulu kolom Hari_Absen_2026 milik karyawan aktif ke sheet baru (filter Status = Aktif, blok kolom P yang terlihat, Ctrl+C, tempel di <code class="utuh">A2</code> sheet baru). Hasilnya 179 angka di A2:A180.</p>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Ukuran</th>
@@ -141,52 +142,52 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>n</td>
-<td><code>=COUNT(A2:A180)</code></td>
-<td class="num">179</td>
-<td>Jumlah orang</td>
+<td><span class="sel">n</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=COUNT(A2:A180)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">179</span></td>
+<td data-k="Cara membaca"><span class="sel">Jumlah orang</span></td>
 </tr>
 <tr>
-<td>Rata-rata</td>
-<td><code>=AVERAGE(A2:A180)</code></td>
-<td class="num">2.58</td>
-<td></td>
+<td><span class="sel">Rata-rata</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=AVERAGE(A2:A180)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">2.58</span></td>
+<td data-k="Cara membaca"><span class="sel"></span></td>
 </tr>
 <tr>
-<td>Median</td>
-<td><code>=MEDIAN(A2:A180)</code></td>
-<td class="num">2</td>
-<td>Separuh orang absen 2 hari atau kurang</td>
+<td><span class="sel">Median</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=MEDIAN(A2:A180)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">2</span></td>
+<td data-k="Cara membaca"><span class="sel">Separuh orang absen 2 hari atau kurang</span></td>
 </tr>
 <tr>
-<td>Modus</td>
-<td><code>=MODE.SNGL(A2:A180)</code></td>
-<td class="num">2</td>
-<td>Nilai yang paling sering (38 orang)</td>
+<td><span class="sel">Modus</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=MODE.SNGL(A2:A180)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">2</span></td>
+<td data-k="Cara membaca"><span class="sel">Nilai yang paling sering (38 orang)</span></td>
 </tr>
 <tr>
-<td>SD</td>
-<td><code>=STDEV.S(A2:A180)</code></td>
-<td class="num">1.91</td>
-<td>Rata-rata jarak dari mean sekitar 2 hari</td>
+<td><span class="sel">SD</span></td>
+<td data-k="Rumus"><span class="sel"><code class="utuh">=STDEV.S(A2:A180)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">1.91</span></td>
+<td data-k="Cara membaca"><span class="sel">Rata-rata jarak dari mean sekitar 2 hari</span></td>
 </tr>
 <tr>
-<td>Kuartil 1</td>
-<td><code>=QUARTILE.INC(A2:A180,1)</code></td>
-<td class="num">1</td>
-<td>25% orang absen ≤ 1 hari</td>
+<td><span class="sel">Kuartil 1</span></td>
+<td data-k="Rumus"><span class="sel"><code>=QUARTILE.INC(<wbr>A2:A180,<wbr>1)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">1</span></td>
+<td data-k="Cara membaca"><span class="sel">25% orang absen ≤ 1 hari</span></td>
 </tr>
 <tr>
-<td>Kuartil 3</td>
-<td><code>=QUARTILE.INC(A2:A180,3)</code></td>
-<td class="num">4</td>
-<td>75% orang absen ≤ 4 hari</td>
+<td><span class="sel">Kuartil 3</span></td>
+<td data-k="Rumus"><span class="sel"><code>=QUARTILE.INC(<wbr>A2:A180,<wbr>3)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">4</span></td>
+<td data-k="Cara membaca"><span class="sel">75% orang absen ≤ 4 hari</span></td>
 </tr>
 <tr>
-<td>Persentil 90</td>
-<td><code>=PERCENTILE.INC(A2:A180,0.9)</code></td>
-<td class="num">5</td>
-<td>Hanya 10% teratas yang absen lebih dari 5 hari</td>
+<td><span class="sel">Persentil 90</span></td>
+<td data-k="Rumus"><span class="sel"><code>=PERCENTILE.INC(<wbr>A2:A180,<wbr>0.9)</code></span></td>
+<td class="num" data-k="Hasil"><span class="sel">5</span></td>
+<td data-k="Cara membaca"><span class="sel">Hanya 10% teratas yang absen lebih dari 5 hari</span></td>
 </tr>
 </tbody></table></div>
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 620 236" role="img" aria-label="Histogram hari absen karyawan aktif, dengan median 2 dan mean 2.58."><defs><marker id="pn21" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><rect class="g-w1" x="40" y="83.9474" width="54" height="106.053" rx="2"/><text class="g-tm" x="67" y="77.9474" text-anchor="middle">31</text><text class="g-tm" x="67" y="208" text-anchor="middle">0</text><rect class="g-w1" x="102" y="104.474" width="54" height="85.5263" rx="2"/><text class="g-tm" x="129" y="98.4737" text-anchor="middle">25</text><text class="g-tm" x="129" y="208" text-anchor="middle">1</text><rect class="g-pil" x="164" y="60" width="54" height="130" rx="2"/><text class="g-tm" x="191" y="54" text-anchor="middle">38</text><text class="g-tm" x="191" y="208" text-anchor="middle">2</text><rect class="g-w1" x="226" y="94.2105" width="54" height="95.7895" rx="2"/><text class="g-tm" x="253" y="88.2105" text-anchor="middle">28</text><text class="g-tm" x="253" y="208" text-anchor="middle">3</text><rect class="g-w1" x="288" y="94.2105" width="54" height="95.7895" rx="2"/><text class="g-tm" x="315" y="88.2105" text-anchor="middle">28</text><text class="g-tm" x="315" y="208" text-anchor="middle">4</text><rect class="g-w1" x="350" y="131.842" width="54" height="58.1579" rx="2"/><text class="g-tm" x="377" y="125.842" text-anchor="middle">17</text><text class="g-tm" x="377" y="208" text-anchor="middle">5</text><rect class="g-w1" x="412" y="169.474" width="54" height="20.5263" rx="2"/><text class="g-tm" x="439" y="163.474" text-anchor="middle">6</text><text class="g-tm" x="439" y="208" text-anchor="middle">6</text><rect class="g-w1" x="474" y="176.316" width="54" height="13.6842" rx="2"/><text class="g-tm" x="501" y="170.316" text-anchor="middle">4</text><text class="g-tm" x="501" y="208" text-anchor="middle">7</text><rect class="g-w1" x="536" y="183.158" width="54" height="6.84211" rx="2"/><text class="g-tm" x="563" y="177.158" text-anchor="middle">2</text><text class="g-tm" x="563" y="208" text-anchor="middle">8</text><path class="g-put" d="M36 191H606"/><text class="g-ts" x="320" y="228" text-anchor="middle">hari absen sepanjang 2026</text><path class="g-gar" d="M226.96 6V190"/><text class="g-tb" x="234.96" y="18" text-anchor="start">mean 2.58</text><text class="g-tb" x="201" y="18" text-anchor="end">median 2</text></svg></div><figcaption>179 karyawan aktif. Ekor panjang di kanan menarik mean ke 2.58, sedangkan median tetap di 2. Angka di atas balok adalah jumlah orang.</figcaption></figure>
@@ -200,7 +201,7 @@
 </ol>
 <p>Kamu langsung dapat mean, median, SD, skewness, kurtosis, min, max. Isinya mirip tabel Descriptives di JASP. Hasilnya berupa angka mati (bukan rumus): kalau data berubah, jalankan ulang.</p>
 <h2 id="korelasi">Korelasi<a class="heading-anchor" href="#korelasi" aria-label="Tautan ke bagian Korelasi">#</a></h2>
-<pre><code>=CORREL(Karyawan!O2:O301, Karyawan!N2:N301)
+<pre class="lunak"><code>=CORREL(Karyawan!O2:O301, Karyawan!N2:N301)
 </code></pre>
 <p>Menghasilkan Pearson r antara engagement dan rating kinerja. Interpretasi besarnya (pedoman umum Cohen, bukan aturan mati):</p>
 <div class="table-wrap"><table>
@@ -227,7 +228,7 @@
 <h3 id="contoh-lengkap-engagement-dan-jam-pelatihan-karyawan-aktif">Contoh lengkap: engagement dan jam pelatihan (karyawan aktif)<a class="heading-anchor" href="#contoh-lengkap-engagement-dan-jam-pelatihan-karyawan-aktif" aria-label="Tautan ke bagian Contoh lengkap: engagement dan jam pelatihan (karyawan aktif)">#</a></h3>
 <p>Pertanyaan: apakah karyawan yang lebih banyak ikut pelatihan cenderung lebih engaged?</p>
 <p><strong>Excel 365</strong> (FILTER mengambil baris aktif saja):</p>
-<pre><code>=CORREL(FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Aktif&quot;),
+<pre class="lunak"><code>=CORREL(FILTER(Karyawan!O2:O301,Karyawan!K2:K301=&quot;Aktif&quot;),
         FILTER(Karyawan!Q2:Q301,Karyawan!K2:K301=&quot;Aktif&quot;))
 </code></pre>
 <p><strong>Excel 2016</strong> (tanpa FILTER): urutkan data Karyawan berdasarkan Status (Data &gt; Sort), sehingga semua baris Aktif berkumpul. Lalu pakai CORREL pada rentang baris Aktif saja. Cara lain: salin kolom O dan Q milik karyawan aktif ke sheet baru, seperti contoh deskriptif di atas.</p>
@@ -252,10 +253,10 @@ p = dua arah, df = n − 2             → =T.DIST.2T(ABS(B2),179-2)        → 
 <h2 id="uji-beda-dua-kelompok">Uji beda dua kelompok<a class="heading-anchor" href="#uji-beda-dua-kelompok" aria-label="Tautan ke bagian Uji beda dua kelompok">#</a></h2>
 <p>Pertanyaan di latihan: apakah engagement karyawan yang keluar memang lebih rendah daripada yang bertahan? Untuk belajar caranya, kita pakai pertanyaan lain dulu: <strong>apakah engagement Staff berbeda dengan Supervisor</strong> (karyawan aktif)?</p>
 <h3 id="langkah-1-deskriptif-tiap-kelompok">Langkah 1: deskriptif tiap kelompok<a class="heading-anchor" href="#langkah-1-deskriptif-tiap-kelompok" aria-label="Tautan ke bagian Langkah 1: deskriptif tiap kelompok">#</a></h3>
-<pre><code>=AVERAGEIFS(Karyawan!$O$2:$O$301,Karyawan!$G$2:$G$301,&quot;Staff&quot;,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)
+<pre class="lunak"><code>=AVERAGEIFS(Karyawan!$O$2:$O$301,Karyawan!$G$2:$G$301,&quot;Staff&quot;,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)
 =COUNTIFS(Karyawan!$G$2:$G$301,&quot;Staff&quot;,Karyawan!$K$2:$K$301,&quot;Aktif&quot;)
 </code></pre>
-<p>SD per kelompok di Excel 365: <code>=STDEV.S(FILTER(Karyawan!O2:O301,(Karyawan!G2:G301=&quot;Staff&quot;)*(Karyawan!K2:K301=&quot;Aktif&quot;)))</code>. Di Excel 2016: urutkan data lalu STDEV.S pada rentang kelompok itu, atau pakai PivotTable (Values &gt; StdDev).</p>
+<p>SD per kelompok di Excel 365: <code>=STDEV.S(<wbr>FILTER(<wbr>Karyawan!O2:O301,<wbr>(<wbr>Karyawan!G2:G301=&quot;Staff&quot;)*(<wbr>Karyawan!K2:K301=&quot;Aktif&quot;)))</code>. Di Excel 2016: urutkan data lalu STDEV.S pada rentang kelompok itu, atau pakai PivotTable (Values &gt; StdDev).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,12 +281,12 @@ p = dua arah, df = n − 2             → =T.DIST.2T(ABS(B2),179-2)        → 
 </tbody></table></div>
 <p>Selisih mentah: 0.18 poin pada skala 1–5.</p>
 <h3 id="langkah-2-p-value-dengan-t-test">Langkah 2: p-value dengan T.TEST<a class="heading-anchor" href="#langkah-2-p-value-dengan-t-test" aria-label="Tautan ke bagian Langkah 2: p-value dengan T.TEST">#</a></h3>
-<pre><code>=T.TEST(rentang_Staff, rentang_Supervisor, 2, 3)
+<pre class="lunak"><code>=T.TEST(rentang_Staff, rentang_Supervisor, 2, 3)
 </code></pre>
-<p>Argumen <code>2</code> = dua arah, <code>3</code> = varians tidak diasumsikan sama (Welch). Hasil: <strong>p = .10</strong>. Tidak signifikan pada α = .05.</p>
+<p>Argumen <code class="utuh">2</code> = dua arah, <code class="utuh">3</code> = varians tidak diasumsikan sama (Welch). Hasil: <strong>p = .10</strong>. Tidak signifikan pada α = .05.</p>
 <h3 id="langkah-3-t-dan-df-welch-excel-tidak-memberikannya-jadi-dihi">Langkah 3: t dan df Welch (Excel tidak memberikannya, jadi dihitung sendiri)<a class="heading-anchor" href="#langkah-3-t-dan-df-welch-excel-tidak-memberikannya-jadi-dihi" aria-label="Tautan ke bagian Langkah 3: t dan df Welch (Excel tidak memberikannya, jadi dihitung sendiri)">#</a></h3>
 <p>Misalkan mean, SD, dan n kelompok 1 ada di B2, C2, D2, dan kelompok 2 di B3, C3, D3:</p>
-<pre><code>t Welch:  =(B2-B3)/SQRT(C2^2/D2+C3^2/D3)
+<pre class="lunak"><code>t Welch:  =(B2-B3)/SQRT(C2^2/D2+C3^2/D3)
 df Welch: =(C2^2/D2+C3^2/D3)^2/((C2^2/D2)^2/(D2-1)+(C3^2/D3)^2/(D3-1))
 Cohen d:  =(B2-B3)/SQRT(((D2-1)*C2^2+(D3-1)*C3^2)/(D2+D3-2))
 </code></pre>
@@ -401,14 +402,14 @@ R kuadrat    =RSQ(engagement, jam_pelatihan)         0,16</code></pre>
 <li><strong>Item terbalik (reverse-scored).</strong> Q5 di data latihan (&quot;Saya sering berpikir untuk keluar&quot;) arahnya berlawanan dengan item lain. Sebelum dirata-rata, balik dulu: skor baru = (skor maksimum + skor minimum) − skor lama = <strong>6 − skor</strong> untuk skala 1–5. Lupa membalik item adalah kesalahan yang sangat umum dan membuat skor total kacau.</li>
 <li><strong>Data kosong.</strong> Rata-rata per responden dari item yang dijawab (AVERAGE otomatis mengabaikan sel kosong). Tetapkan aturan, misalnya skor hanya dihitung kalau minimal 5 dari 7 item terjawab.</li>
 <li><strong>Ordinal atau interval?</strong> Secara ketat, satu item Likert adalah data ordinal. Dalam praktik, rata-rata beberapa item (skor skala) umumnya diperlakukan sebagai interval. Untuk <strong>satu</strong> item, laporkan juga distribusinya (% setuju/sangat setuju), bukan hanya rata-rata.</li>
-<li><strong>Persentase favorable.</strong> Banyak perusahaan melaporkan &quot;% responden yang menjawab 4 atau 5&quot;. Ini lebih mudah dipahami manajer. Contoh dari data latihan untuk Q6 (kesempatan belajar): &quot;Hanya 33% karyawan Sales (20 dari 60 yang menjawab) merasa punya kesempatan belajar, dibanding 47% di seluruh perusahaan.&quot;<pre><code>=COUNTIFS(Survei!$B$2:$B$251,&quot;Sales&quot;,Survei!$I$2:$I$251,&quot;&gt;=4&quot;)/COUNTIFS(Survei!$B$2:$B$251,&quot;Sales&quot;,Survei!$I$2:$I$251,&quot;&lt;&gt;&quot;)
+<li><strong>Persentase favorable.</strong> Banyak perusahaan melaporkan &quot;% responden yang menjawab 4 atau 5&quot;. Ini lebih mudah dipahami manajer. Contoh dari data latihan untuk Q6 (kesempatan belajar): &quot;Hanya 33% karyawan Sales (20 dari 60 yang menjawab) merasa punya kesempatan belajar, dibanding 47% di seluruh perusahaan.&quot;<pre class="lunak"><code>=COUNTIFS(Survei!$B$2:$B$251,&quot;Sales&quot;,Survei!$I$2:$I$251,&quot;&gt;=4&quot;)/COUNTIFS(Survei!$B$2:$B$251,&quot;Sales&quot;,Survei!$I$2:$I$251,&quot;&lt;&gt;&quot;)
 </code></pre>
-Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&quot;</code> = tidak kosong). Sales punya 62 responden, tapi 2 orang melewati Q6.</li>
+Pembaginya hanya yang <strong>menjawab</strong> item itu (<code class="utuh">&quot;&lt;&gt;&quot;</code> = tidak kosong). Sales punya 62 responden, tapi 2 orang melewati Q6.</li>
 <li><strong>Anonimitas.</strong> Jangan pernah melaporkan hasil kelompok yang terlalu kecil. Banyak perusahaan memakai batas minimal <strong>5 responden</strong> per kelompok. Di bawah itu, jawaban bisa ditebak milik siapa.</li>
 <li><strong>Reliabilitas.</strong> Sebelum menjumlahkan item jadi satu skor, cek Cronbach&#39;s α di JASP.</li>
 </ol>
 <h2 id="jebakan-kesimpulan-yang-paling-sering">Jebakan kesimpulan yang paling sering<a class="heading-anchor" href="#jebakan-kesimpulan-yang-paling-sering" aria-label="Tautan ke bagian Jebakan kesimpulan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Jebakan</th>
@@ -417,48 +418,48 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Survivorship bias</strong></td>
-<td>Rata-rata engagement Sales yang <em>masih aktif</em> tidak terlalu rendah, karena yang engagement-nya rendah sudah keluar.</td>
-<td>Lihat juga data yang keluar; bandingkan dengan survei anonim</td>
+<td><span class="sel"><strong>Survivorship bias</strong></span></td>
+<td data-k="Contoh"><span class="sel">Rata-rata engagement Sales yang <em>masih aktif</em> tidak terlalu rendah, karena yang engagement-nya rendah sudah keluar.</span></td>
+<td data-k="Cara menghindari"><span class="sel">Lihat juga data yang keluar; bandingkan dengan survei anonim</span></td>
 </tr>
 <tr>
-<td><strong>Kelompok kecil</strong></td>
-<td>&quot;Turnover HR naik 100%!&quot; (dari 1 orang jadi 2 orang)</td>
-<td>Laporkan n, gabungkan kelompok kecil, atau pakai angka absolut</td>
+<td><span class="sel"><strong>Kelompok kecil</strong></span></td>
+<td data-k="Contoh"><span class="sel">&quot;Turnover HR naik 100%!&quot; (dari 1 orang jadi 2 orang)</span></td>
+<td data-k="Cara menghindari"><span class="sel">Laporkan n, gabungkan kelompok kecil, atau pakai angka absolut</span></td>
 </tr>
 <tr>
-<td><strong>Simpson&#39;s paradox</strong></td>
-<td>Pola keseluruhan bisa berbalik saat dipecah per kelompok (misalnya per level)</td>
-<td>Pecah analisis per kelompok penting sebelum menyimpulkan</td>
+<td><span class="sel"><strong>Simpson&#39;s paradox</strong></span></td>
+<td data-k="Contoh"><span class="sel">Pola keseluruhan bisa berbalik saat dipecah per kelompok (misalnya per level)</span></td>
+<td data-k="Cara menghindari"><span class="sel">Pecah analisis per kelompok penting sebelum menyimpulkan</span></td>
 </tr>
 <tr>
-<td><strong>Rata-rata menyesatkan</strong></td>
-<td>Rata-rata gaji naik karena 2 manajer baru bergaji tinggi, padahal gaji staf tetap</td>
-<td>Pakai median, lihat distribusi</td>
+<td><span class="sel"><strong>Rata-rata menyesatkan</strong></span></td>
+<td data-k="Contoh"><span class="sel">Rata-rata gaji naik karena 2 manajer baru bergaji tinggi, padahal gaji staf tetap</span></td>
+<td data-k="Cara menghindari"><span class="sel">Pakai median, lihat distribusi</span></td>
 </tr>
 <tr>
-<td><strong>Mencari-cari sampai ketemu</strong></td>
-<td>Menguji 40 kombinasi, lalu hanya melaporkan 2 yang signifikan</td>
-<td>Tentukan pertanyaan sebelum menganalisis, laporkan juga yang tidak signifikan</td>
+<td><span class="sel"><strong>Mencari-cari sampai ketemu</strong></span></td>
+<td data-k="Contoh"><span class="sel">Menguji 40 kombinasi, lalu hanya melaporkan 2 yang signifikan</span></td>
+<td data-k="Cara menghindari"><span class="sel">Tentukan pertanyaan sebelum menganalisis, laporkan juga yang tidak signifikan</span></td>
 </tr>
 <tr>
-<td><strong>Korelasi = sebab</strong></td>
-<td>Lihat bagian <a href="#korelasi">Korelasi</a></td>
-<td>Sebutkan penjelasan alternatif</td>
+<td><span class="sel"><strong>Korelasi = sebab</strong></span></td>
+<td data-k="Contoh"><span class="sel">Lihat bagian <a href="#korelasi">Korelasi</a></span></td>
+<td data-k="Cara menghindari"><span class="sel">Sebutkan penjelasan alternatif</span></td>
 </tr>
 <tr>
-<td><strong>&quot;Tidak signifikan&quot; = &quot;tidak ada beda&quot;</strong></td>
-<td>Medan vs Makassar: d = 0.49, p = .14</td>
-<td>Laporkan effect size; katakan &quot;belum cukup bukti&quot;</td>
+<td><span class="sel"><strong>&quot;Tidak signifikan&quot; = &quot;tidak ada beda&quot;</strong></span></td>
+<td data-k="Contoh"><span class="sel">Medan vs Makassar: d = 0.49, p = .14</span></td>
+<td data-k="Cara menghindari"><span class="sel">Laporkan effect size; katakan &quot;belum cukup bukti&quot;</span></td>
 </tr>
 <tr>
-<td><strong>Jawaban aman di exit interview</strong></td>
-<td>Orang menulis &quot;gaji&quot; atau &quot;karier&quot; karena lebih sopan daripada &quot;atasan saya&quot;</td>
-<td>Triangulasi dengan survei anonim</td>
+<td><span class="sel"><strong>Jawaban aman di exit interview</strong></span></td>
+<td data-k="Contoh"><span class="sel">Orang menulis &quot;gaji&quot; atau &quot;karier&quot; karena lebih sopan daripada &quot;atasan saya&quot;</span></td>
+<td data-k="Cara menghindari"><span class="sel">Triangulasi dengan survei anonim</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="kesalahan-umum-di-excel">Kesalahan umum di Excel<a class="heading-anchor" href="#kesalahan-umum-di-excel" aria-label="Tautan ke bagian Kesalahan umum di Excel">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -467,39 +468,39 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 </tr>
 </thead>
 <tbody><tr>
-<td>CORREL menghasilkan <code>#DIV/0!</code></td>
-<td>Salah satu rentang isinya sama semua, atau rentang kosong</td>
-<td>Cek rentang; pastikan keduanya berisi angka</td>
+<td><span class="sel">CORREL menghasilkan <code class="utuh">#DIV/0!</code></span></td>
+<td data-k="Penyebab"><span class="sel">Salah satu rentang isinya sama semua, atau rentang kosong</span></td>
+<td data-k="Perbaikan"><span class="sel">Cek rentang; pastikan keduanya berisi angka</span></td>
 </tr>
 <tr>
-<td>CORREL hasilnya aneh</td>
-<td>Dua rentang tidak sejajar (beda baris awal atau panjang)</td>
-<td>Pakai baris yang sama, misalnya O2:O301 dan N2:N301</td>
+<td><span class="sel">CORREL hasilnya aneh</span></td>
+<td data-k="Penyebab"><span class="sel">Dua rentang tidak sejajar (beda baris awal atau panjang)</span></td>
+<td data-k="Perbaikan"><span class="sel">Pakai baris yang sama, misalnya O2:O301 dan N2:N301</span></td>
 </tr>
 <tr>
-<td>T.TEST hasilnya besar sekali padahal bedanya jelas</td>
-<td>Argumen type salah (1 = berpasangan)</td>
-<td>Untuk dua kelompok berbeda orang pakai type 3</td>
+<td><span class="sel">T.TEST hasilnya besar sekali padahal bedanya jelas</span></td>
+<td data-k="Penyebab"><span class="sel">Argumen type salah (1 = berpasangan)</span></td>
+<td data-k="Perbaikan"><span class="sel">Untuk dua kelompok berbeda orang pakai type 3</span></td>
 </tr>
 <tr>
-<td>p-value tampil 0.00</td>
-<td>Angkanya sangat kecil dan dibulatkan</td>
-<td>Tulis &quot;p &lt; .001&quot;, jangan &quot;p = 0&quot;</td>
+<td><span class="sel">p-value tampil 0.00</span></td>
+<td data-k="Penyebab"><span class="sel">Angkanya sangat kecil dan dibulatkan</span></td>
+<td data-k="Perbaikan"><span class="sel">Tulis &quot;p &lt; .001&quot;, jangan &quot;p = 0&quot;</span></td>
 </tr>
 <tr>
-<td>SD kelompok sama dengan SD semua data</td>
-<td>STDEV.S dihitung pada seluruh kolom, bukan kelompoknya</td>
-<td>Pakai FILTER, urutkan, atau PivotTable StdDev</td>
+<td><span class="sel">SD kelompok sama dengan SD semua data</span></td>
+<td data-k="Penyebab"><span class="sel">STDEV.S dihitung pada seluruh kolom, bukan kelompoknya</span></td>
+<td data-k="Perbaikan"><span class="sel">Pakai FILTER, urutkan, atau PivotTable StdDev</span></td>
 </tr>
 <tr>
-<td>Skor engagement survei terlalu rendah</td>
-<td>Q5 belum dibalik</td>
-<td><code>=IF(H2=&quot;&quot;,&quot;&quot;,6-H2)</code> sebelum dirata-rata</td>
+<td><span class="sel">Skor engagement survei terlalu rendah</span></td>
+<td data-k="Penyebab"><span class="sel">Q5 belum dibalik</span></td>
+<td data-k="Perbaikan"><span class="sel"><code>=IF(<wbr>H2=&quot;&quot;,<wbr>&quot;&quot;,<wbr>6-H2)</code> sebelum dirata-rata</span></td>
 </tr>
 <tr>
-<td>Favorable terlalu kecil</td>
-<td>Pembagi memakai semua responden, termasuk yang tidak menjawab</td>
-<td>Pembagi <code>COUNTIFS(...,&quot;&lt;&gt;&quot;)</code></td>
+<td><span class="sel">Favorable terlalu kecil</span></td>
+<td data-k="Penyebab"><span class="sel">Pembagi memakai semua responden, termasuk yang tidak menjawab</span></td>
+<td data-k="Perbaikan"><span class="sel">Pembagi <code>COUNTIFS(<wbr>...,<wbr>&quot;&lt;&gt;&quot;)</code></span></td>
 </tr>
 </tbody></table></div>
 <h2 id="cek-pemahaman">Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian Cek pemahaman">#</a></h2>
@@ -528,7 +529,7 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 </details>
 
 <h2 id="ringkasan">Ringkasan<a class="heading-anchor" href="#ringkasan" aria-label="Tautan ke bagian Ringkasan">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Pertanyaan</th>
@@ -537,24 +538,24 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 </tr>
 </thead>
 <tbody><tr>
-<td>Gambaran data</td>
-<td>AVERAGE, MEDIAN, STDEV.S, PERCENTILE.INC</td>
-<td>n, mean atau median, SD</td>
+<td><span class="sel">Gambaran data</span></td>
+<td data-k="Excel"><span class="sel">AVERAGE, MEDIAN, STDEV.S, PERCENTILE.INC</span></td>
+<td data-k="Laporkan"><span class="sel">n, mean atau median, SD</span></td>
 </tr>
 <tr>
-<td>Hubungan dua angka</td>
-<td>CORREL, lalu t dan T.DIST.2T</td>
-<td>r(df), p, penjelasan alternatif</td>
+<td><span class="sel">Hubungan dua angka</span></td>
+<td data-k="Excel"><span class="sel">CORREL, lalu t dan T.DIST.2T</span></td>
+<td data-k="Laporkan"><span class="sel">r(df), p, penjelasan alternatif</span></td>
 </tr>
 <tr>
-<td>Beda dua kelompok</td>
-<td>T.TEST(…, 2, 3) + rumus t, df, d</td>
-<td>Selisih mentah, t(df), p, d</td>
+<td><span class="sel">Beda dua kelompok</span></td>
+<td data-k="Excel"><span class="sel">T.TEST(…, 2, 3) + rumus t, df, d</span></td>
+<td data-k="Laporkan"><span class="sel">Selisih mentah, t(df), p, d</span></td>
 </tr>
 <tr>
-<td>Lebih dari dua kelompok, regresi, reliabilitas</td>
-<td>Pindah ke JASP</td>
-<td>Sesuai format APA</td>
+<td><span class="sel">Lebih dari dua kelompok, regresi, reliabilitas</span></td>
+<td data-k="Excel"><span class="sel">Pindah ke JASP</span></td>
+<td data-k="Laporkan"><span class="sel">Sesuai format APA</span></td>
 </tr>
 </tbody></table></div>
 <p>Kebiasaan analis: <strong>selalu sebut n, utamakan besar efek, dan tulis penjelasan alternatif.</strong></p>
@@ -566,7 +567,7 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
 <p><strong>T.1</strong> Hitung korelasi Skor_Engagement dengan Rating_Kinerja (semua 300 baris). Seberapa kuat?</p>
 <p><strong>T.2</strong> Hitung korelasi Skor_Engagement dengan Hari_Absen_2026, hanya karyawan aktif. Arahnya positif atau negatif? Apa artinya dalam bahasa sehari-hari?</p>
 <p><strong>T.3</strong> Berapa selisih rata-rata engagement karyawan Aktif dan Keluar?</p>
-<p><strong>T.4</strong> Hitung p-value uji-t Welch untuk perbedaan di T.3 dengan <code>T.TEST</code>.</p>
+<p><strong>T.4</strong> Hitung p-value uji-t Welch untuk perbedaan di T.3 dengan <code class="utuh">T.TEST</code>.</p>
 <p><strong>T.5 (JASP)</strong> Simpan sheet Karyawan sebagai CSV, buka di JASP, ulangi T.4 dengan <em>Independent Samples T-Test</em> (centang Welch dan effect size). Tulis hasilnya dalam format APA. Bandingkan dengan ringkasan di kunci.</p>
 <p><strong>T.6 (JASP, tanpa kunci)</strong> Dari sheet Survei (setelah Q5 dibalik), jalankan <em>One-Way ANOVA</em> skor engagement per departemen dengan post hoc. Departemen mana yang berbeda signifikan?</p>
 <p><strong>T.7 (JASP, tanpa kunci)</strong> Hitung Cronbach&#39;s α untuk Q1–Q3 (tiga item engagement). Lalu coba masukkan Q5 <strong>tanpa</strong> dibalik. Apa yang terjadi pada α? Ini membuktikan kenapa item terbalik wajib dibalik.</p>
@@ -577,8 +578,8 @@ Pembaginya hanya yang <strong>menjawab</strong> item itu (<code>&quot;&lt;&gt;&q
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

@@ -73,6 +73,7 @@ function kotak(k, j) {
   isi('ket').textContent = ketTahap(j)
   const bisa = isi('bisa')
   isi('judul-bisa').textContent = j.bisa.length ? 'Yang sudah kamu bisa (' + j.bisa.length + ')' : 'Yang sudah kamu bisa'
+  bisa.parentElement.classList.toggle('kosong', !j.bisa.length)
   if (j.bisa.length) {
     bisa.replaceChildren(daftar(j.bisa.slice(-6).reverse()))
     if (j.bisa.length > 6) bisa.append(tautan('Lihat semua di Progres', 'progres.html#rapor-' + j.jalur, 'posisi__semua'))

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dari angka ke keputusan | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Membedah masalah jadi pohon pertanyaan, menguji ide dengan uji A/B, dan menulis rekomendasi yang ditindaklanjuti.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-09-langkah-berikutnya" data-jalur="da" data-minutes="80">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Senior</span><span>Modul 3 dari 3</span></nav><h1>Dari angka ke keputusan</h1><p class="bab__lead">Menutup jarak antara analisis yang benar dan analisis yang mengubah sesuatu. Ini keahlian yang membedakan analis senior: mengurai masalah yang kabur, menguji ide sebelum uangnya habis, dan menulis rekomendasi yang disetujui.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membedah masalah bisnis jadi pohon pertanyaan</li><li>Merancang dan membaca uji A/B</li><li>Menulis rekomendasi satu halaman</li></ul></div><p class="bab__info">Sekitar 1 jam 20 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#mulai-dari-keputusannya">Mulai dari keputusannya</a></li><li><a class="toc__link" href="#pohon-pertanyaan">Pohon pertanyaan</a></li><li><a class="toc__link" href="#berapa-sumbangan-tiap-penyebab">Berapa sumbangan tiap penyebab</a></li><li><a class="toc__link" href="#lima-kali-lalu-kenapa">Lima kali "lalu kenapa?"</a></li><li><a class="toc__link" href="#menguji-ide-sebelum-dijalankan-penuh">Menguji ide sebelum dijalankan penuh</a></li><li><a class="toc__link" href="#membaca-hasil-uji-a-b-di-excel">Membaca hasil uji A/B di Excel</a></li><li><a class="toc__link" href="#menghitung-nilai-sebuah-pilihan">Menghitung nilai sebuah pilihan</a></li><li><a class="toc__link" href="#rekomendasi-satu-halaman">Rekomendasi satu halaman</a></li><li><a class="toc__link" href="#menghadapi-keberatan">Menghadapi keberatan</a></li><li><a class="toc__link" href="#memakai-ai-sebagai-rekan-kerja">Memakai AI sebagai rekan kerja</a></li><li><a class="toc__link" href="#setelah-jalur-excel">Setelah jalur Excel</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p>Kasusnya diambil dari modul Model data dan DAX: penjualan cabang Purwakarta turun 17,5 persen, sementara cabang lain tumbuh. Datanya di <a href="latihan/latihan-penjualan.xlsx">latihan-penjualan.xlsx</a>.</p>
@@ -168,8 +169,8 @@ Karena nilai nota   = (696.415 - 800.939) x 129  = -Rp13,5 juta  (71%)</code></p
 <li><strong>Lamanya</strong>: satu minggu penuh, supaya hari kerja dan akhir pekan terwakili.</li>
 <li><strong>Apa yang dilakukan</strong> untuk setiap kemungkinan hasil.</li>
 </ol>
-<p>Untuk nomor tiga ada rumus cepat, dengan <code>p</code> rata-rata kedua persentase dan <code>d</code> selisihnya:</p>
-<pre><code>Orang per kelompok = 16 x p x (1 - p) / d^2
+<p>Untuk nomor tiga ada rumus cepat, dengan <code class="utuh">p</code> rata-rata kedua persentase dan <code class="utuh">d</code> selisihnya:</p>
+<pre class="lunak"><code>Orang per kelompok = 16 x p x (1 - p) / d^2
                    = 16 x 0,07 x 0,93 / 0,02^2  = 2.604</code></pre>
 <p>Sekitar 2.600 orang per kelompok. Banyak orang terkejut di sini, dan itulah gunanya menghitung di depan.</p>
 <h2 id="membaca-hasil-uji-a-b-di-excel">Membaca hasil uji A/B di Excel<a class="heading-anchor" href="#membaca-hasil-uji-a-b-di-excel" aria-label="Tautan ke bagian Membaca hasil uji A/B di Excel">#</a></h2>
@@ -247,7 +248,7 @@ Bersih                                   Rp1,6 juta</code></pre>
 </tbody>
 </table></div>
 <p>Pola permintaan yang hasilnya bisa dipakai: <strong>konteks, tugas, batasan.</strong></p>
-<pre><code>Konteks: aku analis di grosir dengan empat cabang. Penjualan satu cabang
+<pre class="lunak"><code>Konteks: aku analis di grosir dengan empat cabang. Penjualan satu cabang
 turun 17,5%. Jumlah nota turun 5%, nilai per nota turun 13%.
 Tugas: sebutkan lima penjelasan yang cocok dengan pola itu, dan data
 apa yang bisa membantah masing-masing.
@@ -269,8 +270,8 @@ Batasan: jangan mengarang angka. Kalau butuh informasi tambahan, tanyakan.</code
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

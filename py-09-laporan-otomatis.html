@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laporan yang jalan sendiri | Python</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Mengolah satu folder berisi banyak file, membuat Excel berformat dari Python, dan menjadwalkannya di Windows.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="py-09-laporan-otomatis" data-jalur="py" data-minutes="90">
@@ -39,10 +39,11 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Intermediate</span><span>Modul 3 dari 3</span></nav><h1>Laporan yang jalan sendiri</h1><p class="bab__lead">Mengubah pekerjaan rutin tiap bulan jadi satu skrip yang membaca folder, memeriksa datanya, menulis Excel yang siap dikirim, lalu berjalan sendiri sesuai jadwal.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Mengolah satu folder berisi banyak file</li><li>Membuat Excel berformat dari Python</li><li>Menjadwalkan skrip di Windows</li></ul></div><p class="bab__info">Sekitar 1 jam 30 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#membaca-satu-folder-sekaligus">Membaca satu folder sekaligus</a></li><li><a class="toc__link" href="#memeriksa-sebelum-menghitung">Memeriksa sebelum menghitung</a></li><li><a class="toc__link" href="#menyiapkan-ringkasan">Menyiapkan ringkasan</a></li><li><a class="toc__link" href="#excel-yang-enak-dibaca">Excel yang enak dibaca</a></li><li><a class="toc__link" href="#dari-notebook-ke-skrip">Dari notebook ke skrip</a></li><li><a class="toc__link" href="#menjadwalkan-di-windows">Menjadwalkan di Windows</a></li><li><a class="toc__link" href="#kalau-dijalankan-dua-kali">Kalau dijalankan dua kali</a></li><li><a class="toc__link" href="#kapan-sebaiknya-tidak-diotomatiskan">Kapan sebaiknya tidak diotomatiskan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 644 180" role="img" aria-label="Alur laporan otomatis: sembilan CSV dibaca, diperiksa, dihitung, lalu ditulis ke Excel. Kalau ada masalah, skrip berhenti dan mencatatnya."><defs><marker id="pn32" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><rect class="g-sel2" x="4" y="40" width="86" height="70" rx="4"/><rect class="g-sel2" x="10" y="46" width="86" height="70" rx="4"/><rect class="g-w1" x="16" y="52" width="86" height="70" rx="4"/><text class="g-tb" x="59" y="84" text-anchor="middle">9 CSV</text><text class="g-ts" x="59" y="102" text-anchor="middle">satu per bulan</text><rect class="g-sel" x="140" y="56" width="92" height="62" rx="5"/><text class="g-tb" x="186" y="83.5" text-anchor="middle">Baca</text><text class="g-ts" x="186" y="101.5" text-anchor="middle">glob, concat</text><path class="g-pan" d="M106 87H137" marker-end="url(#pn32)"/><rect class="g-pil" x="248" y="56" width="92" height="62" rx="5"/><text class="g-tb" x="294" y="83.5" text-anchor="middle">Periksa</text><text class="g-ts" x="294" y="101.5" text-anchor="middle">kosong, dobel</text><path class="g-pan" d="M234 87H245" marker-end="url(#pn32)"/><rect class="g-sel" x="356" y="56" width="92" height="62" rx="5"/><text class="g-tb" x="402" y="83.5" text-anchor="middle">Hitung</text><text class="g-ts" x="402" y="101.5" text-anchor="middle">groupby</text><path class="g-pan" d="M342 87H353" marker-end="url(#pn32)"/><rect class="g-sel" x="464" y="56" width="92" height="62" rx="5"/><text class="g-tb" x="510" y="83.5" text-anchor="middle">Tulis</text><text class="g-ts" x="510" y="101.5" text-anchor="middle">xlsxwriter</text><path class="g-pan" d="M450 87H461" marker-end="url(#pn32)"/><path class="g-pan" d="M556 87H574" marker-end="url(#pn32)"/><rect class="g-w2" x="578" y="46" width="62" height="82" rx="4"/><text class="g-tb" x="609" y="84" text-anchor="middle">Excel</text><text class="g-ts" x="609" y="102" text-anchor="middle">siap kirim</text><path class="g-gar" d="M294 122V152" marker-end="url(#pn32)"/><text class="g-ts" x="294" y="170" text-anchor="middle">ada masalah: berhenti, tulis ke catatan.log</text><text class="g-ts" x="330" y="18" text-anchor="middle">Task Scheduler menjalankannya tiap tanggal 1</text><path class="g-gar" d="M140 28H540"/><path class="g-gar" d="M140 28V50" marker-end="url(#pn32)"/></svg></div><figcaption>Satu skrip menangani semuanya. Pemeriksaan berada sebelum hitungan, supaya data yang rusak tidak pernah sampai ke laporan.</figcaption></figure>
-<p>Bahan latihannya <code>pelamar-per-bulan.zip</code>: sembilan file CSV, satu untuk tiap bulan, persis seperti kiriman rutin dari sistem rekrutmen.</p>
+<p>Bahan latihannya <code class="utuh">pelamar-per-bulan.zip</code>: sembilan file CSV, satu untuk tiap bulan, persis seperti kiriman rutin dari sistem rekrutmen.</p>
 <h2 id="membaca-satu-folder-sekaligus">Membaca satu folder sekaligus<a class="heading-anchor" href="#membaca-satu-folder-sekaligus" aria-label="Tautan ke bagian Membaca satu folder sekaligus">#</a></h2>
 <div class="py"><pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">pathlib</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">Path</span>
 <span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">zipfile</span>
@@ -53,7 +54,7 @@
 
 <span class="k-n">berkas</span> <span class="k-o">=</span> <span class="k-nb">sorted</span><span class="k-p">(</span><span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"data/pelamar"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">glob</span><span class="k-p">(</span><span class="k-s2">"*.csv"</span><span class="k-p">))</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">),</span> <span class="k-s2">"file, dari"</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">[</span><span class="k-mi">0</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">name</span><span class="k-p">,</span> <span class="k-s2">"sampai"</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">1</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">name</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">9 file, dari pelamar-2026-01.csv sampai pelamar-2026-09.csv</pre></div></div>
-<p><code>glob("*.csv")</code> mencari semua file yang namanya berakhiran <code>.csv</code>. Bulan depan, ketika file ke-10 masuk ke folder, tidak ada kode yang perlu diubah.</p>
+<p><code class="utuh">glob("*.csv")</code> mencari semua file yang namanya berakhiran <code class="utuh">.csv</code>. Bulan depan, ketika file ke-10 masuk ke folder, tidak ada kode yang perlu diubah.</p>
 <p>Baca semuanya, tempelkan nama filenya sebagai kolom, lalu tumpuk jadi satu tabel:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">bagian</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_csv</span><span class="k-p">(</span><span class="k-n">f</span><span class="k-p">,</span> <span class="k-n">parse_dates</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"tgl_melamar"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">assign</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-o">=</span><span class="k-n">f</span><span class="k-o">.</span><span class="k-n">name</span><span class="k-p">)</span>
           <span class="k-k">for</span> <span class="k-n">f</span> <span class="k-ow">in</span> <span class="k-n">berkas</span><span class="k-p">]</span>
@@ -110,7 +111,7 @@
     </tr>
   </tbody>
 </table></div></div></div>
-<p>Kolom <code>berkas</code> kelihatan sepele, tapi ia yang menjawab pertanyaan "angka aneh ini datang dari file yang mana?".</p>
+<p>Kolom <code class="utuh">berkas</code> kelihatan sepele, tapi ia yang menjawab pertanyaan "angka aneh ini datang dari file yang mana?".</p>
 <h2 id="memeriksa-sebelum-menghitung">Memeriksa sebelum menghitung<a class="heading-anchor" href="#memeriksa-sebelum-menghitung" aria-label="Tautan ke bagian Memeriksa sebelum menghitung">#</a></h2>
 <p>Laporan otomatis punya satu kelemahan: tidak ada mata manusia yang melihat datanya. Jadi pemeriksaannya harus ikut ditulis.</p>
 <div class="py"><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">periksa</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">,</span> <span class="k-n">berkas</span><span class="k-p">):</span>
@@ -198,7 +199,7 @@
   </tbody>
 </table></div></div></div>
 <h2 id="excel-yang-enak-dibaca">Excel yang enak dibaca<a class="heading-anchor" href="#excel-yang-enak-dibaca" aria-label="Tautan ke bagian Excel yang enak dibaca">#</a></h2>
-<p><code>to_excel</code> biasa menghasilkan tabel polos. Dengan mesin <code>xlsxwriter</code>, kamu bisa mengatur huruf, warna, lebar kolom, format angka, sampai grafik.</p>
+<p><code class="utuh">to_excel</code> biasa menghasilkan tabel polos. Dengan mesin <code class="utuh">xlsxwriter</code>, kamu bisa mengatur huruf, warna, lebar kolom, format angka, sampai grafik.</p>
 <div class="py"><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">tulis_excel</span><span class="k-p">(</span><span class="k-n">tujuan</span><span class="k-p">,</span> <span class="k-n">per_bulan</span><span class="k-p">,</span> <span class="k-n">per_sumber</span><span class="k-p">,</span> <span class="k-n">rinci</span><span class="k-p">):</span>
     <span class="k-k">with</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">ExcelWriter</span><span class="k-p">(</span><span class="k-n">tujuan</span><span class="k-p">,</span> <span class="k-n">engine</span><span class="k-o">=</span><span class="k-s2">"xlsxwriter"</span><span class="k-p">,</span>
                         <span class="k-n">datetime_format</span><span class="k-o">=</span><span class="k-s2">"dd mmm yyyy"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">w</span><span class="k-p">:</span>
@@ -249,10 +250,10 @@
 <span class="k-n">tulis_excel</span><span class="k-p">(</span><span class="k-s2">"laporan-rekrutmen.xlsx"</span><span class="k-p">,</span> <span class="k-n">per_bulan</span><span class="k-p">,</span> <span class="k-n">per_sumber</span><span class="k-p">,</span> <span class="k-n">semua</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"laporan-rekrutmen.xlsx"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">stat</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">st_size</span> <span class="k-o">//</span> <span class="k-mi">1024</span><span class="k-p">,</span> <span class="k-s2">"KB"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">19 KB</pre></div></div>
 <p><img alt="Hasil laporan Excel: dua tabel ringkasan di atas dan grafik batang pelamar per bulan di bawahnya" class="foto" height="820" loading="lazy" src="assets/foto/laporan-excel.webp?v=fe89bc19" width="1096" /></p>
-<p>Kodenya panjang karena mengatur tampilan memang banyak detailnya. Untungnya cukup ditulis sekali. Tiga pilihan yang paling terasa manfaatnya: <code>freeze_panes</code> supaya judul kolom tetap terlihat, <code>autofilter</code> supaya penerima bisa menyaring sendiri, dan format persen supaya tidak ada yang membaca 0,2758.</p>
+<p>Kodenya panjang karena mengatur tampilan memang banyak detailnya. Untungnya cukup ditulis sekali. Tiga pilihan yang paling terasa manfaatnya: <code class="utuh">freeze_panes</code> supaya judul kolom tetap terlihat, <code class="utuh">autofilter</code> supaya penerima bisa menyaring sendiri, dan format persen supaya tidak ada yang membaca 0,2758.</p>
 <h2 id="dari-notebook-ke-skrip">Dari notebook ke skrip<a class="heading-anchor" href="#dari-notebook-ke-skrip" aria-label="Tautan ke bagian Dari notebook ke skrip">#</a></h2>
-<p>Notebook cocok untuk mencoba-coba. Untuk dijadwalkan, pindahkan ke file <code>.py</code> yang punya pintu masuk jelas:</p>
-<pre><code class="language-python"><span class="k-sd">"""Laporan rekrutmen bulanan.</span>
+<p>Notebook cocok untuk mencoba-coba. Untuk dijadwalkan, pindahkan ke file <code class="utuh">.py</code> yang punya pintu masuk jelas:</p>
+<pre class="lunak"><code class="language-python"><span class="k-sd">"""Laporan rekrutmen bulanan.</span>
 
 <span class="k-sd">Pakai:  py laporan.py data/pelamar --keluar hasil</span>
 <span class="k-sd">"""</span>
@@ -293,37 +294,37 @@
     <span class="k-n">utama</span><span class="k-p">()</span></code></pre>
 <p>Yang baru di sini:</p>
 <ul>
-<li><code>argparse</code> membaca pilihan dari baris perintah, jadi skrip yang sama bisa dipakai untuk folder lain.</li>
-<li><code>logging</code> menulis catatan ke file. Skrip terjadwal tidak punya layar, jadi <code>print</code> tidak akan terlihat siapa pun.</li>
-<li><code>sys.exit(1)</code> memberi tahu Windows bahwa tugasnya gagal. Angka 0 berarti berhasil.</li>
-<li><code>if __name__ == "__main__":</code> artinya jalankan <code>utama()</code> hanya kalau file ini dipanggil langsung. Kalau fungsinya diimpor file lain, misalnya untuk dites, tidak ada yang ikut berjalan.</li>
+<li><code class="utuh">argparse</code> membaca pilihan dari baris perintah, jadi skrip yang sama bisa dipakai untuk folder lain.</li>
+<li><code class="utuh">logging</code> menulis catatan ke file. Skrip terjadwal tidak punya layar, jadi <code class="utuh">print</code> tidak akan terlihat siapa pun.</li>
+<li><code class="utuh">sys.exit(1)</code> memberi tahu Windows bahwa tugasnya gagal. Angka 0 berarti berhasil.</li>
+<li><code>if __name__ == "__main__":</code> artinya jalankan <code class="utuh">utama()</code> hanya kalau file ini dipanggil langsung. Kalau fungsinya diimpor file lain, misalnya untuk dites, tidak ada yang ikut berjalan.</li>
 </ul>
 <h2 id="menjadwalkan-di-windows">Menjadwalkan di Windows<a class="heading-anchor" href="#menjadwalkan-di-windows" aria-label="Tautan ke bagian Menjadwalkan di Windows">#</a></h2>
-<p>Buat file <code>jalankan.bat</code> di folder yang sama. Isinya dua baris, dan alamat foldernya sesuaikan dengan milikmu:</p>
-<pre><code>cd /d C:\Users\nama\laporan-rekrutmen
+<p>Buat file <code class="utuh">jalankan.bat</code> di folder yang sama. Isinya dua baris, dan alamat foldernya sesuaikan dengan milikmu:</p>
+<pre class="lunak"><code>cd /d C:\Users\nama\laporan-rekrutmen
 py laporan.py data\pelamar --keluar hasil</code></pre>
 <p>Klik dua kali untuk memastikan ia berjalan. Setelah itu jadwalkan lewat <strong>Task Scheduler</strong>:</p>
 <ol>
-<li>Tekan tombol Windows, ketik <code>Task Scheduler</code>, lalu buka.</li>
-<li>Pilih <strong>Create Basic Task</strong>, beri nama <code>Laporan rekrutmen</code>.</li>
+<li>Tekan tombol Windows, ketik <code class="utuh">Task Scheduler</code>, lalu buka.</li>
+<li>Pilih <strong>Create Basic Task</strong>, beri nama <code class="utuh">Laporan rekrutmen</code>.</li>
 <li>Pilih <strong>Monthly</strong>, tentukan bulan, tanggal, dan jamnya.</li>
-<li>Pilih <strong>Start a program</strong>, arahkan ke <code>jalankan.bat</code>.</li>
-<li>Klik kanan tugasnya, pilih <strong>Run</strong> untuk mengetes, lalu buka <code>hasil\catatan.log</code>.</li>
+<li>Pilih <strong>Start a program</strong>, arahkan ke <code class="utuh">jalankan.bat</code>.</li>
+<li>Klik kanan tugasnya, pilih <strong>Run</strong> untuk mengetes, lalu buka <code class="utuh">hasil\catatan.log</code>.</li>
 </ol>
 <p>Bisa juga dengan satu perintah di Command Prompt:</p>
-<pre><code>schtasks /Create /TN &quot;Laporan rekrutmen&quot; /SC MONTHLY /D 1 /ST 08:00 /TR &quot;C:\Users\nama\laporan-rekrutmen\jalankan.bat&quot;</code></pre>
+<pre class="lunak"><code>schtasks /Create /TN &quot;Laporan rekrutmen&quot; /SC MONTHLY /D 1 /ST 08:00 /TR &quot;C:\Users\nama\laporan-rekrutmen\jalankan.bat&quot;</code></pre>
 <p>Laptopnya harus menyala saat jadwalnya tiba. Di Properties tugasnya, centang <strong>Run task as soon as possible after a scheduled start is missed</strong> supaya jadwal yang terlewat dijalankan begitu laptop dinyalakan.</p>
 <h2 id="kalau-dijalankan-dua-kali">Kalau dijalankan dua kali<a class="heading-anchor" href="#kalau-dijalankan-dua-kali" aria-label="Tautan ke bagian Kalau dijalankan dua kali">#</a></h2>
 <p>Skrip terjadwal suatu hari akan berjalan dua kali di hari yang sama. Supaya aman:</p>
 <ul>
-<li>Tulis ke nama file yang mengandung periodenya, <code>laporan-2026-12.xlsx</code>. Dijalankan ulang, filenya tertimpa, bukan bertambah.</li>
+<li>Tulis ke nama file yang mengandung periodenya, <code class="utuh">laporan-2026-12.xlsx</code>. Dijalankan ulang, filenya tertimpa, bukan bertambah.</li>
 <li>Hitung ulang dari data mentah setiap kali. Jangan menambahkan ke hasil kemarin.</li>
 <li>Jangan mengubah atau memindahkan file sumber sebelum semuanya selesai.</li>
 </ul>
 <h2 id="kapan-sebaiknya-tidak-diotomatiskan">Kapan sebaiknya tidak diotomatiskan<a class="heading-anchor" href="#kapan-sebaiknya-tidak-diotomatiskan" aria-label="Tautan ke bagian Kapan sebaiknya tidak diotomatiskan">#</a></h2>
 <p>Hitung dulu. Kalau pekerjaannya 10 menit sebulan dan skripnya butuh 6 jam, kamu baru untung setelah tiga tahun. Otomatisasi layak kalau pekerjaannya sering, langkahnya tetap, dan kesalahannya mahal. Yang paling berharga sering bukan waktu yang dihemat, melainkan hasil yang selalu sama.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -333,34 +334,34 @@ py laporan.py data\pelamar --keluar hasil</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Jalan saat diklik, gagal saat dijadwalkan</td>
-<td>folder kerjanya berbeda</td>
-<td><code>cd /d</code> di file <code>.bat</code>, atau alamat lengkap</td>
+<td><span class="sel">Jalan saat diklik, gagal saat dijadwalkan</span></td>
+<td data-k="Penyebab"><span class="sel">folder kerjanya berbeda</span></td>
+<td data-k="Perbaikan"><span class="sel"><code class="utuh">cd /d</code> di file <code class="utuh">.bat</code>, atau alamat lengkap</span></td>
 </tr>
 <tr>
-<td><code>'py' is not recognized</code></td>
-<td>Python belum terpasang untuk pengguna itu</td>
-<td>pasang ulang, atau tulis alamat lengkap <code>python.exe</code></td>
+<td><span class="sel"><code class="utuh">'py' is not recognized</code></span></td>
+<td data-k="Penyebab"><span class="sel">Python belum terpasang untuk pengguna itu</span></td>
+<td data-k="Perbaikan"><span class="sel">pasang ulang, atau tulis alamat lengkap <code class="utuh">python.exe</code></span></td>
 </tr>
 <tr>
-<td><code>PermissionError</code> pada Excel</td>
-<td>filenya sedang dibuka</td>
-<td>tutup, atau tulis ke nama baru</td>
+<td><span class="sel"><code class="utuh">PermissionError</code> pada Excel</span></td>
+<td data-k="Penyebab"><span class="sel">filenya sedang dibuka</span></td>
+<td data-k="Perbaikan"><span class="sel">tutup, atau tulis ke nama baru</span></td>
 </tr>
 <tr>
-<td>Laporannya jadi, isinya data bulan lalu</td>
-<td>file baru belum masuk ke folder</td>
-<td>periksa bulan terbaru sebelum menulis</td>
+<td><span class="sel">Laporannya jadi, isinya data bulan lalu</span></td>
+<td data-k="Penyebab"><span class="sel">file baru belum masuk ke folder</span></td>
+<td data-k="Perbaikan"><span class="sel">periksa bulan terbaru sebelum menulis</span></td>
 </tr>
 <tr>
-<td>Tidak ada yang sadar skripnya mati</td>
-<td>tidak ada pemberitahuan</td>
-<td>periksa log tiap awal bulan, atau kirim pesan otomatis saat gagal</td>
+<td><span class="sel">Tidak ada yang sadar skripnya mati</span></td>
+<td data-k="Penyebab"><span class="sel">tidak ada pemberitahuan</span></td>
+<td data-k="Perbaikan"><span class="sel">periksa log tiap awal bulan, atau kirim pesan otomatis saat gagal</span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-9.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tambahkan pemeriksaan "file terbaru sudah lebih dari 45 hari" ke dalam sebuah fungsi <code>segar(berkas, hari_ini)</code>. Bulannya diambil dari nama file. Uji dengan tanggal 1 Oktober dan 1 Desember 2026.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-n">hari_ini</span><span class="k-p">):</span>
+<div class="soal" id="soal-9.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tambahkan pemeriksaan "file terbaru sudah lebih dari 45 hari" ke dalam sebuah fungsi <code>segar(<wbr>berkas, hari_ini)</code>. Bulannya diambil dari nama file. Uji dengan tanggal 1 Oktober dan 1 Desember 2026.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-n">hari_ini</span><span class="k-p">):</span>
     <span class="k-n">bulan</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-nb">max</span><span class="k-p">(</span><span class="k-n">f</span><span class="k-o">.</span><span class="k-n">stem</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">7</span><span class="k-p">:]</span> <span class="k-k">for</span> <span class="k-n">f</span> <span class="k-ow">in</span> <span class="k-n">berkas</span><span class="k-p">)</span> <span class="k-o">+</span> <span class="k-s2">"-01"</span><span class="k-p">)</span>
     <span class="k-n">akhir</span> <span class="k-o">=</span> <span class="k-n">bulan</span> <span class="k-o">+</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">offsets</span><span class="k-o">.</span><span class="k-n">MonthEnd</span><span class="k-p">(</span><span class="k-mi">0</span><span class="k-p">)</span>
     <span class="k-n">umur</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-n">hari_ini</span><span class="k-p">)</span> <span class="k-o">-</span> <span class="k-n">akhir</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">days</span>
@@ -369,7 +370,7 @@ py laporan.py data\pelamar --keluar hasil</code></pre>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-s2">"2026-10-01"</span><span class="k-p">))</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">segar</span><span class="k-p">(</span><span class="k-n">berkas</span><span class="k-p">,</span> <span class="k-s2">"2026-12-01"</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">(True, 1)
 (False, 62)</pre></div></details></div></div>
-<div class="soal" id="soal-9.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Buat satu file Excel dengan satu sheet untuk tiap departemen, berisi pelamar departemen itu. Cetak nama sheet dan jumlah barisnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">with</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">ExcelWriter</span><span class="k-p">(</span><span class="k-s2">"per-departemen.xlsx"</span><span class="k-p">,</span> <span class="k-n">engine</span><span class="k-o">=</span><span class="k-s2">"xlsxwriter"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">w</span><span class="k-p">:</span>
+<div class="soal" id="soal-9.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Buat satu file Excel dengan satu sheet untuk tiap departemen, berisi pelamar departemen itu. Cetak nama sheet dan jumlah barisnya.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-k">with</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">ExcelWriter</span><span class="k-p">(</span><span class="k-s2">"per-departemen.xlsx"</span><span class="k-p">,</span> <span class="k-n">engine</span><span class="k-o">=</span><span class="k-s2">"xlsxwriter"</span><span class="k-p">)</span> <span class="k-k">as</span> <span class="k-n">w</span><span class="k-p">:</span>
     <span class="k-k">for</span> <span class="k-n">dep</span><span class="k-p">,</span> <span class="k-n">bagian_dep</span> <span class="k-ow">in</span> <span class="k-n">semua</span><span class="k-o">.</span><span class="k-n">groupby</span><span class="k-p">(</span><span class="k-s2">"departemen"</span><span class="k-p">):</span>
         <span class="k-n">bagian_dep</span><span class="k-o">.</span><span class="k-n">to_excel</span><span class="k-p">(</span><span class="k-n">w</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-n">dep</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
         <span class="k-n">w</span><span class="k-o">.</span><span class="k-n">sheets</span><span class="k-p">[</span><span class="k-n">dep</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">autofit</span><span class="k-p">()</span>
@@ -379,7 +380,7 @@ Keuangan 17
 Marketing 43
 Operasional 61
 Sales 72</pre></div></details></div></div>
-<div class="soal" id="soal-9.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Manajer hanya mau dua kalimat di badan email. Tulis fungsi <code>kalimat(per_bulan)</code> yang membandingkan bulan terakhir dengan bulan sebelumnya, lalu cetak hasilnya.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kalimat</span><span class="k-p">(</span><span class="k-n">t</span><span class="k-p">):</span>
+<div class="soal" id="soal-9.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Manajer hanya mau dua kalimat di badan email. Tulis fungsi <code class="utuh">kalimat(per_bulan)</code> yang membandingkan bulan terakhir dengan bulan sebelumnya, lalu cetak hasilnya.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kalimat</span><span class="k-p">(</span><span class="k-n">t</span><span class="k-p">):</span>
     <span class="k-n">lalu</span><span class="k-p">,</span> <span class="k-n">kini</span> <span class="k-o">=</span> <span class="k-n">t</span><span class="k-o">.</span><span class="k-n">iloc</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">2</span><span class="k-p">],</span> <span class="k-n">t</span><span class="k-o">.</span><span class="k-n">iloc</span><span class="k-p">[</span><span class="k-o">-</span><span class="k-mi">1</span><span class="k-p">]</span>
     <span class="k-n">beda</span> <span class="k-o">=</span> <span class="k-n">kini</span><span class="k-p">[</span><span class="k-s2">"pelamar"</span><span class="k-p">]</span> <span class="k-o">-</span> <span class="k-n">lalu</span><span class="k-p">[</span><span class="k-s2">"pelamar"</span><span class="k-p">]</span>
     <span class="k-n">arah</span> <span class="k-o">=</span> <span class="k-s2">"naik"</span> <span class="k-k">if</span> <span class="k-n">beda</span> <span class="k-o">&gt;</span> <span class="k-mi">0</span> <span class="k-k">else</span> <span class="k-s2">"turun"</span> <span class="k-k">if</span> <span class="k-n">beda</span> <span class="k-o">&lt;</span> <span class="k-mi">0</span> <span class="k-k">else</span> <span class="k-s2">"tetap"</span>
@@ -391,8 +392,8 @@ Sales 72</pre></div></details></div></div>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

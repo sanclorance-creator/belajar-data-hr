@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Machine learning | Python</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Melatih model prediksi pertama, menilainya dengan jujur, dan mengenali model yang bocor atau tidak adil.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="py-10-machine-learning" data-jalur="py" data-minutes="120">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-py">Python</a><span>Senior</span><span>Modul 1 dari 3</span></nav><h1>Machine learning</h1><p class="bab__lead">Melatih model yang memperkirakan siapa yang berisiko keluar, menilai apakah tebakannya lebih baik daripada menebak asal, dan tahu kapan model sebaiknya tidak dipakai.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membagi data latih dan data uji</li><li>Menilai model dengan recall dan precision</li><li>Mengenali model yang bocor dan tidak adil</li></ul></div><p class="bab__info">Sekitar 2 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 28 langkah Python</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#menyusun-pertanyaannya">Menyusun pertanyaannya</a></li><li><a class="toc__link" href="#garis-dasar">Garis dasar</a></li><li><a class="toc__link" href="#membagi-data-latih-dan-data-uji">Membagi data latih dan data uji</a></li><li><a class="toc__link" href="#melatih-model-pertama">Melatih model pertama</a></li><li><a class="toc__link" href="#membaca-hasilnya">Membaca hasilnya</a></li><li><a class="toc__link" href="#jangan-percaya-satu-pembagian">Jangan percaya satu pembagian</a></li><li><a class="toc__link" href="#memakai-peringkat-bukan-label">Memakai peringkat, bukan label</a></li><li><a class="toc__link" href="#kebocoran-data">Kebocoran data</a></li><li><a class="toc__link" href="#melihat-apa-yang-dipakai-model">Melihat apa yang dipakai model</a></li><li><a class="toc__link" href="#memeriksa-keadilan">Memeriksa keadilan</a></li><li><a class="toc__link" href="#menebak-angka-bukan-kategori">Menebak angka, bukan kategori</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p>Machine learning bagi analis bukan soal rumus yang rumit. Bagian sulitnya menyusun pertanyaan, menjaga data tidak bocor, dan membaca hasilnya tanpa membohongi diri sendiri.</p>
@@ -84,7 +85,7 @@
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"latih:"</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">X_latih</span><span class="k-p">),</span> <span class="k-s2">"| keluar"</span><span class="k-p">,</span> <span class="k-n">y_latih</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">())</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"uji  :"</span><span class="k-p">,</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">X_uji</span><span class="k-p">),</span> <span class="k-s2">"| keluar"</span><span class="k-p">,</span> <span class="k-n">y_uji</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">())</span></code></pre><div class="py__hasil"><pre class="py__teks">latih: 115 | keluar 15
 uji  : 50 | keluar 7</pre></div></div>
-<p><code>stratify=y</code> menjaga proporsi yang keluar tetap sama di kedua bagian. <code>random_state</code> membuat pembagiannya sama setiap kali dijalankan, supaya hasilmu bisa diulang orang lain.</p>
+<p><code class="utuh">stratify=y</code> menjaga proporsi yang keluar tetap sama di kedua bagian. <code class="utuh">random_state</code> membuat pembagiannya sama setiap kali dijalankan, supaya hasilmu bisa diulang orang lain.</p>
 <h2 id="melatih-model-pertama">Melatih model pertama<a class="heading-anchor" href="#melatih-model-pertama" aria-label="Tautan ke bagian Melatih model pertama">#</a></h2>
 <p>Regresi logistik cocok jadi model pertama: cepat, tahan terhadap data kecil, dan alasannya bisa dibaca. Kolom kategori perlu diubah jadi angka, dan kolom angka disamakan skalanya. Semua langkah itu dirangkai dalam <em>pipeline</em>:</p>
 <div class="py"><pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">sklearn.pipeline</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">make_pipeline</span>
@@ -178,7 +179,7 @@ random forest  rata-rata 0.72   tiap lipatan [0.73 0.7  0.8  0.65 0.74]</pre></d
 40 teratas berisi 11 dari 22 orang yang keluar (28% tepat)
 kalau dipilih acak: 13% tepat</pre></div></div>
 <p>Kalimat ini yang dibawa ke rapat: "Dengan 40 percakapan, kita menemukan dua kali lebih banyak orang yang berisiko daripada memilih acak."</p>
-<p><code>cross_val_predict</code> memberi setiap orang nilai risiko dari model yang tidak pernah melihat orang itu, jadi peringkatnya tidak curang.</p>
+<p><code class="utuh">cross_val_predict</code> memberi setiap orang nilai risiko dari model yang tidak pernah melihat orang itu, jadi peringkatnya tidak curang.</p>
 <h2 id="kebocoran-data">Kebocoran data<a class="heading-anchor" href="#kebocoran-data" aria-label="Tautan ke bagian Kebocoran data">#</a></h2>
 <p>Kesalahan yang paling sering menipu, termasuk peneliti berpengalaman: model memakai informasi yang baru ada setelah kejadiannya. Lihat contoh yang terang-terangan:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">bocor</span> <span class="k-o">=</span> <span class="k-n">X</span><span class="k-o">.</span><span class="k-n">copy</span><span class="k-p">()</span>
@@ -189,7 +190,7 @@ kalau dipilih acak: 13% tepat</pre></div></div>
 <span class="k-n">m_bocor</span> <span class="k-o">=</span> <span class="k-n">make_pipeline</span><span class="k-p">(</span><span class="k-n">siap_bocor</span><span class="k-p">,</span> <span class="k-n">LogisticRegression</span><span class="k-p">(</span><span class="k-n">max_iter</span><span class="k-o">=</span><span class="k-mi">1000</span><span class="k-p">))</span>
 <span class="k-n">auc</span> <span class="k-o">=</span> <span class="k-n">cross_val_score</span><span class="k-p">(</span><span class="k-n">m_bocor</span><span class="k-p">,</span> <span class="k-n">bocor</span><span class="k-p">,</span> <span class="k-n">y</span><span class="k-p">,</span> <span class="k-n">cv</span><span class="k-o">=</span><span class="k-n">lipat</span><span class="k-p">,</span> <span class="k-n">scoring</span><span class="k-o">=</span><span class="k-s2">"roc_auc"</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"AUC ="</span><span class="k-p">,</span> <span class="k-n">auc</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">AUC = 1.0</pre></div></div>
-<p>Sempurna, dan sama sekali tidak berguna. Alasan keluar baru diisi setelah orangnya keluar. Kebocoran yang halus lebih berbahaya. <code>Hari_Absen_2026</code> misalnya: angkanya baru terkumpul sepanjang 2026, padahal tebakannya dibuat 1 Januari.</p>
+<p>Sempurna, dan sama sekali tidak berguna. Alasan keluar baru diisi setelah orangnya keluar. Kebocoran yang halus lebih berbahaya. <code class="utuh">Hari_Absen_2026</code> misalnya: angkanya baru terkumpul sepanjang 2026, padahal tebakannya dibuat 1 Januari.</p>
 <p><strong>Kalau hasilnya terlalu bagus, curigai dulu, rayakan belakangan.</strong> Untuk setiap kolom, tanyakan: apakah angka ini sudah ada di hari tebakan dibuat?</p>
 <h2 id="melihat-apa-yang-dipakai-model">Melihat apa yang dipakai model<a class="heading-anchor" href="#melihat-apa-yang-dipakai-model" aria-label="Tautan ke bagian Melihat apa yang dipakai model">#</a></h2>
 <div class="py"><pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">sklearn.inspection</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">permutation_importance</span>
@@ -266,7 +267,7 @@ dtype: float64</pre></div></div>
 menebak rata-rata terus: 3.8 juta</pre></div></div>
 <p>MAE (<em>mean absolute error</em>) enak dijelaskan karena satuannya sama dengan yang ditebak.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -276,34 +277,34 @@ menebak rata-rata terus: 3.8 juta</pre></div></div>
 </thead>
 <tbody>
 <tr>
-<td>Akurasi 95 persen, tidak menemukan siapa pun</td>
-<td>kelompoknya timpang</td>
-<td>lihat recall dan precision</td>
+<td><span class="sel">Akurasi 95 persen, tidak menemukan siapa pun</span></td>
+<td data-k="Penyebab"><span class="sel">kelompoknya timpang</span></td>
+<td data-k="Perbaikan"><span class="sel">lihat recall dan precision</span></td>
 </tr>
 <tr>
-<td>Bagus saat dilatih, buruk di dunia nyata</td>
-<td>menghafal data latih</td>
-<td>cross-validation, model lebih sederhana</td>
+<td><span class="sel">Bagus saat dilatih, buruk di dunia nyata</span></td>
+<td data-k="Penyebab"><span class="sel">menghafal data latih</span></td>
+<td data-k="Perbaikan"><span class="sel">cross-validation, model lebih sederhana</span></td>
 </tr>
 <tr>
-<td>Nilainya nyaris sempurna</td>
-<td>kebocoran data</td>
-<td>periksa kapan tiap kolom diketahui</td>
+<td><span class="sel">Nilainya nyaris sempurna</span></td>
+<td data-k="Penyebab"><span class="sel">kebocoran data</span></td>
+<td data-k="Perbaikan"><span class="sel">periksa kapan tiap kolom diketahui</span></td>
 </tr>
 <tr>
-<td>Hasil berubah tiap dijalankan</td>
-<td>tidak ada <code>random_state</code></td>
-<td>tetapkan angkanya</td>
+<td><span class="sel">Hasil berubah tiap dijalankan</span></td>
+<td data-k="Penyebab"><span class="sel">tidak ada <code class="utuh">random_state</code></span></td>
+<td data-k="Perbaikan"><span class="sel">tetapkan angkanya</span></td>
 </tr>
 <tr>
-<td>Model bagus tapi tidak dipakai</td>
-<td>tidak ada tindakan yang menyertainya</td>
-<td>mulai dari keputusan yang akan diambil</td>
+<td><span class="sel">Model bagus tapi tidak dipakai</span></td>
+<td data-k="Penyebab"><span class="sel">tidak ada tindakan yang menyertainya</span></td>
+<td data-k="Perbaikan"><span class="sel">mulai dari keputusan yang akan diambil</span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-10.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tanpa kolom <code>Skor_Engagement</code>, seberapa turun AUC model logistik? Hitung dengan <code>lipat</code> yang sama.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">angka2</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-n">k</span> <span class="k-k">for</span> <span class="k-n">k</span> <span class="k-ow">in</span> <span class="k-n">angka</span> <span class="k-k">if</span> <span class="k-n">k</span> <span class="k-o">!=</span> <span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span>
+<div class="soal" id="soal-10.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Tanpa kolom <code class="utuh">Skor_Engagement</code>, seberapa turun AUC model logistik? Hitung dengan <code class="utuh">lipat</code> yang sama.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">angka2</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-n">k</span> <span class="k-k">for</span> <span class="k-n">k</span> <span class="k-ow">in</span> <span class="k-n">angka</span> <span class="k-k">if</span> <span class="k-n">k</span> <span class="k-o">!=</span> <span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span>
 <span class="k-n">siap2</span> <span class="k-o">=</span> <span class="k-n">make_column_transformer</span><span class="k-p">((</span><span class="k-n">StandardScaler</span><span class="k-p">(),</span> <span class="k-n">angka2</span><span class="k-p">),</span> <span class="k-p">(</span><span class="k-n">OneHotEncoder</span><span class="k-p">(</span><span class="k-n">handle_unknown</span><span class="k-o">=</span><span class="k-s2">"ignore"</span><span class="k-p">),</span> <span class="k-n">kategori</span><span class="k-p">))</span>
 <span class="k-n">m2</span> <span class="k-o">=</span> <span class="k-n">make_pipeline</span><span class="k-p">(</span><span class="k-n">siap2</span><span class="k-p">,</span> <span class="k-n">LogisticRegression</span><span class="k-p">(</span><span class="k-n">class_weight</span><span class="k-o">=</span><span class="k-s2">"balanced"</span><span class="k-p">,</span> <span class="k-n">max_iter</span><span class="k-o">=</span><span class="k-mi">1000</span><span class="k-p">))</span>
 <span class="k-n">lama_</span> <span class="k-o">=</span> <span class="k-n">cross_val_score</span><span class="k-p">(</span><span class="k-n">model</span><span class="k-p">,</span> <span class="k-n">X</span><span class="k-p">,</span> <span class="k-n">y</span><span class="k-p">,</span> <span class="k-n">cv</span><span class="k-o">=</span><span class="k-n">lipat</span><span class="k-p">,</span> <span class="k-n">scoring</span><span class="k-o">=</span><span class="k-s2">"roc_auc"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">()</span>
@@ -311,7 +312,7 @@ menebak rata-rata terus: 3.8 juta</pre></div></div>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"dengan engagement </span><span class="k-si">{</span><span class="k-n">lama_</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">, tanpa </span><span class="k-si">{</span><span class="k-n">baru_</span><span class="k-si">:</span><span class="k-s2">.2f</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span>
 <span class="k-c1"># Nyaris sama: sebagian besar informasinya sudah terwakili oleh departemen.</span>
 <span class="k-c1"># Satu kolom yang penting di grafik belum tentu menambah ketepatan.</span></code></pre><div class="py__hasil"><pre class="py__teks">dengan engagement 0.70, tanpa 0.70</pre></div></details></div></div>
-<div class="soal" id="soal-10.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Kalau batas risikonya diubah dari 0,5 jadi 0,3, apa yang terjadi pada recall dan precision? Pakai kolom <code>risiko</code> yang sudah ada.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">for</span> <span class="k-n">batas</span> <span class="k-ow">in</span> <span class="k-p">[</span><span class="k-mf">0.5</span><span class="k-p">,</span> <span class="k-mf">0.3</span><span class="k-p">]:</span>
+<div class="soal" id="soal-10.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Kalau batas risikonya diubah dari 0,5 jadi 0,3, apa yang terjadi pada recall dan precision? Pakai kolom <code class="utuh">risiko</code> yang sudah ada.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-k">for</span> <span class="k-n">batas</span> <span class="k-ow">in</span> <span class="k-p">[</span><span class="k-mf">0.5</span><span class="k-p">,</span> <span class="k-mf">0.3</span><span class="k-p">]:</span>
     <span class="k-n">t</span> <span class="k-o">=</span> <span class="k-n">ada</span><span class="k-p">[</span><span class="k-s2">"risiko"</span><span class="k-p">]</span> <span class="k-o">&gt;=</span> <span class="k-n">batas</span>
     <span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"batas </span><span class="k-si">{</span><span class="k-n">batas</span><span class="k-si">}</span><span class="k-s2">: recall </span><span class="k-si">{</span><span class="k-n">recall_score</span><span class="k-p">(</span><span class="k-n">y</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">t</span><span class="k-p">)</span><span class="k-si">:</span><span class="k-s2">.0%</span><span class="k-si">}</span><span class="k-s2">, precision </span><span class="k-si">{</span><span class="k-n">precision_score</span><span class="k-p">(</span><span class="k-n">y</span><span class="k-p">,</span><span class="k-w"> </span><span class="k-n">t</span><span class="k-p">)</span><span class="k-si">:</span><span class="k-s2">.0%</span><span class="k-si">}</span><span class="k-s2">, ditandai </span><span class="k-si">{</span><span class="k-n">t</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">batas 0.5: recall 55%, precision 22%, ditandai 54
 batas 0.3: recall 77%, precision 19%, ditandai 91</pre></div></details></div></div>
@@ -320,8 +321,8 @@ batas 0.3: recall 77%, precision 19%, ditandai 91</pre></div></details></div></d
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

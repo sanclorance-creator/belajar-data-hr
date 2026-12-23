@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Power Query | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Menggabungkan banyak file, membalik tabel yang melebar, dan memperbarui laporan dengan satu klik.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-10-power-query" data-jalur="da" data-minutes="150">
@@ -39,9 +39,10 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Intermediate</span><span>Modul 3 dari 3</span></nav><h1>Power Query</h1><p class="bab__lead">Berhenti mengulang pekerjaan yang sama tiap bulan. Kamu akan menggabungkan satu folder berisi banyak file, mengubah bentuk tabel, dan menyusun langkah yang bisa dijalankan ulang kapan saja.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menggabungkan banyak file sekaligus</li><li>Mengubah tabel melebar jadi memanjang</li><li>Memperbarui laporan bulanan dengan sekali klik</li></ul></div><p class="bab__info">Sekitar 2 jam 30 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
-<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kapan-memakai-power-query">Kapan memakai Power Query</a></li><li><a class="toc__link" href="#menggabungkan-satu-folder">Menggabungkan satu folder</a></li><li><a class="toc__link" href="#membaca-langkah-di-balik-layar">Membaca langkah di balik layar</a></li><li><a class="toc__link" href="#dari-melebar-ke-memanjang">Dari melebar ke memanjang</a></li><li><a class="toc__link" href="#append-dan-merge">Append dan Merge</a></li><li><a class="toc__link" href="#meringkas-tanpa-pivottable">Meringkas tanpa PivotTable</a></li><li><a class="toc__link" href="#kolom-tambahan-dengan-logika">Kolom tambahan dengan logika</a></li><li><a class="toc__link" href="#alamat-folder-yang-tidak-dikunci">Alamat folder yang tidak dikunci</a></li><li><a class="toc__link" href="#memuat-ke-mana">Memuat ke mana</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> unduh <a href="latihan/pelamar-per-bulan.zip">pelamar-per-bulan.zip</a> dan klik kanan &gt; Extract All ke sebuah folder, misalnya <code>C:\latihan</code>. Isinya sembilan file CSV, satu untuk tiap bulan. Siapkan juga <a href="latihan/latihan-people-analytics.xlsx">latihan-people-analytics.xlsx</a>.</p>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kapan-memakai-power-query">Kapan memakai Power Query</a></li><li><a class="toc__link" href="#menggabungkan-satu-folder">Menggabungkan satu folder</a></li><li><a class="toc__link" href="#membaca-langkah-di-balik-layar">Membaca langkah di balik layar</a></li><li><a class="toc__link" href="#dari-melebar-ke-memanjang">Dari melebar ke memanjang</a></li><li><a class="toc__link" href="#append-dan-merge">Append dan Merge</a></li><li><a class="toc__link" href="#meringkas-tanpa-pivottable">Meringkas tanpa PivotTable</a></li><li><a class="toc__link" href="#kolom-tambahan-dengan-logika">Kolom tambahan dengan logika</a></li><li><a class="toc__link" href="#alamat-folder-yang-tidak-dikunci">Alamat folder yang tidak dikunci</a></li><li><a class="toc__link" href="#memuat-ke-mana">Memuat ke mana</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> unduh <a href="latihan/pelamar-per-bulan.zip">pelamar-per-bulan.zip</a> dan klik kanan &gt; Extract All ke sebuah folder, misalnya <code class="utuh">C:\latihan</code>. Isinya sembilan file CSV, satu untuk tiap bulan. Siapkan juga <a href="latihan/latihan-people-analytics.xlsx">latihan-people-analytics.xlsx</a>.</p>
 <h2 id="kapan-memakai-power-query">Kapan memakai Power Query<a class="heading-anchor" href="#kapan-memakai-power-query" aria-label="Tautan ke bagian Kapan memakai Power Query">#</a></h2>
 <p>Rumus menjawab pertanyaan di dalam lembar. Power Query mengurus semua yang terjadi <strong>sebelum</strong> itu: mengambil data dari luar, membersihkan, menggabungkan, lalu menaruhnya dalam bentuk siap pakai. Setiap langkahmu direkam, dan bulan depan cukup menekan Refresh.</p>
 <div class="table-wrap"><table>
@@ -84,18 +85,18 @@
 <h2 id="menggabungkan-satu-folder">Menggabungkan satu folder<a class="heading-anchor" href="#menggabungkan-satu-folder" aria-label="Tautan ke bagian Menggabungkan satu folder">#</a></h2>
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 640 234" role="img" aria-label="Tiga dari sembilan file ditumpuk jadi satu tabel berisi 240 baris, dengan kolom Source.Name."><defs><marker id="pn37" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><rect class="g-kep" x="0" y="4" width="90" height="22" rx="2"/><text class="g-tk" x="8" y="19.5" text-anchor="start">pelamar-01</text><rect class="g-kep" x="92" y="4" width="82" height="22" rx="2"/><text class="g-tk" x="100" y="19.5" text-anchor="start">sumber</text><g class="g"><rect class="g-sel" x="0" y="28" width="90" height="22" rx="2"/><text class="g-tm" x="8" y="43.5" text-anchor="start">29 baris</text></g><g class="g"><rect class="g-sel" x="92" y="28" width="82" height="22" rx="2"/><text class="g-tm" x="100" y="43.5" text-anchor="start">...</text></g><rect class="g-kep" x="0" y="76" width="90" height="22" rx="2"/><text class="g-tk" x="8" y="91.5" text-anchor="start">pelamar-02</text><rect class="g-kep" x="92" y="76" width="82" height="22" rx="2"/><text class="g-tk" x="100" y="91.5" text-anchor="start">sumber</text><g class="g"><rect class="g-sel" x="0" y="100" width="90" height="22" rx="2"/><text class="g-tm" x="8" y="115.5" text-anchor="start">26 baris</text></g><g class="g"><rect class="g-sel" x="92" y="100" width="82" height="22" rx="2"/><text class="g-tm" x="100" y="115.5" text-anchor="start">...</text></g><rect class="g-kep" x="0" y="148" width="90" height="22" rx="2"/><text class="g-tk" x="8" y="163.5" text-anchor="start">pelamar-03</text><rect class="g-kep" x="92" y="148" width="82" height="22" rx="2"/><text class="g-tk" x="100" y="163.5" text-anchor="start">sumber</text><g class="g"><rect class="g-sel" x="0" y="172" width="90" height="22" rx="2"/><text class="g-tm" x="8" y="187.5" text-anchor="start">21 baris</text></g><g class="g"><rect class="g-sel" x="92" y="172" width="82" height="22" rx="2"/><text class="g-tm" x="100" y="187.5" text-anchor="start">...</text></g><text class="g-ts" x="86" y="226" text-anchor="middle">dan enam file lagi</text><path class="g-pan" d="M190 100H246" marker-end="url(#pn37)"/><text class="g-ts" x="218" y="88" text-anchor="middle">Combine</text><rect class="g-kep" x="262" y="24" width="148" height="24" rx="2"/><text class="g-tk" x="270" y="40.5" text-anchor="start">Source.Name</text><rect class="g-kep" x="412" y="24" width="108" height="24" rx="2"/><text class="g-tk" x="420" y="40.5" text-anchor="start">kandidat_id</text><rect class="g-kep" x="522" y="24" width="108" height="24" rx="2"/><text class="g-tk" x="530" y="40.5" text-anchor="start">sumber</text><g class="g"><rect class="g-pil" x="262" y="50" width="148" height="24" rx="2"/><text class="g-tm" x="270" y="66.5" text-anchor="start">pelamar-2026-01</text></g><g class="g"><rect class="g-sel" x="412" y="50" width="108" height="24" rx="2"/><text class="g-tm" x="420" y="66.5" text-anchor="start">KDT-126</text></g><g class="g"><rect class="g-sel" x="522" y="50" width="108" height="24" rx="2"/><text class="g-tm" x="530" y="66.5" text-anchor="start">Referral</text></g><g class="g"><rect class="g-pil" x="262" y="76" width="148" height="24" rx="2"/><text class="g-tm" x="270" y="92.5" text-anchor="start">pelamar-2026-01</text></g><g class="g"><rect class="g-sel" x="412" y="76" width="108" height="24" rx="2"/><text class="g-tm" x="420" y="92.5" text-anchor="start">KDT-137</text></g><g class="g"><rect class="g-sel" x="522" y="76" width="108" height="24" rx="2"/><text class="g-tm" x="530" y="92.5" text-anchor="start">Referral</text></g><g class="g"><rect class="g-pil" x="262" y="102" width="148" height="24" rx="2"/><text class="g-tm" x="270" y="118.5" text-anchor="start">pelamar-2026-02</text></g><g class="g"><rect class="g-sel" x="412" y="102" width="108" height="24" rx="2"/><text class="g-tm" x="420" y="118.5" text-anchor="start">KDT-009</text></g><g class="g"><rect class="g-sel" x="522" y="102" width="108" height="24" rx="2"/><text class="g-tm" x="530" y="118.5" text-anchor="start">LinkedIn</text></g><g class="g"><rect class="g-pil" x="262" y="128" width="148" height="24" rx="2"/><text class="g-tm" x="270" y="144.5" text-anchor="start">pelamar-2026-03</text></g><g class="g"><rect class="g-sel" x="412" y="128" width="108" height="24" rx="2"/><text class="g-tm" x="420" y="144.5" text-anchor="start">KDT-132</text></g><g class="g"><rect class="g-sel" x="522" y="128" width="108" height="24" rx="2"/><text class="g-tm" x="530" y="144.5" text-anchor="start">Jobstreet</text></g><text class="g-tb" x="447" y="176" text-anchor="middle">240 baris</text><text class="g-ts" x="447" y="196" text-anchor="middle">file bulan depan ikut masuk saat Refresh</text></svg></div><figcaption>Kolom Source.Name mencatat asal tiap baris. Kalau ada angka yang aneh, kamu tahu file mana yang harus dibuka.</figcaption></figure>
 <ol>
-<li><strong>Data &gt; Get Data &gt; From File &gt; From Folder</strong> (Excel 2016: New Query &gt; From File &gt; From Folder). Pilih folder <code>pelamar</code>.</li>
+<li><strong>Data &gt; Get Data &gt; From File &gt; From Folder</strong> (Excel 2016: New Query &gt; From File &gt; From Folder). Pilih folder <code class="utuh">pelamar</code>.</li>
 <li>Muncul daftar sembilan file. Klik <strong>Combine &amp; Transform Data</strong>. Di Excel 2016 tombolnya bernama <strong>Combine &amp; Edit</strong>, atau berupa ikon dua panah ke bawah di judul kolom Content.</li>
 <li>Jendela berikutnya menampilkan contoh dari file pertama. Pastikan pemisahnya koma dan huruf-hurufnya terbaca, lalu OK.</li>
-<li>Editor terbuka. Kolom pertama bernama <code>Source.Name</code>, berisi nama file asalnya. Biarkan, karena nanti berguna untuk melacak.</li>
+<li>Editor terbuka. Kolom pertama bernama <code class="utuh">Source.Name</code>, berisi nama file asalnya. Biarkan, karena nanti berguna untuk melacak.</li>
 <li>Di kanan ada <strong>Applied Steps</strong>, rekaman semua langkahmu. Klik salah satu untuk melihat keadaan data di titik itu.</li>
 <li><strong>Home &gt; Close &amp; Load</strong>.</li>
 </ol>
 <p>Hasilnya satu tabel berisi <strong>240 baris</strong>. Cocokkan dengan sheet Rekrutmen: jumlahnya juga 240. Kalau bedanya satu file penuh, ada bulan yang tidak terbaca.</p>
-<p>Sekarang bagian yang menyenangkan. Salin salah satu file, ganti namanya jadi <code>pelamar-2026-10.csv</code>, taruh di folder yang sama, lalu tekan <strong>Data &gt; Refresh All</strong>. Barisnya bertambah tanpa kamu menyentuh apa pun. Hapus lagi salinannya setelah selesai.</p>
+<p>Sekarang bagian yang menyenangkan. Salin salah satu file, ganti namanya jadi <code class="utuh">pelamar-2026-10.csv</code>, taruh di folder yang sama, lalu tekan <strong>Data &gt; Refresh All</strong>. Barisnya bertambah tanpa kamu menyentuh apa pun. Hapus lagi salinannya setelah selesai.</p>
 <h2 id="membaca-langkah-di-balik-layar">Membaca langkah di balik layar<a class="heading-anchor" href="#membaca-langkah-di-balik-layar" aria-label="Tautan ke bagian Membaca langkah di balik layar">#</a></h2>
 <p>Setiap langkah ditulis dalam bahasa bernama M. Kamu tidak perlu menghafalnya, tapi membacanya menolong saat ada yang rusak. Buka <strong>View &gt; Advanced Editor</strong>. Versi ringkas dari penggabungan tadi seperti ini:</p>
-<pre><code>let
+<pre class="lunak"><code>let
     Sumber = Folder.Files(&quot;C:\latihan\pelamar&quot;),
     HanyaCsv = Table.SelectRows(Sumber, each [Extension] = &quot;.csv&quot;),
     Baca = Table.AddColumn(HanyaCsv, &quot;Isi&quot;,
@@ -107,7 +108,7 @@
     Tipe = Table.TransformColumnTypes(Buka, {{&quot;tgl_melamar&quot;, type date}})
 in
     Tipe</code></pre>
-<p>Bacanya dari atas ke bawah. Setiap baris mengambil hasil baris sebelumnya, mengubahnya sedikit, lalu memberinya nama. <code>each</code> artinya "untuk setiap baris". <code>Encoding=65001</code> adalah UTF-8, supaya huruf seperti é tidak rusak.</p>
+<p>Bacanya dari atas ke bawah. Setiap baris mengambil hasil baris sebelumnya, mengubahnya sedikit, lalu memberinya nama. <code class="utuh">each</code> artinya "untuk setiap baris". <code class="utuh">Encoding=65001</code> adalah UTF-8, supaya huruf seperti é tidak rusak.</p>
 <p>Kamu bisa menempelkan kode ini ke query kosong (<strong>Get Data &gt; From Other Sources &gt; Blank Query</strong>, lalu Advanced Editor), ganti alamat foldernya, dan hasilnya sama.</p>
 <h2 id="dari-melebar-ke-memanjang">Dari melebar ke memanjang<a class="heading-anchor" href="#dari-melebar-ke-memanjang" aria-label="Tautan ke bagian Dari melebar ke memanjang">#</a></h2>
 <p>Sheet Survei punya satu kolom untuk tiap pertanyaan, Q1 sampai Q7. Bentuk itu enak diisi tapi sulit diringkas. PivotTable butuh satu kolom berisi nama soal dan satu kolom berisi skornya.</p>
@@ -115,14 +116,14 @@ in
 <li>Klik di dalam data Survei, lalu <strong>Data &gt; From Table/Range</strong>.</li>
 <li>Tahan Ctrl, pilih kolom yang <strong>tetap</strong>: Responden, Departemen, Masa_Kerja, dan eNPS_0_10.</li>
 <li>Klik kanan &gt; <strong>Unpivot Other Columns</strong>.</li>
-<li>Ganti nama kolom Attribute jadi <code>Soal</code> dan Value jadi <code>Skor</code>.</li>
+<li>Ganti nama kolom Attribute jadi <code class="utuh">Soal</code> dan Value jadi <code class="utuh">Skor</code>.</li>
 <li><strong>Close &amp; Load</strong>.</li>
 </ol>
 <p>Pilih <strong>Unpivot Other Columns</strong>, bukan Unpivot Columns. Kalau tahun depan ada Q8, ia ikut terbalik otomatis karena yang kamu sebut adalah kolom yang tetap, bukan kolom yang dibalik.</p>
 <p>Hasilnya <strong>1.714 baris</strong>, bukan 250 x 7 = 1.750. Selisih 36 itu sel yang tidak dijawab. Power Query membuang sel kosong saat unpivot, tanpa memberi tahu. Untuk rata-rata, itu benar. Untuk menghitung tingkat jawaban, kamu perlu tahu bahwa mereka hilang.</p>
 <h2 id="append-dan-merge">Append dan Merge<a class="heading-anchor" href="#append-dan-merge" aria-label="Tautan ke bagian Append dan Merge">#</a></h2>
 <p>Dua istilah ini sering tertukar.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th></th>
@@ -132,19 +133,19 @@ in
 </thead>
 <tbody>
 <tr>
-<td>Artinya</td>
-<td>menumpuk baris ke bawah</td>
-<td>menempel kolom ke samping</td>
+<td><span class="sel">Artinya</span></td>
+<td data-k="Append"><span class="sel">menumpuk baris ke bawah</span></td>
+<td data-k="Merge"><span class="sel">menempel kolom ke samping</span></td>
 </tr>
 <tr>
-<td>Kapan</td>
-<td>data yang sama dari periode atau cabang berbeda</td>
-<td>data berbeda tentang hal yang sama</td>
+<td><span class="sel">Kapan</span></td>
+<td data-k="Append"><span class="sel">data yang sama dari periode atau cabang berbeda</span></td>
+<td data-k="Merge"><span class="sel">data berbeda tentang hal yang sama</span></td>
 </tr>
 <tr>
-<td>Kembarannya di SQL</td>
-<td><code>UNION ALL</code></td>
-<td><code>JOIN</code></td>
+<td><span class="sel">Kembarannya di SQL</span></td>
+<td data-k="Append"><span class="sel"><code class="utuh">UNION ALL</code></span></td>
+<td data-k="Merge"><span class="sel"><code class="utuh">JOIN</code></span></td>
 </tr>
 </tbody>
 </table></div>
@@ -157,15 +158,15 @@ in
 <p>Coba yang terakhir: muat sheet Karyawan dan Data_Kotor, lalu <strong>Home &gt; Merge Queries as New</strong>, pilih kolom ID di keduanya, jenis Left Anti. Yang tersisa adalah karyawan yang tidak ada di Data_Kotor. Jumlahnya 260, yaitu 300 dikurangi 40 ID yang berbeda.</p>
 <p>Perhatikan satu hal: Merge juga bisa melipatgandakan baris kalau kunci di tabel kedua tidak unik. Data_Kotor punya lima ID kembar. Hapus duplikatnya dulu.</p>
 <h2 id="meringkas-tanpa-pivottable">Meringkas tanpa PivotTable<a class="heading-anchor" href="#meringkas-tanpa-pivottable" aria-label="Tautan ke bagian Meringkas tanpa PivotTable">#</a></h2>
-<p><strong>Transform &gt; Group By</strong> bekerja seperti <code>GROUP BY</code> di SQL. Pilih mode Advanced untuk beberapa hitungan sekaligus. Dari data pelamar, kelompokkan menurut <code>sumber</code>, hitung jumlah barisnya, dan jumlah yang diterima:</p>
-<pre><code>= Table.Group(Tipe, {&quot;sumber&quot;}, {
+<p><strong>Transform &gt; Group By</strong> bekerja seperti <code class="utuh">GROUP BY</code> di SQL. Pilih mode Advanced untuk beberapa hitungan sekaligus. Dari data pelamar, kelompokkan menurut <code class="utuh">sumber</code>, hitung jumlah barisnya, dan jumlah yang diterima:</p>
+<pre class="lunak"><code>= Table.Group(Tipe, {&quot;sumber&quot;}, {
     {&quot;pelamar&quot;, each Table.RowCount(_), Int64.Type},
     {&quot;diterima&quot;, each Table.RowCount(
         Table.SelectRows(_, each [status_akhir] = &quot;Diterima&quot;)), Int64.Type}})</code></pre>
 <p>Hasil yang benar: Referral 29 pelamar dan 8 diterima, Jobstreet 73 dan 8, LinkedIn 71 dan 6, Kampus 35 dan 3, Website 32 dan 1.</p>
 <p>Pakai Group By kalau ringkasannya akan diolah lagi. Kalau hanya untuk dibaca, PivotTable lebih luwes.</p>
 <h2 id="kolom-tambahan-dengan-logika">Kolom tambahan dengan logika<a class="heading-anchor" href="#kolom-tambahan-dengan-logika" aria-label="Tautan ke bagian Kolom tambahan dengan logika">#</a></h2>
-<p><strong>Add Column &gt; Conditional Column</strong> membuat <code>IF</code> bertingkat lewat menu. <strong>Add Column &gt; Custom Column</strong> untuk rumus sendiri. Bahasanya sedikit berbeda dari Excel:</p>
+<p><strong>Add Column &gt; Conditional Column</strong> membuat <code class="utuh">IF</code> bertingkat lewat menu. <strong>Add Column &gt; Custom Column</strong> untuk rumus sendiri. Bahasanya sedikit berbeda dari Excel:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -175,40 +176,40 @@ in
 </thead>
 <tbody>
 <tr>
-<td><code>IF(A2&gt;=7,"ya","tidak")</code></td>
+<td><code>IF(<wbr>A2&gt;=7,<wbr>"ya",<wbr>"tidak")</code></td>
 <td><code>if [skor] &gt;= 7 then "ya" else "tidak"</code></td>
 </tr>
 <tr>
-<td><code>A2&amp;" "&amp;B2</code></td>
+<td><code class="utuh">A2&amp;" "&amp;B2</code></td>
 <td><code>[depan] &amp; " " &amp; [belakang]</code></td>
 </tr>
 <tr>
-<td><code>LEFT(A2,3)</code></td>
-<td><code>Text.Start([kode], 3)</code></td>
+<td><code class="utuh">LEFT(A2,3)</code></td>
+<td><code class="utuh">Text.Start([kode], 3)</code></td>
 </tr>
 <tr>
-<td><code>TRIM(A2)</code></td>
-<td><code>Text.Trim([nama])</code></td>
+<td><code class="utuh">TRIM(A2)</code></td>
+<td><code class="utuh">Text.Trim([nama])</code></td>
 </tr>
 <tr>
-<td><code>YEAR(A2)</code></td>
-<td><code>Date.Year([tanggal])</code></td>
+<td><code class="utuh">YEAR(A2)</code></td>
+<td><code class="utuh">Date.Year([tanggal])</code></td>
 </tr>
 <tr>
-<td><code>IFERROR(...,0)</code></td>
-<td><code>try ... otherwise 0</code></td>
+<td><code class="utuh">IFERROR(...,0)</code></td>
+<td><code class="utuh">try ... otherwise 0</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>M membedakan huruf besar dan kecil. <code>If</code> atau <code>text.trim</code> langsung ditolak.</p>
+<p>M membedakan huruf besar dan kecil. <code class="utuh">If</code> atau <code class="utuh">text.trim</code> langsung ditolak.</p>
 <h2 id="alamat-folder-yang-tidak-dikunci">Alamat folder yang tidak dikunci<a class="heading-anchor" href="#alamat-folder-yang-tidak-dikunci" aria-label="Tautan ke bagian Alamat folder yang tidak dikunci">#</a></h2>
-<p>Kode di atas menyebut <code>C:\latihan\pelamar</code>. Di laptop orang lain, alamatnya beda, dan querynya mati. Simpan alamat itu di sel supaya mudah diganti:</p>
+<p>Kode di atas menyebut <code class="utuh">C:\latihan\pelamar</code>. Di laptop orang lain, alamatnya beda, dan querynya mati. Simpan alamat itu di sel supaya mudah diganti:</p>
 <ol>
 <li>Di lembar kosong, ketik alamat foldernya di satu sel.</li>
-<li>Klik sel itu, lalu di <strong>Name Box</strong> (kiri atas, tempat tertulis A1) ketik <code>alamat_folder</code> dan tekan Enter.</li>
+<li>Klik sel itu, lalu di <strong>Name Box</strong> (kiri atas, tempat tertulis A1) ketik <code class="utuh">alamat_folder</code> dan tekan Enter.</li>
 <li>Ganti baris pertama kodenya:</li>
 </ol>
-<pre><code>    Alamat = Excel.CurrentWorkbook(){[Name=&quot;alamat_folder&quot;]}[Content]{0}[Column1],
+<pre class="lunak"><code>    Alamat = Excel.CurrentWorkbook(){[Name=&quot;alamat_folder&quot;]}[Content]{0}[Column1],
     Sumber = Folder.Files(Alamat),</code></pre>
 <p>Siapa pun yang menerima file ini cukup mengganti isi satu sel, lalu Refresh.</p>
 <h2 id="memuat-ke-mana">Memuat ke mana<a class="heading-anchor" href="#memuat-ke-mana" aria-label="Tautan ke bagian Memuat ke mana">#</a></h2>
@@ -221,7 +222,7 @@ in
 </ul>
 <p>Supaya selalu segar, klik kanan query &gt; Properties &gt; centang <strong>Refresh data when opening the file</strong>.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -231,38 +232,38 @@ in
 </thead>
 <tbody>
 <tr>
-<td><code>The column 'x' of the table wasn't found</code></td>
-<td>nama kolom di file baru berubah</td>
-<td>samakan namanya, atau ubah langkah Changed Type</td>
+<td><span class="sel"><code>The column 'x' of the table wasn't found</code></span></td>
+<td data-k="Penyebab"><span class="sel">nama kolom di file baru berubah</span></td>
+<td data-k="Perbaikan"><span class="sel">samakan namanya, atau ubah langkah Changed Type</span></td>
 </tr>
 <tr>
-<td>Tanggal jadi <code>Error</code> atau hari dan bulan tertukar</td>
-<td>formatnya hari/bulan/tahun</td>
-<td>Change Type &gt; Using Locale &gt; Indonesian</td>
+<td><span class="sel">Tanggal jadi <code class="utuh">Error</code> atau hari dan bulan tertukar</span></td>
+<td data-k="Penyebab"><span class="sel">formatnya hari/bulan/tahun</span></td>
+<td data-k="Perbaikan"><span class="sel">Change Type &gt; Using Locale &gt; Indonesian</span></td>
 </tr>
 <tr>
-<td>Satu kolom penuh null dari bulan tertentu</td>
-<td>judul kolom di file itu berbeda</td>
-<td>filter <code>Source.Name</code>, periksa filenya</td>
+<td><span class="sel">Satu kolom penuh null dari bulan tertentu</span></td>
+<td data-k="Penyebab"><span class="sel">judul kolom di file itu berbeda</span></td>
+<td data-k="Perbaikan"><span class="sel">filter <code class="utuh">Source.Name</code>, periksa filenya</span></td>
 </tr>
 <tr>
-<td><code>Formula.Firewall</code></td>
-<td>alamat dari sel digabung dengan sumber luar</td>
-<td>File &gt; Options and settings &gt; Query Options &gt; Privacy, setel sama untuk file ini</td>
+<td><span class="sel"><code class="utuh">Formula.Firewall</code></span></td>
+<td data-k="Penyebab"><span class="sel">alamat dari sel digabung dengan sumber luar</span></td>
+<td data-k="Perbaikan"><span class="sel">File &gt; Options and settings &gt; Query Options &gt; Privacy, setel sama untuk file ini</span></td>
 </tr>
 <tr>
-<td>Refresh lambat</td>
-<td>terlalu banyak query dimuat ke lembar</td>
-<td>jadikan Connection Only</td>
+<td><span class="sel">Refresh lambat</span></td>
+<td data-k="Penyebab"><span class="sel">terlalu banyak query dimuat ke lembar</span></td>
+<td data-k="Perbaikan"><span class="sel">jadikan Connection Only</span></td>
 </tr>
 <tr>
-<td>Baris berkurang setelah unpivot</td>
-<td>sel kosong dibuang</td>
-<td>ganti null dengan nilai penanda sebelum unpivot kalau perlu</td>
+<td><span class="sel">Baris berkurang setelah unpivot</span></td>
+<td data-k="Penyebab"><span class="sel">sel kosong dibuang</span></td>
+<td data-k="Perbaikan"><span class="sel">ganti null dengan nilai penanda sebelum unpivot kalau perlu</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Biasakan memeriksa jumlah baris setelah setiap Refresh. Satu <code>=ROWS(NamaTabel)</code> di lembar ringkasan sudah cukup untuk mendeteksi bulan yang hilang.</p>
+<p>Biasakan memeriksa jumlah baris setelah setiap Refresh. Satu <code class="utuh">=ROWS(NamaTabel)</code> di lembar ringkasan sudah cukup untuk mendeteksi bulan yang hilang.</p>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
 <div class="soal" id="soal-10.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Gabungkan sembilan file pelamar. Berapa pelamar di bulan Maret 2026, dan berapa yang diterima dari bulan itu?</p><details><summary>Lihat jawaban</summary><p>21 pelamar, 5 diterima. Itu bulan dengan persentase diterima tertinggi, 23,8 persen.</p></details></div></div>
 <div class="soal" id="soal-10.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Unpivot sheet Survei, lalu buat PivotTable: Departemen di Rows, Soal di Columns, rata-rata Skor di Values. Pertanyaan mana yang paling rendah untuk Sales?</p><details><summary>Lihat jawaban</summary><p>Q4, umpan balik atasan, rata-rata 2,31. Q5 bernada negatif, jadi angkanya tidak boleh dibandingkan langsung dengan yang lain.</p></details></div></div>
@@ -272,8 +273,8 @@ in
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

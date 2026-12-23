@@ -2,6 +2,14 @@ import { store } from './store.js'
 import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS } from './catalog.js'
 import { prepareQuestion, sampleExam, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
+// Rumus panjang turun baris setelah koma atau kurung buka, bukan di tengah kata.
+function kode(teks) {
+  const el = document.createElement('code')
+  if (teks.length < 23) { el.className = 'utuh'; el.textContent = teks; return el }
+  teks.split(/(?<=[,(|])(?=\S)/).forEach((b, i) => el.append(...(i ? [document.createElement('wbr'), b] : [b])))
+  return el
+}
+
 function node(tag, cls, text = '') {
   const el = document.createElement(tag)
   el.className = cls
@@ -12,7 +20,7 @@ function node(tag, cls, text = '') {
 function inline(tag, cls, text) {
   const el = node(tag, cls)
   for (const { type, value } of parseInline(text))
-    el.append(type === 'code' ? node('code', '', value) : value)
+    el.append(type === 'code' ? kode(value) : value)
   return el
 }
 

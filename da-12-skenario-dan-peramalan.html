@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skenario &amp; peramalan | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Menghitung &quot;bagaimana kalau&quot; dengan Data Table, Goal Seek, dan Solver, lalu meramal dan mengukur kesalahannya.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-12-skenario-dan-peramalan" data-jalur="da" data-minutes="150">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Senior</span><span>Modul 2 dari 3</span></nav><h1>Skenario &amp; peramalan</h1><p class="bab__lead">Menjawab pertanyaan tentang masa depan tanpa pura-pura tahu. Kamu akan menguji untung rugi sebuah rencana, mencari pilihan terbaik di tengah keterbatasan, dan meramal penjualan sambil jujur soal seberapa sering ramalannya meleset.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menghitung skenario dengan Data Table dan Goal Seek</li><li>Mencari pilihan terbaik dengan Solver</li><li>Meramal dan mengukur kesalahan ramalan</li></ul></div><p class="bab__info">Sekitar 2 jam 30 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#menyusun-model-yang-bisa-diutak-atik">Menyusun model yang bisa diutak-atik</a></li><li><a class="toc__link" href="#goal-seek-mundur-dari-hasil-yang-diinginkan">Goal Seek: mundur dari hasil yang diinginkan</a></li><li><a class="toc__link" href="#data-table-dua-asumsi-sekaligus">Data Table: dua asumsi sekaligus</a></li><li><a class="toc__link" href="#tiga-skenario-bukan-satu-ramalan">Tiga skenario, bukan satu ramalan</a></li><li><a class="toc__link" href="#solver-pilihan-terbaik-di-tengah-keterbatasan">Solver: pilihan terbaik di tengah keterbatasan</a></li><li><a class="toc__link" href="#meramal-mulai-dari-cara-termalas">Meramal: mulai dari cara termalas</a></li><li><a class="toc__link" href="#mengukur-kesalahan">Mengukur kesalahan</a></li><li><a class="toc__link" href="#puncak-yang-berpindah">Puncak yang berpindah</a></li><li><a class="toc__link" href="#forecast-sheet">Forecast Sheet</a></li><li><a class="toc__link" href="#menyampaikan-ramalan">Menyampaikan ramalan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> <a href="latihan/latihan-penjualan.xlsx">latihan-penjualan.xlsx</a>, sheet Toko_Baru, Belanja_Stok, Bulanan, dan Kalender. Semua fitur di modul ini ada di Excel 2016 ke atas.</p>
@@ -54,7 +55,7 @@
 <p>Berapa pelanggan per hari supaya tidak rugi?</p>
 <ol>
 <li><strong>Data &gt; What-If Analysis &gt; Goal Seek</strong>.</li>
-<li>Set cell: <code>B15</code> (laba bersih). To value: <code>0</code>. By changing cell: <code>B2</code>.</li>
+<li>Set cell: <code class="utuh">B15</code> (laba bersih). To value: <code class="utuh">0</code>. By changing cell: <code class="utuh">B2</code>.</li>
 <li>OK.</li>
 </ol>
 <p>Jawabannya 176,8, jadi <strong>177 pelanggan per hari</strong>. Asumsi awalmu 180, hanya tiga orang di atas titik impas. Hujan seminggu saja sudah membuat rugi.</p>
@@ -62,14 +63,14 @@
 <h2 id="data-table-dua-asumsi-sekaligus">Data Table: dua asumsi sekaligus<a class="heading-anchor" href="#data-table-dua-asumsi-sekaligus" aria-label="Tautan ke bagian Data Table: dua asumsi sekaligus">#</a></h2>
 <p>Goal Seek memberi satu jawaban. Data Table memperlihatkan seluruh petanya.</p>
 <ol>
-<li>Di sel kosong, misalnya D2, ketik <code>=B15</code>.</li>
+<li>Di sel kosong, misalnya D2, ketik <code class="utuh">=B15</code>.</li>
 <li>Ke kanan, E2 sampai J2, isi jumlah pelanggan: 140, 160, 180, 200, 220, 240.</li>
 <li>Ke bawah, D3 sampai D7, isi belanja rata-rata: 36000, 39000, 42000, 45000, 48000.</li>
 <li>Blok D2 sampai J7, lalu <strong>Data &gt; What-If Analysis &gt; Data Table</strong>.</li>
-<li>Row input cell: <code>B2</code>. Column input cell: <code>B3</code>.</li>
+<li>Row input cell: <code class="utuh">B2</code>. Column input cell: <code class="utuh">B3</code>.</li>
 </ol>
 <p>Laba bersih per bulan, dalam juta rupiah:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap lebar"><table>
 <thead>
 <tr>
 <th>Belanja</th>
@@ -132,7 +133,7 @@
 <p>Beri Conditional Formatting merah untuk angka negatif. Dalam sekali lihat, pembaca tahu daerah mana yang berbahaya, dan bahwa titik awal kita berdiri tepat di tepinya.</p>
 <h2 id="tiga-skenario-bukan-satu-ramalan">Tiga skenario, bukan satu ramalan<a class="heading-anchor" href="#tiga-skenario-bukan-satu-ramalan" aria-label="Tautan ke bagian Tiga skenario, bukan satu ramalan">#</a></h2>
 <p>Atasan sering meminta satu angka. Berikan tiga, beserta apa yang harus terjadi supaya masing-masing benar:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th></th>
@@ -144,25 +145,25 @@
 </thead>
 <tbody>
 <tr>
-<td>Pesimis</td>
-<td style="text-align: right;">150</td>
-<td style="text-align: right;">39.000</td>
-<td style="text-align: right;">-Rp6,9 juta</td>
-<td>sama dengan cabang yang sepi</td>
+<td><span class="sel">Pesimis</span></td>
+<td style="text-align: right;" data-k="Pelanggan"><span class="sel">150</span></td>
+<td style="text-align: right;" data-k="Belanja"><span class="sel">39.000</span></td>
+<td style="text-align: right;" data-k="Laba per bulan"><span class="sel">-Rp6,9 juta</span></td>
+<td data-k="Artinya"><span class="sel">sama dengan cabang yang sepi</span></td>
 </tr>
 <tr>
-<td>Dasar</td>
-<td style="text-align: right;">180</td>
-<td style="text-align: right;">42.000</td>
-<td style="text-align: right;">Rp0,6 juta</td>
-<td>sama dengan rata-rata survei lokasi</td>
+<td><span class="sel">Dasar</span></td>
+<td style="text-align: right;" data-k="Pelanggan"><span class="sel">180</span></td>
+<td style="text-align: right;" data-k="Belanja"><span class="sel">42.000</span></td>
+<td style="text-align: right;" data-k="Laba per bulan"><span class="sel">Rp0,6 juta</span></td>
+<td data-k="Artinya"><span class="sel">sama dengan rata-rata survei lokasi</span></td>
 </tr>
 <tr>
-<td>Optimis</td>
-<td style="text-align: right;">230</td>
-<td style="text-align: right;">45.000</td>
-<td style="text-align: right;">Rp12,7 juta</td>
-<td>sama dengan cabang teramai</td>
+<td><span class="sel">Optimis</span></td>
+<td style="text-align: right;" data-k="Pelanggan"><span class="sel">230</span></td>
+<td style="text-align: right;" data-k="Belanja"><span class="sel">45.000</span></td>
+<td style="text-align: right;" data-k="Laba per bulan"><span class="sel">Rp12,7 juta</span></td>
+<td data-k="Artinya"><span class="sel">sama dengan cabang teramai</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -171,16 +172,16 @@
 <p>Sheet <strong>Belanja_Stok</strong> berisi soal yang dihadapi tiap pemilik toko. Ada lima produk dengan laba, modal, dan ukuran dus yang berbeda. Uangnya Rp100 juta, gudangnya 14 meter kubik. Tiap produk punya jumlah minimal dan maksimal. Berapa dus masing-masing supaya labanya paling besar?</p>
 <p>Aktifkan dulu: <strong>File &gt; Options &gt; Add-ins &gt; Excel Add-ins &gt; Go</strong>, centang Solver Add-in. Lalu <strong>Data &gt; Solver</strong>:</p>
 <ol>
-<li>Set Objective: <code>H7</code> (total laba), pilih <strong>Max</strong>.</li>
-<li>By Changing Variable Cells: <code>G2:G6</code>.</li>
+<li>Set Objective: <code class="utuh">H7</code> (total laba), pilih <strong>Max</strong>.</li>
+<li>By Changing Variable Cells: <code class="utuh">G2:G6</code>.</li>
 <li>Tambahkan batasan:<ul>
-<li><code>G2:G6 &gt;= E2:E6</code> dan <code>G2:G6 &lt;= F2:F6</code></li>
-<li><code>G2:G6</code> pilih <strong>int</strong> (bilangan bulat)</li>
-<li><code>I7 &lt;= I8</code> (modal) dan <code>J7 &lt;= J8</code> (volume)</li>
+<li><code class="utuh">G2:G6 &gt;= E2:E6</code> dan <code class="utuh">G2:G6 &lt;= F2:F6</code></li>
+<li><code class="utuh">G2:G6</code> pilih <strong>int</strong> (bilangan bulat)</li>
+<li><code class="utuh">I7 &lt;= I8</code> (modal) dan <code class="utuh">J7 &lt;= J8</code> (volume)</li>
 </ul>
 </li>
 <li>Solving Method: <strong>Simplex LP</strong>.</li>
-<li>Klik Options, isi <strong>Integer Optimality</strong> dengan <code>0</code>. Bawaannya 1 persen, artinya Solver boleh berhenti sebelum ketemu yang terbaik.</li>
+<li>Klik Options, isi <strong>Integer Optimality</strong> dengan <code class="utuh">0</code>. Bawaannya 1 persen, artinya Solver boleh berhenti sebelum ketemu yang terbaik.</li>
 <li>Solve.</li>
 </ol>
 <div class="table-wrap"><table>
@@ -236,7 +237,7 @@ F30  Garis lurus                    =FORECAST.LINEAR(A30,$B$2:$B$29,$A$2:$A$29)<
 <p>Salin ke bawah sampai baris 35.</p>
 <h2 id="mengukur-kesalahan">Mengukur kesalahan<a class="heading-anchor" href="#mengukur-kesalahan" aria-label="Tautan ke bagian Mengukur kesalahan">#</a></h2>
 <p>Ukuran yang paling mudah dijelaskan adalah MAPE: rata-rata, berapa persen ramalannya meleset?</p>
-<pre><code>=SUMPRODUCT(ABS(C30:C35-$B30:$B35)/$B30:$B35)/6</code></pre>
+<pre class="lunak"><code>=SUMPRODUCT(<wbr>ABS(<wbr>C30:C35-$B30:$B35)/$B30:$B35)/6</code></pre>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -269,8 +270,8 @@ F30  Garis lurus                    =FORECAST.LINEAR(A30,$B$2:$B$29,$A$2:$A$29)<
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 640 222" role="img" aria-label="Penjualan 34 bulan. Puncaknya berpindah dari Maret-April 2024, Maret 2025, ke Februari-Maret 2026."><defs><marker id="pn40" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><path class="g-put" d="M34 196H632"/><text class="g-ts" x="28" y="200" text-anchor="end">0</text><path class="g-put" d="M34 115H632"/><text class="g-ts" x="28" y="119" text-anchor="end">50</text><path class="g-put" d="M34 34H632"/><text class="g-ts" x="28" y="38" text-anchor="end">100</text><rect class="g-sel2" x="34" y="121.966" width="13.4" height="74.034" rx="2"/><rect class="g-sel2" x="51.6" y="121.48" width="13.4" height="74.52" rx="2"/><rect class="g-isi" x="69.2" y="76.444" width="13.4" height="119.556" rx="2"/><rect class="g-isi" x="86.8" y="91.348" width="13.4" height="104.652" rx="2"/><rect class="g-sel2" x="104.4" y="117.916" width="13.4" height="78.084" rx="2"/><rect class="g-sel2" x="122" y="129.418" width="13.4" height="66.582" rx="2"/><rect class="g-sel2" x="139.6" y="96.532" width="13.4" height="99.468" rx="2"/><rect class="g-sel2" x="157.2" y="115.648" width="13.4" height="80.352" rx="2"/><rect class="g-sel2" x="174.8" y="106.9" width="13.4" height="89.1" rx="2"/><rect class="g-sel2" x="192.4" y="109.978" width="13.4" height="86.022" rx="2"/><rect class="g-sel2" x="210" y="105.928" width="13.4" height="90.072" rx="2"/><rect class="g-sel2" x="227.6" y="84.544" width="13.4" height="111.456" rx="2"/><rect class="g-sel2" x="245.2" y="107.548" width="13.4" height="88.452" rx="2"/><rect class="g-sel2" x="262.8" y="117.754" width="13.4" height="78.246" rx="2"/><rect class="g-isi" x="280.4" y="49.066" width="13.4" height="146.934" rx="2"/><rect class="g-sel2" x="298" y="119.698" width="13.4" height="76.302" rx="2"/><rect class="g-sel2" x="315.6" y="86.326" width="13.4" height="109.674" rx="2"/><rect class="g-sel2" x="333.2" y="117.916" width="13.4" height="78.084" rx="2"/><rect class="g-sel2" x="350.8" y="100.582" width="13.4" height="95.418" rx="2"/><rect class="g-sel2" x="368.4" y="108.358" width="13.4" height="87.642" rx="2"/><rect class="g-sel2" x="386" y="91.996" width="13.4" height="104.004" rx="2"/><rect class="g-sel2" x="403.6" y="89.728" width="13.4" height="106.272" rx="2"/><rect class="g-sel2" x="421.2" y="80.818" width="13.4" height="115.182" rx="2"/><rect class="g-sel2" x="438.8" y="77.74" width="13.4" height="118.26" rx="2"/><rect class="g-sel2" x="456.4" y="83.896" width="13.4" height="112.104" rx="2"/><rect class="g-isi" x="474" y="47.77" width="13.4" height="148.23" rx="2"/><rect class="g-isi" x="491.6" y="33.19" width="13.4" height="162.81" rx="2"/><rect class="g-sel2" x="509.2" y="83.248" width="13.4" height="112.752" rx="2"/><rect class="g-sel2" x="526.8" y="108.682" width="13.4" height="87.318" rx="2"/><rect class="g-sel2" x="544.4" y="75.472" width="13.4" height="120.528" rx="2"/><rect class="g-sel2" x="562" y="62.35" width="13.4" height="133.65" rx="2"/><rect class="g-sel2" x="579.6" y="68.344" width="13.4" height="127.656" rx="2"/><rect class="g-sel2" x="597.2" y="66.724" width="13.4" height="129.276" rx="2"/><rect class="g-sel2" x="614.8" y="71.908" width="13.4" height="124.092" rx="2"/><text class="g-tb" x="34" y="216" text-anchor="start">2024</text><path class="g-put" d="M31 26V200"/><text class="g-tb" x="245.2" y="216" text-anchor="start">2025</text><path class="g-put" d="M242.2 26V200"/><text class="g-tb" x="456.4" y="216" text-anchor="start">2026</text><path class="g-put" d="M453.4 26V200"/><text class="g-ts" x="84.7" y="24" text-anchor="middle">Mar–Apr</text><text class="g-ts" x="287.1" y="24" text-anchor="middle">Mar</text><text class="g-ts" x="489.5" y="24" text-anchor="middle">Feb–Mar</text></svg></div><figcaption>Penjualan per bulan dalam juta rupiah. Batang berwarna adalah bulan yang berisi hari Ramadan, dan letaknya maju setiap tahun.</figcaption></figure>
 <p>Kenapa "bulan yang sama tahun lalu" gagal begitu parah? Karena puncak penjualan di Indonesia mengikuti Ramadan, dan Ramadan maju sekitar sebelas hari tiap tahun. Di 2024 puncaknya Maret dan April. Di 2025 Maret. Di 2026 Februari dan Maret. Rumus musiman yang dibuat untuk Natal di luar negeri tidak tahu soal ini.</p>
 <p>Solusinya memberi tahu rumusnya. Tambahkan dua kolom di sheet Bulanan: nomor bulan (1, 2, 3, ...) di C, dan jumlah hari Ramadan di bulan itu di D:</p>
-<pre><code>D2  =COUNTIFS(Kalender[Tahun],YEAR(A2),Kalender[Bulan_Ke],MONTH(A2),Kalender[Ramadan],&quot;Ya&quot;)</code></pre>
-<p><code>LINEST</code> menghitung garis dengan dua penyebab sekaligus:</p>
+<pre class="lunak"><code>D2  =COUNTIFS(<wbr>Kalender[Tahun],<wbr>YEAR(<wbr>A2),<wbr>Kalender[Bulan_Ke],<wbr>MONTH(<wbr>A2),<wbr>Kalender[Ramadan],<wbr>&quot;Ya&quot;)</code></pre>
+<p><code class="utuh">LINEST</code> menghitung garis dengan dua penyebab sekaligus:</p>
 <pre><code>Pengaruh 1 hari Ramadan   =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,1)
 Kenaikan tiap bulan       =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,2)
 Titik awal                =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,3)</code></pre>
@@ -312,7 +313,7 @@ Titik awal                =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,3)</code></pre>
 </table></div>
 <p>Artinya barang untuk Ramadan harus sudah dipesan di awal Januari, sebelas hari lebih awal daripada tahun ini. Satu kalimat itu lebih berharga daripada seluruh tabelnya.</p>
 <h2 id="forecast-sheet">Forecast Sheet<a class="heading-anchor" href="#forecast-sheet" aria-label="Tautan ke bagian Forecast Sheet">#</a></h2>
-<p>Excel 2016 ke atas punya jalan pintas: blok kolom Bulan dan Penjualan, lalu <strong>Data &gt; Forecast Sheet</strong>. Ia memakai metode pemulusan eksponensial, menemukan pola musim sendiri, dan menggambar rentang ketidakpastiannya. Rumus di baliknya <code>FORECAST.ETS</code>.</p>
+<p>Excel 2016 ke atas punya jalan pintas: blok kolom Bulan dan Penjualan, lalu <strong>Data &gt; Forecast Sheet</strong>. Ia memakai metode pemulusan eksponensial, menemukan pola musim sendiri, dan menggambar rentang ketidakpastiannya. Rumus di baliknya <code class="utuh">FORECAST.ETS</code>.</p>
 <p>Cocok untuk data dengan musim yang tetap, misalnya penjualan es krim atau pendaftaran mahasiswa. Untuk data kita, jangan kaget kalau hasilnya tidak lebih baik daripada garis lurus, dan kamu sudah tahu sebabnya. Selalu uji dengan cara yang sama: sembunyikan enam bulan terakhir, lalu hitung MAPE-nya.</p>
 <h2 id="menyampaikan-ramalan">Menyampaikan ramalan<a class="heading-anchor" href="#menyampaikan-ramalan" aria-label="Tautan ke bagian Menyampaikan ramalan">#</a></h2>
 <p>Jangan pernah menulis satu angka. Tulis rentang dan dasarnya:</p>
@@ -321,7 +322,7 @@ Titik awal                =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,3)</code></pre>
 </blockquote>
 <p>Rentangnya diambil dari MAPE, sekitar 9 persen ke atas dan ke bawah. Kasar, tapi jujur dan mudah dijelaskan. Lalu catat ramalanmu, dan bandingkan dengan kenyataan setiap bulan. Dalam setahun kamu akan tahu seberapa bisa dipercaya ramalanmu sendiri.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -331,29 +332,29 @@ Titik awal                =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,3)</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Data Table berisi angka yang sama semua</td>
-<td>perhitungan otomatis untuk Data Table dimatikan</td>
-<td>Formulas &gt; Calculation Options &gt; Automatic</td>
+<td><span class="sel">Data Table berisi angka yang sama semua</span></td>
+<td data-k="Penyebab"><span class="sel">perhitungan otomatis untuk Data Table dimatikan</span></td>
+<td data-k="Perbaikan"><span class="sel">Formulas &gt; Calculation Options &gt; Automatic</span></td>
 </tr>
 <tr>
-<td>Goal Seek tidak menemukan jawaban</td>
-<td>nilai awalnya terlalu jauh</td>
-<td>isi tebakan yang lebih masuk akal</td>
+<td><span class="sel">Goal Seek tidak menemukan jawaban</span></td>
+<td data-k="Penyebab"><span class="sel">nilai awalnya terlalu jauh</span></td>
+<td data-k="Perbaikan"><span class="sel">isi tebakan yang lebih masuk akal</span></td>
 </tr>
 <tr>
-<td>Solver bilang tidak ada solusi</td>
-<td>batasannya saling bertentangan</td>
-<td>longgarkan satu per satu untuk menemukan penyebabnya</td>
+<td><span class="sel">Solver bilang tidak ada solusi</span></td>
+<td data-k="Penyebab"><span class="sel">batasannya saling bertentangan</span></td>
+<td data-k="Perbaikan"><span class="sel">longgarkan satu per satu untuk menemukan penyebabnya</span></td>
 </tr>
 <tr>
-<td>Ramalan sangat tepat di data lama, meleset di data baru</td>
-<td>diuji dengan data yang dipakai belajar</td>
-<td>sembunyikan beberapa bulan terakhir</td>
+<td><span class="sel">Ramalan sangat tepat di data lama, meleset di data baru</span></td>
+<td data-k="Penyebab"><span class="sel">diuji dengan data yang dipakai belajar</span></td>
+<td data-k="Perbaikan"><span class="sel">sembunyikan beberapa bulan terakhir</span></td>
 </tr>
 <tr>
-<td>Ramalan musiman meleset di sekitar Lebaran</td>
-<td>bulannya sama, posisi Ramadannya tidak</td>
-<td>masukkan jumlah hari Ramadan</td>
+<td><span class="sel">Ramalan musiman meleset di sekitar Lebaran</span></td>
+<td data-k="Penyebab"><span class="sel">bulannya sama, posisi Ramadannya tidak</span></td>
+<td data-k="Perbaikan"><span class="sel">masukkan jumlah hari Ramadan</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -366,8 +367,8 @@ Titik awal                =INDEX(LINEST($B$2:$B$29,$C$2:$D$29),1,3)</code></pre>
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

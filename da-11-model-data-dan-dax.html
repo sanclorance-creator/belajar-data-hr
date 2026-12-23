@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Model data &amp; DAX | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=1510cac5","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=4356482f","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=4ff164e4","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=50e8be30"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=75437959","./assets/catalog.js":"./assets/catalog.js?v=864d31b7","./assets/lab.js":"./assets/lab.js?v=3983a579","./assets/level.js":"./assets/level.js?v=98373746","./assets/naik.js":"./assets/naik.js?v=b4e7b65e","./assets/page.js":"./assets/page.js?v=8f048da8","./assets/progress-core.js":"./assets/progress-core.js?v=7dcfa794","./assets/quiz-core.js":"./assets/quiz-core.js?v=0a4943d7","./assets/quiz.js":"./assets/quiz.js?v=85e1131e","./assets/store.js":"./assets/store.js?v=60584088","./assets/tamat.js":"./assets/tamat.js?v=cb0e0d68","./assets/ui.js":"./assets/ui.js?v=1ca39ae3"}}</script>
   <meta name="description" content="Menghubungkan tabel lewat relasi, menulis measure, dan membandingkan periode dengan adil.">
   <meta name="theme-color" content="#070808">
-  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap';if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup')}catch(e){}document.documentElement.classList.add('siap')</script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=1762de29">
+  <link rel="stylesheet" href="assets/batu.css?v=8856933e">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
 </head>
 <body data-page="da-11-model-data-dan-dax" data-jalur="da" data-minutes="180">
@@ -39,6 +39,7 @@
       </div>
       <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
     </header>
+    <div class="info-hp" id="info-hp" role="note"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></div>
     <main id="main-content" tabindex="-1">
 <header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-da">Excel</a><span>Senior</span><span>Modul 1 dari 3</span></nav><h1>Model data &amp; DAX</h1><p class="bab__lead">Berhenti menempelkan VLOOKUP di ribuan baris. Kamu akan menghubungkan beberapa tabel jadi satu model, menulis ukuran yang bisa dipakai di semua PivotTable, dan membandingkan tahun ini dengan tahun lalu tanpa tertipu.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menghubungkan tabel lewat relasi</li><li>Menulis measure dengan CALCULATE</li><li>Membandingkan angka antarperiode</li></ul></div><p class="bab__info">Sekitar 3 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 28 langkah Excel</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kenapa-model-bukan-satu-tabel-raksasa">Kenapa model, bukan satu tabel raksasa</a></li><li><a class="toc__link" href="#membangun-modelnya">Membangun modelnya</a></li><li><a class="toc__link" href="#tabel-kalender-itu-wajib">Tabel kalender itu wajib</a></li><li><a class="toc__link" href="#measure-pertama">Measure pertama</a></li><li><a class="toc__link" href="#kolom-hitungan-atau-measure">Kolom hitungan atau measure</a></li><li><a class="toc__link" href="#konteks-kunci-memahami-dax">Konteks: kunci memahami DAX</a></li><li><a class="toc__link" href="#calculate-mengubah-konteks">CALCULATE: mengubah konteks</a></li><li><a class="toc__link" href="#membandingkan-dengan-tahun-lalu">Membandingkan dengan tahun lalu</a></li><li><a class="toc__link" href="#membaca-hasilnya-per-cabang">Membaca hasilnya per cabang</a></li><li><a class="toc__link" href="#jebakan-harga-modal">Jebakan harga modal</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> <a href="latihan/latihan-penjualan.xlsx">latihan-penjualan.xlsx</a>. Isinya penjualan sebuah grosir fiktif dengan empat cabang, Januari 2024 sampai Oktober 2026: 5.025 baris, 2.192 nota.</p>
@@ -49,12 +50,12 @@
 <p>Dalam model, tiap tabel tetap di tempatnya dan dihubungkan dengan garis. Bentuknya sama dengan <em>star schema</em> di jalur SQL: satu tabel fakta di tengah, dan tabel keterangan di sekelilingnya.</p>
 <h2 id="membangun-modelnya">Membangun modelnya<a class="heading-anchor" href="#membangun-modelnya" aria-label="Tautan ke bagian Membangun modelnya">#</a></h2>
 <ol>
-<li>Klik di dalam tabel <code>Penjualan</code>, lalu <strong>Power Pivot &gt; Add to Data Model</strong>. Ulangi untuk <code>Produk</code>, <code>Toko</code>, dan <code>Kalender</code>.</li>
+<li>Klik di dalam tabel <code class="utuh">Penjualan</code>, lalu <strong>Power Pivot &gt; Add to Data Model</strong>. Ulangi untuk <code class="utuh">Produk</code>, <code class="utuh">Toko</code>, dan <code class="utuh">Kalender</code>.</li>
 <li>Di jendela Power Pivot, pilih <strong>Home &gt; Diagram View</strong>.</li>
 <li>Tarik garis dari kolom di tabel fakta ke pasangannya:<ul>
-<li><code>Penjualan[Produk_ID]</code> ke <code>Produk[Produk_ID]</code></li>
-<li><code>Penjualan[Toko_ID]</code> ke <code>Toko[Toko_ID]</code></li>
-<li><code>Penjualan[Tanggal]</code> ke <code>Kalender[Tanggal]</code></li>
+<li><code class="utuh">Penjualan[Produk_ID]</code> ke <code class="utuh">Produk[Produk_ID]</code></li>
+<li><code class="utuh">Penjualan[Toko_ID]</code> ke <code class="utuh">Toko[Toko_ID]</code></li>
+<li><code class="utuh">Penjualan[Tanggal]</code> ke <code class="utuh">Kalender[Tanggal]</code></li>
 </ul>
 </li>
 <li>Pilih tabel Kalender, lalu <strong>Design &gt; Mark as Date Table</strong>, pilih kolom Tanggal.</li>
@@ -65,12 +66,12 @@
 <p>Jangan mengandalkan tanggal di tabel penjualan. Hari tanpa transaksi tidak ada barisnya, dan rumus waktu akan melompatinya. Tabel kalender harus berisi <strong>semua</strong> hari tanpa celah, dari 1 Januari tahun pertama sampai 31 Desember tahun terakhir. Tambahkan keterangan apa pun yang berguna: kuartal, akhir pekan, sampai penanda Ramadan seperti di file ini.</p>
 <h2 id="measure-pertama">Measure pertama<a class="heading-anchor" href="#measure-pertama" aria-label="Tautan ke bagian Measure pertama">#</a></h2>
 <p><em>Measure</em> adalah rumus yang dihitung saat ditampilkan, mengikuti apa pun yang sedang disaring. Buat lewat <strong>Power Pivot &gt; Measures &gt; New Measure</strong>.</p>
-<pre><code>Penjualan Bersih :=
+<pre class="lunak"><code>Penjualan Bersih :=
 SUMX(Penjualan,
      Penjualan[Jumlah] * Penjualan[Harga] * (1 - Penjualan[Diskon]))</code></pre>
-<p><code>SUMX</code> berjalan baris demi baris: untuk tiap baris hitung jumlah kali harga dikurangi diskon, lalu jumlahkan semuanya. Hasil tanpa saringan: <strong>Rp2.183.294.755</strong>.</p>
+<p><code class="utuh">SUMX</code> berjalan baris demi baris: untuk tiap baris hitung jumlah kali harga dikurangi diskon, lalu jumlahkan semuanya. Hasil tanpa saringan: <strong>Rp2.183.294.755</strong>.</p>
 <p>Dari satu measure, yang lain tumbuh:</p>
-<pre><code>Modal := SUMX(Penjualan, Penjualan[Jumlah] * RELATED(Produk[Harga_Modal]))
+<pre class="lunak"><code>Modal := SUMX(Penjualan, Penjualan[Jumlah] * RELATED(Produk[Harga_Modal]))
 
 Laba := [Penjualan Bersih] - [Modal]
 
@@ -79,8 +80,8 @@ Margin := DIVIDE([Laba], [Penjualan Bersih])
 Jumlah Nota := DISTINCTCOUNT(Penjualan[Nota])
 
 Rata per Nota := DIVIDE([Penjualan Bersih], [Jumlah Nota])</code></pre>
-<p><code>RELATED</code> mengambil nilai dari tabel keterangan lewat garis yang sudah kamu buat, pengganti VLOOKUP. <code>DIVIDE</code> membagi dengan aman: kalau penyebutnya nol, hasilnya kosong, bukan error. <code>DISTINCTCOUNT</code> menghitung nota yang berbeda, karena satu nota bisa berisi beberapa baris.</p>
-<p>Di Power BI, tanda <code>:=</code> ditulis <code>=</code> saja. Kalau pengaturan regional Windows-mu Indonesia, pemisah antarbagian memakai titik koma, bukan koma.</p>
+<p><code class="utuh">RELATED</code> mengambil nilai dari tabel keterangan lewat garis yang sudah kamu buat, pengganti VLOOKUP. <code class="utuh">DIVIDE</code> membagi dengan aman: kalau penyebutnya nol, hasilnya kosong, bukan error. <code class="utuh">DISTINCTCOUNT</code> menghitung nota yang berbeda, karena satu nota bisa berisi beberapa baris.</p>
+<p>Di Power BI, tanda <code class="utuh">:=</code> ditulis <code class="utuh">=</code> saja. Kalau pengaturan regional Windows-mu Indonesia, pemisah antarbagian memakai titik koma, bukan koma.</p>
 <p>Buat PivotTable dari Data Model (<strong>Insert &gt; PivotTable &gt; From Data Model</strong>), taruh Kategori di Rows, lalu tarik ketiga measure:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -157,17 +158,17 @@ Rata per Nota := DIVIDE([Penjualan Bersih], [Jumlah Nota])</code></pre>
 <p>Setiap sel di PivotTable melihat bagian datanya sendiri. Sel di baris Minuman dan kolom 2026 hanya melihat penjualan minuman di 2026. Rumusnya tetap satu, yang berubah adalah data yang ia lihat. Itu yang disebut <em>filter context</em>.</p>
 <p>Karena itu measure yang sama bisa dipakai di mana saja: per toko, per bulan, per produk, tanpa menulis ulang.</p>
 <h2 id="calculate-mengubah-konteks">CALCULATE: mengubah konteks<a class="heading-anchor" href="#calculate-mengubah-konteks" aria-label="Tautan ke bagian CALCULATE: mengubah konteks">#</a></h2>
-<p><code>CALCULATE</code> menghitung sebuah measure dengan saringan yang kamu ubah. Ini fungsi terpenting di DAX.</p>
-<pre><code>Penjualan Ramadan :=
+<p><code class="utuh">CALCULATE</code> menghitung sebuah measure dengan saringan yang kamu ubah. Ini fungsi terpenting di DAX.</p>
+<pre class="lunak"><code>Penjualan Ramadan :=
 CALCULATE([Penjualan Bersih], Kalender[Ramadan] = &quot;Ya&quot;)
 
 Pangsa Kategori :=
 DIVIDE([Penjualan Bersih],
        CALCULATE([Penjualan Bersih], ALL(Produk)))</code></pre>
-<p>Yang pertama <strong>menambah</strong> saringan: hanya hari-hari Ramadan. Yang kedua <strong>membuang</strong> saringan: <code>ALL(Produk)</code> mengabaikan pilihan kategori, sehingga penyebutnya total semua produk. Hasilnya Sembako 40,9 persen, Minuman 31,0, Makanan 17,1, dan Rumah tangga 11,0.</p>
-<p>Kalau ingin persentasenya mengikuti slicer yang dipilih pembaca, ganti <code>ALL</code> dengan <code>ALLSELECTED</code>.</p>
+<p>Yang pertama <strong>menambah</strong> saringan: hanya hari-hari Ramadan. Yang kedua <strong>membuang</strong> saringan: <code class="utuh">ALL(Produk)</code> mengabaikan pilihan kategori, sehingga penyebutnya total semua produk. Hasilnya Sembako 40,9 persen, Minuman 31,0, Makanan 17,1, dan Rumah tangga 11,0.</p>
+<p>Kalau ingin persentasenya mengikuti slicer yang dipilih pembaca, ganti <code class="utuh">ALL</code> dengan <code class="utuh">ALLSELECTED</code>.</p>
 <h2 id="membandingkan-dengan-tahun-lalu">Membandingkan dengan tahun lalu<a class="heading-anchor" href="#membandingkan-dengan-tahun-lalu" aria-label="Tautan ke bagian Membandingkan dengan tahun lalu">#</a></h2>
-<pre><code>Tahun Lalu :=
+<pre class="lunak"><code>Tahun Lalu :=
 CALCULATE([Penjualan Bersih], SAMEPERIODLASTYEAR(Kalender[Tanggal]))
 
 Tumbuh := DIVIDE([Penjualan Bersih] - [Tahun Lalu], [Tahun Lalu])
@@ -176,13 +177,13 @@ Kumulatif := TOTALYTD([Penjualan Bersih], Kalender[Tanggal])</code></pre>
 <p>Taruh Tahun di Rows. Hasilnya: 2026 sebesar Rp776,8 juta, tahun lalu Rp743,5 juta, tumbuh <strong>4,5 persen</strong>. Lumayan.</p>
 <p>Tapi tunggu. Data 2026 baru sampai Oktober. Kamu sedang membandingkan sepuluh bulan dengan dua belas bulan. Kalau yang dibandingkan Januari sampai Oktober di kedua tahun, angkanya Rp776,8 juta dan Rp599,3 juta: tumbuh <strong>29,6 persen</strong>. Laporan dengan angka 4,5 persen tidak salah hitung, ia salah bandingan, dan itu jauh lebih sulit ketahuan.</p>
 <p>Perbaikannya: tandai hari yang sudah ada datanya, lalu suruh rumus berhenti di sana. Tambahkan kolom hitungan di tabel Kalender:</p>
-<pre><code>Ada_Data = Kalender[Tanggal] &lt;= MAX(Penjualan[Tanggal])</code></pre>
+<pre class="lunak"><code>Ada_Data = Kalender[Tanggal] &lt;= MAX(<wbr>Penjualan[Tanggal])</code></pre>
 <p>Lalu ubah measure-nya:</p>
-<pre><code>Tahun Lalu Setara :=
+<pre class="lunak"><code>Tahun Lalu Setara :=
 CALCULATE([Penjualan Bersih],
     CALCULATETABLE(SAMEPERIODLASTYEAR(Kalender[Tanggal]),
                    Kalender[Ada_Data] = TRUE()))</code></pre>
-<p><code>CALCULATETABLE</code> memotong kalendernya lebih dulu, baru digeser setahun ke belakang.</p>
+<p><code class="utuh">CALCULATETABLE</code> memotong kalendernya lebih dulu, baru digeser setahun ke belakang.</p>
 <h2 id="membaca-hasilnya-per-cabang">Membaca hasilnya per cabang<a class="heading-anchor" href="#membaca-hasilnya-per-cabang" aria-label="Tautan ke bagian Membaca hasilnya per cabang">#</a></h2>
 <p>Dengan measure yang sudah setara, taruh Nama_Toko di Rows dan 2026 di filter:</p>
 <div class="table-wrap"><table>
@@ -226,7 +227,7 @@ CALCULATE([Penjualan Bersih],
 <p>Lihat margin per tahun: 13,3 persen di 2024, 16,3 di 2025, dan 19,6 di 2026. Kelihatannya grosir ini makin untung. Sebenarnya belum tentu. Tabel Produk hanya menyimpan satu harga modal, yaitu harga <strong>sekarang</strong>, sedangkan harga jualnya mengikuti waktu. Modal tahun 2024 dihitung dengan harga 2026, jadi labanya tampak terlalu kecil.</p>
 <p>Obatnya menyimpan riwayat harga modal beserta masa berlakunya. Kalau datanya tidak ada, tulis batasan ini di bawah tabel. Jangan sampai orang lain yang menemukannya.</p>
 <h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -236,40 +237,40 @@ CALCULATE([Penjualan Bersih],
 </thead>
 <tbody>
 <tr>
-<td>Semua baris menampilkan angka yang sama</td>
-<td>relasinya belum dibuat atau putus</td>
-<td>periksa Diagram View</td>
+<td><span class="sel">Semua baris menampilkan angka yang sama</span></td>
+<td data-k="Penyebab"><span class="sel">relasinya belum dibuat atau putus</span></td>
+<td data-k="Perbaikan"><span class="sel">periksa Diagram View</span></td>
 </tr>
 <tr>
-<td>Ada baris (blank) di PivotTable</td>
-<td>kunci di tabel fakta tidak ada di tabel keterangan</td>
-<td>lengkapi tabel keterangannya</td>
+<td><span class="sel">Ada baris (blank) di PivotTable</span></td>
+<td data-k="Penyebab"><span class="sel">kunci di tabel fakta tidak ada di tabel keterangan</span></td>
+<td data-k="Perbaikan"><span class="sel">lengkapi tabel keterangannya</span></td>
 </tr>
 <tr>
-<td>Rumus waktu kosong atau salah</td>
-<td>kalender bolong, atau belum ditandai</td>
-<td>isi semua hari, Mark as Date Table</td>
+<td><span class="sel">Rumus waktu kosong atau salah</span></td>
+<td data-k="Penyebab"><span class="sel">kalender bolong, atau belum ditandai</span></td>
+<td data-k="Perbaikan"><span class="sel">isi semua hari, Mark as Date Table</span></td>
 </tr>
 <tr>
-<td>Total persentase bukan 100 persen</td>
-<td><code>ALL</code> dipakai di tempat <code>ALLSELECTED</code></td>
-<td>sesuaikan dengan slicer</td>
+<td><span class="sel">Total persentase bukan 100 persen</span></td>
+<td data-k="Penyebab"><span class="sel"><code class="utuh">ALL</code> dipakai di tempat <code class="utuh">ALLSELECTED</code></span></td>
+<td data-k="Perbaikan"><span class="sel">sesuaikan dengan slicer</span></td>
 </tr>
 <tr>
-<td>Total kolom tidak sama dengan jumlah barisnya</td>
-<td>measure dihitung ulang di baris total</td>
-<td>itu memang benar untuk rasio dan hitungan unik</td>
+<td><span class="sel">Total kolom tidak sama dengan jumlah barisnya</span></td>
+<td data-k="Penyebab"><span class="sel">measure dihitung ulang di baris total</span></td>
+<td data-k="Perbaikan"><span class="sel">itu memang benar untuk rasio dan hitungan unik</span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
-<div class="soal" id="soal-11.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat measure <code>Rata per Nota</code> dan bandingkan keempat cabang untuk Januari sampai Oktober 2026. Cabang mana yang tertinggi?</p><details><summary>Lihat jawaban</summary><p>Karawang Pusat, sekitar Rp1.450.880 per nota. Berikutnya Bekasi Timur Rp1.293.586, Cikampek Rp1.083.131, dan Purwakarta Rp696.415.</p></details></div></div>
-<div class="soal" id="soal-11.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Tulis measure untuk penjualan yang memakai diskon 5 persen ke atas, lalu persentasenya dari total.</p><details><summary>Lihat jawaban</summary><pre><code>Penjualan Diskon := CALCULATE([Penjualan Bersih], Penjualan[Diskon] &gt;= 0.05)
+<div class="soal" id="soal-11.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat measure <code class="utuh">Rata per Nota</code> dan bandingkan keempat cabang untuk Januari sampai Oktober 2026. Cabang mana yang tertinggi?</p><details><summary>Lihat jawaban</summary><p>Karawang Pusat, sekitar Rp1.450.880 per nota. Berikutnya Bekasi Timur Rp1.293.586, Cikampek Rp1.083.131, dan Purwakarta Rp696.415.</p></details></div></div>
+<div class="soal" id="soal-11.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Tulis measure untuk penjualan yang memakai diskon 5 persen ke atas, lalu persentasenya dari total.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code>Penjualan Diskon := CALCULATE([Penjualan Bersih], Penjualan[Diskon] &gt;= 0.05)
 Persen Diskon := DIVIDE([Penjualan Diskon], [Penjualan Bersih])
 </code></pre>
 <p>Hasilnya 16,6 persen dari total penjualan.</p></details></div></div>
 <div class="soal" id="soal-11.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Tiga produk dengan laba terbesar di 2026? Apakah sama dengan tiga produk dengan penjualan terbesar?</p><details><summary>Lihat jawaban</summary><p>Laba: Beras 5 kg (Rp19,8 juta), Biskuit kaleng (Rp15,6 juta), Mi instan (Rp14,5 juta). Penjualan: Beras, Minyak goreng, Mi instan. Minyak goreng laris tapi marginnya hanya 14 persen, sedangkan biskuit 24 persen.</p></details></div></div>
-<div class="soal" id="soal-11.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>(Tantangan) Buat measure <code>Penjualan per Hari Buka</code> yang membagi penjualan dengan jumlah hari yang punya transaksi, lalu bandingkan Ramadan dan di luar Ramadan di 2026.</p><details><summary>Lihat jawaban</summary><pre><code>Penjualan per Hari Buka :=
+<div class="soal" id="soal-11.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>(Tantangan) Buat measure <code>Penjualan per Hari Buka</code> yang membagi penjualan dengan jumlah hari yang punya transaksi, lalu bandingkan Ramadan dan di luar Ramadan di 2026.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code>Penjualan per Hari Buka :=
 DIVIDE([Penjualan Bersih], DISTINCTCOUNT(Penjualan[Tanggal]))
 </code></pre>
 <p>Saat Ramadan sekitar Rp5,2 juta per hari, di luar Ramadan Rp2,8 juta. Hampir dua kali lipat.</p></details></div></div></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-11" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Model data &amp; DAX</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-11", "title": "Model data & DAX", "questions": [{"id": "da-11-01", "q": "Di model data, sisi \"1\" dari sebuah relasi biasanya ada di tabel mana?", "options": ["Tabel keterangan seperti Produk", "Tabel yang barisnya paling banyak", "Tabel yang dibuat paling akhir", "Tabel fakta seperti Penjualan"], "answer": 0, "explain": "Satu produk hanya muncul sekali di tabel Produk, tapi bisa berkali-kali di Penjualan."}, {"id": "da-11-02", "q": "Kenapa margin tidak dihitung sebagai kolom per baris lalu dirata-ratakan?", "options": ["Kolom tidak bisa berisi persentase", "Rata-rata hanya berlaku untuk tanggal", "Nota kecil dan nota besar jadi sama berat", "Power Pivot membatasi jumlah kolom"], "answer": 2, "explain": "Margin keseluruhan adalah total laba dibagi total penjualan, dan itu tugas measure."}, {"id": "da-11-03", "q": "Apa yang dilakukan `ALL(Produk)` di dalam `CALCULATE`?", "options": ["Menampilkan semua produk di tabel", "Menjumlahkan harga semua produk", "Menghapus produk yang tidak laku", "Mengabaikan saringan produk yang sedang aktif"], "answer": 3, "explain": "Itu yang membuat penyebut persentase tetap total semua produk."}, {"id": "da-11-04", "q": "Penjualan 2026 (Januari sampai Oktober) dibandingkan 2025 setahun penuh. Masalahnya?", "options": ["Angkanya harus dibulatkan dulu", "Tahun 2026 belum boleh dilaporkan", "Sepuluh bulan dibandingkan dengan dua belas bulan", "`SAMEPERIODLASTYEAR` hanya bekerja per bulan"], "answer": 2, "explain": "Bandingkan rentang yang sama. Di data ini, tumbuh 4,5 persen ternyata 29,6 persen."}, {"id": "da-11-05", "q": "Kenapa tabel kalender harus berisi semua hari, termasuk yang tanpa transaksi?", "options": ["Supaya ukuran filenya cukup besar", "Rumus waktu butuh urutan hari tanpa celah", "Supaya PivotTable punya warna", "Supaya hari libur bisa dihapus"], "answer": 1, "explain": "Tanpa itu, fungsi seperti `SAMEPERIODLASTYEAR` menghasilkan angka yang salah atau kosong."}, {"id": "da-11-06", "q": "`DIVIDE(a, b)` lebih aman daripada `a / b` karena apa?", "options": ["Hasilnya selalu dibulatkan", "Dihitung sekali saja", "Penyebut nol menghasilkan kosong, bukan error", "Bisa membagi teks"], "answer": 2, "explain": "Cabang baru yang belum punya penjualan tidak akan merusak laporan."}, {"id": "da-11-07", "q": "Apa yang dimaksud *filter context*?", "options": ["Urutan rumus di dalam measure", "Tabel yang disembunyikan dari pembaca", "Bagian data yang dilihat sebuah sel saat rumusnya dihitung", "Daftar slicer yang tersedia"], "answer": 2, "explain": "Rumusnya satu. Yang berbeda di tiap sel adalah data yang terlihat olehnya."}, {"id": "da-11-08", "q": "PivotTable menampilkan baris (blank) di Kategori. Artinya?", "options": ["Ada produk di Penjualan yang tidak ada di tabel Produk", "Ada kategori yang namanya terlalu panjang", "Slicer sedang tidak dipakai", "Measure-nya belum diberi format"], "answer": 0, "explain": "Kunci yang tidak punya pasangan dikumpulkan di baris kosong. Lengkapi tabel keterangannya."}, {"id": "da-11-09", "q": "Tabel Produk hanya menyimpan harga modal sekarang. Akibatnya?", "options": ["Margin selalu nol", "Laba tahun-tahun lama tidak akurat", "Relasinya tidak bisa dibuat", "Penjualan tahun lama ikut berubah"], "answer": 1, "explain": "Harga modal berubah dari waktu ke waktu. Simpan riwayatnya, atau tulis batasan ini di laporan."}, {"id": "da-11-10", "q": "Total penjualan naik 29,6 persen. Kenapa tetap perlu dilihat per cabang?", "options": ["Total tidak boleh ditampilkan ke atasan", "Cabang selalu tumbuh dengan angka yang sama", "Persentase hanya berlaku untuk cabang", "Kenaikan total bisa menyembunyikan cabang yang menyusut"], "answer": 3, "explain": "Purwakarta turun 17,5 persen, dan itu tidak terlihat sama sekali di angka total."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-10-power-query.html"><span class="pager__hint">Sebelumnya, Intermediate</span><span class="pager__title">Power Query</span></a><a class="pager__link pager__link--next" href="da-12-skenario-dan-peramalan.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Skenario &amp; peramalan</span></a></nav></div></div></div>
@@ -277,8 +278,8 @@ DIVIDE([Penjualan Bersih], DISTINCTCOUNT(Penjualan[Tanggal]))
     <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
   <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
-  <script type="module" src="assets/ui.js?v=50e8be30"></script>
-  <script type="module" src="assets/page.js?v=4356482f"></script>
-  <script type="module" src="assets/quiz.js?v=4ff164e4"></script>
+  <script type="module" src="assets/ui.js?v=1ca39ae3"></script>
+  <script type="module" src="assets/page.js?v=8f048da8"></script>
+  <script type="module" src="assets/quiz.js?v=85e1131e"></script>
 </body>
 </html>

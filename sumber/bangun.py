@@ -217,7 +217,7 @@ def kotak(j):
     M = [m for m in MOD if m['jalur']==j]
     return f"""<section class="kotak" id="kotak-{j}" data-jalur="{j}" aria-labelledby="jdl-{j}">
 <div class="kotak__atas"><div class="kotak__judul"><h2 id="jdl-{j}">{v['nama']}</h2><p>{v['kekuatan']} {v['desk']}</p>{batu(j)}<p class="kotak__asal"><b>{v['nama_batu']}</b>, {v['asal']}</p></div>{kurva(j)}</div>
-<div class="posisi" data-posisi="{j}"><div><h3>Posisimu</h3><p class="posisi__besar" data-isi="level">Beginner</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div><h3 data-isi="judul-bisa">Yang sudah kamu bisa</h3><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h3 data-isi="judul-lanjut">Supaya naik ke Junior</h3><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
+<div class="posisi" data-posisi="{j}"><div><h3>Posisimu</h3><p class="posisi__besar" data-isi="level">Beginner</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div class="posisi__bisa kosong"><h3 data-isi="judul-bisa">Yang sudah kamu bisa</h3><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h3 data-isi="judul-lanjut">Supaya naik ke Junior</h3><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
 <div class="tab" role="tablist" aria-label="Level {v['nama']}">{tab}</div><div class="lembar">{panel}</div></section>"""
 
 def beranda():
@@ -332,7 +332,7 @@ def bangun(hanya=None):
         u = re.sub(r'\{\{ukuran:([^}]+)\}\}', lambda m: (lambda b: f'{b/1024:.0f} KB' if b >= 1024 else f'{b} byte')((A/m[1]).stat().st_size), u)
         rakit(s, ju, r, '', u, skrip='<script type="module" src="assets/quiz.js"></script>' if s=='ujian' else '')
     (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
-    notebook(); katalog(); versi(); sw(); print('selesai:',len(MOD)-len(kurang),'modul,',n,'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
+    notebook(); katalog(); untuk_hp(); versi(); sw(); print('selesai:',len(MOD)-len(kurang),'modul,',n,'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
 
 NB = ['latihan/python-1-beginner.ipynb','latihan/python-2-junior.ipynb','latihan/python-3-intermediate.ipynb','latihan/python-4-senior.ipynb']
 def notebook():
@@ -384,6 +384,53 @@ export const STORAGE_KEY = 'bdh:progress:v1';
 
 def cap(f): return f'{f}?v={hashlib.sha256((A/f).read_bytes()).hexdigest()[:8]}'
 BERCAP = re.compile(r'assets/(?:[\w-]+\.(?:css|js|svg)|(?:gambar|foto)/[\w-]+\.\w+)')
+def polos(t): return html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
+def lebar_kata(sel):
+    """Perkiraan lebar (px) bagian terpanjang yang tidak boleh dipotong di satu sel, di layar HP."""
+    kode = [len(polos(k)) for k in re.findall(r'<code[^>]*>(.*?)</code>', sel, re.S)]
+    kata = [len(w) for w in polos(re.sub(r'<code[^>]*>.*?</code>', ' ', sel, flags=re.S)).split()]
+    return max([8.6*min(k, 22)+8 for k in kode] + [7.6*k for k in kata] + [0])
+def tabel_hp(m):
+    """Tabel yang terlalu lebar untuk HP diberi label per sel, lalu di layar kecil tampil sebagai kartu (kelas .tumpuk)."""
+    t = m[1]
+    if 'colspan' in t or 'rowspan' in t or '<thead' not in t: return m[0]
+    judul = [polos(x) for x in re.findall(r'<th[^>]*>(.*?)</th>', re.search(r'<thead.*?</thead>', t, re.S)[0], re.S)]
+    badan = re.search(r'<tbody.*?</tbody>', t, re.S)
+    if not badan or len(judul) < 3: return m[0]
+    baris = [re.findall(r'<(t[dh])([^>]*)>(.*?)</\1>', r, re.S) for r in re.findall(r'<tr[^>]*>(.*?)</tr>', badan[0], re.S)]
+    if any(len(b) != len(judul) for b in baris): return m[0]
+    kol = list(zip(*[[c[2] for c in b] for b in baris])); n = len(judul)
+    perlu = sum(max([lebar_kata(c) for c in k]+[7.6*max([len(w) for w in j.split()]+[0])]) for k, j in zip(kol, judul)) + 14*(n-1)
+    panjang = sum(sum(len(polos(c)) for c in k)/len(k) > 20 for k in kol)
+    angka_semua = all(re.fullmatch(r'[-+]?(?:Rp)?[\d.,\s]*(?:%|x|jt|juta|poin|hari|orang|jam)?|[-–]?', polos(c)) for k in kol[1:] for c in k)
+    if n > 6: return m[0].replace('table-wrap', 'table-wrap lebar', 1)   # terlalu banyak kolom untuk kartu, digeser saja
+    if angka_semua or (perlu <= 345 and (panjang == 0 or (panjang == 1 and n == 3))): return m[0]
+    def isi(r):
+        i = iter(range(n))
+        def sel(c):
+            k = next(i); return f'<{c[1]}{c[2]}' + (f' data-k="{html.escape(judul[k])}"' if k else '') + f'><span class="sel">{c[3]}</span></{c[1]}>'
+        return re.sub(r'<(t[dh])([^>]*)>(.*?)</\1>', sel, r[0], flags=re.S)
+    baru = re.sub(r'<tr[^>]*>.*?</tr>', isi, badan[0], flags=re.S)
+    return '<div class="table-wrap tumpuk">' + t.replace(badan[0], baru) + '</div>'
+def untuk_hp():
+    n = 0
+    for f in A.glob('*.html'):
+        t = f.read_text('utf8'); a = re.search(r'<article class="prose">.*?</article>', t, re.S)
+        if not a: continue
+        b = re.sub(r'<div class="table-wrap">\s*(<table.*?</table>)\s*</div>', tabel_hp, a[0], flags=re.S)
+        # rumus dan teks biasa boleh turun baris, kecuali yang disusun berkolom dengan spasi
+        def pre(m):
+            x = polos(m[2]); return m[0] if re.search(r'\S {3,}\S|[│├└─┌┐]', x) else f'<pre class="lunak"{m[1]}>{m[2]}</pre>'
+        simpan = []
+        b = re.sub(r'<div class="(?:py|lab)[ "].*?(?=<(?:h2|h3|p|ul|ol|figure|section|blockquote|div class="(?:soal|table-wrap|py|lab))\b)', lambda m: simpan.append(m[0]) or f'\x00{len(simpan)-1}\x00', b, flags=re.S)
+        b = re.sub(r'<pre(?! class)([^>]*)>(.*?)</pre>', pre, b, flags=re.S)
+        b = re.sub('\x00(\\d+)\x00', lambda m: simpan[int(m[1])], b)
+        b = re.sub(r'(?<!>)<code>([^<\n]{1,22})</code>|(?<=[^e]>)<code>([^<\n]{1,22})</code>', lambda m: f'<code class="utuh">{m[1] or m[2]}</code>', b)
+        # rumus panjang: utamakan turun baris setelah koma atau kurung buka, bukan di tengah kata
+        b = re.sub(r'(?<!>)<code>([^<\n]{23,})</code>|(?<=[^e]>)<code>([^<\n]{23,})</code>', lambda m: '<code>'+re.sub(r'([,(|])(?=\S)', r'\1<wbr>', m[1] or m[2])+'</code>', b)
+        n += b.count('table-wrap tumpuk'); f.write_text(t.replace(a[0], b), 'utf8')
+    print('tabel yang jadi kartu di HP:', n)
+
 def versi():
     """Tiap CSS, JS, dan gambar materi diberi cap isi (?v=...). Pembaca lama yang masih memegang simpanan offline tidak pernah mendapat halaman baru dengan skrip lama."""
     peta = json.dumps({'imports': {f'./assets/{x.name}': './'+cap(f'assets/{x.name}') for x in sorted((A/'assets').glob('*.js'))}}, separators=(',',':'))

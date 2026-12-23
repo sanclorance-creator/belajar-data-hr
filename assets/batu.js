@@ -40,7 +40,13 @@ export function pasangSenter() {
   const catat = e => { disentuh = true; titik = [e.clientX, e.clientY]; bingkai ||= requestAnimationFrame(gambar) }
   addEventListener('pointermove', catat, { passive: true })
   addEventListener('pointerdown', catat, { passive: true })
-  document.documentElement.addEventListener('pointerleave', () => { titik = null; for (const b of batu) b.style.setProperty('--nyala', 0); panggung?.style.setProperty('--ada', 0) })
+  const padam = () => { titik = null; for (const b of batu) b.style.setProperty('--nyala', 0); panggung?.style.setProperty('--ada', 0) }
+  document.documentElement.addEventListener('pointerleave', padam)
+  // Di layar sentuh, cahaya padam saat jari diangkat atau halaman digulir. Menekan lama tidak memunculkan menu gambar.
+  let sentuh = false
+  addEventListener('pointerdown', e => { sentuh = e.pointerType !== 'mouse' }, { passive: true })
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType !== 'mouse') { cancelAnimationFrame(bingkai); bingkai = 0; padam() } }, { passive: true })
+  addEventListener('contextmenu', e => { if (sentuh && e.target.closest?.('.batu')) e.preventDefault() })
 
   // Sapuan pembuka di beranda: cahaya lewat dari batu pertama ke batu terakhir, judul ikut tersapu.
   if (!panggung) return
