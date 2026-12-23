@@ -16,15 +16,15 @@
   },
   {
    "id": "hr-05-02",
-   "q": "Pernyataan mana yang benar tentang PKWT (karyawan kontrak)?",
+   "q": "Pernyataan mana yang benar tentang PKWT (karyawan kontrak) menurut UU 27/2026?",
    "options": [
     "Boleh ada masa percobaan 3 bulan",
     "Tidak ada batas waktu kontrak",
-    "Total paling lama 5 tahun termasuk perpanjangan, dan saat berakhir wajib ada uang kompensasi",
+    "Paling lama 2 tahun, diperpanjang paling banyak dua kali masing-masing 1 tahun",
     "Tidak berhak atas THR"
    ],
    "answer": 2,
-   "explain": "Masa percobaan di PKWT batal demi hukum. Uang kompensasi = 1 bulan upah per 12 bulan kerja, proporsional kalau kurang. Karyawan PKWT juga berhak THR."
+   "explain": "Totalnya 4 tahun, bukan 5 seperti aturan lama. Masa percobaan tidak boleh, dan saat kontrak berakhir wajib ada uang kompensasi."
   },
   {
    "id": "hr-05-03",
@@ -72,7 +72,7 @@
     "30 hari kalender, setelah 2 tahun"
    ],
    "answer": 0,
-   "explain": "Cuti lain seperti haid, menikah, dan keluarga meninggal diatur di UU dan PP/PKB perusahaan."
+   "explain": "Cuti bersama tidak mengurangi jatah cuti tahunan. Setelah 5 tahun terus-menerus ada istirahat panjang 30 hari kalender."
   },
   {
    "id": "hr-05-07",
@@ -112,15 +112,15 @@
   },
   {
    "id": "hr-05-10",
-   "q": "Kenapa aturan ketenagakerjaan di materi HR-05 perlu dicek ulang ke sumber resmi sebelum dipakai?",
+   "q": "Kamu menemukan artikel tahun 2024 yang menjelaskan aturan kontrak berdasarkan UU 13/2003. Sikap yang tepat?",
    "options": [
-    "Karena materi ini fiktif",
-    "Karena aturan hanya berlaku di Jakarta",
-    "Karena perusahaan bebas tidak mengikuti aturan",
-    "Karena aturan bisa berubah, dan Putusan MK 168/PUU-XXI/2023 memerintahkan dibuatnya UU Ketenagakerjaan baru"
+    "Memakainya, karena undang-undang tidak pernah berubah",
+    "Memakainya khusus untuk karyawan kontrak",
+    "Menganggapnya berlaku hanya di Jakarta",
+    "Menganggapnya usang, lalu memeriksa UU 27/2026"
    ],
    "answer": 3,
-   "explain": "Cek JDIH Kemnaker, JDIH BPK, situs BPJS, dan DJP untuk aturan terbaru. Untuk kasus nyata, libatkan tim legal/IR."
+   "explain": "UU 27/2026 berlaku sejak 28 Oktober 2026 dan mencabut UU 13/2003. Cek naskahnya di JDIH Kemnaker."
   }
  ]
 }

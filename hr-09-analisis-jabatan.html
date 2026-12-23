@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisis jabatan &amp; kompetensi | HR</title>
+  <meta name="description" content="Menggali isi sebuah pekerjaan lewat wawancara, menuliskannya jadi uraian jabatan, dan menilai bobotnya untuk struktur upah.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="hr-09-analisis-jabatan" data-jalur="hr" data-minutes="85">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-hr">HR</a><span>Intermediate</span><span>Modul 1 dari 3</span></nav><h1>Analisis jabatan &amp; kompetensi</h1><p class="bab__lead">Bisa menjawab "pekerjaan ini sebenarnya apa, dan orang seperti apa yang cocok" dengan bukti, bukan perkiraan. Hampir semua pekerjaan HR lain berdiri di atas jawaban ini.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Mewawancarai pemegang jabatan</li><li>Menulis uraian dan spesifikasi jabatan</li><li>Menilai bobot jabatan dengan sistem poin</li></ul></div><p class="bab__info">Sekitar 1 jam 25 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="hr"><img class="batu__siang" src="assets/batu/raflesia-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/raflesia-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="hr">Bongkahan</b><br><span data-langkah-untuk="hr">0 dari 28 langkah HR</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kenapa-semuanya-bermula-di-sini">Kenapa semuanya bermula di sini</a></li><li><a class="toc__link" href="#istilah-yang-perlu-dibedakan">Istilah yang perlu dibedakan</a></li><li><a class="toc__link" href="#mengumpulkan-datanya">Mengumpulkan datanya</a></li><li><a class="toc__link" href="#memandu-wawancara">Memandu wawancara</a></li><li><a class="toc__link" href="#menulis-pernyataan-tugas">Menulis pernyataan tugas</a></li><li><a class="toc__link" href="#memilih-tugas-yang-inti">Memilih tugas yang inti</a></li><li><a class="toc__link" href="#dari-tugas-ke-syarat-orang">Dari tugas ke syarat orang</a></li><li><a class="toc__link" href="#menguji-setiap-syarat">Menguji setiap syarat</a></li><li><a class="toc__link" href="#contoh-uraian-jabatan">Contoh uraian jabatan</a></li><li><a class="toc__link" href="#kompetensi-yang-bisa-diamati">Kompetensi yang bisa diamati</a></li><li><a class="toc__link" href="#menilai-bobot-jabatan">Menilai bobot jabatan</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> <a href="latihan/latihan-hr-lanjutan.xlsx">latihan-hr-lanjutan.xlsx</a>, sheet Bobot_Jabatan.</p>
+<h2 id="kenapa-semuanya-bermula-di-sini">Kenapa semuanya bermula di sini<a class="heading-anchor" href="#kenapa-semuanya-bermula-di-sini" aria-label="Tautan ke bagian Kenapa semuanya bermula di sini">#</a></h2>
+<p>Lowongan yang ditulis tanpa analisis biasanya hasil salin tempel dari internet: "mampu bekerja di bawah tekanan, menguasai Microsoft Office, berpenampilan menarik". Tidak ada yang tahu kenapa syarat itu ada. Akibatnya merembet.</p>
+
+<ul>
+<li><strong>Rekrutmen</strong> menyaring dengan syarat yang salah.</li>
+<li><strong>Penilaian kinerja</strong> mengukur hal yang bukan tugas orangnya.</li>
+<li><strong>Pelatihan</strong> mengajarkan yang tidak dibutuhkan.</li>
+<li><strong>Gaji</strong> ditentukan oleh siapa yang paling pandai menawar.</li>
+</ul>
+<p>Satu analisis yang baik memperbaiki keempatnya sekaligus.</p>
+<h2 id="istilah-yang-perlu-dibedakan">Istilah yang perlu dibedakan<a class="heading-anchor" href="#istilah-yang-perlu-dibedakan" aria-label="Tautan ke bagian Istilah yang perlu dibedakan">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Artinya</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tugas</td>
+<td>kegiatan dengan hasil yang jelas</td>
+<td>menyusun laporan turnover bulanan</td>
+</tr>
+<tr>
+<td>Jabatan</td>
+<td>sekumpulan tugas dan tanggung jawab</td>
+<td>Analis Data SDM</td>
+</tr>
+<tr>
+<td>Uraian jabatan</td>
+<td>isi pekerjaannya</td>
+<td>tugas, hasil, wewenang, hubungan kerja</td>
+</tr>
+<tr>
+<td>Spesifikasi jabatan</td>
+<td>syarat orangnya</td>
+<td>pengetahuan, keterampilan, kemampuan</td>
+</tr>
+<tr>
+<td>Kompetensi</td>
+<td>perilaku yang membedakan kinerja baik dan biasa</td>
+<td>menjelaskan angka ke orang yang bukan analis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Di psikologi industri, syarat orang dirangkum dalam <strong>KSAO</strong>: <em>knowledge</em> (yang diketahui), <em>skill</em> (yang bisa dilakukan karena latihan), <em>ability</em> (kemampuan dasar, misalnya penalaran angka), dan <em>other</em> (hal lain seperti sertifikat atau bersedia kerja malam).</p>
+<h2 id="mengumpulkan-datanya">Mengumpulkan datanya<a class="heading-anchor" href="#mengumpulkan-datanya" aria-label="Tautan ke bagian Mengumpulkan datanya">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Kuat untuk</th>
+<th>Lemahnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wawancara pemegang jabatan</td>
+<td>pekerjaan kantor, keputusan yang tidak terlihat</td>
+<td>orang cenderung membesarkan perannya</td>
+</tr>
+<tr>
+<td>Pengamatan langsung</td>
+<td>pekerjaan fisik dan berulang</td>
+<td>orang berubah saat diamati, dan pikiran tidak terlihat</td>
+</tr>
+<tr>
+<td>Kuesioner</td>
+<td>banyak pemegang jabatan sekaligus</td>
+<td>jawabannya dangkal</td>
+</tr>
+<tr>
+<td>Catatan harian kerja</td>
+<td>pekerjaan yang berubah tiap hari</td>
+<td>sering tidak diisi</td>
+</tr>
+<tr>
+<td>Kejadian penting (<em>critical incident</em>)</td>
+<td>menemukan perilaku yang membedakan hasil</td>
+<td>butuh waktu dan ingatan yang baik</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pakai minimal dua. Yang paling umum: wawancara pemegang jabatan, lalu dikonfirmasi ke atasannya. Kalau keduanya bercerita hal yang berbeda, kamu baru saja menemukan sumber konflik yang sebenarnya.</p>
+<h2 id="memandu-wawancara">Memandu wawancara<a class="heading-anchor" href="#memandu-wawancara" aria-label="Tautan ke bagian Memandu wawancara">#</a></h2>
+<p>Buka dengan menjelaskan tujuannya. Banyak orang mengira wawancara ini untuk mencari kesalahan atau mengurangi pegawai.</p>
+<blockquote>
+<p>"Saya ingin memahami pekerjaannya, bukan menilai Bapak. Hasilnya akan Bapak baca dulu sebelum dipakai."</p>
+</blockquote>
+<p>Lalu ikuti urutan ini:</p>
+<ol>
+<li>Dalam satu kalimat, jabatan ini ada untuk apa?</li>
+<li>Ceritakan hari kerja terakhir Anda, dari datang sampai pulang.</li>
+<li>Apa yang hanya terjadi seminggu sekali, sebulan sekali, setahun sekali?</li>
+<li>Dari semua itu, mana yang kalau salah akibatnya paling besar?</li>
+<li>Keputusan apa yang boleh Anda ambil sendiri? Mana yang harus bertanya dulu?</li>
+<li>Dengan siapa saja Anda bekerja, dan untuk urusan apa?</li>
+<li>Alat atau program apa yang dipakai?</li>
+<li>Ceritakan satu kejadian ketika pekerjaan ini berjalan sangat baik. Apa yang Anda lakukan?</li>
+<li>Ceritakan satu kejadian yang kacau. Apa penyebabnya?</li>
+<li>Kalau ada orang baru, apa yang harus sudah bisa di hari pertama, dan apa yang bisa diajarkan?</li>
+</ol>
+<p>Pertanyaan 8 dan 9 yang paling berharga. Dari dua cerita itu biasanya muncul kompetensi yang sebenarnya, yang tidak akan disebut kalau kamu bertanya "kompetensi apa yang dibutuhkan?".</p>
+<h2 id="menulis-pernyataan-tugas">Menulis pernyataan tugas<a class="heading-anchor" href="#menulis-pernyataan-tugas" aria-label="Tautan ke bagian Menulis pernyataan tugas">#</a></h2>
+<p>Rumusnya: <strong>kata kerja + objek + untuk apa</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kabur</th>
+<th>Jelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bertanggung jawab atas data karyawan</td>
+<td>Memperbarui data karyawan di sistem setiap hari supaya payroll tidak salah bayar</td>
+</tr>
+<tr>
+<td>Membantu rekrutmen</td>
+<td>Menjadwalkan wawancara dan mengabari kandidat dalam dua hari kerja</td>
+</tr>
+<tr>
+<td>Mengurus laporan</td>
+<td>Menyusun laporan turnover bulanan untuk rapat direksi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hindari "membantu", "terlibat dalam", dan "dan lain-lain". Kata-kata itu yang nanti dipakai saat orang saling melempar tanggung jawab.</p>
+<h2 id="memilih-tugas-yang-inti">Memilih tugas yang inti<a class="heading-anchor" href="#memilih-tugas-yang-inti" aria-label="Tautan ke bagian Memilih tugas yang inti">#</a></h2>
+<p>Kamu akan mendapat 20 sampai 40 pernyataan. Minta pemegang jabatan dan atasannya memberi nilai 1 sampai 5 untuk dua hal: seberapa <strong>penting</strong> dan seberapa <strong>sering</strong>. Di Excel, dengan Penting di B dan Sering di C:</p>
+<pre><code>D2  Bobot   =B2*2+C2</code></pre>
+<p>Kepentingan dikali dua supaya tugas langka yang akibatnya besar tidak kalah oleh rutinitas. Contoh untuk Analis Data SDM:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tugas</th>
+<th style="text-align: right;">Penting</th>
+<th style="text-align: right;">Sering</th>
+<th style="text-align: right;">Bobot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menyusun laporan turnover bulanan</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Memeriksa kewajaran data payroll</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Menjawab permintaan data manajer</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Memperbarui dashboard</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Mengarsipkan formulir</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ambil 6 sampai 10 teratas. Uraian jabatan berisi tiga puluh tugas tidak akan dibaca siapa pun.</p>
+<h2 id="dari-tugas-ke-syarat-orang">Dari tugas ke syarat orang<a class="heading-anchor" href="#dari-tugas-ke-syarat-orang" aria-label="Tautan ke bagian Dari tugas ke syarat orang">#</a></h2>
+<p>Untuk setiap tugas inti, tanyakan: apa yang harus diketahui atau dikuasai seseorang untuk mengerjakannya? Lalu pisahkan mana yang wajib <strong>sejak hari pertama</strong> dan mana yang bisa dilatih dalam tiga bulan.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tugas</th>
+<th>Syarat</th>
+<th>Kapan harus bisa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laporan turnover</td>
+<td>Excel: PivotTable dan COUNTIFS</td>
+<td>hari pertama</td>
+</tr>
+<tr>
+<td>Laporan turnover</td>
+<td>paham rumus turnover perusahaan</td>
+<td>bisa dilatih</td>
+</tr>
+<tr>
+<td>Menjawab manajer</td>
+<td>menjelaskan angka dengan bahasa sederhana</td>
+<td>hari pertama</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Power BI</td>
+<td>bisa dilatih</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hanya kolom "hari pertama" yang masuk lowongan sebagai syarat wajib. Sisanya nilai tambah. Dengan cara ini daftar syarat biasanya menyusut separuh, dan jumlah pelamar yang cocok naik.</p>
+<h2 id="menguji-setiap-syarat">Menguji setiap syarat<a class="heading-anchor" href="#menguji-setiap-syarat" aria-label="Tautan ke bagian Menguji setiap syarat">#</a></h2>
+<p>Satu pertanyaan cukup: <strong>apakah orang tanpa syarat ini pasti gagal?</strong> Kalau jawabannya "belum tentu", hapus.</p>
+<ul>
+<li><em>Minimal S1 semua jurusan.</em> Kenapa S1 kalau jurusannya bebas? Kemungkinan yang dicari sebenarnya kemampuan menulis atau berpikir runtut. Uji langsung dengan tugas kecil.</li>
+<li><em>Usia maksimal 27 tahun.</em> Hampir tidak pernah berhubungan dengan pekerjaannya. Surat Edaran Menaker Nomor M/6/HK.04/V/2025 melarang diskriminasi dalam rekrutmen, termasuk batas usia yang tidak terkait kebutuhan jabatan.</li>
+<li><em>Pengalaman 3 tahun.</em> Tiga tahun mengerjakan apa? Ganti dengan "pernah menyusun laporan bulanan dari data mentah".</li>
+</ul>
+<h2 id="contoh-uraian-jabatan">Contoh uraian jabatan<a class="heading-anchor" href="#contoh-uraian-jabatan" aria-label="Tautan ke bagian Contoh uraian jabatan">#</a></h2>
+<blockquote>
+<p><strong>Analis Data SDM</strong> · melapor ke Manajer HR</p>
+<p><strong>Tujuan jabatan:</strong> memastikan keputusan tentang karyawan dibuat dengan angka yang benar.</p>
+<p><strong>Tugas inti</strong>
+1. Menyusun laporan turnover, headcount, dan absensi setiap bulan untuk rapat direksi.
+2. Memeriksa kewajaran data payroll sebelum dibayar.
+3. Menjawab permintaan data dari manajer dalam dua hari kerja.
+4. Menjaga definisi metrik dan dashboard supaya seragam.</p>
+<p><strong>Wewenang:</strong> boleh menahan laporan kalau datanya belum lolos pemeriksaan. Tidak berwenang membuka data gaji perorangan ke luar tim HR.</p>
+<p><strong>Ukuran berhasil:</strong> laporan terbit paling lambat tanggal 5, tanpa koreksi setelah rapat.</p>
+<p><strong>Syarat hari pertama:</strong> PivotTable dan COUNTIFS, menjelaskan angka ke orang awam, menjaga kerahasiaan.</p>
+<p><strong>Bisa dipelajari di sini:</strong> SQL, Power BI, definisi metrik perusahaan.</p>
+</blockquote>
+<p>Satu halaman. Ada tujuan, wewenang, dan ukuran berhasilnya. Tiga bagian itu yang paling sering hilang, padahal dari sanalah KPI disusun.</p>
+<h2 id="kompetensi-yang-bisa-diamati">Kompetensi yang bisa diamati<a class="heading-anchor" href="#kompetensi-yang-bisa-diamati" aria-label="Tautan ke bagian Kompetensi yang bisa diamati">#</a></h2>
+<p>"Komunikatif" tidak bisa dinilai. Tulis sebagai perilaku yang bertingkat, supaya dua penilai yang berbeda memberi nilai yang mirip:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tingkat</th>
+<th>Menjelaskan angka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Membacakan angka dari tabel</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Menjelaskan arti angka dan perbandingannya</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Menyesuaikan penjelasan dengan pendengar, dan mengecek pemahamannya</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mengubah pertanyaan kabur jadi analisis, lalu mengajak pendengar mengambil keputusan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk satu jabatan, cukup empat sampai enam kompetensi. Rubrik ini bisa langsung dipakai di wawancara terstruktur dan penilaian kinerja.</p>
+<h2 id="menilai-bobot-jabatan">Menilai bobot jabatan<a class="heading-anchor" href="#menilai-bobot-jabatan" aria-label="Tautan ke bagian Menilai bobot jabatan">#</a></h2>
+<p>Sekarang pertanyaan yang sulit: siapa yang seharusnya digaji lebih tinggi, Staf Pajak atau Supervisor Gudang? Menebak berarti mengundang pertengkaran. <strong>Sistem poin</strong> membuat alasannya terlihat.</p>
+<ol>
+<li>Pilih faktor yang dihargai perusahaan, beri bobot sampai jumlahnya 100 persen.</li>
+<li>Nilai tiap jabatan 1 sampai 5 di setiap faktor, bersama panel berisi tiga sampai lima orang.</li>
+<li>Hitung poinnya. Di file latihan: nilai tertimbang dikali 200.</li>
+</ol>
+<p>Buka sheet Bobot_Jabatan. Bobotnya Pengetahuan 35 persen, Masalah 25, Tanggung jawab 30, Kondisi kerja 10:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Jabatan</th>
+<th style="text-align: right;">Poin</th>
+<th style="text-align: right;">Grade</th>
+<th style="text-align: right;">Gaji sekarang</th>
+<th style="text-align: right;">Menurut garis</th>
+<th style="text-align: right;">Selisih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manajer Keuangan</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">26.500.000</td>
+<td style="text-align: right;">21.380.000</td>
+<td style="text-align: right;">+24%</td>
+</tr>
+<tr>
+<td>Supervisor Sales</td>
+<td style="text-align: right;">690</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13.200.000</td>
+<td style="text-align: right;">12.790.000</td>
+<td style="text-align: right;">+3%</td>
+</tr>
+<tr>
+<td>Analis Data</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9.600.000</td>
+<td style="text-align: right;">10.930.000</td>
+<td style="text-align: right;">-12%</td>
+</tr>
+<tr>
+<td>Supervisor Gudang</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9.100.000</td>
+<td style="text-align: right;">10.460.000</td>
+<td style="text-align: right;">-13%</td>
+</tr>
+<tr>
+<td>Staf Pajak</td>
+<td style="text-align: right;">570</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8.300.000</td>
+<td style="text-align: right;">9.780.000</td>
+<td style="text-align: right;">-15%</td>
+</tr>
+<tr>
+<td>Rekruter</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7.800.000</td>
+<td style="text-align: right;">8.360.000</td>
+<td style="text-align: right;">-7%</td>
+</tr>
+<tr>
+<td>Admin HR</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6.200.000</td>
+<td style="text-align: right;">5.590.000</td>
+<td style="text-align: right;">+11%</td>
+</tr>
+<tr>
+<td>Operator Gudang</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5.700.000</td>
+<td style="text-align: right;">4.890.000</td>
+<td style="text-align: right;">+17%</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Menurut garis" adalah gaji yang wajar untuk poin sebesar itu kalau perusahaan konsisten dengan dirinya sendiri. Cara membacanya:</p>
+<ul>
+<li><strong>Staf Pajak dan Supervisor Gudang</strong> dibayar jauh di bawah bobotnya. Mereka calon resign berikutnya.</li>
+<li><strong>Operator Gudang</strong> di atas garis karena ada batas upah minimum. Itu wajar, bukan kesalahan.</li>
+<li><strong>Manajer Keuangan</strong> di atas garis. Bisa karena pasar, bisa karena sejarah. Cari alasannya sebelum ada yang bertanya.</li>
+</ul>
+<p>Yang dinilai adalah <strong>jabatannya, bukan orangnya</strong>. Kinerja orang masuk lewat posisi gajinya di dalam rentang, seperti compa-ratio di modul Gaji dan aturan kerja. UU Nomor 27 Tahun 2026 mewajibkan perusahaan menyusun struktur dan skala upah, dan sistem poin adalah salah satu cara menyusunnya.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uraian jabatan tidak pernah dibuka lagi</td>
+<td>terlalu panjang, tidak dipakai di proses lain</td>
+<td>satu halaman, jadikan dasar KPI dan lowongan</td>
+</tr>
+<tr>
+<td>Semua jabatan "penting sekali"</td>
+<td>penilai menilai orangnya</td>
+<td>tutup nama pemegangnya saat menilai</td>
+</tr>
+<tr>
+<td>Syarat terlalu tinggi, pelamar sedikit</td>
+<td>syarat tidak pernah diuji</td>
+<td>tanyakan "pasti gagal?" untuk setiap syarat</td>
+</tr>
+<tr>
+<td>Pemegang jabatan menolak hasilnya</td>
+<td>tidak dilibatkan</td>
+<td>minta ia membaca dan mengoreksi drafnya</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-9.1"><p class="soal__no">9.1</p><div class="soal__isi"><p>Perbaiki pernyataan tugas ini: "Terlibat dalam kegiatan pelatihan karyawan dan hal-hal lain yang berhubungan."</p><details><summary>Lihat jawaban</summary><p>Contoh: "Menyiapkan ruang, peserta, dan materi pelatihan supaya kelas mulai tepat waktu", dan "Mengirim evaluasi ke peserta dalam sehari setelah pelatihan untuk menilai hasilnya". Satu kalimat kabur biasanya menyembunyikan dua atau tiga tugas.</p></details></div></div>
+<div class="soal" id="soal-9.2"><p class="soal__no">9.2</p><div class="soal__isi"><p>Buka sheet Bobot_Jabatan. Ubah bobot Kondisi kerja dari 10 persen jadi 25 persen, dan Pengetahuan dari 35 jadi 20. Jabatan mana yang poinnya paling banyak naik, dan apa artinya?</p><details><summary>Lihat jawaban</summary><p>Operator Gudang, dari 260 jadi 350 poin, disusul Supervisor Gudang yang tetap 600. Jabatan yang kondisi kerjanya berat naik, sedangkan yang bertumpu pada pengetahuan turun, misalnya Analis Data dari 620 jadi 530. Memilih bobot berarti memilih apa yang dihargai perusahaan. Itu keputusan direksi, bukan keputusan Excel.</p></details></div></div>
+<div class="soal" id="soal-9.3"><p class="soal__no">9.3</p><div class="soal__isi"><p>Sebuah lowongan admin toko mensyaratkan: S1, usia maksimal 25, pengalaman 2 tahun, bisa Excel, jujur. Pertahankan, ubah, atau hapus masing-masing, beserta alasannya.</p><details><summary>Lihat jawaban</summary><p>S1: hapus, tugasnya bisa dikerjakan lulusan SMA/SMK. Usia 25: hapus, tidak berhubungan dengan pekerjaan dan berisiko diskriminatif. Pengalaman 2 tahun: ubah jadi "pernah mencatat penjualan atau stok". Excel: pertahankan, tapi sebutkan tingkatnya, lalu uji dengan tugas 10 menit. Jujur: hapus dari daftar syarat karena tidak bisa dibuktikan dari lamaran. Periksa lewat referensi dan sistem kontrol kas.</p></details></div></div>
+<p><strong>9.4 (praktik)</strong> Wawancarai satu orang tentang pekerjaannya selama 30 menit dengan sepuluh pertanyaan di atas. Tulis uraian jabatan satu halaman, lalu minta ia mengoreksinya. Catat berapa banyak yang ia ubah.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="hr-09" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Analisis jabatan &amp; kompetensi</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "hr-09", "title": "Analisis jabatan & kompetensi", "questions": [{"id": "hr-09-01", "q": "Apa bedanya uraian jabatan dan spesifikasi jabatan?", "options": ["Yang pertama untuk atasan, yang kedua untuk staf", "Yang pertama ditulis HR, yang kedua ditulis direktur", "Keduanya sama, hanya beda nama", "Yang pertama tentang pekerjaannya, yang kedua tentang syarat orangnya"], "answer": 3, "explain": "Uraian menjawab \"apa yang dikerjakan\", spesifikasi menjawab \"siapa yang bisa\"."}, {"id": "hr-09-02", "q": "Pernyataan tugas mana yang paling baik?", "options": ["Membantu urusan laporan dan lain-lain", "Menyusun laporan absensi bulanan untuk rapat direksi", "Bertanggung jawab atas absensi", "Terlibat dalam pengelolaan data"], "answer": 1, "explain": "Kata kerja yang jelas, objek, dan tujuannya."}, {"id": "hr-09-03", "q": "Kenapa wawancara pemegang jabatan perlu dikonfirmasi ke atasannya?", "options": ["Orang bisa membesarkan atau melupakan bagian pekerjaannya", "Supaya wawancaranya lebih lama", "Atasan selalu lebih benar", "Karena diwajibkan undang-undang"], "answer": 0, "explain": "Perbedaan jawaban keduanya sering jadi temuan yang paling berguna."}, {"id": "hr-09-04", "q": "Pertanyaan mana yang paling mungkin memunculkan kompetensi yang sebenarnya?", "options": ["Berapa lama Anda bekerja di sini", "Kompetensi apa yang dibutuhkan di jabatan ini", "Ceritakan satu kejadian ketika pekerjaan ini berjalan sangat baik", "Apakah Anda orang yang komunikatif"], "answer": 2, "explain": "Itu teknik kejadian penting. Perilaku nyata muncul dari cerita, bukan dari daftar istilah."}, {"id": "hr-09-05", "q": "Cara menguji apakah sebuah syarat layak ditulis sebagai wajib?", "options": ["Menambahkannya supaya pelamar tidak terlalu banyak", "Melihat apakah perusahaan lain juga menuliskannya", "Menanyakan apakah orang tanpa syarat itu pasti gagal", "Menanyakan pendapat pemegang jabatan yang lama"], "answer": 2, "explain": "Kalau jawabannya \"belum tentu\", jadikan nilai tambah atau hapus."}, {"id": "hr-09-06", "q": "Dalam sistem poin, yang dinilai apa?", "options": ["Kinerja orang yang sedang menjabat", "Jabatannya, tanpa melihat siapa yang memegangnya", "Gaji pasar untuk jabatan itu", "Lama bekerja pemegang jabatan"], "answer": 1, "explain": "Kinerja dan pengalaman orang masuk lewat posisi gajinya di dalam rentang."}, {"id": "hr-09-07", "q": "Staf Pajak dibayar 15 persen di bawah garis. Artinya?", "options": ["Ia melanggar aturan pajak", "Kinerjanya 15 persen di bawah rata-rata", "Gajinya lebih rendah dari yang sepadan dengan bobot jabatannya", "Poin jabatannya salah hitung"], "answer": 2, "explain": "Garis menunjukkan gaji yang konsisten dengan jabatan lain di perusahaan yang sama."}, {"id": "hr-09-08", "q": "Kenapa Penting diberi bobot lebih besar daripada Sering?", "options": ["Karena Excel mengurutkan dari yang penting", "Tugas langka bisa berakibat besar kalau salah", "Tugas sering selalu mudah", "Supaya jumlah nilainya genap"], "answer": 1, "explain": "Menghitung pesangon mungkin jarang, tapi sekali salah akibatnya panjang."}, {"id": "hr-09-09", "q": "Rubrik kompetensi yang baik berisi apa?", "options": ["Skor kepribadian pemegang jabatan", "Kata sifat seperti komunikatif dan tangguh", "Daftar gelar dan sertifikat", "Perilaku yang bisa diamati di tiap tingkat"], "answer": 3, "explain": "Dengan perilaku yang jelas, dua penilai akan memberi nilai yang mirip."}, {"id": "hr-09-10", "q": "Berapa banyak tugas inti yang sebaiknya ada di uraian jabatan?", "options": ["Tepat 30", "Sekitar 6 sampai 10", "Cukup satu", "Sebanyak mungkin supaya lengkap"], "answer": 1, "explain": "Yang panjang tidak dibaca. Ambil yang bobotnya paling tinggi."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-06-engagement-dan-hubungan-karyawan.html"><span class="pager__hint">Sebelumnya, Junior</span><span class="pager__title">Engagement &amp; hubungan karyawan</span></a><a class="pager__link pager__link--next" href="hr-10-payroll.html"><span class="pager__hint">Berikutnya, Intermediate</span><span class="pager__title">Payroll dari absensi ke gaji</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perencanaan tenaga kerja | HR</title>
+  <meta name="description" content="Meramal kebutuhan orang tahun depan, menghitung anggarannya, dan menyiapkan skenario sebelum masalahnya datang.">
+  <meta name="theme-color" content="#070808">
+  <script>try{if(localStorage.getItem('bdh:tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch(e){}document.documentElement.classList.add('siap')</script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="hr-11-perencanaan-tenaga-kerja" data-jalur="hr" data-minutes="95">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/12</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li><li><a class="side-nav__link" href="da-04-excel-lookup-tanggal-teks.html" data-slug="da-04-excel-lookup-tanggal-teks"><span class="side-nav__code">2.1</span><span class="side-nav__label">Lookup, tanggal, teks</span></a></li><li><a class="side-nav__link" href="da-05-excel-data-cleaning.html" data-slug="da-05-excel-data-cleaning"><span class="side-nav__code">2.2</span><span class="side-nav__label">Data cleaning</span></a></li><li><a class="side-nav__link" href="da-06-excel-pivottable.html" data-slug="da-06-excel-pivottable"><span class="side-nav__code">2.3</span><span class="side-nav__label">PivotTable</span></a></li><li><a class="side-nav__link" href="da-07-excel-visualisasi-dashboard.html" data-slug="da-07-excel-visualisasi-dashboard"><span class="side-nav__code">3.1</span><span class="side-nav__label">Visualisasi &amp; dashboard</span></a></li><li><a class="side-nav__link" href="da-08-statistik-untuk-analis.html" data-slug="da-08-statistik-untuk-analis"><span class="side-nav__code">3.2</span><span class="side-nav__label">Statistik untuk analis</span></a></li><li><a class="side-nav__link" href="da-10-power-query.html" data-slug="da-10-power-query"><span class="side-nav__code">3.3</span><span class="side-nav__label">Power Query</span></a></li><li><a class="side-nav__link" href="da-11-model-data-dan-dax.html" data-slug="da-11-model-data-dan-dax"><span class="side-nav__code">4.1</span><span class="side-nav__label">Model data &amp; DAX</span></a></li><li><a class="side-nav__link" href="da-12-skenario-dan-peramalan.html" data-slug="da-12-skenario-dan-peramalan"><span class="side-nav__code">4.2</span><span class="side-nav__label">Skenario &amp; peramalan</span></a></li><li><a class="side-nav__link" href="da-09-langkah-berikutnya.html" data-slug="da-09-langkah-berikutnya"><span class="side-nav__code">4.3</span><span class="side-nav__label">Dari angka ke keputusan</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/12</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li><li><a class="side-nav__link" href="sq-03-menggabungkan-tabel.html" data-slug="sq-03-menggabungkan-tabel"><span class="side-nav__code">2.1</span><span class="side-nav__label">Menggabungkan tabel</span></a></li><li><a class="side-nav__link" href="sq-06-subquery-dan-himpunan.html" data-slug="sq-06-subquery-dan-himpunan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Subquery &amp; himpunan</span></a></li><li><a class="side-nav__link" href="sq-07-merancang-tabel.html" data-slug="sq-07-merancang-tabel"><span class="side-nav__code">2.3</span><span class="side-nav__label">Merancang tabel</span></a></li><li><a class="side-nav__link" href="sq-04-query-bertingkat.html" data-slug="sq-04-query-bertingkat"><span class="side-nav__code">3.1</span><span class="side-nav__label">Query bertingkat &amp; studi kasus</span></a></li><li><a class="side-nav__link" href="sq-08-window-function.html" data-slug="sq-08-window-function"><span class="side-nav__code">3.2</span><span class="side-nav__label">Window function</span></a></li><li><a class="side-nav__link" href="sq-09-kohort-dan-funnel.html" data-slug="sq-09-kohort-dan-funnel"><span class="side-nav__code">3.3</span><span class="side-nav__label">Kohort, funnel, dan tren</span></a></li><li><a class="side-nav__link" href="sq-10-query-cepat.html" data-slug="sq-10-query-cepat"><span class="side-nav__code">4.1</span><span class="side-nav__label">Query cepat</span></a></li><li><a class="side-nav__link" href="sq-11-model-dan-kualitas-data.html" data-slug="sq-11-model-dan-kualitas-data"><span class="side-nav__code">4.2</span><span class="side-nav__label">Model &amp; kualitas data</span></a></li><li><a class="side-nav__link" href="sq-12-kasus-senior.html" data-slug="sq-12-kasus-senior"><span class="side-nav__code">4.3</span><span class="side-nav__label">Kasus senior &amp; wawancara</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/12</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li><li><a class="side-nav__link" href="py-03-meringkas-dan-membersihkan.html" data-slug="py-03-meringkas-dan-membersihkan"><span class="side-nav__code">2.1</span><span class="side-nav__label">Meringkas &amp; membersihkan</span></a></li><li><a class="side-nav__link" href="py-06-tanggal-dan-teks.html" data-slug="py-06-tanggal-dan-teks"><span class="side-nav__code">2.2</span><span class="side-nav__label">Tanggal &amp; teks</span></a></li><li><a class="side-nav__link" href="py-04-grafik-dan-statistik.html" data-slug="py-04-grafik-dan-statistik"><span class="side-nav__code">2.3</span><span class="side-nav__label">Grafik &amp; laporan</span></a></li><li><a class="side-nav__link" href="py-07-uji-hipotesis-dan-regresi.html" data-slug="py-07-uji-hipotesis-dan-regresi"><span class="side-nav__code">3.1</span><span class="side-nav__label">Uji hipotesis &amp; regresi</span></a></li><li><a class="side-nav__link" href="py-08-sql-api-json.html" data-slug="py-08-sql-api-json"><span class="side-nav__code">3.2</span><span class="side-nav__label">SQL, API, dan JSON</span></a></li><li><a class="side-nav__link" href="py-09-laporan-otomatis.html" data-slug="py-09-laporan-otomatis"><span class="side-nav__code">3.3</span><span class="side-nav__label">Laporan yang jalan sendiri</span></a></li><li><a class="side-nav__link" href="py-10-machine-learning.html" data-slug="py-10-machine-learning"><span class="side-nav__code">4.1</span><span class="side-nav__label">Machine learning</span></a></li><li><a class="side-nav__link" href="py-11-kode-yang-bisa-dipercaya.html" data-slug="py-11-kode-yang-bisa-dipercaya"><span class="side-nav__code">4.2</span><span class="side-nav__label">Kode yang bisa dipercaya</span></a></li><li><a class="side-nav__link" href="py-12-proyek-akhir.html" data-slug="py-12-proyek-akhir"><span class="side-nav__code">4.3</span><span class="side-nav__label">Proyek akhir</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/12</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li><li><a class="side-nav__link" href="hr-04-manajemen-kinerja.html" data-slug="hr-04-manajemen-kinerja"><span class="side-nav__code">2.1</span><span class="side-nav__label">Manajemen kinerja</span></a></li><li><a class="side-nav__link" href="hr-05-kompensasi-dan-aturan-ketenagakerjaan.html" data-slug="hr-05-kompensasi-dan-aturan-ketenagakerjaan"><span class="side-nav__code">2.2</span><span class="side-nav__label">Gaji &amp; aturan kerja</span></a></li><li><a class="side-nav__link" href="hr-06-engagement-dan-hubungan-karyawan.html" data-slug="hr-06-engagement-dan-hubungan-karyawan"><span class="side-nav__code">2.3</span><span class="side-nav__label">Engagement &amp; hubungan karyawan</span></a></li><li><a class="side-nav__link" href="hr-09-analisis-jabatan.html" data-slug="hr-09-analisis-jabatan"><span class="side-nav__code">3.1</span><span class="side-nav__label">Analisis jabatan &amp; kompetensi</span></a></li><li><a class="side-nav__link" href="hr-10-payroll.html" data-slug="hr-10-payroll"><span class="side-nav__code">3.2</span><span class="side-nav__label">Payroll dari absensi ke gaji</span></a></li><li><a class="side-nav__link" href="hr-07-people-analytics.html" data-slug="hr-07-people-analytics"><span class="side-nav__code">3.3</span><span class="side-nav__label">People analytics: studi kasus</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="hr-11-perencanaan-tenaga-kerja.html" data-slug="hr-11-perencanaan-tenaga-kerja"><span class="side-nav__code">4.1</span><span class="side-nav__label">Perencanaan tenaga kerja</span></a></li><li><a class="side-nav__link" href="hr-12-desain-organisasi.html" data-slug="hr-12-desain-organisasi"><span class="side-nav__code">4.2</span><span class="side-nav__label">Desain organisasi &amp; perubahan</span></a></li><li><a class="side-nav__link" href="hr-08-karier-dan-portofolio.html" data-slug="hr-08-karier-dan-portofolio"><span class="side-nav__code">4.3</span><span class="side-nav__label">Karier &amp; portofolio</span></a></li></ul></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+          <button type="button" class="icon-btn" id="tema" aria-pressed="false" aria-label="Lembar baca gelap"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="index.html#kotak-hr">HR</a><span>Senior</span><span>Modul 1 dari 3</span></nav><h1>Perencanaan tenaga kerja</h1><p class="bab__lead">Berhenti merekrut karena panik. Kamu akan menghitung berapa orang yang dibutuhkan tahun depan, kapan mulai mencari, berapa biayanya, dan apa yang dilakukan kalau perkiraannya meleset.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Meramal kebutuhan orang tahun depan</li><li>Menghitung anggaran headcount</li><li>Menyiapkan skenario perekrutan</li></ul></div><p class="bab__info">Sekitar 1 jam 35 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="hr"><img class="batu__siang" src="assets/batu/raflesia-0.webp" width="720" height="720" alt="" decoding="async"><img class="batu__senter" src="assets/batu/raflesia-0-senter.webp" width="720" height="720" alt="" decoding="async"></span><p><b data-tahap-untuk="hr">Bongkahan</b><br><span data-langkah-untuk="hr">0 dari 28 langkah HR</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#pertanyaan-yang-dijawab">Pertanyaan yang dijawab</a></li><li><a class="toc__link" href="#langkah-1-berapa-yang-dibutuhkan">Langkah 1: berapa yang dibutuhkan</a></li><li><a class="toc__link" href="#langkah-2-berapa-yang-akan-pergi">Langkah 2: berapa yang akan pergi</a></li><li><a class="toc__link" href="#langkah-3-menghitung-selisihnya">Langkah 3: menghitung selisihnya</a></li><li><a class="toc__link" href="#langkah-4-kapan-mulai-mencari">Langkah 4: kapan mulai mencari</a></li><li><a class="toc__link" href="#langkah-5-berapa-biayanya">Langkah 5: berapa biayanya</a></li><li><a class="toc__link" href="#skenario-bagaimana-kalau">Skenario: bagaimana kalau</a></li><li><a class="toc__link" href="#merekrut-bukan-satu-satunya-jawaban">Merekrut bukan satu-satunya jawaban</a></li><li><a class="toc__link" href="#kursi-yang-tidak-boleh-kosong">Kursi yang tidak boleh kosong</a></li><li><a class="toc__link" href="#menyajikannya">Menyajikannya</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p><strong>Siapkan:</strong> <a href="latihan/latihan-hr-lanjutan.xlsx">latihan-hr-lanjutan.xlsx</a>, sheet Rencana_Orang.</p>
+<h2 id="pertanyaan-yang-dijawab">Pertanyaan yang dijawab<a class="heading-anchor" href="#pertanyaan-yang-dijawab" aria-label="Tautan ke bagian Pertanyaan yang dijawab">#</a></h2>
+<p>Direktur jarang bertanya "berapa headcount kita?". Yang ia tanyakan adalah: <em>dengan orang yang ada, target tahun depan bisa tercapai atau tidak?</em> Perencanaan tenaga kerja menerjemahkan target bisnis jadi jumlah orang, keahlian, waktu, dan uang.</p>
+
+<p>Pikirkan karyawan seperti air di dalam bak. Ada yang masuk lewat rekrutmen dan mutasi, ada yang keluar lewat resign, pensiun, dan mutasi. Kalau kamu hanya melihat tinggi airnya, kamu terlambat menyadari kebocorannya.</p>
+<h2 id="langkah-1-berapa-yang-dibutuhkan">Langkah 1: berapa yang dibutuhkan<a class="heading-anchor" href="#langkah-1-berapa-yang-dibutuhkan" aria-label="Tautan ke bagian Langkah 1: berapa yang dibutuhkan">#</a></h2>
+<p>Ada tiga cara menaksir kebutuhan, dari yang paling kasar:</p>
+<p><strong>Bertanya ke manajer.</strong> Cepat, tapi hampir semua manajer meminta lebih. Selalu minta alasannya dalam bentuk pekerjaan: "Pekerjaan apa yang tidak selesai karena kurang orang?"</p>
+<p><strong>Rasio.</strong> Hitung hubungan jumlah orang dengan sesuatu yang menggerakkan pekerjaannya:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th>Penggeraknya</th>
+<th>Contoh rasio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>target penjualan</td>
+<td>1 orang untuk Rp400 juta setahun</td>
+</tr>
+<tr>
+<td>Gudang</td>
+<td>jumlah kiriman</td>
+<td>1 orang untuk 900 kiriman sebulan</td>
+</tr>
+<tr>
+<td>Layanan pelanggan</td>
+<td>jumlah keluhan</td>
+<td>1 orang untuk 60 keluhan sehari</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>jumlah karyawan</td>
+<td>1 orang untuk 9 sampai 100 karyawan, tergantung tugasnya</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rasio dari internet hanya titik awal. Rasio perusahaanmu sendiri tiga tahun terakhir jauh lebih bisa dipercaya.</p>
+<p><strong>Beban kerja.</strong> Untuk pekerjaan yang berulang, hitung jamnya. Misalnya memproses satu lamaran butuh 25 menit, dan tahun depan ada 3.000 lamaran:</p>
+<pre><code>Jam dibutuhkan   3.000 x 25 / 60              = 1.250 jam
+Jam kerja efektif satu orang setahun:
+  hari kerja     240 - 12 cuti - 5 sakit      = 223 hari
+  per hari       8 jam x 75% efektif          = 6 jam
+                                              = 1.338 jam
+Orang            1.250 / 1.338                = 0,93</code></pre>
+<p>Angka 75 persen itu penting. Tidak ada manusia yang bekerja penuh delapan jam di luar rapat, email, dan istirahat. Perencanaan yang memakai 100 persen dijamin meleset.</p>
+<h2 id="langkah-2-berapa-yang-akan-pergi">Langkah 2: berapa yang akan pergi<a class="heading-anchor" href="#langkah-2-berapa-yang-akan-pergi" aria-label="Tautan ke bagian Langkah 2: berapa yang akan pergi">#</a></h2>
+<p>Ini bagian yang paling sering dilupakan. Target 35 orang Sales dari 28 orang sekarang kelihatannya butuh 7 orang. Padahal sebagian dari yang 28 akan keluar.</p>
+<p>Pakai turnover dua tahun terakhir sebagai perkiraan, dihitung per departemen:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th style="text-align: right;">Keluar 2025</th>
+<th style="text-align: right;">Keluar 2026</th>
+<th style="text-align: right;">Perkiraan 2027</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">32%</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">14%</td>
+</tr>
+<tr>
+<td>IT</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr>
+<td>Operasional</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr>
+<td>Keuangan</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6%</td>
+</tr>
+<tr>
+<td>HR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jangan memakai satu angka perusahaan untuk semuanya. Rata-rata 14,5 persen akan membuat Sales kekurangan enam orang dan HR kelebihan dua.</p>
+<p>Tambahkan yang bisa diketahui pasti: siapa yang pensiun tahun depan, siapa yang kontraknya habis, siapa yang cuti melahirkan. Data latihan kita belum punya karyawan mendekati usia pensiun, tapi perusahaan yang sudah tua sering kaget karena sepuluh orang seniornya lahir di tahun yang sama.</p>
+<h2 id="langkah-3-menghitung-selisihnya">Langkah 3: menghitung selisihnya<a class="heading-anchor" href="#langkah-3-menghitung-selisihnya" aria-label="Tautan ke bagian Langkah 3: menghitung selisihnya">#</a></h2>
+<pre><code>Perlu direkrut = target akhir - orang sekarang + yang akan keluar
+Yang akan keluar = turnover x rata-rata (sekarang, target)</code></pre>
+<p>Hasil dari sheet Rencana_Orang:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th style="text-align: right;">Sekarang</th>
+<th style="text-align: right;">Target</th>
+<th style="text-align: right;">Akan keluar</th>
+<th style="text-align: right;">Perlu direkrut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HR</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>IT</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Keuangan</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Legal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Operasional</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>179</strong></td>
+<td style="text-align: right;"><strong>195</strong></td>
+<td style="text-align: right;"><strong>24</strong></td>
+<td style="text-align: right;"><strong>40</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Perusahaan hanya bertambah 16 orang, tapi harus merekrut <strong>40</strong>. Lebih dari separuh pekerjaan rekrutmen tahun depan hanya untuk mengganti yang pergi. Kalimat itu yang seharusnya membuka presentasimu.</p>
+<h2 id="langkah-4-kapan-mulai-mencari">Langkah 4: kapan mulai mencari<a class="heading-anchor" href="#langkah-4-kapan-mulai-mencari" aria-label="Tautan ke bagian Langkah 4: kapan mulai mencari">#</a></h2>
+<p>Hitung mundur dari hari orangnya harus sudah produktif. Dari data rekrutmen kita, rata-rata 50 hari dari melamar sampai hari pertama bekerja.</p>
+<pre><code>Sales harus siap              1 April 2027
+Masa belajar 2 bulan          mulai kerja 1 Februari
+Melamar sampai masuk 50 hari  lamaran masuk pertengahan Desember
+Persetujuan dan iklan 2 minggu  mulai 1 Desember 2026</code></pre>
+<p>Jadi untuk target April, prosesnya sudah harus berjalan sekarang. Kalau rencananya baru disetujui Februari, tim Sales baru siap Juni. Sampaikan ini sebagai tanggal, bukan sebagai keluhan.</p>
+<p>Satu catatan lagi: jangan merekrut 17 orang sekaligus di bulan yang sama. Sesuaikan dengan kemampuan supervisor membimbing. Dua orang baru per supervisor per bulan sudah berat.</p>
+<h2 id="langkah-5-berapa-biayanya">Langkah 5: berapa biayanya<a class="heading-anchor" href="#langkah-5-berapa-biayanya" aria-label="Tautan ke bagian Langkah 5: berapa biayanya">#</a></h2>
+<p>Gaji bukan satu-satunya biaya. Untuk satu orang bergaji Rp9.700.000:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Dasar</th>
+<th style="text-align: right;">Per bulan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaji</td>
+<td></td>
+<td style="text-align: right;">9.700.000</td>
+</tr>
+<tr>
+<td>BPJS bagian perusahaan</td>
+<td>sekitar 10%</td>
+<td style="text-align: right;">993.000</td>
+</tr>
+<tr>
+<td>THR</td>
+<td>1/12 gaji</td>
+<td style="text-align: right;">808.000</td>
+</tr>
+<tr>
+<td>Cadangan pesangon dan kompensasi</td>
+<td>sekitar 4%</td>
+<td style="text-align: right;">388.000</td>
+</tr>
+<tr>
+<td><strong>Biaya sebenarnya</strong></td>
+<td>sekitar 1,23 x gaji</td>
+<td style="text-align: right;"><strong>11.889.000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Lalu masih ada biaya sekali bayar: iklan, waktu pewawancara, laptop, dan pelatihan. Di file latihan dipakai Rp6,5 juta per orang.</p>
+<p>Orang baru juga tidak bekerja setahun penuh. Sheet Rencana_Orang menganggap rata-rata enam bulan. Dengan kenaikan gaji 6 persen, hasilnya:</p>
+<pre><code>Biaya gaji 2027           Rp30.958.731.000
+Biaya merekrut            Rp   260.000.000
+Total anggaran orang      Rp31.218.731.000</code></pre>
+<p>Bandingkan dengan pilihan "tidak menambah siapa pun": tetap harus merekrut 23 orang pengganti, dan biayanya Rp29,6 miliar. Jadi tambahan 16 orang itu sebenarnya memakan sekitar Rp1,3 miliar di tahun pertama, bukan Rp31 miliar. Angka inilah yang harus dibandingkan dengan tambahan pendapatannya.</p>
+<p>UU Nomor 27 Tahun 2026 juga mewajibkan perusahaan menyiapkan dana cadangan pesangon, kecuali usaha mikro dan kecil. Masukkan sejak perencanaan, supaya tidak jadi kejutan.</p>
+<h2 id="skenario-bagaimana-kalau">Skenario: bagaimana kalau<a class="heading-anchor" href="#skenario-bagaimana-kalau" aria-label="Tautan ke bagian Skenario: bagaimana kalau">#</a></h2>
+<p>Perkiraan tunggal pasti meleset. Siapkan tiga, dan tentukan tanda yang membuatmu berpindah dari satu ke yang lain:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skenario</th>
+<th>Yang terjadi</th>
+<th style="text-align: right;">Rekrut</th>
+<th>Tandanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hemat</td>
+<td>target penjualan diturunkan, tidak ada penambahan</td>
+<td style="text-align: right;">23</td>
+<td>penjualan kuartal 1 di bawah 80% target</td>
+</tr>
+<tr>
+<td>Dasar</td>
+<td>sesuai rencana</td>
+<td style="text-align: right;">40</td>
+<td></td>
+</tr>
+<tr>
+<td>Membaik</td>
+<td>turnover Sales turun ke 20%</td>
+<td style="text-align: right;">36</td>
+<td>keluar di Sales kurang dari 2 orang per kuartal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lihat skenario ketiga. Menurunkan turnover Sales dari 32 ke 20 persen menghemat empat perekrutan. Biaya merekrutnya hanya Rp26 juta, tapi empat orang Sales yang tidak perlu diganti berarti sekitar delapan bulan kerja yang tidak hilang. Di sini perencanaan bertemu dengan people analytics: memperbaiki atasan di Sales lebih murah daripada merekrut terus.</p>
+<h2 id="merekrut-bukan-satu-satunya-jawaban">Merekrut bukan satu-satunya jawaban<a class="heading-anchor" href="#merekrut-bukan-satu-satunya-jawaban" aria-label="Tautan ke bagian Merekrut bukan satu-satunya jawaban">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pilihan</th>
+<th>Cocok kalau</th>
+<th>Perhatikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rekrut tetap</td>
+<td>kebutuhannya jangka panjang</td>
+<td>biaya terus berjalan</td>
+</tr>
+<tr>
+<td>Kembangkan orang dalam</td>
+<td>ada yang hampir siap</td>
+<td>tempat lamanya jadi kosong</td>
+</tr>
+<tr>
+<td>Kontrak (PKWT)</td>
+<td>proyek atau musim tertentu</td>
+<td>paling lama 2 tahun, diperpanjang paling banyak dua kali masing-masing 1 tahun, hanya untuk pekerjaan sementara</td>
+</tr>
+<tr>
+<td>Alih daya</td>
+<td>jasa penunjang</td>
+<td>menurut UU 27/2026 terbatas pada jasa penunjang seperti kebersihan, keamanan, katering, dan angkutan pekerja</td>
+</tr>
+<tr>
+<td>Otomatisasi</td>
+<td>pekerjaannya berulang</td>
+<td>butuh waktu membangun</td>
+</tr>
+<tr>
+<td>Berhenti mengerjakannya</td>
+<td>tidak ada yang memakai hasilnya</td>
+<td>jarang ditanyakan, sering paling tepat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baris terakhir layak dicoba lebih dulu. Laporan mingguan yang tidak pernah dibuka memakan jam yang sama dengan laporan yang dipakai.</p>
+<h2 id="kursi-yang-tidak-boleh-kosong">Kursi yang tidak boleh kosong<a class="heading-anchor" href="#kursi-yang-tidak-boleh-kosong" aria-label="Tautan ke bagian Kursi yang tidak boleh kosong">#</a></h2>
+<p>Untuk beberapa jabatan, kosong sebulan saja sudah mahal. Buat daftarnya, lalu isi tiga kolom:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Jabatan kunci</th>
+<th>Pengganti siap sekarang</th>
+<th>Siap dalam 1–2 tahun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manajer Keuangan</td>
+<td>tidak ada</td>
+<td>Dewi (butuh pengalaman audit)</td>
+</tr>
+<tr>
+<td>Supervisor Gudang Karawang</td>
+<td>Yusuf</td>
+<td>Rudi</td>
+</tr>
+<tr>
+<td>Manajer Sales</td>
+<td>tidak ada</td>
+<td>tidak ada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baris yang kosong semua adalah risiko yang harus disampaikan ke direksi. Jangan mengumumkan nama calon pengganti ke orangnya tanpa rencana pengembangan yang nyata, karena itu janji yang mudah dilanggar.</p>
+<h2 id="menyajikannya">Menyajikannya<a class="heading-anchor" href="#menyajikannya" aria-label="Tautan ke bagian Menyajikannya">#</a></h2>
+<p>Satu halaman, dengan urutan ini:</p>
+<ol>
+<li>"Untuk mencapai target 2027, kita perlu merekrut 40 orang. 24 di antaranya untuk mengganti yang keluar."</li>
+<li>Tabel per departemen.</li>
+<li>"Sales harus mulai dicari sekarang, karena butuh 50 hari sampai masuk dan dua bulan sampai produktif."</li>
+<li>Tambahan biaya dibanding tidak menambah orang: Rp1,3 miliar di tahun pertama.</li>
+<li>Yang perlu diputuskan hari ini: menyetujui 17 posisi Sales.</li>
+</ol>
+<p>Setelah disetujui, bandingkan rencana dengan kenyataan setiap bulan. Rencana yang hanya dibuka setahun sekali adalah arsip.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rekrutmen selalu terlambat</td>
+<td>lama proses tidak dihitung</td>
+<td>hitung mundur dari tanggal siap</td>
+</tr>
+<tr>
+<td>Anggaran jebol di bulan THR</td>
+<td>hanya menghitung gaji pokok</td>
+<td>pakai biaya sebenarnya, sekitar 1,2 kali gaji</td>
+</tr>
+<tr>
+<td>Kurang orang padahal target rekrut tercapai</td>
+<td>yang keluar tidak diperhitungkan</td>
+<td>tambahkan perkiraan turnover per departemen</td>
+</tr>
+<tr>
+<td>Semua departemen minta tambah</td>
+<td>tidak ada ukuran beban</td>
+<td>minta alasan dalam bentuk pekerjaan dan jam</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-11.1"><p class="soal__no">11.1</p><div class="soal__isi"><p>Tim gudang punya 12 orang, target akhir tahun 15, turnover 20 persen. Berapa yang perlu direkrut?</p><details><summary>Lihat jawaban</summary><p>Yang keluar 20% x (12 + 15) / 2 = 2,7, dibulatkan 3. Perlu direkrut 15 - 12 + 3 = 6 orang.</p></details></div></div>
+<div class="soal" id="soal-11.2"><p class="soal__no">11.2</p><div class="soal__isi"><p>Di sheet Rencana_Orang, ubah turnover Marketing dari 14 jadi 25 persen. Berapa tambahan orang yang harus direkrut?</p><details><summary>Lihat jawaban</summary><p>Yang keluar jadi 9 (dari 5), sehingga perlu merekrut 9 orang, bertambah 4. Totalnya dari 40 jadi 44.</p></details></div></div>
+<div class="soal" id="soal-11.3"><p class="soal__no">11.3</p><div class="soal__isi"><p>Satu pekerjaan memakan 45 menit dan datang 4.000 kali setahun. Berapa orang yang dibutuhkan dengan 1.338 jam efektif per orang? Kalau hasilnya 2,24, apakah kamu merekrut dua atau tiga orang?</p><details><summary>Lihat jawaban</summary><p>4.000 x 45 / 60 = 3.000 jam, dibagi 1.338 = 2,24 orang. Dua orang kalau pekerjaannya bisa dipercepat atau 0,24 sisanya dibagi ke tim lain. Tiga kalau pekerjaannya tidak boleh tertunda. Coba dulu mengurangi waktunya: turun dari 45 ke 40 menit saja sudah cukup untuk dua orang.</p></details></div></div>
+<p><strong>11.4 (praktik)</strong> Ambil organisasi yang kamu kenal, misalnya himpunan kampus atau usaha keluarga. Susun tabel rencana untuk tahun depan: orang sekarang, target, perkiraan keluar, dan yang perlu dicari. Tulis satu kalimat pembuka presentasinya.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="hr-11" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Perencanaan tenaga kerja</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "hr-11", "title": "Perencanaan tenaga kerja", "questions": [{"id": "hr-11-01", "q": "Sales punya 28 orang, target 35, dan sekitar 10 orang diperkirakan keluar. Berapa yang perlu direkrut?", "options": ["17", "10", "35", "7"], "answer": 0, "explain": "Tambahan 7 orang ditambah pengganti 10 orang."}, {"id": "hr-11-02", "q": "Kenapa turnover dihitung per departemen, bukan satu angka perusahaan?", "options": ["Supaya tabelnya lebih panjang", "Karena rata-rata perusahaan tidak boleh dilaporkan", "Karena rumusnya berbeda tiap departemen", "Tingkatnya bisa sangat berbeda antar departemen"], "answer": 3, "explain": "Di data ini rentangnya dari 5 sampai 32 persen."}, {"id": "hr-11-03", "q": "Jam kerja efektif dihitung sekitar 75 persen dari 8 jam karena apa?", "options": ["Ada rapat, email, dan jeda yang tidak terhindarkan", "Karyawan biasanya malas", "Supaya hasil hitungannya bulat", "Undang-undang membatasi kerja 6 jam"], "answer": 0, "explain": "Rencana yang memakai 100 persen akan selalu kekurangan orang."}, {"id": "hr-11-04", "q": "Rata-rata 50 hari dari melamar sampai masuk, lalu 2 bulan belajar. Orangnya harus siap 1 April. Kapan lamaran harus sudah masuk?", "options": ["Pertengahan Desember", "1 April", "Pertengahan Februari", "Awal Maret"], "answer": 0, "explain": "Mundur dua bulan ke 1 Februari, lalu mundur lagi 50 hari."}, {"id": "hr-11-05", "q": "Biaya sebenarnya seorang karyawan biasanya berapa kali gajinya?", "options": ["Setengahnya", "Sekitar 1,2 kali", "Sekitar 3 kali", "Tepat 1 kali"], "answer": 1, "explain": "Ditambah iuran BPJS, THR, dan cadangan pesangon."}, {"id": "hr-11-06", "q": "Menurut UU 27/2026, pekerjaan apa yang boleh dialihdayakan?", "options": ["Pekerjaan inti perusahaan", "Semua jenis pekerjaan", "Hanya pekerjaan manajer", "Jasa penunjang seperti kebersihan dan keamanan"], "answer": 3, "explain": "Ruang alih daya dibatasi pada jasa penunjang."}, {"id": "hr-11-07", "q": "Apa yang membuat sebuah skenario berguna?", "options": ["Dibuat oleh konsultan", "Tanda yang jelas kapan harus berpindah ke skenario itu", "Jumlahnya minimal lima", "Angkanya dibulatkan ke atas"], "answer": 1, "explain": "Tanpa tanda, skenario hanya jadi tabel yang tidak pernah dipakai."}, {"id": "hr-11-08", "q": "Perusahaan bertambah 16 orang tapi harus merekrut 40. Cerita utamanya apa?", "options": ["Tim rekrutmen bekerja terlalu lambat", "Perusahaan tumbuh 40 orang", "Targetnya salah hitung", "Lebih dari separuh rekrutmen untuk mengganti yang keluar"], "answer": 3, "explain": "Mengurangi yang keluar bisa lebih murah daripada mempercepat rekrutmen."}, {"id": "hr-11-09", "q": "Manajer meminta dua orang tambahan. Pertanyaan pertama yang paling berguna?", "options": ["Berapa gaji yang mau ditawarkan", "Siapa calon yang sudah ada", "Kapan iklannya bisa dipasang", "Pekerjaan apa yang tidak selesai karena kurang orang"], "answer": 3, "explain": "Jawabannya bisa menunjukkan bahwa yang dibutuhkan bukan orang, melainkan mengurangi pekerjaan."}, {"id": "hr-11-10", "q": "Bagaimana menghitung biaya sebenarnya dari penambahan 16 orang?", "options": ["Menjumlahkan biaya iklan lowongan", "Membandingkan anggaran dengan dan tanpa penambahan", "Melihat total anggaran gaji setahun", "Mengalikan 16 dengan upah minimum"], "answer": 1, "explain": "Selisihnya sekitar Rp1,3 miliar di tahun pertama, bukan seluruh Rp31 miliar."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="hr-07-people-analytics.html"><span class="pager__hint">Sebelumnya, Intermediate</span><span class="pager__title">People analytics: studi kasus</span></a><a class="pager__link pager__link--next" href="hr-12-desain-organisasi.html"><span class="pager__hint">Berikutnya, Senior</span><span class="pager__title">Desain organisasi &amp; perubahan</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar pribadi. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script type="module" src="assets/ui.js"></script>
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>
