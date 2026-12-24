@@ -1,5 +1,5 @@
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS, PRAKTIK } from './catalog.js'
 import { prepareQuestion, sampleExam, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
 // Rumus panjang turun baris setelah koma atau kurung buka, bukan di tengah kata.
@@ -188,8 +188,8 @@ function init(section) {
       actions.append(button('retry', exam ? 'Ulangi ujian' : 'Ulangi kuis', () => start()))
       if (!exam && correct < total) actions.append(button('retry-wrong', 'Ulangi yang salah',
         () => start(answers.filter(a => !a.correct).map(a => a.q)), 'ghost'))
-      const link = node('a', 'btn btn--ghost', 'Lihat progres')
-      link.href = 'progres.html'
+      const link = node('a', 'btn btn--ghost', level ? 'Buka praktiknya' : 'Lihat progres')
+      link.href = level ? PRAKTIK[id] : 'progres.html'
       actions.append(link)
       box.append(actions, node('h3', 'quiz__review-title', 'Pembahasan'), review)
       mount.replaceChildren(box)
@@ -211,9 +211,9 @@ if (document.body.dataset.page === 'ujian' && pilihan) {
   section.dataset.quizId = id
   section.dataset.mode = 'level'
   document.body.dataset.jalur = jalur
-  document.title = 'Ujian ' + nama + ' | Belajar Data & HR'
-  document.getElementById('uj-judul').textContent = 'Ujian ' + nama
-  document.getElementById('uj-ket').textContent = l < 4 ? 'Lulus ujian ini dan kuasai tiga modulnya, lalu batunya naik ke ' + LEVEL[l] + '.' : 'Ini ujian terakhir untuk ' + JALUR[jalur].nama + '. Setelah lulus, batunya jadi cincin.'
+  document.title = 'Teori ' + nama + ' | Belajar Data & HR'
+  document.getElementById('uj-judul').textContent = 'Teori ' + nama
+  document.getElementById('uj-ket').textContent = l < 4 ? 'Bagian teori. Lulus ini, lulus praktiknya, dan kuasai tiga modulnya, lalu batunya naik ke ' + LEVEL[l] + '.' : 'Bagian teori dari ujian terakhir ' + JALUR[jalur].nama + '. Setelah praktiknya juga lulus, batunya jadi cincin.'
   section.querySelector('.quiz__title').textContent = 'Sepuluh soal'
   document.getElementById('uj-pilih').remove()
 }

@@ -3,26 +3,32 @@
 import { BERKAS } from './catalog.js'
 
 const MAKS = 50
-let mesin
-function siapkan() {
-  mesin ??= (async () => {
-    await new Promise((ok, gagal) => {
+// kantor = database kecil dari materi, toko = toko online (8 MB, diunduh sekali saat pertama dipakai)
+const DATA = {
+  kantor: { file: 'latihan/kantor.db', tabel: 'karyawan, departemen, rekrutmen, survei, data_kotor' },
+  toko: { file: 'latihan/toko-online.db', tabel: 'pelanggan, pesanan, item_pesanan, produk, kota, iklan_harian, sesi' }
+}
+const mesin = {}
+let skrip
+function siapkan(db) {
+  mesin[db] ??= (async () => {
+    await (skrip ??= new Promise((ok, gagal) => {
       const s = document.createElement('script')
       s.src = 'assets/sql/sql-wasm.js'
       s.onload = ok
       s.onerror = () => gagal(new Error('Mesin SQL gagal dimuat. Cek koneksi, lalu coba lagi.'))
       document.head.append(s)
-    })
+    }).catch(e => { skrip = undefined; throw e }))
     const [SQL, data] = await Promise.all([
       window.initSqlJs({ locateFile: f => 'assets/sql/' + f }),
-      fetch(BERKAS['latihan/kantor.db']).then(r => {
-        if (!r.ok) throw new Error('File kantor.db gagal dimuat. Cek koneksi, lalu coba lagi.')
+      fetch(BERKAS[DATA[db].file]).then(r => {
+        if (!r.ok) throw new Error('Databasenya gagal dimuat. Cek koneksi, lalu coba lagi.')
         return r.arrayBuffer()
       })
     ])
     return { SQL, data: new Uint8Array(data) }
-  })().catch(e => { mesin = undefined; throw e })
-  return mesin
+  })().catch(e => { delete mesin[db]; throw e })
+  return mesin[db]
 }
 
 const KATA = /(--[^\n]*)|('(?:[^']|'')*'?)|\b(\d+(?:\.\d+)?)\b|\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|GROUP|BY|HAVING|LIMIT|DISTINCT|AS|ASC|DESC|JOIN|LEFT|INNER|ON|USING|CASE|WHEN|THEN|ELSE|END|WITH|OVER|PARTITION|UNION|INTERSECT|EXCEPT|ALL|EXISTS|OFFSET|RECURSIVE|ROWS|RANGE|PRECEDING|FOLLOWING|CURRENT|ROW|UNBOUNDED|CREATE|TABLE|VIEW|INDEX|DROP|INSERT|INTO|VALUES|UPDATE|SET|DELETE|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|TEXT|INTEGER|REAL|CROSS|EXPLAIN|QUERY|PLAN|BEGIN|COMMIT|ROLLBACK|TRANSACTION|ALTER|ADD|COLUMN)\b|\b(COUNT|SUM|AVG|MIN|MAX|ROUND|RANK|ROW_NUMBER|DENSE_RANK|LAG|LEAD|STRFTIME|JULIANDAY|COALESCE|NULLIF|IFNULL|UPPER|LOWER|LENGTH|CAST|TRIM|REPLACE|SUBSTR|INSTR|DATE|NTILE|FIRST_VALUE|LAST_VALUE|PERCENT_RANK|GROUP_CONCAT|ABS|PRINTF)\b(?=\s*\()/gi
@@ -41,10 +47,10 @@ function warnai(kode, target) {
   target.append(kode.slice(pos) + '\n')
 }
 
-function petunjuk(pesan) {
+function petunjuk(pesan, db) {
   let m
   if ((m = /no such column: (.+)/.exec(pesan))) return `Kolom "${m[1]}" tidak ditemukan. Cek ejaannya, dan ingat: teks harus diapit kutip satu, misalnya 'Aktif'.`
-  if ((m = /no such table: (.+)/.exec(pesan))) return `Tabel "${m[1]}" tidak ada. Pilihannya: karyawan, departemen, rekrutmen, survei, data_kotor.`
+  if ((m = /no such table: (.+)/.exec(pesan))) return `Tabel "${m[1]}" tidak ada. Pilihannya: ${DATA[db].tabel}.`
   if ((m = /near "(.+?)": syntax error/.exec(pesan))) return `Ada yang salah tulis di sekitar "${m[1]}". Biasanya koma yang kurang atau berlebih, kata kunci salah eja, atau urutan klausa tertukar.`
   if (/incomplete input/.test(pesan)) return 'Query-nya belum selesai. Cek kurung atau kutip yang belum ditutup.'
   if ((m = /ambiguous column name: (.+)/.exec(pesan))) return `Kolom "${m[1]}" ada di dua tabel. Tulis nama tabelnya juga, misalnya k.${m[1]}.`
@@ -58,8 +64,8 @@ function petunjuk(pesan) {
   return pesan
 }
 
-async function jalankan(sql) {
-  const { SQL, data } = await siapkan()
+async function jalankan(sql, nama) {
+  const { SQL, data } = await siapkan(nama)
   const db = new SQL.Database(data)
   try {
     db.run('PRAGMA foreign_keys = ON')
@@ -124,6 +130,7 @@ export function periksa(hasil, kunci) {
 
 document.querySelectorAll('.lab').forEach((lab, no) => {
   const soal = lab.dataset.soal
+  const db = lab.dataset.db ?? 'kantor'
   const kunci = soal && JSON.parse(lab.querySelector('.lab__kunci').textContent)
   const wadah = lab.querySelector('.lab__kode')
   const cermin = wadah.querySelector('code')
@@ -165,16 +172,17 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
   async function kerja() {
     if (!kotak.value.trim()) { kotak.focus(); return hasil.replaceChildren(buat('p', 'lab__pesan', 'Tulis query-nya dulu.')) }
     tombol.disabled = true
-    if (!mesin) info.textContent = 'Menyiapkan database...'
+    if (!mesin[db]) info.textContent = db === 'toko' ? 'Mengunduh database toko, 8 MB, sekali saja...' : 'Menyiapkan database...'
     try {
-      const h = ringkas(await jalankan(kotak.value))
+      const h = ringkas(await jalankan(kotak.value, db))
       const isi = gambar(h)
       if (kunci) {
         const p = periksa(h, ringkas(kunci))
         isi.unshift(buat('p', 'lab__pesan ' + (p ? 'is-belum' : 'is-benar'), p || 'Benar. Hasilnya sama dengan kunci.'))
+        lab.dispatchEvent(new CustomEvent('bdh:cek', { bubbles: true, detail: { benar: !p } }))
       }
       hasil.replaceChildren(...isi)
-    } catch (e) { hasil.replaceChildren(buat('p', 'lab__pesan is-galat', petunjuk(e.message || String(e)))) }
+    } catch (e) { hasil.replaceChildren(buat('p', 'lab__pesan is-galat', petunjuk(e.message || String(e), db))) }
     finally { tombol.disabled = false; info.textContent = '' }
   }
   tombol.onclick = kerja

@@ -1,6 +1,6 @@
 import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK } from './catalog.js'
 import { hitung, titikKurva, LANGKAH } from './level.js'
 import { pasangSenter, pasangKurva } from './batu.js'
 
@@ -55,7 +55,7 @@ function beranda(state, h) {
   const tuju = akhir ? h.jalur[akhir.jalur].berikut ?? Object.values(h.jalur).find(j => j.berikut)?.berikut : null
   if (akhir && tuju) {
     byId('continue-link').href = tuju.url
-    byId('continue-link').dataset.jalur = PAGES.find(p => tuju.url.startsWith(p.slug))?.jalur ?? new URLSearchParams(tuju.url.split('?')[1]).get('level')?.slice(0, 2) ?? akhir.jalur
+    byId('continue-link').dataset.jalur = akhir.jalur
     byId('continue-label').textContent = 'Lanjut ' + JALUR[akhir.jalur].nama
     byId('continue-link').title = tuju.teks
   }
@@ -77,7 +77,7 @@ function kotak(k, j) {
   const t = isi('tombol')
   isi('judul-lanjut').textContent = j.tahap === 4 ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'
   if (j.berikut) {
-    const sisa = 7 - j.kini.langkah
+    const sisa = LANGKAH / 4 - j.kini.langkah
     isi('lanjut').textContent = j.berikut.teks + ' Setelah itu ' + (sisa > 1 ? 'tinggal ' + (sisa - 1) + ' langkah lagi di level ini.' : 'level ini lulus.')
     t.textContent = j.berikut.tombol
     t.href = j.berikut.url
@@ -101,9 +101,12 @@ function kotak(k, j) {
       c.classList.toggle('is-ok', m.kuis)
       c.textContent = m.skor == null ? 'Kuis minimal ' + AMBANG.kuis : 'Kuis ' + m.skor + ' dari 10'
     }
-    const u = k.querySelector('[data-ujian="' + l.id + '"] [data-cek]')
+    const u = k.querySelector('[data-ujian="' + l.id + '"] [data-cek="ujian"]')
     u.classList.toggle('is-ok', l.ujianLulus)
-    u.textContent = l.ujian == null ? 'Lulus ujian' : 'Nilai ' + l.ujian + ' dari 10'
+    u.textContent = l.ujian == null ? 'Teori' : 'Teori ' + l.ujian + ' dari 10'
+    const p = k.querySelector('[data-ujian="' + l.id + '"] [data-cek="praktik"]')
+    p.classList.toggle('is-ok', l.praktikLulus)
+    p.textContent = l.praktik == null ? 'Praktik' : 'Praktik ' + l.praktik + ' dari ' + SOAL_PRAKTIK
   }
   if (!k.dataset.tabSiap) { k.dataset.tabSiap = '1'; pilihTab(k, Math.min(j.tahap + 1, 4)) }
 }
@@ -182,7 +185,8 @@ function rapor(state, h) {
     kanan.append(el('h4', '', j.tahap === 4 ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'))
     if (j.berikut) {
       const sisa = j.kini.modul.flatMap(m => [!m.baca && 'Baca ' + m.title, !m.kuis && 'Kuis ' + m.title + (m.skor == null ? '' : ', nilaimu ' + m.skor)]).filter(Boolean)
-      if (!j.kini.ujianLulus) sisa.push('Ujian ' + j.kini.nama)
+      if (!j.kini.ujianLulus) sisa.push('Ujian teori ' + j.kini.nama)
+      if (!j.kini.praktikLulus) sisa.push('Ujian praktik ' + j.kini.nama + (j.kini.praktik ? ', sudah benar ' + j.kini.praktik : ''))
       kanan.append(daftar(sisa), tautan(j.berikut.tombol, j.berikut.url, 'btn btn--primary btn--sm'))
     } else kanan.append(el('p', 'kosongan', 'Batunya sudah jadi cincin.'))
     kolom.append(kiri, kanan)
@@ -212,8 +216,12 @@ function perbarui(state) {
   for (const li of semua('[data-pilih]')) {
     const [j, l] = li.dataset.pilih.split('-l')
     const lv = h.jalur[j].levels[l - 1]
-    li.classList.toggle('is-lulus', lv.ujianLulus)
-    li.querySelector('small').textContent = lv.ujian == null ? 'Belum' : (lv.ujianLulus ? 'Lulus, ' : 'Nilai ') + lv.ujian + ' dari 10'
+    for (const [jenis, skor, lulus, dari] of [['teori', lv.ujian, lv.ujianLulus, 10], ['praktik', lv.praktik, lv.praktikLulus, SOAL_PRAKTIK]]) {
+      const s = li.querySelector('[data-nilai="' + jenis + '"]')
+      s.closest('a').classList.toggle('is-lulus', lulus)
+      s.textContent = skor == null ? 'Belum' : skor + '/' + dari
+      s.setAttribute('aria-label', skor == null ? 'belum dikerjakan' : (lulus ? 'lulus, ' : 'belum lulus, ') + skor + ' dari ' + dari)
+    }
   }
   return h
 }

@@ -1,8 +1,8 @@
 // Menghitung posisi belajar dari progres yang tersimpan. Tanpa DOM, jadi mudah diuji.
-import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, AMBANG } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, AMBANG, PRAKTIK, SOAL_PRAKTIK } from './catalog.js'
 
 const kuisDari = new Map(QUIZZES.map(q => [q.slug, q.id]))
-export const LANGKAH = 28 // 4 level x (3 modul dibaca + 3 kuis lulus + 1 ujian)
+export const LANGKAH = 32 // 4 level x (3 modul dibaca + 3 kuis lulus + ujian teori + ujian praktik)
 
 export function hitungJalur(state, jalur) {
   const levels = LEVEL.map((nama, i) => {
@@ -15,8 +15,10 @@ export function hitungJalur(state, jalur) {
     const id = jalur + '-l' + (i + 1)
     const ujian = state.level?.[id] ?? null
     const ujianLulus = ujian != null && ujian >= AMBANG.ujian
-    const langkah = modul.reduce((n, m) => n + m.baca + m.kuis, 0) + ujianLulus
-    return { nama, id, modul, ujian, ujianLulus, langkah, lulus: ujianLulus && modul.every(m => m.kuasai) }
+    const praktik = state.praktik?.[id] ?? null
+    const praktikLulus = praktik != null && praktik >= AMBANG.praktik
+    const langkah = modul.reduce((n, m) => n + m.baca + m.kuis, 0) + ujianLulus + praktikLulus
+    return { nama, id, modul, ujian, ujianLulus, praktik, praktikLulus, langkah, lulus: ujianLulus && praktikLulus && modul.every(m => m.kuasai) }
   })
   // Tahap batu = jumlah level yang lulus berurutan dari bawah.
   let tahap = 0
@@ -42,10 +44,15 @@ function langkahBerikut(level) {
       tombol: 'Kerjakan kuis', url: m.slug + '.html#kuis'
     }
   }
+  if (!level.ujianLulus) return {
+    teks: level.ujian == null ? 'Tiga modulnya sudah kamu kuasai. Kerjakan ujian teori ' + level.nama + '.'
+      : 'Ulangi ujian teori ' + level.nama + '. Nilaimu ' + level.ujian + ', perlu ' + AMBANG.ujian + '.',
+    tombol: 'Kerjakan teori', url: 'ujian.html?level=' + level.id
+  }
   return {
-    teks: level.ujian == null ? 'Tiga modulnya sudah kamu kuasai. Tinggal ujian ' + level.nama + '.'
-      : 'Ulangi ujian ' + level.nama + '. Nilaimu ' + level.ujian + ', perlu ' + AMBANG.ujian + '.',
-    tombol: 'Kerjakan ujian', url: 'ujian.html?level=' + level.id
+    teks: level.praktik == null ? 'Tinggal ujian praktik ' + level.nama + '.'
+      : 'Lanjutkan ujian praktik ' + level.nama + '. Sudah benar ' + level.praktik + ' dari ' + SOAL_PRAKTIK + ', perlu ' + AMBANG.praktik + '.',
+    tombol: 'Buka praktik', url: PRAKTIK[level.id]
   }
 }
 

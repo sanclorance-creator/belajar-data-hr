@@ -1,6 +1,6 @@
 # Belajar Data & HR
 
-Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul, 480 soal kuis, 16 ujian naik level, dan sekitar 82 jam belajar. Semua contoh memakai data fiktif, PT Kantor Maju Bersama.
+Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul, 480 soal kuis, 16 ujian teori, 16 ujian praktik (128 soal dengan data sungguhan), dan sekitar 82 jam materi. Semua contoh memakai data fiktif, PT Kantor Maju Bersama.
 
 **Situs:** https://sanclorance-creator.github.io/belajar-data-hr/
 
@@ -23,6 +23,7 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 | Materi | `sumber/konten/*.md`, dan `*.html` untuk modul lama Excel dan HR |
 | Tambahan untuk modul berformat HTML | `sumber/tambahan/<kode>.md` |
 | Soal kuis | bagian `===KUIS===` di akhir file `.md`, atau `sumber/kuis/*.json` untuk modul HTML |
+| Ujian praktik | `sumber/praktik/<jalur>-l<level>.md`, formatnya dijelaskan di `sumber/ujian_praktik.py` |
 | Diagram | `sumber/gambar.py` |
 | Beranda, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
 | Halaman tiap batu: `excel`, `sql`, `python`, `hr` | fungsi `kotak()` di `sumber/bangun.py` |
@@ -51,6 +52,10 @@ python -m http.server 8000   # lalu buka http://localhost:8000
 ## Data latihan
 
 `bangun.py` membuat `kantor.db`, file JSON, dan file bulanan. Dua file Excel lanjutan dibuat terpisah karena butuh LibreOffice untuk menghitung rumusnya: `sumber/buat_penjualan.py` dan `sumber/buat_hr_lanjutan.py`.
+
+`sumber/buat_toko.py` membuat data toko online: `toko-online.db` yang rapi dan `toko-online-mentah.zip` yang berantakan. Pola yang ditanam di dalamnya dijelaskan di awal file itu, jadi jangan dibaca sebelum mengerjakan soalnya.
+
+Kunci ujian praktik tidak ditulis tangan. `python sumber/ujian_praktik.py` menghitung dan menampilkan semuanya dari file latihan.
 
 ## Menambah modul
 

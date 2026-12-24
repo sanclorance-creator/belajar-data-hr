@@ -19,7 +19,7 @@ Masing-masing kuat sendirian. Digabung, keempatnya jadi satu keahlian yang jaran
 
 ## Bagaimana batunya naik
 
-Pilih satu batu di beranda untuk masuk ke dalamnya. Tiap batu punya empat level, dan tiap level berisi tiga modul ditambah satu ujian.
+Pilih satu batu di beranda untuk masuk ke dalamnya. Tiap batu punya empat level, dan tiap level berisi tiga modul ditambah dua ujian: teori dan praktik.
 
 | Level | Batunya | Setelah lulus kamu bisa |
 |---|---|---|
@@ -31,7 +31,9 @@ Pilih satu batu di beranda untuk masuk ke dalamnya. Tiap batu punya empat level,
 Aturannya hanya dua:
 
 1. **Modul dikuasai** kalau sudah kamu tandai selesai dan nilai kuisnya minimal 7 dari 10.
-2. **Level lulus** kalau ketiga modulnya dikuasai dan nilai ujiannya minimal 7 dari 10.
+2. **Level lulus** kalau ketiga modulnya dikuasai, ujian teorinya minimal 7 dari 10, dan ujian praktiknya minimal 6 dari 8.
+
+Ujian praktik tidak punya pilihan ganda. SQL ditulis dan dijalankan di halamannya. Excel, Python, dan HR dikerjakan di file latihan, lalu hasilnya kamu ketik untuk diperiksa. Setelah tiga kali salah, pembahasannya boleh dibuka, tapi soal itu tidak dihitung.
 
 Kalau keempat batu sudah jadi cincin, ada yang menunggumu di halaman depan.
 

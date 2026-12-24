@@ -29,7 +29,7 @@ export function createStore(storage, { now = () => new Date() } = {}) {
     catch { /* State tetap tersedia di memori. */ }
     notify()
   }
-  // jenis: 'quiz' (0-10), 'level' (0-10), atau 'exam' (0-100). Hanya nilai terbaik yang disimpan.
+  // jenis: 'quiz' (0-10), 'level' (0-10), 'praktik' (0-8), atau 'exam' (0-100). Hanya nilai terbaik yang disimpan.
   function best(jenis, id, score) {
     const exam = jenis === 'exam'
     const previous = exam ? state.exam : state[jenis][id] ?? null
@@ -56,6 +56,7 @@ export function createStore(storage, { now = () => new Date() } = {}) {
     },
     setQuizBest: (id, score) => best('quiz', id, score),
     setLevelBest: (id, score) => best('level', id, score),
+    setPraktikBest: (id, score) => best('praktik', id, score),
     setExamBest: score => best('exam', null, score),
     exportCode: () => encodeProgress(state),
     importCode(code, mode = 'merge') {

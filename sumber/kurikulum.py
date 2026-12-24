@@ -120,8 +120,12 @@ URUTAN_KODE = ['00-mulai-di-sini', 'da-01', 'da-02', 'da-03', 'da-04', 'da-05', 
  'py-05', 'py-06', 'py-07', 'py-08', 'py-09', 'py-10', 'py-11', 'py-12', 'hr-09', 'hr-10', 'hr-11', 'hr-12']
 V1 = dict(pages=19, quizzes=17)
 V2 = dict(pages=27, quizzes=25)
+V3 = dict(pages=50, quizzes=48, levels=16)
 AMBANG_KUIS = 7      # dari 10
 AMBANG_UJIAN = 7     # dari 10 soal ujian naik level
+AMBANG_PRAKTIK = 6   # dari 8 soal ujian praktik
+SOAL_PRAKTIK = 8
+LANGKAH = 32         # 4 level x (3 modul dibaca + 3 kuis + ujian teori + ujian praktik)
 
 def semua():
     """Daftar semua modul dalam urutan belajar."""

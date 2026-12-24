@@ -106,7 +106,8 @@ export const UJIAN = ["da-l1", "da-l2", "da-l3", "da-l4", "sq-l1", "sq-l2", "sq-
 // Jumlah halaman dan kuis pada Kunci Progres versi lama, supaya kodenya tetap terbaca.
 export const V1 = {"pages": 19, "quizzes": 17};
 export const V2 = {"pages": 27, "quizzes": 25};
-export const BERKAS = {"assets/bank.json": "assets/bank.json?v=d2b71216", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62"};
+export const V3 = {"pages": 50, "quizzes": 48, "levels": 16};
+export const BERKAS = {"assets/bank.json": "assets/bank.json?v=d2b71216", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
 export const LEVEL = ["Beginner", "Junior", "Intermediate", "Senior"];
 export const TAHAP = [["Bongkahan", "Masih berkulit. Warnanya baru mengintip."], ["Dipotong", "Kulitnya mulai lepas, warnanya mulai kelihatan."], ["Dibentuk", "Sudah melengkung, tinggal menghaluskan."], ["Digosok", "Cahaya sudah tembus. Hampir jadi."], ["Jadi cincin", "Dipoles, diikat perak, siap dipakai."]];
 export const JALUR = {
@@ -164,6 +165,8 @@ export const JALUR = {
  }
 };
 export const DISPLAY_ORDER = ["00-mulai-di-sini", "da-01-apa-itu-data-analyst", "da-02-excel-fondasi", "da-03-excel-rumus-inti", "da-04-excel-lookup-tanggal-teks", "da-05-excel-data-cleaning", "da-06-excel-pivottable", "da-07-excel-visualisasi-dashboard", "da-08-statistik-untuk-analis", "da-10-power-query", "da-11-model-data-dan-dax", "da-12-skenario-dan-peramalan", "da-09-langkah-berikutnya", "sq-01-mengambil-data", "sq-02-meringkas-data", "sq-05-teks-tanggal-kosong", "sq-03-menggabungkan-tabel", "sq-06-subquery-dan-himpunan", "sq-07-merancang-tabel", "sq-04-query-bertingkat", "sq-08-window-function", "sq-09-kohort-dan-funnel", "sq-10-query-cepat", "sq-11-model-dan-kualitas-data", "sq-12-kasus-senior", "py-01-dasar-python", "py-05-logika-fungsi-error", "py-02-pandas", "py-03-meringkas-dan-membersihkan", "py-06-tanggal-dan-teks", "py-04-grafik-dan-statistik", "py-07-uji-hipotesis-dan-regresi", "py-08-sql-api-json", "py-09-laporan-otomatis", "py-10-machine-learning", "py-11-kode-yang-bisa-dipercaya", "py-12-proyek-akhir", "hr-01-peta-dunia-hr", "hr-02-rekrutmen-dan-seleksi", "hr-03-onboarding-dan-pengembangan", "hr-04-manajemen-kinerja", "hr-05-kompensasi-dan-aturan-ketenagakerjaan", "hr-06-engagement-dan-hubungan-karyawan", "hr-09-analisis-jabatan", "hr-10-payroll", "hr-07-people-analytics", "hr-11-perencanaan-tenaga-kerja", "hr-12-desain-organisasi", "hr-08-karier-dan-portofolio", "kunci-jawaban"];
-export const AMBANG = {"kuis": 7, "ujian": 7};
+export const PRAKTIK = {"da-l1": "praktik-excel-1.html", "da-l2": "praktik-excel-2.html", "da-l3": "praktik-excel-3.html", "da-l4": "praktik-excel-4.html", "sq-l1": "praktik-sql-1.html", "sq-l2": "praktik-sql-2.html", "sq-l3": "praktik-sql-3.html", "sq-l4": "praktik-sql-4.html", "py-l1": "praktik-python-1.html", "py-l2": "praktik-python-2.html", "py-l3": "praktik-python-3.html", "py-l4": "praktik-python-4.html", "hr-l1": "praktik-hr-1.html", "hr-l2": "praktik-hr-2.html", "hr-l3": "praktik-hr-3.html", "hr-l4": "praktik-hr-4.html"};
+export const AMBANG = {"kuis": 7, "ujian": 7, "praktik": 6};
+export const SOAL_PRAKTIK = 8;
 export const EXAM_QUESTION_COUNT = 30;
 export const STORAGE_KEY = 'bdh:progress:v1';
