@@ -131,12 +131,13 @@ export function periksa(hasil, kunci) {
 document.querySelectorAll('.lab').forEach((lab, no) => {
   const soal = lab.dataset.soal
   const db = lab.dataset.db ?? 'kantor'
+  const bebas = lab.dataset.bebas // kotak kosong yang isinya diingat
   const kunci = soal && JSON.parse(lab.querySelector('.lab__kunci').textContent)
   const wadah = lab.querySelector('.lab__kode')
   const cermin = wadah.querySelector('code')
   const hasil = lab.querySelector('.lab__hasil')
   const awal = cermin.textContent.replace(/\n$/, '')
-  const simpanan = 'bdh:lab:' + document.body.dataset.page + ':' + (soal || no)
+  const simpanan = 'bdh:lab:' + document.body.dataset.page + ':' + (soal || bebas || no)
   const kotak = buat('textarea', 'lab__ketik')
   kotak.spellcheck = false
   kotak.autocapitalize = 'off'
@@ -144,13 +145,14 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
   kotak.setAttribute('aria-label', soal ? 'Tulis query untuk soal ' + soal : 'Query SQL, bisa diubah')
   if (soal) kotak.placeholder = 'SELECT ...'
   kotak.value = awal
+  if (bebas) try { kotak.value = localStorage.getItem(simpanan) || awal } catch { /* mode privat */ }
   if (soal) try { kotak.value = localStorage.getItem(simpanan) || '' } catch { /* mode privat */ }
   const segarkan = () => { warnai(kotak.value, cermin); kotak.style.height = 'auto'; kotak.style.height = kotak.scrollHeight + 'px' }
   wadah.append(kotak)
   wadah.classList.add('is-hidup')
   kotak.addEventListener('input', () => {
     segarkan()
-    if (soal) try { localStorage.setItem(simpanan, kotak.value) } catch { /* mode privat */ }
+    if (soal || bebas) try { localStorage.setItem(simpanan, kotak.value) } catch { /* mode privat */ }
   })
   const bar = buat('div', 'lab__bar')
   const tombol = buat('button', 'btn btn--primary btn--sm', soal ? 'Jalankan dan cek' : 'Jalankan')
@@ -164,7 +166,7 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
   const contoh = [...hasil.childNodes]
   ulang.onclick = () => {
     kotak.value = awal
-    if (soal) try { localStorage.removeItem(simpanan) } catch { /* mode privat */ }
+    if (soal || bebas) try { localStorage.removeItem(simpanan) } catch { /* mode privat */ }
     hasil.replaceChildren(...contoh)
     segarkan()
     kotak.focus()

@@ -1,6 +1,6 @@
 # Belajar Data & HR
 
-Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul, 1.440 soal kuis, 16 ujian teori, 16 ujian praktik (128 soal dengan data sungguhan), dan sekitar 82 jam materi. Semua contoh memakai data fiktif, PT Kantor Maju Bersama.
+Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul, 1.440 soal kuis, 16 ujian teori, 16 ujian praktik (128 soal dengan data sungguhan), 10 proyek tanpa panduan, dan sekitar 82 jam materi. Semua contoh memakai data fiktif, PT Kantor Maju Bersama.
 
 **Situs:** https://sanclorance-creator.github.io/belajar-data-hr/
 
@@ -25,6 +25,7 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 | Soal kuis 1-10 | bagian `===KUIS===` di akhir file `.md`, atau `sumber/kuis/*.json` untuk modul HTML |
 | Soal kuis 11-30 | `sumber/bank/*.txt`, satu bagian `## da-01` per modul |
 | Ujian praktik | `sumber/praktik/<jalur>-l<level>.md`, formatnya dijelaskan di `sumber/ujian_praktik.py` |
+| Proyek tanpa panduan | `sumber/proyek/*.md`, formatnya dijelaskan di `sumber/proyek.py` |
 | Diagram | `sumber/gambar.py` |
 | Beranda, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
 | Halaman tiap batu: `excel`, `sql`, `python`, `hr` | fungsi `kotak()` di `sumber/bangun.py` |

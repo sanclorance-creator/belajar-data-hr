@@ -86,3 +86,45 @@ def bersihin(gaji, tunj, lain, kat):
 _TH = ['Screening CV','Psikotes','Interview HR','Interview User','Offering']
 R['ke'] = R.Tahap_Terakhir.map({x:i+1 for i,x in enumerate(_TH)})
 SV = S.copy(); SV['Eng'] = SV[['Q1','Q2','Q3']].mean(axis=1)
+# ---------- proyek tanpa panduan ----------
+def rentang(d, a, b): return d[(d.waktu >= a) & (d.waktu < T(b)+pd.Timedelta(days=1))]
+def jual(a, b, d=None): return rentang(OK_ if d is None else d, a, b).nilai.sum()
+def porsi(a, b, kat): x = rentang(OK_, a, b); return 100*x[x.kategori==kat].nilai.sum()/x.nilai.sum()
+HABIS = sorted(set(rentang(OK_,'2026-07-01','2026-07-31').produk) - set(rentang(OK_,'2026-09-01','2026-09-30').produk))
+OH = OK_[OK_.produk.isin(HABIS)]; OL = OK_[~OK_.produk.isin(HABIS)]
+IK = IKL.assign(t=pd.to_datetime(IKL.tanggal)); IK26 = IK[IK.t >= '2026-01-01']; IKS = IK26.groupby('kampanye')[['biaya','klik','pesanan','pendapatan']].sum(); ROAS = IKS.pendapatan/IKS.biaya
+MG26 = 1 - (rentang(OK_,'2026-01-01','2026-11-30').eval('jumlah*harga_modal').sum())/jual('2026-01-01','2026-11-30')
+KDM = IK26[(IK26.kampanye=='Katalog dinamis') & (IK26.t >= '2026-05-04') & (IK26.t <= '2026-05-17')]; KDN = IK26[(IK26.kampanye=='Katalog dinamis') & ~((IK26.t >= '2026-05-04') & (IK26.t <= '2026-05-17'))]
+UJ = SESI[SESI.varian.notna()]
+def konv(v, alat=None): x = UJ[(UJ.varian==v) & ((UJ.perangkat==alat) if alat else True)]; return 100*x.bayar.mean()
+def ujip(alat=None):
+    x = UJ if not alat else UJ[UJ.perangkat==alat]; a, b = x[x.varian=='A'].bayar, x[x.varian=='B'].bayar; return ujiz(a.sum(), len(a), b.sum(), len(b))
+PS = toko('select p.*, l.kode_promo, l.sumber_daftar, l.kota, k.wilayah from pesanan p join pelanggan l using(pelanggan_id) join kota k using(kota)'); PS['waktu'] = pd.to_datetime(PS.waktu)
+PS = PS.sort_values(['pelanggan_id','waktu','pesanan_id']); PS['ke'] = PS.groupby('pelanggan_id').cumcount()+1
+PS = PS.merge(ITEM.assign(laba=ITEM.nilai-ITEM.jumlah*ITEM.harga_modal).groupby('pesanan_id')[['nilai','laba']].sum().reset_index(), on='pesanan_id', validate='one_to_one')
+def _kohort():
+    a = PS[PS.ke==1].set_index('pelanggan_id').waktu.dt.normalize(); q = PS.assign(awal=PS.pelanggan_id.map(a)); q['h'] = (q.waktu.dt.normalize()-q.awal).dt.days
+    q = q[(q.awal >= '2026-01-01') & (q.awal <= '2026-08-31') & (q.h <= 90)]; g = q.groupby('pelanggan_id'); d = pd.DataFrame(dict(promo=g.kode_promo.first().notna(), sumber=g.sumber_daftar.first(), kembali=g.size() > 1)); d['laba'] = q[q.status=='Selesai'].groupby('pelanggan_id').laba.sum(); return d.fillna({'laba':0})
+KH = _kohort()
+def _rfm():
+    s = PS[PS.status=='Selesai'].groupby('pelanggan_id'); return pd.DataFrame(dict(R=(HARI_INI-s.waktu.max().dt.normalize()).dt.days, F=s.size(), M=s.nilai.sum()))
+RFM = _rfm(); MENJAUH = RFM[(RFM.F >= 3) & (RFM.R > 120)]
+def retur(produk, a, b): x = rentang(ITEM, a, b); x = x[(x.produk==produk) & x.status.isin(['Selesai','Dikembalikan'])]; return 100*(x.status=='Dikembalikan').mean()
+def batal(luar, a, b): x = rentang(PS, a, b); x = x[(x.wilayah!='Jawa')==luar]; return 100*(x.status=='Dibatalkan').mean()
+def ongkir(luar, a, b): x = rentang(PS, a, b); return x[(x.wilayah!='Jawa')==luar].ongkir.mean()
+def bln(m, d=None): t = T(m+'-01'); return jual(str(t.date()), str((t+pd.offsets.MonthEnd(0)).date()), d)
+BLN26 = [f'2026-{i:02d}' for i in range(1,12)]
+def mape_toko(k): i = pd.period_range('2026-06','2026-11',freq='M'); return 100*np.mean([abs(bln(str(p-k))-bln(str(p)))/bln(str(p)) for p in i])
+def retur_tanpa(produk, a, b): x = rentang(PS, a, b); ada = set(ITEM[ITEM.produk==produk].pesanan_id); x = x[~x.pesanan_id.isin(ada) & x.status.isin(['Selesai','Dikembalikan'])]; return 100*(x.status=='Dikembalikan').mean()
+def jml_retur(produk, a, b): x = rentang(ITEM, a, b); return int(((x.produk==produk) & (x.status=='Dikembalikan')).sum())
+def _ongkir_dampak():
+    s = rentang(PS,'2026-09-01','2026-11-30'); s = s[s.wilayah!='Jawa']; jadi = s[s.status=='Selesai']; naik = ongkir(True,'2026-09-01','2026-11-30')-ongkir(True,'2026-06-01','2026-08-31')
+    did = (batal(True,'2026-09-01','2026-11-30')-batal(True,'2026-06-01','2026-08-31'))-(batal(False,'2026-09-01','2026-11-30')-batal(False,'2026-06-01','2026-08-31')); n = len(s)*did/100
+    d = dict(tambah=len(jadi)*naik, batal=n, hilang=n*s.laba.mean()); d['kata'] = 'masih menguntungkan' if d['tambah'] > d['hilang'] else 'merugikan'; return d
+OT = _ongkir_dampak()
+def n_nol(): i = mentah('item.csv').merge(mentah('produk.csv')[['produk_id','harga_jual']], on='produk_id'); return int((i.harga_satuan > 5*i.harga_jual).sum())
+def _audit():
+    p = mentah('pesanan.csv'); i = mentah('item.csv').merge(mentah('produk.csv')[['produk_id','harga_jual']], on='produk_id'); p['s'] = p.status.str.strip().str.lower(); i['harga'] = np.where(i.harga_satuan > 5*i.harga_jual, i.harga_satuan/10, i.harga_satuan)
+    for k in ('harga_satuan','harga'): i['n_'+k] = i.jumlah*i[k]*(1-i.diskon_persen/100)
+    a = p[p.s=='selesai']; b = a.drop_duplicates(); return dict(mentah=a.merge(i, on='pesanan_id').n_harga_satuan.sum(), kembar=b.merge(i, on='pesanan_id').n_harga_satuan.sum(), harga=b.merge(i, on='pesanan_id').n_harga.sum())
+AUD = _audit()

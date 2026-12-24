@@ -347,10 +347,10 @@
 > Kalau tiga sumber yang kelemahannya berbeda menunjuk ke arah yang sama, kesimpulannya jauh lebih kuat.
 ?? Query kasusmu menemukan 3 dari 12 orang Sales keluar sebelum setahun. Pertanyaan lanjutan terbaik?
 = Bagaimana angka itu dibanding departemen lain?
-- Siapa nama ketujuh orang itu?
+- Siapa nama ketiga orang itu?
 - Berapa detik query-nya berjalan?
 - Apakah angkanya bisa dibulatkan?
-> Tujuh dari dua belas baru berarti kalau ada pembandingnya.
+> Tiga dari dua belas baru berarti kalau ada pembandingnya.
 ?? `ORDER BY` di dalam CTE...
 = Tidak menjamin urutan hasil akhirnya
 - Wajib ditulis

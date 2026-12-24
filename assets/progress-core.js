@@ -1,10 +1,10 @@
-import { PAGES, QUIZZES, UJIAN, V1, V2, V3 } from './catalog.js'
+import { PAGES, QUIZZES, UJIAN, PROYEK, V1, V2, V3 } from './catalog.js'
 
 const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 const valid = (n, max) => Number.isInteger(n) && n >= 0 && n <= max
 
 export function emptyState() {
-  return { v: 1, done: {}, quiz: {}, level: {}, praktik: {}, exam: null, last: null, updated: new Date().toISOString() }
+  return { v: 1, done: {}, quiz: {}, level: {}, praktik: {}, proyek: {}, exam: null, last: null, updated: new Date().toISOString() }
 }
 
 export function normalizeState(x) {
@@ -23,6 +23,7 @@ export function normalizeState(x) {
     const p = x?.praktik?.[id]
     if (valid(p, 8)) s.praktik[id] = p
   }
+  for (const { id } of PROYEK) if (x?.proyek?.[id] === true) s.proyek[id] = true
   if (valid(x?.exam, 100)) s.exam = x.exam
   if (typeof x?.updated === 'string' && Number.isFinite(Date.parse(x.updated)))
     s.updated = new Date(x.updated).toISOString()
@@ -39,6 +40,7 @@ export function mergeStates(a, b) {
     s.level[id] = Math.max(s.level[id] ?? -1, score)
   for (const [id, score] of Object.entries(other.praktik))
     s.praktik[id] = Math.max(s.praktik[id] ?? -1, score)
+  Object.assign(s.proyek, other.proyek)
   if (other.exam !== null) s.exam = Math.max(s.exam ?? -1, other.exam)
   s.last ??= other.last
   return s
@@ -51,6 +53,7 @@ export function diffCount(before, after) {
     pages: Object.keys(b.done).filter(k => !a.done[k]).length,
     quizzes: Object.keys(b.quiz).filter(k => b.quiz[k] > (a.quiz[k] ?? -1)).length,
     levels: ['level', 'praktik'].reduce((n, j) => n + Object.keys(b[j]).filter(k => b[j][k] > (a[j][k] ?? -1)).length, 0),
+    proyek: Object.keys(b.proyek).filter(k => !a.proyek[k]).length,
     exam: b.exam !== null && b.exam > (a.exam ?? -1)
   }
 }
@@ -65,7 +68,7 @@ function checksum(payload) {
   return bits(crc, 14)
 }
 
-// Tata letak kode: versi (4 bit), 1 bit per halaman, 4 bit per kuis, ujian akhir (7 bit), 4 bit per ujian teori, 4 bit per ujian praktik, cadangan, checksum (14 bit).
+// Tata letak kode: versi (4 bit), 1 bit per halaman, 4 bit per kuis, ujian akhir (7 bit), 4 bit per ujian teori, 4 bit per ujian praktik, 1 bit per proyek, cadangan, checksum (14 bit).
 // Versi 4 menyediakan tempat tetap (TEMPAT). Yang belum terpakai berisi nol, jadi modul baru bisa ditambah di akhir tanpa mengubah panjang kodenya.
 // v1 = 24 karakter, v2 = 32 karakter (ada SQL & Python), v3 = 68 karakter (48 modul dan 16 ujian naik level), v4 = 100 karakter (praktik, proyek, Power BI).
 const isi = (daftar, tempat) => Array.from({ length: tempat }, (_, i) => daftar[i] ?? null)
@@ -73,9 +76,9 @@ const LAYOUT = {
   1: { chars: 24, pages: PAGES.slice(0, V1.pages), quizzes: QUIZZES.slice(0, V1.quizzes), levels: [] },
   2: { chars: 32, pages: PAGES.slice(0, V2.pages), quizzes: QUIZZES.slice(0, V2.quizzes), levels: [] },
   3: { chars: 68, pages: PAGES.slice(0, V3.pages), quizzes: QUIZZES.slice(0, V3.quizzes), levels: UJIAN.slice(0, V3.levels) },
-  4: { chars: 100, pages: isi(PAGES, 62), quizzes: isi(QUIZZES, 60), levels: isi(UJIAN, 20), praktik: isi(UJIAN, 20) }
+  4: { chars: 100, pages: isi(PAGES, 62), quizzes: isi(QUIZZES, 60), levels: isi(UJIAN, 20), praktik: isi(UJIAN, 20), proyek: isi(PROYEK, 13) }
 }
-const spare = ({ chars, pages, quizzes, levels, praktik = [] }) => chars * 5 - 14 - (4 + pages.length + (quizzes.length + levels.length + praktik.length) * 4 + 7)
+const spare = ({ chars, pages, quizzes, levels, praktik = [], proyek = [] }) => chars * 5 - 14 - (4 + pages.length + (quizzes.length + levels.length + praktik.length) * 4 + proyek.length + 7)
 
 export function encodeProgress(state) {
   const s = normalizeState(state)
@@ -86,6 +89,7 @@ export function encodeProgress(state) {
   payload += bits((s.exam ?? -1) + 1, 7)
   for (const id of layout.levels) payload += bits((s.level[id] ?? -1) + 1, 4)
   for (const id of layout.praktik) payload += bits((s.praktik[id] ?? -1) + 1, 4)
+  for (const x of layout.proyek) payload += s.proyek[x?.id] ? '1' : '0'
   payload += '0'.repeat(spare(layout))
   const code = (payload + checksum(payload)).match(/.{5}/g).map(b => alphabet[parseInt(b, 2)]).join('')
   return code.match(/.{4}/g).join('-')
@@ -137,7 +141,8 @@ export function decodeProgress(input) {
     if (score > 8) return invalid
     if (score >= 0 && id) state.praktik[id] = score
   }
-  if (read(spare(layout))) return invalid
+  for (const x of layout.proyek ?? []) if (read(1) && x) state.proyek[x.id] = true
+  if (spare(layout) && read(spare(layout))) return invalid
   if (exam >= 0) state.exam = exam
   return { ok: true, state }
 }

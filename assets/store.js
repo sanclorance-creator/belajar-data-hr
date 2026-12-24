@@ -57,6 +57,7 @@ export function createStore(storage, { now = () => new Date() } = {}) {
     setQuizBest: (id, score) => best('quiz', id, score),
     setLevelBest: (id, score) => best('level', id, score),
     setPraktikBest: (id, score) => best('praktik', id, score),
+    setProyek(id) { if (!state.proyek[id]) save({ ...getState(), proyek: { ...state.proyek, [id]: true } }) },
     setExamBest: score => best('exam', null, score),
     exportCode: () => encodeProgress(state),
     importCode(code, mode = 'merge') {

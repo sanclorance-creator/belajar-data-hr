@@ -1,6 +1,6 @@
 import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK, PROYEK } from './catalog.js'
 import { hitung, titikKurva, LANGKAH } from './level.js'
 import { pasangSenter, pasangKurva } from './batu.js'
 
@@ -157,10 +157,23 @@ function materi(state, h) {
   }
 }
 
+// ---------- proyek ----------
+function kartuProyek(state) {
+  let kerja = {}
+  try { kerja = JSON.parse(localStorage.getItem('bdh:proyek')) ?? {} } catch { /* mode privat */ }
+  for (const p of PROYEK) {
+    const k = document.querySelector('[data-proyek-kartu="' + p.id + '"]')
+    const c = kerja[p.id]
+    const selesai = state.proyek[p.id]
+    k.classList.toggle('is-selesai', !!selesai)
+    k.querySelector('[data-status]').textContent = selesai ? 'Selesai' : c?.ok?.length || c?.r?.length ? (c.ok?.length ?? 0) + ' dari ' + p.angka + ' angka kunci, ' + (c.r?.length ?? 0) + ' dari ' + p.rubrik + ' rubrik' : 'Belum dimulai'
+  }
+}
+
 // ---------- progres ----------
 function rapor(state, h) {
   const skor = Object.values(state.quiz)
-  const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + Object.values(h.jalur).reduce((n, j) => n + j.levels.length * 3, 0), 'Jam belajar': angka(h.menit / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–', 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%' }
+  const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + Object.values(h.jalur).reduce((n, j) => n + j.levels.length * 3, 0), 'Jam belajar': angka(h.menit / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–', 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%', 'Proyek selesai': Object.keys(state.proyek).length + ' / ' + PROYEK.length }
   byId('progress-summary').replaceChildren(...Object.entries(ringkas).map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d }))
   byId('rapor').replaceChildren(...Object.values(h.jalur).map(j => {
     const r = el('article', 'rapor__batu')
@@ -211,6 +224,7 @@ function perbarui(state) {
   }
   for (const k of semua('.kotak')) kotak(k, h.jalur[k.dataset.jalur])
   if (slug === 'home') beranda(state, h)
+  if (slug === 'proyek') kartuProyek(state)
   else if (slug === 'progres') rapor(state, h)
   else materi(state, h)
   for (const li of semua('[data-pilih]')) {
@@ -307,13 +321,13 @@ if (slug === 'progres') {
     if (!ok) return pesan(error, false)
     input.value = ''
     if (mode === 'replace') return pesan('Progres di perangkat ini sudah diganti dengan isi kode.')
-    if (!diff.pages && !diff.quizzes && !diff.levels && !diff.exam) return pesan('Kode valid, tapi tidak ada yang baru. Perangkat ini sudah sama atau lebih lengkap.')
-    pesan('Berhasil digabung: ' + diff.pages + ' halaman, ' + diff.quizzes + ' nilai kuis, dan ' + diff.levels + ' nilai ujian level bertambah.')
+    if (!diff.pages && !diff.quizzes && !diff.levels && !diff.proyek && !diff.exam) return pesan('Kode valid, tapi tidak ada yang baru. Perangkat ini sudah sama atau lebih lengkap.')
+    pesan('Berhasil digabung: ' + diff.pages + ' halaman, ' + diff.quizzes + ' nilai kuis, ' + diff.levels + ' nilai ujian level, dan ' + diff.proyek + ' proyek bertambah.')
   }
   byId('progress-reset').onclick = () => {
     if (!confirm('Hapus semua progres di perangkat ini?')) return
     store.reset()
-    try { localStorage.removeItem('bdh:kuis'); localStorage.removeItem('bdh:praktik') } catch { /* mode privat */ }
+    try { localStorage.removeItem('bdh:kuis'); localStorage.removeItem('bdh:praktik'); localStorage.removeItem('bdh:proyek') } catch { /* mode privat */ }
     pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
 }
