@@ -222,12 +222,36 @@ Pemisah kolomnya titik koma. Nilai penjualan = jumlah x harga_satuan x (1 - disk
         for n, d in {'pelanggan.csv':P,'pesanan.csv':O,'item.csv':I,'produk.csv':T['produk'],'iklan.csv':T['iklan_harian'],'sesi.csv':T['sesi']}.items(): tulis(n, d.to_csv(index=False, sep=';', lineterminator='\n').encode('utf-8-sig'))
     return f
 
+def untuk_powerbi():
+    """Tujuh CSV yang sudah bersih, diambil dari toko-online.db. Power BI Desktop tidak membuka file .db secara langsung."""
+    c = sqlite3.connect(f'file:{A}/latihan/toko-online.db?mode=ro', uri=True); f = A/'latihan/toko-powerbi.zip'; f.unlink(missing_ok=True)
+    baca = """TOKO MAJU ONLINE (perusahaan FIKTIF), data bersih 1 Januari 2025 - 30 November 2026
+
+Dipakai di jalur Power BI. Semua nama dan angka dibuat komputer. Anggap hari ini 1 Desember 2026.
+Pemisah kolom koma, tanggal berformat tahun-bulan-hari, huruf UTF-8.
+
+pesanan.csv        satu baris = satu pesanan
+item_pesanan.csv   satu baris = satu produk di dalam satu pesanan
+produk.csv         daftar produk
+pelanggan.csv      satu baris = satu pelanggan
+kota.csv           12 kota beserta wilayahnya
+iklan_harian.csv   satu baris = satu kampanye per hari
+sesi.csv           kunjungan ke toko, Oktober - November 2026
+
+Nilai penjualan = jumlah x harga_satuan x (1 - diskon_persen/100), hanya pesanan berstatus Selesai, tanpa ongkir.
+"""
+    with zipfile.ZipFile(f, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        def tulis(n, isi): i = zipfile.ZipInfo(n, (2026,12,1,8,0,0)); i.compress_type = zipfile.ZIP_DEFLATED; z.writestr(i, isi)
+        tulis('BACA-DULU.txt', baca)
+        for n in ('pesanan','item_pesanan','produk','pelanggan','kota','iklan_harian','sesi'): tulis(n+'.csv', pd.read_sql(f'select * from {n}', c).to_csv(index=False, lineterminator='\n').encode('utf-8'))
+    return f
+
 def buat():
     P, hari = pelanggan(); o = lengkapi(pesanan(P, hari), P); I = item(o)
     T = dict(kota=pd.DataFrame([k[:3] for k in KOTA], columns=['kota','provinsi','wilayah']), pelanggan=P,
              produk=pd.DataFrame([(i+1,)+p[:5] for i,p in enumerate(PRODUK)], columns=['produk_id','nama','kategori','merek','harga_modal','harga_jual']),
              pesanan=o[['pesanan_id','pelanggan_id','waktu','kanal','metode_bayar','status','ongkir']], item_pesanan=I, iklan_harian=iklan(), sesi=sesi())
     for n, d in T.items(): print(n, len(d))
-    for f in (simpan(T), mentah(T)): print(f.name, round(f.stat().st_size/1e6, 2), 'MB')
+    for f in (simpan(T), mentah(T), untuk_powerbi()): print(f.name, round(f.stat().st_size/1e6, 2), 'MB')
 
-if __name__ == '__main__': buat()
+if __name__ == '__main__': buat() if 'powerbi' not in __import__('sys').argv else print(untuk_powerbi())

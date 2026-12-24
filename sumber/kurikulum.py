@@ -111,13 +111,38 @@ MODUL = {
 ]],
 }
 
+# Jalur tambahan di luar empat batu: tidak punya batu, tidak punya ujian level, dan tidak dihitung untuk cincin.
+BONUS = {'pb': dict(nama='Power BI', kekuatan='Dashboard yang dibuka orang, bukan yang dipamerkan.',
+   desk='Dari file CSV sampai dashboard yang cepat, aman, dan layak masuk portofolio. Semua angkanya bisa kamu cocokkan.',
+   posisi=['Memuat data, membersihkannya, dan memilih visual yang tepat.', 'Menyusun model bintang, menulis measure, dan membuat laporan yang bisa ditelusuri.',
+           'Menguasai CALCULATE, membandingkan waktu, dan merancang satu layar yang terbaca dalam lima detik.', 'Mempercepat model, mengatur siapa boleh melihat apa, dan menyelesaikan proyek portofolio.'])}
+MODUL_BONUS = {'pb': [[
+ ('pb-01-laporan-pertama', 90, 'Laporan pertama', ['Memuat file CSV ke Power BI Desktop', 'Membuat tiga visual dan satu slicer', 'Mengenali kelima tampilan di sisi kiri']),
+ ('pb-02-membersihkan-di-power-query', 130, 'Membersihkan di Power Query', ['Memeriksa mutu kolom sebelum memakainya', 'Membaca tanggal Indonesia tanpa tertukar', 'Membuat langkah yang bisa diulang bulan depan']),
+ ('pb-03-visual-yang-tepat', 110, 'Visual yang tepat', ['Memilih visual dari pertanyaannya', 'Menulis judul yang berisi temuan', 'Memakai warna hanya untuk arti']),
+],[
+ ('pb-04-model-bintang', 130, 'Model bintang', ['Menghubungkan tujuh tabel dengan arah saringan yang benar', 'Membuat tabel kalender', 'Mencegah angka berlipat ganda']),
+ ('pb-05-measure-pertama', 150, 'Measure pertama', ['Membedakan measure dan kolom hitungan', 'Menulis penjualan, laba, dan margin yang bisa dipakai di mana saja', 'Mencocokkan measure dengan angka aslinya']),
+ ('pb-06-laporan-yang-bisa-ditelusuri', 120, 'Laporan yang bisa ditelusuri', ['Mengatur slicer dan interaksi antarvisual', 'Membuat halaman rincian dengan drillthrough', 'Memakai bookmark dan tooltip secukupnya']),
+],[
+ ('pb-07-calculate-dan-konteks', 170, 'CALCULATE dan konteks', ['Menebak hasil measure sebelum menjalankannya', 'Menghitung persen dari total dengan benar', 'Menulis measure panjang yang mudah dibaca dengan VAR']),
+ ('pb-08-membandingkan-waktu', 150, 'Membandingkan waktu', ['Membandingkan dengan tahun lalu secara adil', 'Menghitung akumulasi dan rata-rata bergerak', 'Menangani bulan yang belum selesai']),
+ ('pb-09-satu-layar-lima-detik', 140, 'Satu layar, lima detik', ['Menyusun layar menurut urutan mata membaca', 'Membuat kartu yang punya pembanding', 'Menguji dashboard dengan orang sungguhan']),
+],[
+ ('pb-10-model-yang-cepat', 150, 'Model yang cepat', ['Menemukan visual yang lambat dengan Performance Analyzer', 'Mengecilkan ukuran model', 'Mengurangi measure kembar dengan calculation group']),
+ ('pb-11-berbagi-dan-mengamankan', 130, 'Berbagi dan mengamankan', ['Membatasi baris yang boleh dilihat tiap orang', 'Memilih cara berbagi sesuai lisensinya', 'Menjadwalkan pembaruan data']),
+ ('pb-12-proyek-portofolio', 180, 'Proyek portofolio', ['Menyelesaikan dashboard dari nol sampai jadi', 'Mendokumentasikan model dan keputusanmu', 'Menjawab pertanyaan wawancara Power BI']),
+]]}
+
 # URUTAN TIDAK BOLEH DIUBAH: dipakai Kunci Progres. Halaman baru hanya boleh ditambah di AKHIR.
 URUTAN_KODE = ['00-mulai-di-sini', 'da-01', 'da-02', 'da-03', 'da-04', 'da-05', 'da-06', 'da-07', 'da-08', 'da-09',
  'hr-01', 'hr-02', 'hr-03', 'hr-04', 'hr-05', 'hr-06', 'hr-07', 'hr-08', 'kunci-jawaban',
  'sq-01', 'sq-02', 'sq-03', 'sq-04', 'py-01', 'py-02', 'py-03', 'py-04',
  # versi 3 (Desember 2026)
  'da-10', 'da-11', 'da-12', 'sq-05', 'sq-06', 'sq-07', 'sq-08', 'sq-09', 'sq-10', 'sq-11', 'sq-12',
- 'py-05', 'py-06', 'py-07', 'py-08', 'py-09', 'py-10', 'py-11', 'py-12', 'hr-09', 'hr-10', 'hr-11', 'hr-12']
+ 'py-05', 'py-06', 'py-07', 'py-08', 'py-09', 'py-10', 'py-11', 'py-12', 'hr-09', 'hr-10', 'hr-11', 'hr-12',
+ # jalur tambahan
+ 'pb-01', 'pb-02', 'pb-03', 'pb-04', 'pb-05', 'pb-06', 'pb-07', 'pb-08', 'pb-09', 'pb-10', 'pb-11', 'pb-12']
 V1 = dict(pages=19, quizzes=17)
 V2 = dict(pages=27, quizzes=25)
 V3 = dict(pages=50, quizzes=48, levels=16)
@@ -128,13 +153,13 @@ AMBANG_PRAKTIK = 6   # dari 8 soal ujian praktik
 SOAL_PRAKTIK = 8
 LANGKAH = 32         # 4 level x (3 modul dibaca + 3 kuis + ujian teori + ujian praktik)
 
-def semua():
-    """Daftar semua modul dalam urutan belajar."""
-    out = []
-    for j in JALUR:
-        for lv, L in enumerate(MODUL[j]):
+def semua(daftar=None, modul=None):
+    """Daftar semua modul empat batu dalam urutan belajar. semua(BONUS, MODUL_BONUS) untuk jalur tambahan."""
+    out = []; daftar = daftar or JALUR; modul = modul or MODUL
+    for j in daftar:
+        for lv, L in enumerate(modul[j]):
             for i, (slug, menit, judul, bisa) in enumerate(L):
-                out.append(dict(slug=slug, jalur=j, level=lv + 1, nomor=i + 1, kode=f"{JALUR[j]['nama']} {lv+1}.{i+1}", menit=menit, judul=judul, bisa=bisa))
+                out.append(dict(slug=slug, jalur=j, level=lv + 1, nomor=i + 1, kode=f"{daftar[j]['nama']} {lv+1}.{i+1}", menit=menit, judul=judul, bisa=bisa))
     return out
 
 if __name__ == '__main__':

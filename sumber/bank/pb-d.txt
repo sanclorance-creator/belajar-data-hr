@@ -1,0 +1,545 @@
+## pb-10
+?? Halaman terasa lambat. Langkah pertamamu?
+= Rekam dulu dengan Performance analyzer di ribbon Optimize
+- Tulis ulang semua measure dari awal
+- Beli laptop dengan RAM lebih besar
+- Hapus semua warna dan gambar latarnya
+> Tanpa ukuran, kamu tidak tahu bagian mana yang perlu diperbaiki.
+?? Bagian "Other" paling besar di semua visual. Artinya?
+= Visualnya saling menunggu giliran
+- Rumus DAX-nya terlalu panjang
+- Internetnya sedang lambat
+- Datanya berisi banyak nilai kosong
+> Obatnya mengurangi jumlah visual di halaman itu.
+?? Kenapa mengubah satu hal tiap kali?
+= Supaya tahu perubahan mana yang menolong
+- Supaya filenya tidak terkunci
+- Karena Undo hanya bekerja satu kali
+- Karena Performance analyzer membatasinya
+> Lima perubahan sekaligus bisa saling menutupi, termasuk yang merusak angka.
+?? Yang paling menentukan ukuran sebuah kolom di model?
+= Banyaknya nilai yang berbeda
+- Banyaknya baris di tabelnya
+- Panjang nama kolomnya
+- Letak kolomnya di dalam tabel
+> Status dengan lima nilai tetap kecil walaupun barisnya jutaan.
+?? Kolom mana yang paling berat disimpan?
+= Waktu sampai detik
+- Status pesanan
+- Jenis kelamin pelanggan
+- Nama wilayah dengan lima pilihan
+> Hampir setiap barisnya berbeda, jadi tidak bisa dipadatkan.
+?? Kolom `waktu` dipecah jadi `tanggal` dan `jam`. Kenapa jadi lebih kecil?
+= Banyaknya nilai yang berbeda jauh berkurang
+- Jumlah barisnya jadi separuh
+- Tanggal disimpan sebagai gambar
+- Jam otomatis dibuang saat dimuat
+> Sekitar 700 tanggal dan 24 jam menggantikan puluhan ribu kombinasi.
+?? Laporan direksi memuat nama dan nomor telepon pelanggan yang tidak pernah ditampilkan. Sebaiknya?
+= Dibuang di Power Query, sebelum datanya dimuat
+- Disembunyikan dari panel Data saja
+- Diberi warna putih di atas putih
+- Dibiarkan, siapa tahu dibutuhkan nanti
+> Kolom yang disembunyikan tetap ada di file dan bisa dibuka.
+?? `EVALUATE` dipakai di...
+= DAX query view
+- Kolom hitungan
+- Power Query editor
+- Judul visual yang dinamis
+> Hasilnya selalu berupa tabel. Tempat yang pas untuk menguji measure.
+?? Kenapa menyimpan beberapa query uji?
+= Untuk membuktikan angkanya tetap sama setelah diubah
+- Supaya laporannya terbuka lebih cepat
+- Karena wajib sebelum di-publish
+- Supaya bisa dipakai sebagai slicer
+> Jalankan sebelum dan sesudah tiap perubahan model.
+?? `SELECTEDMEASURE()` berarti...
+= Measure yang sedang dipakai
+- Measure pertama di daftar
+- Measure yang dipilih admin
+- Measure dengan nilai terbesar di visual
+> Itu yang membuat satu item bisa melayani semua measure.
+?? Calculation group paling berguna saat...
+= Banyak measure butuh variasi yang sama
+- Tabel faktanya tidak punya tanggal
+- Laporannya hanya punya satu Card
+- Datanya berasal dari satu CSV kecil
+> Misalnya nilai, tahun lalu, dan pertumbuhan untuk sepuluh measure.
+?? Menyalakan *Discourage implicit measures* mengakibatkan...
+= Kolom angka tidak diringkas otomatis
+- Semua measure yang lama terhapus
+- Slicer berhenti menyaring visual
+- Laporan hanya bisa dibuka di service
+> Setiap angka harus lewat measure yang kamu tulis.
+?? Field parameter dipakai supaya...
+= Pembaca memilih ukuran yang tampil
+- Admin mengatur siapa yang boleh masuk
+- Data diperbarui sebagian saja
+- Kolom diubah tipenya secara otomatis
+> Satu grafik bisa menampilkan Penjualan, Laba, atau Jumlah Pesanan.
+?? Item Pertumbuhan di calculation group tampil "0,24" bukan "24%". Perbaikannya?
+= Dynamic format string di item itu
+- Kalikan semua measure dengan seratus
+- Ubah tipe kolom faktanya jadi teks
+- Ganti Matrix jadi Card
+> Formatnya berlaku untuk item itu saja, measure aslinya tidak berubah.
+?? Penjelasan measure yang muncul saat kursor diarahkan diisi di...
+= Description
+- Display folder
+- Data category
+- Sort by column
+> Isi definisinya, bukan mengulang namanya.
+?? Halaman berisi 28 visual. Perbaikan yang paling besar hasilnya?
+= Hapus atau pindahkan sebagian visualnya ke halaman lain
+- Ganti fontnya jadi lebih ringan
+- Ubah semua angka jadi bilangan bulat
+- Tulis ulang satu measure 5 milidetik
+> Tiap visual mengirim query sendiri.
+?? Matrix menampilkan 60 ribu baris dan lambat digambar. Yang diubah?
+= Tampilkan ringkasannya, rinciannya lewat drillthrough
+- Tambah satu Matrix lagi di bawahnya
+- Naikkan display units ke miliar
+- Pindahkan measure-nya ke tabel lain
+> Tidak ada yang membaca 60 ribu baris. Rinciannya lewat drillthrough.
+?? Query-nya cepat, tapi "Visual display" lama. Yang diperiksa?
+= Banyaknya titik yang digambar
+- Jumlah relasi di tampilan Model
+- Banyaknya measure di tabel Ukuran
+- Jadwal refresh di service
+> Kurangi titiknya, misalnya dari harian ke mingguan.
+?? Kapan meringkas data di sumbernya masuk akal?
+= Saat rinciannya tidak pernah dilihat oleh siapa pun
+- Saat pembacanya sering melacak satu nota
+- Saat tabelnya kurang dari seribu baris
+- Saat measure-nya memakai DISTINCTCOUNT pelanggan
+> Begitu diringkas, rinciannya tidak bisa kembali.
+?? Setelah kunjungan diringkas per hari, apa yang tidak bisa lagi dihitung?
+= Banyaknya pengunjung unik dalam sebulan
+- Jumlah kunjungan sebulan
+- Kunjungan per perangkat sebulan
+- Rata-rata kunjungan per hari
+> Orang yang sama di dua hari akan terhitung dua kali.
+?? `TREATAS({2026}, Kalender[Tahun])` di dalam SUMMARIZECOLUMNS berguna untuk...
+= Menyaring tahun 2026
+- Menambah kolom bernama 2026
+- Mengurutkan hasil dari tahun terbaru
+- Menghapus tahun 2026 dari hasilnya
+> Daftar nilainya diperlakukan sebagai saringan pada kolom itu.
+?? Kolom hitungan `nilai = jumlah * harga` hanya dipakai untuk dijumlahkan. Lebih hemat kalau...
+= Diganti dengan measure yang memakai SUMX
+- Disalin ke tabel pelanggan
+- Diubah jadi teks lalu disembunyikan
+- Dibulatkan ke jutaan di tiap baris
+> Hasilnya sama, dan tidak ada yang disimpan per baris.
+?? Display folder berguna untuk...
+= Mengelompokkan measure supaya mudah dicari
+- Menyimpan salinan file laporan
+- Membagi hak akses tiap pembaca
+- Mempercepat hitungan measure di dalamnya
+> Penjualan, Pelanggan, Iklan. Yang mencari tidak perlu menggulir panjang.
+?? Isi halaman tersembunyi bernama "Catatan" yang paling berguna?
+= Sumber, definisi, dan pemiliknya
+- Daftar warna yang pernah dicoba
+- Salinan semua visual di halaman utama
+- Kata sandi untuk mengakses datanya
+> Penerusmu bisa merawat laporannya tanpa menebak.
+?? Setelah dioptimalkan, total penjualan berubah 0,3 juta. Sikapmu?
+= Kembalikan perubahannya, lalu cari penyebab bedanya
+- Biarkan, karena laporannya kini lebih cepat
+- Tambahkan 0,3 juta di measure
+- Bulatkan supaya bedanya tidak terlihat
+> Laporan yang cepat dan salah lebih buruk daripada yang lambat.
+?? Dua belas measure kembar untuk "tahun lalu" ditulis satu per satu. Risikonya?
+= Satu diperbaiki, sebelas terlewat
+- Power BI menolak lebih dari sepuluh measure
+- Slicer tahun berhenti berfungsi
+- Ukuran filenya bertambah ratusan megabita
+> Rumus yang disalin akan berbeda sendiri-sendiri seiring waktu.
+?? Tabel log 40 kolom, laporannya memakai 6. Yang dilakukan?
+= Buang 34 kolom sisanya di Power Query sebelum dimuat
+- Muat semua, lalu pakai enam saja
+- Pecah jadi empat puluh tabel kecil
+- Sembunyikan 34 kolom di tampilan laporan
+> Kalau suatu hari dibutuhkan, tinggal ubah satu langkah di Power Query.
+?? Waktu yang wajar untuk membuka halaman utama?
+= Sekitar dua detik
+- Sekitar dua menit
+- Berapa pun, asal datanya lengkap
+- Harus tepat nol detik di semua laptop
+> Lebih dari itu, orang mulai menganggapnya rusak.
+?? Satu halaman punya tiga field parameter. Masukanmu?
+= Terlalu banyak pilihan untuk satu halaman
+- Tambah dua lagi supaya lengkap
+- Pindahkan semuanya ke dalam tooltip
+- Ganti dengan tiga puluh bookmark
+> Pembaca harus memikirkan kombinasinya sebelum melihat kabarnya.
+?? Bukti bahwa optimasimu berhasil?
+= Waktunya turun, dan semua angkanya tetap sama
+- Rumusnya jadi lebih pendek dibaca
+- Filenya disimpan dengan nama baru
+- Semua visual memakai warna yang sama
+> Catat keduanya, sebelum dan sesudah.
+
+## pb-11
+?? Pengaturan yang membuat manajer Jawa hanya melihat Jawa disebut...
+= Row-level security
+- Conditional formatting
+- Incremental refresh
+- Calculation group
+> Aturannya dibuat di Modeling, Manage roles.
+?? Aturan baris sebaiknya ditaruh di tabel...
+= `kota`, karena ada di sisi 1 dari relasinya
+- `item_pesanan`, karena paling besar
+- `Ukuran`, tempat semua measure
+- `iklan_harian`, karena berisi biaya
+> Dari sana saringannya mengalir ke pelanggan, lalu ke pesanan.
+?? RLS sudah dibuat, lalu file `.pbix` dikirim ke manajer. Datanya?
+= Semuanya tetap bisa ia lihat, termasuk wilayah lain
+- Hanya wilayahnya yang tersimpan di file
+- Terkunci sampai ia memasukkan email
+- Terhapus begitu filenya dibuka
+> RLS bekerja di service. Di Desktop, seluruh data tetap ada.
+?? Kamu Admin di workspace dan menguji RLS dengan membuka laporannya. Semua wilayah terlihat. Kenapa?
+= Aturan baris hanya berlaku untuk peran Viewer
+- Aturannya butuh 24 jam untuk aktif
+- Nama perannya memakai spasi
+- Laporannya belum diekspor ke PDF
+> Uji lewat View as, atau minta seorang Viewer membukanya.
+?? `USERPRINCIPALNAME()` berisi...
+= Email orang yang membuka laporan
+- Nama pembuat laporan yang pertama
+- Nama komputer tempat file disimpan
+- Daftar semua anggota workspace
+> Cocokkan dengan tabel berisi email dan wilayah.
+?? Kelebihan tabel `akses` dibanding satu peran per wilayah?
+= Orang baru cukup ditambah satu baris di tabelnya
+- Laporannya jadi bisa dibuka tanpa akun
+- Tidak perlu relasi antar tabel lagi
+- Admin ikut tersaring oleh aturannya
+> Laporannya tidak perlu dibuka atau di-publish ulang.
+?? Mendaftar Power BI service dengan alamat Gmail akan...
+= Ditolak, harus email kantor atau kampus
+- Diterima untuk 60 hari
+- Diterima, tapi hanya lewat HP
+- Diterima setelah memasang gateway
+> Harus email kantor atau kampus.
+?? Lisensi Free di service bisa dipakai untuk...
+= Menyimpan laporan di ruang pribadi, My workspace
+- Membagikan ke seluruh perusahaan
+- Membuat app untuk ratusan pembaca
+- Mengundang dua puluh rekan ke workspace
+> Berbagi butuh Pro atau kapasitas khusus perusahaan.
+?? "Publish to web" membuat laporanmu...
+= Terbuka untuk siapa saja di internet, tanpa masuk
+- Hanya terbuka untuk rekan satu kantor
+- Terkunci dengan kata sandi yang kamu pilih
+- Tersimpan sebagai PDF di situs perusahaan
+> Hanya untuk data yang memang boleh dilihat umum, misalnya data fiktif.
+?? Rekanmu memakai Publish to web untuk laporan gaji "supaya gampang". Yang kamu lakukan?
+= Minta segera dihapus, karena siapa pun bisa membukanya
+- Minta tautannya jangan disebar terlalu luas
+- Sarankan mengganti judul laporannya
+- Biarkan, tautannya panjang dan sulit ditebak
+> Siapa pun yang punya tautannya bisa membukanya tanpa masuk.
+?? Peran workspace yang tepat untuk orang yang hanya membaca?
+= Viewer
+- Contributor
+- Member
+- Admin sementara
+> Beri yang paling rendah yang masih cukup.
+?? App berbeda dari workspace karena app...
+= Ditujukan untuk pembaca, bukan untuk tim pembuatnya
+- Hanya berisi satu halaman laporan
+- Tempat tim mengerjakan laporan bersama
+- Tidak bisa berisi laporan dengan RLS
+> Yang belum selesai tetap di workspace, tidak terlihat pembaca.
+?? CSV ada di server kantor. Supaya service bisa memperbaruinya, dibutuhkan...
+= Gateway di komputer yang selalu menyala
+- Lisensi Free tambahan
+- Publish to web
+- Laptop baru dengan Windows 11
+> Programnya dipasang di komputer yang selalu menyala dan bisa mencapai datanya.
+?? Gateway dipasang di laptop pribadimu. Masalahnya?
+= Refresh gagal setiap kali laptopnya mati atau tidur
+- Laptopnya jadi bisa dibuka semua pembaca
+- Laporannya hanya bisa dilihat di laptop itu
+- Datanya berubah jadi milik Microsoft
+> Pakai komputer yang selalu menyala dan ada yang merawatnya.
+?? Refresh terjadwal paling baik dilakukan...
+= Sebelum orang mulai membukanya
+- Tepat saat rapat mingguan dimulai
+- Setiap kali ada yang menekan slicer
+- Sebulan sekali, setelah laporannya dibaca
+> Misalnya jam 5 pagi, supaya ada waktu memperbaiki kalau gagal.
+?? Email pemberitahuan refresh gagal sebaiknya dikirim ke...
+= Kamu dan minimal satu orang lain
+- Semua pembaca laporan setiap kali gagal
+- Alamat yang tidak pernah dibuka
+- Direktur, supaya segera bertindak
+> Kalau kamu cuti, harus ada yang tahu datanya berhenti.
+?? Pro mengizinkan refresh terjadwal sampai berapa kali sehari?
+= 8
+- 1
+- 24
+- 100
+> Untuk kebanyakan laporan bisnis, sekali atau dua kali sudah cukup.
+?? Incremental refresh gagal disiapkan karena parameternya bernama `rangestart`. Kenapa?
+= Namanya harus tepat `RangeStart`, termasuk huruf besarnya
+- Nama parameter harus bahasa Indonesia
+- Parameternya harus bertipe teks
+- Nama parameter tidak boleh berisi huruf kecil
+> Huruf besar dan kecilnya diperiksa, dan tipenya Date/Time.
+?? Incremental refresh berguna saat...
+= Tabelnya besar dan yang baru sedikit
+- Tabelnya hanya berisi puluhan baris
+- Semua datanya berubah tiap hari
+- Laporannya tidak punya kolom tanggal
+> Yang lama dibiarkan, hanya bagian terbaru yang diambil ulang.
+?? Manajer Jawa melihat biaya iklan seluruh toko di samping penjualan Jawa. Risikonya?
+= Ia mengira iklannya sangat rugi
+- Ia bisa mengubah anggaran iklannya
+- Penjualan Jawa ikut terhapus
+- Refresh berikutnya akan gagal
+> Sembunyikan kartunya, atau beri keterangan "seluruh toko".
+?? Kepala cabang butuh file yang bisa diutak-atik. Pilihan yang aman?
+= Versi yang hanya berisi data cabangnya
+- File lengkap dengan RLS yang sudah aktif
+- File lengkap, ditambah pesan supaya hati-hati
+- Tangkapan layar semua halaman direksi
+> Data cabang lain dibuang di Power Query, bukan disembunyikan.
+?? "View as" di Desktop dipakai untuk...
+= Mencoba tampilan seperti yang dilihat sebuah peran
+- Mengubah laporan jadi mode gelap
+- Melihat siapa yang sedang membuka
+- Membandingkan dua versi laporan
+> Coba tiap peran sebelum laporannya dibagikan.
+?? Seseorang pindah dari Jawa ke Sumatera. Dengan tabel `akses`, yang diubah?
+= Satu baris di tabelnya
+- Semua measure yang memakai wilayah
+- Semua halaman laporan untuk Sumatera
+- Relasi antara kota dan pelanggan
+> Lakukan di hari yang sama dengan perpindahannya.
+?? Karyawan keluar dari perusahaan. Kaitannya dengan laporanmu?
+= Akses ke workspace dan app-nya harus dicabut
+- Datanya harus dihapus dari tabel fakta
+- Semua measure-nya harus ditulis ulang
+- Laporannya harus dibuat ulang dari nol
+> Masukkan ke daftar periksa HR dan IT saat ada yang keluar.
+?? Dua puluh pembaca, tanpa kapasitas khusus. Lisensi yang dibutuhkan?
+= Pro untuk pengirim dan pembacanya
+- Pro untuk pengirimnya saja
+- Free untuk semuanya
+- Free untuk pembaca, asal lewat app
+> Kapasitas khusus mengubah hitungannya untuk perusahaan besar.
+?? Cara menunjukkan hasil Power BI tanpa akun service?
+= Ekspor PDF atau rekaman layar satu menit
+- Memberikan kata sandi laptopmu
+- Mengirim file sementara dari folder sistem
+- Meminjam akun kantor milik teman
+> File `.pbix` juga bisa, kalau penerimanya punya Desktop.
+?? Laporan memuat data pribadi pelanggan. Sebelum membagikannya, tanyakan...
+= Apakah mereka perlu melihatnya
+- Apakah warnanya sudah sesuai merek
+- Apakah laporannya muat di satu halaman
+- Apakah mereka memakai Windows terbaru
+> Kalau tidak perlu, kolomnya dibuang sebelum data dimuat.
+?? Peran `Manajer Jawa` sudah dibuat dan laporannya sudah di-publish, tapi semua Viewer melihat halaman kosong atau error. Yang terlewat?
+= Email mereka belum masuk ke perannya
+- Laporannya belum diberi tema yang sama
+- Relasinya harus diubah jadi Both
+- Mereka belum memasang Power BI Desktop
+> Diatur di service, di bagian Security pada semantic model.
+?? Yang harus tertulis di laporan yang diperbarui otomatis?
+= Kapan datanya terakhir berhasil diperbarui
+- Versi Power BI yang dipakai membuatnya
+- Nama semua orang yang pernah membukanya
+- Jumlah measure yang ada di dalamnya
+> Refresh bisa gagal diam-diam, dan orang perlu tahu.
+?? Harga lisensi berubah dari yang kamu ingat. Sebelum mengusulkan ke atasan?
+= Cek halaman resminya
+- Pakai angka dari blog tahun lalu
+- Tanya teman yang pernah memakainya
+- Tulis perkiraan tanpa menyebut sumbernya
+> Sertakan tanggal kamu memeriksanya.
+
+## pb-12
+?? Tahap yang harus selesai sebelum membuat tampilan?
+= Semua measure cocok dengan angka di sumbernya
+- Tema dan logonya sudah disetujui
+- Rekaman satu menitnya sudah jadi
+- Semua bookmark sudah diberi nama
+> Memperbaiki angka setelah tampilannya jadi selalu lebih lama.
+?? Perekrut biasanya melihat portofoliomu lewat...
+= Gambar layar dan tulisan yang pendek
+- File `.pbix` yang dibuka satu per satu
+- Kode M di Advanced Editor
+- Daftar semua measure yang kamu tulis
+> File aslinya tetap disediakan bagi yang ingin memeriksa.
+?? Datanya fiktif. Di portofolio, hal itu...
+= Disebutkan dengan jelas sejak bagian awal tulisan
+- Disembunyikan supaya terlihat meyakinkan
+- Disebut hanya kalau ditanya
+- Diganti dengan nama perusahaan terkenal
+> Kejujuran kecil seperti ini justru dinilai.
+?? Kalimat pembuka terbaik untuk tulisan portofolio?
+= Masalah yang mau dijawab
+- Daftar alat yang kamu kuasai
+- Sejarah singkat Power BI
+- Jumlah jam yang kamu habiskan
+> Alatnya disebut belakangan, dalam satu baris.
+?? "Apa bedanya measure dan calculated column?" Inti jawabannya?
+= Kolom dihitung saat data dimuat, measure saat ditampilkan
+- Measure lebih baru daripada kolom hitungan
+- Kolom memakai M, sedangkan measure memakai DAX
+- Measure untuk angka, kolom hanya untuk teks
+> Beri contoh margin untuk measure dan kelompok umur untuk kolom.
+?? "Laporanmu lambat, apa yang kamu lakukan?" Kata pertama yang seharusnya muncul?
+= Ukur
+- Hapus
+- Tulis ulang
+- Beli server
+> Lalu kurangi visual, buang kolom, dan perbaiki measure terlama.
+?? Direktur berkata angkamu salah. Tanggapan pertama?
+= Tanya angka mana yang salah, dan dibanding sumber apa
+- Jelaskan bahwa rumusnya sudah diperiksa
+- Minta maaf dan segera ganti angkanya
+- Kirim file lengkapnya supaya ia periksa
+> Sering kali periode atau definisinya yang berbeda.
+?? Bu Ratna: "Kalau baik, saya tutup. Kalau tidak, saya mau tahu harus menelepon siapa." Isi layarnya?
+= Status, penyebab, dan siapa yang harus dihubungi
+- Dua puluh grafik dengan slicer lengkap
+- Tabel semua pesanan minggu kemarin
+- Ringkasan tujuh laporan yang lama
+> Itu tiga hal yang ia butuhkan, tidak lebih.
+?? Ujian resmi untuk data analyst Power BI bernama...
+= PL-300
+- DP-900
+- AZ-104
+- MO-200
+> Nilai lulusnya 700 dari 1.000.
+?? Bagian PL-300 dengan bobot paling kecil?
+= Mengelola dan mengamankan
+- Menyiapkan data dari berbagai sumber
+- Membuat model dan measure
+- Membuat visual dan menganalisis
+> Tiga bagian lainnya masing-masing 25 sampai 30 persen.
+?? Punya waktu sebulan sebelum melamar. Yang didahulukan?
+= Satu dashboard yang bisa kamu jelaskan sendiri
+- Lima sertifikat dari kursus singkat
+- Dua puluh dashboard dari templat
+- Menghafal seluruh fungsi DAX
+> Sertifikat menolong di penyaringan awal, dashboard menolong di wawancara.
+?? Rekaman satu menit sebaiknya memperlihatkan...
+= Cara kamu menemukan satu masalah di dashboard itu
+- Semua halaman dengan musik cepat
+- Proses memasang Power BI Desktop
+- Setiap measure dibacakan satu per satu
+> "Saya melihat ini, lalu saya klik ini, dan ternyata..."
+?? Angka laba 12% lebih tinggi daripada angka pencocokan. Dugaan pertama?
+= Saringan status Selesai terlupa di salah satu measure
+- Laptopnya kurang RAM
+- Temanya memakai warna gelap
+- Halamannya memakai ukuran 16:9
+> Pesanan yang batal atau dikembalikan ikut terhitung.
+?? Semua angka harian kosong, tapi totalnya benar. Dugaan pertama?
+= Tanggalnya masih berisi jam
+- Measure-nya memakai DIVIDE
+- Slicer tahunnya memakai single select
+- Kalendernya sudah ditandai sebagai date table
+> Tanggal berjam tidak menemukan pasangan di Kalender.
+?? "Apa yang tidak bisa disimpulkan" ditulis di portofolio karena...
+= Menunjukkan bahwa kamu paham batas datamu sendiri
+- Supaya tulisannya terlihat lebih panjang
+- Diwajibkan oleh lisensi Power BI
+- Supaya perekrut tidak bertanya lagi
+> Analis yang tahu batas datanya lebih dipercaya.
+?? Seseorang memakai dashboard-mu tiga menit dan menemukan satu dari empat kejadian. Artinya?
+= Kabarnya belum cukup menonjol
+- Orangnya kurang memahami data
+- Kejadian yang lain tidak penting
+- Datanya perlu ditambah setahun lagi
+> Perbaiki tempat ia berhenti, lalu uji ke orang lain.
+?? "Kenapa star schema?" Jawaban yang paling meyakinkan?
+= Cerita kasus ongkir yang jadi dua kali lipat
+- "Karena disarankan di semua tutorial"
+- "Karena bentuknya mirip bintang"
+- "Karena Power BI menolak bentuk yang lain"
+> Contoh nyata lebih kuat daripada definisi.
+?? Portofoliomu ditiru persis dari sebuah tutorial. Kelemahannya?
+= Kamu sulit menjawab "kenapa begini?"
+- Perekrut tidak bisa membuka filenya
+- Warnanya tidak bisa diganti lagi
+- Datanya selalu dianggap terlalu besar
+> Keputusan yang kamu buat sendiri adalah yang dinilai.
+?? Kamus metrik berisi...
+= Definisi, sumber, dan pemilik dari tiap angka
+- Terjemahan istilah Inggris ke Indonesia
+- Daftar pintasan keyboard Power BI
+- Harga lisensi per orang per bulan
+> Termasuk apa yang tidak dihitung.
+?? Halaman mana yang paling dulu dibuat dari kertas ke layar?
+= Halaman utama yang dipakai mengambil keputusan
+- Halaman rincian per produk
+- Halaman catatan yang tersembunyi
+- Halaman tooltip dan bookmark
+> Rinciannya mengikuti pertanyaan yang muncul dari halaman itu.
+?? Proyek ini dibagi beberapa hari. Yang dicatat di akhir tiap hari?
+= Apa yang selesai dan yang berikutnya
+- Warna yang dipakai hari itu
+- Lama laptop menyala hari itu
+- Jumlah klik yang sudah dilakukan
+> Besok kamu bisa langsung melanjutkan tanpa mengingat-ingat.
+?? Temuan "pembatalan luar Jawa naik setelah ongkir naik". Kata yang harus hati-hati?
+= "Karena"
+- "Setelah"
+- "Luar Jawa"
+- "September"
+> Waktunya berurutan, tapi sebabnya masih perlu dibuktikan.
+?? Usulan yang bisa dijalankan?
+= "Uji gratis ongkir di dua kota selama sebulan"
+- "Perusahaan harus lebih memperhatikan pelanggan luar Jawa"
+- "Ongkir perlu dievaluasi secara menyeluruh"
+- "Kita harus meningkatkan sinergi antar bagian"
+> Ada tindakan, tempat, dan batas waktunya.
+?? Kenapa memulai dari file kosong, bukan melanjutkan file latihan?
+= Kamu mengulang semua keputusannya
+- File latihan tidak bisa disimpan ulang
+- Power BI membatasi jumlah halaman lama
+- Tema file lama tidak bisa diganti
+> Mengulang tanpa contekan adalah tempat belajarnya.
+?? Seorang teman mengkritik dashboard-mu. Pertanyaan balasan yang paling berguna?
+= "Di bagian mana kamu berhenti?"
+- "Memangnya kamu bisa membuat Power BI?"
+- "Kamu lebih suka biru atau hijau?"
+- "Bagaimana kalau kutambah grafik lagi?"
+> Tempat orang berhenti menunjukkan tempat yang harus diperbaiki.
+?? Dashboard selesai, tapi kamu belum bisa menjelaskan satu measure di dalamnya. Yang dilakukan?
+= Pelajari measure itu, atau ganti dengan yang kamu pahami
+- Sembunyikan measure-nya di folder lain
+- Berharap tidak ada yang bertanya
+- Hapus seluruh halaman tempatnya dipakai
+> Jangan tampilkan apa yang tidak bisa kamu jelaskan.
+?? Setelah kejadian stok kosong terlihat, angka yang membuat direktur bertindak?
+= Perkiraan rupiah penjualan yang hilang
+- Jumlah hari dalam bulan Oktober
+- Banyaknya produk di tabel produk
+- Tanggal laporan itu selesai dibuat
+> Rupiahnya bisa dibandingkan dengan biaya mencegahnya.
+?? Portofolio ditaruh di GitHub. Yang tidak boleh ikut terunggah?
+= Data asli dan kata sandi
+- Gambar halaman utamanya
+- Penjelasan tiga temuannya
+- File data fiktif yang dipakai
+> Yang sudah terunggah sulit ditarik kembali sepenuhnya.
+?? Selesai dengan jalur ini. Langkah belajar berikutnya yang paling berguna?
+= Ulangi dengan data yang kamu pahami
+- Ulangi dari modul pertama tanpa jeda
+- Pindah ke alat lain setiap minggu
+- Kumpulkan templat dari sebanyak mungkin situs
+> Misalnya data organisasi kampus atau penjualan warung, dengan izin.
+?? Mana tanda bahwa dashboard-mu benar-benar selesai?
+= Orang lain bisa memakainya tanpa kamu
+- Tidak ada lagi ruang kosong di layarnya
+- Semua fitur Power BI sudah dipakai
+- Nama filenya sudah berakhiran "final"
+> Kalau kamu harus duduk di sebelahnya, masih ada yang kurang jelas.

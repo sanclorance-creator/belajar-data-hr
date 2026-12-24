@@ -35,8 +35,6 @@ Aturannya hanya dua:
 
 Ujian praktik tidak punya pilihan ganda. SQL ditulis dan dijalankan di halamannya. Excel, Python, dan HR dikerjakan di file latihan, lalu hasilnya kamu ketik untuk diperiksa. Setelah tiga kali salah, pembahasannya boleh dibuka, tapi soal itu tidak dihitung.
 
-Kalau keempat batu sudah jadi cincin, ada yang menunggumu di halaman depan.
-
 Kuis dan ujian boleh diulang sesering yang kamu mau. Yang dihitung nilai terbaikmu. Tiap modul punya 30 soal dan sekali kuis keluar 10, jadi mengulang berarti bertemu soal lain. Soal yang terakhir kamu jawab salah akan muncul lagi.
 
 ## Mulai dari mana
@@ -57,6 +55,13 @@ Sesudahnya, naikkan keempat batu bersama-sama, satu level demi satu level:
 | 4 | Senior untuk empat batu | 23 jam | 5 minggu |
 
 Sekitar empat bulan sampai semuanya jadi cincin. Kalau ada minggu ujian, geser saja. Tidak ada hitungan hari berturut-turut yang hilang di sini.
+
+## Di luar batu
+
+Dua menu ini tidak mengasah batu, tapi yang paling mirip dengan pekerjaan sungguhan.
+
+- **[Proyek](proyek.html)**, sepuluh permintaan tanpa panduan. Tiap proyek tiga sampai dua belas jam. Mulai yang pertama setelah lulus Junior di Excel atau SQL.
+- **[Power BI](power-bi.html)**, dua belas modul, sekitar 28 jam. Paling pas dibuka setelah modul PivotTable di Excel, dan diakhiri satu dashboard untuk portofolio.
 
 ## Supaya nempel
 

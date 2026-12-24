@@ -35,6 +35,18 @@ export function hitungJalur(state, jalur) {
   }
 }
 
+// Jalur tambahan (Power BI): hanya modul dan kuis, tanpa batu dan tanpa ujian level.
+export function hitungBonus(state, jalur) {
+  const modul = PAGES.filter(p => p.jalur === jalur).map(p => {
+    const skor = state.quiz[kuisDari.get(p.slug)] ?? null
+    const baca = !!state.done[p.slug]
+    const kuis = skor != null && skor >= AMBANG.kuis
+    return { ...p, skor, baca, kuis, kuasai: baca && kuis }
+  })
+  const kini = modul.find(m => !m.kuasai)
+  return { jalur, modul, kuasai: modul.filter(m => m.kuasai), kini, berikut: kini ? { teks: (kini.baca ? 'Kerjakan kuis ' : 'Baca ') + kini.title + '.', url: kini.slug + '.html' + (kini.baca ? '#kuis' : '') } : null }
+}
+
 function langkahBerikut(level) {
   for (const m of level.modul) {
     if (!m.baca) return { teks: 'Baca ' + m.title + '.', tombol: 'Buka modulnya', url: m.slug + '.html' }

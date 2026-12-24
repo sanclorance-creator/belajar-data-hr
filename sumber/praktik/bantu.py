@@ -128,3 +128,10 @@ def _audit():
     for k in ('harga_satuan','harga'): i['n_'+k] = i.jumlah*i[k]*(1-i.diskon_persen/100)
     a = p[p.s=='selesai']; b = a.drop_duplicates(); return dict(mentah=a.merge(i, on='pesanan_id').n_harga_satuan.sum(), kembar=b.merge(i, on='pesanan_id').n_harga_satuan.sum(), harga=b.merge(i, on='pesanan_id').n_harga.sum())
 AUD = _audit()
+# ---------- Power BI ----------
+WIL = OK_.wilayah
+def _tab(kolom, a='2026-01-01', b='2026-11-30', d=None):
+    x = rentang(OK_ if d is None else d, a, b); g = x.groupby(kolom); r = pd.DataFrame({'Penjualan (juta)': g.nilai.sum()/1e6, 'Laba (juta)': (x.nilai-x.jumlah*x.harga_modal).groupby(x[kolom]).sum()/1e6}); r['Margin %'] = 100*r['Laba (juta)']/r['Penjualan (juta)']; r['Pesanan'] = g.pesanan_id.nunique(); return r.sort_values('Penjualan (juta)', ascending=False)
+def laba(a, b, d=None): x = rentang(OK_ if d is None else d, a, b); return (x.nilai-x.jumlah*x.harga_modal).sum()
+def npes(a, b): return rentang(OK_, a, b).pesanan_id.nunique()
+B2 = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des']

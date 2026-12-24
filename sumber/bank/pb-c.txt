@@ -1,0 +1,545 @@
+## pb-07
+?? `CALCULATE([Penjualan], produk[kategori] = "Dapur")` di baris Pakaian menghasilkan...
+= Penjualan Dapur
+- Penjualan Pakaian
+- Kosong
+- Jumlah keduanya
+> Syarat baru menggantikan saringan pada kolom yang sama.
+?? Supaya baris selain Dapur kosong, syaratnya dibungkus dengan...
+= KEEPFILTERS
+- REMOVEFILTERS
+- ALL
+- DISTINCT
+> KEEPFILTERS menambah saringan, bukan mengganti.
+?? Porsi kategori tetap dihitung dari seluruh toko walaupun slicer kategori dipakai. Penyebutnya memakai...
+= REMOVEFILTERS(produk)
+- ALLSELECTED(produk[kategori])
+- KEEPFILTERS(produk)
+- VALUES(produk)
+> ALLSELECTED akan mengikuti pilihan di slicer.
+?? Porsi dari yang dipilih di slicer harus berjumlah 100%. Pakai...
+= ALLSELECTED
+- REMOVEFILTERS tanpa isi
+- FILTER pada tabel fakta
+- SELECTEDVALUE
+> Baris visualnya dibuang, slicernya tetap berlaku.
+?? Baris Total di Matrix untuk margin menunjukkan...
+= Margin yang dihitung ulang dari semua baris
+- Jumlah margin di atasnya
+- Rata-rata sederhana dari margin tiap baris di atasnya
+- Margin baris terakhir
+> Total adalah sel biasa dengan saringan yang lebih longgar.
+?? `VAR P = [Penjualan] RETURN CALCULATE(P, REMOVEFILTERS())` menghasilkan...
+= Nilai P yang sama seperti sebelumnya
+- Penjualan seluruh toko tanpa saringan apa pun
+- Kosong
+- Error
+> Variabel sudah dihitung di tempat ia ditulis dan tidak berubah lagi.
+?? Konteks saringan terbentuk dari...
+= Slicer, baris, kolom, dan panel Filters
+- Urutan measure ditulis di panel Data
+- Warna dan tema visual
+- Jumlah halaman laporan
+> Semuanya digabung sebelum rumusnya dihitung.
+?? Measure dipanggil di dalam `SUMX(produk, [Penjualan])`. Yang terjadi?
+= Tiap baris produk jadi saringan untuk measure itu
+- Measure-nya dihitung sekali, lalu dikalikan jumlah produk
+- Tabel produknya terhapus
+- Hasilnya selalu total toko
+> Disebut perpindahan konteks: baris berubah jadi saringan.
+?? `FILTER` benar-benar dibutuhkan saat...
+= Syaratnya memakai measure
+- Syaratnya satu kolom sama dengan teks
+- Tabelnya kecil
+- Hasilnya mau dijumlahkan
+> Untuk syarat kolom sederhana, tulis langsung di CALCULATE.
+?? `FILTER(item_pesanan, ...)` pada tabel 101 ribu baris sebaiknya dihindari karena...
+= Seluruh tabelnya disusuri
+- Tabelnya terhapus
+- Hasilnya selalu salah
+- FILTER hanya untuk tabel kecil secara aturan
+> Saring kolomnya saja: `item_pesanan[diskon_persen] > 0`.
+?? Cara tercepat mencari bagian yang salah di measure panjang?
+= RETURN variabelnya satu per satu
+- Menghapusnya lalu menulis ulang dari awal
+- Menambah CALCULATE di luar
+- Mengganti nama measure-nya
+> Angka pertama yang aneh menunjukkan tempatnya.
+?? `REMOVEFILTERS()` tanpa isi membuang saringan dari...
+= Semua tabel
+- Tabel tempat measure ditulis
+- Tabel Kalender saja
+- Tidak dari mana pun
+> Hati-hati, slicer tahun pun ikut diabaikan.
+?? Porsi tiap wilayah semuanya 100%. Kesalahannya?
+= Saringan yang dibuang bukan dari tabel kota
+- Total penjualannya kebetulan sama di semua wilayah
+- DIVIDE-nya terbalik
+- Matrix-nya terlalu kecil
+> Pembaginya ikut tersaring, jadi sama dengan pembilangnya.
+?? Menghitung pelanggan dengan minimal 3 pesanan butuh `VALUES(pesanan[pelanggan_id])` karena...
+= Tiap pelanggan harus dihitung satu per satu
+- Pelanggan harus diurutkan
+- Tabel pelanggan tidak bisa dihitung dengan DAX
+- VALUES menjumlahkan pesanannya
+> VALUES memberi daftar unik yang disusuri FILTER.
+?? Kenapa `VAR` membuat rumus lebih cepat?
+= Nilainya dihitung sekali walaupun dipakai berkali-kali
+- Hasilnya disimpan di file
+- Slicernya diabaikan
+- Rumusnya jadi lebih pendek
+> Sekaligus membuat orang lain bisa membacanya.
+?? `CALCULATE([Penjualan], produk[kategori] = "Dapur", Kalender[Tahun] = 2026)`. Dua syaratnya digabung dengan...
+= DAN
+- ATAU
+- Yang terakhir saja
+- Yang pertama saja
+> Untuk ATAU di kolom yang sama, pakai IN {"Dapur", "Rumah"}.
+?? Penjualan Dapur atau Rumah ditulis dengan...
+= produk[kategori] IN {"Dapur", "Rumah"}
+- produk[kategori] = "Dapur, Rumah"
+- Dua CALCULATE yang dikalikan
+- produk[kategori] = "Dapur" || produk[nama] = "Rumah"
+> Kurung kurawal berisi daftar nilainya.
+?? Measure untuk "selisih dari rata-rata kategori" butuh `ALL(produk[kategori])` supaya...
+= Semua kategori ikut dirata-rata, bukan hanya barisnya
+- Kategorinya diurutkan
+- Penjualannya dibulatkan
+- Tabel produknya disembunyikan
+> Tanpa ALL, rata-ratanya sama dengan nilai baris itu sendiri.
+?? `SELECTEDVALUE(produk[kategori], "Semua")` mengembalikan "Semua" saat...
+= Lebih dari satu kategori tersisa
+- Kategori yang dipilih tidak punya data
+- Tabel produknya kosong
+- Measure-nya salah tulis
+> Berguna untuk judul yang mengikuti pilihan.
+?? Porsi diskon di November melonjak. Penjelasan yang masuk akal di data ini?
+= Promo 11.11 mendiskon semua barang
+- Rumusnya ikut berubah
+- Relasinya terputus
+- Tabel kalendernya kelebihan satu hari di bulan itu
+> Cocokkan angka aneh dengan kejadian sebelum menyalahkan rumus.
+?? Bagaimana menguji pemahaman konteks saringan?
+= Tebak hasil tiap sel sebelum menjalankannya
+- Hafalkan semua nama fungsi
+- Salin rumus dari internet
+- Tulis semuanya dalam satu measure
+> Kalau tebakannya meleset, di situlah pelajarannya.
+?? Measure 40 baris yang sulit dibaca sebaiknya...
+= Dipecah jadi beberapa measure bernama
+- Dijadikan kolom hitungan
+- Dipindahkan ke satu kolom hitungan yang panjang
+- Ditulis dalam satu baris
+> Tiap bagian bisa diuji sendiri.
+?? `CALCULATE([Penjualan], Setia)` dengan `Setia` hasil FILTER. Ini...
+= Boleh, tabel bisa jadi saringan
+- Salah, CALCULATE hanya menerima teks
+- Hanya bekerja di Excel
+- Menghapus isi variabelnya
+> Itu cara menghitung penjualan dari sekelompok pelanggan.
+?? Apa arti "konteks baris"?
+= Baris yang sedang dilihat saat menyusuri tabel
+- Baris Matrix yang diklik
+- Nomor baris di CSV
+- Baris total di laporan
+> Muncul di kolom hitungan dan di fungsi berakhiran X.
+?? Di kolom hitungan, `SUM(item_pesanan[jumlah])` memberi angka yang sama di semua baris. Kenapa?
+= Belum ada saringan, hanya konteks baris
+- SUM hanya boleh dipakai di dalam Card atau Matrix
+- Tabelnya kosong
+- Kolomnya berisi teks
+> Bungkus dengan CALCULATE kalau yang dimaksud nilai untuk baris itu.
+?? `REMOVEFILTERS(produk[kategori])` saat Matrix berisi kategori dan nama produk. Baris produk menunjukkan...
+= Penjualan produk itu saja, saringan nama tetap ada
+- Penjualan seluruh toko
+- Penjualan satu kategori penuh
+- Kosong semuanya
+> Yang dibuang hanya saringan kategori. Untuk total toko, buang dari seluruh tabel produk.
+?? Rekanmu memakai ALL di semua measure "supaya aman". Akibatnya?
+= Slicer tidak lagi berpengaruh
+- Semua angkanya jadi lebih teliti
+- Angkanya lebih teliti
+- Tidak ada bedanya
+> ALL dipakai hanya di bagian pembagi atau pembanding.
+?? `COUNTROWS(FILTER(VALUES(...), [Jumlah Pesanan] >= 3))` di baris tahun 2026 menghitung...
+= Pelanggan dengan minimal 3 pesanan di 2026
+- Pelanggan dengan minimal 3 pesanan seumur hidup
+- Semua pelanggan 2026
+- Pesanan ke-3 tiap pelanggan
+> Saringan tahun ikut masuk ke measure di dalamnya.
+?? Tanda komentar di DAX?
+= // atau --
+- # di awal baris
+- Tanda kutip satu
+- <!-- dan -->
+> Tulis alasannya, bukan apa yang sudah terlihat dari rumusnya.
+?? Setelah menulis measure porsi, pemeriksaan tercepat?
+= Jumlah porsinya 100% di keadaan yang diharapkan
+- Warnanya sama dengan Card
+- Rumusnya kurang dari lima baris
+- Nilainya lebih besar dari 1
+> Coba juga dengan slicer aktif, lalu putuskan mana yang memang kamu inginkan.
+
+## pb-08
+?? Pertumbuhan 2026 (sampai November) dibandingkan dengan 2025 setahun penuh. Hasilnya...
+= Terlalu rendah
+- Terlalu tinggi
+- Tepat
+- Selalu nol
+> Sebelas bulan melawan dua belas bulan.
+?? Kolom `Ada Data` di Kalender dipakai untuk...
+= Menandai tanggal yang datanya sudah ada
+- Menghapus tanggal yang tidak punya pesanan
+- Mewarnai akhir pekan
+- Menghitung hari libur
+> Tanggal lewat itu tidak ikut digeser ke tahun lalu.
+?? `SAMEPERIODLASTYEAR` membutuhkan...
+= Tabel kalender tanpa celah
+- Kolom teks berisi nama bulan
+- Data minimal lima tahun
+- Lisensi Pro
+> Tandai juga sebagai date table.
+?? `TOTALYTD` di bulan Juni memberi...
+= Jumlah dari Januari sampai Juni
+- Penjualan Juni saja
+- Rata-rata penjualan enam bulan terakhir
+- Jumlah setahun penuh
+> Mulai lagi dari nol tiap Januari.
+?? Rata-rata tiga bulan di Januari 2025, bulan pertama data. Nilainya...
+= Terlalu kecil, dibagi tiga padahal baru satu bulan
+- Sama dengan rata-rata setahun
+- Selalu kosong
+- Terlalu besar tiga kali lipat
+> Mulai grafiknya dari bulan ketiga, atau hitung pembaginya dengan benar.
+?? Visual calculation berbeda dari measure karena...
+= Hanya berlaku di visual tempat ia dibuat
+- Lebih teliti hitungannya
+- Dihitung lebih dulu sebelum semua measure lain
+- Harus ditulis di Power Query
+> Kalau angkanya dibutuhkan di dua tempat, tulis sebagai measure.
+?? `PREVIOUS([Penjualan])` di visual per bulan mengambil...
+= Nilai baris sebelumnya di visual itu
+- Nilai bulan yang sama pada tahun sebelumnya
+- Nilai terkecil
+- Nilai dari halaman sebelumnya
+> Kalau urutan visualnya diganti, hasilnya ikut berubah.
+?? Ramadan bergeser tiap tahun. Pembanding yang adil?
+= Hari Ramadan dengan hari Ramadan
+- Maret dengan Maret
+- Kuartal dengan kuartal
+- Bulan Maret dengan bulan Maret tahun sebelumnya
+> Buat kolom penanda musim di tabel Kalender.
+?? Tanggal 12, target bulan ini terlihat baru 40%. Pembanding yang tepat?
+= 1 sampai 12 bulan yang sama tahun lalu
+- Seluruh bulan lalu
+- Seluruh bulan yang sama di tahun sebelumnya
+- Hari tersibuk tahun lalu
+> Jumlah harinya harus sama.
+?? Sumbu grafik memakai `pesanan[tanggal]`, dan hari tanpa penjualan hilang. Perbaikannya?
+= Pakai Kalender[Tanggal]
+- Tambah pesanan palsu bernilai nol
+- Ganti jadi pie chart
+- Hapus hari Minggu
+> Kalender memuat semua hari, termasuk yang sepi.
+?? Pertumbuhan tertulis 267% di Januari 2026. Sebelum dipamerkan, ingat bahwa...
+= Tokonya baru buka di Januari 2025
+- Januari selalu ramai
+- Persennya tidak boleh di atas 100
+- DIVIDE-nya salah
+> Pembanding yang sangat kecil membuat persennya meledak.
+?? `DATESINPERIOD(Kalender[Tanggal], Akhir, -3, MONTH)` memberi...
+= Tiga bulan terakhir sampai tanggal Akhir
+- Tiga bulan berikutnya, dimulai dari tanggal Akhir
+- Tiga tanggal terakhir
+- Bulan ketiga tiap tahun
+> Tanda minus berarti mundur.
+?? November naik tajam. Dua penyebab yang harus disebut di data ini?
+= Promo 11.11 dan stok yang kembali
+- Ramadan dan Lebaran
+- Tahun baru dan gajian
+- Tahun ajaran baru dan musim kemarau
+> Tanpa keterangan itu, orang membuat target Desember yang terlalu tinggi.
+?? Kapan bulan berjalan sebaiknya dikeluarkan dari grafik tren?
+= Saat datanya belum genap sebulan
+- Saat angkanya naik
+- Saat hari ini hari Senin
+- Tidak pernah
+> Atau beri tanda berbeda supaya tidak terbaca sebagai penurunan.
+?? Penjualan naik 10%, dari 100 jadi 110 juta, sementara harga naik 8%. Kesimpulannya?
+= Sebagian besar kenaikannya dari harga
+- Barang yang terjual naik sebesar 10%
+- Tokonya merugi
+- Tidak bisa dibandingkan
+> Tampilkan juga jumlah barang atau pesanannya.
+?? "Bulan lalu" untuk bulan Maret memakai `DATEADD(Kalender[Tanggal], -1, MONTH)`. Yang perlu diingat?
+= Februari lebih pendek dari Maret
+- Februari selalu lebih ramai
+- DATEADD tidak bisa mundur
+- Maret harus dihapus dulu
+> Untuk bulan yang panjangnya beda, rata-rata per hari lebih adil.
+?? Kalender berhenti di 30 November 2026. Risikonya?
+= Rumus waktu setahun penuh bisa meleset
+- Penjualan bulan November tidak ikut terhitung
+- Data November hilang
+- Tidak ada
+> Isi sampai 31 Desember, lalu pakai kolom Ada Data untuk membatasinya.
+?? Mana yang paling menunjukkan arah tanpa terganggu lonjakan?
+= Rata-rata bergerak
+- Penjualan harian
+- Nilai tertinggi tiap bulan
+- Jumlah hari dalam bulan
+> Tampilkan garis aslinya tipis di belakangnya.
+?? `Pertumbuhan` kosong untuk semua bulan 2025. Kenapa?
+= Tidak ada data 2024
+- Measure-nya salah
+- Measure-nya hanya membaca tahun ini
+- 2025 belum selesai
+> Kosong lebih jujur daripada nol atau tak hingga.
+?? Akumulasi dua tahun mau dibandingkan di satu grafik. Sumbunya?
+= Bulan, dengan satu garis per tahun
+- Tanggal lengkap dari 2025 sampai 2026
+- Nama pelanggan
+- Kategori produk
+> Garis dua tahun baru bisa dibandingkan kalau bertumpuk di bulan yang sama.
+?? Direksi minta "dibanding minggu lalu" untuk toko yang ramai di akhir pekan. Yang dibandingkan?
+= Tujuh hari dengan tujuh hari sebelumnya
+- Senin dengan Minggu
+- Hari ini dengan kemarin
+- Minggu ini dengan rata-rata setahun
+> Tiap minggu penuh punya jumlah akhir pekan yang sama.
+?? "Turun 60%" di tanggal 12 Desember. Kalimat pertamamu?
+= "Desember baru berjalan 12 hari"
+- "Kita perlu diskon besar minggu ini"
+- "Datanya pasti rusak"
+- "Bulan depan pasti naik"
+> Samakan dulu periodenya, baru bicara penyebabnya.
+?? Visual calculation tidak ikut saat datanya diekspor. Akibatnya untukmu?
+= Angka penting tetap ditulis sebagai measure
+- Ekspor harus dimatikan
+- Semua visual dijadikan tabel
+- Laporannya tidak bisa dibagikan
+> Pakai visual calculation untuk kebutuhan setempat saja.
+?? Tahun fiskal perusahaan mulai April. Yang disesuaikan?
+= Kolom kalender dan akhir tahun di TOTALYTD
+- Nama perusahaannya
+- Semua tanggal di tabel fakta, digeser tiga bulan
+- Tema laporannya
+> TOTALYTD menerima tanggal akhir tahun, misalnya "3-31".
+?? Pertumbuhan per wilayah paling tinggi di Kalimantan, 40%, dari penjualan yang kecil. Cara menulisnya?
+= Sebut persennya beserta rupiahnya
+- Tulis persennya saja dengan huruf besar
+- Hapus Kalimantan dari laporan
+- Gabungkan dengan Jawa
+> Persen besar dari angka kecil mudah menyesatkan.
+?? Measure "tahun lalu" untuk satu hari, 11 November 2026, mengambil...
+= 11 November 2025
+- Seluruh November 2025
+- 11 Oktober 2026
+- Hari Rabu yang sama tahun lalu
+> Tanggalnya sama, harinya belum tentu. Untuk toko akhir pekan, itu berpengaruh.
+?? Rata-rata per hari lebih adil daripada total saat...
+= Panjang periodenya berbeda
+- Semua bulan 30 hari
+- Datanya hanya sehari
+- Semua bulannya punya panjang yang sama
+> Februari, bulan berjalan, dan musim yang bergeser.
+?? Lonjakan 9.9 dan 11.11 di tren harian sebaiknya...
+= Diberi keterangan di grafiknya
+- Dihapus dari data
+- Diratakan ke hari lain
+- Dibiarkan tanpa catatan
+> Pembaca yang tidak ingat tanggalnya akan menebak-nebak.
+?? Kapan membandingkan dengan target lebih baik daripada dengan tahun lalu?
+= Saat tahun lalu keadaannya sangat berbeda
+- Saat target yang dipasang hampir selalu tercapai
+- Saat datanya lengkap dua tahun
+- Saat grafiknya berbentuk garis
+> Tahun pertama toko, misalnya, bukan pembanding yang berguna.
+?? Pemeriksaan untuk measure waktu yang baru ditulis?
+= Cocokkan satu bulan dan satu tahun secara manual
+- Lihat apakah garisnya halus
+- Pastikan semuanya positif
+- Bandingkan dengan laporan orang lain saja
+> Bulannya bisa benar sementara tahunnya salah.
+
+## pb-09
+?? Pertanyaan pertama sebelum merancang dashboard?
+= Siapa yang membukanya dan keputusan apa yang ia ambil
+- Berapa visual yang muat di layar
+- Warna apa yang sedang disukai
+- Fitur apa yang belum pernah dicoba
+> Angka yang tidak mengubah keputusan tidak masuk halaman utama.
+?? Bagian layar yang paling berharga?
+= Kiri atas
+- Kanan bawah
+- Tengah bawah
+- Pinggir kanan
+> Mata mulai dari sana. Jangan dipakai untuk logo besar.
+?? Kartu "Pembatalan 7,9%" jadi berguna setelah ditambah...
+= Batas wajarnya dan periode sebelumnya
+- Ikon keranjang dan bayangan di belakangnya
+- Dua angka desimal lagi
+- Ikon keranjang belanja
+> Pembaca langsung tahu apakah harus khawatir.
+?? Batas "merah" sebaiknya ditentukan oleh...
+= Kesepakatan dengan pemilik angkanya
+- Rata-rata perusahaan lain di internet
+- Rata-rata di internet
+- Warna yang paling serasi
+> Kalau batasnya tidak disepakati, warnanya akan diperdebatkan tiap rapat.
+?? Uji lima detik dilakukan dengan cara...
+= Menutup layar setelah lima detik, lalu bertanya
+- Memutar laporannya lima kali
+- Mengukur apakah laporannya termuat dalam lima detik
+- Membuat lima versi dashboard
+> Tanyakan: kabarnya baik atau buruk, dan siapa yang harus ditelepon?
+?? Saat uji, orangnya bingung mencari slicer. Yang kamu lakukan?
+= Diam dan mencatat
+- Menunjuk letaknya
+- Menjelaskan alasan desainnya
+- Mengakhiri ujinya
+> Kebingungannya adalah datanya. Perbaiki setelah ujinya selesai.
+?? Judul dinamis lewat measure berguna karena...
+= Kalimatnya mengikuti data terbaru
+- Hurufnya bisa berwarna-warni
+- Pembaca bisa mengetik judulnya sendiri
+- Tidak perlu relasi lagi
+> Bulan depan kalimatnya benar tanpa diketik ulang.
+?? Dua belas kartu berjajar di atas. Masukanmu?
+= Sisakan yang mengubah keputusan, paling banyak enam
+- Perkecil supaya muat lima belas
+- Beri warna berbeda tiap kartu
+- Pindahkan semuanya ke halaman dua
+> Kalau semuanya menonjol, tidak ada yang menonjol.
+?? Semua kartu selalu hijau selama setahun. Kemungkinan besar...
+= Batasnya terlalu longgar
+- Perusahaannya sempurna
+- Warnanya rusak
+- Datanya tidak diperbarui sama sekali
+> Peringatan yang tidak pernah menyala berhenti dilihat orang.
+?? Tema laporan (theme) sebaiknya diatur...
+= Sekali di Customize current theme
+- Satu per satu di tiap visual supaya teliti
+- Setelah laporannya dibagikan
+- Hanya untuk halaman pertama
+> Simpan sebagai JSON, lalu pakai di laporan berikutnya.
+?? Teks abu-abu di latar gelap sulit dibaca. Ukuran yang dipakai untuk memeriksanya?
+= Kontras minimal 4,5 banding 1
+- Ukuran huruf ganjil
+- Ukuran huruf minimal 9 di semua visual
+- Kecerahan layar 100%
+> Banyak pemeriksa kontras gratis di internet.
+?? Alt text yang baik untuk grafik pembatalan?
+= "Pembatalan luar Jawa naik dari 4 ke 16 persen sejak September"
+- "Grafik garis"
+- "Gambar 3"
+- "Visual pembatalan di halaman utama laporan"
+> Tulis temuannya, supaya yang tidak melihat grafiknya mendapat kabar yang sama.
+?? Direktur sering membuka lewat HP. Yang disiapkan?
+= Mobile layout dengan isi yang dipilih
+- Huruf yang lebih kecil
+- Halaman yang sama, diperkecil sampai muat
+- File PDF tiap pagi
+> Kartu dan satu grafik utama sudah cukup di layar kecil.
+?? Dashboard dan laporan eksplorasi berbeda karena dashboard...
+= Menjawab pertanyaan yang sudah diketahui
+- Memuat semua data yang dimiliki perusahaan
+- Hanya boleh satu warna
+- Tidak punya angka
+> Laporan eksplorasi untuk mencari pertanyaan baru.
+?? Ruang kosong di layar gunanya...
+= Memisahkan kelompok dan memberi tempat istirahat mata
+- Harus diisi visual tambahan
+- Tanda laporannya belum selesai
+- Hanya untuk iklan
+> Kelompokkan yang berhubungan, beri jarak yang tidak.
+?? Pembaca bertanya "angka ini dari mana?". Yang seharusnya sudah ada?
+= Sumber dan definisinya, mudah ditemukan
+- Nomor telepon orang yang membuat laporannya
+- Rumus DAX di layar utama
+- Tangkapan layar datanya
+> Satu halaman kamus metrik sudah cukup.
+?? "Data sampai 30 November" ditulis di layar supaya...
+= Orang tahu seberapa baru angkanya
+- Layarnya tidak kosong
+- Tanggalnya tidak lupa
+- Tanggal pembuatan laporannya tidak terlupa
+> Angka lama yang dikira baru lebih berbahaya daripada tidak ada angka.
+?? Warna peringatan dipakai di judul, garis, kartu, dan tombol sekaligus. Akibatnya?
+= Peringatannya kehilangan arti
+- Laporannya lebih mudah dibaca
+- Semua orang jadi waspada
+- Tidak ada masalah
+> Simpan warna itu hanya untuk yang butuh tindakan.
+?? Ukuran halaman yang aman untuk laptop dan layar rapat?
+= 16:9
+- A4 tegak
+- Persegi
+- Sepanjang mungkin ke bawah
+> Cek juga di laptop yang dipakai pembacanya.
+?? Setelah dashboard dipakai sebulan, yang perlu ditanyakan?
+= Angka mana yang tidak pernah dilihat
+- Warna apa yang mau diganti
+- Berapa jam membuatnya
+- Warna mana yang sudah mulai membosankan
+> Hapus yang tidak dipakai. Dashboard yang baik mengecil seiring waktu.
+?? "Tolong tambahkan semua yang diminta kepala bagian." Cara menjaganya tetap satu layar?
+= Halaman utama untuk keputusan, sisanya di halaman rincian
+- Perkecil semua visual
+- Tolak semua permintaan
+- Buat layar yang bisa digulir panjang
+> Tiap permintaan ditanya: keputusan apa yang berubah karenanya?
+?? Measure yang mengembalikan kode warna dipakai lewat format style...
+= Field value
+- Gradient
+- Rules
+- Color scale
+> Batasnya ditulis di satu measure, dan dipakai di banyak visual.
+?? Mana urutan kerja yang paling sedikit membuang waktu?
+= Kertas, measure, tata letak, warna
+- Warna, tata letak, measure, kertas
+- Tata letak, warna, kertas, measure
+- Visual acak, lalu dirapikan
+> Semakin awal kesalahannya ditemukan, semakin murah memperbaikinya.
+?? Kartu menampilkan "+23,9% dari tahun lalu" lewat `FORMAT`. Kekurangan teks seperti ini?
+= Tidak bisa diurutkan atau dihitung lagi
+- Tidak bisa tampil di Card
+- Selalu berwarna hitam
+- Tidak bisa ditampilkan di dalam visual jenis Card
+> Pakai untuk tampilan saja, dan simpan measure angkanya terpisah.
+?? Tab order diatur untuk...
+= Pembaca yang memakai keyboard atau pembaca layar
+- Mengurutkan halaman laporan
+- Mengurutkan data di tabel
+- Mempercepat Refresh
+> Urutannya mengikuti cara halaman itu seharusnya dibaca.
+?? Dua orang memberi masukan yang berlawanan soal letak grafik. Cara memutuskannya?
+= Lihat siapa yang lebih cepat menemukan jawabannya
+- Ikuti yang jabatannya lebih tinggi
+- Buat dua versi untuk selamanya
+- Undi saja
+> Ukur dengan tugas yang sama, bukan dengan selera.
+?? Retur keseluruhan terlihat aman, padahal satu produk bermasalah. Kartu yang lebih berguna?
+= Produk dengan retur tertinggi
+- Jumlah seluruh produk
+- Rata-rata harga produk
+- Rata-rata retur seluruh produk per bulan
+> Rata-rata menyembunyikan masalah yang menumpuk di satu tempat.
+?? Kapan animasi atau gambar latar layak dipakai di dashboard?
+= Hampir tidak pernah
+- Di setiap halaman
+- Saat datanya sedikit
+- Saat direksi yang membuka
+> Semuanya bersaing dengan angkanya.
+?? Setelah layar selesai, siapa yang sebaiknya menguji pertama?
+= Orang yang belum pernah melihatnya
+- Kamu sendiri tiga kali
+- Rekan yang ikut membuatnya sejak awal
+- Vendor Power BI
+> Kamu sudah tahu jawabannya, jadi tidak bisa lagi bingung.
+?? Ukuran keberhasilan dashboard yang paling jujur?
+= Keputusan yang diambil karenanya
+- Jumlah visualnya
+- Pujian saat dipresentasikan
+- Ukuran filenya
+> Tanya sebulan kemudian: "Apa yang kamu lakukan berbeda karena layar ini?"

@@ -444,6 +444,61 @@ def hr_struktur():
     s+=T(x+92,140,'keahlian dan proyek','g-ts','middle')+T(x+92,157,'dua atasan','g-ts','middle')
     return bungkus(646,166,s,'Tiga bentuk struktur: fungsional, divisional, dan matriks.','Semakin ke kanan, semakin luwes sekaligus semakin banyak koordinasinya. Pilih yang paling sederhana yang masih sanggup menjalankan strateginya.')
 
+# ---------- Power BI: denah dan bagan buatan sendiri, bukan tangkapan layar ----------
+def pb_ikon():
+    s=R(0,0,336,212,'g-sel2',10)+R(14,14,96,44,'g-w1',5)+R(120,14,96,44,'g-w1',5)+R(226,14,96,44,'g-pil',5)
+    s+=''.join(R(24,24+0*i,40,6,'g-w3',2) for i in (0,))+R(24,38,58,10,'g-kep',3)+R(130,24,40,6,'g-w3',2)+R(130,38,50,10,'g-kep',3)+R(236,24,40,6,'g-w3',2)+R(236,38,64,10,'g-kep',3)
+    s+=R(14,70,202,128,'g-sel',5)+f'<path class="g-grs" d="M30 172L62 150L94 156L126 118L158 126L200 90"/>'+R(226,70,96,128,'g-sel',5)
+    for i,w in enumerate((72,54,40,30,18)): s+=R(236,84+i*22,w,12,'g-pil' if i==0 else 'g-w1',3)
+    return f'<svg viewBox="0 0 336 212" role="img" aria-label="Sketsa satu layar dashboard: tiga kartu, satu grafik garis, dan satu grafik batang.">{s}</svg>'
+
+def pb_layar():
+    s=R(0,0,700,372,'g-sel2',8)+R(8,8,684,42,'g-kep',5)+T(22,34,'Ribbon: Home, Insert, Modeling, View, Optimize, Help','g-tb')
+    s+=R(8,58,44,306,'g-sel',5)
+    for i,n in enumerate(('1','2','3','4','5')): s+=R(16,68+i*36,28,28,'g-pil' if i==0 else 'g-w1',4)+T(30,87+i*36,n,'g-tm','middle')
+    s+=R(60,58,300,270,'g-sel',5)+T(210,180,'Kanvas','g-tb','middle')+T(210,199,'tempat visual ditaruh','g-ts','middle')+R(60,336,300,28,'g-w1',4)+T(74,355,'Halaman 1','g-ts')+T(158,355,'Halaman 2','g-ts')+T(244,355,'+','g-tb')
+    for x,w,n,k in ((368,96,'Filters','saringan satu\nvisual, satu\nhalaman, atau\nsemuanya'),(472,108,'Visualizations','jenis visual,\nisi kolomnya,\ndan formatnya'),(588,104,'Data','daftar tabel,\nkolom, dan\nmeasure')):
+        s+=R(x,58,w,306,'g-w1',5)+T(x+10,80,n,'g-tb')+''.join(T(x+10,102+i*17,b,'g-ts') for i,b in enumerate(k.split('\n')))
+    return bungkus(700,372,s,'Denah layar Power BI Desktop: ribbon di atas, lima tombol tampilan di kiri, kanvas di tengah, dan panel Filters, Visualizations, dan Data di kanan.','Denah sederhana, bukan tangkapan layar. Tombol di kiri dari atas: 1 Report, 2 Table, 3 Model, 4 DAX query, 5 TMDL. Microsoft memperbarui tampilannya tiap bulan, jadi letak kecilnya bisa sedikit berbeda.')
+
+def pb_alur():
+    s=''
+    for i,(a,b,c) in enumerate((('File atau\ndatabase','CSV, Excel, SQL','g-sel'),('Power Query','bersihkan','g-w1'),('Model','relasi, DAX','g-w1'),('Laporan','visual, halaman','g-pil'),('Power BI\nservice','bagikan, jadwal','g-sel'))):
+        x=4+i*140; s+=R(x,34,116,78,c,6)+''.join(T(x+58,(62 if '\n' in a else 70)+j*17-(0 if '\n' in a else 0),k,'g-tb','middle') for j,k in enumerate(a.split('\n')))+T(x+58,102 if '\n' in a else 90,b,'g-ts','middle')
+        if i: s+=P(f'M{x-22} 73H{x-4}')
+    s+=P('M144 22H540','g-gar',False)+T(342,14,'semuanya di dalam Power BI Desktop, gratis','g-ts','middle')
+    return bungkus(686,124,s,'Alur kerja Power BI: sumber data, Power Query, model, laporan, lalu Power BI service untuk berbagi.','Tiga langkah di tengah dikerjakan di laptopmu. Langkah terakhir butuh akun kantor atau kampus, dan dibahas di level Senior.')
+
+def pb_model():
+    K=[(0,8,'kota','kota (kunci)\nwilayah'),(0,150,'Kalender','Tanggal (kunci)\nTahun, Bulan'),(196,8,'pelanggan','pelanggan_id (kunci)\nkota, kode_promo'),(392,78,'pesanan','pesanan_id (kunci)\npelanggan_id, tanggal\nstatus, ongkir'),(566,8,'produk','produk_id (kunci)\nkategori, harga_modal'),(566,150,'item_pesanan','pesanan_id, produk_id\njumlah, harga_satuan'),(196,214,'iklan_harian','tanggal, kampanye\nbiaya, pesanan')]
+    s=''
+    for x,y,n,k in K: s+=kotak(x,y,154,56+16*k.count('\n')-8,n,k,'g-pil' if n in ('item_pesanan','pesanan','iklan_harian') else 'g-w1')
+    for d,a,b in (('M154 36H192',(160,30,'1'),(184,30,'*')),('M350 40L390 92',(356,36,'1'),(376,92,'*')),('M154 176L390 122',(160,168,'1'),(376,140,'*')),('M154 200L192 236',(166,202,'1'),(178,246,'*')),('M546 126L564 164',(550,122,'1'),(550,170,'*')),('M642 72V146',(648,86,'1'),(648,142,'*'))):
+        s+=P(d)+T(a[0],a[1],a[2],'g-tb')+T(b[0],b[1],b[2],'g-tb')
+    return bungkus(724,286,s,'Model toko online: kota ke pelanggan ke pesanan ke item pesanan, produk ke item pesanan, Kalender ke pesanan dan ke iklan harian. Semua panah dari sisi satu ke sisi banyak.','Panah menunjukkan arah saringan, dari sisi 1 ke sisi *. Kotak yang lebih terang adalah tabel kejadian, sisanya tabel keterangan.')
+
+def pb_konteks():
+    s=T(0,14,'[Penjualan] di satu sel matriks','g-tb')
+    for i,(a,b) in enumerate((('Slicer','Tahun = 2026'),('Baris','kategori = Dapur'),('Kolom','wilayah = Jawa'),('Filters','kanal = Aplikasi'))): s+=R(0,28+i*40,196,32,'g-w1',5)+T(12,48+i*40,a,'g-ts')+T(70,48+i*40,b,'g-tm')+P(f'M200 {44+i*40}L262 {92+i*8}','g-pan')
+    s+=R(268,64,150,84,'g-pil',6)+T(343,98,'baris yang','g-tb','middle')+T(343,116,'masih tersisa','g-tb','middle')+P('M422 106H458')+R(464,64,150,84,'g-sel',6)+T(539,98,'rumusnya','g-tb','middle')+T(539,116,'dihitung di sini','g-tb','middle')
+    return bungkus(620,192,s,'Slicer, baris, kolom, dan panel Filters menyaring tabel dulu. Rumus measure baru dihitung dari baris yang tersisa.','Konteks saringan: semua saringan yang sedang berlaku di satu sel. CALCULATE mengubahnya dari dalam rumus.')
+
+def pb_tata():
+    s=R(0,0,640,336,'g-sel2',8)
+    s+=T(18,28,'Penjualan pulih setelah stok kembali, pembatalan masih tinggi','g-tb')+T(622,28,'data sampai 30 Nov','g-ts','end')
+    for i,(n,k) in enumerate((('Penjualan','lalu: tahun lalu'),('Margin','lalu: bulan lalu'),('Pembatalan','batas: 5%'),('Retur','batas: 5%'))): s+=kotak(16+i*153,44,146,62,n,k,'g-pil' if i==2 else 'g-w1')
+    s+=R(16,118,376,204,'g-sel',5)+T(30,142,'Tren utama','g-tb')+f'<path class="g-grs" d="M34 286L94 262L154 268L214 226L274 240L334 206L378 186"/>'
+    s+=R(404,118,220,96,'g-sel',5)+T(418,142,'Di mana terjadinya','g-tb')+R(418,156,150,12,'g-pil',3)+R(418,174,96,12,'g-w1',3)+R(418,192,64,12,'g-w1',3)
+    s+=R(404,226,220,96,'g-sel',5)+T(418,250,'Siapa yang ditelepon','g-tb')+T(418,274,'Pembatalan: Mbak Sinta','g-ts')+T(418,292,'Retur: Pak Hadi','g-ts')
+    return bungkus(640,336,s,'Tata letak satu layar: judul berisi temuan, empat kartu, grafik tren di kiri bawah, dan rincian di kanan bawah.','Dibaca dari kiri atas ke kanan bawah: kabar utama, angka kunci, lalu rinciannya. Satu kartu disorot karena melewati batasnya.')
+
+def pb_rls():
+    s=T(0,14,'Satu laporan, tiga orang','g-tb')
+    for i,(n,k,b,c) in enumerate((('Bu Ratna','direksi, tanpa peran',(1,1,1,1,1),'g-w1'),('Manajer Jawa','wilayah = Jawa',(1,1,0,0,0),'g-w1'),('Manajer Sumatera','wilayah = Sumatera',(0,0,1,1,0),'g-w1'))):
+        x=i*212; s+=kotak(x,28,196,52,n,k,c)+P(f'M{x+98} 82V100')
+        for j,(w,a) in enumerate(zip(('Jawa','Jawa','Sumatera','Sumatera','Bali'),b)): s+=f'<g class="g{"" if a else " g-redup"}">'+R(x,104+j*28,196,24,'g-pil' if a else 'g-sel')+T(x+12,120+j*28,w if a else 'tidak terlihat','g-tm')+'</g>'
+    return bungkus(620,248,s,'Tiga orang membuka laporan yang sama. Direktur melihat semua baris, manajer hanya melihat baris wilayahnya.','Row-level security menyaring baris sebelum measure dihitung. Laporannya tetap satu file.')
+
 def semua():
     import pandas as pd, numpy as np, pathlib
     k=pd.read_excel(pathlib.Path(__file__).resolve().parent.parent/'latihan/latihan-people-analytics.xlsx',sheet_name='Karyawan'); a=k[k.Status=='Aktif']
@@ -453,5 +508,5 @@ def semua():
     khusus={'da_hist':lambda:da_hist({int(x):int(y) for x,y in a.Hari_Absen_2026.value_counts().items()}),'da_scatter':lambda:da_scatter(list(zip(a.Jam_Pelatihan_2026,a.Skor_Engagement)),m,c),'hr_turnover':lambda:hr_turnover(list(t.items()))}
     out={}
     for n,f in list(globals().items()):
-        if n.split('_')[0] in('sql','py','da','hr') and callable(f): out[n]=khusus.get(n,f)()
+        if n.split('_')[0] in('sql','py','da','hr','pb') and callable(f): out[n]=khusus.get(n,f)()
     return out

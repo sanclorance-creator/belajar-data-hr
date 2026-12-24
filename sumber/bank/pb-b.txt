@@ -1,0 +1,545 @@
+## pb-04
+?? Ongkir total jadi lebih dari dua kali lipat setelah `pesanan` digabung ke `item_pesanan`. Kenapa?
+= Ongkir terulang di tiap barang dalam pesanan
+- Merge selalu mengalikan angka
+- Ongkirnya memang naik
+- Power BI mengalikan angka yang digabung lewat Merge
+> Biarkan tiap angka tinggal di tabel yang satu barisnya sesuai dengan angka itu.
+?? Mana yang termasuk tabel fakta?
+= item_pesanan
+- produk
+- kota
+- Kalender
+> Fakta mencatat kejadian. Yang lain menerangkannya.
+?? Relasi muncul sebagai Many to many, padahal seharusnya One to many. Yang diperiksa?
+= Kunci yang kembar di tabel keterangan
+- Warna garis relasinya
+- Jumlah visual di laporan
+- Jumlah kolom yang berbeda di kedua tabelnya
+> Jangan diterima begitu saja. Biasanya ada data yang perlu dibereskan.
+?? Arah saringan bawaan yang disarankan?
+= Single, dari sisi 1 ke sisi *
+- Both di semua relasi
+- Dari sisi * ke sisi 1
+- Both, supaya semua tabel saling menyaring
+> Both membuka jalur ganda yang membuat angka sulit ditebak.
+?? Jumlah pesanan sama persis untuk semua kategori produk. Artinya?
+= Saringan kategori tidak sampai ke tabel yang dihitung
+- Semua kategori sama larisnya
+- Datanya dibulatkan
+- Kategorinya hanya satu
+> Angka yang sama di semua baris hampir selalu masalah relasi.
+?? Kenapa tabel kalender berisi semua hari, termasuk yang tanpa pesanan?
+= Rumus waktu butuh tanggal tanpa celah
+- Supaya barisnya lebih banyak
+- Kalender dengan celah akan ditolak saat dimuat
+- Supaya grafiknya selalu penuh
+> Isi penuh dari 1 Januari sampai 31 Desember tiap tahun yang ada datanya.
+?? Nama bulan tampil berurutan Agu, Apr, Des. Perbaikannya?
+= Sort by column, pakai nomor bulan
+- Ganti nama bulannya jadi angka
+- Hapus lalu buat lagi visualnya
+- Urutkan tabelnya lebih dulu di Power Query
+> Pilih kolom Bulan, lalu Column tools, Sort by column.
+?? Auto date/time sebaiknya dimatikan karena...
+= Membuat tabel tersembunyi untuk tiap kolom tanggal
+- Menghapus tanggal yang lama
+- Mengubah semua tanggal ke UTC
+- Hanya bekerja di Windows 10
+> Filenya membengkak, dan kalendernya tidak bisa dipakai bersama.
+?? `pesanan[waktu]` berisi jam dihubungkan ke `Kalender[Tanggal]`. Hasilnya?
+= Hampir semua baris tidak menemukan pasangan
+- Relasinya lebih teliti
+- Tanggalnya dibulatkan otomatis
+- Tanggalnya dibulatkan otomatis ke hari terdekat
+> Buat kolom tanggal tanpa jam, lalu hubungkan dari sana.
+?? Kunci `produk_id` di `item_pesanan` disembunyikan dari laporan supaya...
+= Orang memakai kolom dari tabel produk
+- Datanya aman dari pencurian
+- Relasinya terputus dan tabelnya jadi lebih kecil
+- Visualnya bisa dicetak
+> Saringan dari tabel keterangan mengalir ke semua fakta yang terhubung.
+?? Dua tabel fakta, `pesanan` dan `iklan_harian`, mau ditampilkan per bulan di satu visual. Syaratnya?
+= Keduanya terhubung ke Kalender yang sama
+- Keduanya sudah digabung jadi satu tabel yang lebar
+- Jumlah barisnya harus sama
+- Salah satunya disembunyikan
+> Tabel keterangan yang dipakai bersama adalah jembatannya.
+?? Power BI membuat relasi otomatis saat data dimuat. Sikapmu?
+= Periksa satu per satu
+- Hapus semuanya selalu
+- Percaya, karena dibuat sistem
+- Ubah semuanya jadi Both
+> Tebakannya berdasarkan nama kolom, dan nama yang sama belum tentu berarti sama.
+?? Garis relasi putus-putus di tampilan Model berarti...
+= Relasinya tidak aktif
+- Datanya sedang diperbarui
+- Relasinya satu ke satu
+- Tabelnya tersembunyi
+> Hanya satu relasi aktif antara dua tabel. Yang lain dipakai lewat USERELATIONSHIP.
+?? `tahun_lahir` muncul dengan ikon Σ. Yang sebaiknya dilakukan?
+= Atur Summarization jadi Don't summarize
+- Hapus kolomnya
+- Ubah jadi teks panjang
+- Kalikan dengan nol supaya tidak ikut terjumlah
+> Jumlah dari tahun lahir tidak ada artinya.
+?? Kota tersimpan di `pelanggan`, wilayah di tabel `kota`. Bentuk bercabang seperti ini disebut...
+= Snowflake
+- Tabel lebar
+- Relasi melingkar
+- Fakta ganda
+> Tetap bekerja. Menggabungkan wilayah ke tabel pelanggan membuatnya lebih sederhana.
+?? Slicer wilayah menyaring penjualan tapi tidak menyaring biaya iklan. Ini...
+= Wajar, iklan tidak punya data wilayah
+- Tanda filenya rusak
+- Tanda bahwa tabel iklannya belum di-Refresh
+- Karena biaya bukan angka
+> Tulis keterangannya di laporan, supaya tidak dibandingkan sembarangan.
+?? Kapan dua tabel keterangan sebaiknya digabung jadi satu?
+= Saat hubungannya sederhana dan selalu dipakai bersama
+- Setiap kali namanya mirip
+- Saat barisnya jutaan
+- Tidak pernah
+> Misalnya kota dan wilayah. Modelnya lebih pendek dan saringannya lebih cepat.
+?? Berapa baris Kalender dari 1 Januari 2025 sampai 31 Desember 2026?
+= 730
+- 699
+- 731
+- 365
+> Dua tahun biasa, masing-masing 365 hari.
+?? Setelah Mark as date table dipilih, Power BI memeriksa apa?
+= Kolomnya unik dan tidak kosong
+- Kolomnya berisi hari libur
+- Tabelnya memuat hari libur nasional
+- Kolomnya diurutkan menurun
+> Tanggal yang kembar atau kosong akan ditolak.
+?? Temanmu memakai kolom `tanggal` dari tabel pesanan di sumbu grafik iklan. Yang terjadi?
+= Biaya iklan sama di semua tanggal
+- Grafiknya jadi lebih halus
+- Grafiknya kosong karena relasinya melingkar
+- Tabel iklannya terhapus
+> Saringan dari `pesanan` tidak mengalir ke `iklan_harian`. Pakai Kalender.
+?? "Satu baris = satu pesanan" disebut apa dalam merancang model?
+= Grain
+- Cardinality
+- Measure
+- Konteks
+> Tentukan grain tiap tabel sebelum membuat relasinya.
+?? Kenapa bukan satu tabel raksasa saja?
+= Angka di tingkat berbeda jadi berulang
+- Power BI hanya menerima sepuluh kolom per tabel
+- Satu tabel tidak bisa disaring
+- Tabelnya tidak bisa disimpan
+> Ditambah ukurannya yang membengkak dan kolom yang sulit dicari.
+?? Tabel `target` berisi target per bulan, sedangkan pesanan per hari. Cara membandingkannya?
+= Hubungkan lewat Kalender, dan tampilkan per bulan
+- Bagi target dengan jumlah pesanan
+- Gabungkan target ke tiap pesanan
+- Ubah pesanan jadi per tahun
+> Jangan menampilkan target per hari kalau memang tidak ada.
+?? Nama tabel dan kolom sebaiknya diganti kapan?
+= Sebelum banyak measure memakainya
+- Setelah laporannya dipakai semua orang
+- Setiap minggu
+- Tidak pernah
+> Rumusnya ikut berubah otomatis, tapi kebiasaan orang tidak.
+?? Pelanggan punya dua tanggal: daftar dan pesanan pertama. Keduanya mau dihubungkan ke Kalender. Yang terjadi?
+= Hanya satu relasi yang bisa aktif
+- Keduanya aktif bersamaan
+- Kalendernya harus dihapus
+- Tidak bisa dihubungkan sama sekali
+> Yang kedua dipakai lewat measure, atau dibuatkan salinan kalender.
+?? Tanda modelnya sehat?
+= Semua panah mengalir dari keterangan ke fakta
+- Semua tabel terhubung ke semua tabel
+- Hanya ada satu tabel
+- Setiap relasi berarah Both
+> Kalau digambar, tabel fakta ada di tengah atau di bawah.
+?? Kolom `kota` dipakai sebagai kunci. Yang harus dipastikan?
+= Ejaannya sama persis di kedua tabel
+- Hurufnya sudah kapital semua di kedua tabel
+- Hurufnya kapital semua
+- Kolomnya berisi angka
+> "Jakarta " dengan spasi tidak akan menemukan "Jakarta".
+?? Baris kosong muncul di slicer kategori. Kemungkinan besar...
+= Ada produk di fakta yang tidak ada di tabel produk
+- Slicernya terlalu kecil
+- Kategorinya terlalu banyak
+- Relasinya terlalu kuat
+> Power BI menambahkan baris kosong untuk menampung yang tidak punya pasangan.
+?? Cara tercepat menguji relasi yang baru dibuat?
+= Matrix kecil dengan satu keterangan dan satu hitungan
+- Membuat dashboard lengkap
+- Mengirimnya ke atasan
+- Menghitung garis di tampilan Model
+> Kalau angkanya berbeda di tiap baris dan totalnya cocok, relasinya bekerja.
+?? Kapan arah Both masih boleh dipakai?
+= Jarang, dan setelah tahu akibatnya
+- Selalu, supaya aman
+- Saat modelnya punya banyak fakta
+- Setiap ada angka yang aneh
+> Kebanyakan kebutuhannya bisa diselesaikan di measure.
+
+## pb-05
+?? Margin sebaiknya dibuat sebagai...
+= Measure
+- Kolom hitungan
+- Tabel baru
+- Slicer
+> Persentase harus dihitung ulang di tiap tingkat, bukan dirata-ratakan.
+?? Kelompok umur untuk slicer sebaiknya dibuat sebagai...
+= Kolom hitungan
+- Measure
+- Measure dengan SWITCH
+- Tooltip
+> Measure tidak bisa ditaruh di slicer atau sumbu.
+?? `SUMX(item_pesanan, [jumlah] * [harga])` bekerja dengan cara...
+= Menghitung tiap baris, lalu menjumlahkan
+- Menjumlahkan kedua kolom, lalu mengalikan hasilnya
+- Mengambil baris pertama saja
+- Mengurutkan barisnya lebih dulu
+> SUM(jumlah) dikali SUM(harga) menghasilkan angka yang sama sekali berbeda.
+?? Kapan `RELATED` bisa dipakai?
+= Di dalam rumus yang menyusuri baris
+- Di Card mana pun yang memakai tabel yang sama
+- Hanya di Power Query
+- Di judul halaman
+> Ia mengambil nilai dari sisi 1 untuk baris yang sedang dilihat.
+?? Kenapa `DIVIDE` lebih aman daripada tanda bagi?
+= Pembagi nol menghasilkan kosong
+- Hasilnya selalu bulat
+- Hasilnya selalu dibulatkan ke dua desimal
+- Bisa membagi teks
+> Tanda bagi menghasilkan Infinity yang merusak visualnya.
+?? Jumlah pesanan per kategori dijumlahkan, hasilnya lebih besar daripada total. Artinya?
+= Satu pesanan bisa memuat beberapa kategori
+- Measure-nya salah
+- Datanya kembar
+- Ada pesanan yang tercatat dua kali di sumbernya
+> Hitungan unik memang tidak selalu bisa dijumlahkan.
+?? Measure sebaiknya ditulis di dalam rumus lain sebagai...
+= [Penjualan]
+- pesanan[Penjualan]
+- "Penjualan"
+- {Penjualan}
+> Kolom ditulis lengkap dengan tabelnya, measure tidak.
+?? Definisi penjualan berubah: retur ikut dikurangi. Berapa tempat yang harus diubah?
+= Satu, kalau measure lain memakainya
+- Semua visual yang menampilkan penjualan
+- Semua halaman laporan
+- Tidak bisa diubah lagi
+> Itu alasan `Laba` ditulis sebagai [Penjualan] - [Modal].
+?? `Laba` memakai semua status, `Penjualan` hanya Selesai. Akibatnya?
+= Marginnya membandingkan dua kumpulan pesanan berbeda
+- Tidak ada, statusnya hanya teks
+- Penjualannya jadi nol
+- Labanya otomatis dikoreksi
+> Pastikan saringannya sama di semua measure yang saling dibagi.
+?? Implicit measure adalah...
+= Ringkasan otomatis saat kolom ditarik ke visual
+- Measure yang dikunci admin
+- Measure yang ditulis dengan VAR
+- Measure dari file lain
+> Boleh untuk mengintip, jangan untuk laporan resmi.
+?? Kolom hitungan memperbesar ukuran file karena...
+= Hasilnya disimpan di tiap baris
+- Rumusnya panjang
+- Rumusnya dihitung ulang tiap kali visual diklik
+- Warnanya ikut tersimpan
+> Measure hanya menyimpan rumusnya.
+?? `COUNTROWS(pesanan)` tidak ikut tersaring oleh kategori. Penggantinya?
+= Hitung pesanan_id unik dari item_pesanan
+- Kalikan COUNTROWS dengan jumlah kategorinya
+- Pakai SUM(pesanan_id)
+- Bagi dengan 48
+> Kategori menyaring `item_pesanan`, jadi menghitungnya harus dari sana.
+?? Format "Rp" di depan angka sebaiknya diatur di...
+= Measure tools
+- Teks yang ditempel di samping Card
+- Judul visualnya
+- Rumusnya, dengan mengubahnya jadi teks
+> Kalau diubah jadi teks lewat FORMAT, angkanya tidak bisa dijumlahkan atau diurutkan.
+?? Tabel `Ukuran` yang kosong dibuat untuk...
+= Mengumpulkan semua measure
+- Menyimpan data cadangan
+- Mempercepat Refresh
+- Menghubungkan ke Excel
+> Rapi dan mudah dicari. Kolom kosongnya disembunyikan.
+?? Totalnya sudah cocok dengan sumber. Yang masih perlu diperiksa?
+= Dua atau tiga baris rinciannya
+- Tidak ada lagi, totalnya sudah membuktikan
+- Warna angkanya
+- Nama filenya
+> Dua kesalahan bisa saling menutupi di totalnya.
+?? `CALCULATE(SUM(item_pesanan[jumlah]), pesanan[status] = "Selesai")` bisa menyaring tabel lain karena...
+= Ada relasi dari pesanan ke item_pesanan
+- Nama kolomnya sama
+- CALCULATE menggabungkan tabelnya
+- Kedua tabel dimuat bersamaan
+> Tanpa relasi, syarat itu tidak berpengaruh apa pun.
+?? Rata-rata nilai per pesanan paling tepat dihitung dengan...
+= DIVIDE([Penjualan], [Jumlah Pesanan])
+- AVERAGE(item_pesanan[harga_satuan] * [jumlah])
+- SUM(harga) / 12
+- AVERAGE(pesanan[ongkir])
+> Rata-rata harga satuan adalah rata-rata per barang, bukan per pesanan.
+?? Measure mengembalikan kosong untuk satu wilayah. Artinya?
+= Tidak ada baris yang tersisa untuk dihitung
+- Rumusnya pasti salah
+- Wilayahnya terhapus
+- Power BI-nya perlu diperbarui
+> Kosong dan nol berbeda. Kosong berarti tidak ada kejadian.
+?? Kapan `DISTINCTCOUNT` dipakai, bukan `COUNT`?
+= Saat satu kode bisa muncul di banyak baris
+- Saat kolomnya berisi angka
+- Saat datanya sedikit
+- Saat setiap baris sudah punya kode yang berbeda
+> `pesanan_id` di `item_pesanan` berulang sebanyak barangnya.
+?? ROAS dihitung sebagai rata-rata ROAS harian. Kelemahannya?
+= Hari dengan biaya kecil dianggap sama penting
+- Hasilnya selalu nol
+- Hari tanpa biaya iklan membuat hasilnya berlipat dua
+- Biayanya terhitung dua kali
+> Jumlahkan pendapatan dan biaya dulu, baru dibagi.
+?? Nama measure yang paling membantu?
+= Penjualan Tahun Lalu
+- M1
+- Penjualan Baru Versi 2 Fix
+- hitungan_baru_fix
+> Yang membaca daftar measure langsung tahu isinya.
+?? Kenapa status "Selesai" ditulis di measure, bukan sebagai saringan halaman?
+= Definisinya ikut ke mana pun measure dipakai
+- Saringan halaman hanya menerima angka dan tanggal
+- Supaya rumusnya lebih panjang
+- Karena slicer hanya untuk angka
+> Laporan lain yang memakai model ini akan mendapat angka yang sama.
+?? `SWITCH(TRUE(), Umur < 25, "A", Umur < 35, "B", "C")` untuk umur 25 menghasilkan...
+= "B"
+- "A"
+- "C"
+- Kosong
+> 25 tidak kurang dari 25, jadi lanjut ke syarat berikutnya.
+?? Kolom hitungan dibuat untuk nilai tiap baris: jumlah x harga. Apakah salah?
+= Boleh, tapi SUMX menghasilkan hal sama tanpa menyimpan
+- Salah, hasilnya pasti berbeda
+- Wajib, SUMX tidak bisa mengalikan
+- Tidak bisa dijumlahkan sesudahnya
+> Untuk ratusan ribu baris, kolomnya menambah ukuran model.
+?? Card menampilkan 10,48M padahal kamu butuh angka tepat. Yang diubah?
+= Display units jadi None
+- Rumus measure-nya
+- Tipe datanya jadi teks
+- Ukuran hurufnya
+> Untuk mencocokkan, tampilkan angka penuh. Untuk laporan, singkat lebih baik.
+?? Apa yang dicek kalau `Penjualan` lebih besar daripada seharusnya?
+= Apakah saringan Selesai sudah ada
+- Apakah temanya gelap
+- Apakah ada kategori yang belum diberi nama
+- Apakah Card-nya terlalu lebar
+> Pesanan batal dan dikembalikan ikut terhitung kalau statusnya lupa disaring.
+?? Dua orang menulis measure "pelanggan aktif" dengan definisi berbeda. Penyelesaiannya?
+= Sepakati satu, dan tulis penjelasannya di Description
+- Tampilkan rata-ratanya
+- Pakai yang angkanya lebih besar
+- Hapus keduanya
+> Perbedaan definisi adalah sumber pertengkaran angka yang paling umum.
+?? `[Penjualan] - [Modal]` tidak memakai CALCULATE. Apakah tetap mengikuti slicer?
+= Ya, tiap measure di dalamnya ikut tersaring
+- Tidak, saringannya hanya sampai di measure luar
+- Hanya slicer tahun
+- Hanya kalau ditaruh di Card
+> Konteks saringan berlaku untuk semua measure di dalam rumus.
+?? Kapan sebuah hitungan lebih baik dibuat di Power Query?
+= Saat hasilnya tetap per baris, seperti tanggal tanpa jam
+- Saat hasilnya mengikuti slicer
+- Saat berupa persentase dari total
+- Saat dipakai untuk judul
+> Semakin awal dibuat, semakin mudah dipadatkan.
+?? Setelah sepuluh measure dasar selesai, langkah paling bijak?
+= Simpan tabel pencocokannya di satu halaman tersembunyi
+- Hapus semua Matrix
+- Langsung menambah 30 measure lagi
+- Mengubah semuanya jadi kolom
+> Tiap kali model berubah, halaman itu langsung menunjukkan apa yang rusak.
+
+## pb-06
+?? Halaman rincian yang terbuka dari klik kanan sebuah produk disebut...
+= Drillthrough
+- Bookmark
+- Sync slicer
+- Mobile layout
+> Satu halaman melayani semua produk.
+?? Card total perusahaan ikut berubah saat batang wilayah diklik. Cara membuatnya diam?
+= Edit interactions, pilih None
+- Hapus relasinya
+- Kunci visualnya lewat panel Format
+- Kunci seluruh halamannya
+> Pilih visual yang diklik dulu, baru atur visual yang terpengaruh.
+?? Slicer tahun di halaman 1 mau berlaku di halaman 2 tanpa tampil di sana. Pakai...
+= Sync slicers, hanya ikon panah yang dicentang
+- Salin slicernya ke halaman 2, lalu perkecil ukurannya
+- Bookmark di setiap halaman
+- Dua file terpisah
+> Ikon mata mengatur tampil atau tidak, ikon panah mengatur berlaku atau tidak.
+?? Tahun 2025 dan 2026 terpilih bersamaan tanpa disadari. Pencegahannya?
+= Single select di slicer tahun
+- Menghapus tahun 2025
+- Judul yang lebih besar
+- Mengganti slicer jadi Card
+> Orang tidak akan menjumlahkan dua tahun tanpa sengaja.
+?? Bookmark menyimpan...
+= Keadaan halaman saat disimpan
+- Salinan data pada saat disimpan
+- Rumus measure
+- Alamat file CSV
+> Saringan, urutan, dan visual mana yang terlihat.
+?? Bookmark "Persen" ikut mengembalikan slicer pembaca ke semula. Perbaikannya?
+= Hilangkan centang Data di bookmark itu
+- Buat ulang slicernya
+- Buat ulang bookmark-nya setelah slicer dihapus
+- Hapus semua saringan
+> Yang ingin diganti hanya tampilannya.
+?? Pembaca tidak tahu bisa klik kanan untuk melihat rincian. Solusi paling sederhana?
+= Tulis petunjuk pendek di halamannya
+- Kirim buku panduan 20 halaman
+- Hapus fitur drillthrough
+- Kirim panduan 20 halaman ke semua pembaca
+> Satu baris kecil di bawah judul sudah cukup.
+?? Dua belas slicer di satu halaman. Masalah utamanya?
+= Orang tidak tahu saringan mana yang aktif
+- Slicer kesebelas dan seterusnya tidak akan bekerja
+- Slicernya tidak bisa disinkronkan
+- Warnanya tidak cukup
+> Pindahkan yang jarang dipakai ke panel Filters.
+?? Hierarki kategori lalu nama produk berguna untuk...
+= Turun dari ringkasan ke rincian di satu visual
+- Mengurutkan produk menurut harga
+- Menghubungkan dua tabel
+- Mempercepat Refresh
+> Pembaca memilih sendiri seberapa dalam ia mau melihat.
+?? Halaman tooltip sebaiknya berisi...
+= Satu hal kecil yang menjelaskan titik itu
+- Seluruh isi dashboard dalam ukuran yang lebih kecil
+- Slicer tambahan
+- Logo perusahaan
+> Muncul sekejap, jadi harus terbaca sekejap.
+?? Angka di laporan berbeda dari sistem, ternyata ada saringan tersembunyi. Pencegahannya?
+= Tulis saringan yang aktif di halamannya
+- Hapus panel Filters
+- Kunci semua visual
+- Samakan angkanya secara manual
+> Misalnya: "Hanya pesanan Selesai, tanpa ongkir".
+?? Tombol Back di halaman drillthrough...
+= Dibuat otomatis oleh Power BI
+- Harus ditulis sendiri dengan DAX
+- Hanya ada di versi Pro
+- Perlu gambar dari luar
+> Boleh dipindah dan diganti tampilannya, asal tetap ada.
+?? Tiga lapis laporan yang baik adalah...
+= Ringkasan, rincian, dan bukti
+- Merah, kuning, dan hijau
+- Harian, mingguan, dan bulanan
+- Judul, isi, dan penutup
+> Ketiganya menjawab "berapa", "di mana", dan "yang mana".
+?? Cross-highlight berbeda dari cross-filter karena highlight...
+= Meredupkan yang lain, bukan menghilangkannya
+- Menghapus data yang lain
+- Menghapus baris yang tidak cocok dari visual lain
+- Mengubah warna temanya
+> Bisa dipilih per visual lewat Edit interactions.
+?? Laporan dipakai direksi di rapat, dan mereka jarang mengklik. Prioritasmu?
+= Jawabannya terlihat tanpa klik
+- Menambah lebih banyak bookmark
+- Membuat animasi perpindahan
+- Menyembunyikan angka di tooltip
+> Interaksi melengkapi, bukan menyembunyikan yang penting.
+?? Nama visual di panel Selection sebaiknya diganti karena...
+= Memudahkan saat mengatur bookmark dan urutan
+- Mempercepat laporannya
+- Wajib sebelum disimpan
+- Nama itulah yang tampil sebagai judul di layar pembaca
+> "Grafik penjualan bulanan" lebih jelas daripada "Clustered column chart 7".
+?? Drillthrough dari halaman ringkasan membawa saringan tahun 2026. Halaman rinciannya menampilkan...
+= Data 2026 untuk produk itu
+- Semua tahun untuk produk itu
+- Semua produk di 2026
+- Halaman kosong
+> Saringan yang sedang aktif ikut terbawa bersama produknya.
+?? Kapan sebaiknya memakai drill down, bukan drillthrough?
+= Saat rinciannya cukup dalam visual yang sama
+- Saat butuh halaman khusus
+- Saat rinciannya butuh halaman dengan banyak visual
+- Saat laporannya dicetak
+> Drillthrough untuk pindah halaman, drill down untuk turun di tempat.
+?? Pembaca sering tersesat setelah menekan banyak saringan. Yang ditambahkan?
+= Tombol kembali ke tampilan awal
+- Lebih banyak slicer
+- Musik latar
+- Halaman kedua yang isinya sama persis
+> Buat bookmark dari keadaan awal, lalu hubungkan ke sebuah tombol.
+?? "Klik kanan > Show as a table" berguna untuk...
+= Melihat angka di balik visualnya
+- Mengubah visual selamanya
+- Menghapus grafiknya
+- Mengirim datanya lewat email
+> Cara cepat mencocokkan tanpa membuat Matrix baru.
+?? Halaman rincian dipakai lewat drillthrough saja. Sebaiknya tab-nya...
+= Disembunyikan
+- Ditaruh paling depan
+- Diberi warna merah
+- Dihapus
+> Kalau dibuka langsung tanpa memilih produk, isinya membingungkan.
+?? Mana urutan membaca yang wajar untuk halaman ringkasan?
+= Kabar utama, angka kunci, tren, rincian
+- Slicer, tabel rincian, angka kunci, lalu judul
+- Slicer, logo, tanggal, catatan
+- Semua sekaligus di tengah
+> Orang yang sibuk berhenti di mana saja, dan tetap mendapat kabarnya.
+?? Kamu menemukan dua visual yang menjawab pertanyaan yang sama. Yang dilakukan?
+= Hapus salah satunya
+- Beri warna berbeda
+- Tumpuk keduanya
+- Pindahkan keduanya ke halaman lain
+> Ruang kosong lebih berguna daripada pengulangan.
+?? Slicer dan panel Filters berbeda karena slicer...
+= Terlihat dan dipakai langsung di halaman
+- Lebih cepat menghitung
+- Mampu menyaring lebih banyak tabel sekaligus
+- Hanya untuk tanggal
+> Taruh yang sering diganti di slicer, sisanya di panel Filters.
+?? Laporan punya 25 bookmark. Risikonya?
+= Sulit dirawat saat halamannya berubah
+- Slicer berhenti bekerja setelah bookmark ke-20
+- Datanya terhapus sebagian
+- Slicernya berhenti bekerja
+> Tiap bookmark harus diperbarui satu per satu setelah visualnya digeser.
+?? Pembaca minta mengekspor data ke Excel. Yang perlu diputuskan lebih dulu?
+= Data apa yang boleh keluar
+- Warna file Excel-nya
+- Nama sheet-nya
+- Jumlah halaman laporannya
+> Pengaturan ekspor ada di opsi laporan: ringkasan saja, atau termasuk data dasarnya.
+?? Blender kosong di September dan Oktober tidak terlihat di halaman ringkasan. Yang membuatnya terlihat?
+= Grafik per bulan di halaman rincian produk
+- Card total penjualan
+- Slicer tahun
+- Card total penjualan dengan huruf yang lebih besar
+> Masalah satu produk sering tenggelam di totalnya.
+?? Urutan membuat laporan yang paling hemat waktu?
+= Ringkasan jadi dulu, baru rinciannya
+- Semua halaman sekaligus
+- Semua halaman dikerjakan sekaligus
+- Tema dulu sampai sempurna
+> Kalau ringkasannya disetujui, rinciannya jelas arahnya.
+?? Interaksi mana yang paling berguna untuk rapat lewat layar bersama?
+= Slicer sederhana yang besar dan jelas
+- Tooltip dengan huruf kecil
+- Klik kanan bertingkat
+- Animasi perpindahan halaman
+> Penonton tidak memegang mouse, jadi perubahannya harus terlihat.
+?? Ukuran bahwa laporan bisa ditelusuri dengan baik?
+= Orang menemukan jawaban ketiganya tanpa bertanya
+- Punya lebih dari sepuluh halaman
+- Semua visualnya bisa diklik
+- Memakai semua fitur interaksi
+> Minta satu orang mencoba, dan perhatikan di mana ia berhenti.

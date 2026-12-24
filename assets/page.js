@@ -1,7 +1,7 @@
 import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK, PROYEK } from './catalog.js'
-import { hitung, titikKurva, LANGKAH } from './level.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK, PROYEK, BONUS } from './catalog.js'
+import { hitung, hitungBonus, titikKurva, LANGKAH } from './level.js'
 import { pasangSenter, pasangKurva } from './batu.js'
 
 const byId = id => document.getElementById(id)
@@ -52,12 +52,21 @@ const ketTahap = j => {
 function beranda(state, h) {
   for (const u of semua('[data-ukur]')) { const j = h.jalur[u.dataset.ukur]; u.style.setProperty('--maju', j.maju); u.setAttribute('aria-label', 'Kemajuan ' + JALUR[j.jalur].nama + ': ' + Math.round(j.maju * 100) + ' persen') }
   const akhir = PAGES.find(p => p.slug === state.last && p.jalur)
-  const tuju = akhir ? h.jalur[akhir.jalur].berikut ?? Object.values(h.jalur).find(j => j.berikut)?.berikut : null
-  if (akhir && tuju) {
-    byId('continue-link').href = tuju.url
-    byId('continue-link').dataset.jalur = akhir.jalur
-    byId('continue-label').textContent = 'Lanjut ' + JALUR[akhir.jalur].nama
-    byId('continue-link').title = tuju.teks
+  const bonus = akhir && BONUS[akhir.jalur]
+  // jalur terakhir dulu; kalau sudah tamat, jalur lain yang belum; kalau semuanya sudah, ke Proyek
+  const lain = Object.values(h.jalur).find(j => j.berikut)
+  const tuju = bonus && hitungBonus(state, akhir.jalur).berikut ? { ...hitungBonus(state, akhir.jalur).berikut, jalur: akhir.jalur, nama: bonus.nama }
+    : akhir && h.jalur[akhir.jalur]?.berikut ? { ...h.jalur[akhir.jalur].berikut, jalur: akhir.jalur, nama: JALUR[akhir.jalur].nama }
+      : akhir && lain ? { ...lain.berikut, jalur: lain.jalur, nama: JALUR[lain.jalur].nama } : null
+  const lanjut = byId('continue-link')
+  if (tuju) {
+    lanjut.href = tuju.url
+    lanjut.dataset.jalur = tuju.jalur
+    lanjut.title = tuju.teks
+    byId('continue-label').textContent = 'Lanjut ' + tuju.nama
+  } else if (!lain) {
+    lanjut.href = 'proyek.html'
+    byId('continue-label').textContent = 'Kerjakan proyek'
   }
   for (const li of semua('[data-empat]')) li.classList.toggle('is-punya', h.jalur[li.dataset.empat].tahap === 4)
   byId('empat-lengkap').hidden = h.cincin < 4
@@ -140,17 +149,20 @@ function materi(state, h) {
     mark.classList.toggle('btn--primary', !selesai)
   }
   if (!halaman?.jalur) return
-  const j = h.jalur[halaman.jalur]
-  for (const b of semua('[data-tahap-untuk]')) b.textContent = j.namaTahap
-  for (const b of semua('[data-langkah-untuk]')) b.textContent = j.langkah + ' dari ' + LANGKAH + ' langkah ' + JALUR[j.jalur].nama
+  const bonus = !!BONUS[halaman.jalur]
+  const j = bonus ? hitungBonus(state, halaman.jalur) : h.jalur[halaman.jalur]
+  if (!bonus) {
+    for (const b of semua('[data-tahap-untuk]')) b.textContent = j.namaTahap
+    for (const b of semua('[data-langkah-untuk]')) b.textContent = j.langkah + ' dari ' + LANGKAH + ' langkah ' + JALUR[j.jalur].nama
+  }
   const s = document.querySelector('[data-selesai]')
-  const m = j.levels[halaman.level - 1].modul.find(x => x.slug === slug)
+  const m = (bonus ? j.modul : j.levels[halaman.level - 1].modul).find(x => x.slug === slug)
   const judul = s?.querySelector('h2')
   if (!judul) return
   const teks = s.querySelector('p')
   if (m.kuasai) {
     judul.textContent = 'Modul ini sudah kamu kuasai'
-    teks.textContent = 'Kuismu ' + m.skor + ' dari 10. ' + (j.berikut ? 'Berikutnya: ' + j.berikut.teks : 'Semua level di jalur ini sudah lulus.')
+    teks.textContent = 'Kuismu ' + m.skor + ' dari 10. ' + (j.berikut ? 'Berikutnya: ' + j.berikut.teks : bonus ? 'Semua modul ' + BONUS[halaman.jalur].nama + ' sudah kamu kuasai.' : 'Semua level di jalur ini sudah lulus.')
   } else if (m.baca) {
     judul.textContent = 'Tinggal kuisnya'
     teks.textContent = m.skor == null ? 'Nilai minimal ' + AMBANG.kuis + ' dari 10 supaya modul ini dihitung kamu kuasai.' : 'Nilai terakhirmu ' + m.skor + '. Perlu ' + AMBANG.kuis + ' supaya modul ini dihitung kamu kuasai.'
@@ -173,7 +185,8 @@ function kartuProyek(state) {
 // ---------- progres ----------
 function rapor(state, h) {
   const skor = Object.values(state.quiz)
-  const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + Object.values(h.jalur).reduce((n, j) => n + j.levels.length * 3, 0), 'Jam belajar': angka(h.menit / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–', 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%', 'Proyek selesai': Object.keys(state.proyek).length + ' / ' + PROYEK.length }
+  const pb = hitungBonus(state, 'pb').kuasai
+  const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + Object.values(h.jalur).reduce((n, j) => n + j.levels.length * 3, 0), 'Jam belajar': angka((h.menit + pb.reduce((n, m) => n + m.minutes, 0)) / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–', 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%', 'Proyek selesai': Object.keys(state.proyek).length + ' / ' + PROYEK.length, 'Modul Power BI': pb.length + ' / 12' }
   byId('progress-summary').replaceChildren(...Object.entries(ringkas).map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d }))
   byId('rapor').replaceChildren(...Object.values(h.jalur).map(j => {
     const r = el('article', 'rapor__batu')
@@ -217,10 +230,23 @@ function perbarui(state) {
   const h = hitung(state)
   gantiBatu(h)
   byId('nav-progress').textContent = h.kuasai + ' modul dikuasai, ' + h.cincin + ' dari 4 batu jadi cincin'
-  for (const x of semua('[data-count-for]')) { const j = h.jalur[x.dataset.countFor]; x.textContent = j.kuasai.length + '/12' }
+  const b = Object.fromEntries(Object.keys(BONUS).map(j => [j, hitungBonus(state, j)]))
+  for (const x of semua('[data-count-for]')) x.textContent = (h.jalur[x.dataset.countFor] ?? b[x.dataset.countFor]).kuasai.length + '/12'
+  for (const x of semua('[data-hitung-bonus]')) x.textContent = b[x.dataset.hitungBonus].kuasai.length + ' dari 12 modul dikuasai'
+  for (const x of semua('[data-lanjut-bonus]')) {
+    const { berikut, kuasai } = b[x.dataset.lanjutBonus]
+    const mulai = kuasai.length || Object.keys(state.done).some(s => s.startsWith(x.dataset.lanjutBonus + '-'))
+    if (mulai && berikut) { x.href = berikut.url; x.textContent = 'Lanjutkan'; x.title = berikut.teks }
+    else if (!berikut) { x.href = 'proyek-satu-layar-untuk-direksi.html'; x.textContent = 'Kerjakan proyek dashboard' }
+  }
+  for (const x of semua('[data-modul-bonus]')) {
+    const m = Object.values(b).flatMap(j => j.modul).find(m => m.slug === x.dataset.modulBonus)
+    x.classList.toggle('is-selesai', m.kuasai)
+    if (m.kuasai || m.baca || m.skor != null) x.querySelector('[data-status]').textContent = m.kuasai ? 'Dikuasai, kuis ' + m.skor + ' dari 10' : m.baca ? 'Sudah dibaca, tinggal kuisnya' : 'Kuis ' + m.skor + ' dari 10, belum ditandai selesai dibaca'
+  }
   for (const x of semua('.side-nav__link[data-slug]')) {
     const p = PAGES.find(q => q.slug === x.dataset.slug)
-    x.classList.toggle('is-done', p?.jalur ? h.jalur[p.jalur].kuasai.some(m => m.slug === p.slug) : !!state.done[x.dataset.slug])
+    x.classList.toggle('is-done', p?.jalur ? (h.jalur[p.jalur] ?? b[p.jalur]).kuasai.some(m => m.slug === p.slug) : !!state.done[x.dataset.slug])
   }
   for (const k of semua('.kotak')) kotak(k, h.jalur[k.dataset.jalur])
   if (slug === 'home') beranda(state, h)
@@ -327,7 +353,7 @@ if (slug === 'progres') {
   byId('progress-reset').onclick = () => {
     if (!confirm('Hapus semua progres di perangkat ini?')) return
     store.reset()
-    try { localStorage.removeItem('bdh:kuis'); localStorage.removeItem('bdh:praktik'); localStorage.removeItem('bdh:proyek') } catch { /* mode privat */ }
+    try { localStorage.removeItem('bdh:kuis'); localStorage.removeItem('bdh:praktik'); localStorage.removeItem('bdh:proyek'); Object.keys(localStorage).filter(k => k.startsWith('bdh:latihan:')).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
     pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
 }

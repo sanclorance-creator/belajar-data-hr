@@ -90,7 +90,7 @@ function init(section) {
       try {
         const bank = await muatBank()
         const [jalur, l] = id.split('-l')
-        const pakai = QUIZZES.filter(q => !level || modulLevel(jalur, Number(l)).includes(q.id))
+        const pakai = QUIZZES.filter(q => level ? modulLevel(jalur, Number(l)).includes(q.id) : JALUR[q.id.slice(0, 2)])
         questions = pakai.flatMap(q => (bank[q.id] ?? []).map(x => ({ ...x, quiz: q.id })))
       } catch {
         mulai.disabled = false

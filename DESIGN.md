@@ -11,6 +11,8 @@ Seluruh situs gelap, dan itu satu-satunya tema. Cahaya dan warna hanya datang da
 | `--c-tua` | `#075c3f` | `#1b3fae` | `#7f4300` | `#8c1b0c` | isi tombol utama dan kotak yang ditonjolkan |
 | `--c-malam` | `#04130e` | `#050b1c` | `#160c02` | `#180604` | latar panggung, rona lembar baca |
 
+Power BI tidak punya batu, jadi warnanya diambil dari sitrin: `--c: #dcb62e`, dipasang lewat `data-jalur="pb"`. Halaman Proyek memakai pasir `#c9a468`. Di grafik, hanya satu batang yang berwarna (`g-sor`), sisanya abu-abu (`g-w3`).
+
 Panggung `#070808`, lembar baca sekitar `#0d1312`, teks `#d6ddda` sampai `#eef2f0`. Tidak ada teks putih penuh. Pasang `data-jalur="da|sq|py|hr"` di elemen mana pun, dan semua yang di dalamnya ikut berwarna batu itu. Kontras teks minimal 4,5:1.
 
 Di dalam `.lembar`, pakai token isi: `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--line`, `--aksen`. Jangan menulis warna langsung. Grafik matplotlib digelapkan saat membangun oleh `gelapkan()` di `sumber/jalan_py.py`; kode yang dibaca pembelajar tidak diubah. Versi terang hanya dipakai saat dicetak.

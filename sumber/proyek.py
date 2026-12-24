@@ -7,7 +7,7 @@ Kepala file: 'kunci: nilai' per baris (judul, tingkat, jam, alat, ringkas, dari)
   RUBRIK    satu baris satu butir
 Di CONTOH: {{0}} = jawaban angka kunci ke-0, {{=ekspresi|desimal}} = hitungan lain,
 [[batang judul | ekspresi dict/Series | desimal | yang disorot;.. | keterangan]] dan [[garis judul | ekspresi DataFrame | desimal | keterangan]]."""
-import re, html, pathlib
+import re, html, pathlib, random
 import ujian_praktik as U
 from gambar import T, R, P, bungkus
 S = pathlib.Path(__file__).resolve().parent
@@ -17,7 +17,7 @@ def batang(judul, e, d, sorot, ket):
     v = dict(eval(e, U.ns())); sorot = [x.strip() for x in sorot.split(';')]; assert all(x in v for x in sorot), (sorot, list(v)); m = max(v.values()); kiri = 10+7.4*max(len(k) for k in v); lebar = 620-kiri-70
     s = T(0, 14, judul, 'g-tb')
     for i, (k, x) in enumerate(v.items()):
-        y = 32+i*34; w = max(x/m*lebar, 2); s += T(kiri-10, y+16, k, 'g-tm', 'end')+R(kiri, y, w, 23, 'g-pil' if k in sorot else 'g-w1')+T(kiri+w+8, y+16, angka(x, d), 'g-tb' if k in sorot else 'g-tm')
+        y = 32+i*34; w = max(x/m*lebar, 2); s += T(kiri-10, y+16, k, 'g-tm', 'end')+R(kiri, y, w, 23, 'g-sor' if k in sorot else 'g-w3')+T(kiri+w+8, y+16, angka(x, d), 'g-tb' if k in sorot else 'g-tm')
     return bungkus(620, 34+len(v)*34, s, judul+': '+', '.join(f'{k} {angka(x,d)}' for k, x in v.items())+'.', html.escape(ket))
 
 def garis(judul, e, d, ket):
@@ -35,13 +35,17 @@ def garis(judul, e, d, ket):
     s += ''.join(T(b+14, y+4, k, 'g-tb' if j==0 else 'g-tm') for y, j, k in u)+''.join(T(X(i), dasar+20, k, 'g-tm', 'middle') for i, k in enumerate(t.index))
     return bungkus(660, dasar+28, s, judul+'. '+' '.join(f'{k}: '+', '.join(f'{i} {angka(v,d)}' for i, v in zip(t.index, t[k]))+'.' for k in t.columns), html.escape(ket))
 
+def isian_baris(x):
+    label, jenis, e, *lain = [y.strip() for y in re.split(r' \| ?', x[2:].rstrip())]; ket = lain[0] if lain else ''
+    if jenis=='pilih': o = [e]+[y.strip() for y in ket.split(';')]; random.Random(label+e).shuffle(o); return dict(label=label, t='pilih', k=e, o=o, ket='', tampil=e)
+    v = U.hitung(e)
+    if jenis=='teks': return dict(label=label, t='teks', k=[str(v)]+[y.strip() for y in ket.split(';') if y.strip()], ket='', tampil=str(v))
+    d, _, tol = jenis[6:].partition('~'); return dict(label=label, t='angka', k=round(float(v), 6), tol=float(tol) if tol else .6*10**-int(d), ket=ket, tampil=angka(v, d))
+
 def baca(f):
     awal, *b = re.split(r'^=== (\w+)$', f.read_text('utf8'), flags=re.M); h = dict(x.split(': ', 1) for x in awal.strip().split('\n')); b = dict(zip(b[::2], (x.strip() for x in b[1::2])))
     assert list(b)==['PESAN','SERAHKAN','DATA','ANGKA','PETUNJUK','RUBRIK','CONTOH'], (f.name, list(b)); L = []
-    for x in b['ANGKA'].split('\n'):
-        label, jenis, e, *lain = [y.strip() for y in re.split(r' \| ?', x[2:].rstrip())]; ket = lain[0] if lain else ''; v = U.hitung(e)
-        if jenis=='teks': L.append(dict(label=label, t='teks', k=[str(v)]+[y.strip() for y in ket.split(';') if y.strip()], ket='', tampil=str(v))); continue
-        d, _, tol = jenis[6:].partition('~'); L.append(dict(label=label, t='angka', k=round(float(v), 6), tol=float(tol) if tol else .6*10**-int(d), ket=ket, tampil=angka(v, d)))
+    L = [isian_baris(x) for x in b['ANGKA'].split('\n')]
     gambar = []
     def g(m):
         jenis, isi = m[1], [x.strip() for x in m[2].split(' | ')]; gambar.append((batang if jenis=='batang' else garis)(*isi)); return f'\n\nXGAMBAR{len(gambar)-1}X\n\n'

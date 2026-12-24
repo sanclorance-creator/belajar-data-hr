@@ -1,6 +1,6 @@
 # Belajar Data & HR
 
-Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul, 1.440 soal kuis, 16 ujian teori, 16 ujian praktik (128 soal dengan data sungguhan), 10 proyek tanpa panduan, dan sekitar 82 jam materi. Semua contoh memakai data fiktif, PT Kantor Maju Bersama.
+Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul (sekitar 82 jam), 16 ujian teori, 16 ujian praktik berisi 128 soal, dan 10 proyek tanpa panduan. Ada juga jalur tambahan Power BI, 12 modul sekitar 28 jam. Kuisnya 1.800 soal, 30 untuk tiap modul. Semua contoh memakai data fiktif: PT Kantor Maju Bersama dan Toko Maju Online.
 
 **Situs:** https://sanclorance-creator.github.io/belajar-data-hr/
 
@@ -12,6 +12,8 @@ Setiap jalur adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tia
 | Spiritus | SQL | Bertanya langsung ke database |
 | Fire Opal | Python | Kerja sekali, jalan berkali-kali |
 | Raflesia | HR | Paham orang di balik datanya |
+
+Power BI sengaja tidak punya batu dan tidak ikut syarat animasi penutup.
 
 ## Mengubah isi
 
@@ -26,6 +28,7 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 | Soal kuis 11-30 | `sumber/bank/*.txt`, satu bagian `## da-01` per modul |
 | Ujian praktik | `sumber/praktik/<jalur>-l<level>.md`, formatnya dijelaskan di `sumber/ujian_praktik.py` |
 | Proyek tanpa panduan | `sumber/proyek/*.md`, formatnya dijelaskan di `sumber/proyek.py` |
+| Jalur Power BI | `sumber/konten/pb-*.md`, kuisnya `sumber/bank/pb-*.txt`, daftar modulnya `BONUS` dan `MODUL_BONUS` di `sumber/kurikulum.py` |
 | Diagram | `sumber/gambar.py` |
 | Beranda, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
 | Halaman tiap batu: `excel`, `sql`, `python`, `hr` | fungsi `kotak()` di `sumber/bangun.py` |
@@ -47,7 +50,8 @@ python -m http.server 8000   # lalu buka http://localhost:8000
 
 - ` ```sql run ` menjalankan query dan menampilkan kotak yang bisa diubah pembaca. ` ```sql ` hanya menampilkan.
 - ` ```python run ` menjalankan kode dan menampilkan hasilnya. Tambahkan `galat` kalau kodenya memang sengaja error.
-- `:::soal S1.1 sql` ... `---` ... `:::` membuat soal. Bagian setelah `---` adalah jawabannya, dan otomatis masuk ke Kunci jawaban. Jenisnya `sql`, `python`, atau `teks`.
+- `:::soal S1.1 sql` ... `---` ... `:::` membuat soal. Bagian setelah `---` adalah jawabannya, dan otomatis masuk ke Kunci jawaban. Jenisnya `sql`, `python`, `teks`, atau `angka` (khusus Power BI, isian yang diperiksa di tempat).
+- `{{=ekspresi|desimal}}` dan `[[batang ...]]`, `[[garis ...]]`, `[[tabel ...]]` di materi Power BI dihitung dari data toko online saat dibangun.
 - `{{gambar:nama}}` memasukkan diagram dari `gambar.py`.
 - Di `sumber/tambahan/`, `@@ sesudah: Judul`, `@@ sebelum: Judul`, dan `@@ ganti: Judul` menentukan letak potongannya.
 
@@ -55,7 +59,7 @@ python -m http.server 8000   # lalu buka http://localhost:8000
 
 `bangun.py` membuat `kantor.db`, file JSON, dan file bulanan. Dua file Excel lanjutan dibuat terpisah karena butuh LibreOffice untuk menghitung rumusnya: `sumber/buat_penjualan.py` dan `sumber/buat_hr_lanjutan.py`.
 
-`sumber/buat_toko.py` membuat data toko online: `toko-online.db` yang rapi dan `toko-online-mentah.zip` yang berantakan. Pola yang ditanam di dalamnya dijelaskan di awal file itu, jadi jangan dibaca sebelum mengerjakan soalnya.
+`sumber/buat_toko.py` membuat data toko online: `toko-online.db` yang rapi dan `toko-online-mentah.zip` yang berantakan. `python sumber/buat_toko.py powerbi` membuat `toko-powerbi.zip`, tujuh CSV rapi untuk jalur Power BI. Pola yang ditanam di dalamnya dijelaskan di awal file itu, jadi jangan dibaca sebelum mengerjakan soalnya.
 
 Kunci ujian praktik tidak ditulis tangan. `python sumber/ujian_praktik.py` menghitung dan menampilkan semuanya dari file latihan.
 

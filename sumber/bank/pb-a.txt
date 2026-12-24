@@ -1,0 +1,545 @@
+## pb-01
+?? Laporan penjualan yang sama dibuka tim tiap Senin, datanya bertambah terus. Alat yang lebih pas?
+= Power BI, karena cukup di-Refresh
+- Excel, karena semua orang punya
+- Word dengan tabel yang ditempel
+- Email berisi tangkapan layar tiap minggu
+> Excel tetap berguna untuk mencoba hitungan yang sekali jadi.
+?? Kamu hanya punya akun Gmail. Bisakah mulai belajar Power BI?
+= Bisa, Desktop tidak butuh akun
+- Tidak, harus punya email kantor
+- Bisa, tapi hanya selama 30 hari
+- Bisa, setelah membeli lisensi Pro
+> Akun kantor atau kampus baru dibutuhkan untuk membagikan lewat Power BI service.
+?? Setelah menarik `pesanan_id` ke Y-axis, angkanya miliaran. Kenapa?
+= Nomor pesanannya dijumlahkan
+- Pesanannya memang sebanyak itu
+- Filenya dimuat dua kali
+- Kolomnya terbaca sebagai teks
+> Ganti Sum jadi Count. Nomor kode tidak pernah masuk akal dijumlahkan.
+?? Ikon Σ di depan nama kolom di panel Data berarti...
+= Power BI menganggapnya boleh dijumlahkan
+- Power BI sudah memeriksa bahwa isinya tidak salah
+- Kolomnya adalah kunci tabel
+- Kolomnya mengandung error
+> Anggapan itu bisa salah, misalnya untuk tahun lahir atau kode.
+?? Hal pertama yang dilakukan setelah memuat sebuah tabel?
+= Mencocokkan jumlah barisnya
+- Memilih tema warna
+- Menambah halaman baru
+- Membuat visual sebanyak mungkin
+> Kalau barisnya sudah kurang sejak awal, semua angka sesudahnya ikut salah.
+?? Tombol Report, Table, dan Model di kiri layar berguna untuk...
+= Berpindah antara laporan, isi data, dan relasi
+- Mengubah jenis visual yang sedang dipilih di kanvas
+- Membagikan laporan ke tiga orang
+- Menyimpan file dalam tiga format
+> Ada dua tampilan lagi: DAX query dan TMDL, untuk level lanjut.
+?? File `.pbix` dipindah ke laptop lain. Visualnya?
+= Tetap tampil, datanya ikut tersimpan
+- Kosong sampai semua CSV-nya ikut disalin
+- Berubah jadi gambar
+- Hanya judulnya yang terlihat
+> Yang gagal adalah Refresh, karena alamat CSV-nya menunjuk ke laptop lama.
+?? Refresh gagal dengan pesan file tidak ditemukan. Penyebab paling mungkin?
+= Folder CSV-nya dipindah atau dihapus
+- Lisensinya sudah habis
+- Visualnya terlalu banyak
+- Lisensi gratisnya sudah melewati tiga puluh hari
+> Perbaiki di Transform data > Data source settings.
+?? Kamu mengklik batang Dibatalkan, dan visual lain ikut berubah. Ini...
+= Cross-highlighting, perilaku bawaan
+- Tanda datanya rusak
+- Hanya terjadi di versi berbayar
+- Tanda bahwa kedua visual memakai kolom sama
+> Bisa dimatikan per visual lewat Edit interactions.
+?? Temanmu tidak bisa membuka file `.pbix` buatanmu karena versinya lebih lama. Solusinya?
+= Ia memperbarui Power BI Desktop-nya
+- Kamu mengganti akhiran filenya
+- Kamu mengirimnya lewat email lain
+- Ia membuka filenya dengan Excel
+> File dari versi baru tidak bisa dibuka di versi lama.
+?? Kenapa versi Microsoft Store disarankan?
+= Diperbarui sendiri tiap bulan
+- Fiturnya dua kali lebih banyak
+- Bisa berjalan tanpa Windows
+- Tidak menyimpan data di laptop
+> Juga tidak butuh izin admin untuk memasangnya.
+?? Sebuah tombol di jendela Power BI tidak terlihat di laptop. Yang dicoba lebih dulu?
+= Skala layar Windows dikembalikan ke 100%
+- Laptopnya dipasang ulang
+- Power BI-nya dihapus lalu dipasang lagi dari awal
+- Kartu grafisnya diganti
+> Microsoft menyebut sebagian jendela tidak tampil utuh di skala yang lebih besar.
+?? Rata-rata ongkir ditampilkan sebagai Sum. Cara mengubahnya?
+= Ganti ringkasannya jadi Average
+- Bagi manual dengan kalkulator
+- Hapus kolom ongkirnya
+- Buat file Excel terpisah dulu
+> Klik panah kecil di samping nama kolom di dalam visual.
+?? Kapan angka di Card belum boleh dipercaya?
+= Sebelum dicocokkan dengan sumbernya
+- Kalau hurufnya terlalu kecil
+- Kalau warnanya abu-abu
+- Kalau desimalnya lebih dari dua angka
+> Cukup satu dua angka, tapi harus sebelum menambah visual lain.
+?? Data 300 baris yang masih kamu ketik dan ubah tiap hari paling cocok di...
+= Excel
+- Power BI Desktop
+- Power BI service
+- Dashboard dengan slicer
+> Power BI membaca data. Mengetik dan mengubahnya tetap pekerjaan Excel.
+?? Apa yang terjadi di Power BI saat CSV aslinya diberi baris baru?
+= Tidak ada, sampai kamu menekan Refresh
+- Visualnya ikut berubah begitu filenya disimpan
+- Filenya minta disimpan ulang
+- Baris barunya ditolak
+> Laporan menyimpan salinan data dari saat terakhir dimuat.
+?? Garis di Line chart dari `waktu` hanya menampilkan dua titik. Kenapa?
+= Masih di tingkat tahun, belum turun ke bulan
+- Datanya hanya dua baris
+- Datanya memang hanya mencatat dua hari penjualan
+- Kolomnya perlu dijumlahkan dulu
+> Pakai ikon panah di atas visual untuk turun satu tingkat.
+?? Tujuh CSV dimuat. Kenapa `item_pesanan` lebih banyak barisnya daripada `pesanan`?
+= Satu pesanan bisa berisi beberapa barang
+- Barang yang dikembalikan dicatat sebagai baris baru
+- Pesanan yang batal dihapus
+- Power BI menggandakannya
+> Tahu arti satu baris di tiap tabel adalah pertanyaan pertama yang harus terjawab.
+?? Slicer kanal tidak mengubah visual dari `iklan_harian`. Kemungkinan besar...
+= Kedua tabel belum punya hubungan
+- Slicernya rusak
+- Kanalnya terlalu sedikit
+- Tabel iklannya terlalu besar untuk disaring
+> Saringan hanya berpindah lewat relasi. Dibahas di modul Model bintang.
+?? "Get data" lalu "Load" berarti datanya...
+= Dimasukkan apa adanya
+- Dibersihkan otomatis
+- Hanya dilihat tanpa disimpan
+- Dikirim ke Microsoft
+> Pilih Transform Data kalau ingin memeriksanya dulu.
+?? Kolom `kode_promo` banyak yang kosong. Artinya?
+= Pelanggannya tidak memakai kode
+- Datanya gagal dimuat
+- Kodenya hilang waktu CSV-nya dimuat
+- Barisnya harus dibuang
+> Kosong adalah informasi. Tanyakan artinya sebelum bertindak.
+?? Yang membuat laporan pertama terasa lambat dibuat?
+= Menebak-nebak karena belum tahu pertanyaannya
+- Jumlah CSV-nya ganjil
+- Memakai laptop, bukan komputer meja
+- Tidak memakai akun kantor
+> Tulis satu pertanyaan dulu, baru pilih visualnya.
+?? Tiga visual pertama yang masuk akal untuk data pesanan?
+= Total, tren per bulan, dan jumlah per status
+- Tiga pie chart berbeda warna
+- Peta, gauge, dan word cloud
+- Tiga tabel yang memuat semua kolom pesanan
+> Berapa, ke mana arahnya, dan terbagi bagaimana.
+?? Nama halaman bawaan "Page 1" sebaiknya...
+= Diganti jadi nama isinya
+- Dibiarkan supaya seragam
+- Dihapus dari laporannya
+- Ditulis dengan huruf besar
+> Pembaca memilih halaman dari namanya.
+?? Mana yang benar tentang Power BI Desktop?
+= Berjalan di Windows
+- Berjalan di Android
+- Hanya bisa lewat browser
+- Butuh Excel terpasang lebih dulu
+> Pengguna Mac biasanya memakai mesin virtual Windows.
+?? Setelah slicer `status` dipilih Selesai, total pesanan mengecil. Ini berarti...
+= Slicernya bekerja di tabel yang sama
+- Pesanan yang lain ikut terhapus dari filenya
+- File CSV-nya berubah
+- Total sebelumnya salah
+> Hapus pilihannya, dan angkanya kembali.
+?? Kamu ingin membandingkan angka dengan teliti, bukan melihat bentuknya. Visual yang dipakai?
+= Table atau Matrix
+- Line chart
+- Pie chart
+- Card dengan huruf besar
+> Grafik untuk bentuk, tabel untuk ketepatan.
+?? Apa gunanya pratinjau sebelum memuat CSV?
+= Melihat apakah kolomnya terpisah dengan benar
+- Memilih warna laporan
+- Menghitung jumlah halaman
+- Mengubah nama kolom sebelum datanya dimuat
+> Kalau semua isi menumpuk di satu kolom, pemisahnya salah terbaca.
+?? Laporanmu berisi data pelanggan asli. File `.pbix`-nya dikirim ke grup besar. Masalahnya?
+= Semua datanya ikut terkirim, bukan hanya grafiknya
+- Filenya terlalu kecil
+- Grafiknya jadi buram
+- Tidak ada, grafiknya sudah diringkas
+> Siapa pun yang membuka filenya bisa melihat tabelnya.
+?? Sinyal bahwa kamu siap pindah ke modul berikutnya?
+= Bisa memuat tabel dan mencocokkan angkanya sendiri
+- Sudah hafal semua nama visual
+- Laporanmu punya sepuluh halaman
+- Sudah memasang visual tambahan
+> Kecepatan datang belakangan. Yang dilatih dulu kebiasaan memeriksanya.
+
+## pb-02
+?? Beda Load dan Transform Data saat mengambil file?
+= Transform Data membuka Power Query lebih dulu
+- Load membersihkan datanya otomatis
+- Load mengunci file aslinya, Transform Data tidak
+- Load hanya untuk file Excel
+> Kalau belum pernah melihat isi filenya, pilih Transform Data.
+?? Profil kolom menunjukkan 0% error, tapi laporannya tetap berisi error. Yang terlewat?
+= Profilnya baru memeriksa 1.000 baris pertama
+- Error tidak pernah dihitung
+- Kolomnya harus disembunyikan
+- Error hanya terhitung kalau kolomnya berisi angka
+> Ganti ke entire data set di pojok kiri bawah.
+?? "05/03/2026" harus terbaca 5 Maret. Pilihan yang aman?
+= Change Type, Using Locale, Indonesian
+- Change Type biasa jadi Date
+- Mengetik ulang semua tanggalnya
+- Change Type biasa, lalu dicek satu baris
+> Tanpa Using Locale, hasilnya mengikuti pengaturan laptop yang membukanya.
+?? Kenapa Trim dilakukan sebelum Remove Duplicates?
+= Spasi membuat baris yang sama terlihat berbeda
+- Trim menghapus baris kembar
+- Remove Duplicates menolak kolom yang berisi spasi
+- Supaya kolomnya jadi angka
+> "Budi " dan "Budi" baru dianggap sama setelah spasinya hilang.
+?? Kapan tabel pemetaan lebih baik daripada Replace Values?
+= Saat ejaan yang harus diganti banyak
+- Saat hanya satu kata yang diganti
+- Saat kolomnya berisi tanggal
+- Saat filenya kurang dari 100 baris
+> Tabelnya bisa diperiksa dan ditambah tanpa menyentuh langkah query.
+?? Remove Duplicates dilakukan hanya pada kolom `pesanan_id`. Risikonya?
+= Dua baris berbeda isi bisa salah satunya hilang
+- Semua barisnya terhapus
+- Kolom lain ikut terhapus
+- Kolom lain ikut dirapikan tanpa pemberitahuan
+> Kalau isinya berbeda, itu konflik data yang perlu diselidiki.
+?? Langkah "Changed Type" otomatis sebaiknya dihapus dulu kalau...
+= Format tanggal di kolomnya campur
+- Kolomnya sudah berisi angka bulat
+- Datanya kurang dari sepuluh kolom
+- Filenya berasal dari Excel
+> Mengubah tipe terlalu awal bisa menukar hari dan bulan tanpa peringatan.
+?? Query bantuan berisi tabel pemetaan tidak perlu tampil di laporan. Caranya?
+= Hilangkan centang Enable load
+- Hapus query-nya setelah dipakai
+- Beri nama yang panjang
+- Pindahkan ke file lain
+> Query-nya tetap dipakai query lain, hanya tidak masuk ke model.
+?? Bahasa di balik tombol-tombol Power Query disebut...
+= M
+- DAX
+- SQL
+- Python
+> DAX dipakai setelah datanya masuk ke model.
+?? `If [harga] > 5 Then 1 Else 0` ditolak di Custom Column. Kenapa?
+= Kata kuncinya harus huruf kecil
+- Harus memakai titik koma
+- Angkanya harus dalam tanda kutip
+- Kolomnya tidak boleh dibandingkan
+> M membedakan huruf besar dan kecil: `if`, `then`, `else`.
+?? Kenapa kolom `waktu` dipecah jadi `tanggal` dan `jam`?
+= Untuk relasi ke kalender, dan lebih ringan
+- Supaya jam bisa dijumlahkan menjadi total per hari
+- Karena Power BI tidak mengenal jam
+- Supaya bisa dijumlahkan
+> Jam 14:20 tidak pernah cocok dengan tanggal di tabel kalender.
+?? Cara memastikan semua ejaan kota sudah terpetakan?
+= Saring hasil gabungan yang kosong
+- Hitung ada berapa kota di tabel pelanggan
+- Urutkan menurut abjad
+- Lihat sepuluh baris pertama
+> Yang kosong adalah ejaan yang belum ada di tabel pemetaanmu.
+?? Merge Queries jenis Left Outer berarti...
+= Semua baris tabel pertama tetap ada
+- Hanya baris yang cocok yang tersisa
+- Baris kedua tabel ditumpuk
+- Baris yang tidak cocok dibuang
+> Yang tidak punya pasangan mendapat nilai kosong.
+?? Dua belas file bulanan berbentuk sama mau dijadikan satu tabel. Pakai...
+= Get data dari Folder
+- Merge Queries dua belas kali
+- Dua belas halaman laporan
+- Dua belas relasi ke kalender
+> File bulan depan cukup ditaruh di folder yang sama.
+?? Applied Steps berguna karena...
+= Setiap langkah bisa dilihat dan diubah
+- File aslinya ikut diperbaiki
+- Data aslinya ikut dirapikan di tiap langkah
+- Hasilnya tidak bisa salah
+> Klik satu langkah untuk melihat keadaan data pada saat itu.
+?? Harga satuan sepuluh kali lipat di 140 baris. Perbaikan yang bisa dipertanggungjawabkan?
+= Aturan tertulis yang membandingkan dengan harga jual
+- Mengubah 140 baris satu per satu
+- Menghapus 140 barisnya
+- Membagi semua harga dengan 10
+> Aturannya bisa dibaca auditor dan dijalankan ulang bulan depan.
+?? Kolom ongkir berisi "Rp 11.500". Yang dilakukan sebelum mengubahnya jadi angka?
+= Buang "Rp", spasi, dan titiknya
+- Ubah langsung jadi Whole number
+- Pindahkan ke tabel lain
+- Kalikan dengan seribu
+> Titik ribuan bisa terbaca sebagai desimal kalau tidak dibuang.
+?? Status "TES" ada di 37 pesanan. Tindakan yang tepat?
+= Keluarkan, dan catat jumlah serta alasannya
+- Ubah jadi Selesai
+- Ganti statusnya jadi Selesai supaya ikut terhitung
+- Hapus dari file CSV aslinya
+> File asli jangan disentuh. Penghapusannya jadi langkah di query.
+?? Setelah Close & Apply, jumlah baris berkurang 5 ribu dari yang kamu kira. Yang dilakukan?
+= Telusuri langkahnya satu per satu
+- Muat ulang datanya sampai jumlahnya cocok
+- Tambahkan baris sampai pas
+- Lanjut saja membuat visual
+> Klik tiap langkah dan perhatikan di mana barisnya hilang.
+?? Mana yang sebaiknya dilakukan paling awal untuk data besar?
+= Membuang kolom yang tidak dipakai
+- Mengurutkan semua barisnya
+- Mengganti nama semua langkah
+- Menggabungkan dengan tabel lain
+> Semakin sedikit yang diproses, semakin cepat langkah berikutnya.
+?? "Reference" berbeda dari "Duplicate" karena Reference...
+= Memakai hasil query aslinya
+- Menyalin semua langkahnya
+- Menghapus query aslinya
+- Hanya berlaku untuk CSV
+> Kalau query aslinya berubah, yang mereferensi ikut berubah.
+?? Kolom `tahun_lahir` berisi 1899 di dua baris. Sebaiknya...
+= Ditandai dan ditanyakan ke pemilik datanya
+- Diganti dengan rata-rata
+- Diganti dengan tahun lahir yang paling sering muncul
+- Diubah jadi 1999 semuanya
+> Mungkin salah ketik, mungkin nilai pengganti untuk "tidak diketahui".
+?? Kenapa nama langkah "Filtered Rows3" sebaiknya diganti?
+= Supaya maksudnya dimengerti nanti
+- Supaya query-nya lebih cepat
+- Karena angka dilarang di nama
+- Supaya urutannya berubah
+> "Buang pesanan tes" bercerita. "Filtered Rows3" tidak.
+?? Nama bulan "Maret" menghasilkan Error setelah diubah jadi tanggal. Dugaan pertama?
+= Bahasa yang dipilih bukan Indonesian
+- Power Query hanya mengenal bulan berupa angka
+- Kolomnya terlalu panjang
+- Maret tidak ada di kalender
+> Dengan bahasa Inggris, yang dikenal adalah March.
+?? Unpivot dipakai saat...
+= Tiap bulan jadi satu kolom sendiri
+- Barisnya terlalu sedikit
+- Kolomnya kosong semua
+- Tiap baris punya lebih dari satu tanggal
+> Bentuk memanjang jauh lebih mudah dianalisis dan disaring.
+?? Kamu ingin tahu apakah pembersihanmu merusak total penjualan. Caranya?
+= Bandingkan total sebelum dan sesudah tiap langkah besar
+- Lihat apakah warnanya masih sama
+- Tanyakan ke rekan sebelah
+- Hitung jumlah langkahnya
+> Selisihnya harus bisa dijelaskan oleh catatanmu.
+?? Di Power Query, Append Queries dipakai untuk...
+= Menumpuk tabel yang bentuknya sama
+- Menambah kolom
+- Menghapus duplikat
+- Mengurutkan tabel
+> Append untuk bentuk yang sama, Merge untuk melengkapi keterangan.
+?? Data source settings dibuka saat...
+= Alamat file atau foldernya berubah
+- Kolom baru ditambahkan ke tabel yang sudah ada
+- Mau membuat measure
+- Mau menambah halaman
+> Cukup diganti sekali, semua query yang memakainya ikut pindah.
+?? Kapan pembersihan lebih baik dilakukan di sumbernya, bukan di Power Query?
+= Saat banyak laporan memakai data yang sama
+- Saat datanya hanya dipakai sekali
+- Saat laporannya hanya dibuka sekali setahun saja
+- Saat filenya kurang dari 1 MB
+> Memperbaiki sekali di hulu lebih murah daripada di sepuluh laporan.
+?? Ciri pembersihan yang baik?
+= Bulan depan cukup tekan Refresh
+- Semua langkahnya dihapus setelah selesai
+- Hanya pembuatnya yang mengerti
+- Dilakukan di file aslinya langsung
+> Itu bedanya membersihkan data dan membuat proses pembersihan.
+
+## pb-03
+?? Membandingkan delapan kampanye menurut biaya. Visual yang paling mudah dibaca?
+= Bar chart yang diurutkan
+- Treemap dengan delapan warna berbeda
+- Line chart
+- Gauge satu per kampanye
+> Mata membandingkan panjang lebih baik daripada sudut.
+?? Judul bawaan "Sum of biaya by kampanye" sebaiknya diganti jadi...
+= Kalimat yang berisi temuannya
+- Nama tabelnya
+- Nama tabel dan tanggal pembuatannya
+- Huruf besar semua
+> "Seperlima anggaran habis di Pencarian produk" langsung menjawab.
+?? Sumbu grafik batang dimulai dari 6, bukan nol. Akibatnya?
+= Selisih kecil terlihat sangat besar
+- Grafiknya jadi lebih akurat
+- Batangnya menjadi lebih pendek semua
+- Tidak ada, asal ada labelnya
+> Panjang batang adalah artinya. Memotongnya berarti mengubah artinya.
+?? Kapan warna berbeda untuk tiap batang masuk akal?
+= Saat warnanya membawa arti
+- Supaya tidak membosankan
+- Setiap kali batangnya lebih dari tiga
+- Saat laporannya akan dicetak
+> Satu warna untuk yang dibahas, sisanya abu-abu, sudah cukup.
+?? Ingin batang otomatis berubah warna kalau melewati batas. Pakai...
+= Conditional formatting lewat tombol fx
+- Slicer warna yang dipilih pembaca tiap bulan
+- Dua visual yang bertumpuk
+- Slicer berisi warna
+> Aturannya ditulis sekali, dan mengikuti data berikutnya.
+?? Matrix mirip dengan apa di Excel?
+= PivotTable
+- Data Validation
+- Goal Seek
+- Conditional Formatting saja
+> Baris, kolom, dan nilai, lengkap dengan subtotalnya.
+?? Selisih laba Juli ke September mau diurai per penyebab. Visualnya?
+= Waterfall
+- Donut
+- Card
+- Line dengan dua sumbu
+> Tiap batang menunjukkan satu penyebab, dari angka awal ke angka akhir.
+?? Scatter chart cocok menjawab...
+= Apakah dua angka bergerak bersama
+- Berapa totalnya
+- Kategori mana yang paling besar porsinya
+- Kapan puncaknya
+> Misalnya biaya iklan dan jumlah pesanan tiap kampanye.
+?? Kenapa merah dan hijau saja tidak cukup untuk menandai baik dan buruk?
+= Sebagian orang sulit membedakannya
+- Keduanya dilarang di Power BI
+- Keduanya tidak tersedia di tema bawaan Power BI
+- Terlalu banyak dipakai orang
+> Tambahkan tanda, tulisan, atau posisi.
+?? Card "640,2 juta" tanpa keterangan lain. Kekurangannya?
+= Tidak ada pembanding
+- Angkanya terlalu besar
+- Seharusnya memakai gauge
+- Kurang satu desimal
+> Baik atau buruk hanya bisa dinilai terhadap sesuatu.
+?? Slicer terbaik untuk memilih satu dari 24 bulan?
+= Dropdown
+- 24 tombol berjajar
+- 24 halaman
+- Pie chart
+> Hemat tempat, dan pembaca sudah terbiasa.
+?? "Hanya pesanan Selesai" berlaku untuk seluruh laporan. Ditaruh di mana?
+= Panel Filters, tingkat laporan
+- Slicer besar di tiap halaman
+- Judul setiap visual
+- Catatan di halaman terakhir saja
+> Tulis juga keterangannya, supaya orang tahu ada saringan yang aktif.
+?? Data labels menampilkan 105.617.000. Perbaikannya?
+= Atur display units ke jutaan
+- Perkecil hurufnya
+- Kecilkan huruf labelnya sampai muat
+- Ubah jadi pie chart
+> 105,6 juta jauh lebih cepat dibaca, dan ketepatannya cukup.
+?? Penjualan harian dua tahun dibuat jadi column chart. Masalahnya?
+= Terlalu banyak batang untuk dibaca
+- Kolomnya tidak boleh berisi tanggal
+- Warnanya kurang banyak
+- Datanya jadi terhapus sebagian
+> Lebih dari 12 titik waktu, pakai garis.
+?? Garis bantu, bingkai, dan bayangan di grafik sebaiknya...
+= Dihapus kalau tidak menolong membaca
+- Selalu ditebalkan
+- Diberi warna berbeda
+- Ditebalkan supaya batas tiap visual lebih jelas
+> Tiap garis yang hilang membuat datanya lebih menonjol.
+?? Visual tambahan dari luar (custom visual) sebaiknya dipakai...
+= Setelah visual bawaan tidak cukup
+- Di setiap laporan
+- Untuk mengganti semua batang
+- Hanya kalau gratis
+> Tiap tambahan perlu diperiksa keamanannya dan bisa berhenti dirawat.
+?? Sebelum percaya pada sebuah grafik, langkah cepat yang baik?
+= Ubah jadi Matrix dan cocokkan angkanya
+- Ganti temanya
+- Perbesar ukurannya
+- Bandingkan bentuknya dengan grafik tahun lalu
+> Bentuk grafik bisa meyakinkan walaupun angkanya salah.
+?? Dua sumbu tegak di satu grafik berbahaya karena...
+= Titik potongnya bergantung pada pilihan skala
+- Power BI tidak mendukungnya
+- Warnanya pasti bertabrakan
+- Power BI hanya menghitung sumbu yang sebelah kiri
+> Dua grafik kecil berdampingan lebih jujur.
+?? Pie chart masih bisa diterima kalau...
+= Hanya dua atau tiga bagian
+- Bagiannya lebih dari delapan
+- Nilainya hampir sama semua
+- Ada nilai negatif
+> Itu pun batang tetap lebih mudah dibandingkan.
+?? Grafik garis tidak dimulai dari nol. Kapan boleh?
+= Saat perubahannya yang penting dan sumbunya jelas
+- Selalu, supaya dramatis
+- Hanya kalau datanya sedikit
+- Tidak pernah dalam keadaan apa pun
+> Garis dibaca dari kemiringannya, batang dari panjangnya.
+?? Kolom kategori bernama panjang, misalnya "Ulasan rumah tangga". Orientasi yang lebih baik?
+= Batang mendatar
+- Kolom tegak dengan tulisan miring
+- Pie dengan legenda
+- Treemap tanpa label
+> Namanya terbaca tanpa memiringkan kepala.
+?? Warna latar di Matrix berguna untuk...
+= Menemukan nilai tinggi dan rendah dengan cepat
+- Menyembunyikan angka yang tidak ingin ditunjukkan
+- Mengurutkan barisnya
+- Mengurangi ukuran file
+> Mata menangkap pola warna sebelum membaca angkanya.
+?? Atasan minta "yang lebih menarik". Tanggapan terbaik?
+= Tanya bagian mana yang sulit ia baca
+- Tambahkan animasi dan warna di semua visual
+- Ganti semuanya jadi 3D
+- Tambah logo yang lebih besar
+> Sering kali maksudnya kurang jelas, bukan kurang ramai.
+?? Tooltip bawaan muncul saat kursor diarahkan. Isinya sebaiknya...
+= Rincian yang tidak muat di grafiknya
+- Judul grafiknya, ditulis sekali lagi lebih lengkap
+- Iklan laporan yang lain
+- Semua kolom di tabelnya
+> Informasi pentingnya tetap harus terlihat tanpa diarahkan.
+?? Urutan batang untuk kelompok umur?
+= Menurut umur, dari muda ke tua
+- Dari yang terbesar
+- Menurut abjad
+- Acak supaya adil
+> Kategori yang punya urutan alami tetap memakai urutannya.
+?? Legenda berisi dua warna bisa diganti dengan...
+= Nama yang ditulis langsung di ujung garis
+- Legenda yang lebih besar dan ditaruh di tengah
+- Dua grafik tanpa nama
+- Kode angka di tiap titik
+> Pembaca tidak perlu bolak-balik mencocokkan warna.
+?? Peta dipakai kalau...
+= Letaknya sendiri yang penting
+- Datanya punya kolom kota
+- Halaman masih kosong
+- Kotanya lebih dari dua
+> Untuk membandingkan 12 kota, batang tetap lebih jelas.
+?? Laporan dicetak hitam putih. Yang perlu dipastikan?
+= Artinya tetap terbaca tanpa warna
+- Semua visualnya sudah berubah jadi pie chart
+- Hurufnya diperkecil
+- Judulnya dihapus supaya muat
+> Pakai label langsung dan beda gelap terang.
+?? Kapan sebuah tabel rinci lebih baik daripada grafik?
+= Saat orang butuh angka tepat per baris
+- Saat ingin menunjukkan arah
+- Saat datanya hanya satu angka
+- Saat pembacanya terburu-buru
+> Misalnya daftar pesanan yang harus ditelepon hari ini.
+?? Pemeriksaan terakhir sebelum grafik dianggap selesai?
+= Orang lain bisa menyebut kesimpulannya sendiri
+- Semua warnanya sudah berbeda
+- Tidak ada ruang kosong tersisa
+- Ukurannya sama dengan grafik lain
+> Kalau ia harus bertanya "ini maksudnya apa?", judulnya belum selesai.
