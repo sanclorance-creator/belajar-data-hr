@@ -1,0 +1,365 @@
+## py-07
+?? Tiga kelompok pelatihan dibandingkan sekaligus. Uji yang cocok?
+= ANOVA
+- Uji-t tiga kali tanpa penyesuaian
+- Korelasi Pearson
+- Chi-square, karena kelompoknya berupa kategori
+> Kalau hasilnya menunjukkan ada beda, lanjutkan dengan uji lanjutan untuk tahu kelompok yang mana.
+?? ANOVA menghasilkan p = 0,01. Yang diketahui sejauh ini?
+= Paling sedikit satu kelompok berbeda
+- Semua kelompok saling berbeda
+- Kelompok pertama yang paling tinggi
+- Kelompok mana yang berbeda beserta besar selisihnya
+> Uji lanjutan seperti Tukey menjawab yang mana.
+?? Orang yang sama diukur sebelum dan sesudah pelatihan. Ujinya?
+= Uji-t berpasangan
+- Uji-t dua kelompok bebas
+- Chi-square
+- ANOVA satu arah dengan dua kelompok bebas
+> Tiap orang jadi pembanding bagi dirinya sendiri.
+?? Regresi dengan C(Departemen) menampilkan lima koefisien untuk enam departemen. Yang keenam?
+= Jadi pembanding untuk yang lain
+- Terbuang karena datanya kurang
+- Digabung dengan yang terbesar
+- Dianggap punya pengaruh paling kecil
+> Tiap koefisien dibaca "dibanding departemen pembanding".
+?? Koefisien usia berubah dari 0,3 jadi 0,02 setelah masa kerja dimasukkan. Artinya?
+= Sebagian besar pengaruh usia ternyata milik masa kerja
+- Usia salah dicatat
+- Masa kerja harus dibuang supaya usia kembali signifikan
+- Modelnya rusak
+> Orang yang lebih tua biasanya juga lebih lama bekerja.
+?? VIF sebuah variabel 14. Tandanya?
+= Hampir bisa ditebak dari variabel lain
+- Pengaruhnya 14 kali lebih besar
+- Datanya kurang 14 baris
+- Variabel itu adalah yang terpenting di dalam model
+> Koefisiennya jadi tidak stabil. Pertimbangkan memilih salah satu dari yang kembar.
+?? Odds ratio 2,0 untuk lembur tinggi terhadap keluar. Bacaannya?
+= Odds keluar dua kali lipat
+- Peluang keluar pasti dua kali lipat
+- Dua orang akan keluar
+- Yang lembur dua jam pasti mengundurkan diri
+> Odds dan peluang berbeda, terutama kalau kejadiannya sering.
+?? ANCOVA `posttest ~ pretest + kelompok` dipakai supaya...
+= Titik awal kedua kelompok disamakan dulu
+- Pretest-nya tidak perlu diukur
+- p-value-nya selalu lebih kecil
+- Kelompok yang nilainya rendah bisa dikeluarkan
+> Cocok untuk kuasi-eksperimen, saat kelompoknya tidak dipilih acak.
+?? Daya uji (power) 80% berarti...
+= Kalau bedanya memang ada, 80% kemungkinan tertangkap
+- 80% hasilnya pasti benar
+- 80% orang mengalami perubahan
+- p-value-nya akan berada di bawah 0,8
+> Berarti juga ada 20% kemungkinan terlewat.
+?? Beda yang ingin dideteksi lebih kecil. Sampel yang dibutuhkan...
+= Lebih besar
+- Lebih kecil
+- Sama saja
+- Tergantung pada aplikasi yang dipakai
+> Kira-kira empat kali lipat kalau bedanya tinggal separuh.
+?? Normalitas residual paling mudah diperiksa dengan...
+= Q-Q plot
+- Diagram lingkaran
+- Tabel korelasi
+- Menghitung jumlah residualnya
+> Titik yang mengikuti garis lurus berarti kira-kira normal.
+?? Nilai harapan di tabel chi-square ada yang di bawah 5. Pilihannya?
+= Gabungkan kategori atau pakai uji Fisher
+- Tambah angka 5 di tiap sel
+- Abaikan karena tidak berpengaruh
+- Ganti jadi uji-t untuk tiap kolomnya
+> Dengan nilai harapan kecil, p dari chi-square tidak bisa dipercaya.
+?? "Faktor ini menjelaskan 87% gaji, jadi modelnya pasti bisa menebak gaji karyawan baru." Kelemahannya?
+= Belum diuji pada orang yang tidak dipakai membuat model
+- 87% terlalu kecil
+- Regresi tidak boleh untuk gaji
+- R kuadrat hanya berlaku untuk karyawan perempuan
+> Cocok dengan data lama tidak menjamin cocok dengan data baru.
+?? Orang yang nilai pretest-nya sangat rendah cenderung naik di posttest walaupun tanpa pelatihan. Ini disebut...
+= Regresi ke arah rata-rata
+- Efek pelatihan
+- Bias pewawancara
+- Efek langit-langit
+> Karena itu kelompok pembanding wajib ada, apalagi kalau pesertanya dipilih dari yang nilainya paling rendah.
+?? Data survei dikumpulkan dari 8 cabang, 30 orang per cabang. Yang perlu dipikirkan?
+= Orang satu cabang mirip satu sama lain
+- Jumlah cabangnya harus ganjil
+- Datanya harus diacak ulang per orang
+- Tidak ada, 240 orang sudah cukup untuk uji apa pun
+> Informasinya lebih sedikit daripada 240 orang yang benar-benar bebas. Model bertingkat menanganinya.
+?? Selang kepercayaan 95% untuk pengaruh pelatihan: 5,0 sampai 11,0 poin. Kalimat laporan yang tepat?
+= "Pelatihan menaikkan nilai sekitar 8 poin, kemungkinan antara 5 dan 11."
+- "95% peserta naik 5 sampai 11 poin."
+- "Pelatihan terbukti 95% efektif."
+- "Nilai peserta berikutnya pasti naik minimal 5 poin."
+> Selangnya untuk rata-rata pengaruh, bukan untuk kenaikan tiap orang.
+?? Peneliti mencoba 12 cara membersihkan data lalu melaporkan yang p < 0,05. Masalahnya?
+= Mencari-cari sampai ketemu
+- Terlalu teliti
+- Dua belas cara masih terlalu sedikit
+- Tidak ada, membersihkan data memang wajib dilakukan
+> Laporkan semua cara yang dicoba, atau tentukan aturannya sebelum melihat hasil.
+?? Dua variabel berkorelasi 0,9 karena sama-sama naik setiap tahun. Cara memeriksanya?
+= Bandingkan perubahan tiap tahunnya
+- Tambah tahun datanya
+- Kuadratkan korelasinya
+- Hapus tahun pertama sampai korelasinya turun
+> Banyak hal naik bersama waktu tanpa saling berhubungan.
+?? Efek interaksi antara pelatihan dan masa kerja berarti...
+= Pengaruh pelatihan berbeda menurut masa kerja
+- Pelatihan dan masa kerja sama besarnya
+- Orang lama selalu ikut pelatihan
+- Keduanya harus dihapus dari model bersama-sama
+> Misalnya sangat menolong orang baru, tapi hampir tidak berpengaruh untuk yang senior.
+?? Kapan hasil "tidak signifikan" layak dilaporkan?
+= Selalu, lengkap dengan selangnya
+- Tidak pernah
+- Hanya kalau diminta
+- Kalau p-nya masih di bawah 0,10 supaya terlihat hampir
+> Selang yang sempit di sekitar nol adalah informasi berharga: pengaruhnya memang kecil.
+
+## py-08
+?? `pd.read_sql("SELECT * FROM karyawan WHERE kota = ?", con, params=("Medan",))`. Koma setelah "Medan" perlu karena...
+= Tanpa koma itu bukan tuple
+- SQL mewajibkan koma
+- Medan harus muncul dua kali
+- pandas membaca koma sebagai akhir perintah
+> `("Medan")` hanya teks biasa. `["Medan"]` juga boleh.
+?? Kode 200, tapi isi JSON-nya `{"error": "kuota habis"}`. Pelajarannya?
+= Periksa isinya, bukan hanya kodenya
+- 200 berarti kuota habis
+- JSON-nya rusak
+- API-nya harus dipanggil ulang tanpa jeda
+> Beberapa API menjawab 200 untuk semua keadaan.
+?? Jeda antarpercobaan yang makin lama (1, 2, 4, 8 detik) dipakai supaya...
+= Server punya waktu pulih
+- Program terlihat sibuk
+- Data yang diambil makin banyak
+- Kunci API tidak kedaluwarsa di tengah jalan
+> Ribuan program yang langsung mencoba lagi bisa membuat server tidak pernah pulih.
+?? `r.json()` gagal dengan JSONDecodeError. Yang dilihat pertama?
+= r.status_code dan r.text
+- Versi pandas
+- Kecepatan internet
+- Jumlah kolom di tabel tujuan yang sudah dibuat
+> Sering kali yang datang halaman HTML berisi pesan error.
+?? Halaman API ditandai `berikutnya: null`. Artinya?
+= Sudah halaman terakhir
+- Terjadi kesalahan
+- Harus mulai dari halaman pertama lagi
+- Halaman berikutnya ada, tapi belum bisa dibuka
+> null di JSON menjadi None di Python.
+?? Data disimpan ke SQLite dengan if_exists="replace". Risikonya?
+= Tabel lama terhapus seluruhnya
+- Datanya jadi kembar
+- Tabelnya terkunci
+- Hanya kolom yang namanya sama yang tertimpa
+> Untuk memperbarui sebagian, hapus dulu baris periode itu, lalu append.
+?? Isi JSON: {"nama": "Rina", "alamat": {"kota": "Medan"}}. Mengambil kotanya?
+= `d["alamat"]["kota"]`
+- `d["kota"]`
+- `d.alamat.kota`
+- `d["alamat.kota"]` karena bersarang satu tingkat
+> json_normalize mengubahnya jadi kolom bernama "alamat.kota".
+?? File `.env` berisi kunci API. Yang wajib dilakukan?
+= Masukkan ke .gitignore
+- Beri nama yang sulit ditebak
+- Kirim ke rekan lewat grup
+- Simpan di folder yang sama dengan README supaya terdokumentasi
+> Kunci yang terlanjur masuk GitHub bisa ditemukan robot dalam hitungan menit.
+?? Mengambil data dari situs dengan membaca HTML-nya (scraping) sebaiknya...
+= Pilihan terakhir, setelah mencari API atau unduhan resmi
+- Pilihan pertama karena paling mudah
+- Dilakukan secepat mungkin sebelum diblokir
+- Selalu boleh karena halamannya terbuka untuk umum
+> Baca juga aturan pemakaian situsnya. Tampilan yang berubah membuat skripmu berhenti.
+?? 40.000 baris dimasukkan satu per satu dan lambat. Cara mempercepatnya?
+= Masukkan sekaligus dalam satu transaksi
+- Matikan foreign key selamanya
+- Kurangi jumlah kolom
+- Jalankan dua skrip yang sama bersamaan
+> `executemany` di dalam satu commit bisa ratusan kali lebih cepat.
+?? Tanggal dari API berbentuk "2026-12-01T03:00:00Z". Huruf Z berarti...
+= Waktu UTC
+- Waktu Jakarta
+- Tanggalnya belum pasti
+- Akhir dari teks, tidak ada artinya
+> Dalam WIB itu pukul 10.00.
+?? Angka dari API datang sebagai teks "8500000". Setelah jadi DataFrame, .mean() gagal. Perbaikannya?
+= `pd.to_numeric(df["gaji"])`
+- `df["gaji"].strip()`
+- `df["gaji"].dropna()`
+- Minta pemilik API mengubah semua datanya
+> Periksa dtypes sesaat setelah data masuk.
+?? Menyimpan waktu pengambilan di nama file, misalnya `pelamar-2026-12-01.json`, berguna untuk...
+= Tahu data itu keadaan hari apa
+- Membuat file lebih kecil
+- Mempercepat pembacaan
+- Memenuhi aturan penamaan yang diwajibkan JSON
+> Isi API berubah. Tanpa tanggal, hasil lama tidak bisa dijelaskan.
+?? Query mengembalikan 0 baris lewat Python, tapi 50 baris di DB Browser. Dugaan pertama?
+= Membuka file database yang berbeda
+- Python tidak bisa membaca SQLite
+- Batas baris di pandas
+- DB Browser menampilkan data cadangan yang sudah dihapus
+> sqlite3.connect membuat file baru yang kosong kalau alamatnya salah.
+?? Mana yang paling aman untuk nama kolom yang dipilih pengguna?
+= Cocokkan dengan daftar kolom yang diizinkan
+- Tempel langsung dengan f-string
+- Kirim sebagai parameter tanda tanya
+- Ubah jadi huruf besar sebelum ditempel ke query
+> Tanda tanya hanya untuk nilai, bukan nama kolom atau tabel.
+?? Skrip mengambil data 5.000 halaman dan putus di halaman 3.200. Rancangan yang baik?
+= Simpan tiap halaman, lanjut dari yang terakhir
+- Ulang dari awal sampai berhasil
+- Simpan semuanya hanya setelah selesai
+- Naikkan batas waktunya jadi satu hari penuh
+> Kegagalan di tengah jalan pasti terjadi suatu hari.
+?? `with sqlite3.connect("a.db") as con:` menjamin...
+= Commit kalau berhasil, rollback kalau gagal
+- Koneksinya selalu tertutup
+- Filenya terhapus setelah selesai
+- Datanya otomatis disalin ke file cadangan
+> Koneksinya tetap harus ditutup sendiri dengan con.close().
+?? Header `Authorization: Bearer abc123` berisi...
+= Tanda izin masuk
+- Nama pengguna
+- Jumlah data yang diminta
+- Alamat halaman yang berikutnya
+> Jangan menuliskannya di URL, karena alamat sering tercatat di log.
+?? Record_path menghasilkan 24 baris dari 12 pelamar. Rata-rata skor per pelamar dihitung dengan...
+= groupby id, lalu mean
+- mean langsung dari 24 baris
+- Membagi jumlah skor dengan 24
+- drop_duplicates pada kolom id lalu mean
+> Tiap pelamar punya dua tes, dan skala tesnya bisa berbeda. Pisahkan jenisnya dulu kalau begitu.
+?? API berbayar per panggilan. Kebiasaan yang menghemat?
+= Simpan hasilnya dan pakai ulang
+- Panggil ulang tiap menjalankan notebook
+- Panggil semua halaman walau hanya butuh satu
+- Kurangi timeout supaya panggilannya lebih pendek
+> Cek dulu apakah file simpanannya sudah ada sebelum meminta lagi.
+
+## py-09
+?? Skrip bulanan tidak boleh berjalan kalau satu file belum datang. Pemeriksaannya?
+= Hitung file dan bandingkan dengan yang diharapkan
+- Jalankan saja, nanti ketahuan
+- Tunggu sampai ada yang mengeluh
+- Isi file yang belum datang dengan salinan bulan lalu
+> Berhenti dengan pesan "file Mei belum ada" lebih baik daripada laporan yang kurang satu bulan.
+?? `Path(__file__).parent / "data"` dipakai supaya...
+= Skrip menemukan datanya dari mana pun dijalankan
+- File bisa dibuka lebih cepat
+- Data terlindung kata sandi
+- Folder data dibuat ulang setiap kali skrip selesai
+> Task Scheduler sering menjalankan skrip dari folder yang berbeda.
+?? Format angka rupiah di Excel hasil xlsxwriter diatur lewat...
+= `workbook.add_format({"num_format": "#,##0"})`
+- `df.astype(str)` sebelum ditulis
+- `print` dengan f-string
+- Mengedit file hasilnya dengan tangan setiap bulan
+> Kalau diubah jadi teks, angkanya tidak bisa dijumlahkan lagi di Excel.
+?? Notebook berjalan baik, tapi skripnya gagal "name 'df' is not defined". Kenapa?
+= Urutan sel di notebook berbeda dengan urutan kodenya
+- Skrip tidak mengenal pandas
+- Nama df hanya boleh di notebook
+- Komputernya kehabisan memori saat menjalankan skrip
+> Jalankan Restart & Run All sebelum memindahkan notebook ke skrip.
+?? Log yang baik untuk satu kali jalan memuat...
+= Waktu, jumlah baris masuk dan keluar, dan hasilnya
+- Seluruh isi data
+- Hanya tulisan "selesai"
+- Nama semua fungsi beserta nomor barisnya
+> Saat ada yang bertanya bulan depan, jawabannya ada di log.
+?? Laporan dikirim otomatis ke 40 orang. Sebelum fitur itu diaktifkan?
+= Kirim ke diri sendiri dulu beberapa kali
+- Langsung aktifkan supaya cepat terpakai
+- Minta 40 orang itu menguji
+- Kirim data mentahnya sekalian sebagai lampiran
+> Email yang salah tidak bisa ditarik kembali.
+?? File hasil ditulis langsung ke nama akhirnya, lalu skrip mati di tengah. Akibatnya?
+= Orang membuka file yang separuh jadi
+- File lama tetap utuh
+- Excel memperbaikinya sendiri
+- Skrip mengulang dari tempat terakhir ia berhenti
+> Tulis ke nama sementara, lalu ganti namanya setelah selesai.
+?? Tanggal laporan ditentukan `date.today()`. Masalahnya saat harus mengulang laporan bulan lalu?
+= Hasilnya memakai bulan yang salah
+- Skripnya tidak bisa dijalankan
+- Tanggalnya terlalu panjang
+- Laporan lama ikut terhapus sebelum dibuat ulang
+> Terima tanggal sebagai parameter, dengan hari ini sebagai nilai bawaan.
+?? Skrip berjalan 40 menit, 38 menitnya membaca Excel. Perbaikan yang paling berpengaruh?
+= Simpan salinannya sebagai Parquet atau CSV
+- Percepat rumus terakhirnya
+- Kurangi jumlah grafik
+- Beli lisensi Excel yang lebih baru untuk semua orang
+> Cari bagian yang paling lama dulu sebelum mempercepat apa pun.
+?? Conditional formatting di file hasil lebih baik dibuat oleh...
+= Skrip, supaya sama tiap bulan
+- Tangan, supaya lebih pas
+- Penerima laporan masing-masing
+- Makro yang harus diizinkan setiap kali dibuka
+> Semua yang dikerjakan tangan tiap bulan suatu saat akan terlupa.
+?? Pemeriksaan "total tidak boleh berubah lebih dari 30% dari bulan lalu" sebaiknya...
+= Memberi peringatan, lalu orang yang memutuskan
+- Mengubah angkanya kembali
+- Menghapus bulan itu
+- Dihapus saja karena penjualan memang boleh naik
+> Kadang lonjakannya nyata. Tugas skrip menunjukkannya, bukan menilainya.
+?? Kode yang sama disalin ke tiga skrip. Saat rumusnya berubah...
+= Tiga tempat harus diubah, dan satu biasanya terlewat
+- Python memperbarui ketiganya
+- Tidak ada masalah selama namanya sama
+- Skrip terbaru otomatis dipakai oleh dua lainnya
+> Pindahkan ke satu modul, lalu impor.
+?? `argparse` dipakai untuk...
+= Menerima pilihan dari baris perintah
+- Membaca file PDF
+- Mempercepat perulangan
+- Memeriksa apakah argumen di laporanmu masuk akal
+> `python laporan.py --bulan 2026-11` lebih aman daripada mengedit kodenya.
+?? Skrip menulis log ke file yang sama selama setahun, ukurannya 3 GB. Solusinya?
+= RotatingFileHandler
+- Menghapus semua baris logging
+- Mematikan skrip tiap minggu
+- Memindahkan lognya ke dalam file Excel hasil
+> File dipotong otomatis dan yang paling lama dihapus.
+?? Yang paling perlu ditulis di README skrip otomatis?
+= Apa yang dibutuhkan, cara menjalankan, dan apa yang dilakukan kalau gagal
+- Riwayat hidup pembuatnya
+- Seluruh kodenya disalin ulang
+- Penjelasan panjang tentang bahasa Python
+> Bayangkan orang lain harus memperbaikinya saat kamu cuti.
+?? Penerima laporan mengedit file hasil, lalu bulan depan hilang tertimpa. Solusi yang baik?
+= Sediakan sheet catatan di file terpisah
+- Larang mereka mengedit
+- Kunci filenya dengan kata sandi
+- Hentikan otomatisasinya dan kembali ke cara manual
+> Cari tahu juga apa yang mereka tambahkan. Mungkin itu seharusnya jadi bagian laporan.
+?? Uji apa yang paling penting sebelum skrip dipercaya?
+= Hasilnya sama dengan hitungan manual untuk satu bulan
+- Kecepatannya di bawah satu menit
+- Kodenya kurang dari seratus baris
+- Tidak ada peringatan kuning di layar editornya
+> Jalankan berdampingan dengan cara lama selama satu atau dua periode.
+?? Task Scheduler menunjukkan "Last Run Result 0x1". Artinya?
+= Skrip berakhir dengan kesalahan
+- Berjalan satu kali
+- Berhasil sempurna
+- Sedang menunggu jadwal yang berikutnya
+> 0x0 berarti berhasil. Buka log-nya untuk melihat sebabnya.
+?? Data karyawan diproses di laptop pribadi lewat skrip otomatis. Risiko terbesarnya?
+= Kebocoran data kalau laptopnya hilang
+- Skripnya berjalan lebih lambat
+- Baterainya cepat habis
+- Hasil hitungannya berbeda dengan komputer kantor
+> Tanyakan tempat yang diizinkan perusahaan sebelum mengotomatiskan.
+?? Otomatisasi pantas dibuat kalau...
+= Sering diulang, aturannya jelas, dan sumbernya stabil
+- Atasan menyukai teknologi
+- Pekerjaannya hanya sekali
+- Aturannya berubah tiap minggu dan butuh banyak pertimbangan
+> Yang aturannya berubah-ubah lebih cepat dikerjakan orang.

@@ -1,0 +1,365 @@
+## da-04
+?? VLOOKUP mengembalikan `#N/A` padahal kodenya terlihat sama persis di dua tabel. Yang pertama diperiksa?
+= Spasi tersembunyi, atau satu berupa teks dan satunya angka
+- Apakah tabelnya sudah diberi warna
+- Apakah kolom hasilnya terlalu sempit
+- Apakah kedua filenya sudah disimpan di dalam folder yang sama
+> Cek dengan `=LEN(A2)` dan `=ISNUMBER(A2)`. "123" sebagai teks tidak sama dengan 123 sebagai angka.
+?? Kolom kunci ada di sebelah kanan kolom yang mau diambil. Di Excel 2016, pakai apa?
+= INDEX dan MATCH
+- VLOOKUP dengan nomor kolom negatif
+- HLOOKUP
+- COUNTIF dan SUM
+> VLOOKUP hanya bisa mengambil ke arah kanan. INDEX dan MATCH tidak peduli urutan kolom.
+?? `=INDEX(M:M,MATCH("KRY-0100",A:A,0))` artinya?
+= Cari barisnya di kolom A, lalu ambil isi kolom M
+- Cari KRY-0100 di kolom M, lalu ambil isi kolom A di baris itu
+- Hitung berapa kali KRY-0100 muncul
+- Ambil baris ke-100 dari kolom M
+> MATCH memberi nomor baris, INDEX mengambil isinya. Angka 0 berarti harus sama persis.
+?? Seseorang menyisipkan kolom baru di tengah tabel, dan semua hasil VLOOKUP jadi salah. Kenapa?
+= Nomor kolomnya ditulis mati, jadi menunjuk ke kolom yang keliru
+- VLOOKUP otomatis berhenti menghitung setelah ada kolom yang ditambah
+- Kolom baru membuat datanya terurut ulang
+- FALSE berubah jadi TRUE
+> INDEX dan MATCH merujuk langsung ke kolomnya, jadi ikut bergeser dengan benar.
+?? Berapa hasil `=DATEDIF(DATE(2024,3,15),DATE(2026,3,14),"y")`?
+= 1
+- 2
+- 24
+- 730
+> Dua tahun baru genap pada 15 Maret 2026. Sehari sebelumnya masih satu tahun penuh.
+?? `=EOMONTH(DATE(2026,2,10),0)` menghasilkan tanggal?
+= 28 Februari 2026
+- 10 Maret 2026
+- 1 Februari 2026
+- 31 Januari 2026
+> EOMONTH memberi hari terakhir bulan itu. Angka 1 di belakangnya berarti akhir bulan berikutnya.
+?? Kontrak mulai 1 Maret 2026 selama 6 bulan. Rumus tanggal berakhirnya?
+= `=EDATE(DATE(2026,3,1),6)-1`
+- `=DATE(2026,3,1)+6`
+- `=DATE(2026,3,1)+180`
+- `=EOMONTH(DATE(2026,3,1),6)`
+> Enam bulan dari 1 Maret jatuh 1 September, jadi hari terakhirnya 31 Agustus.
+?? Kamu ingin menghitung hari kerja antara dua tanggal tanpa Sabtu, Minggu, dan libur nasional. Pakai?
+= NETWORKDAYS dengan daftar tanggal libur
+- DATEDIF dengan satuan "d"
+- WORKDAY dikurangi TODAY
+- Selisih kedua tanggal dibagi tujuh lalu dikali lima
+> Argumen ketiganya adalah rentang berisi tanggal libur. Buat daftar itu di sheet tersendiri.
+?? `=TEXT(I2,"yyyy-mm")` berguna untuk...
+= Mengelompokkan tanggal per bulan
+- Mengubah teks jadi tanggal sungguhan
+- Menghitung selisih bulan
+- Menghapus jam dari tanggal
+> Hasilnya teks seperti 2026-03, yang bisa langsung dipakai di COUNTIFS atau PivotTable.
+?? Isi B2 "Rina Dwi Lestari". Rumus mana yang mengambil nama paling belakang?
+= `=TRIM(RIGHT(SUBSTITUTE(B2," ",REPT(" ",50)),50))`
+- `=LEFT(B2,LEN(B2)-FIND(" ",SUBSTITUTE(B2," ","")))`
+- `=LEFT(B2,LEN(B2)-7)`
+- `=MID(B2,1,FIND(" ",B2))`
+> Spasinya dilebarkan jadi 50, lalu 50 huruf terakhir pasti hanya berisi kata terakhir. TRIM membuang sisanya.
+?? `=LEFT(A2,3)` pada kode "KRY-0042" menghasilkan?
+= KRY
+- KRY-
+- 042
+- 0042
+> LEFT mengambil tiga huruf pertama. Untuk nomornya: `=VALUE(RIGHT(A2,4))` menghasilkan 42.
+?? `=CONCATENATE(B2," - ",F2)` atau `=B2&" - "&F2`. Mana yang benar?
+= Dua-duanya, hasilnya sama
+- Hanya yang pertama
+- Hanya yang kedua
+- Tidak ada, harus memakai SUM
+> Tanda & lebih pendek. Hati-hati dengan tanggal: gabungkan dengan TEXT supaya tidak jadi angka.
+?? `="Masuk "&I2` menampilkan "Masuk 46023". Cara memperbaikinya?
+= `="Masuk "&TEXT(I2,"d mmmm yyyy")`
+- `="Masuk "&DATE(I2)`
+- `="Masuk "+I2`
+- Mengubah format selnya jadi tanggal
+> Saat digabung dengan teks, tanggal kembali jadi nomor serinya. TEXT menentukan bentuk tulisannya.
+?? Lookup ke tabel grade dengan pencocokan kira-kira memberi hasil acak. Syarat apa yang terlewat?
+= Batas bawahnya harus terurut dari kecil ke besar
+- Tabel grade harus berada di sheet yang sama dengan datanya
+- Nama grade harus berupa angka
+- Kolom batasnya harus dikunci dengan warna
+> Pencocokan kira-kira berjalan dengan asumsi datanya terurut. Kalau tidak, hasilnya salah tanpa pesan error.
+?? Untuk mencari dengan dua syarat (nama dan departemen) di Excel lama, cara yang paling mudah diperiksa?
+= Buat kolom kunci gabungan, misalnya =B2&"|"&F2, di kedua tabel
+- Jalankan VLOOKUP dua kali dengan syarat berbeda lalu dijumlahkan
+- Urutkan tabelnya menurut warna
+- Pakai FIND di dalam LEFT
+> Tanda pemisah seperti | mencegah dua gabungan berbeda kelihatan sama.
+?? `=IFERROR(VLOOKUP(...),"Tidak ditemukan")` memberi 40 hasil "Tidak ditemukan". Langkah berikutnya?
+= Memeriksa kenapa 40 itu tidak cocok
+- Menghapus 40 baris itu
+- Mengubah pesannya jadi kosong supaya rapi
+- Mengganti FALSE jadi TRUE supaya ketemu
+> Empat puluh bisa berarti datanya memang belum ada, atau kuncinya kotor. Dua-duanya perlu diketahui.
+?? Berapa hasil `=FIND("-","KRY-0042")`?
+= 4
+- 3
+- 5
+- 8
+> FIND memberi posisi karakternya, dihitung dari satu. Tanda minus ada di urutan keempat.
+?? Usia dihitung dengan `=(DATE(2026,12,1)-D2)/365`. Apa masalahnya?
+= Tahun kabisat membuatnya meleset di sekitar ulang tahun
+- Tanggal tidak bisa dikurangi tanggal tanpa memakai DATEDIF
+- Hasilnya selalu negatif
+- Tidak ada masalah sama sekali
+> Untuk orang berusia 40 tahun selisihnya sekitar sepuluh hari. DATEDIF menghitung ulang tahun yang sebenarnya.
+?? Satu kode muncul dua kali di tabel yang dicari. VLOOKUP mengambil yang mana?
+= Yang pertama ditemukan dari atas
+- Yang terakhir
+- Rata-rata keduanya
+- Yang nilainya paling besar di antara keduanya
+> Tidak ada peringatan. Cek dulu duplikat di kolom kunci dengan COUNTIF sebelum memakainya.
+?? Kolom jam lembur berisi 7:30 dan kamu ingin 7,5. Rumusnya?
+= `=A2*24`
+- `=A2/60`
+- `=A2*100`
+- `=HOUR(A2)`
+> Waktu disimpan sebagai bagian dari sehari, jadi 7:30 adalah 0,3125 hari. Dikali 24 jadi 7,5 jam.
+
+## da-05
+?? Sebelum menghapus duplikat, apa yang harus diputuskan lebih dulu?
+= Kolom apa yang membuat satu baris dianggap unik
+- Warna untuk baris yang dihapus
+- Urutan kolom dari kiri ke kanan di dalam tabelnya
+- Nama file yang baru
+> Dua orang bisa bernama sama. Yang unik biasanya kode, bukan nama.
+?? `=TRIM(A2)` sudah dipakai, tapi masih ada spasi di depan nama. Penyebabnya?
+= Spasi khusus dari web (kode 160) yang tidak dikenal TRIM
+- TRIM hanya bekerja untuk angka
+- Selnya masih berformat General
+- Rumusnya harus ditulis dua kali untuk nama yang panjang
+> Ganti dulu: `=TRIM(SUBSTITUTE(A2,CHAR(160)," "))`.
+?? Kolom gaji berisi "Rp 8.200.000" sebagai teks. Rumus yang mengubahnya jadi angka?
+= `=VALUE(SUBSTITUTE(SUBSTITUTE(A2,"Rp ",""),".",""))`
+- `=VALUE(LEFT(SUBSTITUTE(A2,".",","),FIND(" ",A2)))`
+- `=A2*1`
+- `=TEXT(A2,"0")`
+> Buang Rp, titik ribuan, dan spasi satu per satu, baru ubah jadi angka.
+?? Kolom kota kosong di 12 dari 300 baris. Tindakan pertama yang tepat?
+= Cari tahu kenapa kosong dan apakah bisa diisi dari sumber lain
+- Isi semuanya dengan kota yang paling banyak muncul di data
+- Hapus 12 baris itu
+- Isi dengan angka nol
+> Mengisi dengan tebakan mengubah data. Kalau tidak bisa ditelusuri, beri tanda "Tidak diketahui".
+?? Kamu menemukan usia 5 tahun di data karyawan. Yang sebaiknya dilakukan?
+= Periksa tanggal lahir aslinya dan tanyakan ke pemilik data
+- Ubah jadi 25 tahun karena pasti hanya salah ketik
+- Biarkan saja karena hanya satu
+- Hapus kolom usianya
+> Mungkin tahunnya salah ketik. Menebak perbaikannya sendiri berarti mengarang data.
+?? Kenapa catatan perubahan (log) dibuat saat membersihkan?
+= Supaya orang lain bisa memeriksa dan mengulang langkahnya
+- Supaya filenya terlihat rapi
+- Karena Excel mewajibkannya
+- Supaya data aslinya boleh langsung dihapus setelah itu
+> Tulis masalahnya, berapa baris yang terkena, dan apa yang dilakukan. Data asli tetap disimpan.
+?? Dari 1.000 baris, setelah dibersihkan tersisa 960. Laporan yang baik menyebutkan?
+= 40 baris dibuang, beserta alasannya
+- Hanya angka 960
+- "Datanya sudah bersih"
+- Nama orang yang salah input
+> Pembaca berhak tahu apa yang hilang, karena bisa memengaruhi kesimpulan.
+?? "3/4/2026" di satu file bisa berarti 3 April atau 4 Maret. Cara memastikannya?
+= Cari baris yang salah satu angkanya di atas 12
+- Pakai format yang paling umum dipakai di seluruh dunia
+- Tanyakan ke AI
+- Ambil yang tanggalnya lebih baru
+> Kalau ada 25/4/2026, angka pertama pasti hari. Tetap pastikan ke sumbernya kalau gayanya bercampur.
+?? `=COUNTIF(A:A,A2)>1` dipakai untuk...
+= Menandai kode yang muncul lebih dari sekali
+- Menghitung jumlah seluruh baris di kolom A
+- Menghapus baris kembar
+- Mencari sel kosong
+> Tandai dulu, lihat isinya, baru putuskan mana yang dibuang.
+?? Mengapa Find & Replace "Ops" jadi "Operasional" di seluruh sheet berbahaya?
+= Kata lain yang memuat "Ops" ikut berubah
+- Excel hanya mengganti satu sel lalu berhenti
+- Hasilnya tidak bisa disimpan
+- Huruf kapitalnya hilang
+> "Laptops" bisa jadi "LaptOperasional". Batasi ke kolomnya dan centang Match entire cell contents.
+?? Berat badan tercatat 65, 70, 7000, dan 68 kilogram. Angka 7000 kemungkinan besar...
+= Salah satuan atau salah ketik
+- Nilai ekstrem yang wajar
+- Rata-rata kelompok
+- Kode untuk data kosong
+> Mungkin 70,00 yang komanya hilang. Nilai mustahil berbeda dari nilai ekstrem: yang mustahil harus ditelusuri.
+?? Data baru datang dengan nilai kosong ditulis "-", "N/A", "tidak ada", dan "0". Yang paling berbahaya?
+= "0", karena terlihat seperti angka sungguhan
+- "-", karena membuat kolomnya teks
+- "N/A", karena terlihat seperti error di Excel
+- "tidak ada", karena terlalu panjang
+> Nol palsu ikut dihitung dan menarik rata-rata ke bawah tanpa ketahuan.
+?? Cara membuktikan pembersihanmu tidak merusak data?
+= Bandingkan jumlah baris dan total angka sebelum dan sesudah
+- Lihat sekilas sepuluh baris pertama lalu bandingkan warnanya
+- Simpan dengan nama file baru
+- Minta teman membuka filenya
+> Kalau totalnya berubah, kamu harus bisa menjelaskan selisihnya sampai ke rupiah terakhir.
+?? Dua sistem memakai kode kota berbeda: "JKT" dan "31". Yang dibutuhkan untuk menggabungkannya?
+= Tabel pemetaan yang memuat kedua kode
+- Rumus LEFT untuk mengambil huruf pertama
+- Mengurutkan kedua tabel menurut abjad
+- Mengubah semua kode jadi huruf kecil
+> Tabel pemetaan juga jadi dokumentasi. Kalau ada kota baru, cukup tambah satu baris.
+?? Mengapa urutan membersihkan penting: rapikan teks dulu, baru hapus duplikat?
+= "Budi " dan "Budi" baru dianggap kembar setelah spasinya dibuang
+- Menghapus duplikat mengubah semua huruf di kolom itu jadi kapital
+- Excel menolak menghapus duplikat dua kali
+- Urutannya tidak berpengaruh sama sekali
+> Kalau dibalik, duplikat yang ejaannya sedikit berbeda akan lolos.
+?? Data Validation paling tepat dipakai untuk...
+= Membatasi isian ke daftar yang sudah ditentukan
+- Memperbaiki data lama yang sudah telanjur kotor
+- Membuat grafik otomatis
+- Mengunci file dengan kata sandi
+> Validasi mencegah kotoran baru. Yang sudah terlanjur masuk tetap harus dibersihkan.
+?? Kolom "Jabatan" berisi 87 tulisan berbeda untuk sekitar 12 jabatan. Cara paling efisien?
+= Buat daftar unik, petakan sekali ke 12 nama resmi, lalu lookup
+- Perbaiki semuanya satu per satu, mulai dari baris yang paling atas
+- Pakai IF bertingkat 87 kali
+- Hapus kolomnya
+> Kerjakan 87 baris pemetaan, bukan ribuan baris data. Bulan depan daftarnya bisa dipakai lagi.
+?? Seseorang mengirim data yang "sudah dibersihkan". Sikapmu?
+= Tetap memeriksa hal-hal dasar dan meminta catatan perubahannya
+- Langsung memakainya karena sudah bersih
+- Membersihkan ulang semuanya dari awal tanpa bertanya lebih dulu
+- Mengembalikannya karena tidak percaya
+> Bersih menurut siapa dan untuk keperluan apa? Jumlah baris, duplikat, dan nilai kosong bisa dicek dalam lima menit.
+?? Nilai penjualan minus muncul di beberapa baris. Sebelum menghapusnya, tanyakan...
+= Apakah itu pengembalian barang yang memang dicatat minus
+- Apakah Excel bisa menampilkan angka minus dengan warna merah
+- Apakah warnanya merah
+- Apakah jumlahnya kurang dari sepuluh
+> Kalau itu retur, menghapusnya membuat penjualan terlihat lebih besar dari kenyataan.
+?? Mengapa menyimpan versi mentah di sheet terpisah dan tidak disentuh?
+= Kalau ada langkah yang salah, kamu bisa kembali ke awal
+- Supaya ukuran filenya lebih besar
+- Karena data mentah dihitung lebih cepat daripada yang bersih
+- Supaya bisa dicetak
+> Ini asuransi yang paling murah dalam pekerjaan data.
+
+## da-06
+?? PivotTable menampilkan jumlah gaji 0 untuk semua departemen. Penyebab paling mungkin?
+= Kolom gajinya berisi teks
+- PivotTable tidak bisa menjumlahkan uang
+- Departemennya terlalu banyak
+- Slicernya belum dipasang
+> Ubah dulu kolomnya jadi angka, lalu Refresh.
+?? Kamu menjumlahkan persentase turnover dari enam departemen dan mendapat 83%. Apa yang salah?
+= Persentase dari pembagi yang berbeda tidak boleh dijumlahkan
+- Seharusnya dikalikan
+- Seharusnya hasilnya tepat 100%, jadi ada departemen yang hilang
+- PivotTable salah membulatkan
+> Turnover perusahaan dihitung ulang dari total keluar dibagi rata-rata headcount seluruhnya.
+?? Untuk melihat persentase perempuan di tiap departemen, pilih...
+= % of Row Total, dengan departemen di baris
+- % of Grand Total
+- % of Column Total, dengan departemen di baris
+- Running Total In
+> Tiap baris (departemen) harus berjumlah 100%.
+?? Kamu klik dua kali sebuah angka di PivotTable. Yang terjadi?
+= Muncul sheet baru berisi baris-baris di balik angka itu
+- Angkanya bisa diketik ulang lalu data sumbernya ikut berubah
+- PivotTable terhapus
+- Muncul grafik
+> Cara cepat memeriksa siapa saja yang masuk hitungan. Hapus sheet itu setelah selesai.
+?? Tanggal tidak bisa dikelompokkan per bulan ("Cannot group that selection"). Kenapa?
+= Ada sel kosong atau tanggal yang berupa teks
+- Datanya lebih dari satu tahun
+- PivotTable hanya bisa mengelompokkan angka
+- Tanggalnya belum diurutkan
+> Satu sel teks sudah cukup membuat seluruh kolom tidak bisa dikelompokkan.
+?? Setelah dikelompokkan per bulan, data Januari 2025 dan Januari 2026 jadi satu. Perbaikannya?
+= Pilih Months dan Years sekaligus saat mengelompokkan
+- Hapus data 2025
+- Urutkan tanggalnya dari yang lama sebelum dikelompokkan
+- Ubah bulan jadi teks
+> Tanpa Years, semua Januari dianggap sama.
+?? Kapan rumus COUNTIFS lebih cocok daripada PivotTable?
+= Saat bentuk laporannya tetap dan angkanya harus selalu terbaru
+- Saat ingin menjelajah data dengan cepat dari berbagai sisi
+- Saat datanya jutaan baris
+- Saat ingin menukar baris dan kolom
+> PivotTable menang untuk menjelajah. Rumus menang untuk laporan yang bentuknya sudah pasti.
+?? Calculated Field `=Gaji/Orang` memberi angka yang aneh. Ingat bahwa Calculated Field bekerja pada...
+= Jumlah (Sum) tiap kolom, bukan tiap baris
+- Baris pertama saja
+- Rata-rata tiap kolom
+- Data yang sudah disaring slicer saja
+> Ia menghitung Sum(Gaji) dibagi Sum(Orang). Untuk hitungan per baris, buat kolom di data sumbernya.
+?? Slicer dan Report Filter fungsinya mirip. Kelebihan slicer?
+= Pilihannya terlihat dan bisa mengendalikan beberapa PivotTable
+- Bisa menghitung persentase
+- Membuat ukuran data sumbernya jadi jauh lebih kecil dan cepat
+- Bisa mengurutkan angka
+> Pembaca laporan langsung tahu apa yang sedang disaring.
+?? Headcount awal 20, akhir 24, keluar 6 orang selama setahun. Turnover-nya?
+= 27,3%
+- 30,0%
+- 25,0%
+- 13,6%
+> Rata-rata headcount (20 + 24) / 2 = 22. Lalu 6 / 22 = 27,3%.
+?? Departemen A turnover 40% dari 5 orang, departemen B 15% dari 60 orang. Mana yang didahulukan?
+= B layak diperhatikan dulu, karena menyangkut 9 orang
+- A, karena persentasenya paling besar
+- Keduanya sekaligus, karena turnover tidak bisa diurutkan
+- Tidak ada, semuanya wajar
+> Di A hanya dua orang yang pergi. Lihat persentase dan jumlahnya sekaligus.
+?? Kenapa rata-rata dari rata-rata per departemen bisa berbeda dari rata-rata perusahaan?
+= Departemen kecil dan besar dianggap sama pentingnya
+- PivotTable membulatkan tiap baris
+- Excel melewati departemen yang jumlah orangnya terbesar
+- Seharusnya selalu sama persis
+> Rata-rata perusahaan memberi bobot menurut jumlah orang.
+?? Kolom baru ditambahkan di data sumber tapi tidak muncul di daftar field. Kenapa?
+= Rentang sumbernya belum memuat kolom itu, atau belum di-Refresh
+- PivotTable hanya menerima sepuluh kolom pertama dari data sumbernya
+- Kolom baru harus berisi angka
+- Nama kolomnya terlalu panjang
+> Kalau sumbernya Excel Table, cukup Refresh. Kalau rentang biasa, perbarui lewat Change Data Source.
+?? Untuk menghitung jumlah pelanggan unik (bukan baris) di PivotTable, caranya?
+= Centang Add this data to the Data Model, lalu Distinct Count
+- Pilih Count pada nama pelanggan, lalu bagi dengan jumlah barisnya
+- Pilih Product
+- Tidak mungkin dilakukan
+> Distinct Count hanya muncul kalau PivotTable-nya memakai Data Model.
+?? "Show Values As, Difference From, previous" berguna untuk...
+= Melihat naik turunnya dibanding bulan sebelumnya
+- Melihat persentase tiap bulan dari total setahun
+- Mencari nilai terbesar
+- Menghitung total berjalan
+> Pasangannya, % Difference From, memberi kenaikan dalam persen.
+?? Kenapa menaruh PivotTable tepat di samping data lain berisiko?
+= Saat di-Refresh ia bisa melebar dan menimpanya
+- Warnanya jadi bertabrakan
+- Datanya jadi tidak bisa diurutkan
+- Excel menghapus kolom di sebelahnya setiap file dibuka
+> Beri PivotTable sheet sendiri, lalu ambil angkanya ke dashboard.
+?? GETPIVOTDATA berguna karena...
+= Mengambil angka menurut namanya, bukan posisinya
+- Membuat PivotTable baru otomatis setiap bulan
+- Menghapus angka yang salah
+- Mengubah PivotTable jadi rumus
+> Kalau PivotTable bergeser, rumusnya tetap menunjuk ke angka yang benar.
+?? Kamu diminta mengelompokkan usia jadi rentang 10 tahun. Cara tercepat di PivotTable?
+= Klik kanan usia, Group, isi By dengan 10
+- Tulis IF bertingkat di kolom baru untuk tiap umur
+- Buat sepuluh PivotTable
+- Ubah usia jadi teks
+> Kolom usia harus berisi angka semua. Untuk rentang yang tidak seragam, pakai kolom bantu.
+?? Laporan turnover bulan ini 2%. Atasan mengalikan 12 jadi 24% setahun. Komentarmu?
+= Perkiraan kasar, karena tiap bulan bisa sangat berbeda
+- Itu cara yang paling teliti untuk menghitung angka setahun
+- Seharusnya dikali 365
+- Seharusnya dibagi 12
+> Bulan setelah pembagian bonus biasanya lebih tinggi. Turnover 12 bulan terakhir lebih stabil.
+?? Dua orang membuat PivotTable dari file yang sama dan hasilnya berbeda. Yang pertama dicek?
+= Saringan yang aktif dan kapan terakhir di-Refresh
+- Versi Windows-nya
+- Ukuran layar
+- Warna tema dan lebar kolom di kedua PivotTable itu
+> Saringan yang tertinggal adalah penyebab paling umum dua laporan tidak cocok.

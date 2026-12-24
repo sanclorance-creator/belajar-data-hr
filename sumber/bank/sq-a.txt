@@ -1,0 +1,487 @@
+## sq-01
+?? `WHERE kota = 'jakarta'` menghasilkan 0 baris, padahal ada orang di Jakarta. Kenapa?
+= Perbandingan teks membedakan huruf besar dan kecil
+- Nama kota harus memakai kutip dua, bukan kutip satu
+- Harus memakai IN untuk nama kota
+- Tabelnya belum diurutkan
+> 'jakarta' tidak sama dengan 'Jakarta'. Samakan dengan LOWER(kota) = 'jakarta' kalau ejaannya campur.
+?? `WHERE status = 'Aktif' OR status = 'Keluar' AND kota = 'Medan'` mengambil siapa?
+= Semua yang aktif, ditambah yang keluar dan berkota Medan
+- Hanya orang yang berkota Medan, baik yang aktif maupun keluar
+- Semua orang di tabel
+- Tidak seorang pun
+> AND dikerjakan sebelum OR. Pakai kurung supaya maksudmu tidak bergantung pada aturan itu.
+?? Kamu ingin karyawan yang masuk selama 2025. Syarat yang paling aman?
+= `tanggal_masuk >= '2025-01-01' AND tanggal_masuk < '2026-01-01'`
+- `tanggal_masuk LIKE '%2025%'`
+- `tanggal_masuk BETWEEN 2025 AND 2026 AND tanggal_masuk <> 2026`
+- `tanggal_masuk = '2025'`
+> Pola batas awal termasuk dan batas akhir tidak termasuk selalu benar, juga kalau kolomnya berisi jam.
+?? Apa hasil `SELECT nama, gaji_pokok * 12 FROM karyawan`?
+= Nama dan gaji setahun, tabel aslinya tidak berubah
+- Gaji di tabel berubah jadi 12 kali lipat
+- Error karena kolom tidak boleh dihitung di dalam SELECT
+- Hanya satu baris berisi total
+> SELECT hanya membaca. Beri nama kolomnya dengan AS gaji_setahun supaya jelas.
+?? `ORDER BY departemen, gaji_pokok DESC` mengurutkan bagaimana?
+= Departemen menurut abjad, lalu gaji terbesar dulu
+- Keduanya dari besar ke kecil
+- Gaji dulu, baru departemen
+- Hanya departemen yang diurutkan, gajinya tetap acak
+> DESC hanya berlaku untuk kolom tepat di depannya.
+?? Mana yang menemukan semua karyawan yang namanya memuat kata "sari" di mana saja?
+= `WHERE LOWER(nama) LIKE '%sari%'`
+- `WHERE nama = '%sari%'`
+- `WHERE nama IN ('sari', 'Sari', 'SARI')`
+- `WHERE nama LIKE 'sari'`
+> Tanda % mewakili huruf apa saja sebanyak berapa pun, termasuk tidak ada.
+?? `LIKE 'KRY-000_'` cocok dengan...
+= KRY-0001 sampai KRY-0009, tepat satu huruf lagi
+- KRY-000 saja
+- Semua kode yang diawali KRY, berapa pun panjangnya
+- KRY-00010
+> Garis bawah mewakili tepat satu huruf.
+?? Kolom `alasan_keluar` kosong untuk karyawan aktif. Syarat untuk mengambil yang terisi?
+= `alasan_keluar IS NOT NULL`
+- `alasan_keluar <> NULL`
+- `alasan_keluar = 'ada'`
+- `NOT alasan_keluar`
+> NULL berarti tidak diketahui, jadi tidak bisa dibandingkan dengan = atau <>.
+?? Query tanpa ORDER BY kemarin memberi urutan yang sama dua kali. Boleh diandalkan?
+= Tidak, tanpa ORDER BY urutannya tidak dijamin
+- Boleh, karena database selalu mengurutkan menurut id
+- Boleh, asal tabelnya kecil
+- Boleh, asal memakai LIMIT
+> Besok urutannya bisa berubah setelah data bertambah. Kalau urutan penting, tulis.
+?? `LIMIT 10` tanpa ORDER BY paling pantas dipakai untuk...
+= Mengintip isi tabel
+- Mencari sepuluh gaji terbesar
+- Mengambil sepuluh data terbaru
+- Laporan resmi
+> Yang keluar sepuluh baris mana saja, bukan sepuluh yang terbesar atau terbaru.
+?? Mana yang benar untuk karyawan selain dari HR dan Legal?
+= `WHERE departemen NOT IN ('HR', 'Legal')`
+- `WHERE departemen <> 'HR' OR departemen <> 'Legal'`
+- `WHERE departemen != ('HR', 'Legal')`
+- `WHERE NOT departemen = 'HR', 'Legal'`
+> Dengan OR, semua orang lolos: orang HR memang bukan orang Legal.
+?? Tanda `--` di dalam query berarti...
+= Komentar, sisa baris itu diabaikan
+- Pengurangan dua kali dari nilai sebelumnya
+- Akhir dari query
+- Baris yang dihapus
+> Pakai komentar untuk menjelaskan alasan sebuah syarat, bukan mengulang apa yang sudah terbaca.
+?? `SELECT DISTINCT departemen, kota` menghasilkan...
+= Pasangan departemen dan kota yang berbeda-beda
+- Departemen yang unik, kotanya diambil sembarang
+- Satu baris saja
+- Semua baris tanpa kecuali
+> DISTINCT berlaku untuk seluruh kolom yang dipilih, bukan hanya yang pertama.
+?? Kamu mendapat 312 baris dari tabel berisi 300 karyawan. Reaksi yang tepat?
+= Curiga, lalu cari baris yang berlipat
+- Wajar, database memang menambah baris cadangan
+- Bagus, datanya lebih lengkap
+- Potong saja dengan LIMIT 300
+> Hasil yang lebih banyak dari tabel asalnya hampir selalu berasal dari penggabungan yang berlipat.
+?? Teks yang memuat tanda kutip, misalnya Jum'at, ditulis bagaimana di SQL?
+= `'Jum''at'`
+- `'Jum\'at'`
+- `Jum'at`
+- `"Jum'at'`
+> Tanda kutip satu di dalam teks ditulis dua kali.
+?? Kolom hasil `gaji_pokok / 1000000` untuk 8.500.000 di SQLite adalah 8. Kenapa?
+= Bilangan bulat dibagi bilangan bulat membuang pecahannya
+- SQLite selalu membulatkan semua angka ke bawah, termasuk pecahan
+- Kolomnya terlalu sempit
+- 8,5 tidak bisa ditampilkan
+> Tulis `/ 1000000.0` untuk mendapat 8.5.
+?? Nama lain kolom (alias) paling berguna saat...
+= Hasilnya dibaca orang atau dipakai lagi di query luar
+- Tabelnya hanya punya satu kolom
+- Ingin mempercepat query
+- Ingin mengubah nama kolom di tabel
+> `COUNT(*) AS jumlah` jauh lebih jelas daripada judul kolom "COUNT(*)".
+?? Atasan bertanya "siapa saja yang engagement-nya rendah?". Sebelum menulis query, tanyakan...
+= Serendah apa, dan apakah termasuk yang sudah keluar
+- Warna dan jenis huruf apa yang disukai untuk tabelnya
+- Berapa baris yang diinginkan
+- Nama database yang dipakai
+> Kata seperti rendah, baru, dan aktif harus jadi angka dulu sebelum bisa jadi WHERE.
+?? `SELECT * FROM karyawan WHERE gaji_pokok > 10000000 AND gaji_pokok < 8000000` menghasilkan...
+= Nol baris
+- Semua baris
+- Yang gajinya 8 sampai 10 juta
+- Pesan error
+> Tidak ada angka yang lebih besar dari 10 juta sekaligus lebih kecil dari 8 juta. Mungkin maksudnya OR.
+?? Hasil query-mu benar menurut perasaan. Cara memeriksanya yang paling sederhana?
+= Ambil satu baris dan cocokkan dengan data aslinya
+- Jalankan query yang sama sekali lagi dan lihat hasilnya
+- Tambahkan ORDER BY
+- Ganti SELECT jadi select
+> Menjalankan ulang hanya mengulang kesalahan yang sama. Cocokkan dengan sumber lain.
+
+## sq-02
+?? `AVG(skor)` dari nilai 4, 2, dan NULL menghasilkan...
+= 3
+- 2
+- NULL
+- 6
+> NULL dilewati, jadi (4 + 2) / 2. Kalau kosong berarti nol, tulis AVG(COALESCE(skor, 0)).
+?? `SELECT MAX(gaji_pokok), nama FROM karyawan` di database selain SQLite biasanya error. Kenapa?
+= nama tidak diringkas dan tidak ada di GROUP BY
+- MAX tidak boleh ditulis di depan
+- nama harus ditulis dengan huruf besar di SELECT
+- MAX hanya bisa untuk satu tabel
+> SQLite kebetulan memberi nama dari baris terbesar, tapi kebiasaan itu akan gagal di tempat lain.
+?? Kamu ingin jumlah karyawan per departemen, termasuk yang nol. GROUP BY pada tabel karyawan saja...
+= Tidak cukup, departemen kosong tidak akan muncul
+- Cukup, departemen yang nol otomatis tampil juga
+- Cukup kalau ditambah HAVING
+- Cukup kalau ditambah DISTINCT
+> GROUP BY hanya mengenal kelompok yang ada barisnya. Mulai dari tabel departemen dengan LEFT JOIN.
+?? `HAVING status = 'Aktif'` dibanding `WHERE status = 'Aktif'`, mana yang lebih tepat untuk menyaring orang?
+= WHERE, karena menyaring baris sebelum dikelompokkan
+- HAVING, karena lebih baru
+- Sama saja, database selalu mengubah yang satu jadi yang lain
+- HAVING, karena lebih cepat
+> HAVING dipakai untuk syarat atas hasil ringkasan seperti COUNT dan AVG.
+?? `COUNT(DISTINCT departemen)` menghitung...
+= Berapa departemen berbeda
+- Berapa baris yang punya departemen
+- Berapa departemen yang kosong
+- Berapa orang tiap departemen
+> Tanpa DISTINCT yang dihitung barisnya.
+?? Mengelompokkan masa kerja jadi "< 1 tahun", "1-3 tahun", "> 3 tahun" dilakukan dengan...
+= CASE WHEN, lalu GROUP BY hasilnya
+- HAVING dengan tiga syarat
+- DISTINCT pada tanggal masuk karyawan
+- LIMIT 3
+> Tulis CASE yang sama di SELECT dan GROUP BY, atau pakai CTE supaya tidak diulang.
+?? `GROUP BY` ditulis, tapi hasilnya satu baris per orang. Penyebabnya?
+= Kolom id atau nama ikut masuk ke GROUP BY
+- Tabelnya terlalu kecil untuk bisa dikelompokkan
+- Lupa menulis ORDER BY
+- COUNT-nya salah eja
+> Tiap kolom yang ditambahkan ke GROUP BY memecah kelompoknya makin kecil.
+?? Total gaji per departemen kalau dijumlahkan tidak sama dengan total semua. Dugaan pertama?
+= Ada baris dengan departemen NULL yang terlewat di laporan
+- SUM membulatkan tiap kelompok
+- GROUP BY selalu membuang baris terakhir dari tabel sumbernya
+- Departemennya terlalu banyak
+> NULL jadi satu kelompok tersendiri. Pastikan ikut dilaporkan, misalnya sebagai "Tidak diketahui".
+?? `MIN(tanggal_masuk)` pada teks tanggal 2017-03-30 memberi hasil yang benar karena...
+= Format tahun-bulan-hari urut abjadnya sama dengan urut waktunya
+- SQLite mengenali semua bentuk tanggal, termasuk yang memakai garis miring
+- MIN mengubah teks jadi angka
+- Kebetulan saja
+> Dengan format 30/03/2017, MIN akan memilih hari terkecil, bukan tanggal terawal.
+?? Mana yang menghitung persentase perempuan per departemen?
+= `100.0 * SUM(gender = 'P') / COUNT(*)`
+- `100 * COUNT(gender = 'P') / COUNT(*)`
+- `AVG(gender)`
+- `COUNT(*) / SUM(gender = 'P')`
+> COUNT(gender = 'P') menghitung semua baris yang tidak NULL, termasuk yang nilainya 0.
+?? `GROUP BY 1` berarti...
+= Kelompokkan menurut kolom pertama di SELECT
+- Kelompokkan semuanya jadi satu kelompok besar
+- Ambil satu baris per kelompok
+- Urutkan dari satu
+> Praktis untuk menjelajah. Untuk query yang disimpan, tulis nama kolomnya supaya tidak rusak saat urutannya diganti.
+?? Rata-rata gaji departemen A 10 juta (2 orang), B 7 juta (18 orang). Rata-rata keduanya?
+= 7,3 juta
+- 8,5 juta
+- 17 juta
+- 9 juta
+> (2 x 10 + 18 x 7) / 20 = 7,3. Merata-ratakan 10 dan 7 menganggap keduanya sama besar.
+?? Kamu ingin tiga departemen dengan turnover tertinggi. Bagian akhirnya?
+= `ORDER BY turnover DESC LIMIT 3`
+- `HAVING turnover > 3`
+- `WHERE turnover = MAX(3)`
+- `LIMIT 3 ORDER BY turnover`
+> LIMIT selalu ditulis paling akhir.
+?? `SUM(gaji_pokok)` menghasilkan NULL. Kapan ini terjadi?
+= Saat tidak ada satu baris pun yang memenuhi syarat
+- Saat totalnya terlalu besar
+- Saat ada satu gaji yang NULL
+- Saat kolomnya berisi angka negatif atau pecahan kecil
+> COUNT memberi 0 untuk kelompok kosong, SUM dan AVG memberi NULL. Bungkus dengan COALESCE kalau perlu nol.
+?? Untuk menemukan kode karyawan yang tercatat dua kali, tulis...
+= `GROUP BY id HAVING COUNT(*) > 1`
+- `WHERE COUNT(id) > 1`
+- `SELECT DISTINCT id`
+- `ORDER BY id DESC`
+> Query pemeriksaan ini layak dijalankan tiap kali menerima data baru.
+?? `CASE WHEN gaji > 5 THEN 'A' WHEN gaji > 10 THEN 'B' END` untuk gaji 12 menghasilkan...
+= A
+- B
+- AB
+- NULL
+> Syarat pertama yang benar langsung dipakai. Tulis dari yang paling ketat.
+?? CASE tanpa ELSE, dan tidak ada syarat yang cocok. Hasilnya?
+= NULL
+- 0
+- Teks kosong
+- Error
+> Baris itu bisa diam-diam hilang dari hitungan. ELSE 'Lainnya' membuatnya terlihat.
+?? Laporan memuat rata-rata skor per posisi. Kolom apa yang wajib menemani?
+= Jumlah orang di tiap posisi
+- Nama semua orangnya
+- Tanggal dan jam query dijalankan
+- Skor tertingginya
+> Rata-rata 90 dari satu orang tidak sama artinya dengan rata-rata 90 dari lima puluh orang.
+?? Kapan `COUNT(*)` dan `COUNT(id)` memberi hasil sama?
+= Saat kolom id tidak pernah NULL
+- Tidak pernah
+- Hanya kalau memakai DISTINCT
+- Hanya di tabel kecil
+> Untuk kunci utama hasilnya selalu sama. Bedanya baru terasa setelah LEFT JOIN.
+?? Kamu mengelompokkan menurut `STRFTIME('%m', tanggal)` untuk data dua tahun. Akibatnya?
+= Januari 2025 dan Januari 2026 tergabung
+- Bulannya urut terbalik
+- Query-nya gagal
+- Hanya tahun terakhir yang ikut dihitung
+> Pakai '%Y-%m' supaya tiap bulan di tiap tahun terpisah.
+
+## sq-05
+?? `UPPER(TRIM(nama))` pada '  rina ' menghasilkan...
+= RINA
+- '  RINA '
+- Rina
+- rina
+> Fungsi paling dalam dikerjakan lebih dulu: spasi dibuang, lalu huruf dibesarkan.
+?? `SUBSTR('KRY-0042', 5)` menghasilkan...
+= 0042
+- KRY-0
+- -0042
+- 42
+> Mulai dari karakter kelima sampai habis. Hasilnya masih teks, jadi nol di depannya tetap ada.
+?? `REPLACE('Rp 7.500.000', '.', '')` menghasilkan...
+= Rp 7500000
+- 7500000
+- Rp 7.500000
+- 75
+> REPLACE mengganti semua titik, tapi "Rp " masih ada. Perlu REPLACE lagi sebelum CAST.
+?? `COALESCE(tgl_mulai_kerja, tgl_offer, 'belum ada')` memberi...
+= Nilai pertama yang tidak NULL dari kiri
+- Gabungan ketiga nilai jadi satu teks panjang
+- Nilai terbesar
+- Selalu 'belum ada'
+> Berguna untuk menyusun urutan cadangan: pakai yang terbaik dulu, kalau kosong turun ke berikutnya.
+?? `nama || ' (' || kota || ')'` menghasilkan NULL untuk satu orang. Kenapa?
+= Kotanya NULL, dan menggabung dengan NULL selalu NULL
+- Namanya terlalu panjang
+- Tanda kurung tidak boleh dipakai di dalam teks SQL
+- Kotanya ditulis huruf kecil
+> Bungkus dengan COALESCE(kota, 'tanpa kota').
+?? Selisih `JULIANDAY('2026-03-01') - JULIANDAY('2026-02-28')` adalah...
+= 1
+- 2
+- 3
+- 28
+> 2026 bukan tahun kabisat, jadi sehari setelah 28 Februari adalah 1 Maret.
+?? `DATE('2026-01-31', '+1 month')` di SQLite menghasilkan 2026-03-03. Kenapa?
+= 31 Februari tidak ada, jadi kelebihannya digeser ke Maret
+- SQLite selalu menghitung satu bulan sebagai 32 hari penuh
+- Tanggalnya salah format
+- Harus memakai '+30 days'
+> Untuk akhir bulan pakai: 'start of month', '+2 months', '-1 day'.
+?? Mana yang mengambil nama hari ke-0 sampai 6 dari sebuah tanggal?
+= `STRFTIME('%w', tanggal)`
+- `STRFTIME('%d', tanggal)`
+- `STRFTIME('%m', tanggal)`
+- `DAYNAME(tanggal)`
+> 0 berarti Minggu. Hasilnya teks, jadi bandingkan dengan '0', bukan 0.
+?? `WHERE STRFTIME('%Y', tanggal_masuk) = 2025` menghasilkan nol baris di SQLite. Kenapa?
+= STRFTIME menghasilkan teks, sedangkan 2025 angka
+- Tahunnya harus dua digit
+- Kolomnya harus diurutkan
+- STRFTIME tidak boleh ditulis di dalam WHERE sama sekali
+> Tulis '2025' dengan kutip.
+?? Kolom kota berisi 'JKT', 'Jakarta', dan 'DKI Jakarta'. Cara menyatukannya di query?
+= `CASE WHEN kota IN ('JKT', 'DKI Jakarta') THEN 'Jakarta' ELSE kota END`
+- `UPPER(kota)`
+- `TRIM(kota)`
+- `SELECT DISTINCT kota FROM karyawan WHERE kota LIKE '%Jakarta%' OR 'JKT'`
+> UPPER dan TRIM hanya menyamakan ejaan yang mirip, tidak mengenal singkatan.
+?? Untuk mengurutkan data dengan nilai kosong di bagian bawah, tulis...
+= `ORDER BY kota IS NULL, kota`
+- `ORDER BY kota DESC`
+- `ORDER BY NULL`
+- `ORDER BY COALESCE(kota)`
+> `kota IS NULL` bernilai 0 untuk yang terisi dan 1 untuk yang kosong, jadi yang kosong turun ke bawah.
+?? `LENGTH(TRIM(id)) <> 8` di WHERE dipakai untuk...
+= Mencari kode yang panjangnya tidak wajar
+- Menghapus spasi di kode
+- Mengubah semua kode jadi tepat 8 huruf
+- Menghitung jumlah kode
+> Pemeriksaan panjang murah dan sering menemukan kode yang terpotong.
+?? `INSTR('Budi Santoso', ' ')` menghasilkan 5. Dipakai untuk apa?
+= Mengetahui di mana nama depan berakhir
+- Menghitung berapa kata yang ada di nama itu
+- Membuang spasi
+- Mengubah huruf kelima
+> `SUBSTR(nama, 1, INSTR(nama, ' ') - 1)` mengambil nama depan.
+?? Orang tanpa spasi di namanya, misalnya "Suharto", diproses dengan rumus nama depan tadi. Hasilnya?
+= Teks kosong, karena INSTR memberi 0
+- Suharto
+- NULL
+- Error
+> Selalu uji rumus teks dengan kasus aneh: satu kata, tiga kata, dan kosong.
+?? `CAST('12abc' AS INTEGER)` di SQLite menghasilkan 12 tanpa error. Bahayanya?
+= Data rusak lolos dan ikut terhitung
+- Query jadi lambat
+- Tabelnya ikut berubah dan tidak bisa dikembalikan
+- Hasilnya jadi teks
+> Cek dulu isinya sebelum diubah, misalnya dengan GLOB '*[^0-9]*'.
+?? Rata-rata gaji per kota menampilkan satu baris tanpa nama kota. Itu berasal dari...
+= Karyawan yang kotanya NULL
+- Total semua kota yang digabung
+- Kota terakhir
+- Kesalahan AVG
+> Jangan dibuang diam-diam. Beri nama "Tidak tercatat" dan laporkan jumlahnya.
+?? Umur per 1 Desember 2026 untuk yang lahir 15 Desember 2000?
+= 25
+- 26
+- 24
+- 27
+> Ulang tahunnya belum lewat, jadi masih 25.
+?? `ROUND(AVG(skor), 1)` lebih baik dilakukan kapan?
+= Di langkah terakhir, saat menampilkan
+- Di tiap langkah antara, supaya angkanya rapi
+- Sebelum dirata-rata
+- Tidak pernah
+> Membulatkan di tengah jalan membuat kesalahan kecil menumpuk.
+?? Tanggal bertipe teks campuran '2026-03-05' dan '05/03/2026'. Kenapa MAX(tanggal) menyesatkan?
+= Teks dibandingkan huruf demi huruf, bukan menurut waktu
+- MAX tidak bisa dipakai pada kolom yang berisi tanggal
+- MAX hanya melihat baris pertama
+- Hasilnya selalu tanggal hari ini
+> '31/01/2020' dianggap lebih besar daripada '2026-12-01' karena huruf pertamanya 3.
+?? Kamu menemukan `gaji = ''` (teks kosong), bukan NULL. Cara menanganinya sekaligus?
+= `NULLIF(TRIM(gaji), '')`
+- `COALESCE(gaji, '')`
+- `gaji IS NULL`
+- `CAST(gaji AS TEXT)`
+> NULLIF mengubah teks kosong jadi NULL, sehingga semua fungsi memperlakukannya sebagai tidak ada data.
+
+## sq-03
+?? Tabel pesanan 100 baris digabung (JOIN) dengan item 250 baris. Hasilnya wajar kalau...
+= 250 baris, satu untuk tiap item
+- 100 baris
+- 350 baris
+- 25.000 baris, semua pasangan yang mungkin
+> Tiap item punya tepat satu pesanan, jadi jumlah barisnya mengikuti tabel item.
+?? JOIN ditulis tanpa ON. Akibatnya di banyak database?
+= Semua baris dipasangkan dengan semua baris
+- Hasilnya kosong
+- Hanya baris pertama tiap tabel yang dipasangkan
+- Database menebak kolomnya
+> 300 karyawan x 7 departemen = 2.100 baris. Angka yang tiba-tiba sangat besar adalah tandanya.
+?? Setelah JOIN dengan item, `SUM(ongkir)` membengkak. Kenapa?
+= Ongkir terulang di tiap baris item pesanan itu
+- Ongkir otomatis dikali dengan jumlah barang yang dibeli
+- SUM salah hitung
+- Ongkirnya naik
+> Hitung ongkir dari tabel pesanan sebelum digabung, atau ringkas item dulu.
+?? LEFT JOIN dari A ke B. Baris A yang tidak punya pasangan akan...
+= Tetap ada, kolom B-nya NULL
+- Hilang
+- Muncul dua kali di hasilnya
+- Diisi nol
+> Itu alasan memakai LEFT JOIN: daftar dari tabel kiri selalu utuh.
+?? Urutan tabel di LEFT JOIN berpengaruh?
+= Ya, tabel kiri yang dijaga lengkap
+- Tidak, hasilnya selalu sama saja
+- Hanya kalau ada ORDER BY
+- Hanya di SQLite
+> Untuk JOIN biasa urutannya tidak mengubah hasil. Untuk LEFT JOIN sangat menentukan.
+?? Kepala departemen disimpan sebagai `kepala_id`. Untuk menampilkan namanya, gabungkan...
+= departemen.kepala_id dengan karyawan.id
+- departemen.departemen dengan karyawan.nama
+- departemen.kepala_id dengan karyawan.departemen
+- Tidak perlu digabung
+> Cari dulu kolom mana yang menyimpan kunci tabel lain. Itu yang ditulis di ON.
+?? Alias `k` pada `FROM karyawan k` gunanya...
+= Menyingkat penulisan dan membedakan kolom bernama sama
+- Mempercepat query
+- Mengubah nama tabel di database itu untuk selamanya
+- Menyembunyikan tabel
+> Pakai singkatan yang mudah ditebak, seperti k untuk karyawan, bukan a, b, c.
+?? Hasil gabungan karyawan dan kelompok gaji `BETWEEN bawah AND atas` menampilkan orang dua kali. Kenapa?
+= Batas kelompoknya tumpang tindih
+- BETWEEN tidak boleh di ON
+- Gajinya tercatat dua kali
+- JOIN selalu menggandakan
+> Kalau batas atas satu kelompok sama dengan batas bawah berikutnya, orang tepat di batas masuk keduanya.
+?? Kamu menggabungkan tiga tabel dan hasilnya nol baris. Cara mencarinya?
+= Gabungkan satu per satu dan lihat jumlah baris tiap langkah
+- Ganti semua JOIN jadi LEFT JOIN, lalu anggap sudah selesai
+- Tambahkan DISTINCT
+- Hapus klausa WHERE dan biarkan
+> Langkah yang membuat jumlahnya jatuh ke nol adalah biang masalahnya, biasanya kunci yang tidak cocok.
+?? `USING (pesanan_id)` sama dengan...
+= `ON a.pesanan_id = b.pesanan_id`, saat nama kolomnya sama
+- `WHERE a.pesanan_id IS NOT NULL AND b.pesanan_id IS NOT NULL`
+- `GROUP BY pesanan_id`
+- `ORDER BY pesanan_id`
+> USING juga membuat kolom itu muncul sekali saja di hasilnya.
+?? Untuk mengetahui apakah JOIN menggandakan baris, bandingkan...
+= COUNT(*) sebelum dan sesudah penggabungan
+- Lama berjalannya query sebelum dan sesudahnya
+- Jumlah kolomnya
+- Urutan barisnya
+> Kebiasaan lima detik ini menyelamatkan banyak laporan.
+?? RIGHT JOIN bisa ditulis ulang sebagai...
+= LEFT JOIN dengan urutan tabel ditukar
+- JOIN biasa
+- UNION ALL
+- UNION dari dua LEFT JOIN yang sama
+> Kebanyakan orang hanya memakai LEFT JOIN supaya arah bacanya selalu sama.
+?? FULL OUTER JOIN berguna saat...
+= Mencocokkan dua daftar dan mencari selisihnya
+- Ingin hasil yang barisnya paling sedikit
+- Tabelnya hanya satu
+- Ingin menghapus duplikat
+> Misalnya mencocokkan absensi mesin dengan catatan manual.
+?? Pelanggan digabung ke pesanan dengan JOIN, lalu dihitung rata-rata pesanan per pelanggan. Yang terlewat?
+= Pelanggan yang belum pernah memesan
+- Pesanan yang nilainya besar
+- Pelanggan yang memesan dua kali
+- Tidak ada yang terlewat
+> Rata-ratanya jadi "di antara yang pernah memesan". Boleh, asal disebut.
+?? Menggabungkan lewat nama kota yang ejaannya berbeda di dua tabel membuat...
+= Sebagian baris hilang tanpa pesan error
+- Query berhenti dengan error
+- Baris yang ejaannya salah ditandai otomatis
+- Ejaannya diperbaiki database
+> Hitung berapa baris yang tidak punya pasangan sebelum percaya pada hasilnya.
+?? Di `ON`, bolehkah ada lebih dari satu syarat?
+= Boleh, disambung dengan AND
+- Tidak, harus tepat satu
+- Boleh, tapi hanya untuk angka
+- Hanya kalau memakai USING
+> Misalnya ON h.produk_id = i.produk_id AND i.tanggal BETWEEN h.mulai AND h.sampai.
+?? Tabel harga menyimpan harga per periode. Untuk mendapat harga saat transaksi, gabungkan...
+= Produk yang sama, dan tanggalnya di dalam periode
+- Produk yang sama saja
+- Harga terbaru saja
+- Produk yang sama, dan tanggalnya harus persis sama
+> Kalau hanya lewat produk, tiap transaksi berpasangan dengan semua harga lamanya.
+?? `SELECT * FROM a JOIN b ...` sebaiknya dihindari di laporan karena...
+= Kolom bernama sama muncul dua kali
+- Tanda bintang tidak dikenal di JOIN
+- Hasilnya selalu kosong
+- Urutan barisnya jadi acak
+> Sebut kolom yang dibutuhkan, dan beri alias kalau namanya sama.
+?? Dari tabel karyawan dan pelatihan, kamu ingin siapa yang belum pernah ikut. Polanya?
+= LEFT JOIN, lalu WHERE kolom kunci pelatihan IS NULL
+- JOIN, lalu WHERE jumlah pelatihannya sama dengan nol
+- JOIN, lalu HAVING COUNT(*) = 0
+- UNION dua tabel
+> Yang tidak punya pasangan kolom kanannya NULL, dan itulah yang dicari.
+?? Jumlah pelamar per departemen dan jumlah karyawan per departemen mau ditaruh berdampingan. Urutan amannya?
+= Ringkas masing-masing dulu, baru digabung
+- Gabungkan dulu, baru diringkas
+- Pakai SELECT DISTINCT setelah digabung
+- Jalankan dua query lalu disalin manual
+> Kalau digabung dulu, tiap karyawan berpasangan dengan tiap pelamar.

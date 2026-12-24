@@ -122,6 +122,7 @@ V1 = dict(pages=19, quizzes=17)
 V2 = dict(pages=27, quizzes=25)
 V3 = dict(pages=50, quizzes=48, levels=16)
 AMBANG_KUIS = 7      # dari 10
+SOAL_KUIS = 30       # isi bank per modul, sekali kuis keluar 10
 AMBANG_UJIAN = 7     # dari 10 soal ujian naik level
 AMBANG_PRAKTIK = 6   # dari 8 soal ujian praktik
 SOAL_PRAKTIK = 8

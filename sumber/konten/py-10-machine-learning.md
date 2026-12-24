@@ -284,14 +284,14 @@ Contoh jawaban: (1) Berapa persen kandidat yang memang berkinerja baik di data u
 ?? Recall menjawab pertanyaan apa?
 = Dari yang benar-benar positif, berapa yang tertangkap
 - Dari yang ditandai, berapa yang benar
-- Berapa persen semua tebakan yang benar
+- Berapa persen dari semua tebakan yang ternyata benar
 - Seberapa cepat model membuat tebakan
 > Pertanyaan pilihan kedua adalah precision.
 ?? Kenapa model harus dinilai dengan data yang belum pernah ia lihat?
 = Supaya ketahuan apakah ia belajar pola atau sekadar menghafal
 - Supaya pelatihannya lebih cepat
 - Supaya jumlah datanya lebih banyak
-- Supaya hasilnya selalu lebih tinggi
+- Supaya hasilnya selalu lebih tinggi daripada di data latihnya
 > Nilai di data latih hampir selalu terlalu optimis.
 ?? Kolom mana yang bocor kalau tebakan dibuat pada 1 Januari 2026?
 = Jumlah hari absen sepanjang 2026
@@ -303,7 +303,7 @@ Contoh jawaban: (1) Berapa persen kandidat yang memang berkinerja baik di data u
 = Model tidak lebih baik daripada melempar koin
 - Model benar di separuh kelompok
 - Separuh datanya hilang
-- Model sudah cukup baik untuk dipakai
+- Model sudah cukup baik untuk dipakai sehari-hari
 > 0,5 adalah garis dasar, 1 berarti sempurna.
 ?? Tindak lanjutnya murah, hanya obrolan singkat dengan atasan. Ukuran mana yang diutamakan?
 = Recall, supaya sedikit yang terlewat
@@ -314,12 +314,12 @@ Contoh jawaban: (1) Berapa persen kandidat yang memang berkinerja baik di data u
 ?? Nilai cross-validation di lima lipatan: 0,84, 0,60, 0,59, 0,74, 0,74. Cara melaporkannya?
 = Rata-rata sekitar 0,70 dengan ayunan yang lebar
 - 0,84, karena itu yang terbaik
-- 0,59, karena harus memakai yang terburuk
+- 0,59, karena yang terburuk pasti yang benar
 - Tidak dilaporkan karena tidak konsisten
 > Ayunannya sendiri adalah informasi: datanya sedikit, jadi kepastiannya rendah.
 ?? Apa gunanya pipeline selain kerapian?
-= Mencegah informasi dari data uji ikut terpakai saat menyiapkan data
-- Membuat model bisa dijalankan tanpa Python
+= Mencegah informasi dari data uji ikut terpakai
+- Membuat model bisa dijalankan tanpa Python sama sekali
 - Menghapus kolom yang tidak penting
 - Menambah jumlah data latih
 > Rata-rata dan skala dihitung dari data latih saja, lalu diterapkan ke data uji.

@@ -236,7 +236,7 @@ ORDER BY nama_1;
 ?? Dalam self join, untuk apa syarat `a.id < b.id`?
 = Mencegah pasangan dengan diri sendiri dan pasangan terbalik
 - Mengurutkan hasilnya dari id terkecil
-- Mempercepat pencarian dengan memakai indeks id
+- Mempercepat pencarian dengan memakai indeks di kolom id tabelnya
 - Memastikan hanya karyawan lama yang muncul
 > Tanpa syarat itu, setiap orang berpasangan dengan dirinya sendiri, dan pasangan A-B muncul lagi sebagai B-A.
 ?? Query mana yang menjawab "departemen yang belum pernah punya karyawan"?
@@ -247,7 +247,7 @@ ORDER BY nama_1;
 > `NOT EXISTS` bernilai benar kalau tidak ditemukan satu baris pun. `SELECT 0` tetap menghasilkan baris, jadi `EXISTS`-nya tetap benar.
 ?? Dua query digabung dengan `UNION ALL`. Syarat apa yang wajib dipenuhi?
 = Jumlah kolomnya sama dan urutannya sejajar
-- Nama kolomnya harus persis sama
+- Nama kolomnya harus persis sama di kedua query
 - Tabel asalnya harus sama
 - Jumlah barisnya harus sama
 > Yang dicocokkan adalah posisi kolom. Nama kolom hasilnya mengikuti query pertama.

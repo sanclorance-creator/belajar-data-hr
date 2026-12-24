@@ -219,19 +219,19 @@ Saat Ramadan sekitar Rp5,2 juta per hari, di luar Ramadan Rp2,8 juta. Hampir dua
 ?? Kenapa margin tidak dihitung sebagai kolom per baris lalu dirata-ratakan?
 = Nota kecil dan nota besar jadi sama berat
 - Kolom tidak bisa berisi persentase
-- Rata-rata hanya berlaku untuk tanggal
+- Rata-rata hanya berlaku untuk kolom yang berisi tanggal
 - Power Pivot membatasi jumlah kolom
 > Margin keseluruhan adalah total laba dibagi total penjualan, dan itu tugas measure.
 ?? Apa yang dilakukan `ALL(Produk)` di dalam `CALCULATE`?
 = Mengabaikan saringan produk yang sedang aktif
-- Menampilkan semua produk di tabel
+- Menampilkan semua produk satu per satu di tabel
 - Menghapus produk yang tidak laku
 - Menjumlahkan harga semua produk
 > Itu yang membuat penyebut persentase tetap total semua produk.
 ?? Penjualan 2026 (Januari sampai Oktober) dibandingkan 2025 setahun penuh. Masalahnya?
 = Sepuluh bulan dibandingkan dengan dua belas bulan
 - Tahun 2026 belum boleh dilaporkan
-- `SAMEPERIODLASTYEAR` hanya bekerja per bulan
+- `SAMEPERIODLASTYEAR` hanya bekerja untuk satu bulan saja
 - Angkanya harus dibulatkan dulu
 > Bandingkan rentang yang sama. Di data ini, tumbuh 4,5 persen ternyata 29,6 persen.
 ?? Kenapa tabel kalender harus berisi semua hari, termasuk yang tanpa transaksi?
@@ -242,19 +242,19 @@ Saat Ramadan sekitar Rp5,2 juta per hari, di luar Ramadan Rp2,8 juta. Hampir dua
 > Tanpa itu, fungsi seperti `SAMEPERIODLASTYEAR` menghasilkan angka yang salah atau kosong.
 ?? `DIVIDE(a, b)` lebih aman daripada `a / b` karena apa?
 = Penyebut nol menghasilkan kosong, bukan error
-- Hasilnya selalu dibulatkan
+- Hasilnya selalu dibulatkan ke dua angka di belakang koma
 - Bisa membagi teks
 - Dihitung sekali saja
 > Cabang baru yang belum punya penjualan tidak akan merusak laporan.
 ?? Apa yang dimaksud *filter context*?
 = Bagian data yang dilihat sebuah sel saat rumusnya dihitung
 - Daftar slicer yang tersedia
-- Tabel yang disembunyikan dari pembaca
+- Tabel yang disembunyikan dari orang yang membaca laporannya
 - Urutan rumus di dalam measure
 > Rumusnya satu. Yang berbeda di tiap sel adalah data yang terlihat olehnya.
 ?? PivotTable menampilkan baris (blank) di Kategori. Artinya?
 = Ada produk di Penjualan yang tidak ada di tabel Produk
-- Ada kategori yang namanya terlalu panjang
+- Ada kategori yang namanya terlalu panjang untuk ditampilkan
 - Measure-nya belum diberi format
 - Slicer sedang tidak dipakai
 > Kunci yang tidak punya pasangan dikumpulkan di baris kosong. Lengkapi tabel keterangannya.

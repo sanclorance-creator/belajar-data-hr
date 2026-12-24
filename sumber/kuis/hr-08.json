@@ -6,9 +6,9 @@
    "id": "hr-08-01",
    "q": "Menurut materi, portofolio yang baik adalah...",
    "options": [
-    "Daftar klaim keterampilan sepanjang mungkin",
+    "Daftar klaim keterampilan sepanjang mungkin supaya terlihat menguasai semua",
     "Kumpulan sertifikat",
-    "Bukti nyata, misalnya link ke dashboard dan laporan analisis yang kamu buat sendiri",
+    "Bukti nyata, misalnya dashboard dan laporan yang kamu buat sendiri",
     "Foto profesional"
    ],
    "answer": 2,
@@ -30,10 +30,10 @@
    "id": "hr-08-03",
    "q": "Poin pengalaman CV mana yang paling kuat?",
    "options": [
-    "\"Bertanggung jawab atas rekap data kegiatan.\"",
+    "\"Bertanggung jawab penuh atas segala macam rekap data kegiatan dan lain-lainnya.\"",
     "\"Mahir Excel dan bekerja keras.\"",
     "\"Membantu panitia.\"",
-    "\"Merapikan dan menganalisis data 300 peserta dengan Excel; menyusun dashboard kehadiran yang dipakai panitia untuk evaluasi.\""
+    "\"Menganalisis data 300 peserta dengan Excel dan menyusun dashboard kehadiran.\""
    ],
    "answer": 3,
    "explain": "Pola yang disarankan: kata kerja + apa + hasil/angka."
@@ -44,7 +44,7 @@
    "options": [
     "\"H1 diterima, p < .05.\"",
     "Dalam bahasa bisnis: apa yang ditemukan dan apa artinya bagi organisasi",
-    "Tidak perlu diceritakan karena bukan pengalaman kerja",
+    "Tidak perlu diceritakan, karena penelitian kampus bukan pengalaman kerja",
     "Tempelkan seluruh output SPSS/JASP"
    ],
    "answer": 1,
@@ -80,7 +80,7 @@
    "options": [
     "Menawarkan diri merapikan data seperti rekap rekrutmen, pelatihan, atau absensi",
     "Menunggu diberi tugas",
-    "Hanya mengerjakan tugas administrasi",
+    "Hanya mengerjakan tugas administrasi yang diberikan, tanpa bertanya apa pun",
     "Meminta langsung jadi HR Manager"
    ],
    "answer": 0,
@@ -90,7 +90,7 @@
    "id": "hr-08-08",
    "q": "Pewawancara bertanya, \"Kamu menemukan korelasi antara X dan Y. Apa artinya?\" Hal penting yang perlu disebut adalah...",
    "options": [
-    "Korelasi selalu berarti X menyebabkan Y",
+    "Korelasi yang kuat selalu berarti X menyebabkan Y, bukan sebaliknya",
     "Korelasi bukan sebab-akibat; bisa ada arah terbalik atau variabel ketiga",
     "Korelasi hanya berlaku untuk data besar",
     "Korelasi tidak berguna"
@@ -102,9 +102,9 @@
    "id": "hr-08-09",
    "q": "Tes yang sering muncul di proses rekrutmen data analyst di Indonesia adalah tes Excel langsung. Materi apa yang biasanya diuji?",
    "options": [
-    "Makro VBA tingkat lanjut",
+    "Makro VBA tingkat lanjut dan pemrograman add-in untuk Excel",
     "Desain grafis di Excel",
-    "VLOOKUP/XLOOKUP, SUMIFS/COUNTIFS, PivotTable, IF bertingkat, dan cleaning sederhana",
+    "Lookup, SUMIFS/COUNTIFS, PivotTable, dan cleaning sederhana",
     "Rumus akuntansi pajak"
    ],
    "answer": 2,

@@ -19,9 +19,9 @@
    "q": "Pertanyaan wawancara mana yang termasuk pertanyaan perilaku yang baik?",
    "options": [
     "\"Kamu orangnya bisa kerja di bawah tekanan?\"",
-    "\"Ceritakan saat kamu harus menyelesaikan beberapa tugas penting dengan tenggat yang sama. Apa yang kamu lakukan?\"",
+    "\"Ceritakan saat kamu harus menyelesaikan beberapa tugas dengan tenggat yang sama.\"",
     "\"Apa kelebihan dan kekuranganmu?\"",
-    "\"Kalau diterima, apa yang akan kamu lakukan?\""
+    "\"Kalau nanti diterima di sini, apa yang akan kamu lakukan di tiga bulan pertama?\""
    ],
    "answer": 1,
    "explain": "Perilaku masa lalu adalah prediktor terbaik perilaku masa depan. Tanyakan apa yang pernah dilakukan, bukan apa yang akan dilakukan."
@@ -31,7 +31,7 @@
    "q": "Huruf \"A\" dalam metode STAR berarti...",
    "options": [
     "Action: apa yang kandidat lakukan sendiri",
-    "Attitude: sikap kandidat",
+    "Attitude: sikap kandidat selama wawancara",
     "Answer: jawaban akhir",
     "Assessment: hasil tes"
    ],
@@ -54,8 +54,8 @@
    "id": "hr-02-05",
    "q": "Apa tujuan utama rubrik BARS (Behaviorally Anchored Rating Scale) dalam wawancara?",
    "options": [
-    "Supaya wawancara lebih cepat selesai",
-    "Supaya skor yang sama dari pewawancara berbeda punya arti yang sama (reliabilitas antar-penilai)",
+    "Supaya wawancaranya lebih cepat selesai dan jadwalnya lebih longgar",
+    "Supaya skor yang sama dari penilai berbeda punya arti yang sama",
     "Supaya kandidat tahu nilainya",
     "Supaya tidak perlu mencatat jawaban"
    ],
@@ -68,8 +68,8 @@
    "options": [
     "Gedung khusus tempat psikotes",
     "Aplikasi tes online",
-    "Metode: beberapa asesor menilai kandidat lewat beberapa simulasi kerja dengan rubrik yang sama",
-    "Bagian HR yang mengurus administrasi tes"
+    "Beberapa asesor menilai kandidat lewat beberapa simulasi kerja",
+    "Bagian HR yang mengurus administrasi dan penyimpanan hasil tes"
    ],
    "answer": 2,
    "explain": "Simulasinya antara lain in-tray, LGD, role play, dan presentasi kasus. Penilaian didasarkan pada perilaku yang diamati."
@@ -103,8 +103,8 @@
    "q": "Kenapa MBTI tidak direkomendasikan sebagai alat seleksi karyawan?",
    "options": [
     "Karena MBTI terlalu mahal",
-    "Karena MBTI adalah tipologi yang dirancang untuk pengembangan, bukan untuk seleksi",
-    "Karena MBTI hanya tersedia dalam bahasa Inggris",
+    "MBTI dirancang untuk pengembangan, bukan untuk seleksi",
+    "MBTI hanya tersedia dalam bahasa Inggris dan belum diterjemahkan",
     "Karena MBTI dilarang undang-undang"
    ],
    "answer": 1,
@@ -115,8 +115,8 @@
    "q": "Referral punya conversion rate tertinggi di data latihan. Risiko apa yang perlu dipertimbangkan sebelum hanya merekrut lewat referral?",
    "options": [
     "Referral selalu lebih mahal",
-    "Referral membuat time to hire lebih lama",
-    "Keragaman tenaga kerja bisa berkurang karena orang cenderung merekomendasikan yang mirip dirinya",
+    "Referral selalu membuat time to hire jadi lebih lama dari biasanya",
+    "Orang cenderung merekomendasikan yang mirip dengan dirinya",
     "Referral melanggar UU Ketenagakerjaan"
    ],
    "answer": 2,

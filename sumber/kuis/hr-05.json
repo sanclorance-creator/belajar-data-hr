@@ -18,7 +18,7 @@
    "id": "hr-05-02",
    "q": "Pernyataan mana yang benar tentang PKWT (karyawan kontrak) menurut UU 27/2026?",
    "options": [
-    "Boleh ada masa percobaan 3 bulan",
+    "Boleh ada masa percobaan 3 bulan asalkan tertulis jelas di dalam kontraknya",
     "Tidak ada batas waktu kontrak",
     "Paling lama 2 tahun, diperpanjang paling banyak dua kali masing-masing 1 tahun",
     "Tidak berhak atas THR"
@@ -69,7 +69,7 @@
     "12 hari kerja, setelah bekerja 12 bulan terus-menerus",
     "6 hari kerja, sejak hari pertama",
     "14 hari kerja, setelah 6 bulan",
-    "30 hari kalender, setelah 2 tahun"
+    "30 hari kalender, setelah bekerja 2 tahun berturut-turut"
    ],
    "answer": 0,
    "explain": "Cuti bersama tidak mengurangi jatah cuti tahunan. Setelah 5 tahun terus-menerus ada istirahat panjang 30 hari kalender."
@@ -80,7 +80,7 @@
    "options": [
     "2.5% perusahaan, 2.5% karyawan",
     "5% ditanggung karyawan seluruhnya",
-    "5% ditanggung perusahaan seluruhnya",
+    "5% ditanggung perusahaan seluruhnya tanpa potongan",
     "4% perusahaan, 1% dipotong dari karyawan"
    ],
    "answer": 3,
@@ -92,8 +92,8 @@
    "options": [
     "Karena tunjangan tidak tetap tidak kena pajak",
     "Karena tunjangan tetap hanya untuk manajer",
-    "Karena perhitungan lembur, THR, dan pesangon memakai upah pokok + tunjangan tetap",
-    "Karena tunjangan tidak tetap wajib dibayar tunai"
+    "Perhitungan lembur, THR, dan pesangon memakai upah pokok + tunjangan tetap",
+    "Tunjangan tidak tetap wajib dibayar tunai dan tidak boleh lewat rekening bank"
    ],
    "answer": 2,
    "explain": "Uang makan dan transport per hari hadir termasuk tidak tetap, sehingga tidak masuk dasar perhitungan lembur dan THR."

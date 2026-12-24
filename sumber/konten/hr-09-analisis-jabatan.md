@@ -218,19 +218,19 @@ S1: hapus, tugasnya bisa dikerjakan lulusan SMA/SMK. Usia 25: hapus, tidak berhu
 ?? Apa bedanya uraian jabatan dan spesifikasi jabatan?
 = Yang pertama tentang pekerjaannya, yang kedua tentang syarat orangnya
 - Yang pertama untuk atasan, yang kedua untuk staf
-- Yang pertama ditulis HR, yang kedua ditulis direktur
+- Yang pertama ditulis oleh HR, yang kedua ditulis oleh direktur utamanya
 - Keduanya sama, hanya beda nama
 > Uraian menjawab "apa yang dikerjakan", spesifikasi menjawab "siapa yang bisa".
 ?? Pernyataan tugas mana yang paling baik?
 = Menyusun laporan absensi bulanan untuk rapat direksi
 - Bertanggung jawab atas absensi
-- Membantu urusan laporan dan lain-lain
+- Membantu berbagai urusan laporan dan pekerjaan lain-lain
 - Terlibat dalam pengelolaan data
 > Kata kerja yang jelas, objek, dan tujuannya.
 ?? Kenapa wawancara pemegang jabatan perlu dikonfirmasi ke atasannya?
 = Orang bisa membesarkan atau melupakan bagian pekerjaannya
 - Atasan selalu lebih benar
-- Karena diwajibkan undang-undang
+- Karena diwajibkan undang-undang ketenagakerjaan yang baru
 - Supaya wawancaranya lebih lama
 > Perbedaan jawaban keduanya sering jadi temuan yang paling berguna.
 ?? Pertanyaan mana yang paling mungkin memunculkan kompetensi yang sebenarnya?
@@ -247,13 +247,13 @@ S1: hapus, tugasnya bisa dikerjakan lulusan SMA/SMK. Usia 25: hapus, tidak berhu
 > Kalau jawabannya "belum tentu", jadikan nilai tambah atau hapus.
 ?? Dalam sistem poin, yang dinilai apa?
 = Jabatannya, tanpa melihat siapa yang memegangnya
-- Kinerja orang yang sedang menjabat
+- Kinerja orang yang sedang menjabat selama setahun ini
 - Lama bekerja pemegang jabatan
 - Gaji pasar untuk jabatan itu
 > Kinerja dan pengalaman orang masuk lewat posisi gajinya di dalam rentang.
 ?? Staf Pajak dibayar 15 persen di bawah garis. Artinya?
 = Gajinya lebih rendah dari yang sepadan dengan bobot jabatannya
-- Kinerjanya 15 persen di bawah rata-rata
+- Kinerjanya 15 persen di bawah rata-rata staf lain di departemennya
 - Ia melanggar aturan pajak
 - Poin jabatannya salah hitung
 > Garis menunjukkan gaji yang konsisten dengan jabatan lain di perusahaan yang sama.

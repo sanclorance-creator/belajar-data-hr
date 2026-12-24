@@ -1,0 +1,487 @@
+## sq-06
+?? `WHERE EXISTS (SELECT 1 FROM pesanan p WHERE p.pelanggan_id = l.pelanggan_id)`. Angka 1 di sana...
+= Tidak berpengaruh, yang diperiksa hanya ada tidaknya baris
+- Berarti hanya satu pesanan pertama yang dihitung tiap orang
+- Berarti pelanggan pertama
+- Harus diganti jumlah pesanannya
+> EXISTS berhenti begitu menemukan satu baris yang cocok.
+?? Menulis `NOT EXISTS` lebih aman daripada `NOT IN` karena...
+= Tidak terganggu oleh NULL di daftar subquery
+- Selalu lebih pendek
+- Bisa dipakai tanpa subquery
+- Hasilnya selalu lebih banyak daripada `NOT IN`
+> Satu NULL di dalam NOT IN membuat hasilnya kosong semua.
+?? `SELECT nama, (SELECT COUNT(*) FROM pesanan p WHERE p.pelanggan_id = l.pelanggan_id) FROM pelanggan l`. Pelanggan tanpa pesanan?
+= Tetap muncul dengan angka 0
+- Hilang dari hasil
+- Muncul dengan NULL
+- Query-nya berhenti dengan error
+> Subquery di SELECT tidak menyaring baris luar. COUNT pada kelompok kosong menghasilkan 0.
+?? Subquery di dalam SELECT harus menghasilkan...
+= Paling banyak satu baris dan satu kolom
+- Paling sedikit dua baris
+- Nama kolom yang sama dengan tabel luar
+- Angka bulat
+> Di kebanyakan database, lebih dari satu baris menimbulkan error. SQLite diam-diam mengambil yang pertama.
+?? A berisi {1,2,3}, B berisi {2,3,4}. `A EXCEPT B` menghasilkan...
+= 1
+- 4
+- 2 dan 3
+- 1 dan 4
+> EXCEPT memberi yang ada di kiri tapi tidak di kanan. Kalau dibalik hasilnya 4.
+?? A {1,2,3} dan B {2,3,4}. Banyaknya baris `A UNION ALL B`?
+= 6
+- 4
+- 2
+- 3
+> UNION ALL tidak membuang yang kembar. Dengan UNION jadi 4.
+?? Kapan UNION (bukan UNION ALL) memang tepat?
+= Saat menggabungkan daftar dan ingin tiap nama muncul sekali
+- Saat menjumlahkan penjualan dua bulan yang angkanya bisa sama
+- Saat datanya sangat besar
+- Selalu, karena lebih aman
+> Untuk angka yang mau dijumlahkan, membuang yang kembar justru menghilangkan data.
+?? Kolom kedua SELECT di UNION ALL ditulis dalam urutan berbeda. Akibatnya?
+= Datanya bercampur, misalnya kota masuk ke kolom nama
+- Database mengurutkannya otomatis menurut nama kolomnya
+- Query pasti error
+- Kolomnya jadi dobel
+> UNION mencocokkan posisi, bukan nama kolom. Kalau tipenya kebetulan sama, tidak ada peringatan.
+?? Self join pada tabel karyawan dengan `a.departemen = b.departemen AND a.id < b.id` menghasilkan...
+= Semua pasangan rekan satu departemen, masing-masing sekali
+- Tiap orang dengan dirinya sendiri
+- Tiap pasangan dua kali
+- Hanya satu pasangan per departemen, yaitu dua orang pertama
+> Untuk 20 orang ada 20 x 19 / 2 = 190 pasangan.
+?? Untuk mencari dua orang bernama sama tapi beda id, syarat yang dibutuhkan?
+= `a.nama = b.nama AND a.id < b.id`
+- `a.nama = b.nama AND a.id = b.id`
+- `a.nama <> b.nama`
+- `a.id = b.id`
+> Kalau id-nya sama, itu orang yang sama dengan dirinya sendiri.
+?? `WHERE gaji_pokok > ALL (...)` tidak ada di SQLite. Gantinya?
+= `gaji_pokok > (SELECT MAX(gaji_pokok) FROM ...)`
+- `gaji_pokok > (SELECT MIN(gaji_pokok) FROM ...)`
+- `gaji_pokok IN (...)`
+- `gaji_pokok = MAX(...)`
+> Lebih besar dari semuanya sama artinya dengan lebih besar dari yang terbesar.
+?? Subquery di FROM wajib diberi...
+= Nama (alias) di banyak database
+- ORDER BY
+- LIMIT
+- Tanda kutip
+> `FROM (SELECT ...) AS ringkasan`. SQLite membolehkan tanpa nama, PostgreSQL versi lama tidak.
+?? "Pelanggan yang membeli semua produk kategori Dapur." Pendekatan paling mudah dibaca?
+= Hitung produk Dapur yang dibeli tiap orang, cocokkan dengan totalnya
+- JOIN sekali lalu DISTINCT
+- Ambil semua pembeli dengan WHERE kategori = 'Dapur', lalu LIMIT 1
+- UNION semua produk
+> `HAVING COUNT(DISTINCT produk_id) = (SELECT COUNT(*) FROM produk WHERE kategori = 'Dapur')`.
+?? Mana yang tidak bisa dijawab dengan IN sederhana?
+= Orang yang bergaji di atas rata-rata departemennya
+- Orang yang bekerja di departemen dengan target di atas 20
+- Pelanggan yang pernah memesan
+- Produk yang pernah dikembalikan
+> Rata-rata departemen berbeda untuk tiap orang, jadi butuh subquery berkorelasi atau JOIN ke ringkasan.
+?? INTERSECT antara daftar pelanggan Januari dan Februari menghasilkan...
+= Yang belanja di kedua bulan
+- Yang belanja di salah satu bulan
+- Yang hanya belanja Januari
+- Semua pelanggan
+> Tiap nama muncul sekali walaupun ia belanja berkali-kali.
+?? Rekanmu mengganti NOT EXISTS dengan LEFT JOIN ... IS NULL. Hasilnya?
+= Sama, asal kolom yang diperiksa tidak pernah NULL
+- Selalu berbeda
+- Jumlahnya selalu dua kali lipat dari yang pertama
+- Error
+> Periksa kolom kuncinya, bukan kolom lain yang memang boleh kosong.
+?? `(SELECT AVG(gaji_pokok) FROM karyawan)` ditulis di SELECT utama yang menampilkan semua karyawan aktif. Rata-rata itu memuat siapa?
+= Semua karyawan, termasuk yang sudah keluar
+- Hanya yang aktif, karena ikut WHERE di luar
+- Hanya orang di baris itu
+- Hanya departemen yang sama
+> Subquery tidak mewarisi WHERE dari query luar. Tulis syaratnya lagi di dalam.
+?? Mana urutan membaca subquery yang bersarang tiga tingkat?
+= Dari yang paling dalam ke luar
+- Dari atas ke bawah
+- Dari luar ke dalam
+- Urutannya tidak penting
+> Kalau sudah tiga tingkat, ubah jadi WITH supaya bisa dibaca dari atas ke bawah.
+?? Kamu butuh "ada minimal dua pesanan". EXISTS cukup?
+= Tidak, EXISTS hanya menjawab ada atau tidak ada
+- Cukup, EXISTS menghitung jumlah barisnya otomatis
+- Cukup kalau ditulis dua kali
+- Cukup kalau memakai NOT EXISTS
+> Pakai GROUP BY dengan HAVING COUNT(*) >= 2.
+?? Hasil UNION ALL ingin diberi tanda asalnya. Caranya?
+= Tambah kolom teks tetap di tiap SELECT
+- Pakai ORDER BY asal
+- Beri warna berbeda pada tiap barisnya
+- Tidak mungkin dilakukan
+> Kolom tanda itu juga memudahkan pengelompokan berikutnya.
+
+## sq-07
+?? Kapan tabel perlu dipecah?
+= Saat satu fakta tertulis berulang di banyak baris
+- Saat barisnya lebih dari seribu
+- Saat kolomnya lebih dari lima
+- Saat tabelnya dipakai oleh lebih dari satu orang
+> Alamat toko yang tertulis di 5.000 nota harus diperbaiki di 5.000 tempat kalau pindah.
+?? Tabel penghubung untuk murid dan kelas sebaiknya punya kunci utama...
+= Gabungan murid_id dan kelas_id
+- murid_id saja
+- kelas_id saja
+- Nama murid
+> Gabungan itu mencegah satu murid terdaftar dua kali di kelas yang sama.
+?? `UPDATE karyawan SET gaji_pokok = gaji_pokok * 1.05;` tanpa WHERE akan...
+= Menaikkan gaji semua orang di tabel, tanpa kecuali
+- Menaikkan gaji orang di baris pertama tabel saja
+- Ditolak database
+- Hanya menampilkan simulasi
+> Jalankan dulu SELECT dengan WHERE yang sama dan hitung barisnya.
+?? Cara paling aman mencoba perubahan besar?
+= BEGIN, jalankan, periksa, baru COMMIT atau ROLLBACK
+- Menjalankannya saat jam istirahat
+- Menjalankannya dua kali supaya yakin hasilnya sama
+- Menghapus tabelnya dulu
+> Selama belum COMMIT, semuanya masih bisa dibatalkan.
+?? `NOT NULL` pada kolom email berarti...
+= Baris tanpa email ditolak
+- Email harus unik
+- Email otomatis diisi
+- Email harus berbentuk benar
+> Untuk memastikan tidak ada yang sama, tambahkan UNIQUE.
+?? `CHECK (persen BETWEEN 0 AND 100)` akan menolak...
+= 120
+- 0
+- 100
+- 55
+> BETWEEN termasuk kedua ujungnya.
+?? `DEFAULT 'Aktif'` pada kolom status dipakai saat...
+= Baris baru dimasukkan tanpa menyebut status
+- Status karyawan diubah dari Keluar jadi NULL
+- Baris dihapus
+- Tabelnya kosong
+> Kalau statusnya disebut, nilai itulah yang dipakai.
+?? Usia tidak disimpan di tabel, tapi tanggal lahir disimpan. Alasannya?
+= Usia berubah terus dan bisa dihitung kapan saja
+- Usia termasuk data rahasia
+- Tanggal lebih hemat tempat
+- Usia tidak bisa disimpan sebagai angka bulat
+> Data yang bisa dihitung dari kolom lain mudah jadi basi.
+?? Pesanan menyimpan harga_satuan walaupun tabel produk sudah punya harga. Ini...
+= Benar, harga saat transaksi tidak boleh ikut berubah
+- Salah, datanya berulang
+- Salah, harga harus selalu diambil dari tabel produk
+- Hanya boleh untuk toko kecil
+> Kelihatannya berulang, padahal maknanya berbeda: harga sekarang dan harga waktu itu.
+?? `ALTER TABLE karyawan ADD COLUMN email TEXT;` Isi email untuk baris lama?
+= NULL
+- Teks kosong
+- Nama karyawan
+- Baris lama terhapus
+> Kalau kolom barunya harus terisi, beri DEFAULT.
+?? `DROP TABLE` dan `DELETE FROM` berbeda karena DROP...
+= Menghapus tabelnya, bukan hanya isinya
+- Bisa memakai WHERE
+- Hanya menghapus satu baris paling atas
+- Selalu bisa dibatalkan
+> DELETE tanpa WHERE mengosongkan isi, tapi strukturnya masih ada.
+?? Kolom `telepon1`, `telepon2`, `telepon3` di satu tabel. Masalahnya?
+= Orang dengan empat nomor tidak bisa dicatat
+- Nama kolomnya terlalu mirip
+- Nomor telepon tidak boleh disimpan di database
+- Tidak ada masalah
+> Buat tabel telepon: satu baris untuk tiap nomor.
+?? Kunci utama sebaiknya...
+= Tidak pernah berubah dan tidak punya arti lain
+- Nama orangnya
+- Nomor telepon
+- Gabungan nama, umur, dan departemen orangnya
+> Nomor telepon bisa ganti. Kode buatan sendiri lebih tahan lama.
+?? `INSERT INTO kursus VALUES ('K01', 'Excel', 8)` tanpa menyebut nama kolom berisiko karena...
+= Kalau urutan kolom berubah, datanya masuk ke tempat yang salah
+- Database selalu menolak INSERT yang tidak menyebut nama kolomnya
+- Hanya memasukkan satu kolom
+- Data lama ikut terhapus
+> Tulis `INSERT INTO kursus (id, nama, jam) VALUES ...`.
+?? Menghapus karyawan yang masih punya data absensi ditolak database. Ini karena...
+= Foreign key menjaga supaya absensi tidak kehilangan pemiliknya
+- Tabelnya sedang dipakai orang
+- Karyawan tidak boleh dihapus lewat SQL, hanya lewat aplikasi
+- Absensinya terlalu banyak
+> Biasanya orangnya ditandai Keluar, bukan dihapus.
+?? ON DELETE CASCADE berarti...
+= Baris yang merujuk ikut terhapus
+- Penghapusan dibatalkan
+- Barisnya dipindah ke tabel cadangan
+- Kolomnya diisi nol
+> Praktis tapi berbahaya. Satu penghapusan bisa menyapu ribuan baris.
+?? Tipe data untuk kolom "sudah dibayar" di SQLite biasanya...
+= INTEGER berisi 0 atau 1
+- TEXT berisi ya, Ya, YA, atau sudah
+- REAL
+- BLOB
+> Tambahkan CHECK (lunas IN (0, 1)) supaya tidak ada isian lain.
+?? Dua orang mengubah stok yang sama pada saat bersamaan. Yang mencegah kekacauan?
+= Transaksi
+- ORDER BY
+- Komentar
+- Alias
+> Database memastikan perubahan yang satu selesai sebelum yang lain membaca angkanya.
+?? Tabel dirancang dengan satu kolom "catatan" berisi semua hal. Akibatnya nanti?
+= Sulit disaring dan dihitung
+- Pencarian jadi lebih cepat
+- Datanya lebih aman
+- Tabelnya tidak bisa dibuka
+> Hal yang ingin dihitung harus punya kolomnya sendiri.
+?? View berbeda dari tabel karena view...
+= Menyimpan query, bukan datanya
+- Tidak bisa dibaca
+- Selalu lebih cepat
+- Hanya boleh berisi satu baris data
+> Isinya selalu mengikuti data terbaru di tabel aslinya.
+
+## sq-04
+?? Kamu menulis `WITH a AS (...), b AS (SELECT ... FROM a) SELECT ... FROM b`. Artinya?
+= b boleh memakai hasil a
+- a dan b dijalankan pada tabel yang sama
+- b menimpa a
+- Harus ada tabel bernama a di database
+> CTE dibaca dari atas ke bawah, tiap langkah bisa memakai langkah sebelumnya.
+?? CTE yang dibuat dengan WITH bertahan sampai...
+= Query itu selesai
+- Database ditutup
+- Dihapus dengan DROP
+- Hari berikutnya
+> Untuk menyimpan supaya bisa dipakai lagi, buat VIEW.
+?? Hasil query panjang salah. Cara memeriksanya dengan WITH?
+= Ganti SELECT terakhir jadi `SELECT * FROM langkah1`, lalu seterusnya
+- Hapus semua WITH
+- Tambah LIMIT 1 di akhir
+- Jalankan query itu lebih dari sekali, lalu ambil hasil yang paling sering
+> Kamu bisa melihat di langkah mana angkanya mulai aneh.
+?? `RANK() OVER (ORDER BY gaji_pokok DESC)` memberi peringkat 1 kepada...
+= Yang gajinya paling besar
+- Yang gajinya paling kecil
+- Yang pertama masuk kerja
+- Yang namanya paling awal
+> DESC di dalam OVER menentukan arah peringkatnya, terpisah dari ORDER BY di akhir query.
+?? "Dua gaji tertinggi di tiap departemen." Urutan langkahnya?
+= Beri peringkat per departemen, lalu saring peringkat 1 dan 2
+- ORDER BY gaji, lalu DISTINCT departemen sebanyak dua kali
+- GROUP BY departemen, lalu LIMIT 2
+- MAX dua kali
+> LIMIT berlaku untuk seluruh hasil, bukan per kelompok.
+?? Rata-rata departemen ingin ditampilkan di samping gaji tiap orang tanpa menggabungkan tabel. Pakai...
+= `AVG(gaji_pokok) OVER (PARTITION BY departemen)`
+- `AVG(gaji_pokok) GROUP BY departemen`
+- `AVG(DISTINCT departemen)`
+- `HAVING AVG(gaji_pokok)`
+> Semua baris orangnya tetap ada, ditemani rata-rata kelompoknya.
+?? Masa kerja dihitung `(JULIANDAY('2026-12-01') - JULIANDAY(tanggal_masuk)) / 365.25`. Pembagi 365.25 karena...
+= Rata-rata panjang tahun, termasuk tahun kabisat
+- Jumlah hari kerja setahun ditambah hari libur nasional
+- Ketentuan SQLite
+- Supaya hasilnya bulat
+> Cukup untuk rata-rata. Untuk hak yang bergantung tanggal, hitung tahun penuhnya.
+?? Studi kasus turnover: alasan "Gaji" terbanyak di exit interview. Pemeriksaan berikutnya yang paling berguna?
+= Bandingkan dengan survei anonim dan gaji pasar
+- Langsung mengusulkan kenaikan gaji untuk semua
+- Menghapus alasan lainnya
+- Bertanya hanya kepada atasannya
+> Alasan pamit sering dipilih yang aman. Satu sumber saja belum cukup.
+?? Subquery yang sama ditulis tiga kali di satu query. Perbaikannya?
+= Jadikan satu CTE dan panggil namanya
+- Biarkan, database pasti mengerti maksudnya
+- Ganti jadi tiga query terpisah
+- Tambah DISTINCT di masing-masing
+> Kalau definisinya berubah, kamu hanya mengubah satu tempat.
+?? Turnover Sales 40% dan Legal 0%. Legal berisi 0 orang. Bagaimana menampilkannya?
+= Tulis tidak ada data, karena pembaginya nol
+- Tulis 0% karena memang tidak ada yang keluar
+- Tulis 100%
+- Gabungkan dengan Sales
+> NULLIF(pembagi, 0) membuat hasilnya NULL, bukan nol yang menyesatkan.
+?? Tiga orang bergaji tertinggi, dua di antaranya sama. `ROW_NUMBER()` memberi nomor...
+= 1, 2, 3
+- 1, 1, 2
+- 1, 1, 3
+- 1, 2, 2
+> ROW_NUMBER tidak mengenal seri. Untuk yang seri, urutannya ditentukan kebetulan kecuali ada kolom kedua.
+?? CTE dinamai `x1`, `x2`, `x3`. Saranmu?
+= Beri nama menurut isinya, misalnya `keluar_2026`
+- Beri nomor yang lebih panjang, misalnya `x0001`
+- Pakai satu huruf saja
+- Hapus namanya
+> Nama yang baik membuat query bisa dibaca seperti daftar langkah.
+?? Dari 45 orang Sales yang keluar, 15 karena gaji. Kepala Sales berkata "semua pergi karena gaji". Tanggapan datanya?
+= Sepertiganya, dan dua pertiga lainnya punya alasan berbeda
+- Benar, 15 orang itu banyak
+- Salah, tidak ada yang benar-benar pergi karena gajinya kecil
+- Tidak bisa dijawab dengan data
+> Sebutkan angkanya dan tampilkan alasan lain di sampingnya.
+?? Kamu ingin semua orang yang gajinya sama dengan gaji terbesar di departemennya, termasuk yang seri. Pakai...
+= RANK() = 1
+- ROW_NUMBER() = 1
+- LIMIT 1
+- MAX(nama)
+> ROW_NUMBER hanya meloloskan satu orang walaupun ada yang seri.
+?? Laporan memakai `date('now')`. Minggu depan angkanya berbeda dan atasan bingung. Solusinya?
+= Pakai tanggal acuan yang ditulis di laporan
+- Jalankan ulang tiap jam
+- Hapus kolom tanggalnya
+- Simpan hasilnya sebagai gambar tiap minggu
+> "Per 1 Desember 2026" membuat angkanya bisa dihitung ulang kapan saja.
+?? Subquery menghasilkan rata-rata 9,2 juta. Kamu mau menampilkan selisih gaji tiap orang dengannya. Caranya?
+= `gaji_pokok - (SELECT AVG(gaji_pokok) FROM karyawan WHERE status = 'Aktif')`
+- `gaji_pokok - AVG(gaji_pokok) FROM karyawan GROUP BY nama, status, gaji_pokok`
+- `AVG(gaji_pokok - gaji_pokok)`
+- `gaji_pokok WHERE AVG`
+> Mencampur AVG biasa dengan kolom per orang akan meringkas semua baris jadi satu.
+?? Menggabungkan tiga sumber bukti (data, survei, wawancara) disebut...
+= Triangulasi
+- Normalisasi
+- Agregasi
+- Rekursi
+> Kalau tiga sumber yang kelemahannya berbeda menunjuk ke arah yang sama, kesimpulannya jauh lebih kuat.
+?? Query kasusmu menemukan 3 dari 12 orang Sales keluar sebelum setahun. Pertanyaan lanjutan terbaik?
+= Bagaimana angka itu dibanding departemen lain?
+- Siapa nama ketujuh orang itu?
+- Berapa detik query-nya berjalan?
+- Apakah angkanya bisa dibulatkan?
+> Tujuh dari dua belas baru berarti kalau ada pembandingnya.
+?? `ORDER BY` di dalam CTE...
+= Tidak menjamin urutan hasil akhirnya
+- Wajib ditulis
+- Mengurutkan tabel aslinya di database
+- Mempercepat query
+> Urutan yang dilihat pembaca ditentukan oleh ORDER BY paling luar.
+?? Kesimpulan studi kasusmu ditulis "Sales harus menaikkan gaji". Kekurangan terbesarnya?
+= Tidak menyebut bukti, biaya, dan cara mengukur hasilnya
+- Terlalu pendek untuk laporan
+- Tidak menyebut nama database
+- Tidak memakai kata "signifikan" dan istilah statistik lain
+> Rekomendasi tanpa ukuran keberhasilan tidak bisa dievaluasi enam bulan kemudian.
+
+## sq-08
+?? `LAG(penjualan) OVER (ORDER BY bulan)` di bulan pertama menghasilkan...
+= NULL
+- 0
+- Penjualan bulan itu sendiri
+- Penjualan bulan terakhir
+> Tidak ada baris sebelumnya. `LAG(penjualan, 1, 0)` menggantinya jadi 0, tapi hati-hati saat dipakai sebagai pembagi.
+?? `LAG(nilai, 12) OVER (ORDER BY bulan)` pada data bulanan yang lengkap berguna untuk...
+= Membandingkan dengan bulan yang sama tahun lalu
+- Menjumlahkan 12 bulan
+- Mengambil hanya bulan Desember dari tiap tahun
+- Membuat 12 kelompok
+> Kalau ada bulan yang hilang, dua belas baris ke belakang bukan lagi bulan yang sama.
+?? Penjualan per toko per bulan. LAG tanpa PARTITION BY toko akan...
+= Membandingkan toko satu dengan toko lain
+- Menghasilkan error
+- Tetap benar
+- Menghasilkan NULL untuk semua barisnya
+> Tiap toko butuh jendelanya sendiri: PARTITION BY toko ORDER BY bulan.
+?? `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` menghasilkan...
+= Total berjalan dari baris pertama
+- Total seluruh data
+- Total baris ini saja
+- Total dari baris ini sampai akhir
+> Menulisnya dengan jelas lebih aman daripada mengandalkan bawaan, terutama kalau ada tanggal kembar.
+?? Dua baris punya tanggal sama. `SUM(x) OVER (ORDER BY tanggal)` memberi angka yang sama di keduanya. Kenapa?
+= Bingkai bawaannya RANGE, baris yang seri dihitung bersama
+- SUM salah menghitung
+- Salah satunya dibuang
+- Tanggalnya berupa teks, jadi dianggap satu nilai yang sama
+> Pakai ROWS atau tambahkan kolom kedua di ORDER BY supaya tiap baris punya urutannya sendiri.
+?? Persentase tiap produk dari total kategorinya: `100.0 * nilai / ...`
+= `SUM(nilai) OVER (PARTITION BY kategori)`
+- `SUM(nilai) OVER ()`
+- `SUM(nilai)`
+- `MAX(nilai) OVER (PARTITION BY produk)`
+> OVER () tanpa isi memberi total seluruh data, bukan total kategori.
+?? Kamu ingin nilai per kelompok pelanggan: 10% teratas. Fungsi yang cocok?
+= `NTILE(10)`, lalu ambil kelompok 1
+- `LAG(10)`
+- `RANK() = 10`
+- `LIMIT 10`
+> Urutkan dari besar ke kecil di dalam OVER supaya kelompok 1 adalah yang tertinggi.
+?? Window function boleh ditulis di bagian mana?
+= SELECT dan ORDER BY
+- WHERE dan GROUP BY
+- FROM dan JOIN
+- Di mana saja
+> Ia dihitung setelah WHERE, GROUP BY, dan HAVING selesai.
+?? Menggabungkan GROUP BY dan window: `SUM(SUM(nilai)) OVER ()` berarti...
+= Total dari semua kelompok
+- Salah ketik
+- Nilai dikuadratkan
+- Total kelompok terbesar
+> SUM dalam meringkas per kelompok, SUM luar menjumlahkan semua ringkasan itu.
+?? `FIRST_VALUE(tanggal) OVER (PARTITION BY pelanggan_id ORDER BY tanggal)` memberi...
+= Tanggal pesanan pertama pelanggan itu, di semua barisnya
+- Tanggal terbaru
+- Pelanggan pertama yang tercatat di tabel, untuk semua orang
+- Satu baris per pelanggan
+> Berguna untuk menghitung berapa hari sejak pesanan pertama.
+?? Total berjalan di grafik harus mulai dari nol lagi tiap tahun. Tambahkan...
+= `PARTITION BY tahun`
+- `WHERE tahun = 2026`
+- `ORDER BY tahun DESC`
+- `GROUP BY bulan`
+> Partisi memulai ulang hitungan di tiap kelompok.
+?? Rata-rata bergerak 7 hari dipakai untuk penjualan harian karena...
+= Meratakan perbedaan hari kerja dan akhir pekan
+- Tujuh adalah angka keberuntungan
+- SQLite membatasi tujuh baris
+- Supaya penjualannya terlihat naik terus di grafik
+> Tiap jendela tujuh hari memuat tepat satu Sabtu dan satu Minggu.
+?? Peringkat 1, 2, 2, 3 dihasilkan oleh...
+= DENSE_RANK
+- RANK
+- ROW_NUMBER
+- NTILE
+> RANK akan memberi 1, 2, 2, 4.
+?? Data punya baris ganda: kode sama, waktu input berbeda. Cara mengambil yang terbaru saja?
+= ROW_NUMBER per kode, urut waktu DESC, ambil nomor 1
+- DISTINCT kode
+- GROUP BY waktu, lalu HAVING COUNT(*) sama dengan satu
+- LIMIT 1
+> Pola ini dipakai hampir di semua proses pembersihan data dari sistem.
+?? `PERCENT_RANK()` bernilai 0,9 untuk seseorang. Artinya?
+= Sekitar 90% orang lain berada di bawahnya
+- Nilainya 90
+- Ia berada di peringkat ke-90 dari semua orang
+- Kesalahan 10%
+> Nilainya dari 0 untuk yang terbawah sampai 1 untuk yang teratas, kalau urutannya dari kecil ke besar.
+?? Jendela bernama: `WINDOW w AS (PARTITION BY kota ORDER BY tanggal)`. Gunanya?
+= Dipakai beberapa fungsi tanpa menulis ulang
+- Membuat jendela baru di layar
+- Menyimpan hasilnya ke tabel
+- Mempercepat database itu secara permanen
+> `AVG(x) OVER w, SUM(x) OVER w` lebih ringkas dan pasti memakai aturan yang sama.
+?? Kenaikan persen dihitung `(nilai - LAG(nilai)) / LAG(nilai)`. Yang harus dijaga?
+= Pembagi nol atau NULL, dan pembagian bilangan bulat
+- Jumlah bulannya harus genap
+- Nilainya harus diurutkan menurun sebelum dikurangi satu sama lain
+- Tidak ada yang perlu dijaga
+> Kalikan 1.0 dan bungkus pembaginya dengan NULLIF(..., 0).
+?? `LEAD(tanggal) OVER (PARTITION BY pelanggan_id ORDER BY tanggal)` memberi...
+= Tanggal pesanan berikutnya
+- Tanggal pesanan sebelumnya
+- Tanggal pesanan terakhir
+- Tanggal hari ini
+> Selisihnya dengan tanggal sekarang menunjukkan jarak antarpesanan.
+?? Hasil window function mau diringkas lagi per departemen. Caranya?
+= Bungkus query itu dalam CTE, lalu GROUP BY di luar
+- Tulis GROUP BY setelah OVER
+- Taruh window function itu langsung di dalam HAVING
+- Tidak bisa dilakukan
+> Window dan ringkasan di tingkat yang sama saling mengganggu. Pisahkan jadi dua langkah.
+?? Kapan GROUP BY lebih tepat daripada window function?
+= Saat yang dibutuhkan hanya satu baris per kelompok
+- Saat ingin mempertahankan detail di tiap barisnya
+- Saat membandingkan dengan baris sebelumnya
+- Saat memberi peringkat di dalam kelompok
+> Memakai window lalu DISTINCT untuk hal yang sama hanya membuat database bekerja lebih keras.

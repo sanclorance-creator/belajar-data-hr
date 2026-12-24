@@ -313,6 +313,7 @@ if (slug === 'progres') {
   byId('progress-reset').onclick = () => {
     if (!confirm('Hapus semua progres di perangkat ini?')) return
     store.reset()
+    try { localStorage.removeItem('bdh:kuis'); localStorage.removeItem('bdh:praktik') } catch { /* mode privat */ }
     pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
 }

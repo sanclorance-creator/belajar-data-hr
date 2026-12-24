@@ -1,0 +1,365 @@
+## da-07
+?? Kamu punya penjualan 12 bulan untuk 4 toko. Grafik yang paling mudah dibaca?
+= Garis: satu berwarna, tiga lainnya abu-abu
+- Empat diagram lingkaran yang ditaruh berdampingan
+- Batang tiga dimensi dengan 48 batang
+- Tabel berwarna pelangi
+> Garis menunjukkan arah, dan warna mengarahkan mata ke toko yang sedang dibicarakan.
+?? Nama departemen panjang-panjang dan bertabrakan di sumbu bawah. Solusinya?
+= Pakai batang mendatar
+- Miringkan tulisannya 90 derajat
+- Perkecil hurufnya sampai muat
+- Singkat jadi satu huruf
+> Batang mendatar memberi ruang untuk nama yang panjang dan tetap mudah dibandingkan.
+?? Batang di grafikmu urut abjad. Kapan sebaiknya diurutkan menurut nilai?
+= Hampir selalu, kecuali yang punya urutan alami
+- Tidak pernah, karena urutan abjad selalu lebih rapi dibaca
+- Hanya kalau ada lebih dari 20 batang
+- Hanya kalau grafiknya dicetak
+> Urutan menurut nilai langsung menjawab mana yang terbesar.
+?? Dua sumbu tegak dengan skala berbeda dalam satu grafik berisiko karena...
+= Titik potong garisnya terlihat bermakna, padahal bukan
+- Excel tidak bisa mencetak grafik yang sumbunya lebih dari satu
+- Warnanya terbatas dua
+- Datanya jadi dijumlahkan
+> Dua grafik yang ditumpuk dengan sumbu waktu yang sama lebih jujur.
+?? Mana judul yang berisi temuan?
+= "Sales kehilangan 4 dari 10 orang tahun ini"
+- "Grafik turnover per departemen"
+- "Data turnover 2026"
+- "Analisis turnover karyawan perusahaan"
+> Orang yang hanya membaca judulnya sudah mendapat isinya.
+?? Kartu di dashboard menampilkan "Engagement 3,6". Yang membuatnya berguna?
+= Perbandingan dengan target atau periode lalu
+- Ikon wajah tersenyum
+- Bayangan dan sudut membulat di belakang kartunya
+- Tiga angka di belakang koma
+> 3,6 bisa baik atau buruk tergantung pembandingnya.
+?? Kapan sumbu grafik garis boleh tidak dimulai dari nol?
+= Saat yang ingin ditunjukkan perubahan, dan skalanya tertulis jelas
+- Tidak pernah boleh
+- Selalu, supaya naik turunnya terlihat sedramatis mungkin di layar
+- Hanya untuk data uang
+> Panjang batang harus dari nol karena panjangnya yang dibaca. Garis dibaca dari kemiringannya.
+?? Conditional Formatting skala warna paling pas untuk...
+= Tabel angka yang ingin cepat terlihat mana yang tinggi dan rendah
+- Tabel berisi nama orang
+- Judul laporan
+- Data yang hanya satu baris, supaya tidak terlihat sepi di layar
+> Seperti peta panas. Pakai satu arah warna, bukan pelangi.
+?? Orang buta warna merah-hijau membaca laporanmu. Yang harus dilakukan?
+= Tambahkan tanda atau tulisan selain warna
+- Pakai merah dan hijau yang lebih terang
+- Hapus semua grafiknya
+- Kirim versi hitam putih khusus untuknya
+> Kira-kira satu dari dua belas laki-laki sulit membedakan merah dan hijau. Panah atau kata "turun" membantu semua orang.
+?? Dashboard berisi 14 grafik. Masukan pertamamu?
+= Tanyakan keputusannya, lalu sisakan yang mendukung
+- Tambah satu halaman supaya semuanya terlihat lebih lega
+- Perkecil semuanya supaya muat
+- Ganti semuanya jadi diagram lingkaran
+> Dashboard yang menjawab segalanya biasanya tidak menjawab apa pun.
+?? Histogram gaji hanya punya 3 batang. Masalahnya?
+= Rentang tiap batang terlalu lebar, bentuk sebarannya tersembunyi
+- Histogram harus punya tepat 10 batang supaya hitungannya dianggap sah
+- Gajinya terlalu besar
+- Datanya harus diurutkan dulu
+> Coba beberapa lebar rentang. Bentuk yang muncul di banyak pilihan biasanya memang nyata.
+?? Sparkline adalah...
+= Grafik mini di dalam satu sel
+- Warna otomatis untuk angka minus
+- Garis tepi tabel yang berkedip
+- Efek transisi antar slide
+> Cocok di samping angka pada tabel, untuk menunjukkan arah tanpa memakan tempat.
+?? Grafik batang bertumpuk 100% paling tepat untuk...
+= Membandingkan komposisi antar kelompok
+- Membandingkan jumlah total antar kelompok
+- Menunjukkan hubungan dua angka
+- Menunjukkan sebaran satu angka
+> Karena semua batang sama panjang, total aslinya tidak terlihat. Tulis jumlah datanya di samping nama kelompok.
+?? Kamu menghapus garis kisi, bingkai, dan latar abu-abu dari grafik. Tujuannya?
+= Mata langsung ke datanya
+- Supaya filenya lebih kecil
+- Supaya bisa diedit di Word
+- Karena Excel menyarankannya
+> Semua yang tidak membawa informasi hanya menambah pekerjaan bagi pembaca.
+?? Legenda berisi enam warna. Alternatif yang lebih mudah dibaca?
+= Tulis nama langsung di ujung tiap garis
+- Tebalkan garisnya
+- Pindahkan legendanya ke bawah grafik
+- Tambahkan enam warna lagi
+> Pembaca tidak perlu bolak-balik mencocokkan warna.
+?? Grafik menunjukkan penjualan November turun tajam, padahal datanya baru sampai tanggal 12. Perbaikannya?
+= Beri tanda bahwa November belum lengkap, atau keluarkan
+- Kalikan angkanya dengan 2,5 supaya grafiknya terlihat wajar
+- Biarkan, pembaca pasti mengerti
+- Mulai sumbunya dari angka lebih tinggi
+> Periode yang belum penuh selalu tampak seperti penurunan.
+?? Untuk presentasi 5 menit, berapa pesan utama per grafik?
+= Satu
+- Tiga sampai lima
+- Sebanyak datanya
+- Tidak perlu ada pesan
+> Kalau ada dua pesan, buat dua grafik. Tiap grafik menjawab satu pertanyaan.
+?? Diagram pencar (scatter) memperlihatkan titik yang berkumpul naik ke kanan. Artinya?
+= Kalau satu angka tinggi, yang lain cenderung ikut tinggi
+- Yang satu pasti menyebabkan yang lain ikut naik juga
+- Datanya salah
+- Tidak ada hubungan sama sekali
+> Arahnya positif. Soal sebab akibat butuh bukti lain.
+?? Atasan ingin melihat pencapaian terhadap target per toko. Yang paling jelas?
+= Batang pencapaian dengan garis penanda target
+- Diagram lingkaran pencapaian
+- Jarum speedometer untuk tiap toko
+- Grafik radar
+> Speedometer memakan tempat besar untuk satu angka. Batang dan garis target bisa dibandingkan sekaligus.
+?? Dashboard dibuka di laptop kecil dan angkanya tidak terlihat. Yang seharusnya dilakukan sejak awal?
+= Mencobanya di layar pembacanya sebelum dibagikan
+- Meminta semua orang membeli layar yang lebih besar
+- Mengirimnya sebagai foto
+- Memakai huruf yang lebih tipis
+> Lihat hasil kerjamu seperti yang dilihat pembaca, bukan seperti di layarmu.
+
+## da-08
+?? Gaji lima orang: 6, 6, 7, 8, dan 43 juta. Ukuran pemusatan yang paling mewakili?
+= Median, 7 juta
+- Rata-rata, 14 juta
+- Nilai terbesar, 43 juta
+- Rata-rata dari terkecil dan terbesar
+> Satu angka besar menarik rata-rata jauh ke atas. Empat dari lima orang bergaji di bawah rata-ratanya.
+?? Simpangan baku kelompok A 0,3 dan B 1,2, rata-ratanya sama. Artinya?
+= Jawaban di kelompok B lebih beragam
+- Kelompok B lebih baik
+- Kelompok A datanya lebih banyak
+- Kelompok B salah dihitung
+> Rata-rata yang sama bisa menyembunyikan kelompok yang terbelah dua.
+?? p-value 0,03 paling tepat diartikan...
+= Kalau sebenarnya tidak ada beda, hasil begini jarang muncul
+- Peluang hipotesisnya benar 97% dan peluang salahnya tinggal 3%
+- Bedanya besar dan penting
+- Ada 3% kesalahan di datanya
+> p bukan peluang hipotesis dan bukan ukuran besarnya beda.
+?? Sampel 20 orang, bedanya 0,8 simpangan baku, p = 0,08. Kesimpulan yang adil?
+= Bedanya tampak besar, tapi datanya belum cukup untuk memastikan
+- Terbukti tidak ada beda, karena p-nya lebih besar dari batas 0,05
+- Terbukti ada beda
+- Penelitiannya gagal
+> Tidak signifikan tidak sama dengan tidak ada beda, apalagi dengan sampel kecil.
+?? Selang kepercayaan 95% untuk beda rata-rata adalah -0,1 sampai 0,9. Artinya?
+= Nol masih mungkin, jadi arahnya belum pasti
+- Bedanya pasti 0,4
+- 95% orang punya beda yang jatuh di rentang itu
+- Bedanya terbukti negatif
+> Selang yang memuat nol berarti data masih cocok dengan "tidak ada beda".
+?? Menguji 20 pertanyaan survei sekaligus dan menemukan satu yang p < 0,05. Hati-hati karena...
+= Satu dari 20 bisa muncul hanya karena kebetulan
+- Dua puluh uji tidak boleh dilakukan di Excel
+- Yang lain otomatis salah
+- p-value harus dikali 20 supaya dampaknya terlihat besar
+> Tentukan pertanyaan utamanya sebelum melihat data, atau turunkan batasnya.
+?? r = 0 antara usia dan kinerja. Yang bisa disimpulkan?
+= Tidak ada hubungan garis lurus, tapi bisa ada pola lain
+- Pasti tidak ada hubungan apa pun di antara keduanya
+- Datanya salah
+- Usia menyebabkan kinerja turun
+> Kinerja bisa naik lalu turun lagi. Selalu lihat grafiknya.
+?? Dua belas orang keluar dari Sales. Persentase alasan "Gaji" 33%. Berapa orangnya?
+= 4 orang
+- 33 orang
+- 3 atau 5 orang, tidak bisa dipastikan
+- 12 orang
+> 33% dari 12 adalah 4. Menulis "4 dari 12" lebih jujur daripada persentase saat jumlahnya kecil.
+?? Uji chi-square dipakai untuk...
+= Melihat kaitan dua variabel kategori
+- Membandingkan rata-rata dua kelompok
+- Mencari hubungan dua angka
+- Meramal nilai bulan depan
+> Misalnya departemen dan status keluar. Datanya jumlah orang, bukan rata-rata.
+?? Regresi: Kinerja = 2,1 + 0,4 x Engagement. Artinya?
+= Engagement naik 1 poin, kinerja rata-rata lebih tinggi 0,4
+- Engagement menjelaskan 40% kinerja
+- Kinerja minimal 2,1
+- Menaikkan engagement pasti menaikkan kinerja setiap orang
+> 0,4 adalah kemiringannya. Kalimat sebab akibat butuh rancangan penelitian yang mendukung.
+?? R kuadrat 0,16 berarti...
+= Model menjelaskan 16% dari naik turunnya hasil
+- Korelasinya 0,16
+- 16% datanya salah
+- Modelnya salah untuk 84% orang yang ada di datanya
+> Untuk perilaku manusia, 16% bukan hal kecil. Korelasinya akar dari itu, yaitu 0,4.
+?? Hanya 40% karyawan yang mengisi survei. Risiko terbesarnya?
+= Yang tidak mengisi mungkin berbeda pendapat dengan yang mengisi
+- Rata-ratanya tidak bisa dihitung sebelum semua orang mengisinya
+- Datanya otomatis tidak sah
+- Hasilnya harus dikali 2,5
+> Bandingkan tingkat pengisian tiap departemen. Departemen yang diam bisa jadi yang paling bermasalah.
+?? Rata-rata skor 7 item survei layak dipakai kalau...
+= Item-itemnya mengukur hal yang sama
+- Semua orang memberi jawaban yang sama
+- Jumlah itemnya genap
+- Skalanya 1 sampai 10
+> Kalau item terbalik lupa dibalik, skornya saling meniadakan.
+?? Data 5.000 pelanggan menunjukkan beda 0,02 poin dengan p < 0,001. Komentarmu?
+= Nyata tapi terlalu kecil untuk dipedulikan
+- Temuan besar yang harus segera ditindaklanjuti
+- Pasti salah hitung
+- Harus diuji ulang sampai p-nya besar
+> Dengan data sangat banyak, beda sekecil apa pun jadi signifikan. Lihat ukurannya.
+?? Cohen's d 0,2, 0,5, dan 0,8 kira-kira berarti...
+= Kecil, sedang, besar
+- Salah, ragu, benar
+- 20%, 50%, 80% orang
+- Rendah, tinggi, sempurna
+> Patokan kasar. Di bidang tertentu efek 0,2 sudah sangat berarti, misalnya kalau murah dan mengenai banyak orang.
+?? Kelompok yang ikut pelatihan sukarela kinerjanya naik. Untuk menyimpulkan sebab akibat, idealnya...
+= Peserta dan pembanding dipilih acak
+- Pesertanya ditambah jadi seribu
+- Diukur dengan skala yang lebih panjang
+- Dianalisis dengan aplikasi berbayar
+> Pengacakan membuat kedua kelompok setara sejak awal, termasuk hal yang tidak kita ukur.
+?? Kuartil bawah gaji 7 juta, median 8 juta, kuartil atas 11 juta. Artinya?
+= Separuh orang bergaji antara 7 dan 11 juta
+- Rata-ratanya 9 juta
+- Gaji tertinggi 11 juta
+- Seperempat orang bergaji tepat 8 juta rupiah
+> Kuartil membagi data jadi empat bagian sama banyak.
+?? Seorang peserta menjawab 5 untuk semua item, termasuk item terbalik. Kemungkinan besar...
+= Ia menjawab tanpa membaca
+- Ia sangat puas
+- Skalanya terlalu pendek
+- Item terbaliknya salah tulis
+> Jawaban yang bertentangan adalah tanda. Tentukan aturan membuangnya sebelum melihat hasil.
+?? STDEV.S dan STDEV.P berbeda karena...
+= .S untuk sampel, .P untuk seluruh populasi
+- .S untuk angka kecil, .P untuk angka besar
+- .S lebih baru daripada .P
+- .P hanya untuk persentase
+> Hampir selalu pakai STDEV.S, karena datamu biasanya mewakili kelompok yang lebih luas.
+?? Skor engagement Sales 3,1 dari 8 responden, Operasional 3,4 dari 60. Yang lebih bisa dipercaya?
+= Operasional, karena respondennya lebih banyak
+- Sales, karena lebih sedikit jadi lebih teliti
+- Sama saja
+- Yang skornya lebih tinggi
+> Rata-rata dari delapan orang bisa berubah banyak kalau satu orang saja berganti jawaban.
+
+## da-10
+?? Kapan rumus biasa lebih baik daripada Power Query?
+= Saat hasilnya harus langsung berubah begitu satu angka diganti
+- Saat menggabungkan 30 file
+- Saat data mentahnya berantakan
+- Saat langkahnya diulang tiap bulan
+> Power Query baru berubah setelah di-Refresh. Untuk skenario yang diutak-atik, rumus lebih cocok.
+?? Panel Applied Steps berguna karena...
+= Tiap langkah bisa dilihat, diubah, atau dihapus
+- Data aslinya ikut berubah
+- Langkahnya otomatis dicetak
+- Rumus Excel di sheet ditulis ulang di sana
+> Data sumber tidak pernah disentuh. Yang disimpan adalah resepnya.
+?? Merge dengan Left Outer menghasilkan baris lebih banyak daripada tabel kiri. Kenapa?
+= Kunci di tabel kanan ada yang kembar
+- Left Outer selalu menambah satu baris kosong
+- Tabel kirinya kosong
+- Kolomnya belum diberi nama
+> Tiap baris kiri digandakan sebanyak pasangannya di kanan. Hapus duplikat kunci di tabel kanan dulu.
+?? Append berbeda dari Merge karena Append...
+= Menumpuk baris ke bawah
+- Menambah kolom ke samping
+- Menghapus baris yang sama
+- Mengurutkan data
+> Append untuk data sejenis dari periode berbeda. Merge untuk melengkapi kolom dari tabel lain.
+?? Folder berisi file Januari sampai Juni. Di bulan Juli filenya ditambah. Yang harus dilakukan?
+= Klik Refresh
+- Mengulang semua langkah dari awal
+- Menambah satu query baru untuk Juli
+- Menyalin isi Juli dengan tangan
+> Itu alasan memakai From Folder: file baru ikut terbaca selama bentuknya sama.
+?? Rekanmu membuka filenya dan muncul error "DataSource.NotFound". Penyebabnya?
+= Alamat folder di query menunjuk ke komputermu
+- Excel-nya belum aktif
+- Kolom di filenya terlalu banyak untuk dimuat
+- Filenya terlalu baru
+> Simpan alamat folder di satu sel atau parameter, supaya mudah diganti.
+?? Pivot dan Unpivot: mana yang mengubah tabel melebar jadi memanjang?
+= Unpivot
+- Pivot
+- Transpose
+- Group By
+> Kolom Januari sampai Desember jadi dua kolom: Bulan dan Nilai.
+?? Group By di Power Query setara dengan...
+= PivotTable sederhana yang hasilnya berupa tabel
+- Mengurutkan data
+- Menyaring data
+- Menggabungkan semua file yang ada di satu folder
+> Pilih kolom kelompoknya, lalu ukurannya: Count Rows, Sum, Average.
+?? Kenapa langkah "Changed Type" otomatis di awal sering jadi masalah?
+= Kalau nama kolom berubah bulan depan, langkah itu gagal
+- Langkah itu menghapus data
+- Langkah itu membuat file terkunci
+- Langkah itu mengubah file sumbernya secara permanen
+> Hapus yang otomatis, lalu atur tipe data sekali saja di akhir untuk kolom yang dipakai.
+?? Untuk menambahkan kolom "Besar" kalau nilai di atas 1 juta dan "Kecil" kalau tidak, pilih...
+= Add Column, Conditional Column
+- Transform, Transpose
+- Home, Keep Rows
+- View, Advanced Editor saja
+> Conditional Column membuat rumus if untukmu. Hasil rumusnya bisa dilihat dan dipelajari.
+?? Bahasa M membedakan huruf besar dan kecil. Akibatnya?
+= "Sales" dan "sales" dianggap berbeda saat digabung
+- Semua nama kolom harus huruf kecil
+- Angka tidak bisa dibaca
+- Semua rumus M harus ditulis dengan huruf kapital
+> Samakan dulu dengan Transform, Format, lowercase atau Capitalize Each Word.
+?? Kolom hasil Merge menampilkan kata "Table" di tiap baris. Langkah berikutnya?
+= Klik ikon dua panah untuk memilih kolom yang diambil
+- Menghapus kolomnya
+- Mengulang Merge dari awal
+- Mengganti tipe data kolomnya jadi teks supaya terbaca
+> Tiap sel berisi tabel kecil hasil pencocokan. Expand mengambil kolom yang kamu butuhkan.
+?? Left Anti dipakai untuk...
+= Mencari baris di tabel kiri yang tidak punya pasangan
+- Menggabungkan semua baris dari dua tabel
+- Menghapus kolom kiri
+- Membalik urutan tabel
+> Misalnya kode produk di penjualan yang tidak ada di daftar produk.
+?? File yang digabung punya satu baris judul laporan di atas nama kolomnya. Langkahnya?
+= Remove Top Rows, lalu Use First Row as Headers
+- Append file itu dengan versi yang tidak punya judul
+- Unpivot semua kolom
+- Hapus kolom pertama
+> Lakukan di Transform Sample File, supaya berlaku untuk semua file di folder.
+?? Query memuat 800 ribu baris dan Excel jadi berat. Pilihan yang tepat?
+= Muat ke Data Model, atau ringkas dulu
+- Bagi ke beberapa sheet
+- Kurangi jumlah warna dan garis di sheet-nya
+- Simpan sebagai .csv
+> Data Model bisa menampung jauh lebih banyak daripada sheet, dan PivotTable tetap bisa dipakai.
+?? Hasil Refresh tiba-tiba kosong tanpa pesan error. Dugaan pertama?
+= Ada langkah saringan yang tidak lagi cocok dengan data baru
+- Laptopnya kehabisan baterai
+- Power Query sudah kedaluwarsa dan perlu dipasang ulang
+- Kolomnya terlalu lebar
+> Misalnya saringan "tahun = 2025". Periksa Applied Steps satu per satu sampai datanya hilang.
+?? Kenapa memberi nama jelas pada tiap langkah itu berguna?
+= Enam bulan lagi kamu masih mengerti maksudnya
+- Query jadi lebih cepat
+- Excel mewajibkannya
+- Supaya langkahnya berjalan menurut urutan abjad
+> "Buang pesanan uji coba" lebih jelas daripada "Filtered Rows3".
+?? Kolom angka berisi "1.250,50" dari sistem Indonesia, dan Power Query memberi Error. Solusinya?
+= Change Type, Using Locale, pilih Indonesia
+- Hapus barisnya
+- Ganti semua angka jadi nol
+- Ubah pengaturan Windows di komputer semua orang
+> Using Locale memberi tahu cara membaca titik dan koma, tanpa bergantung pada setelan komputer.
+?? Mana urutan yang paling hemat untuk data besar?
+= Buang kolom dan baris yang tidak perlu dulu, baru Merge
+- Merge dulu, baru buang yang tidak perlu
+- Urutkan dulu, lalu Unpivot, lalu urutkan lagi
+- Urutannya tidak berpengaruh
+> Makin sedikit data yang dibawa, makin cepat langkah berikutnya.
+?? Power Query dan makro (VBA) sama-sama mengotomatiskan. Kelebihan Power Query untuk mengolah data?
+= Langkahnya terlihat dan bisa diubah tanpa menulis kode
+- Bisa mengirim email sendiri
+- Bisa mengklik tombol dan mengisi formulir di aplikasi lain
+- Bisa dipakai tanpa Excel
+> VBA unggul untuk mengendalikan Excel-nya. Untuk mengolah data, Power Query lebih mudah dirawat.

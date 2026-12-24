@@ -221,7 +221,7 @@ Karena rumusnya sudah melihat jawabannya. Ketepatan yang jujur hanya bisa diukur
 > Goal Seek berjalan mundur dari hasil ke satu sel asumsi.
 ?? Apa kelebihan Data Table dua arah dibanding Goal Seek?
 = Menampilkan hasil untuk banyak kombinasi sekaligus
-- Bisa mengubah tiga asumsi sekaligus
+- Bisa mengubah tiga asumsi atau lebih sekaligus
 - Selalu menemukan nilai terbaik
 - Tidak membutuhkan rumus
 > Kamu melihat seluruh peta, termasuk seberapa dekat dengan daerah rugi.
@@ -232,28 +232,28 @@ Karena rumusnya sudah melihat jawabannya. Ketepatan yang jujur hanya bisa diukur
 - Grafik yang perlu diberi judul
 > Solver mencari kombinasi terbaik yang tidak melanggar satu pun batasan.
 ?? Cara paling jujur menguji ramalan?
-= Menyembunyikan beberapa bulan terakhir, lalu membandingkannya
+= Menyembunyikan beberapa bulan terakhir untuk mengujinya
 - Menghitung kecocokan dengan data yang dipakai belajar
 - Meminta pendapat atasan
 - Memakai cara yang paling rumit
 > Bulan yang disembunyikan mewakili masa depan yang sebenarnya belum terlihat.
 ?? MAPE sebesar 10 persen berarti apa?
 = Rata-rata ramalannya meleset 10 persen dari kenyataan
-- Peluang ramalannya benar 10 persen
+- Peluang ramalannya benar hanya 10 persen tiap bulannya
 - Penjualan akan naik 10 persen
 - Ada 10 persen data yang hilang
 > MAPE menjumlahkan kesalahan tanpa melihat arahnya, lalu merata-ratakannya.
 ?? Ramalan "sama dengan bulan yang sama tahun lalu" gagal di data grosir ini. Penyebab utamanya?
 = Ramadan jatuh di bulan yang berbeda tiap tahun
 - Datanya kurang dari sepuluh tahun
-- Excel tidak mengenal bulan Februari
+- Excel tidak mengenal bulan Februari yang harinya 28
 - Penjualannya terlalu kecil
 > Ramadan maju sekitar sebelas hari tiap tahun, jadi puncaknya berpindah bulan.
 ?? Kenapa cara "ulangi bulan terakhir" tetap dihitung walaupun sederhana?
 = Jadi patokan: cara lain harus bisa mengalahkannya
 - Karena selalu paling tepat
 - Karena diwajibkan oleh Excel
-- Karena tidak membutuhkan data
+- Karena tidak membutuhkan data dan selalu benar
 > Kalau cara yang rumit kalah dari yang termalas, kerumitannya tidak ada gunanya.
 ?? Atasan meminta satu angka untuk penjualan bulan depan. Jawaban terbaik?
 = Satu angka beserta rentangnya dan asumsi yang dipakai

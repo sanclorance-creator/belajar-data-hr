@@ -18,10 +18,10 @@
    "id": "hr-06-02",
    "q": "Menurut model JD-R, apa yang paling mendorong engagement?",
    "options": [
-    "Menambah sumber daya kerja, seperti dukungan atasan, umpan balik, dan kesempatan belajar",
+    "Menambah sumber daya kerja, seperti dukungan atasan dan umpan balik",
     "Menambah beban kerja",
     "Menaikkan target",
-    "Mengurangi jumlah rapat tim"
+    "Mengurangi jumlah rapat tim dan menghapus semua target kerja bulanan"
    ],
    "answer": 0,
    "explain": "Tuntutan berlebih memicu burnout, sedangkan sumber daya mendorong engagement dan menjadi penyangga saat tuntutan tinggi."
@@ -43,9 +43,9 @@
    "q": "Bagaimana WHO memasukkan burnout di ICD-11?",
    "options": [
     "Sebagai gangguan jiwa berat",
-    "Sebagai fenomena pekerjaan akibat stres kerja kronis yang tidak berhasil dikelola, bukan kondisi medis",
+    "Sebagai fenomena pekerjaan, bukan kondisi medis",
     "Sebagai penyakit menular",
-    "Burnout tidak tercantum di ICD-11"
+    "Sebagai gangguan kecemasan yang perlu dirawat"
    ],
    "answer": 1,
    "explain": "Tiga dimensinya: kelelahan, sinisme/jarak mental, dan penurunan efikasi profesional. HR memperbaiki kondisi kerja, bukan mendiagnosis."
@@ -54,9 +54,9 @@
    "id": "hr-06-05",
    "q": "Psychological safety (Amy Edmondson) adalah...",
    "options": [
-    "Keamanan fisik di tempat kerja",
+    "Keamanan fisik di tempat kerja, seperti helm, rambu, dan jalur evakuasi",
     "Jaminan tidak akan di-PHK",
-    "Keyakinan bersama di tim bahwa aman untuk bertanya, mengakui kesalahan, atau berbeda pendapat tanpa dipermalukan",
+    "Keyakinan bahwa aman untuk bertanya dan mengakui kesalahan di tim",
     "Program konseling karyawan"
    ],
    "answer": 2,
@@ -91,7 +91,7 @@
    "q": "Item survei \"Atasan saya adil dan komunikatif\" melanggar prinsip apa?",
    "options": [
     "Bahasa sederhana",
-    "Tidak mengarahkan",
+    "Tidak boleh menyebut kata atasan di dalam survei",
     "Satu hal per item (item ini double-barreled)",
     "Item terbalik"
    ],
@@ -103,9 +103,9 @@
    "q": "Kenapa survei tanpa tindak lanjut bisa lebih buruk daripada tidak survei sama sekali?",
    "options": [
     "Karena biayanya terbuang",
-    "Karena data survei pasti bocor",
+    "Data surveinya pasti bocor ke perusahaan lain",
     "Karena hasilnya selalu negatif",
-    "Karena karyawan belajar suaranya tidak didengar, dan partisipasi survei berikutnya turun"
+    "Karyawan belajar bahwa suaranya tidak didengar"
    ],
    "answer": 3,
    "explain": "Bagikan hasil, diskusikan di tiap tim, pilih 1–3 tindakan konkret, lalu ukur ulang."
@@ -115,9 +115,9 @@
    "q": "Urutan penyelesaian perselisihan hubungan industrial menurut UU 2/2004 adalah...",
    "options": [
     "Pengadilan, mediasi, bipartit",
-    "Bipartit, lalu tripartit (mediasi/konsiliasi/arbitrase), lalu Pengadilan Hubungan Industrial",
+    "Bipartit, lalu tripartit, lalu Pengadilan Hubungan Industrial",
     "Tripartit, lalu bipartit, lalu pengadilan",
-    "Langsung ke Pengadilan Hubungan Industrial"
+    "Langsung ke Pengadilan Hubungan Industrial tanpa perundingan"
    ],
    "answer": 1,
    "explain": "Bipartit (berunding langsung, maksimal 30 hari kerja) adalah tahap pertama. Sebagian besar masalah sebaiknya selesai di sana."

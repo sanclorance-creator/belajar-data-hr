@@ -274,7 +274,7 @@ LIMIT 5;
 ===KUIS===
 ?? Apa beda utama `GROUP BY` dan `OVER (PARTITION BY ...)`?
 = `GROUP BY` melebur baris, `PARTITION BY` mempertahankan semuanya
-- `GROUP BY` untuk angka, `PARTITION BY` untuk teks
+- `GROUP BY` untuk angka, `PARTITION BY` hanya untuk teks dan tanggal
 - `PARTITION BY` hanya bisa dipakai bersama `COUNT`
 - `GROUP BY` lebih baru daripada `PARTITION BY`
 > Window function menempelkan hasil hitungan ke setiap baris, jadi jumlah barisnya tidak berubah.
@@ -298,7 +298,7 @@ LIMIT 5;
 > Bagi menurut orangnya, urutkan dari yang terbaru, lalu ambil nomor 1.
 ?? `SUM(masuk) OVER (ORDER BY bulan)` menghasilkan apa?
 = Jumlah dari bulan pertama sampai bulan di baris itu
-- Jumlah semua bulan, sama di setiap baris
+- Jumlah semua bulan sekaligus, sama di setiap barisnya
 - Jumlah bulan itu dan bulan berikutnya
 - Jumlah masuk per bulan yang diurutkan
 > Begitu ada `ORDER BY`, penjumlahannya bertahap. Tanpa `ORDER BY`, hasilnya total keseluruhan.

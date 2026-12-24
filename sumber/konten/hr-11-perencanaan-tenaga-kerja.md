@@ -223,7 +223,7 @@ Satu pekerjaan memakan 45 menit dan datang 4.000 kali setahun. Berapa orang yang
 ?? Jam kerja efektif dihitung sekitar 75 persen dari 8 jam karena apa?
 = Ada rapat, email, dan jeda yang tidak terhindarkan
 - Karyawan biasanya malas
-- Undang-undang membatasi kerja 6 jam
+- Undang-undang membatasi kerja efektif paling lama 6 jam
 - Supaya hasil hitungannya bulat
 > Rencana yang memakai 100 persen akan selalu kekurangan orang.
 ?? Rata-rata 50 hari dari melamar sampai masuk, lalu 2 bulan belajar. Orangnya harus siap 1 April. Kapan lamaran harus sudah masuk?
@@ -247,24 +247,24 @@ Satu pekerjaan memakan 45 menit dan datang 4.000 kali setahun. Berapa orang yang
 ?? Apa yang membuat sebuah skenario berguna?
 = Tanda yang jelas kapan harus berpindah ke skenario itu
 - Jumlahnya minimal lima
-- Angkanya dibulatkan ke atas
+- Angkanya dibulatkan ke atas supaya mudah diingat direksi
 - Dibuat oleh konsultan
 > Tanpa tanda, skenario hanya jadi tabel yang tidak pernah dipakai.
 ?? Perusahaan bertambah 16 orang tapi harus merekrut 40. Cerita utamanya apa?
 = Lebih dari separuh rekrutmen untuk mengganti yang keluar
 - Perusahaan tumbuh 40 orang
-- Tim rekrutmen bekerja terlalu lambat
+- Tim rekrutmen bekerja terlalu lambat sepanjang tahun lalu
 - Targetnya salah hitung
 > Mengurangi yang keluar bisa lebih murah daripada mempercepat rekrutmen.
 ?? Manajer meminta dua orang tambahan. Pertanyaan pertama yang paling berguna?
 = Pekerjaan apa yang tidak selesai karena kurang orang
-- Berapa gaji yang mau ditawarkan
+- Berapa gaji yang mau ditawarkan untuk kedua orang itu
 - Siapa calon yang sudah ada
 - Kapan iklannya bisa dipasang
 > Jawabannya bisa menunjukkan bahwa yang dibutuhkan bukan orang, melainkan mengurangi pekerjaan.
 ?? Bagaimana menghitung biaya sebenarnya dari penambahan 16 orang?
 = Membandingkan anggaran dengan dan tanpa penambahan
-- Melihat total anggaran gaji setahun
+- Melihat total anggaran gaji seluruh orang setahun
 - Mengalikan 16 dengan upah minimum
 - Menjumlahkan biaya iklan lowongan
 > Selisihnya sekitar Rp1,3 miliar di tahun pertama, bukan seluruh Rp31 miliar.

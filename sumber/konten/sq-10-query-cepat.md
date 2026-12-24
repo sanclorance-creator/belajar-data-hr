@@ -208,7 +208,7 @@ ORDER BY k.nama;
 > Kolom pertama disaring dengan `=`, kolom kedua dengan rentang. Itu urutan yang paling cocok.
 ?? Kenapa `WHERE strftime('%Y', tanggal) = '2025'` tidak memakai indeks pada `tanggal`?
 = Kolomnya dibungkus fungsi, sedangkan indeks menyimpan nilai aslinya
-- Tahun harus ditulis sebagai angka, bukan teks
+- Tahun harus ditulis sebagai angka, sedangkan indeks menyimpan teks
 - Indeks tidak bisa dipasang pada kolom tanggal
 - `strftime` hanya bekerja di `SELECT`
 > Tulis sebagai rentang: `tanggal >= '2025-01-01' AND tanggal < '2026-01-01'`.
@@ -222,7 +222,7 @@ ORDER BY k.nama;
 = Jarang membantu, karena separuh tabel tetap harus dibaca
 - Wajib, karena sering dipakai di `WHERE`
 - Tidak bisa dibuat untuk kolom teks
-- Selalu lebih cepat daripada indeks pada `id`
+- Selalu membantu, bahkan lebih cepat daripada indeks pada `id`
 > Indeks berguna kalau saringannya menyisakan sedikit baris.
 ?? Apa langkah pertama saat sebuah query dilaporkan lambat?
 = Mengukur waktunya dan melihat rencana kerjanya
@@ -232,7 +232,7 @@ ORDER BY k.nama;
 > Tanpa angka awal dan rencana kerja, perbaikan apa pun hanya tebakan.
 ?? `USING COVERING INDEX` berarti apa?
 = Semua kolom yang dibutuhkan ada di indeks, tabelnya tidak dibuka
-- Indeksnya menutupi seluruh baris di tabel
+- Indeksnya menutupi seluruh baris di tabel, termasuk yang sudah dihapus
 - Indeksnya dibuat otomatis oleh database
 - Dua indeks dipakai sekaligus
 > Itu bentuk pencarian tercepat, karena satu langkah membuka tabel dilewati.
@@ -250,7 +250,7 @@ ORDER BY k.nama;
 > Hitung sekali dengan `WITH` atau window function, lalu tempelkan hasilnya.
 ?? Kenapa `SELECT *` sebaiknya dihindari di laporan?
 = Database membuka semua kolom walaupun hanya sedikit yang dipakai
-- Urutan kolomnya acak setiap dijalankan
+- Urutan kolom dan barisnya selalu acak setiap kali query dijalankan
 - Tanda bintang hanya dikenal SQLite
 - Baris kembar ikut terbawa ke hasil
 > Selain lebih berat, hasilnya juga berubah diam-diam kalau ada kolom baru di tabelnya.

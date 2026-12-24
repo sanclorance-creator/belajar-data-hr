@@ -1,0 +1,365 @@
+## py-01
+?? `gaji = "8500000"` lalu `gaji * 2` menghasilkan...
+= '85000008500000'
+- 17000000
+- Error karena teks tidak bisa dikali
+- '8500000 8500000'
+> Teks dikali angka berarti diulang. Ubah dulu dengan int(gaji).
+?? `int("8.500.000")` memunculkan ValueError. Perbaikannya?
+= `int("8.500.000".replace(".", ""))`
+- `float("8.500.000")`, karena ada titik desimalnya
+- `str("8.500.000")`
+- `int("8.500.000", 10)` supaya dibaca basis sepuluh
+> Titik ribuan bukan bagian dari angka bagi Python. Buang dulu.
+?? `nilai = [70, 85, 90]`, lalu `nilai[-1]` adalah...
+= 90
+- 70
+- -90, karena tandanya minus
+- Error, karena indeks tidak boleh minus
+> Indeks minus menghitung dari belakang.
+?? `orang = {"nama": "Rina", "kota": "Bandung"}`. `orang["umur"]` menghasilkan...
+= KeyError
+- None
+- Teks kosong
+- 0, nilai bawaan untuk angka
+> Pakai `orang.get("umur")` kalau kuncinya mungkin tidak ada. Hasilnya None, bukan error.
+?? `for i in range(3): print(i)` mencetak...
+= 0, 1, 2
+- 1, 2, 3
+- 0, 1, 2, 3
+- 3 kali angka 3
+> range(3) mulai dari 0 dan berhenti sebelum 3.
+?? `round(2.5)` di Python 3 menghasilkan 2. Kenapa?
+= Angka tepat di tengah dibulatkan ke bilangan genap terdekat
+- Python selalu membulatkan ke bawah, apa pun angka di belakang komanya
+- Karena 2.5 disimpan sebagai 2.4
+- Itu bug yang sudah diperbaiki di versi baru
+> Karena itu pembulatan rupiah sebaiknya diuji dulu, terutama untuk angka ,5.
+?? `"Sales" == "sales"` bernilai...
+= False
+- True
+- None
+- Error, karena dua teks tidak bisa dibandingkan langsung
+> Samakan dulu dengan .lower() sebelum membandingkan.
+?? Variabel bernama `2026_gaji` ditolak. Kenapa?
+= Nama tidak boleh diawali angka
+- Nama tidak boleh memakai garis bawah
+- Tahun termasuk kata yang sudah dipakai Python
+- Nama terlalu panjang untuk sebuah variabel
+> Tulis `gaji_2026`.
+?? `a = [1, 2]`, `b = a`, `b.append(3)`. Isi `a` sekarang?
+= [1, 2, 3]
+- [1, 2]
+- [1, 2, [3]]
+- Kosong, karena isinya pindah ke b
+> b dan a menunjuk ke list yang sama. Untuk salinan, pakai a.copy().
+?? `17 // 5` dan `17 % 5` menghasilkan...
+= 3 dan 2
+- 3.4 dan 0.4
+- 4 dan 2
+- 2 dan 3
+> `//` hasil bagi bulat, `%` sisanya. Berguna untuk mengubah 137 menit jadi 2 jam 17 menit.
+?? Fungsi `def bonus(gaji, persen=10)` dipanggil `bonus(5000000)`. Nilai persen?
+= 10
+- 0
+- None
+- Error, karena persen belum diisi saat dipanggil
+> persen=10 adalah nilai bawaan, dipakai kalau tidak disebut.
+?? `hasil = print("halo")`. Isi `hasil`?
+= None
+- "halo"
+- True
+- Teks "halo" beserta tanda kutipnya
+> print hanya menampilkan. Untuk mengembalikan nilai, fungsi harus memakai return.
+?? `kota = ["Medan", "Bandung"]`, lalu `sorted(kota)` dibanding `kota.sort()`. Bedanya?
+= sorted memberi list baru, sort mengubah list aslinya
+- sorted untuk teks, sort untuk angka
+- sort mengurutkan dari besar ke kecil, sorted sebaliknya
+- Tidak ada bedanya sama sekali
+> `kota = kota.sort()` adalah kesalahan umum: hasilnya None.
+?? `"KRY-0042"[4:]` menghasilkan...
+= '0042'
+- 'KRY-'
+- '-0042'
+- '042', karena dihitung mulai dari satu
+> Mulai dari indeks 4 sampai habis. Ingat hitungannya mulai dari nol.
+?? `if nama:` bernilai salah saat nama berisi...
+= Teks kosong
+- Spasi satu
+- Teks "0"
+- Teks "False" yang ditulis lengkap
+> Yang dianggap salah: teks kosong, 0, None, dan list kosong. " " tetap dianggap benar.
+?? Pesan error Python paling baik dibaca mulai dari...
+= Baris paling bawah
+- Baris paling atas, karena di situ masalahnya dimulai
+- Bagian tengahnya
+- Tidak perlu dibaca, cukup jalankan ulang
+> Baris terakhir menyebut jenis kesalahannya. Baris di atasnya menunjukkan letaknya.
+?? `total = 0` ditulis di dalam perulangan, bukan sebelumnya. Akibatnya?
+= Total kembali ke nol di tiap putaran
+- Perulangannya berjalan tanpa henti
+- Python menolak menjalankannya
+- Hasilnya benar, hanya sedikit lebih lambat dari biasanya
+> Yang tersisa di akhir hanya nilai putaran terakhir.
+?? `len({"a": 1, "b": 2})` menghasilkan...
+= 2
+- 4
+- 3
+- Error, karena dict tidak punya panjang
+> Yang dihitung pasangannya: a dan b.
+?? Cara menulis komentar satu baris di Python?
+= `# begini`
+- `// begini`
+- `-- begini`
+- `/* begini */` di awal dan akhir baris
+> Semua setelah tanda pagar diabaikan Python.
+?? `0.1 + 0.2 == 0.3` bernilai False. Untuk membandingkan uang, sebaiknya...
+= Simpan sebagai bilangan bulat rupiah
+- Tambahkan 0.0001 di semua angka supaya aman
+- Pakai tanda sama dengan tiga kali
+- Bandingkan sebagai teks dengan dua desimal
+> Bilangan bulat tidak punya masalah pecahan. Untuk pecahan, pakai math.isclose.
+
+## py-05
+?? `[k for k in kota if k != "Jakarta"]` menghasilkan...
+= List kota tanpa Jakarta
+- List berisi Jakarta saja
+- List berisi True dan False untuk tiap kota
+- kota yang asli dengan Jakarta terhapus
+> List aslinya tidak berubah. Hasilnya list baru.
+?? `sorted(orang, key=lambda o: o["gaji"], reverse=True)` mengurutkan...
+= Dari gaji terbesar
+- Dari gaji terkecil
+- Menurut abjad nama kuncinya
+- Menurut urutan masuk ke dalam list, lalu dibalik
+> key menentukan apa yang dibandingkan, reverse membalik arahnya.
+?? `for nama, gaji in zip(nama_list, gaji_list)`, panjangnya 10 dan 8. Berapa putaran?
+= 8
+- 10
+- 18
+- Error, karena panjang keduanya harus sama persis
+> zip berhenti di yang terpendek tanpa peringatan. Cek panjangnya dulu, atau pakai strict=True.
+?? `{x for x in [3, 3, 5]}` menghasilkan...
+= {3, 5}
+- [3, 3, 5]
+- {3: 3, 5: 5}
+- {3, 3, 5} dengan urutan yang tetap
+> Itu set comprehension. Set tidak menyimpan nilai kembar.
+?? `raise ValueError("Jam lembur minus")` di awal fungsi gunanya...
+= Menolak masukan yang mustahil sejak awal
+- Memperbaiki nilainya jadi nol
+- Mencatat pesan ke file lalu melanjutkan
+- Menampilkan pesan dan tetap menghitung seperti biasa
+> Kesalahan yang berhenti di pintu masuk lebih mudah dicari daripada hasil aneh di ujung laporan.
+?? File dibuka dengan mode "w". Isi lamanya?
+= Terhapus
+- Tetap ada, tulisan baru ditambahkan di bawahnya
+- Dipindah ke file cadangan
+- Dikunci sampai file ditutup
+> Untuk menambah di bawah, pakai "a".
+?? Nama Indonesia dengan huruf é tampil aneh setelah dibaca. Yang diatur?
+= encoding="utf-8" saat membuka file
+- Ukuran huruf di editornya
+- Mode "rb" lalu dicetak langsung
+- Bahasa di pengaturan Windows seluruh kantor
+> CSV dari Excel kadang butuh "utf-8-sig".
+?? `while` berjalan tanpa henti. Penyebab paling umum?
+= Syaratnya tidak pernah berubah di dalam perulangan
+- Komputernya terlalu cepat
+- while tidak boleh dipakai bersama angka
+- Lupa menulis return di akhir fungsi yang memanggilnya
+> Hentikan dengan tombol Interrupt, lalu cari baris yang seharusnya mengubah syarat.
+?? `break` dan `continue` berbeda karena break...
+= Keluar dari perulangan
+- Melompat ke putaran berikutnya
+- Menghentikan seluruh program Python
+- Mengulang putaran yang sama sekali lagi
+> continue melewati sisa putaran ini, lalu lanjut ke berikutnya.
+?? `from collections import Counter`, `Counter(["IT", "HR", "IT"])["IT"]` bernilai...
+= 2
+- 1
+- 3
+- ["IT", "IT"]
+> Counter menghitung kemunculan. `.most_common(3)` memberi tiga terbanyak.
+?? Fungsi punya 180 baris dan sembilan parameter. Saran terbaik?
+= Pecah jadi beberapa fungsi yang tiap tugasnya jelas
+- Biarkan, selama hasilnya benar tidak ada yang perlu diubah
+- Tambah komentar di tiap baris
+- Ganti nama parameternya jadi satu huruf
+> Fungsi kecil lebih mudah dites dan dipakai ulang.
+?? `except (ValueError, KeyError) as e:` berarti...
+= Menangkap salah satu dari dua error itu
+- Menangkap hanya kalau keduanya terjadi bersamaan
+- Mengubah ValueError jadi KeyError
+- Mengabaikan semua error apa pun jenisnya
+> Error lain tetap muncul, dan memang seharusnya begitu.
+?? `data = [d for d in data if d]` membuang...
+= Yang kosong, nol, atau None
+- Yang kembar
+- Semua teks yang mengandung spasi
+- Baris pertama, karena dianggap sebagai judul
+> Hati-hati: angka 0 yang sah ikut terbuang. Untuk None saja, tulis `if d is not None`.
+?? Menulis CSV dengan modul csv di Windows menghasilkan baris kosong berselang. Solusinya?
+= Tambahkan newline="" saat membuka file
+- Hapus baris kosongnya satu per satu di Excel
+- Pakai mode "a"
+- Ganti pemisahnya jadi titik koma
+> Tanpa itu, Windows menambah akhir baris sekali lagi.
+?? `is` dan `==` berbeda karena `is` memeriksa...
+= Apakah benar-benar benda yang sama
+- Apakah nilainya kira-kira sama
+- Apakah tipe datanya angka
+- Apakah keduanya dibuat di baris yang sama
+> Pakai `is` hanya untuk None. Untuk membandingkan isi, pakai ==.
+?? Fungsi mengubah list yang diterimanya. Kenapa ini bisa mengejutkan?
+= List di luar fungsi ikut berubah
+- Python membuat salinannya diam-diam dan memori jadi penuh
+- Fungsinya jadi tidak bisa dipanggil lagi
+- Listnya berubah jadi tuple
+> Lebih aman membuat list baru dan mengembalikannya.
+?? `with open("a.txt") as f: isi = f.read()`. Setelah blok itu, `f`...
+= Sudah tertutup otomatis
+- Masih terbuka sampai komputer dimatikan
+- Terhapus dari folder
+- Berisi seluruh teks
+> Itu gunanya with: file tertutup walaupun terjadi error di tengahnya.
+?? `min(kandidat, key=lambda k: k["hari"])` mengembalikan...
+= Kandidat dengan hari paling sedikit
+- Angka hari terkecil
+- Daftar kandidat yang sudah diurutkan
+- Kandidat pertama di dalam daftar, apa pun harinya
+> Yang dikembalikan bendanya, bukan kuncinya.
+?? Kamu menangkap error lalu menulis `pass`. Bahayanya?
+= Masalahnya hilang tanpa jejak
+- Program jadi dua kali lebih lambat
+- pass hanya boleh dipakai di dalam class
+- Error yang sama akan muncul dua kali di layar
+> Paling tidak, catat barisnya ke log dan hitung jumlahnya.
+?? f-string `f"{12500000:,}"` menampilkan 12,500,000. Untuk titik ribuan ala Indonesia?
+= Tambahkan `.replace(",", ".")`
+- Ganti jadi `{12500000:.}`
+- Tidak mungkin, Python hanya mengenal gaya Amerika
+- Ubah angkanya jadi teks lalu sisipkan titik satu per satu
+> Cukup untuk bilangan bulat. Kalau ada desimalnya, tukar koma dan titik lewat tanda sementara.
+
+## py-02
+?? `pd.read_csv("data.csv")` menghasilkan satu kolom berisi semua data. Kenapa?
+= Pemisahnya titik koma, bukan koma
+- File CSV hanya boleh punya satu kolom
+- pandas membatasi jumlah kolom saat pertama dibuka
+- Barisnya terlalu banyak
+> Tambahkan sep=";". Ini umum untuk CSV dari Excel berbahasa Indonesia.
+?? `df["Gaji"]` dan `df[["Gaji"]]` berbeda karena yang kedua...
+= Berupa tabel satu kolom
+- Berisi dua kali lipat data
+- Mengubah gaji jadi teks
+- Mengambil baris yang bernama Gaji
+> Yang pertama Series, yang kedua DataFrame.
+?? `df[df["Status"] = "Aktif"]` gagal. Kenapa?
+= Membandingkan harus memakai `==`
+- Status harus ditulis huruf kecil semua
+- Tanda kurung sikunya kurang satu pasang lagi
+- "Aktif" harus tanpa kutip
+> Satu tanda sama dengan berarti mengisi, dua berarti membandingkan.
+?? `df["Gaji"].mean()` mengabaikan NaN. Kalau ada 5 dari 100 yang kosong, pembaginya?
+= 95
+- 100
+- 5
+- Tidak bisa dihitung, hasilnya ikut NaN
+> Laporkan bahwa lima orang belum ada datanya.
+?? `df.head()` dipakai untuk...
+= Melihat lima baris pertama
+- Mengganti nama kolom
+- Menghapus baris judul
+- Menghitung rata-rata tiap kolom sekaligus
+> `df.sample(5)` sering lebih jujur, karena masalah jarang ada di baris pertama.
+?? `df.loc[df["Kota"] == "Medan", "Gaji"]` mengambil...
+= Kolom Gaji dari baris berkota Medan
+- Semua kolom dari baris berkota Medan
+- Baris ke-Medan dari kolom Gaji
+- Kolom Kota yang berisi Medan beserta gajinya
+> Sebelum koma untuk baris, setelah koma untuk kolom.
+?? `df["Gaji"] > 10_000_000` menghasilkan...
+= Deretan True dan False
+- Baris yang gajinya di atas 10 juta
+- Jumlah orang bergaji di atas 10 juta
+- Satu nilai True, karena ada yang memenuhi
+> Masukkan ke df[...] untuk menyaring, atau .sum() untuk menghitung.
+?? Kolom "Tanggal_Masuk" dari Excel sudah bertipe tanggal, dari CSV berupa teks. Cara mengubahnya saat membuka?
+= `parse_dates=["Tanggal_Masuk"]`
+- `dtype="tanggal"`
+- `index_col="Tanggal_Masuk"`
+- `encoding="date"` untuk seluruh isi file
+> Kalau formatnya hari/bulan/tahun, sebutkan juga formatnya supaya tidak tertukar.
+?? `df.describe()` pada kolom gaji menunjukkan min = 0. Yang dilakukan?
+= Lihat baris bergaji 0 itu
+- Hapus kolom gajinya
+- Ganti semua nol dengan rata-rata supaya sebarannya wajar
+- Abaikan, karena describe hanya perkiraan
+> Nol bisa berarti belum diisi. Ringkasan cepat seperti ini memang untuk menemukan keanehan.
+?? `df["Kota"].value_counts(normalize=True)` memberi...
+= Proporsi tiap kota
+- Jumlah orang tiap kota
+- Nama kota dalam huruf yang seragam
+- Kota yang sudah diurutkan menurut abjad
+> Kalikan 100 untuk persen. Tambahkan dropna=False untuk melihat yang kosong.
+?? `df.to_excel("hasil.xlsx")` menambah kolom 0, 1, 2. Cara menghilangkannya?
+= `index=False`
+- `header=False`
+- `columns=0`
+- Hapus kolomnya di Excel setiap kali selesai menyimpan
+> Itu nomor indeks milik pandas.
+?? `df.rename(columns={"Gaji_Pokok": "gaji"})` tidak mengubah df. Kenapa?
+= Hasilnya belum disimpan ke variabel
+- Nama kolom tidak bisa diubah setelah file dibuka
+- Harus memakai kurung siku
+- Nama barunya terlalu pendek
+> Kebanyakan metode pandas mengembalikan tabel baru: `df = df.rename(...)`.
+?? Kolom baru: `df["thr"] = df["Gaji"] * df["bulan"] / 12`. Yang terjadi pada baris dengan bulan kosong?
+= thr-nya ikut kosong
+- thr-nya jadi 0
+- Barisnya terhapus
+- Seluruh kolomnya gagal dihitung dan muncul error
+> NaN menular ke hasil hitungan. Itu lebih aman daripada nol palsu.
+?? Mana cara yang salah menyaring dua syarat?
+= `df[df.a > 1 and df.b < 5]`
+- `df[(df.a > 1) & (df.b < 5)]`
+- `df.query("a > 1 and b < 5")`
+- `df.loc[(df.a > 1) & (df.b < 5)]`
+> `and` tidak bekerja pada deretan. Di dalam query() barulah boleh.
+?? `df.dtypes` menunjukkan Gaji bertipe object. Artinya kemungkinan besar...
+= Ada teks di kolom itu
+- Angkanya terlalu besar untuk disimpan sebagai int
+- Kolomnya kosong
+- Datanya sudah dilindungi
+> Cari nilai yang tidak bisa jadi angka dengan pd.to_numeric(..., errors="coerce").
+?? `df.iloc[0:3]` mengambil baris...
+= 0, 1, dan 2
+- 1, 2, dan 3
+- 0, 1, 2, dan 3
+- Tiga baris terakhir dari tabelnya
+> iloc memakai posisi dan ujung akhirnya tidak ikut. loc memakai label dan ujungnya ikut.
+?? Menampilkan semua kolom di layar, bukan "...", diatur dengan...
+= `pd.set_option("display.max_columns", None)`
+- `df.show()`
+- `df.columns = "all"`
+- `print(df, semua=True)` di sel yang sama
+> Hanya mengubah tampilan, datanya tetap.
+?? `df["Nama"].str.contains("sari")` error karena ada NaN. Perbaikannya?
+= Tambahkan `na=False`
+- Ganti "sari" jadi huruf besar
+- Hapus semua baris yang namanya tidak memuat sari
+- Pakai `==` sebagai gantinya
+> Yang kosong dianggap tidak mengandung kata itu. Tambahkan case=False untuk mengabaikan huruf besar.
+?? Membuka file 2 GB membuat laptop macet. Langkah pertama yang masuk akal?
+= Baca kolom yang dibutuhkan saja dengan usecols
+- Membeli laptop baru
+- Membukanya di Excel lalu disimpan ulang
+- Menunggu sampai selesai walaupun memorinya penuh
+> Tambahkan nrows=1000 untuk mengintip, atau baca bertahap dengan chunksize.
+?? Setelah menyaring, nomor indeks melompat 0, 4, 7. Cara merapikannya?
+= `reset_index(drop=True)`
+- `sort_values("index")`
+- `df.index = 0`
+- Tidak bisa, indeks selalu mengikuti file aslinya
+> drop=True supaya indeks lama tidak jadi kolom baru.

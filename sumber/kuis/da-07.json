@@ -44,7 +44,7 @@
    "options": [
     "Membuat grafik lebih jujur",
     "Membesar-besarkan selisih kecil sehingga terlihat dramatis",
-    "Membuat grafik tidak bisa dicetak",
+    "Membuat grafiknya tidak bisa dicetak atau dibagikan ke orang",
     "Tidak ada risiko"
    ],
    "answer": 1,
@@ -54,9 +54,9 @@
    "id": "da-07-05",
    "q": "Kenapa analis sering menghindari pie chart?",
    "options": [
-    "Karena pie tidak bisa dibuat di Excel",
+    "Pie tidak bisa dibuat di Excel tanpa add-in tambahan berbayar",
     "Karena pie hanya untuk data uang",
-    "Karena mata manusia sulit membandingkan sudut dan luas, terutama kalau irisannya banyak dan mirip",
+    "Mata manusia sulit membandingkan sudut dan luas yang mirip",
     "Karena pie selalu berwarna-warni"
    ],
    "answer": 2,
@@ -90,7 +90,7 @@
    "id": "da-07-08",
    "q": "Prinsip warna yang baik untuk grafik temuan adalah...",
    "options": [
-    "Setiap bar diberi warna berbeda supaya menarik",
+    "Setiap bar diberi warna berbeda supaya grafiknya lebih menarik dilihat",
     "Pakai efek 3D dan bayangan",
     "Gunakan warna pelangi untuk semua grafik",
     "Bar lain abu-abu, satu bar yang penting diberi warna sorotan"
@@ -105,7 +105,7 @@
     "Slicer hanya mengendalikan PivotTable yang terhubung, bukan rumus biasa",
     "COUNTIFS rusak",
     "Kartu KPI harus berupa gambar",
-    "Slicer hanya berfungsi di Google Sheets"
+    "Slicer hanya berfungsi di Google Sheets dan Excel versi web terbaru"
    ],
    "answer": 0,
    "explain": "Kalau kartu harus ikut berubah, ambil angkanya dari PivotTable yang terhubung ke slicer."

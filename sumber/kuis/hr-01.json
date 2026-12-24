@@ -18,7 +18,7 @@
    "id": "hr-01-02",
    "q": "Di Indonesia, siapa yang berwenang menandatangani kesimpulan (interpretasi) hasil psikotes?",
    "options": [
-    "Psikolog, yaitu lulusan pendidikan profesi psikologi yang punya izin praktik",
+    "Psikolog yang punya izin praktik",
     "Semua lulusan S1 Psikologi",
     "Recruiter senior mana pun",
     "Atasan langsung kandidat (user)"
@@ -54,8 +54,8 @@
    "id": "hr-01-05",
    "q": "Apa beda Peraturan Perusahaan (PP) dan Perjanjian Kerja Bersama (PKB)?",
    "options": [
-    "PP dibuat perusahaan dan disahkan Disnaker/Kemnaker; PKB hasil perundingan perusahaan dengan serikat pekerja",
-    "PP untuk karyawan kontrak, PKB untuk karyawan tetap",
+    "PP dibuat perusahaan; PKB hasil perundingan dengan serikat pekerja",
+    "PP berlaku untuk karyawan kontrak; PKB hanya untuk karyawan tetap",
     "PP dibuat serikat pekerja, PKB dibuat perusahaan",
     "Keduanya sama, hanya beda nama"
    ],
@@ -68,7 +68,7 @@
    "options": [
     "Tim people analytics",
     "Satu sampai tiga orang HR Generalist",
-    "Konsultan dari luar negeri",
+    "Konsultan dari luar yang datang tiap minggu",
     "Direktur keuangan"
    ],
    "answer": 1,
@@ -78,9 +78,9 @@
    "id": "hr-01-07",
    "q": "Dalam rekrutmen, istilah \"user\" berarti...",
    "options": [
-    "Kandidat yang melamar",
+    "Kandidat yang melamar lewat situs lowongan",
     "Pengguna sistem HRIS",
-    "Atasan langsung calon karyawan yang nanti \"memakai\" karyawan itu",
+    "Atasan langsung calon karyawan itu nanti",
     "Petugas payroll"
    ],
    "answer": 2,
@@ -116,8 +116,8 @@
    "options": [
     "Paling murah gajinya",
     "Paling lama masa kerjanya",
-    "Tepat, mampu dan mau bekerja baik, dengan cara yang adil dan sesuai hukum",
-    "Paling banyak sertifikatnya"
+    "Tepat, mampu, dan mau bekerja baik, dengan cara yang adil",
+    "Paling banyak sertifikatnya dan paling lama pengalamannya"
    ],
    "answer": 2,
    "explain": "Empat kata kunci: orang yang tepat, mampu, mau, serta adil dan sesuai hukum. Hampir semua fungsi HR bisa dipetakan ke empat hal ini."

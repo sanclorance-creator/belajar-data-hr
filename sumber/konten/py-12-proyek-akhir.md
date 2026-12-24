@@ -292,7 +292,7 @@ print(turnover(tanpa_sales, 2026, "2026-11-30"), "persen, dibanding", turnover(d
 ?? Kenapa rumus dipisah dari tampilan (`siapkan.py` dan `app.py`)?
 = Supaya rumusnya bisa dites dan dipakai di tempat lain
 - Supaya aplikasinya terlihat lebih besar
-- Karena Streamlit melarang fungsi di `app.py`
+- Karena Streamlit melarang menulis fungsi sendiri di `app.py`
 - Supaya datanya tidak perlu dibersihkan
 > Rumus yang terpisah bisa diuji tanpa membuka aplikasi.
 ?? Apa yang terjadi di Streamlit saat pengguna mengubah pilihan?
@@ -303,7 +303,7 @@ print(turnover(tanpa_sales, 2026, "2026-11-30"), "persen, dibanding", turnover(d
 > Itu alasan `@st.cache_data` dipakai untuk pekerjaan yang berat.
 ?? Kenapa tes memakai empat orang rekaan, bukan data asli?
 = Jawabannya bisa dihitung dengan jari dan tidak akan berubah
-- Data asli terlalu besar untuk pytest
+- Data asli selalu terlalu besar untuk bisa dibaca oleh pytest
 - Data asli tidak boleh dibaca Python
 - Supaya tesnya selalu lulus
 > Tes yang baik punya jawaban yang kamu yakini kebenarannya.
@@ -315,7 +315,7 @@ print(turnover(tanpa_sales, 2026, "2026-11-30"), "persen, dibanding", turnover(d
 > Gabungan departemen, level, dan tanggal masuk sering cukup untuk mengenali seseorang.
 ?? Bagian mana yang sebaiknya ada di awal README?
 = Apa yang dijawab aplikasi ini dan temuan utamanya
-- Daftar library beserta versinya
+- Daftar library beserta versinya, diurutkan menurut abjad
 - Riwayat belajar pembuatnya
 - Penjelasan lengkap tiap fungsi
 > Perekrut memberi waktu sekitar satu menit. Taruh yang paling penting di sana.
@@ -339,7 +339,7 @@ print(turnover(tanpa_sales, 2026, "2026-11-30"), "persen, dibanding", turnover(d
 > Menyebut batas dengan jujur membuat bagian lainnya lebih dipercaya.
 ?? Waktumu dua minggu. Rencana mana yang paling mungkin jadi portofolio?
 = Satu pertanyaan, tiga angka, satu grafik, sudah online
-- Dua belas halaman dashboard dengan prediksi
+- Dua belas halaman dashboard dengan prediksi, selesai semuanya
 - Aplikasi dengan login, chat, dan notifikasi
 - Lima proyek yang masing-masing separuh jadi
 > Yang selesai dan bisa dibuka selalu mengalahkan yang besar tapi belum jadi.

@@ -301,11 +301,11 @@ print(kalimat(per_bulan))
 = Supaya baris yang bermasalah bisa dilacak ke sumbernya
 - Supaya jumlah kolomnya sama
 - Supaya pandas tahu urutan bulannya
-- Supaya datanya tidak dianggap kembar
+- Supaya datanya tidak dianggap kembar saat file digabungkan
 > Pertanyaan "ini dari mana" pasti muncul. Lebih murah menyimpan jawabannya sejak awal.
 ?? Kenapa skrip terjadwal memakai `logging`, bukan `print`?
 = Tidak ada layar yang bisa dibaca saat ia berjalan
-- `print` tidak bisa dipakai di file `.py`
+- `print` tidak bisa dipakai di dalam file berakhiran `.py`
 - `logging` membuat skrip lebih cepat
 - Windows melarang `print`
 > Catatan di file bisa dibuka kapan saja, lengkap dengan waktu dan pesan errornya.
@@ -317,15 +317,15 @@ print(kalimat(per_bulan))
 > Tambahkan `cd /d` di file `.bat`, atau pakai alamat lengkap.
 ?? Apa arti `sys.exit(1)`?
 = Memberi tahu sistem bahwa skripnya gagal
-- Menjalankan skrip satu kali lagi
+- Menjalankan skripnya satu kali lagi dari awal
 - Menutup satu file yang terbuka
 - Berhenti selama satu detik
 > Kode 0 berarti berhasil, selain itu gagal. Task Scheduler menampilkan kode ini.
 ?? Bagaimana membuat skrip aman dijalankan dua kali di bulan yang sama?
-= Menulis ke nama file per periode dan menghitung ulang dari data mentah
+= Menulis ke nama file per periode dan menghitung dari data mentah
 - Menambahkan hasil baru di bawah hasil lama
 - Menghapus data mentah setelah dibaca
-- Menunggu sebulan sebelum menjalankannya lagi
+- Menunggu sampai bulan berikutnya sebelum menjalankannya sekali lagi
 > Dijalankan ulang, hasilnya tertimpa dengan isi yang sama.
 ?? Pemeriksa datamu selalu melaporkan "aman". Apa yang perlu dilakukan sebelum mempercayainya?
 = Memberinya data yang sengaja dirusak

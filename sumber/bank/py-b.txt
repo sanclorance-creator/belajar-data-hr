@@ -1,0 +1,365 @@
+## py-03
+?? `df.groupby("Departemen")["Gaji"].median()` menghasilkan...
+= Nilai tengah gaji tiap departemen
+- Satu nilai tengah untuk seluruh perusahaan
+- Gaji yang sudah diurutkan per departemen
+- Tabel karyawan dengan kolom median tambahan
+> Yang diringkas kolom Gaji, dipisah per departemen.
+?? Baris dengan Departemen kosong hilang dari hasil groupby. Supaya ikut?
+= `groupby("Departemen", dropna=False)`
+- `groupby("Departemen", sort=False)`
+- `groupby("Departemen").fillna(0)` setelah hasilnya keluar
+- `groupby(None)`
+> Bawaannya kelompok kosong dibuang tanpa peringatan.
+?? Setelah merge, baris bertambah dari 300 jadi 340. Penyebabnya?
+= Kunci di tabel kanan ada yang kembar
+- merge selalu menambah sedikit baris cadangan
+- how="left" menambah baris yang tidak cocok
+- Kolomnya terlalu banyak
+> Tambahkan validate="many_to_one" supaya pandas berhenti kalau ini terjadi.
+?? `merge(..., indicator=True)` menambah kolom yang berisi...
+= Asal baris: kiri, kanan, atau keduanya
+- Jumlah kolom yang cocok
+- Waktu penggabungan
+- Nomor urut baris dari tabel yang pertama kali dibuka
+> Cara cepat menghitung berapa yang tidak punya pasangan.
+?? Dua tabel sama-sama punya kolom Nama. Setelah merge muncul Nama_x dan Nama_y. Artinya?
+= Satu dari tabel kiri, satu dari tabel kanan
+- Satu yang lama dan satu yang sudah dirapikan oleh pandas
+- Nama depan dan nama belakang
+- Ada error saat menggabungkan
+> Atur sendiri dengan suffixes=("_karyawan", "_atasan").
+?? `df["share"] = df["nilai"] / df.groupby("kategori")["nilai"].transform("sum")`. Kenapa transform, bukan sum?
+= Hasilnya sepanjang tabel asli
+- transform lebih teliti pada angka desimal
+- sum tidak bisa dipakai setelah groupby
+- transform otomatis mengubahnya jadi persen
+> sum memberi satu baris per kategori, tidak bisa langsung dibagi per baris.
+?? `df.drop_duplicates(subset="ID", keep="last")` menyimpan...
+= Kemunculan terakhir tiap ID
+- ID yang paling besar
+- Hanya ID yang muncul sekali
+- Baris terakhir tabel saja, sisanya dibuang
+> Urutkan dulu menurut waktu supaya "terakhir" benar-benar yang terbaru.
+?? `df["Kota"].replace({"JKT": "Jakarta"})` tidak mengubah "jkt". Kenapa?
+= Huruf besar dan kecil dibedakan
+- replace hanya bekerja untuk angka
+- Kolomnya harus dijadikan index
+- Kamusnya harus berisi minimal dua pasangan
+> Samakan dulu dengan .str.upper().
+?? `agg(rata=("Gaji", "mean"), orang=("ID", "nunique"))` menghasilkan kolom...
+= rata dan orang
+- Gaji dan ID
+- mean dan nunique
+- Satu kolom berisi pasangan rata-rata dan jumlahnya
+> Nama di kiri tanda sama dengan jadi nama kolom hasilnya.
+?? Total setelah dibersihkan turun 2 juta. Yang dilakukan?
+= Telusuri baris mana yang menyebabkan selisih
+- Tambahkan 2 juta di baris terakhir supaya cocok
+- Anggap wajar karena kecil
+- Ulangi sampai hasilnya sama
+> Mungkin baris kembar yang memang harus dibuang. Yang penting kamu tahu alasannya.
+?? `pd.concat([jan, feb])` menghasilkan indeks yang berulang. Akibatnya?
+= `loc[0]` memberi dua baris
+- Data Februari menimpa data Januari
+- Barisnya jadi teracak
+- Tabelnya tidak bisa disimpan sampai diurutkan
+> Tambahkan ignore_index=True.
+?? Kolom di file Januari bernama "Gaji", di Februari "gaji ". Setelah concat...
+= Jadi dua kolom, masing-masing separuh kosong
+- Otomatis disatukan karena mirip
+- Muncul error dan prosesnya berhenti
+- Kolom Februari terbuang
+> Rapikan nama kolom tiap file dulu: `df.columns = df.columns.str.strip().str.lower()`.
+?? `fillna(0)` pada kolom skor psikotes yang kosong membuat...
+= Rata-ratanya turun tanpa alasan
+- Rata-ratanya lebih akurat
+- Kolomnya jadi teks
+- Yang belum tes jadi terhapus dari tabel
+> Belum tes bukan berarti nilainya nol.
+?? Persentase perempuan per departemen paling ringkas dihitung dengan...
+= `(df["Gender"] == "P").groupby(df["Departemen"]).mean()`
+- `df["Gender"].mean()`
+- `df.groupby("Gender").count() / 100`
+- `df.groupby("Departemen")["Gender"].sum() / len(df)`
+> Rata-rata dari True dan False adalah proporsinya.
+?? `df.isna().sum()` menunjukkan 0 kosong, padahal banyak sel berisi "-". Kenapa?
+= "-" adalah teks biasa bagi pandas
+- isna hanya menghitung kolom angka
+- "-" sudah otomatis diisi
+- Hitungannya baru benar setelah tabelnya disimpan
+> Tambahkan na_values=["-", "N/A"] saat membuka file.
+?? Mana yang memberi peringkat gaji di dalam departemen?
+= `df.groupby("Departemen")["Gaji"].rank(ascending=False)`
+- `df["Gaji"].rank().groupby("Departemen")`
+- `df.sort_values("Gaji").head(1)`
+- `df.groupby("Gaji")["Departemen"].count()`
+> Setara dengan RANK() OVER (PARTITION BY departemen ...). Untuk seri, atur method="min".
+?? Data 45 baris punya 5 kembar. Setelah `drop_duplicates()` tersisa 43. Kenapa bukan 40?
+= Sebagian kembarannya berbeda di satu kolom
+- drop_duplicates hanya membuang dua baris tiap kali
+- Yang tiga dianggap penting
+- pandas menghitung kembar mulai dari baris kelima
+> Rapikan teksnya dulu, atau tentukan subset kolom kuncinya.
+?? `groupby(["Departemen", "Level"]).size().unstack()` menghasilkan...
+= Tabel silang departemen x level
+- Daftar panjang satu kolom
+- Jumlah departemen dan jumlah level
+- Grafik batang bertumpuk yang siap dicetak
+> unstack memindahkan Level jadi kolom. fill_value=0 mengisi yang kosong.
+?? `apply` dengan fungsi buatan sendiri di jutaan baris terasa lambat. Alternatifnya?
+= Operasi langsung pada kolom
+- Menulis for untuk tiap baris
+- Menjalankannya dua kali
+- Memecah tabelnya jadi seribu file kecil
+> `df["a"] * df["b"]` bisa ratusan kali lebih cepat daripada apply per baris.
+?? Kamu menemukan 3 gaji bernilai 10 kali lipat dari rekan selevelnya. Tindakan paling tepat?
+= Tandai dan konfirmasi ke bagian payroll
+- Bagi sepuluh karena pasti salah ketik
+- Hapus ketiganya supaya grafiknya bagus
+- Ganti dengan rata-rata level tanpa memberi tahu
+> Dugaan nol berlebih masuk akal, tapi keputusan mengubah data gaji bukan milik analis sendirian.
+
+## py-06
+?? `pd.to_datetime("03/04/2026")` menghasilkan 4 Maret. Supaya jadi 3 April?
+= Tambahkan `dayfirst=True` atau format yang jelas
+- Tulis tahunnya di depan setelah hasilnya keluar
+- Ubah pengaturan jam di komputer
+- Tidak bisa, pandas hanya mengenal gaya Amerika
+> Lebih pasti lagi: format="%d/%m/%Y".
+?? `df["tgl"].dt.to_period("M")` berguna untuk...
+= Mengelompokkan per bulan dan tahun
+- Mengubah tanggal jadi nama bulan
+- Menghapus tanggal yang kembar
+- Mengambil bulan tanpa memedulikan tahunnya
+> .dt.month saja akan mencampur Januari 2025 dan Januari 2026.
+?? Selisih dua kolom tanggal menghasilkan "45 days". Untuk mendapat angka 45?
+= `.dt.days`
+- `.astype(str)`
+- `.sum()`
+- `int()` langsung pada seluruh kolomnya
+> Tanpa itu, kolomnya bertipe Timedelta dan tidak bisa dirata-rata sebagai angka biasa.
+?? `np.busday_count("2026-12-01", "2026-12-08")` menghitung...
+= Hari kerja, tanpa tanggal akhirnya
+- Semua hari di antaranya
+- Hari libur nasional di Indonesia
+- Hari kerja, termasuk kedua ujungnya
+> Libur nasional harus kamu berikan sendiri lewat holidays.
+?? `r"\s+"` di regex berarti...
+= Satu spasi atau lebih
+- Huruf s satu atau lebih
+- Satu kata utuh
+- Tanda tambah yang didahului spasi
+> `str.replace(r"\s+", " ", regex=True)` merapikan spasi yang berlebih.
+?? `r"^KRY-\d{4}$"` cocok dengan...
+= KRY-0042
+- KRY-42
+- kry-0042
+- Nomor KRY-0042 yang ada di tengah kalimat
+> ^ dan $ mewajibkan seluruh teksnya sesuai, tidak boleh ada tambahan.
+?? `str.replace(".", "", regex=True)` pada "8.500" menghasilkan teks kosong. Kenapa?
+= Di regex, titik berarti karakter apa saja
+- Titik tidak bisa dihapus dari angka
+- regex=True menghapus semua angka
+- Teksnya terlalu pendek untuk diproses regex
+> Tulis regex=False, atau `r"\."`.
+?? `melt(id_vars="ID", var_name="soal", value_name="skor")` mengubah tabel...
+= Melebar jadi memanjang
+- Memanjang jadi melebar
+- Jadi satu baris saja
+- Jadi dua tabel yang terpisah menurut ID-nya
+> Kebalikannya pivot.
+?? `pivot()` gagal dengan "Index contains duplicate entries". Artinya?
+= Ada kombinasi baris dan kolom yang muncul dua kali
+- Kolomnya terlalu banyak
+- Nama kolomnya ada yang sama
+- Tabelnya sudah pernah di-pivot sebelumnya
+> pivot_table dengan aggfunc bisa menggabungkannya, tapi tanyakan dulu kenapa kembar.
+?? `resample("W")` membutuhkan...
+= Index atau kolom bertipe tanggal
+- Data minimal satu tahun penuh
+- Kolom bernama "minggu"
+- Data yang tidak punya hari kosong sama sekali
+> Hari tanpa data justru diisi, itu kelebihannya.
+?? Minggu yang berakhir 4 Januari 2026 berisi 29-31 Desember juga. Kenapa penting?
+= Penjualan akhir tahun ikut masuk ke minggu pertama 2026
+- Datanya harus dibuang
+- Januari jadi punya lima minggu
+- Tahun kabisatnya ikut bergeser sehari ke belakang
+> Untuk laporan tahunan, potong tepat di 1 Januari.
+?? Nama bulan Indonesia "Agustus" dibaca pd.to_datetime sebagai error. Solusinya?
+= Ganti nama bulan dengan angka lewat kamus
+- Terjemahkan seluruh filenya ke Inggris
+- Pakai errors="ignore" lalu lanjutkan
+- Hapus baris yang bulannya tidak dikenal
+> Dua belas pasangan di kamus sudah cukup.
+?? `str.split(" ", n=1, expand=True)` pada "Rina Dwi Lestari" menghasilkan...
+= "Rina" dan "Dwi Lestari"
+- "Rina", "Dwi", dan "Lestari"
+- "Rina Dwi" dan "Lestari"
+- Satu kolom berisi list dengan tiga kata
+> n=1 berarti dipotong sekali saja, dari kiri.
+?? Untuk menyembunyikan nomor telepon di catatan sebelum dibagikan, pakai...
+= `str.replace(r"08\d{8,11}", "[telepon]", regex=True)`
+- `str.upper()`
+- `str.contains("08")`
+- `str.replace("08", "")` untuk semua barisnya
+> Periksa hasilnya dengan mata. Orang menulis nomor dengan spasi dan tanda hubung juga.
+?? Masa kerja dihitung (hari ini - masuk).dt.days / 365.25. Untuk apa ini kurang tepat?
+= Menentukan hak yang bergantung ulang tahun kerja
+- Menghitung rata-rata masa kerja
+- Membuat histogram
+- Membandingkan dua departemen secara umum
+> Orang yang tepat lima tahun bisa terbaca 4,999.
+?? `df["bulan"].map(NAMA_BULAN)` menghasilkan NaN untuk bulan 12. Kemungkinan besar...
+= Kunci 12 tidak ada di kamusnya
+- Desember belum terjadi
+- map hanya menerima sebelas pasangan
+- Bulannya bertipe angka, dan map butuh tabel
+> Atau kuncinya teks "12" sedangkan datanya angka 12.
+?? Data per jam ingin jadi per hari: jumlah pesanan dan rata-rata nilainya. Tulis...
+= `resample("D").agg({"id": "count", "nilai": "mean"})`
+- `resample("H").sum()`
+- `groupby("jam").mean()`
+- `resample("D").first()` lalu dikali 24 jam
+> agg menerima ukuran yang berbeda untuk tiap kolom.
+?? Zona waktu: data server memakai UTC, laporan untuk Jakarta. Pesanan pukul 18.00 UTC masuk tanggal...
+= Besoknya, pukul 01.00 WIB
+- Hari yang sama, pukul 18.00 WIB
+- Hari yang sama, pukul 11.00 WIB
+- Kemarinnya, karena Jakarta lebih lambat tujuh jam
+> WIB tujuh jam di depan UTC. Tanpa konversi, pesanan malam tercatat di hari yang salah.
+?? `str.strip()` membuang...
+= Spasi di awal dan akhir teks
+- Semua spasi di dalam teks
+- Huruf yang berulang
+- Angka yang menempel di belakang nama
+> Spasi ganda di tengah tetap ada.
+?? `pd.cut(usia, [0, 25, 35, 100], right=False)`. Orang berusia 25 masuk kelompok...
+= 25 sampai kurang dari 35
+- 0 sampai kurang dari 25
+- Keduanya sekaligus
+- Tidak masuk ke kelompok mana pun karena di batas
+> right=False berarti batas kiri ikut, batas kanan tidak.
+
+## py-04
+?? `plt.savefig("a.png")` menghasilkan gambar kosong. Penyebab umumnya?
+= Dipanggil setelah plt.show()
+- Nama filenya terlalu pendek
+- PNG tidak mendukung grafik batang
+- Ukuran hurufnya lebih kecil dari delapan
+> Simpan dulu, baru tampilkan.
+?? `bbox_inches="tight"` saat menyimpan berguna untuk...
+= Mencegah label terpotong
+- Memperkecil ukuran file
+- Membuat garisnya lebih tebal
+- Mengunci grafik supaya tidak bisa diubah orang lain
+> Label departemen yang panjang sering hilang separuh tanpa ini.
+?? `fig, ax = plt.subplots(1, 3, sharey=True)`. sharey dipakai supaya...
+= Ketiga grafik bisa dibandingkan dengan skala yang sama
+- Ketiganya punya judul yang sama
+- Warnanya seragam
+- Datanya hanya dibaca satu kali saja oleh matplotlib
+> Tanpa itu, batang pendek di satu grafik bisa bernilai lebih besar daripada batang tinggi di sebelahnya.
+?? Cara menonjolkan satu batang di antara enam?
+= Beri warna pada satu, abu-abu untuk sisanya
+- Beri enam warna berbeda
+- Perbesar hurufnya saja
+- Tambahkan bayangan dan efek tiga dimensi di batang itu
+> Warna adalah alat menunjuk.
+?? Grafik garis punya 12 garis dan sulit dibaca. Pilihan yang baik?
+= Pecah jadi beberapa grafik kecil dengan skala sama
+- Tambah tebal semua garisnya
+- Pindahkan legendanya ke dalam grafik
+- Ubah jadi area bertumpuk supaya lebih berwarna
+> Tiap toko dapat kotaknya sendiri, bentuknya langsung bisa dibandingkan.
+?? `stats.ttest_ind` memberi p = 0,02 dan beda 0,1 poin di skala 1-5. Laporan yang baik?
+= Bedanya ada, tapi kecil: sebutkan 0,1 poin beserta selangnya
+- "Terbukti signifikan", tanpa menyebut besarnya
+- "Tidak ada beda"
+- "Sangat besar karena p-nya kecil sekali"
+> Pembaca perlu tahu seberapa besar, bukan hanya ada atau tidak.
+?? Korelasi 0,75 berubah jadi 0,20 setelah satu titik dibuang. Artinya?
+= Hubungannya ditentukan oleh satu titik itu
+- Titik itu harus dibuang selamanya
+- Korelasi tidak bisa dipakai di Python
+- Datanya terbukti normal setelah dibersihkan
+> Tampilkan grafik pencarnya dan laporkan kedua angkanya.
+?? Boxplot tidak menunjukkan...
+= Ada berapa puncak di datanya
+- Median
+- Kuartil
+- Titik yang jauh dari kelompoknya
+> Dua kelompok yang terpisah bisa menghasilkan kotak yang tampak biasa saja. Lihat histogramnya juga.
+?? Untuk hubungan masa kerja dan gaji dari 5.000 orang, titiknya menumpuk. Yang membantu?
+= Titik transparan dengan alpha kecil
+- Titik yang lebih besar
+- Mengurangi data jadi sepuluh orang
+- Mengganti sumbunya jadi nama karyawan
+> Daerah yang padat akan terlihat lebih gelap.
+?? Judul sumbu "Gaji" kurang apa?
+= Satuannya, misalnya juta rupiah
+- Tanda titik dua
+- Nama pembuatnya
+- Rentang angkanya dari yang terkecil sampai terbesar
+> Tanpa satuan, 8 bisa berarti 8 juta atau 8 ribu.
+?? `ax.bar_label(bars)` berguna untuk...
+= Menulis nilainya di tiap batang
+- Mengurutkan batang
+- Memberi nama sumbu
+- Mengubah grafik batang jadi mendatar
+> Kalau nilainya sudah tertulis, garis kisi dan sumbunya bisa dihilangkan.
+?? Fungsi laporan menerima `bulan` sebagai parameter. Keuntungannya?
+= Bulan depan cukup ganti satu nilai
+- Laporannya jadi lebih pendek
+- Tidak perlu memeriksa datanya lagi
+- Python menebak sendiri bulan yang dimaksud
+> Pemeriksaan tetap perlu, tapi pekerjaannya tidak diulang.
+?? Uji beda dua kelompok dengan data yang sangat menceng dan sampel kecil. Alternatifnya?
+= Mann-Whitney
+- Korelasi Pearson
+- Chi-square
+- Uji-t dengan p dikali dua supaya lebih aman
+> Mann-Whitney membandingkan peringkat, jadi tidak terganggu nilai ekstrem.
+?? Grafik untuk dicetak hitam putih. Yang disiapkan?
+= Bedakan dengan pola garis atau tulisan
+- Pakai warna yang lebih terang
+- Tidak perlu apa-apa
+- Tambahkan legenda berwarna di halaman terpisah
+> Coba lihat gambarnya dalam abu-abu dulu.
+?? `ax.set_ylim(0, 5)` pada skor 1-5 mencegah...
+= Beda kecil tampak dramatis
+- Data di atas 5 terhapus
+- Grafik disimpan terlalu besar
+- Skor yang salah ketik masuk ke dalam perhitungan
+> Skala yang sesuai rentang aslinya membuat pembaca menilai dengan adil.
+?? Laporan otomatis berjalan, tapi datanya kosong bulan ini. Seharusnya skrip...
+= Berhenti dengan pesan jelas
+- Mengirim grafik kosong
+- Memakai data bulan lalu tanpa keterangan
+- Mengisi nol supaya grafiknya tetap punya bentuk
+> Laporan salah yang terlihat rapi lebih berbahaya daripada laporan yang tidak terkirim.
+?? Dua histogram dibandingkan, jumlah orangnya 40 dan 400. Supaya adil, pakai...
+= density=True
+- Warna yang lebih kontras
+- bins=1
+- Sumbu x yang berbeda untuk tiap kelompoknya
+> Kerapatan menyamakan luasnya, jadi bentuknya yang dibandingkan.
+?? Anotasi di grafik sebaiknya menjelaskan...
+= Kejadian di balik titik yang mencolok
+- Cara membuat grafiknya
+- Semua nilai di tiap titik
+- Nama fungsi matplotlib yang dipakai untuk menggambar
+> "Tiga produk kosong" di atas penurunan September menjawab pertanyaan sebelum diajukan.
+?? Grafik terlihat bagus di layar tapi buram di Word. Yang diatur?
+= dpi=200 atau lebih saat menyimpan
+- Jenis hurufnya
+- Ukuran kertas di Word
+- Warna latar belakangnya jadi putih bersih
+> Atau simpan sebagai SVG yang tidak pernah pecah.
+?? Temuan "Sales 40%, lainnya di bawah 16%" paling kuat ditampilkan sebagai...
+= Batang mendatar terurut
+- Diagram lingkaran enam potong
+- Tabel dengan empat desimal
+- Grafik garis yang menghubungkan enam departemen
+> Garis menyiratkan urutan waktu, padahal departemen tidak punya urutan.

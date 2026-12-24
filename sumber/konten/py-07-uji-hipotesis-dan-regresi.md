@@ -275,7 +275,7 @@ Contoh jawaban: Peserta pelatihan memulai dari nilai yang lebih rendah, jadi mem
 = Data ini belum cukup untuk memastikan arah bedanya
 - Bedanya pasti sebesar 0,45
 - Tidak ada beda sama sekali
-- 95 persen orang berada di rentang itu
+- 95 persen orang punya selisih yang berada di rentang itu
 > Selangnya melewati nol, jadi beda negatif, nol, dan positif semuanya masih masuk akal.
 ?? Kenapa tidak menguji enam departemen dengan lima belas uji-t?
 = Peluang menemukan beda palsu jadi besar
@@ -290,16 +290,16 @@ Contoh jawaban: Peserta pelatihan memulai dari nilai yang lebih rendah, jadi mem
 - Membuang peserta dengan pretest rendah
 > ANCOVA membandingkan orang dengan nilai awal yang sama.
 ?? Di regresi gaji, koefisien masa kerja 0,25 (juta). Cara membacanya?
-= Tambah satu tahun kerja, gaji naik sekitar 250 ribu dengan hal lain tetap
+= Tambah satu tahun kerja, gaji rata-rata naik sekitar 250 ribu
 - Masa kerja menjelaskan 25 persen gaji
-- Setiap karyawan naik gaji 250 ribu setiap tahun
+- Setiap karyawan pasti naik gaji 250 ribu di setiap awal tahun
 - Karyawan baru digaji 250 ribu
 > Kuncinya "dengan hal lain tetap". Koefisien membandingkan orang yang level dan departemennya sama.
 ?? `R2 = 0,87` berarti apa?
 = Model menjelaskan 87 persen naik turunnya gaji di data ini
 - Model benar untuk 87 persen karyawan
 - Peluang modelnya benar 87 persen
-- Korelasi tiap variabel dengan gaji 0,87
+- Korelasi tiap variabel dengan gaji sama besar, yaitu 0,87
 > R2 bicara tentang variasi yang terjelaskan, bukan persentase orang atau peluang benar.
 ?? p = 0,40 dengan 12 orang per kelompok. Kesimpulan yang paling tepat?
 = Belum bisa disimpulkan, datanya terlalu sedikit
@@ -311,11 +311,11 @@ Contoh jawaban: Peserta pelatihan memulai dari nilai yang lebih rendah, jadi mem
 = Apakah selisih sekecil itu penting dalam kenyataan
 - Apakah uji-nya perlu diganti ANOVA
 - Apakah datanya perlu ditambah lagi
-- Apakah p-value-nya perlu dikali seratus
+- Apakah p-value-nya perlu dikali seratus supaya jelas
 > Data besar membuat beda sekecil apa pun signifikan. Besarnya beda yang menentukan penting tidaknya.
 ?? Titik residual melebar seperti corong. Itu tanda apa?
 = Ketepatan model tidak sama di semua rentang nilai
-- Modelnya sempurna untuk nilai tinggi
+- Modelnya sempurna untuk karyawan yang nilainya tinggi
 - Ada data yang hilang
 - Variabelnya harus dihapus semua
 > Pertimbangkan logaritma pada `y`, atau galat baku yang tahan terhadap corong.

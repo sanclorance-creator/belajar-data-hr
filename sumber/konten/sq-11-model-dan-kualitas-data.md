@@ -291,14 +291,14 @@ ORDER BY rata_hari;
 ?? Menggabungkan tabel bulanan dengan tabel harian membuat totalnya membengkak. Penyebabnya?
 = *Grain* keduanya berbeda sehingga baris bulanan terulang
 - Tabel harian selalu berisi data yang salah
-- `JOIN` tidak boleh dipakai pada kolom tanggal
+- `JOIN` tidak boleh dipakai pada kolom yang berisi tanggal
 - Tabel bulanan tidak punya indeks
 > Ringkas tabel harian ke tingkat bulan dulu, baru gabungkan.
 ?? Tes `(status = 'Aktif') <> (tanggal_keluar IS NULL)` memeriksa jenis kualitas yang mana?
 = Konsistensi antara dua kolom yang berkaitan
 - Keunikan kunci utamanya
 - Kesegaran data terakhir
-- Rentang nilai yang wajar
+- Rentang nilai yang wajar untuk tiap kolomnya
 > Karyawan aktif seharusnya tidak punya tanggal keluar. Kalau tidak cocok, salah satu kolomnya salah.
 ?? Apa beda utama database aplikasi dan database analitik?
 = Yang satu dioptimalkan untuk mencatat, yang lain untuk meringkas

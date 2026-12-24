@@ -281,7 +281,7 @@ ORDER BY hari;
 ?? Rumus mana yang memberi tanggal terakhir di bulan yang sama dengan `t`?
 = `date(t, 'start of month', '+1 month', '-1 day')`
 - `date(t, '+1 month', '-1 day')`
-- `date(t, 'start of month', '+31 days')`
+- `date(t, 'start of month', '+31 days', '-1 month')`
 - `date(t, '+30 days', 'start of month')`
 > Mundur ke tanggal 1, maju sebulan, lalu mundur sehari. Cara ini benar untuk bulan berapa pun panjangnya.
 ?? `NULLIF(jumlah_tawaran, 0)` dipakai untuk apa?

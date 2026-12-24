@@ -1,0 +1,487 @@
+## sq-09
+?? Pelamar 240, psikotes 144, wawancara 88, tawaran 33, diterima 26. Konversi keseluruhannya?
+= 10,8%
+- 78,8%
+- 60,0%
+- 29,5%
+> 26 dibagi 240. Angka 78,8% adalah konversi langkah terakhir saja.
+?? Langkah mana yang paling layak diperbaiki lebih dulu?
+= Yang banyak menggugurkan dan masih bisa diubah
+- Yang paling awal
+- Yang persentasenya paling tinggi
+- Yang paling mudah dijadikan grafik untuk rapat
+> Gugur di seleksi berkas bisa jadi memang seharusnya. Gugur karena menunggu tiga minggu bisa diperbaiki.
+?? Funnel situs menunjukkan 100 orang ke langkah 2, tapi 120 ke langkah 3. Yang terjadi?
+= Ada jalan pintas ke langkah 3, atau pencatatannya salah
+- Pengunjungnya bertambah di tengah jalan karena ada promo besar
+- Itu hal yang wajar
+- Harus dibulatkan jadi 100
+> Funnel hanya boleh mengecil. Kalau membesar, periksa cara mencatatnya.
+?? Kohort dibentuk menurut...
+= Waktu mulai yang sama, misalnya bulan pertama
+- Usia dan kota yang sama saat mendaftar pertama
+- Kota yang sama
+- Urutan abjad
+> Orang yang mulai bersamaan bisa dibandingkan pada umur yang sama.
+?? Tabel kohort: angkatan Januari retensi bulan ke-3 sebesar 40%, April 28%. Artinya?
+= Pelanggan yang datang belakangan lebih cepat hilang
+- Pelanggan Januari lebih banyak
+- April belum selesai, jadi angkanya sudah pasti salah
+- Penjualan turun 12%
+> Cari apa yang berubah antara Januari dan April: sumber pelanggan, promo, atau produknya.
+?? Kolom terakhir tiap baris kohort terlihat turun tajam. Penyebab yang harus dicek?
+= Bulan terakhirnya belum penuh
+- Pelanggannya memang bosan
+- Kohortnya terlalu besar
+- Persennya salah dibulatkan
+> Sembunyikan sel yang jendelanya belum lengkap.
+?? Retensi "bulan ke-1" paling jelas didefinisikan sebagai...
+= Pernah belanja lagi antara hari ke-30 dan ke-59
+- Pelanggan yang masih suka
+- Pelanggan yang tidak menghapus aplikasi dari ponselnya selama sebulan
+- Belanja di bulan Januari
+> Definisi yang tidak menyebut hari akan dihitung berbeda oleh tiap orang.
+?? Penjualan per hari digabung ke kalender dengan LEFT JOIN. Hari tanpa penjualan bernilai NULL. Untuk grafik, sebaiknya...
+= Jadikan 0 dengan COALESCE
+- Buang harinya
+- Isi dengan rata-rata
+- Isi dengan nilai kemarin
+> Tidak ada penjualan memang nol. Berbeda dengan sensor yang mati, yang nilainya tidak diketahui.
+?? `WITH RECURSIVE hari(t) AS (SELECT '2026-01-01' UNION ALL SELECT DATE(t,'+1 day') FROM hari)` tanpa WHERE akan...
+= Berjalan tanpa henti
+- Menghasilkan satu tahun
+- Menghasilkan satu baris
+- Berhenti di hari ini
+> Bagian kedua butuh syarat berhenti, misalnya WHERE t < '2026-12-31'.
+?? Karyawan aktif di akhir Maret 2026: masuk <= 31 Maret, dan...
+= Belum keluar, atau keluar setelah 31 Maret
+- Statusnya sekarang tertulis Aktif
+- Keluar sebelum 31 Maret
+- Masuk di bulan Maret
+> Memakai status hari ini akan membuang orang yang waktu itu masih bekerja tapi sekarang sudah pergi.
+?? Turnover sampai Juni 8%. Menyetahunkannya jadi 16% mengandaikan...
+= Enam bulan kedua akan sama seperti yang pertama
+- Tidak ada karyawan baru
+- Semua orang yang tersisa akan tetap bekerja
+- Bulannya sama panjang
+> Beri catatan "disetahunkan". Kalau banyak yang keluar setelah bonus Juli, angkanya akan meleset.
+?? Konversi naik dari 2% jadi 3%. Kalimat yang benar?
+= Naik 1 poin persen, atau 50%
+- Naik 1%
+- Naik 3%
+- Naik 5%
+> Persen dari persen membingungkan. Sebut poin persen untuk selisihnya.
+?? Funnel dihitung per kunjungan, padahal satu orang bisa berkunjung lima kali. Akibatnya?
+= Konversinya lebih rendah daripada kalau dihitung per orang
+- Konversinya selalu 100%
+- Tidak ada bedanya
+- Pembeliannya terhitung lima kali untuk orang yang sama itu
+> Dua-duanya sah. Yang penting disebutkan mana yang dipakai dan tidak dicampur.
+?? Tren dua tahun terlihat naik, tapi separuhnya karena toko baru. Cara melihat pertumbuhan yang sebenarnya?
+= Bandingkan hanya toko yang sudah buka di kedua tahun
+- Buang data tahun pertama
+- Hitung rata-rata semua toko tanpa melihat kapan dibukanya
+- Pakai grafik lingkaran
+> Ini disebut pertumbuhan toko yang sama, ukuran standar di dunia ritel.
+?? Pelanggan promo punya retensi 18%, tanpa promo 48%. Kesimpulan yang hati-hati?
+= Promo menarik orang yang memang jarang kembali
+- Promo membuat orang membenci toko
+- Semua promo harus dihentikan hari ini
+- Retensi tidak ada hubungannya dengan promo
+> Bisa jadi orangnya berbeda, bukan promonya yang merusak. Hitung laba tiap kelompok setelah diskon.
+?? Untuk funnel dari satu tabel berisi kolom 0 dan 1 per langkah, hitungan tiap langkah adalah...
+= SUM kolomnya
+- COUNT kolomnya
+- MAX kolomnya
+- COUNT(DISTINCT kolomnya)
+> COUNT menghitung semua baris yang terisi, termasuk yang nilainya 0.
+?? Angka karyawan keluar per bulan dibandingkan antara 2025 dan 2026. 2026 baru sampai November. Yang adil?
+= Bandingkan Januari sampai November di kedua tahun
+- Kalikan angka 2026 dengan 12/11 tanpa memberi keterangan
+- Bandingkan totalnya langsung
+- Buang 2025
+> Rentang yang sama membuat perbandingannya setara.
+?? Lama tiap tahap rekrutmen lebih baik dilaporkan dengan...
+= Median, ditemani persentil 90
+- Rata-rata saja
+- Nilai terlama saja
+- Jumlah total hari dari semua kandidat
+> Satu kandidat yang tertunda tiga bulan bisa menarik rata-rata. Persentil 90 menunjukkan yang terburuk secara wajar.
+?? Kohort Januari 1.000 orang, bulan ke-6 tersisa 200 aktif. Kohort Juni 100 orang, bulan ke-1 tersisa 60. Mana yang lebih baik?
+= Belum bisa dibandingkan, umurnya berbeda
+- Juni, karena 60% lebih besar dari 20%
+- Januari, karena 200 lebih besar dari 60
+- Sama saja
+> Bandingkan bulan ke-1 dengan bulan ke-1.
+?? Grafik tren tanpa sumbu waktu yang lengkap (Mei hilang) menyesatkan karena...
+= Garisnya menyambung April ke Juni begitu saja
+- Warna garisnya berubah tepat di bulan Mei
+- Grafiknya tidak bisa dicetak
+- Angka Juni jadi salah
+> Buat daftar bulan dulu, baru tempelkan datanya.
+
+## sq-10
+?? `SEARCH karyawan USING INDEX ix_dep (departemen=?)` berarti...
+= Database langsung melompat ke baris yang cocok
+- Database membaca seluruh tabel dari atas ke bawah
+- Indeksnya rusak
+- Query-nya gagal
+> SEARCH adalah kabar baik. SCAN berarti membaca semuanya.
+?? Indeks mirip dengan...
+= Daftar kata di belakang buku
+- Sampul buku
+- Salinan buku
+- Pembatas buku
+> Tidak perlu membaca dari halaman pertama untuk menemukan satu kata.
+?? Tabel 200 baris terasa lambat dan kamu mau memasang indeks. Komentarmu?
+= Kemungkinan besar indeks tidak menolong
+- Pasang di semua kolom
+- Pasang saja di kolom pertama tabel itu
+- Tambah dua ratus baris lagi
+> Membaca 200 baris hampir seketika. Periksa jaringan, atau query yang dijalankan berulang-ulang.
+?? `WHERE nama LIKE '%sari'` tidak bisa memakai indeks nama karena...
+= Awal katanya tidak diketahui
+- LIKE tidak pernah memakai indeks
+- Nama terlalu panjang
+- Tanda % hanya untuk angka
+> Seperti mencari kata berakhiran "sari" di kamus: harus dibaca semua. 'sari%' bisa dibantu indeks, asal pengaturan huruf besar kecilnya cocok.
+?? `WHERE gaji_pokok * 12 > 120000000` lebih cepat ditulis sebagai...
+= `WHERE gaji_pokok > 10000000`
+- `WHERE gaji_pokok * 12 >= 120000001`
+- `WHERE 120000000 < gaji_pokok * 12`
+- `HAVING gaji_pokok * 12 > 120000000`
+> Biarkan kolomnya sendirian di satu sisi, supaya indeksnya bisa dipakai.
+?? Indeks `(kota, tanggal)` dipakai untuk `WHERE tanggal > '2026-01-01'` saja?
+= Umumnya tidak, karena kolom pertamanya tidak disebut
+- Ya, urutan kolom tidak berpengaruh
+- Ya, tapi hanya untuk tanggal
+- Tidak, karena tanggal tidak bisa diindeks
+> Seperti buku telepon yang urut nama belakang: mencari nama depan saja tetap harus membaca semua.
+?? Setelah indeks dipasang, INSERT jadi lebih lambat. Kenapa?
+= Tiap baris baru juga harus ditulis ke indeks
+- Indeks menghapus baris lama
+- Tabelnya dikunci selamanya
+- INSERT membaca seluruh tabel sebelum menulis
+> Karena itu indeks yang tidak pernah dipakai sebaiknya dibuang.
+?? `PRAGMA optimize` atau `ANALYZE` berguna untuk...
+= Memperbarui statistik yang dipakai database memilih jalan
+- Menghapus data lama yang sudah tidak pernah dibuka lagi
+- Membuat cadangan
+- Mengurutkan tabel
+> Setelah data berubah banyak, statistik lama bisa menipu perencananya.
+?? Query memakai lima JOIN dan lambat. Urutan pemeriksaan yang masuk akal?
+= Lihat rencana kerja, perbaiki SCAN terbesar, ukur lagi
+- Pasang indeks di semua kolom sekaligus, lalu jalankan ulang
+- Ganti semua JOIN jadi subquery
+- Tambah LIMIT 10 lalu selesai
+> Ubah satu hal setiap kali, supaya tahu mana yang benar-benar menolong.
+?? Kenapa menguji kecepatan di data contoh 100 baris menyesatkan?
+= Perbedaan baru terasa saat datanya besar
+- Data contoh selalu salah
+- 100 baris terlalu cepat dibaca mata
+- Indeks tidak bisa dibuat di data contoh
+> Query yang membaca seluruh tabel terasa sama cepatnya di 100 baris, lalu macet di 10 juta.
+?? `SELECT COUNT(*) FROM pesanan WHERE status = 'Batal'`, dengan 4% baris berstatus Batal. Indeks di status?
+= Bisa menolong, karena yang dicari sedikit
+- Tidak pernah menolong
+- Hanya kalau yang dicari 96%
+- Wajib unik dulu
+> Indeks paling berguna saat hasilnya hanya sebagian kecil tabel.
+?? N+1 query adalah...
+= Program menjalankan satu query untuk tiap baris hasil query pertama
+- Query dengan N kolom tambahan
+- Indeks tambahan
+- Query yang sama dijalankan dua kali karena koneksinya sempat putus
+> Seribu pelanggan jadi 1.001 query. Ganti dengan satu JOIN.
+?? `ORDER BY tanggal DESC LIMIT 20` di tabel besar jadi cepat kalau...
+= Ada indeks di tanggal
+- Ditambah DISTINCT
+- LIMIT-nya dihapus
+- Tanggalnya diubah jadi teks
+> Database tinggal mengambil 20 ujung terakhir indeks, tanpa mengurutkan semuanya.
+?? Laporan harian menghitung ulang lima tahun data setiap pagi. Perbaikan yang lebih mendasar?
+= Simpan ringkasan harian, lalu hitung hanya hari yang baru
+- Pasang lebih banyak indeks
+- Jalankan di malam hari saja
+- Kurangi jumlah kolom dan ganti huruf di laporannya
+> Yang sudah lewat tidak berubah. Menghitungnya ulang tiap hari hanya membuang waktu.
+?? `EXPLAIN QUERY PLAN` menampilkan `USE TEMP B-TREE FOR ORDER BY`. Artinya?
+= Hasilnya diurutkan tersendiri karena tidak ada indeks yang cocok
+- Datanya hilang sementara dan akan kembali setelah query selesai
+- Query memakai internet
+- Urutannya akan salah
+> Tidak selalu masalah. Kalau barisnya sangat banyak, indeks yang urutannya sama bisa menghapus langkah ini.
+?? DISTINCT ditambahkan untuk menutupi baris yang berlipat setelah JOIN. Komentarmu?
+= Menyembunyikan masalah dan menambah pekerjaan database
+- Cara terbaik dan tercepat untuk memperbaiki JOIN yang salah
+- Mempercepat query
+- Tidak mengubah apa pun
+> Cari kenapa berlipat. Angka SUM tetap salah walaupun barisnya terlihat unik.
+?? Query yang sama 3 detik pertama kali dan 0,2 detik kedua kali. Kenapa?
+= Datanya masih tersimpan di memori
+- Indeksnya terbentuk otomatis setelah query pertama
+- Tabelnya mengecil
+- Jam komputernya salah
+> Saat membandingkan dua versi query, jalankan masing-masing beberapa kali.
+?? Mana yang paling pantas diberi indeks lebih dulu?
+= Kolom yang dipakai di JOIN dan WHERE hampir semua laporan
+- Kolom catatan yang panjang
+- Kolom yang tidak pernah dipakai untuk menyaring apa pun
+- Kolom yang isinya sama semua
+> Mulai dari cara data itu dipakai, bukan dari bentuk tabelnya.
+?? `WHERE departemen = 'IT' OR gaji_pokok > 20000000`. Kenapa satu indeks di departemen tidak cukup?
+= Syarat kedua tetap harus memeriksa semua baris
+- OR membuat indeks terhapus
+- Indeks hanya untuk angka
+- Departemennya terlalu sedikit
+> Butuh indeks untuk masing-masing syarat, atau dipecah jadi dua query dengan UNION.
+?? Setelah query jadi 50 kali lebih cepat, yang wajib diperiksa?
+= Hasilnya masih sama dengan versi lama
+- Warnanya
+- Jumlah huruf di query-nya jadi lebih sedikit
+- Nama penulisnya
+> Cepat tapi salah tidak ada gunanya. Bandingkan jumlah baris dan totalnya.
+
+## sq-11
+?? Satu baris = satu produk di dalam satu nota. Menghitung jumlah nota memakai...
+= COUNT(DISTINCT nota)
+- COUNT(*)
+- SUM(nota)
+- MAX(nota)
+> COUNT(*) menghitung baris produk. Selalu ingat apa arti satu baris.
+?? Tabel dimensi pelanggan biasanya berisi...
+= Nama, kota, dan sumber pendaftarannya
+- Jumlah pembelian dan ongkirnya tiap hari
+- Daftar semua transaksi
+- Total penjualan perusahaan
+> Dimensi menjawab siapa, apa, di mana, kapan. Fakta menjawab berapa.
+?? Mana yang bisa dijumlahkan sepanjang waktu tanpa salah?
+= Nilai penjualan harian
+- Jumlah karyawan tiap akhir bulan
+- Stok akhir hari
+- Persentase margin
+> Stok Senin ditambah stok Selasa tidak berarti apa-apa. Yang berupa posisi hanya boleh diambil di satu waktu.
+?? Dua laporan "pelanggan aktif" berbeda angkanya. Perbaikan jangka panjangnya?
+= Satu definisi tertulis di satu view yang dipakai semua
+- Memilih angka yang lebih besar supaya semua orang senang
+- Menghapus salah satu laporan
+- Merata-ratakan keduanya
+> Aktif dalam 30 hari atau 90 hari? Sekali disepakati, tidak ada yang menulis ulang rumusnya.
+?? Riwayat perpindahan departemen disimpan dengan kolom...
+= berlaku_dari dan berlaku_sampai
+- departemen_lama saja
+- jumlah_pindah
+- warna_departemen
+> Untuk laporan per tanggal, cari baris yang rentangnya memuat tanggal itu.
+?? Tes keunikan: `SELECT id, COUNT(*) FROM t GROUP BY id HAVING COUNT(*) > 1`. Hasil yang diharapkan?
+= Nol baris
+- Satu baris
+- Sebanyak isi tabel
+- Tidak ada patokannya
+> Kalau ada isinya, tiap baris adalah satu kode yang bermasalah.
+?? Data hari ini baru 40% dari biasanya. Tes apa yang menangkapnya?
+= Membandingkan jumlah baris dengan rata-rata hari yang sama
+- Memeriksa keunikan
+- Memeriksa ejaan
+- Memeriksa apakah tipe semua kolomnya masih sama
+> Data yang datang separuh tidak melanggar aturan apa pun, jadi hanya terlihat dari jumlahnya.
+?? Skrip yang aman dijalankan dua kali biasanya...
+= Menghapus data hari itu dulu, lalu memasukkannya lagi
+- Hanya memakai INSERT
+- Menambah kolom baru tiap kali skripnya dijalankan ulang
+- Dijalankan sangat cepat
+> Hasilnya sama berapa kali pun dijalankan. Istilahnya idempoten.
+?? Tabel mentah, tabel bersih, dan tabel laporan dipisah. Alasannya?
+= Kalau aturan pembersihan salah, bisa diulang dari data mentah
+- Supaya jumlah tabelnya banyak
+- Database membatasi ukuran tiap tabel sampai seratus ribu baris
+- Supaya orang bingung
+> Jangan pernah menimpa data mentah. Itu satu-satunya jalan pulang.
+?? Dokumentasi kolom yang paling berguna menyebutkan...
+= Arti, satuan, dan dari mana asalnya
+- Jumlah huruf nama kolomnya
+- Siapa yang mengetik pertama kali
+- Versi database-nya
+> "gaji: rupiah per bulan sebelum pajak, dari sistem payroll" menghindari banyak salah paham.
+?? Kolom `diskon` berisi 0.1 di sebagian baris dan 10 di baris lain. Tes yang menangkapnya?
+= Memeriksa rentang nilai yang diizinkan
+- Memeriksa keunikan
+- Memeriksa apakah foreign key-nya masih ada
+- Memeriksa tanggal
+> `COUNT(*) WHERE diskon > 1` langsung menunjukkan satuan yang tercampur.
+?? Fakta penjualan digabung ke dimensi produk, totalnya turun 3%. Dugaan pertama?
+= Ada produk yang tidak ada di dimensi dan terbuang oleh JOIN
+- Penjualannya memang turun 3% tepat saat tabelnya digabungkan
+- Dimensinya terlalu besar
+- Pembulatan
+> Pakai LEFT JOIN dan beri nama "Produk tidak dikenal", lalu perbaiki dimensinya.
+?? Skema bintang dibanding satu tabel raksasa. Kelebihannya?
+= Mengubah nama kota cukup di satu baris
+- Tidak perlu JOIN sama sekali untuk laporan
+- Datanya pasti benar
+- Tidak butuh kunci
+> Tabel raksasa mudah dibaca, tapi satu perubahan kecil harus ditulis ke jutaan baris.
+?? Laporan memakai data yang diperbarui jam 6 pagi. Informasi apa yang wajib tampil?
+= Waktu terakhir data diperbarui
+- Nama server
+- Jumlah tabel
+- Ukuran file
+> Pembaca jadi tidak mengira pesanan jam 9 sudah masuk hitungan.
+?? "Referential integrity" berarti...
+= Tiap kunci yang dirujuk benar-benar ada di tabel asalnya
+- Tidak ada nilai kosong
+- Semua teks huruf kecil
+- Tabelnya punya cadangan yang disalin setiap malam
+> Tesnya: cari baris yang kuncinya tidak punya pasangan.
+?? Metrik "penjualan" bisa sebelum atau sesudah retur. Di mana perbedaan ini sebaiknya diselesaikan?
+= Di nama metriknya: penjualan_kotor dan penjualan_bersih
+- Di rapat setiap bulan
+- Di catatan kaki kecil
+- Dibiarkan sesuai selera masing-masing pembuat laporannya
+> Nama yang jelas mencegah pertanyaan yang sama muncul berulang.
+?? Kunci dimensi memakai nama produk, lalu produknya berganti nama. Akibatnya?
+= Transaksi lama kehilangan pasangannya
+- Tidak ada akibatnya
+- Transaksi lama ikut berganti nama
+- Harganya ikut berubah
+> Itu sebabnya kunci memakai kode yang tidak punya arti.
+?? Tes gagal pada jam 6 pagi. Yang seharusnya terjadi?
+= Laporan ditahan dan penanggung jawabnya diberi tahu
+- Laporan tetap dikirim supaya tidak ada yang bertanya
+- Tesnya dihapus
+- Datanya diisi nol
+> Laporan yang terlambat lebih baik daripada laporan salah yang sudah dipakai rapat.
+?? Tabel headcount harian berisi 179 baris per hari. Rata-rata headcount Maret dihitung dengan...
+= Jumlah baris Maret dibagi jumlah hari
+- SUM semua baris
+- COUNT(DISTINCT karyawan)
+- MAX jumlah baris
+> COUNT(DISTINCT) memberi berapa orang yang pernah ada di bulan itu, bukan rata-ratanya.
+?? Mengapa menguji data tiap hari, bukan sekali saat dibuat?
+= Sumbernya bisa berubah kapan saja tanpa memberi tahu
+- Supaya databasenya tidak menganggur di malam hari
+- Karena tes hanya berlaku 24 jam
+- Supaya laporannya lebih panjang
+> Satu pembaruan aplikasi di tim lain bisa mengubah "Aktif" jadi "ACTIVE" dalam semalam.
+
+## sq-12
+?? Pewawancara memberi soal yang kurang jelas. Langkah terbaik?
+= Bertanya, lalu menyebut asumsi yang dipakai
+- Diam dan langsung menulis
+- Menjawab dengan query yang paling panjang
+- Meminta ganti soal
+> Cara bertanya dinilai sama pentingnya dengan query-nya.
+?? Gaji tertinggi kedua yang benar walaupun ada dua orang di puncak?
+= DENSE_RANK() = 2
+- ROW_NUMBER() = 2
+- LIMIT 1 OFFSET 1
+- MAX(gaji) - 1
+> ROW_NUMBER dan OFFSET akan memberi orang kedua yang gajinya masih sama dengan yang pertama.
+?? "Berapa hari berturut-turut terpanjang seorang pengguna masuk?" Kunci triknya?
+= Tanggal dikurangi nomor urut bernilai sama untuk hari yang bersambung
+- Menghitung jumlah baris per bulan
+- Mengambil MAX tanggal
+- Menggabungkan tabel dengan dirinya sendiri sebanyak tiga puluh kali lipat
+> Pastikan tiap hari hanya satu baris dulu, supaya nomor urutnya tidak melompat.
+?? Soal: "rata-rata pesanan per pelanggan". Pertanyaan balik yang tajam?
+= "Termasuk pelanggan yang belum pernah memesan?"
+- "Database yang dipakai ini versi berapa, ya?"
+- "Boleh pakai huruf kecil?"
+- "Berapa lama waktunya?"
+> Jawabannya mengubah pembagi dan hasilnya.
+?? Mengubah baris jadi kolom (pivot) di SQL standar dilakukan dengan...
+= SUM(CASE WHEN bulan = 1 THEN nilai END)
+- TRANSPOSE()
+- ORDER BY bulan, nilai DESC untuk tiap kolom
+- UNION ALL
+> Tiap kolom baru adalah satu CASE. Untuk kolom yang jumlahnya tidak tentu, lakukan di Excel atau Python.
+?? Rapat A 09.00-10.00 dan B 10.00-11.00. Dengan syarat `a.mulai < b.selesai AND b.mulai < a.selesai`, keduanya...
+= Tidak bertabrakan
+- Bertabrakan
+- Tidak bisa ditentukan
+- Bertabrakan setengah
+> 10.00 < 10.00 salah, jadi pertemuan yang bersambung dianggap aman. Kalau memakai <=, akan dianggap tabrakan.
+?? Query-mu benar tapi pewawancara diam. Yang sebaiknya kamu katakan?
+= Menjelaskan alasan tiap langkah dan kasus yang belum tertangani
+- "Sudah selesai."
+- Menulis ulang dengan cara lain sampai pewawancaranya berbicara
+- Menunggu sampai disuruh pulang
+> Menyebut kelemahan jawaban sendiri menunjukkan kamu terbiasa memeriksa.
+?? "Cari pelanggan yang belanja di Januari tapi tidak di Februari." Jawaban paling mudah dibaca?
+= Daftar Januari, lalu NOT EXISTS untuk Februari
+- WHERE bulan = 1 AND bulan <> 2 pada tabel yang sama
+- HAVING COUNT(bulan) = 1
+- WHERE bulan BETWEEN 1 AND 2
+> `bulan = 1 AND bulan <> 2` memeriksa satu baris saja, jadi selalu benar untuk baris Januari.
+?? Median dari 10, 20, 30, 1000 adalah...
+= 25
+- 265
+- 20
+- 30
+> Rata-rata dua nilai tengah. Rata-rata biasa 265 tidak mewakili siapa pun.
+?? Pewawancara bertanya beda WHERE dan HAVING. Jawaban singkat terbaik?
+= WHERE menyaring baris, HAVING menyaring kelompok
+- HAVING lebih baru daripada WHERE
+- WHERE untuk kolom teks, HAVING untuk kolom angka
+- Sama saja, tergantung selera
+> Tambahkan satu contoh, misalnya "aktif" di WHERE dan "minimal 25 orang" di HAVING.
+?? Struktur atasan disimpan sebagai `atasan_id`. Untuk semua bawahan sampai ke bawah, pakai...
+= WITH RECURSIVE
+- Dua LEFT JOIN
+- GROUP BY atasan_id
+- DISTINCT atasan_id
+> JOIN hanya mencapai satu tingkat tiap kali. Rekursi berjalan sampai habis.
+?? Soal live coding: hasilmu 1.204, kunci jawabannya 1.200. Langkah pertama?
+= Cari empat baris yang berbeda dan lihat ciri yang sama
+- Menebak bahwa kuncinya salah
+- Mengurangi empat secara manual
+- Menambah DISTINCT di beberapa tempat dan berharap cocok
+> Selisih kecil biasanya datang dari NULL, batas tanggal, atau data ganda.
+?? "Berapa persen pelanggan yang kembali dalam 30 hari?" Kelompok mana yang harus dikeluarkan?
+= Yang pesanan pertamanya kurang dari 30 hari lalu
+- Yang jumlah belanjanya paling besar di tabel
+- Yang memakai kode promo
+- Tidak ada yang dikeluarkan
+> Mereka belum punya kesempatan penuh untuk kembali.
+?? Kenapa menulis query dengan WITH dinilai baik saat wawancara?
+= Alur berpikirnya mudah diikuti dan diperiksa
+- Selalu lebih cepat dijalankan daripada subquery
+- Lebih pendek
+- Tidak memerlukan JOIN
+> Orang yang membaca tidak perlu menebak dari dalam ke luar.
+?? "Penjualan turun 10%. Apa yang kamu lakukan?" Pembuka jawaban yang kuat?
+= "Saya pastikan datanya lengkap, lalu saya pecah menurut waktu dan produk."
+- "Saya sarankan diskon."
+- "Saya buat dashboard baru."
+- "Saya tanya bagian pemasaran saja, mereka pasti sudah tahu apa sebabnya."
+> Pewawancara ingin melihat urutan berpikir sebelum solusi.
+?? Tabel log 2 miliar baris. Query tanpa batas tanggal sebaiknya...
+= Tidak dijalankan sebelum disaring rentang waktunya
+- Dijalankan malam hari saat tidak ada orang
+- Ditambah SELECT *
+- Ditambah ORDER BY
+> Di gudang data awan, membaca semuanya juga berarti membayar semuanya.
+?? Kandidat menulis `SELECT AVG(gaji) ... WHERE gaji <> NULL`. Hasilnya?
+= NULL, karena tidak ada baris yang lolos
+- Rata-rata yang benar
+- Error penulisan
+- Nol
+> Perbandingan dengan NULL selalu tidak diketahui. AVG sebenarnya sudah melewati NULL sendiri.
+?? Untuk proyek portofolio SQL, bagian yang paling sering dilupakan?
+= Penjelasan pertanyaan bisnis dan arti hasilnya
+- Pewarnaan kode
+- Jumlah baris query
+- Nama database yang panjang dan mudah diingat orang
+> Query yang bagus tanpa cerita terlihat seperti latihan, bukan pekerjaan.
+?? `COUNT(*) FILTER (WHERE status = 'Selesai')` adalah penulisan standar untuk...
+= Menghitung sebagian baris tanpa CASE WHEN
+- Menghapus baris yang statusnya belum selesai
+- Mengurutkan status
+- Membuat tabel baru
+> Didukung PostgreSQL dan SQLite. Di MySQL, pakai SUM(CASE WHEN ...).
+?? Kamu lupa nama fungsi tanggal di database yang ditanyakan. Sikap terbaik?
+= Jelaskan maksudnya dan katakan akan memeriksa penulisannya
+- Mengarang nama fungsinya dengan nada yang meyakinkan
+- Berhenti menjawab
+- Mengganti topik
+> Nama fungsi bisa dicari dalam sepuluh detik. Logikanya yang dinilai.

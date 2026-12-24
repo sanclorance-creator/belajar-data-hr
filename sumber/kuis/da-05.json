@@ -6,8 +6,8 @@
    "id": "da-05-01",
    "q": "Aturan emas pertama dalam data cleaning adalah...",
    "options": [
-    "Langsung hapus semua baris yang ada sel kosong",
-    "Jangan pernah mengedit data mentah; kerjakan di salinan atau kolom baru",
+    "Langsung hapus semua baris yang punya sel kosong di kolom mana pun",
+    "Jangan pernah mengedit data mentah; kerjakan di salinannya",
     "Ubah semua teks jadi huruf kapital",
     "Kirim data ke atasan sebelum dibersihkan"
    ],
@@ -18,10 +18,10 @@
    "id": "da-05-02",
    "q": "Kalau \"Sales\", \"sales\", dan \" SALES \" tidak disamakan, apa yang terjadi di PivotTable?",
    "options": [
-    "Excel otomatis menyatukannya",
+    "Excel otomatis menyatukannya memakai ejaan yang paling sering muncul",
     "PivotTable menolak dibuat",
     "Muncul error #VALUE!",
-    "Variasi penulisan bisa muncul sebagai baris terpisah sehingga jumlahnya terpecah"
+    "Muncul sebagai baris terpisah, sehingga jumlahnya terpecah"
    ],
    "answer": 3,
    "explain": "Spasi dan variasi penulisan membuat satu kategori terpecah jadi beberapa. Rapikan dulu dengan TRIM, tabel pemetaan, atau Power Query."
@@ -56,7 +56,7 @@
    "options": [
     "`=VALUE(F2)`",
     "`=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))`",
-    "`=TEXT(F2,\"dd/mm/yyyy\")`",
+    "`=TEXT(DATEVALUE(F2),\"mm/dd/yyyy hh:mm:ss\")+0`",
     "`=DATEVALUE(F2)`"
    ],
    "answer": 1,
@@ -66,8 +66,8 @@
    "id": "da-05-06",
    "q": "Apa kelebihan memakai tabel pemetaan + XLOOKUP untuk menyamakan kategori (Ops, Mkt, Finance, dan lain-lain)?",
    "options": [
-    "Aturannya terlihat, bisa dipakai ulang bulan depan, dan variasi baru yang belum terdaftar bisa ditandai \"CEK\"",
-    "Lebih cepat daripada semua cara lain dalam segala kondisi",
+    "Aturannya terlihat, bisa dipakai lagi, dan variasi baru bisa ditandai",
+    "Selalu lebih cepat daripada semua cara lain, berapa pun jumlah barisnya",
     "Tidak butuh kolom tambahan",
     "Otomatis memperbaiki salah ketik apa pun"
    ],
@@ -78,10 +78,10 @@
    "id": "da-05-07",
    "q": "Apa kelemahan Flash Fill (Ctrl+E)?",
    "options": [
-    "Hanya bisa dipakai untuk angka",
+    "Hanya bisa dipakai untuk angka, bukan untuk nama atau alamat orang",
     "Membutuhkan koneksi internet",
     "Menghapus data asli",
-    "Hasilnya berupa nilai biasa, jadi tidak ikut berubah kalau data sumbernya berubah"
+    "Hasilnya nilai biasa, tidak ikut berubah kalau sumbernya berubah"
    ],
    "answer": 3,
    "explain": "Flash Fill menebak pola dan mengisi nilai, bukan rumus. Selalu cek beberapa baris secara acak."
@@ -90,8 +90,8 @@
    "id": "da-05-08",
    "q": "Kenapa Power Query cocok untuk data yang datang setiap bulan dengan masalah yang sama?",
    "options": [
-    "Karena Power Query bisa mengetik ulang data",
-    "Karena langkah pembersihannya terekam, jadi bulan depan cukup tekan Refresh",
+    "Power Query bisa mengetik ulang data yang salah tanpa diberi tahu",
+    "Langkahnya terekam, jadi bulan depan cukup tekan Refresh",
     "Karena Power Query otomatis membuat grafik",
     "Karena Power Query tidak bisa salah"
    ],
@@ -105,7 +105,7 @@
     "Hapus salah satu secara acak",
     "Ambil rata-rata kedua gaji",
     "Selidiki dulu: ini konflik data, bukan duplikat biasa",
-    "Abaikan saja karena jumlahnya sedikit"
+    "Abaikan saja karena jumlahnya sedikit dan tidak berpengaruh"
    ],
    "answer": 2,
    "explain": "Duplikat persis boleh dihapus. ID sama dengan isi berbeda berarti ada data yang salah. Cari tahu mana yang benar dari sumbernya."
@@ -114,9 +114,9 @@
    "id": "da-05-10",
    "q": "Cara terbaik MENCEGAH data kategori kotor di formulir pengumpulan data adalah...",
    "options": [
-    "Memakai dropdown/pilihan (Data Validation atau pilihan ganda di Google Form), bukan isian bebas",
+    "Memakai pilihan (Data Validation atau pilihan ganda), bukan isian bebas",
     "Meminta semua orang mengetik huruf kapital",
-    "Membersihkan data setiap hari secara manual",
+    "Membersihkan datanya setiap hari secara manual sebelum pulang dari kantor",
     "Membatasi jumlah responden"
    ],
    "answer": 0,

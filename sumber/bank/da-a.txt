@@ -1,0 +1,365 @@
+## da-01
+?? Manajer gudang meminta "tolong buatkan dashboard stok". Balasan pertama yang paling berguna?
+= "Keputusan apa yang nanti diambil dari dashboard ini?"
+- "Mau pakai warna apa dan berapa halaman?"
+- "Saya kirim contohnya sore ini, ya."
+- "Boleh, besok pagi saya kirim, semua kolomnya saya masukkan."
+> Bentuknya baru bisa dipilih setelah tahu keputusannya. Mungkin yang dibutuhkan cuma satu daftar barang yang hampir habis.
+?? "Kalau diskon dinaikkan jadi 15%, penjualan diperkirakan naik 8%, tapi laba turun 3%. Sebaiknya jangan." Jenis analisis apa ini?
+= Preskriptif, karena menyarankan tindakan
+- Deskriptif, karena menyebut angka penjualan
+- Diagnostik, karena menjelaskan penyebab
+- Prediktif saja, karena menyebut perkiraan
+> Ada perkiraan di dalamnya, tapi ujungnya rekomendasi tindakan. Itu yang membuatnya preskriptif.
+?? Kamu menemukan penjualan naik 20% bulan ini. Hal pertama yang diperiksa sebelum melapor?
+= Apakah datanya lengkap dan pembandingnya setara
+- Apakah grafiknya sudah menarik
+- Apakah atasan akan senang mendengarnya
+- Apakah kenaikannya bisa ditulis lebih besar di judul
+> Kenaikan mendadak sering datang dari data kembar atau pembanding yang tidak setara, misalnya bulan dengan lebih banyak akhir pekan.
+?? Mana pertanyaan yang sudah bisa dihitung?
+= Berapa persen karyawan baru 2025 yang keluar sebelum satu tahun?
+- Apakah karyawan kita bahagia?
+- Kenapa suasana kantor terasa berbeda sejak pindah gedung baru?
+- Seberapa bagus proses rekrutmen kita?
+> Pertanyaan yang bisa dihitung menyebut siapa, ukuran apa, dan rentang waktunya.
+?? Apa beda utama data analyst dan data scientist di kebanyakan perusahaan?
+= Analyst menjawab pertanyaan bisnis, scientist lebih banyak membuat model
+- Analyst hanya memakai Excel, scientist hanya memakai Python dan statistik
+- Analyst mengurus server, scientist mengurus laporan
+- Tidak ada bedanya, hanya nama jabatannya yang lebih keren
+> Batasnya memang kabur dan berbeda di tiap perusahaan. Baca uraian tugasnya, bukan nama jabatannya.
+?? Seorang analis langsung membuat grafik begitu menerima file. Risiko terbesarnya?
+= Kesimpulan dibangun di atas data yang salah atau tidak lengkap
+- Filenya jadi terlalu besar untuk dikirim lewat email kantor
+- Grafiknya tidak bisa dicetak
+- Atasan jadi tahu cara kerjanya
+> Memeriksa dan membersihkan memakan waktu paling lama justru karena di situ kesalahan paling mahal terjadi.
+?? "Rata-rata lama rekrutmen 33 hari." Apa yang membuat kalimat ini jadi berguna?
+= Pembanding, misalnya target 25 hari atau angka tahun lalu
+- Dua angka di belakang koma
+- Nama aplikasi dan versi yang dipakai menghitungnya
+- Jumlah halaman laporannya
+> Angka tanpa pembanding tidak memberi tahu apakah 33 itu baik atau buruk.
+?? Dua laporan menyebut jumlah karyawan aktif berbeda, 179 dan 183. Penjelasan yang paling mungkin?
+= Definisi atau tanggal acuannya berbeda
+- Salah satu komputernya rusak
+- Excel membulatkan jumlah orang
+- Salah satu analisnya pasti berbohong
+> Mungkin yang satu menghitung per akhir bulan, yang lain hari ini, atau yang satu memasukkan karyawan magang. Tulis definisinya di laporan.
+?? Temuanmu berlawanan dengan keyakinan direktur. Sikap yang tepat?
+= Menyampaikan dengan tenang, lengkap dengan data dan batasannya
+- Mengubah angkanya sedikit supaya tidak terlalu berbeda dari harapannya
+- Menyimpannya dan menunggu ditanya
+- Mengirimnya ke semua karyawan supaya didukung
+> Tugas analis memberi gambaran yang jujur. Cara menyampaikannya boleh lembut, isinya jangan berubah.
+?? Mana yang paling menunjukkan analisis sudah "selesai"?
+= Ada keputusan yang diambil dan cara mengukur hasilnya
+- Filenya sudah dikirim lewat email
+- Semua kolom sudah dijadikan grafik
+- Laporannya lebih dari sepuluh halaman dan sudah dijilid
+> Analisis yang tidak mengubah apa pun hanya jadi arsip.
+?? Kamu diminta membuktikan bahwa pelatihan meningkatkan penjualan. Apa masalah dari kata "membuktikan"?
+= Jawabannya sudah ditentukan sebelum datanya dilihat
+- Data tidak pernah bisa menjawab apa pun
+- Pelatihan tidak ada hubungannya dengan data penjualan
+- Kata itu hanya boleh dipakai peneliti
+> Ubah jadi pertanyaan terbuka: apakah pelatihan berhubungan dengan penjualan, dan seberapa besar?
+?? Mana contoh pertanyaan diagnostik?
+= Kenapa pembatalan pesanan naik sejak September?
+- Berapa pesanan yang batal bulan lalu?
+- Berapa pesanan yang akan batal bulan depan?
+- Apa yang harus dilakukan supaya pembatalan turun?
+> Diagnostik mencari sebab. Tiga lainnya deskriptif, prediktif, dan preskriptif.
+?? Untuk pertanyaan "berapa karyawan yang perlu direkrut tahun depan?", data apa yang paling sering terlupa?
+= Berapa orang yang diperkirakan keluar
+- Berapa kursi di ruang rapat
+- Berapa lowongan di perusahaan lain
+- Berapa lama perusahaan berdiri
+> Menambah tujuh orang tidak cukup kalau sepuluh orang juga pergi di tahun yang sama.
+?? Kenapa menulis asumsi di laporan itu penting?
+= Orang bisa menilai kesimpulannya, dan mengubahnya kalau keadaan berubah
+- Supaya laporannya terlihat lebih panjang dan terasa lebih meyakinkan
+- Supaya analis tidak bisa disalahkan
+- Karena diwajibkan oleh Excel
+> Asumsi yang terbuka membuat diskusi beralih dari "angkamu salah" ke "asumsi mana yang perlu diganti".
+?? Tim produk bilang "pengguna suka fitur baru". Pertanyaan lanjutan yang paling tajam?
+= Diukur dari apa, dan dibanding siapa?
+- Siapa yang membuat fiturnya?
+- Kapan fitur berikutnya keluar?
+- Apakah fiturnya mahal dibuat?
+> Suka bisa berarti dipakai berulang, diberi nilai tinggi, atau hanya dibuka sekali karena penasaran.
+?? Kamu punya waktu dua jam untuk pertanyaan mendesak. Strategi terbaik?
+= Jawab versi sederhana yang benar, sebutkan yang belum dicek
+- Kerjakan analisis lengkap dan kirim besok
+- Tebak angkanya dari pengalaman bulan lalu
+- Kirim data mentahnya supaya mereka bisa menghitungnya sendiri
+> Jawaban kasar yang jujur soal batasannya lebih berguna daripada jawaban sempurna yang datang terlambat.
+?? "Karyawan yang ikut pelatihan kinerjanya lebih tinggi." Penjelasan lain yang harus dipikirkan?
+= Yang dipilih ikut mungkin sudah lebih baik sejak awal
+- Pelatihan selalu menurunkan kinerja
+- Kinerja tidak bisa diukur dengan angka dalam bentuk apa pun
+- Data pelatihan selalu rahasia
+> Ini bias seleksi. Bandingkan kinerja mereka sebelum pelatihan juga.
+?? Bagian mana dari pekerjaan analis yang paling sulit digantikan AI?
+= Menentukan pertanyaan dan menilai apakah jawabannya masuk akal
+- Menulis rumus COUNTIFS
+- Membuat grafik batang
+- Mengubah format tanggal di ratusan file yang bentuknya berbeda
+> Alat makin pintar menghitung. Mengerti konteks dan berani berkata "angka ini aneh" tetap pekerjaan manusia.
+?? Atasan meminta "semua data yang kita punya tentang pelanggan". Yang sebaiknya dilakukan?
+= Menanyakan tujuannya, lalu memberi yang relevan dan boleh dibagikan
+- Mengirim seluruh database lewat email
+- Mengirim semuanya sekaligus supaya tidak perlu ditanya dua kali lagi
+- Mengirim satu grafik acak dulu
+> Selain tidak berguna, membagikan semua data pelanggan berisiko melanggar kerahasiaan.
+?? Mana urutan bercerita yang paling enak dibaca direktur?
+= Kesimpulan, bukti utama, lalu cara kerjanya
+- Cara kerjanya, bukti, lalu kesimpulan di akhir
+- Data mentah, grafik, lalu daftar pustaka
+- Sejarah perusahaan, tabel, lalu saran
+> Direktur mungkin hanya membaca dua kalimat pertama. Taruh yang terpenting di sana.
+
+## da-02
+?? Sel A1 berisi 0,1 + 0,2 dan ditampilkan 0,3. Rumus `=A1=0.3` menghasilkan FALSE. Kenapa?
+= Komputer menyimpan pecahan dengan selisih sangat kecil
+- Excel salah menjumlahkan bilangan pecahan
+- Format selnya masih General
+- Tanda sama dengannya harus ditulis dua kali untuk pecahan
+> Untuk membandingkan pecahan, bulatkan dulu dengan ROUND, atau cek apakah selisihnya sangat kecil.
+?? Tabel karyawan punya kolom "Jan", "Feb", "Mar" berisi jumlah absen. Kenapa ini sulit dianalisis?
+= Bulan adalah nilai, seharusnya jadi satu kolom sendiri
+- Nama kolomnya terlalu pendek
+- Absen tidak boleh dicatat per bulan, harus per minggu
+- Excel membatasi jumlah kolom bulan
+> Data rapi: satu kolom untuk bulan, satu kolom untuk jumlahnya. Dengan begitu PivotTable langsung bisa dipakai.
+?? Kamu mengetik `1-2` di sel dan Excel mengubahnya jadi tanggal. Cara mencegahnya?
+= Ubah format sel jadi Text sebelum mengetik
+- Tambahkan spasi setelah selesai mengetiknya
+- Simpan filenya sebagai .xls
+- Matikan perhitungan otomatis
+> Setelah berubah jadi tanggal, nilai aslinya hilang. Formatnya harus diatur sebelum datanya masuk.
+?? Rumus di D2 adalah `=B2*$C$1`. Setelah disalin ke D5, isinya?
+= `=B5*$C$1`
+- `=B5*$C$4`
+- `=B2*$C$1`
+- `=E5*$C$1`
+> B2 bergeser mengikuti baris, sedangkan C1 terkunci oleh dua tanda dolar.
+?? Rumus `=B$1*$A2` ditarik dua kolom ke kanan dan satu baris ke bawah. Hasilnya?
+= `=D$1*$A3`
+- `=D$2*$A3`
+- `=B$1*$C3`
+- `=D$1*$C2`
+> Kolom B bebas jadi D, baris 1 terkunci. Kolom A terkunci, baris 2 bebas jadi 3.
+?? Kolom gaji tampil `#####`. Artinya?
+= Kolomnya terlalu sempit untuk menampilkan angkanya
+- Rumusnya membagi dengan nol
+- Datanya hilang dan harus diketik ulang satu per satu
+- Angkanya terlalu besar untuk dihitung
+> Lebarkan kolomnya dengan klik dua kali di batas kolom. Datanya aman.
+?? Error `#VALUE!` pada `=C2*1.1` paling mungkin karena...
+= C2 berisi teks, bukan angka
+- C2 berisi angka nol
+- C2 ada di sheet lain
+- 1.1 harus ditulis dengan kurung
+> Excel tidak bisa mengalikan teks. Cek apakah ada "Rp" atau spasi di dalamnya.
+?? Hasil dari `=2+3*4^2`?
+= 50
+- 80
+- 146
+- 400
+> Pangkat dulu (16), lalu kali (48), baru tambah (50).
+?? Di Excel Table bernama Karyawan, rumus `=[@Gaji]*13` artinya?
+= Gaji di baris yang sama dikali 13
+- Total seluruh kolom Gaji dikali 13
+- Gaji di baris ke-13
+- Gaji dari tabel lain yang bernama 13
+> Tanda @ berarti "baris ini". Tanpa @, `[Gaji]` berarti seluruh kolom.
+?? Setelah kolom Nama saja yang diurutkan, gaji tidak lagi cocok dengan orangnya. Apa yang terjadi?
+= Hanya satu kolom yang ikut terurut, kolom lain tetap di tempat
+- Excel mengacak data yang tidak punya judul
+- Rumus gaji menghitung ulang semua barisnya secara otomatis
+- Mengurutkan nama selalu mengubah angka
+> Segera batalkan dengan Ctrl+Z. Memakai Excel Table mencegah hal ini karena seluruh baris selalu ikut.
+?? Kenapa menandai baris penting dengan warna saja bukan ide bagus?
+= Warna tidak bisa dihitung atau disaring oleh rumus biasa
+- Warna membuat file tidak bisa disimpan
+- Excel hanya punya enam warna
+- Warna berubah kalau file dikirim
+> Tambahkan kolom berisi keterangannya, misalnya "Perlu dicek". Warnanya boleh menyusul lewat Conditional Formatting.
+?? Sel menampilkan 13%, tapi isinya sebenarnya 0,1267. Kalau dikali 1.000, hasilnya?
+= 126,7
+- 130
+- 13.000
+- 12,67
+> Format hanya mengubah tampilan. Hitungan tetap memakai isi sel yang sebenarnya.
+?? Cara tercepat memilih seluruh data yang berdekatan dalam satu tabel?
+= Ctrl + A
+- Ctrl + End
+- Alt + Tab
+- Shift + F3
+> Dengan kursor di dalam data, Ctrl+A memilih seluruh daerah yang bersambung. Ctrl+Shift+panah juga bisa.
+?? Kenapa menggabungkan sel (Merge) di dalam tabel data sebaiknya dihindari?
+= Mengurutkan, menyaring, dan PivotTable jadi bermasalah
+- Tulisannya jadi tidak bisa ditebalkan
+- Ukuran file berlipat ganda
+- Tabelnya hanya bisa dibuka lagi di Excel versi terbaru
+> Kalau ingin judul di tengah beberapa kolom, pakai Center Across Selection.
+?? Rumus `=SUM(B2:B10)` ada di B11. Kamu menyisipkan baris baru tepat di atas B11 dan mengisinya. Risikonya?
+= Baris baru itu bisa tidak ikut terjumlah
+- Semua angka di atasnya berubah jadi nol
+- Rumusnya otomatis terhapus
+- Excel menampilkan `#REF!`
+> Periksa rentangnya. Excel Table dengan baris Total menghindari masalah ini.
+?? Error `#REF!` muncul setelah kamu menghapus satu kolom. Penyebabnya?
+= Ada rumus yang merujuk ke kolom yang dihapus
+- Kolom yang dihapus berisi teks
+- Filenya belum disimpan
+- Nama kolomnya sama dengan kolom di sheet lain
+> Batalkan penghapusannya, ubah rumusnya jadi nilai kalau perlu, baru hapus kolomnya.
+?? Data berisi kolom "Tanggal Masuk" dan kamu ingin umur kerja selalu benar. Yang disimpan sebaiknya?
+= Tanggal masuknya, umur kerjanya dihitung dengan rumus
+- Umur kerjanya, supaya tidak perlu rumus sama sekali
+- Keduanya diketik tangan tiap bulan
+- Tahun masuknya saja supaya singkat
+> Simpan fakta yang tidak berubah. Yang berubah tiap hari dihitung, bukan diketik.
+?? Tekan tombol apa di tengah menulis rumus untuk menambah tanda dolar bergantian?
+= F4
+- F2
+- F9
+- Ctrl + $
+> F4 berputar dari $A$1, A$1, $A1, lalu kembali ke A1.
+?? File berisi 20 sheet bulanan dengan bentuk yang sama. Saran terbaik?
+= Gabungkan jadi satu tabel dengan kolom Bulan
+- Tambah satu sheet lagi untuk ringkasan yang diketik tangan
+- Pisahkan jadi 20 file supaya ringan
+- Sembunyikan sheet yang lama
+> Satu tabel panjang bisa dijawab satu PivotTable. Dua puluh sheet butuh dua puluh rumus.
+?? Kamu mengubah tampilan 1234567 jadi 1,2 juta dengan format angka khusus. Apa yang terjadi pada nilainya?
+= Tidak berubah, hanya tampilannya
+- Dibulatkan permanen jadi 1.200.000
+- Berubah jadi teks
+- Terbagi dengan satu juta
+> Itu kelebihan format: grafik dan laporan lebih mudah dibaca, tapi hitungannya tetap teliti.
+
+## da-03
+?? `=COUNTIFS(F:F,"Sales",H:H,"Jakarta",H:H,"Bandung")` selalu menghasilkan 0. Kenapa?
+= Satu orang tidak mungkin berkota Jakarta dan Bandung sekaligus
+- COUNTIFS hanya menerima dua syarat
+- Nama kota harus huruf besar semua
+- Kolom H tidak boleh ditulis dua kali di dalam satu rumus COUNTIFS
+> Semua syarat di COUNTIFS berlaku bersamaan (DAN). Untuk ATAU, jumlahkan dua COUNTIFS.
+?? Rumus mana yang menghitung karyawan dengan gaji 8 juta sampai kurang dari 15 juta?
+= `=COUNTIFS(M:M,">=8000000",M:M,"<15000000")`
+- `=COUNTIFS(M:M,">=8000000")+COUNTIFS(M:M,"<15000000")`
+- `=COUNTIF(M:M,"8000000-15000000")`
+- `=COUNTIFS(M:M,8000000,M:M,15000000)`
+> Rentang butuh dua syarat pada kolom yang sama, masing-masing dengan tandanya sendiri.
+?? `=AVERAGEIFS(M:M,F:F,"Legal")` menghasilkan `#DIV/0!`. Artinya?
+= Tidak ada baris yang memenuhi syarat
+- Gaji di Legal semuanya nol
+- Ada sel gaji yang berisi teks di departemen itu
+- Kolomnya tertukar posisi
+> Rata-rata dari nol orang tidak bisa dihitung. Bungkus dengan IF(COUNTIFS(...)=0,"-",...) kalau memang mungkin kosong.
+?? Total gaji menurut SUMIFS per departemen lebih kecil daripada SUM seluruh kolom. Penyebab paling mungkin?
+= Ada nama departemen yang ejaannya berbeda atau kosong
+- SUMIFS membulatkan ke bawah
+- SUM menghitung baris judul
+- SUMIFS melewatkan gaji yang nilainya di atas sepuluh juta rupiah
+> Selalu cocokkan jumlah per kelompok dengan total. Selisihnya menunjuk ke data yang belum rapi.
+?? Rumus mana yang aman untuk persentase saat pembaginya bisa nol?
+= `=IF(B2=0,"-",A2/B2)`
+- `=A2/B2*0`
+- `=IFERROR(A2,B2)&"-"`
+- `=A2/IF(B2,0,1)`
+> Memeriksa pembaginya langsung lebih jujur daripada IFERROR, yang juga menyembunyikan kesalahan lain.
+?? `=SUMPRODUCT((F2:F301="IT")*(K2:K301="Aktif")*M2:M301)` menghitung apa?
+= Total gaji karyawan IT yang aktif
+- Jumlah karyawan IT yang aktif
+- Rata-rata gaji karyawan IT
+- Gaji tertinggi di IT
+> Dua syarat menghasilkan 1 atau 0, lalu dikali gaji. Yang tidak memenuhi jadi nol.
+?? Kamu ingin rata-rata tertimbang nilai kinerja dengan bobot di kolom sebelahnya. Rumusnya?
+= `=SUMPRODUCT(nilai,bobot)/SUM(bobot)`
+- `=SUM(nilai)*SUM(bobot)/COUNT(nilai)`
+- `=SUM(nilai)/SUM(bobot)`
+- `=AVERAGE(nilai,bobot)`
+> Tiap nilai dikali bobotnya, dijumlahkan, lalu dibagi total bobot.
+?? Kriteria `"Sup*"` di COUNTIFS akan menghitung...
+= Semua teks yang diawali Sup, seperti Supervisor
+- Hanya teks yang persis "Sup*"
+- Semua teks yang berakhiran sup
+- Tidak ada, karena bintang berarti perkalian
+> Tanda bintang mewakili huruf apa saja. Untuk mencari bintang sungguhan, tulis `~*`.
+?? Berapa hasil `=IF(AND(4>=4,3<3),"Risiko","Aman")`?
+= Aman
+- Risiko
+- TRUE
+- `#VALUE!`
+> 3<3 salah, jadi AND bernilai FALSE dan IF mengambil bagian kedua.
+?? Kamu menulis `=IF(P2>=5,"Tinggi",IF(P2>=2,"Sedang","Rendah"))`. Untuk P2 kosong hasilnya?
+= Rendah
+- Kosong
+- `#N/A`
+- Tinggi
+> Sel kosong dianggap 0, sehingga jadi "Rendah". Tambahkan pemeriksaan P2="" di depan kalau kosong berarti belum ada data.
+?? Untuk menghitung nilai tengah gaji karyawan aktif di Excel lama tanpa FILTER, cara termudah?
+= Saring yang aktif, salin ke sheet lain, lalu MEDIAN
+- Pakai MEDIANIFS dengan syarat Aktif di kolom status
+- Pakai AVERAGEIFS lalu bagi dua
+- Pakai COUNTIFS pada kolom gaji
+> MEDIANIFS tidak ada. Alternatifnya rumus array `=MEDIAN(IF(K2:K301="Aktif",M2:M301))` dengan Ctrl+Shift+Enter.
+?? `=COUNTIFS(I:I,">="&DATE(2026,1,1),I:I,"<"&DATE(2026,2,1))` menghitung apa?
+= Yang masuk selama Januari 2026
+- Yang masuk tepat 1 Januari dan 1 Februari
+- Yang masuk sampai 1 Februari termasuk hari itu
+- Yang masuk sebelum tahun 2026
+> Memakai "sebelum tanggal 1 bulan berikutnya" lebih aman daripada menghafal bulan ini punya berapa hari.
+?? Rumus panjang memberi hasil aneh. Cara tercepat menemukan bagian yang salah?
+= Blok satu bagian rumus lalu tekan F9 untuk melihat hasilnya
+- Hapus rumusnya, lalu tulis ulang dari awal sampai benar
+- Tambahkan IFERROR di paling luar
+- Ganti semua koma jadi titik koma
+> Setelah melihat hasilnya, tekan Esc, bukan Enter, supaya rumusnya tidak berubah jadi angka.
+?? Kenapa `=COUNTIF(K:K,"Aktif ")` bisa menghasilkan 0 padahal ada karyawan aktif?
+= Ada spasi di belakang kata Aktif pada kriterianya
+- COUNTIF membedakan huruf besar dan kecil di datanya
+- Kolom K terlalu panjang
+- Kata Aktif harus ditulis tanpa kutip
+> Spasi ikut dibandingkan. Merujuk ke sel yang berisi daftar resmi lebih aman daripada mengetik ulang.
+?? Manakah yang menghitung persentase karyawan aktif perempuan dengan benar?
+= COUNTIFS perempuan aktif dibagi COUNTIFS aktif
+- COUNTIFS perempuan aktif dibagi semua baris
+- COUNTIFS perempuan dibagi COUNTIFS aktif
+- COUNTIFS aktif dibagi COUNTIFS perempuan
+> Pembaginya harus kelompok yang dibicarakan: karyawan aktif.
+?? `=MAX(IF(F2:F301="IT",M2:M301))` di Excel 2016 harus diakhiri dengan...
+= Ctrl + Shift + Enter
+- Ctrl + Alt + Enter
+- Ctrl + S
+- Shift + F9
+> Di versi lama, rumus array butuh tiga tombol itu. Kalau berhasil, muncul kurung kurawal di bilah rumus.
+?? Bonus 10% untuk gaji di bawah 8 juta, 5% untuk yang lain. Rumus terpendek yang benar?
+= `=M2*IF(M2<8000000,10%,5%)`
+- `=IF(M2<8000000,10%,5%)`
+- `=M2*10%+M2*5%`
+- `=IF(M2*10%<8000000,5%)`
+> IF boleh ditaruh di dalam perkalian, jadi M2 tidak perlu ditulis dua kali.
+?? Tabel silang level x kota memakai `=COUNTIFS($G:$G,U$2,$H:$H,$V1)` dan hasilnya kacau. Apa yang salah?
+= Tanda dolar terbalik antara nama baris dan nama kolom
+- COUNTIFS tidak bisa dipakai untuk tabel silang dua arah
+- Kolom G dan H tidak boleh dikunci
+- Harus memakai SUMIFS karena ada dua syarat
+> Nama di kolom kiri dikunci kolomnya ($U2), nama di baris atas dikunci barisnya (V$1).
+?? Kamu menemukan 3 sel gaji berisi teks "belum". Apa pengaruhnya ke AVERAGE?
+= Diabaikan, jadi pembaginya berkurang tiga
+- Dianggap nol, jadi rata-ratanya turun
+- Membuat hasilnya `#VALUE!`
+- Dihitung sebagai rata-rata kolomnya
+> Diabaikan memang lebih baik daripada dianggap nol, tapi laporkan bahwa tiga orang belum ada datanya.
+?? Mengapa kolom bantu sering lebih baik daripada satu rumus raksasa?
+= Tiap langkah bisa dilihat dan diperiksa
+- Rumus panjang tidak bisa disimpan
+- Excel membatasi satu rumus per sheet
+- Kolom bantu membuat file lebih kecil
+> Orang lain, termasuk kamu enam bulan lagi, bisa mengikuti logikanya. Sembunyikan kolomnya kalau mengganggu tampilan.

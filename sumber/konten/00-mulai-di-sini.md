@@ -37,7 +37,7 @@ Ujian praktik tidak punya pilihan ganda. SQL ditulis dan dijalankan di halamanny
 
 Kalau keempat batu sudah jadi cincin, ada yang menunggumu di halaman depan.
 
-Kuis dan ujian boleh diulang sesering yang kamu mau. Yang dihitung nilai terbaikmu. Pilihan jawabannya diacak setiap kali, jadi yang dihafal harus isinya, bukan hurufnya.
+Kuis dan ujian boleh diulang sesering yang kamu mau. Yang dihitung nilai terbaikmu. Tiap modul punya 30 soal dan sekali kuis keluar 10, jadi mengulang berarti bertemu soal lain. Soal yang terakhir kamu jawab salah akan muncul lagi.
 
 ## Mulai dari mana
 

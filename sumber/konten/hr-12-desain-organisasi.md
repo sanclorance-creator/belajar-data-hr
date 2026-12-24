@@ -190,7 +190,7 @@ Contoh: (1) HP-nya tidak cocok atau kuotanya habis, sediakan satu tablet di pint
 = Apakah jabatan atasan dipakai sebagai pengganti kenaikan gaji
 - Siapa atasan yang paling rajin
 - Berapa ruang kerja yang tersedia
-- Apakah stafnya mau ditambah jadi 60
+- Apakah stafnya mau ditambah jadi 60 orang supaya rasionya wajar
 > Kalau benar, jalur karier keahlian menyelesaikan akar masalahnya.
 ?? Berapa nama yang sebaiknya ada di kolom "memutuskan"?
 = Tepat satu
@@ -206,7 +206,7 @@ Contoh: (1) HP-nya tidak cocok atau kuotanya habis, sediakan satu tablet di pint
 > Penolakan berisi informasi. Mendengarkannya juga mengembalikan rasa kendali.
 ?? Siapa yang harus diajak bicara paling awal tentang perubahan struktur?
 = Orang yang langsung terdampak, satu per satu
-- Semua karyawan lewat email
+- Semua karyawan sekaligus lewat satu email
 - Tim yang paling mendukung
 - Orang luar perusahaan
 > Mendengar nasib sendiri dari orang lain merusak kepercayaan untuk waktu yang lama.
@@ -217,7 +217,7 @@ Contoh: (1) HP-nya tidak cocok atau kuotanya habis, sediakan satu tablet di pint
 - Tanda tangan direktur
 > Menyebutkannya dengan jujur membuat bagian lainnya dipercaya.
 ?? Persetujuan lewat jalur baru baru 30 persen, dan lamanya belum membaik. Kesimpulannya?
-= Perubahannya belum benar-benar dipakai, jadi hasilnya belum bisa dinilai
+= Perubahannya belum benar-benar dipakai
 - Perubahannya gagal dan harus dibatalkan
 - Targetnya terlalu mudah
 - Survei harus diulang
@@ -232,11 +232,11 @@ Contoh: (1) HP-nya tidak cocok atau kuotanya habis, sediakan satu tablet di pint
 = Mengusahakan supaya PHK tidak terjadi, lalu berunding
 - Mengumumkannya di media
 - Menghentikan pembayaran upah
-- Meminta karyawan mengundurkan diri
+- Meminta karyawan mengundurkan diri supaya prosesnya cepat
 > PHK adalah pilihan terakhir, dan maksudnya dibicarakan lewat bipartit.
 ?? Pertanyaan khas mitra bisnis HR yang baik?
 = Apa yang paling mungkin menggagalkan target dari sisi orang
-- Berapa lowongan yang mau dibuka minggu ini
+- Berapa lowongan yang mau dibuka minggu ini dan di kota mana saja
 - Kapan acara perusahaan berikutnya
 - Siapa yang belum mengisi absensi
 > Ia mulai dari target bisnisnya, lalu mencari bagian yang bisa ditolong HR.

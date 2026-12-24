@@ -8,8 +8,8 @@
    "options": [
     "Tidak ada bedanya",
     "Penilaian kinerja hanya untuk karyawan kontrak",
-    "Manajemen kinerja hanya dilakukan di akhir tahun",
-    "Penilaian adalah acara tahunan; manajemen kinerja adalah proses sepanjang tahun dari menetapkan target sampai konsekuensi"
+    "Penilaian dilakukan sepanjang tahun, manajemen kinerja hanya di akhir tahun",
+    "Penilaian adalah acara tahunan, manajemen kinerja proses sepanjang tahun"
    ],
    "answer": 3,
    "explain": "Kalau karyawan baru tahu dirinya \"kurang\" saat penilaian akhir tahun, tahap memantau dan coaching sudah gagal. Tidak boleh ada kejutan."
@@ -18,7 +18,7 @@
    "id": "hr-04-02",
    "q": "KPI mana yang paling memenuhi kriteria SMART?",
    "options": [
-    "\"Meningkatkan rekrutmen\"",
+    "\"Meningkatkan mutu rekrutmen di semua cabang perusahaan\"",
     "\"Rekrutmen lebih cepat\"",
     "\"Rata-rata time to hire ≤ 30 hari pada akhir Q2 2027\"",
     "\"Melakukan yang terbaik\""
@@ -32,7 +32,7 @@
    "options": [
     "Goal-Setting Theory (Locke & Latham)",
     "Equity Theory (Adams)",
-    "Teori Hierarki Kebutuhan",
+    "Teori Hierarki Kebutuhan (Maslow, 1943)",
     "Model JD-R"
    ],
    "answer": 0,
@@ -44,7 +44,7 @@
    "options": [
     "OKR harus tercapai 100%",
     "OKR sengaja ambisius; capaian sekitar 70% sudah dianggap bagus",
-    "OKR selalu langsung dikaitkan dengan bonus",
+    "OKR selalu langsung dikaitkan dengan bonus dan kenaikan gaji",
     "OKR hanya dipakai di bagian keuangan"
    ],
    "answer": 1,
@@ -81,7 +81,7 @@
     "Supaya nilai \"4\" di satu tim sama artinya dengan \"4\" di tim lain",
     "Menentukan siapa yang di-PHK",
     "Menghitung gaji karyawan",
-    "Memilih karyawan terbaik bulan ini"
+    "Memilih satu karyawan terbaik bulan ini dari semua departemen"
    ],
    "answer": 0,
    "explain": "Para atasan membahas penilaian bersama. Analis membantu dengan menyiapkan distribusi rating per atasan, departemen, dan kelompok."
@@ -104,8 +104,8 @@
    "options": [
     "\"Kamu itu tidak sopan.\"",
     "\"Kerjamu bagus.\"",
-    "\"Kamu kurang inisiatif.\"",
-    "\"Di rapat klien Selasa kemarin, kamu memotong pembicaraan klien tiga kali, sehingga klien jadi diam dan tidak menjelaskan kebutuhannya.\""
+    "\"Kamu kurang inisiatif, padahal semua orang di tim ini sudah berusaha keras.\"",
+    "\"Di rapat Selasa, kamu memotong klien tiga kali, dan klien jadi diam.\""
    ],
    "answer": 3,
    "explain": "Situation, Behavior, Impact. SBI fokus pada perilaku yang bisa diubah, bukan menyerang pribadi."

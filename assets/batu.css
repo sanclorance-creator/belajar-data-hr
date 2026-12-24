@@ -397,7 +397,7 @@ code { font-family: var(--font-mono); font-size: 0.93em; }
 .toc__link.is-benar { color: var(--ok); } .toc__link.is-benar::after { content: '\00a0✓'; } .toc__link.is-dibantu { text-decoration: line-through; text-decoration-thickness: 1px; }
 
 .quiz { margin-top: 3rem; padding: clamp(1.4rem, 3vw, 2.4rem); border: 1px solid var(--line-2); border-radius: 16px; background: var(--raised); scroll-margin-top: calc(var(--bilah) + 1.25rem); }
-.quiz__title { font-size: 1.9rem; margin-bottom: 0.7rem; } .quiz__intro { color: var(--muted); margin-bottom: 1.1rem; } .quiz__best { color: var(--text); margin-top: 0.2rem; } .quiz__note { margin-bottom: 0.8rem; color: var(--muted); }
+.quiz__title { font-size: 1.9rem; margin-bottom: 0.7rem; } .quiz__intro { color: var(--muted); margin-bottom: 1.1rem; } .quiz__best { color: var(--text); margin-top: 0.2rem; } .quiz__note { margin-bottom: 0.8rem; color: var(--muted); } .quiz__keluar { margin-top: 0.2rem; color: var(--muted); }
 .quiz__head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; } .quiz__count { color: var(--muted); font-size: 0.98rem; white-space: nowrap; }
 .quiz__bar { flex: 1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; } .quiz__bar-fill { height: 100%; background: var(--aksen-isi); transition: width 0.4s var(--halus); }
 .quiz__question { font: 420 1.4rem/1.36 var(--font-judul); letter-spacing: -0.012em; } .quiz__question:focus, .quiz__score:focus { outline: none; }

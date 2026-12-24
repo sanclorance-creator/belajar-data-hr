@@ -7,9 +7,9 @@
    "q": "Kelebihan XLOOKUP dibanding VLOOKUP adalah...",
    "options": [
     "XLOOKUP hanya bisa mencari angka",
-    "XLOOKUP lebih cepat diketik karena argumennya lebih sedikit",
+    "Lebih cepat diketik, karena argumennya selalu lebih sedikit dari VLOOKUP",
     "XLOOKUP otomatis membersihkan spasi",
-    "Kolom hasil boleh di kiri kolom pencarian dan defaultnya mencari yang cocok persis"
+    "Kolom hasil boleh di kiri, dan defaultnya mencari yang cocok persis"
    ],
    "answer": 3,
    "explain": "VLOOKUP mewajibkan kolom yang dicari di paling kiri dan rawan salah kalau lupa FALSE. XLOOKUP lebih fleksibel dan lebih aman."
@@ -31,8 +31,8 @@
    "q": "Apa yang terjadi kalau argumen `FALSE` di VLOOKUP lupa ditulis?",
    "options": [
     "Selalu muncul error #N/A",
-    "VLOOKUP memakai pencocokan perkiraan dan bisa mengembalikan data orang lain tanpa error",
-    "Excel otomatis menambahkan FALSE",
+    "VLOOKUP memakai pencocokan perkiraan dan bisa mengambil data yang salah",
+    "Excel otomatis menambahkan FALSE dan menandainya dengan segitiga hijau kecil",
     "Hasilnya selalu nol"
    ],
    "answer": 1,
@@ -56,8 +56,8 @@
    "options": [
     "Karena TODAY() tidak ada di Excel 365",
     "Karena TODAY() lebih lambat",
-    "Karena DATEDIF tidak bisa dipakai bersama TODAY()",
-    "Supaya angka di laporan tidak berubah setiap kali file dibuka di hari berbeda"
+    "Karena DATEDIF tidak bisa dipakai bersama TODAY() di satu rumus",
+    "Supaya angkanya tidak berubah setiap kali file dibuka"
    ],
    "answer": 3,
    "explain": "TODAY() berubah setiap hari, jadi usia dan masa kerja di laporan ikut berubah. Tanggal cut-off membuat laporan konsisten."
@@ -80,7 +80,7 @@
    "options": [
     "Data departemen terlalu sedikit",
     "Area tempat hasil \"tumpah\" terhalang sel yang sudah berisi",
-    "UNIQUE hanya bisa dipakai di sheet yang sama",
+    "UNIQUE hanya bisa dipakai di sheet yang sama dengan datanya",
     "Ada departemen yang namanya sama"
    ],
    "answer": 1,
@@ -114,9 +114,9 @@
    "id": "da-04-10",
    "q": "Kenapa nama karyawan bukan kunci lookup yang baik?",
    "options": [
-    "Karena nama terlalu panjang untuk Excel",
+    "Nama terlalu panjang untuk Excel sehingga sebagian hurufnya terpotong",
     "Karena XLOOKUP tidak bisa mencari teks",
-    "Karena bisa ada dua orang bernama sama dan penulisan nama sering berbeda-beda",
+    "Bisa ada dua orang bernama sama, dan ejaannya berbeda-beda",
     "Karena nama selalu huruf kapital"
    ],
    "answer": 2,

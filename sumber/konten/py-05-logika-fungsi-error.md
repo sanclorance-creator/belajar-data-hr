@@ -349,7 +349,7 @@ print("dobel :", [n for n, x in Counter(sekarang).items() if x > 1])
 = Ia menelan semua error, termasuk kesalahan yang tidak kamu duga
 - Ia membuat program berjalan lebih lambat
 - Ia hanya bekerja di dalam fungsi
-- Ia sudah tidak dikenali Python versi baru
+- Ia sudah tidak dikenali lagi oleh Python versi baru di Windows
 > Salah ketik nama variabel pun ikut tertangkap, dan kamu tidak akan pernah tahu. Sebut error yang kamu perkirakan.
 ?? Kapan blok `else` pada `try` dijalankan?
 = Kalau tidak ada error di blok `try`
@@ -373,7 +373,7 @@ print("dobel :", [n for n, x in Counter(sekarang).items() if x > 1])
 = List bawaannya dibuat sekali dan dipakai bersama semua pemanggilan
 - `append` tidak boleh dipakai di dalam fungsi
 - Nama `daftar` sudah dipakai Python
-- Fungsi tanpa `return` menyimpan hasil sebelumnya
+- Fungsi tanpa `return` selalu menyimpan hasil pemanggilan sebelumnya
 > Pakai `daftar=None`, lalu tulis `daftar = [] if daftar is None else daftar` di dalamnya.
 ?? Data berisi `Jakarta, Selatan` di satu kolom. Kenapa `split(",")` bermasalah?
 = Koma di dalam teks ikut dianggap pemisah kolom
@@ -384,7 +384,7 @@ print("dobel :", [n for n, x in Counter(sekarang).items() if x > 1])
 ?? Fungsi menghitung rata-rata menerima jumlah orang negatif. Sikap yang paling tepat?
 = Menolak dengan `raise ValueError` dan pesan yang jelas
 - Mengubahnya jadi positif tanpa memberi tahu
-- Mengembalikan 0 supaya programnya tetap jalan
+- Mengembalikan 0 supaya programnya tetap jalan sampai akhir
 - Mencetak peringatan lalu tetap menghitung
 > Angka yang mustahil berarti ada yang salah di hulu. Berhenti lebih awal lebih murah daripada laporan yang salah.
 ?? `for no, d in enumerate(data, start=2)` memberi apa?

@@ -277,13 +277,13 @@ print(lengkap.groupby("offer")["wawancara"].agg(["count", "mean"]).round(2))
 > Itulah *SQL injection*. Serahkan nilainya terpisah lewat `?` dan daftar parameter.
 ?? API menjawab dengan kode 429. Apa yang sebaiknya dilakukan?
 = Menunggu sebentar, lalu mencoba lagi dengan jeda lebih panjang
-- Langsung mengulang sepuluh kali tanpa jeda
+- Langsung mengulang sepuluh kali tanpa jeda sampai salah satunya berhasil
 - Mengganti alamatnya
 - Menganggap datanya memang kosong
 > 429 berarti terlalu sering meminta. Jeda yang makin panjang memberi server waktu.
 ?? Kenapa `timeout` perlu disebutkan?
 = Supaya program tidak menunggu tanpa batas
-- Supaya datanya datang lebih cepat
+- Supaya datanya datang lebih cepat dari biasanya
 - Supaya servernya tidak menolak
 - Supaya jawabannya berbentuk JSON
 > Tanpa batas waktu, skrip terjadwal bisa menggantung sampai ada yang mematikannya.
@@ -297,7 +297,7 @@ print(lengkap.groupby("offer")["wawancara"].agg(["count", "mean"]).round(2))
 = Menghentikan program dengan jelas kalau permintaannya gagal
 - Mengulang permintaan secara otomatis
 - Mengubah jawaban jadi DataFrame
-- Menyembunyikan kode error dari pengguna
+- Menyembunyikan kode error supaya pengguna tidak merasa khawatir
 > Lebih baik berhenti di sini daripada mengolah halaman error sebagai data.
 ?? Di mana kunci API sebaiknya disimpan?
 = Di variabel lingkungan atau penyimpanan rahasia
@@ -309,7 +309,7 @@ print(lengkap.groupby("offer")["wawancara"].agg(["count", "mean"]).round(2))
 = Satu baris untuk setiap tes, dengan id pelamarnya
 - Satu baris untuk setiap pelamar
 - Satu kolom untuk setiap pelamar
-- Hanya tes yang nilainya tertinggi
+- Hanya tes yang nilainya tertinggi dari tiap pelamar
 > `record_path` membuka list di dalamnya, `meta` membawa kolom dari induknya.
 ?? Skrip harian memakai `to_sql(..., if_exists="append")` lalu dijalankan dua kali. Risikonya?
 = Datanya tercatat dobel
@@ -318,10 +318,10 @@ print(lengkap.groupby("offer")["wawancara"].agg(["count", "mean"]).round(2))
 - Nama kolomnya berubah
 > Hapus dulu data periode itu, atau pakai kunci unik, supaya menjalankan ulang tetap aman.
 ?? Kenapa jawaban mentah dari API sebaiknya disimpan dulu?
-= Supaya bisa diolah ulang tanpa meminta lagi, dan jadi bukti isinya hari itu
+= Supaya bisa diolah ulang tanpa meminta lagi
 - Supaya ukuran datanya lebih kecil
 - Supaya API-nya tidak perlu kunci
-- Supaya pandas membacanya lebih cepat
+- Supaya pandas membacanya jauh lebih cepat
 > Data di sumbernya bisa berubah atau hilang. Salinan mentah membuat pekerjaanmu bisa diperiksa.
 ?? Datanya sejuta baris di database, kamu butuh rata-rata per kota. Cara yang paling efisien?
 = Meringkas dengan SQL, lalu mengambil hasilnya ke pandas

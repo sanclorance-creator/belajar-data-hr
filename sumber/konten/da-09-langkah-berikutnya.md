@@ -211,7 +211,7 @@ Contoh: "Sales kehilangan 12 dari rata-rata 30 orang tahun ini, sekitar 40 perse
 ===KUIS===
 ?? Pertanyaan pertama sebelum memulai analisis?
 = Keputusan apa yang akan diambil dari hasilnya
-- Alat apa yang paling cocok dipakai
+- Alat apa yang paling cocok dipakai untuk datanya
 - Berapa banyak data yang tersedia
 - Grafik apa yang paling menarik
 > Kalau tidak ada keputusan yang bisa berubah, analisisnya hanya menghabiskan waktu.
@@ -237,11 +237,11 @@ Contoh: "Sales kehilangan 12 dari rata-rata 30 orang tahun ini, sekitar 40 perse
 = Belum cukup bukti, perlu lebih banyak peserta
 - B pasti lebih baik 2,2 poin
 - A dan B pasti sama
-- Ujinya gagal dan harus dibuang
+- Ujinya gagal dan harus dibuang seluruh datanya
 > Selangnya masih memuat nol, tapi juga memuat beda yang besar.
 ?? Apa bahayanya berhenti begitu B terlihat menang?
 = Hampir semua uji tampak menang di suatu titik karena kebetulan
-- Pesertanya belum menerima hadiah
+- Pesertanya belum menerima hadiah yang dijanjikan di awal uji coba
 - Excel belum selesai menghitung
 - Kelompok A jadi merasa dirugikan
 > Tentukan jumlah peserta dan lamanya di awal, lalu patuhi.
@@ -260,12 +260,12 @@ Contoh: "Sales kehilangan 12 dari rata-rata 30 orang tahun ini, sekitar 40 perse
 ?? Bagian "yang belum kami tahu" di rekomendasi gunanya apa?
 = Memberi tahu risiko dan menambah kepercayaan pembaca
 - Mengisi ruang kosong di halaman
-- Memindahkan tanggung jawab ke orang lain
+- Memindahkan tanggung jawab ke orang yang membacanya nanti
 - Meminta tambahan waktu
 > Lebih baik kamu yang menyebutkannya daripada pembaca yang menemukannya.
 ?? Permintaan mana ke AI yang paling berguna untuk analis?
 = Sebutkan penjelasan lain dan data yang bisa membantahnya
-- Buatkan kesimpulan dari data yang belum saya kirim
+- Buatkan kesimpulan lengkap dari data yang belum saya kirim
 - Hitung turnover perusahaan kami
 - Tulis bahwa promo ini berhasil
 > Mencari yang bisa membantah dugaanmu jauh lebih berharga daripada mencari yang membenarkan.

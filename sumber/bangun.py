@@ -251,10 +251,10 @@ def rakit(slug, judul, ringkas, jalur, utama, menit='', skrip=''):
     (A/f'{slug}.html').write_text(re.sub(r'\{\{(\w+)\}\}', lambda m: d[m[1]] if m[1] in d else m[0], T), 'utf8')
 
 # ---------- kuis ----------
-def kuis_ringkas(teks, h):
+def kuis_ringkas(teks, h, mulai=0):
     """'?? soal', '= benar', '- salah' (3x), '> pembahasan' -> bentuk yang sama dengan sumber/kuis/*.json"""
     i, out = h['slug'][:5], []
-    for n, b in enumerate(re.split(r'^\?\? ', teks.strip(), flags=re.M)[1:]):
+    for n, b in enumerate(re.split(r'^\?\? ', teks.strip(), flags=re.M)[1:], mulai):
         L = b.strip().split('\n'); q = L[0].strip()
         benar = [x[2:].strip() for x in L if x.startswith('= ')]; salah = [x[2:].strip() for x in L if x.startswith('- ')]; ket = [x[2:].strip() for x in L if x.startswith('> ')]
         assert len(benar)==1 and len(salah)==3 and len(ket)==1, (h['slug'], q)
@@ -263,10 +263,13 @@ def kuis_ringkas(teks, h):
     return dict(id=i, title=h['judul'], questions=out)
 
 BANK = {}
+TAMBAHAN = {m.split('\n',1)[0].strip(): m.split('\n',1)[1] for f in sorted((S/'bank').glob('*.txt')) for m in re.split(r'^## ', f.read_text('utf8'), flags=re.M)[1:]}
 def muat_kuis(h, teks=None):
     f = S/f'kuis/{h["slug"][:5]}.json'
     q = kuis_ringkas(teks, h) if teks else json.loads(f.read_text('utf8'))
     assert len(q['questions'])==10, (h['slug'], len(q['questions']))
+    q['questions'] += kuis_ringkas(TAMBAHAN[h['slug'][:5]], h, 10)['questions']   # soal 11-30 ada di sumber/bank/*.txt
+    assert len(q['questions'])==K.SOAL_KUIS and len({x['id'] for x in q['questions']})==K.SOAL_KUIS, h['slug']
     for x in q['questions']: assert len(x['options'])==4 and len(set(x['options']))==4 and 0<=x['answer']<4 and x['explain'], x['id']
     BANK[h['slug'][:5]] = q['questions']; return q
 

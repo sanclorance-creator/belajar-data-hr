@@ -256,7 +256,7 @@ Contoh: (1) lembur melonjak, bandingkan jumlah kolom upah lembur; (2) bonus atau
 = Gaji dan THR digabung sehingga tarif bulanannya lebih tinggi
 - THR dikenai pajak khusus
 - Perusahaan salah memotong
-- THR dipotong BPJS dua kali
+- THR dipotong BPJS dua kali, sebelum dan sesudah dibayarkan
 > Tarif bulanan adalah cicilan. Pajak setahun dihitung ulang di Desember.
 ?? Status K/2 memakai kategori TER yang mana?
 = B
@@ -266,13 +266,13 @@ Contoh: (1) lembur melonjak, bandingkan jumlah kolom upah lembur; (2) bonus atau
 > A untuk TK/0, TK/1, K/0. B untuk TK/2, TK/3, K/1, K/2. C untuk K/3.
 ?? Pemeriksaan mana yang paling cepat menemukan karyawan fiktif?
 = Mencari nomor rekening yang dipakai lebih dari satu nama
-- Mengurutkan nama menurut abjad
+- Mengurutkan nama menurut abjad lalu membacanya satu per satu
 - Menghitung rata-rata gaji
 - Mencocokkan jumlah hari libur
 > Dua nama dengan satu rekening adalah tanda klasik.
 ?? Siapa yang sebaiknya memeriksa payroll?
 = Orang yang berbeda dari yang menghitung
-- Orang yang menghitung, supaya paham
+- Orang yang menghitung, supaya ia makin paham
 - Karyawan yang gajinya paling tinggi
 - Siapa pun yang sedang senggang
 > Pemisahan tugas menangkap kesalahan dan melindungi semua yang terlibat.
@@ -285,6 +285,6 @@ Contoh: (1) lembur melonjak, bandingkan jumlah kolom upah lembur; (2) bonus atau
 ?? Kapan status keluarga untuk pajak sebaiknya diperbarui?
 = Setiap Desember, untuk dipakai mulai Januari
 - Setiap kali gajian
-- Hanya saat karyawan masuk pertama kali
+- Hanya sekali, saat karyawan masuk pertama kali
 - Setiap ada kenaikan gaji
 > Status di awal tahun pajak menentukan kategori TER dan PTKP.

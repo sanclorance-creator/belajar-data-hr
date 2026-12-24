@@ -210,7 +210,7 @@ Lima bulan: Februari (29 ke 26), Maret (26 ke 21), Mei (32 ke 22), Agustus (32 k
 ?? Survei 250 responden dengan 7 soal menghasilkan 1.714 baris setelah unpivot. Ke mana 36 lainnya?
 = Sel yang tidak dijawab dibuang oleh Power Query
 - Ada responden yang tercatat dua kali
-- Power Query hanya memuat sebagian contoh
+- Power Query hanya memuat sebagian contoh dari datanya
 - Soal Q7 tidak ikut dibalik
 > Unpivot membuang null tanpa pemberitahuan. Ingat ini kalau menghitung tingkat jawaban.
 ?? Kamu ingin tahu karyawan mana yang belum ada di daftar pelatihan. Jenis Merge yang paling tepat?
@@ -222,7 +222,7 @@ Lima bulan: Februari (29 ke 26), Maret (26 ke 21), Mei (32 ke 22), Agustus (32 k
 ?? Setelah Refresh, muncul pesan kolom `Sumber` tidak ditemukan. Penyebab paling mungkin?
 = Judul kolom di file baru berbeda
 - Filenya terlalu besar
-- Excel perlu dimulai ulang
+- Excel perlu dimulai ulang sekali
 - Query-nya belum disimpan
 > Langkah Changed Type menyebut nama kolom. Kalau satu file mengubahnya, langkah itu gagal.
 ?? Fungsi M mana yang benar untuk membuang spasi di ujung teks?
@@ -233,7 +233,7 @@ Lima bulan: Februari (29 ke 26), Maret (26 ke 21), Mei (32 ke 22), Agustus (32 k
 > M membedakan huruf besar dan kecil, dan nama fungsinya selalu diawali kelompoknya.
 ?? Kapan memakai Only Create Connection?
 = Untuk query perantara yang hasilnya tidak perlu ditampilkan
-- Untuk data yang hanya boleh dibuka satu orang
+- Untuk data rahasia yang hanya boleh dibuka oleh satu orang saja
 - Untuk file yang tidak punya judul kolom
 - Untuk menghubungkan dua komputer
 > File jadi lebih ringan dan pembaca tidak bingung melihat lembar setengah jadi.

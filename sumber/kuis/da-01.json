@@ -7,8 +7,8 @@
    "q": "Definisi mana yang paling tepat menggambarkan pekerjaan data analyst?",
    "options": [
     "Orang yang paling cepat mengetik rumus Excel di kantor",
-    "Orang yang mengubah data menjadi jawaban supaya orang lain bisa mengambil keputusan lebih baik",
-    "Programmer yang membangun dan merawat database perusahaan",
+    "Orang yang mengubah data menjadi jawaban untuk mengambil keputusan",
+    "Orang yang membangun, merawat, dan mengamankan database perusahaan besar",
     "Orang yang tugasnya hanya mengumpulkan data survei"
    ],
    "answer": 1,
@@ -67,8 +67,8 @@
    "q": "Mana yang termasuk \"jawaban\", bukan sekadar \"angka\"?",
    "options": [
     "Turnover 14.5%",
-    "Headcount aktif 179 orang",
-    "Turnover naik terutama karena Sales kehilangan 40% orangnya, dan polanya mengarah ke masalah atasan",
+    "Headcount aktif 179 orang, tersebar di enam departemen dan tiga kota",
+    "Turnover naik karena Sales kehilangan 40% orangnya, terkait atasan",
     "Rata-rata engagement 3.27"
    ],
    "answer": 2,
@@ -79,7 +79,7 @@
    "q": "Ilmu dari kuliah psikologi yang paling langsung membantu saat merancang dan menganalisis survei karyawan adalah...",
    "options": [
     "Psikometri: validitas, reliabilitas, dan skala Likert",
-    "Psikologi perkembangan anak",
+    "Psikologi perkembangan: tahap usia, bermain, dan keterikatan",
     "Neuropsikologi",
     "Sejarah aliran psikologi"
    ],
@@ -91,9 +91,9 @@
    "q": "Apa langkah PERTAMA yang sebaiknya dilakukan saat direktur bertanya \"Kenapa tahun ini banyak yang resign?\"",
    "options": [
     "Langsung membuat dashboard",
-    "Memahami masalahnya dan keputusan apa yang ingin diambil, lalu memecahnya jadi pertanyaan yang bisa dijawab data",
+    "Memahami masalahnya, lalu memecahnya jadi pertanyaan yang bisa dijawab data",
     "Mengirim survei baru ke semua karyawan",
-    "Mencari rumus Excel yang paling canggih"
+    "Mencari rumus Excel yang paling canggih supaya jawabannya langsung kelihatan"
    ],
    "answer": 1,
    "explain": "Langkah pertama adalah \"Tanya\": memahami masalah dan memecah pertanyaan kabur menjadi pertanyaan yang bisa diukur."
@@ -116,8 +116,8 @@
    "options": [
     "Kalau belum memakai Python",
     "Kalau grafiknya kurang berwarna",
-    "Kalau datanya kurang dari 1.000 baris",
-    "Kalau setelah laporan dibaca tidak ada keputusan atau tindakan yang bisa diambil"
+    "Kalau datanya kurang dari 1.000 baris atau kurang dari setahun",
+    "Kalau setelah dibaca tidak ada keputusan yang bisa diambil"
    ],
    "answer": 3,
    "explain": "Tujuan analisis adalah membantu keputusan. Kalau hasilnya tidak bisa dipakai, pekerjaannya belum tuntas."

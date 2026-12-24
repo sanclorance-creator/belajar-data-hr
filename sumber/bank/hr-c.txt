@@ -1,0 +1,487 @@
+## hr-07
+?? Direktur: "Kayaknya sekarang banyak yang resign, ya?" Data: 24 orang keluar tahun ini, 19 tahun lalu, headcount naik 10%. Jawaban jujur?
+= Naik sedikit, sebagian karena orangnya memang bertambah
+- Naik tajam dan mengkhawatirkan
+- Tidak bisa dijawab dengan data
+- Turun, karena jumlah karyawan naik lebih cepat dari itu
+> Turnover-nya naik sekitar 15%, bukan 26%. Selalu bagi dengan jumlah orangnya.
+?? Level analitik "Karyawan dengan profil X berisiko tinggi keluar dalam 6 bulan" adalah...
+= Prediktif
+- Pelaporan
+- Diagnostik
+- Deskriptif, karena menggambarkan ciri karyawannya
+> Diagnostik menjawab kenapa, prediktif menjawab siapa atau kapan berikutnya.
+?? Awal tahun 100 orang, 12 dari mereka keluar, 20 orang baru masuk dan 5 di antaranya keluar. Retention rate-nya?
+= 88%
+- 83%
+- 103%
+- 85%, setelah semua yang keluar dibagi rata-rata
+> Yang dilihat hanya 100 orang di awal: 88 masih ada.
+?? Dua rapat, dua angka turnover: 14,5% dan 11,2%. Penyebab paling mungkin?
+= Definisinya berbeda, misalnya hanya yang sukarela
+- Salah satunya berbohong
+- Excel-nya rusak
+- Angkanya berubah sendiri karena rapatnya beda hari
+> Kamus metrik menghentikan perdebatan ini sebelum mulai.
+?? Departemen dengan 4 orang, 2 keluar: turnover 50%. Cara melaporkannya?
+= Sebut "2 dari 4 orang", jangan persentasenya saja
+- Tulis 50% dengan warna merah
+- Hapus dari laporan
+- Gabungkan dengan departemen yang turnover-nya paling rendah
+> Persen dari kelompok kecil terdengar jauh lebih dramatis daripada kenyataannya.
+?? Exit interview: "ingin tantangan baru". Survei anonim: skor atasan rendah. Mana yang dipercaya?
+= Keduanya dilihat, dan bedanya dicari tahu
+- Exit interview, karena langsung dari orangnya
+- Survei, karena angkanya lebih banyak
+- Tidak keduanya, tunggu data gaji dari perusahaan lain
+> Orang yang pergi sering memilih jawaban aman supaya hubungannya baik.
+?? Orang dengan engagement rendah lebih banyak keluar. Kesimpulan yang boleh ditulis?
+= Engagement rendah berkaitan dengan keluarnya karyawan
+- Engagement rendah menyebabkan mereka keluar
+- Menaikkan engagement pasti menahan orang
+- Semua orang yang skornya rendah akan keluar tahun depan
+> Bisa saja ada sebab lain yang memengaruhi keduanya, misalnya atasan.
+?? Model memberi daftar 10 karyawan "berisiko keluar". Pemakaian yang etis?
+= Memperbaiki keadaan mereka, dengan akses yang dibatasi
+- Mengirim daftarnya ke semua manajer
+- Mencoret mereka dari daftar promosi
+- Menyiapkan pengganti sebelum mereka sempat mengundurkan diri
+> Prediksi tentang seseorang tidak boleh berubah jadi hukuman untuknya.
+?? Data absensi dikumpulkan untuk penggajian, lalu dipakai menilai kesetiaan. Masalahnya?
+= Dipakai di luar tujuan yang diberitahukan
+- Datanya terlalu sedikit
+- Absensi tidak pernah akurat
+- Tidak ada, data milik perusahaan boleh dipakai apa saja
+> Pembatasan tujuan adalah prinsip dasar pelindungan data pribadi.
+?? Rekomendasi "tingkatkan kesejahteraan karyawan" lemah karena...
+= Tidak ada pemilik, tenggat, dan ukurannya
+- Terlalu mahal
+- Karyawan tidak akan setuju
+- Kalimatnya kurang panjang untuk laporan resmi perusahaan
+> "Rina melatih 8 supervisor Sales sebelum 31 Maret, diukur dari skor Q4" bisa ditagih.
+?? Compa-ratio rata-rata perempuan 0,94 dan laki-laki 1,02. Langkah berikutnya?
+= Bandingkan lagi di grade dan masa kerja yang sama
+- Langsung umumkan ada diskriminasi
+- Abaikan karena bedanya kecil
+- Turunkan gaji laki-laki sampai rasionya menjadi sama
+> Kalau bedanya tetap ada setelah dibandingkan setara, itu yang harus dijelaskan.
+?? Absenteeism: 90 hari tidak hadir dari 45 orang x 20 hari kerja. Hasilnya?
+= 10%
+- 2%
+- 20%
+- 50%, karena dibagi jumlah orang lalu dikali seratus
+> 90 / 900.
+?? Skor engagement hanya diisi 40% karyawan. Yang perlu ditulis di laporan?
+= Tingkat pengisian, dan yang tidak mengisi mungkin berbeda
+- Tidak perlu apa-apa
+- Skornya dikali 2,5
+- Permintaan maaf karena surveinya harus diulang dari awal
+> Orang yang sudah menyerah sering termasuk yang tidak mengisi.
+?? Pertanyaan pertama saat menerima angka mengejutkan, misalnya turnover IT 0%?
+= Apakah datanya lengkap?
+- Siapa kepala IT-nya?
+- Berapa bonusnya?
+- Bagaimana cara menirunya di semua departemen yang lain?
+> Temuan yang luar biasa sering kali adalah kesalahan data.
+?? Sumber "Referral" menghasilkan 80% bertahan setahun dari 5 orang. "Job portal" 70% dari 120 orang. Kesimpulannya?
+= Belum cukup bukti bahwa referral lebih baik
+- Hentikan job portal
+- Referral jelas lebih baik
+- Job portal lebih baik karena jumlahnya jauh lebih banyak
+> 80% dari 5 adalah 4 orang. Satu orang saja mengubahnya jadi 60%.
+?? Laporan satu halaman: temuan ditaruh di mana?
+= Paling atas
+- Setelah metodologi
+- Di lampiran
+- Di akhir, supaya pembaca penasaran sampai selesai
+> Direktur mungkin hanya membaca tiga baris pertama.
+?? Kamu menemukan supervisor tertentu punya turnover tinggi. Cara menyampaikannya?
+= Bicara tertutup dulu dengan pihak yang berwenang
+- Sebut namanya di rapat besar
+- Kirim ke grup kantor
+- Sembunyikan saja supaya hubungan kerja tetap terjaga baik
+> Data tentang satu orang adalah data pribadi, dan ia berhak menjelaskan.
+?? Setelah pelatihan atasan, turnover Sales turun dari 32% ke 20%. Yang perlu diperiksa sebelum mengklaim berhasil?
+= Apakah departemen lain juga turun
+- Apakah pelatihannya mahal
+- Apakah pesertanya senang
+- Apakah pelatihnya bersertifikat dari lembaga ternama
+> Kalau semua turun, bisa jadi sebabnya pasar kerja, bukan pelatihan.
+?? "Biaya turnover" biasanya memuat...
+= Rekrutmen, pelatihan, dan hasil kerja yang hilang
+- Gaji terakhir saja
+- Pesangon saja
+- Seluruh gaji karyawan itu selama ia bekerja di sana
+> Mengubah turnover jadi rupiah membuat masalahnya didengar direksi.
+?? Siapa yang sebaiknya bisa membuka data gaji per orang?
+= Hanya yang pekerjaannya memang butuh
+- Semua orang HR
+- Semua manajer
+- Siapa saja yang meminta dengan alasan yang masuk akal
+> Prinsipnya akses seperlunya, dan catat siapa yang membukanya.
+
+## hr-08
+?? Mana judul proyek portofolio yang paling membantu perekrut?
+= "Kenapa penjualan turun 12%: analisis 100 ribu transaksi"
+- "Proyek 1"
+- "Analisis Data Final v3"
+- "Kumpulan rumus Excel yang sudah saya pelajari selama ini"
+> Dari judulnya sudah terlihat pertanyaan dan skalanya.
+?? CV 3 halaman untuk pelamar lulusan baru sebaiknya...
+= Dipangkas jadi satu halaman
+- Ditambah foto
+- Dibiarkan supaya lengkap
+- Dicetak dengan huruf kecil supaya muat di dua halaman
+> Yang tidak mendukung lamaran itu dihapus, bukan dikecilkan.
+?? "Membantu tim membuat laporan" lebih kuat jika ditulis...
+= "Menyusun laporan mingguan 5 cabang, waktunya turun dari 6 ke 2 jam"
+- "Sangat membantu tim membuat laporan"
+- "Laporan, tim, kerja sama"
+- "Membantu tim membuat berbagai macam laporan yang penting sekali"
+> Kata kerja, yang dikerjakan, dan ukurannya.
+?? Huruf "A" di STAR adalah bagian yang harus paling panjang. Kenapa?
+= Di situ terlihat apa yang kamu sendiri kerjakan
+- Supaya ceritanya lama
+- Karena hasilnya tidak penting
+- Karena pewawancara biasanya sudah tahu hasil akhirnya
+> Pakai "saya", bukan "kami", untuk bagian yang kamu kerjakan.
+?? Pewawancara menanyakan sesuatu yang tidak kamu tahu. Jawaban terbaik?
+= Jujur, lalu jelaskan cara kamu mencari tahunya
+- Mengarang yang terdengar masuk akal
+- Diam saja
+- Mengalihkan ke kelebihanmu yang tidak ada hubungannya
+> Analis yang jujur soal batas pengetahuannya lebih dipercaya.
+?? Kenapa data fiktif di portofolio harus disebut fiktif?
+= Supaya tidak menyesatkan yang membacanya
+- Diwajibkan Excel
+- Supaya terlihat rendah hati
+- Karena data fiktif tidak boleh dianalisis sama sekali
+> Ketahuan menutupi hal kecil merusak kepercayaan untuk semua hal lain.
+?? Kamu ingin menaruh analisis data tempat magang di portofolio. Yang benar?
+= Minta izin, dan samarkan angka serta namanya
+- Taruh saja, itu hasil kerjamu
+- Ganti nama perusahaannya saja
+- Taruh dengan kata sandi yang ditulis di CV yang sama
+> Datanya milik perusahaan. Alternatifnya, ulangi caranya dengan data publik.
+?? Tes Excel 60 menit: kamu macet 15 menit di satu soal. Sebaiknya?
+= Lewati dulu, kembali nanti
+- Kerjakan sampai selesai
+- Hapus soalnya
+- Berhenti dan menjelaskan ke penguji bahwa soalnya salah
+> Nilainya dari keseluruhan. Tulis juga anggapan yang kamu pakai.
+?? Studi kasus wawancara, datanya kotor. Yang dinilai pewawancara?
+= Apakah kamu memeriksa dan menyebutkan masalah datanya
+- Seberapa cepat kamu membuat grafik
+- Seberapa indah warnanya
+- Apakah semua baris bermasalah langsung kamu hapus
+> Memeriksa sebelum menghitung adalah ciri analis yang bisa dipercaya.
+?? Lowongan meminta 3 tahun pengalaman, kamu punya proyek dan magang. Sebaiknya?
+= Tetap melamar kalau sebagian besar tugasnya bisa kamu kerjakan
+- Jangan melamar
+- Menulis pengalaman palsu
+- Menunggu tiga tahun lagi sebelum mencoba melamar lagi
+> Syarat lowongan sering ditulis ideal. Tunjukkan bukti yang setara.
+?? Surat lamaran yang baik dibuka dengan...
+= Hal spesifik yang kamu bawa untuk peran itu
+- "Dengan hormat, saya yang bertanda tangan"
+- Riwayat hidup dari SD
+- Pujian panjang tentang betapa hebatnya perusahaan itu
+> Dua kalimat tentang masalah yang pernah kamu selesaikan lebih berisi daripada satu paragraf basa-basi.
+?? Pertanyaan untuk pewawancara yang paling menunjukkan kamu berpikir?
+= "Keputusan apa yang paling sering dibuat dari kerja peran ini?"
+- "Berapa hari cutinya?"
+- "Perusahaan ini bergerak di bidang apa?"
+- "Apakah saya sudah pasti diterima setelah wawancara ini?"
+> Soal cuti boleh ditanyakan, tapi setelah ada tawaran.
+?? Menulis "Python: 90%" di CV bermasalah karena...
+= Tidak ada yang tahu 90% dari apa
+- Angkanya terlalu kecil
+- Harusnya ditulis dalam bintang
+- Python tidak boleh disebut di CV lulusan psikologi
+> Tulis apa yang pernah dibuat dengannya.
+?? Ditanya gaji yang diharapkan. Persiapan terbaik?
+= Rentang dari riset pasar, dengan alasannya
+- Angka gaji teman
+- "Terserah perusahaan"
+- Angka tertinggi yang bisa ditemukan di internet malam itu
+> Rentang memberi ruang bicara, alasan membuatnya masuk akal.
+?? GitHub atau situs portofoliomu sebaiknya punya...
+= Penjelasan singkat di tiap proyek
+- Sebanyak mungkin proyek setengah jadi
+- Kode tanpa keterangan
+- Musik latar supaya pengunjungnya betah berlama-lama
+> Perekrut hanya punya semenit. Tiga proyek rapi mengalahkan dua puluh yang berantakan.
+?? Latar psikologi memberi kelebihan apa untuk seorang analis?
+= Terbiasa merancang pengukuran dan menguji dugaan
+- Bisa membaca pikiran klien
+- Tidak perlu belajar statistik lagi
+- Lebih cepat menghafal rumus dibandingkan lulusan lain
+> Metode penelitian adalah inti pekerjaan analis. Banyak orang teknis justru lemah di sini.
+?? Kamu ditolak setelah wawancara kedua. Langkah yang berguna?
+= Ucapkan terima kasih dan minta satu masukan
+- Membalas dengan marah
+- Berhenti melamar
+- Menghapus semua proyek lalu memulai dari nol lagi
+> Tidak semua menjawab, tapi yang menjawab memberi bahan perbaikan gratis.
+?? Nama file CV yang baik?
+= CV_Nama_DataAnalyst.pdf
+- cv baru fix bgt.docx
+- Dokumen1.pdf
+- CV_terbaru_revisi_3_final_yang_dipakai_bulan_ini.pdf
+> Perekrut menyimpan ratusan file. Bantu ia menemukan milikmu.
+?? Bagian mana dari cerita STAR yang paling sering lupa disebut?
+= Hasilnya, dengan ukuran
+- Nama perusahaannya
+- Tahun kejadiannya
+- Nama lengkap semua rekan yang ikut mengerjakannya
+> Kalau hasilnya kurang baik, sebutkan apa yang kamu pelajari.
+?? Freelance pertama: klien minta "analisis lengkap" tanpa penjelasan. Yang dilakukan dulu?
+= Tanya keputusan apa yang ingin ia buat
+- Langsung mengerjakan
+- Meminta bayaran dua kali lipat
+- Mengirim semua jenis grafik yang bisa dibuat dari datanya
+> Tulis ruang lingkupnya, sepakati, baru mulai. Itu melindungi dua pihak.
+
+## hr-11
+?? Memproses satu klaim butuh 20 menit, ada 4.014 klaim setahun, dan satu orang punya 1.338 jam efektif. Butuh berapa orang?
+= 1
+- 3
+- 0,3
+- 4, karena klaimnya lebih dari empat ribu
+> 4.014 x 20 / 60 = 1.338 jam.
+?? Sekarang 40 orang, target 40, turnover 20%. Perlu merekrut?
+= 8 orang
+- Tidak ada
+- 20 orang
+- 2 orang, karena targetnya sama dengan yang sekarang
+> Tidak bertambah bukan berarti tidak merekrut.
+?? Rasio 1 HR untuk 100 karyawan dari internet dipakai langsung. Risikonya?
+= Kebutuhan perusahaanmu bisa sangat berbeda
+- Rasionya pasti terlalu kecil
+- Melanggar aturan
+- Tidak ada, karena rasio internet dihitung dari banyak data
+> Rasio sendiri tiga tahun terakhir lebih bisa dipercaya.
+?? Orang yang akan pensiun tahun depan bisa diketahui dari...
+= Tanggal lahir di data karyawan
+- Survei engagement
+- Skor kinerja
+- Perkiraan turnover rata-rata seluruh perusahaan tahun lalu
+> Hitung berapa yang mencapai usia pensiun, dan siapa penggantinya.
+?? Gaji Rp10 juta, biaya sebenarnya sekitar 1,23 kali. Setahun untuk satu orang?
+= Rp147,6 juta
+- Rp120 juta
+- Rp123 juta
+- Rp12,3 juta, karena THR sudah termasuk di dalamnya
+> 10 juta x 1,23 x 12.
+?? Orang baru masuk rata-rata pertengahan tahun. Anggaran gajinya dihitung...
+= Sekitar setengah tahun
+- Setahun penuh
+- Nol di tahun pertama
+- Dua kali lipat karena harus dilatih oleh orang lain
+> Tahun berikutnya biayanya penuh. Ingatkan direksi soal itu.
+?? Skenario "penjualan turun 20%". Isi yang membuatnya berguna?
+= Pemicu yang jelas dan tindakan yang sudah disepakati
+- Kalimat yang menenangkan
+- Grafik tiga warna
+- Daftar semua hal buruk yang mungkin terjadi tahun depan
+> "Kalau dua bulan berturut-turut di bawah Rp4 M, perekrutan tahap dua ditunda."
+?? Lama kosong posisi Sales 60 hari, tiap orang menjual Rp35 juta sebulan. Kerugian kasar satu kursi kosong?
+= Rp70 juta
+- Rp35 juta
+- Rp2,1 miliar
+- Tidak ada, karena gajinya jadi tidak perlu dibayar
+> Kurangi dengan gaji yang tidak dibayar kalau mau lebih teliti. Tetap saja angkanya besar.
+?? Tiga belas orang baru masuk di bulan yang sama untuk dua supervisor. Yang mungkin terjadi?
+= Bimbingannya tipis, lebih banyak yang keluar cepat
+- Kerjanya langsung dua kali lipat
+- Supervisornya lebih santai
+- Biaya rekrutmennya jadi nol karena dilakukan bersamaan
+> Sebar masuknya sesuai kemampuan membimbing.
+?? "Build, buy, borrow" dalam perencanaan tenaga kerja artinya...
+= Melatih, merekrut, atau memakai orang sementara
+- Membangun kantor, membeli, dan menyewa
+- Tiga jenis kontrak kerja
+- Tiga tahap wawancara yang harus dilewati setiap kandidat
+> Pilihannya bergantung pada seberapa cepat butuhnya dan seberapa inti keahliannya.
+?? Manajer minta 5 orang, hitungan beban kerja menunjukkan 2. Sikapmu?
+= Bandingkan hitungannya bersama dan cari yang terlewat
+- Setujui 5 supaya cepat
+- Tolak semuanya
+- Ambil tengahnya, yaitu 3 atau 4 orang supaya semua senang
+> Bisa jadi ada pekerjaan yang belum masuk hitungan, bisa jadi mintanya berlebih.
+?? Yang paling mengubah rencana jumlah orang?
+= Perubahan target bisnis
+- Warna seragam
+- Jumlah rapat HR
+- Pergantian format laporan bulanan dari Excel ke PDF
+> Karena itu rencana ditinjau tiap kuartal, bukan setahun sekali.
+?? 223 hari kerja x 6 jam. Kenapa bukan 240 x 8?
+= Ada cuti, sakit, rapat, dan jeda
+- Karena aturan pemerintah
+- Supaya hasilnya lebih kecil
+- Karena karyawan rata-rata hanya masuk enam jam sehari
+> Memakai 240 x 8 membuat timmu kekurangan sekitar 30% tenaga.
+?? Posisi yang sulit dicari dan sangat memengaruhi hasil disebut...
+= Posisi kritis
+- Posisi musiman
+- Posisi magang
+- Posisi rangkap yang bisa dikerjakan siapa saja
+> Siapkan calon pengganti sebelum kosong.
+?? Turnover Sales dipakai 32%, tapi dua tahun terakhir 28% dan 43%. Yang lebih jujur di presentasi?
+= Tunjukkan rentangnya dan apa akibatnya
+- Pakai yang terendah
+- Pakai yang tertinggi
+- Sebut satu angka saja supaya direksi tidak bingung
+> "Kami butuh 15 sampai 20 orang, tergantung apakah program supervisor berhasil."
+?? Menghentikan lembur 3 orang x 40 jam sebulan setara dengan kira-kira...
+= Satu orang penuh waktu
+- Tiga orang
+- Sepuluh orang
+- Setengah orang, karena lembur dibayar lebih mahal
+> 120 jam sebulan sudah sekitar jam efektif satu orang.
+?? Data apa yang paling dibutuhkan untuk meramal kebutuhan gudang?
+= Jumlah kiriman per bulan
+- Umur bangunan
+- Skor engagement IT
+- Jumlah pelamar yang masuk setiap minggu sejak tahun lalu
+> Cari penggerak pekerjaannya, lalu hitung rasionya.
+?? Perusahaan ingin mengurangi 10% orang tanpa PHK. Cara yang paling lembut?
+= Tidak mengganti sebagian yang keluar sendiri
+- Memotong gaji semua orang
+- Memperpendek kontrak yang berjalan
+- Menyulitkan pekerjaan supaya orang mengundurkan diri
+> Disebut attrition. Pilih posisi mana yang tidak diganti, jangan asal.
+?? Kapan perencanaan tenaga kerja sebaiknya dimulai untuk anggaran tahun depan?
+= Kuartal ketiga
+- Januari tahun depan
+- Setelah anggaran disahkan
+- Begitu ada orang pertama yang mengundurkan diri
+> Rekrutmen untuk April harus mulai Desember, jadi anggarannya harus sudah ada sebelum itu.
+?? Kalimat pembuka presentasi rencana tenaga kerja yang kuat?
+= "Untuk bertambah 16 orang, kita harus merekrut 40."
+- "Selamat pagi, ini rencana kami."
+- "Headcount adalah hal yang penting."
+- "Berikut ini adalah tabel rencana untuk ketujuh departemen kita."
+> Satu angka yang mengejutkan dan benar.
+
+## hr-12
+?? Struktur matriks paling sering menimbulkan masalah apa?
+= Satu orang menerima prioritas berbeda dari dua atasan
+- Terlalu sedikit rapat
+- Tidak ada yang punya atasan
+- Setiap divisi punya bagian keuangannya sendiri-sendiri
+> Tetapkan sejak awal siapa yang menang kalau keduanya bertabrakan.
+?? Perusahaan dengan tiga lini produk yang pasarnya sangat berbeda cenderung cocok dengan...
+= Divisional
+- Fungsional
+- Tanpa struktur
+- Satu tim besar yang mengerjakan semua produk bergantian
+> Tiap divisi bisa bergerak sendiri. Harganya, ada pekerjaan yang berulang.
+?? 41 staf dengan 12 atasan. Rentang kendalinya?
+= Sekitar 3,4
+- 12
+- 41
+- 0,29, karena atasan dibagi dengan jumlah stafnya
+> Staf dibagi atasan. Patokan kasarnya 5 sampai 10.
+?? Rentang kendali 25 orang per atasan wajar untuk...
+= Pekerjaan seragam dengan prosedur jelas
+- Tim riset yang baru dibentuk
+- Tim hukum
+- Semua jenis pekerjaan selama atasannya berpengalaman
+> Makin rumit pekerjaannya, makin sempit rentangnya.
+?? Dua nama di kolom "memutuskan" menyebabkan...
+= Tidak ada yang merasa memutuskan
+- Keputusan dua kali lebih cepat
+- Keputusan lebih adil
+- Anggaran menjadi lebih mudah untuk disetujui bersama
+> Yang lain masuk ke kolom dimintai pendapat atau diberi tahu.
+?? "Sistem baru ini terlalu rumit," kata staf senior. Kemungkinan yang ada di baliknya?
+= Khawatir kelihatan tidak mampu
+- Ingin jabatan baru
+- Tidak suka warnanya
+- Sudah menguasai sistemnya lebih dulu daripada yang lain
+> Latihan tertutup sebelum dipakai resmi sering menyelesaikannya.
+?? Orang merasakan rugi lebih berat daripada untung. Akibatnya untuk pengumuman perubahan?
+= Akui apa yang hilang, jangan hanya jual manfaatnya
+- Sebutkan manfaatnya tiga kali
+- Rahasiakan kerugiannya
+- Janjikan bahwa tidak akan ada yang berubah sama sekali
+> Orang sudah tahu apa yang hilang. Yang mereka cari adalah apakah kamu juga tahu.
+?? Pilot di satu tim sebelum ke semua tim berguna karena...
+= Masalahnya ketahuan saat masih murah diperbaiki
+- Tim lain jadi iri
+- Tidak perlu diumumkan
+- Hasilnya pasti sama persis di semua tim yang lain
+> Pilih tim yang mau, lalu tim yang biasa saja, baru semuanya.
+?? Sistem lama dibiarkan menyala "untuk jaga-jaga" tanpa batas waktu. Yang terjadi?
+= Orang kembali ke yang lama
+- Orang memakai keduanya dengan rajin
+- Sistem baru jadi lebih cepat
+- Datanya otomatis cocok di dua sistem setiap akhir hari
+> Boleh ada masa peralihan, asal tanggal matinya jelas.
+?? Perubahan dinilai gagal, padahal baru 30% orang memakainya. Kesalahannya?
+= Menilai hasil sebelum perubahannya terjadi
+- Targetnya terlalu rendah
+- Terlalu banyak yang memakai
+- Tidak mengumumkan hasilnya kepada pelanggan lebih dulu
+> Urutannya: dipakai, dirasakan, baru berhasil.
+?? Dua kepala bagian selalu bertengkar, lalu bagannya diubah. Kemungkinan hasilnya?
+= Pertengkarannya pindah tempat
+- Masalahnya selesai
+- Keduanya jadi akrab
+- Kinerjanya langsung naik karena strukturnya lebih baru
+> Tidak semua masalah adalah masalah struktur.
+?? Jalur keahlian (dual career) dibuat supaya...
+= Orang ahli bisa naik gaji tanpa jadi atasan
+- Semua orang jadi manajer
+- Karyawan punya dua pekerjaan
+- Karyawan bisa pindah perusahaan tanpa kehilangan masa kerja
+> Tanpa itu, kamu kehilangan ahli yang baik dan mendapat manajer yang biasa saja.
+?? "Apakah akan ada PHK?" dan jawabannya memang belum pasti. Katakan...
+= "Belum diputuskan, dan akan kami kabari tanggal 20."
+- "Tidak akan ada."
+- "Jangan bertanya itu."
+- "Itu urusan direksi, silakan tanyakan langsung ke mereka."
+> Janji palsu yang terbongkar merusak semua pengumuman berikutnya.
+?? Setelah pengurangan orang, yang sering terlupakan adalah...
+= Orang yang tinggal
+- Orang yang pergi
+- Perabot kantor
+- Pemegang saham yang ingin tahu penghematannya
+> Mereka menanggung pekerjaan tambahan dan bertanya-tanya apakah giliran berikutnya mereka.
+?? Pilihan sebelum PHK yang masuk akal?
+= Hentikan lembur dan tunda perekrutan
+- Tahan gaji
+- Ganti nama perusahaan
+- Minta karyawan mengundurkan diri tanpa menerima haknya
+> Catat semua upaya ini. Undang-undang memang meminta PHK jadi jalan terakhir.
+?? Ukuran scorecard HR yang paling lemah?
+= Jumlah acara yang diadakan
+- Turnover sukarela
+- Bertahan setahun
+- Lama mengisi posisi yang dihitung dari permintaan disetujui
+> Itu kesibukan, bukan hasil.
+?? "Lama mengisi posisi" turun dari 50 ke 30 hari, tapi yang bertahan setahun turun dari 85% ke 65%. Artinya?
+= Cepat, tapi salah orang
+- Berhasil besar
+- Tidak ada hubungannya
+- Rekrutmennya harus dipercepat lagi sampai dua puluh hari
+> Karena itu ukuran kecepatan dipasangkan dengan ukuran mutu.
+?? Tugas HRBP yang baik di rapat bisnis?
+= Menanyakan dampaknya ke orang dan menawarkan data
+- Mencatat notulen
+- Menunggu ditanya soal cuti
+- Mengingatkan semua orang untuk mengisi survei tahunan
+> Mitra bisnis ikut membentuk keputusan sebelum dibuat.
+?? Berapa keputusan yang ditulis dulu di tabel wewenang?
+= Lima sampai sepuluh yang paling sering macet
+- Semua keputusan perusahaan
+- Satu saja
+- Hanya keputusan yang nilainya di atas satu miliar rupiah
+> Tabel yang memuat segalanya tidak dibaca siapa pun.
+?? Lapisan dari direktur ke staf ada 8 untuk 180 orang. Akibat yang biasa?
+= Keputusan lambat dan kabar berubah di jalan
+- Staf lebih mandiri
+- Biaya lebih kecil
+- Direktur jadi lebih dekat dengan pekerjaan sehari-hari
+> Untuk ukuran itu, tiga sampai empat lapis biasanya cukup.

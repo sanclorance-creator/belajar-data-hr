@@ -6,9 +6,9 @@
    "id": "da-08-01",
    "q": "Kamu menganalisis data SEMUA 300 karyawan (bukan sampel). Pernyataan mana yang paling tepat?",
    "options": [
-    "Uji signifikansi wajib supaya angka deskriptif bisa dipercaya",
+    "Uji signifikansi wajib dilakukan dulu supaya rata-ratanya bisa dipercaya",
     "Data populasi tidak boleh dianalisis",
-    "Angka deskriptifnya sudah menggambarkan populasi itu; p-value jangan jadi satu-satunya dasar keputusan",
+    "Deskriptifnya sudah menggambarkan populasi; p-value bukan satu-satunya dasar",
     "Harus diambil sampel acak dulu"
    ],
    "answer": 2,
@@ -42,7 +42,7 @@
    "id": "da-08-04",
    "q": "Mana yang termasuk penjelasan \"variabel ketiga\" untuk korelasi engagement dan rating kinerja?",
    "options": [
-    "Rating tinggi membuat orang lebih engaged",
+    "Rating tinggi membuat orang lebih engaged, dan sebaliknya juga berlaku",
     "Engagement membuat kinerja naik",
     "Korelasinya kebetulan",
     "Atasan yang baik membuat bawahan engaged sekaligus membantu kinerjanya naik"
@@ -56,7 +56,7 @@
    "options": [
     "2 kelompok dan 3 desimal",
     "Uji dua arah dan varians tidak diasumsikan sama (Welch)",
-    "Uji satu arah dan sampel berpasangan",
+    "Uji satu arah dan kedua sampelnya berpasangan satu per satu",
     "Alpha 0.02 dan 3 kali pengulangan"
    ],
    "answer": 1,
@@ -66,9 +66,9 @@
    "id": "da-08-06",
    "q": "Kenapa effect size (misalnya Cohen's d atau selisih mentah) perlu dilaporkan selain p-value?",
    "options": [
-    "Karena p-value tidak bisa dihitung di Excel",
+    "p-value tidak bisa dihitung di Excel, jadi harus diganti dengan ukuran lain",
     "Karena effect size selalu lebih kecil",
-    "Karena dengan data banyak, selisih yang sangat kecil pun bisa signifikan; besarnya perbedaan yang menentukan perlu bertindak atau tidak",
+    "Dengan data banyak, selisih yang sangat kecil pun bisa signifikan",
     "Karena JASP tidak menampilkan p-value"
    ],
    "answer": 2,
@@ -103,8 +103,8 @@
    "q": "Di exit interview orang menulis \"gaji\" atau \"karier\", tapi survei anonim menunjukkan skor atasan sangat rendah. Kemungkinan penjelasannya adalah...",
    "options": [
     "Survei anonim selalu salah",
-    "Orang yang akan keluar cenderung memberi jawaban aman, jadi perlu triangulasi dengan sumber lain",
-    "Exit interview selalu benar",
+    "Orang yang akan keluar cenderung memberi jawaban aman",
+    "Exit interview selalu benar karena dilakukan tatap muka",
     "Kedua data harus dibuang"
    ],
    "answer": 1,
@@ -114,9 +114,9 @@
    "id": "da-08-10",
    "q": "Kapan sebaiknya pindah dari Excel ke JASP?",
    "options": [
-    "Saat ingin menghitung rata-rata satu kolom",
+    "Saat ingin menghitung rata-rata dan jumlah satu kolom",
     "Saat ingin membuat grafik bar sederhana",
-    "Saat butuh uji asumsi, ANOVA dengan post hoc, reliabilitas (Cronbach's α), atau regresi",
+    "Saat butuh uji asumsi, ANOVA, atau reliabilitas",
     "Saat data kurang dari 10 baris"
    ],
    "answer": 2,

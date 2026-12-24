@@ -314,7 +314,7 @@ Pertama, ganti kata sandinya sekarang juga, karena isinya masih bisa dibaca di r
 = Data asli dari sumbernya, yang tidak pernah diubah
 - Data yang sudah dibersihkan
 - Data yang gagal diproses
-- Salinan harian dari hasil akhir
+- Salinan harian dari hasil akhir yang sudah dirapikan
 > Selama data mentah utuh, semua langkah berikutnya bisa diulang dari nol.
 ?? Fungsi mana yang paling mudah dites?
 = Yang menerima angka dan mengembalikan angka
@@ -329,14 +329,14 @@ Pertama, ganti kata sandinya sekarang juga, karena isinya masih bisa dibaca di r
 - Nilai acak sebanyak seratus
 > Kesalahan hampir selalu bersembunyi di batas: `>` atau `>=`.
 ?? Kamu menemukan bug di rumus. Urutan yang paling baik?
-= Tulis tes yang menunjukkan bug itu, lalu perbaiki sampai tesnya lulus
+= Tulis tes yang menunjukkan bug itu, lalu perbaiki
 - Perbaiki, lalu lanjut bekerja
 - Hapus fungsinya dan tulis ulang dari awal
-- Catat di README bahwa rumusnya kadang salah
+- Catat di README bahwa rumusnya kadang memang salah
 > Tes itu menjaga supaya bug yang sama tidak kembali.
 ?? Apa gunanya `requirements.txt`?
-= Mencatat library dan versinya supaya bisa dipasang ulang di tempat lain
-- Mencatat kebutuhan pengguna terhadap aplikasi
+= Mencatat library dan versinya supaya bisa dipasang ulang
+- Mencatat kebutuhan pengguna terhadap aplikasi yang akan dibuat
 - Mencatat ukuran minimum komputer
 - Mencatat hasil tes terakhir
 > `pip install -r requirements.txt` membangun lingkungan yang sama.
@@ -355,12 +355,12 @@ Pertama, ganti kata sandinya sekarang juga, karena isinya masih bisa dibaca di r
 ?? Pesan commit mana yang paling berguna?
 = Hitung headcount pada akhir hari supaya cocok dengan payroll
 - Update
-- Perbaikan kecil lagi
+- Perbaikan kecil lagi di beberapa tempat yang tadi terlewat semua
 - Final beneran
 > Pesan yang baik menjelaskan alasannya, bukan sekadar mengatakan ada perubahan.
 ?? AI menulis fungsi turnover untukmu. Pemeriksaan pertama yang paling berguna?
 = Menjalankannya dengan angka yang jawabannya sudah kamu tahu
 - Memastikan kodenya panjang dan lengkap
 - Meminta AI yang sama menilai kodenya sendiri
-- Mengecek apakah komentarnya berbahasa Inggris
+- Mengecek apakah komentar dan nama variabelnya berbahasa Inggris
 > Satu contoh dengan jawaban pasti langsung menunjukkan apakah rumusnya sesuai definisi yang kamu pakai.

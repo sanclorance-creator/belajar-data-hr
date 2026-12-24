@@ -1,6 +1,6 @@
 import { store } from './store.js'
 import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS, PRAKTIK } from './catalog.js'
-import { prepareQuestion, sampleExam, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
+import { prepareQuestion, sampleExam, pilihKuis, ringkasKuis, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
 // Rumus panjang turun baris setelah koma atau kurung buka, bukan di tengah kata.
 function kode(teks) {
@@ -48,6 +48,17 @@ function reveal(section, el) {
 let bankSoal
 const muatBank = () => bankSoal ??= fetch(BERKAS['assets/bank.json']).then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
 
+// Catatan soal yang pernah keluar, supaya kuis berikutnya memilih soal lain dan mengulang yang salah.
+const KELUAR = 'bdh:kuis'
+const bacaKeluar = () => { try { return JSON.parse(localStorage.getItem(KELUAR)) ?? {} } catch { return {} } }
+function catatKeluar(id, answers) {
+  const semua = bacaKeluar()
+  const c = semua[id] ??= {}
+  const giliran = Math.max(0, ...Object.values(c).map(x => x[1])) + 1
+  for (const { q, correct } of answers) c[q.id] = [Number(correct), giliran]
+  try { localStorage.setItem(KELUAR, JSON.stringify(semua)) } catch { /* mode privat: kuis berikutnya tetap acak */ }
+}
+
 let active
 function init(section) {
   const mount = section.querySelector('.quiz__mount')
@@ -66,8 +77,12 @@ function init(section) {
   update(store.getState())
   const unsubscribe = store.subscribe(update)
   intro.append(node('p', '', mode === 'exam' ? 'Tiga puluh soal acak dari semua batu, paling banyak dua dari tiap modul. Pembahasannya muncul di akhir.'
-    : level ? 'Sepuluh soal acak dari tiga modul di level ini. Pembahasannya muncul di akhir. Benar minimal ' + AMBANG.ujian + ' untuk lulus.'
-      : 'Sepuluh soal. Pilih satu jawaban untuk melihat pembahasannya. Benar minimal ' + AMBANG.kuis + ' supaya modul ini dihitung kamu kuasai.'), best)
+    : level ? 'Sepuluh soal acak dari 90 soal di level ini. Pembahasannya muncul di akhir. Benar minimal ' + AMBANG.ujian + ' untuk lulus.'
+      : 'Sepuluh soal dari ' + questions.length + '. Tiap diulang soalnya berganti, dan yang pernah salah muncul lagi. Benar minimal ' + AMBANG.kuis + ' supaya modul ini dihitung kamu kuasai.'), best)
+  if (!exam) {
+    const { keluar, salah } = ringkasKuis(questions, bacaKeluar()[id])
+    if (keluar) intro.append(node('p', 'quiz__keluar', keluar + ' dari ' + questions.length + ' soal sudah pernah keluar' + (salah ? ', ' + salah + ' terakhir dijawab salah.' : '.')))
+  }
   const mulai = button('start', exam ? 'Mulai ujian' : 'Mulai kuis', async () => {
     if (!questions) {
       mulai.disabled = true
@@ -90,7 +105,7 @@ function init(section) {
   mount.replaceChildren(intro, mulai)
 
   function start(wrong) {
-    const bank = level ? sampleExam(questions, 10, 4) : exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? questions
+    const bank = level ? sampleExam(questions, 10, 4) : exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? pilihKuis(questions, bacaKeluar()[id])
     const round = bank.map(q => prepareQuestion(q))
     const answers = []
     const note = node('p', 'quiz__note', 'Latihan ulang: skor tidak disimpan.')
@@ -161,6 +176,7 @@ function init(section) {
       active = null
       const { correct, total } = scorePractice(answers)
       const pct = percent(correct, total)
+      if (!exam) catatKeluar(id, answers)
       const record = wrong ? null : level ? store.setLevelBest(id, correct) : exam ? store.setExamBest(pct) : store.setQuizBest(id, correct)
       const box = node('div', 'quiz__result')
       const score = node('p', 'quiz__score', mode === 'exam' ? pct + '%' : correct + '/' + total)
@@ -169,6 +185,10 @@ function init(section) {
       box.append(node('p', 'quiz__message', messageFor(correct, total, mode)))
       if (record?.isNewBest) box.append(node('p', 'quiz__new-best', 'Rekor baru!'))
       if (wrong) box.append(note)
+      else if (!exam) {
+        const { keluar } = ringkasKuis(questions, bacaKeluar()[id])
+        if (keluar < questions.length) box.append(node('p', 'quiz__keluar', 'Masih ada ' + (questions.length - keluar) + ' soal yang belum pernah keluar. Ulangi kuis untuk mencobanya.'))
+      }
       const review = node('ol', 'quiz__review')
       for (const { q, choice, correct } of answers) {
         const item = node('li', 'quiz__review-item ' + (correct ? 'is-correct' : 'is-wrong'))

@@ -1,0 +1,487 @@
+## hr-01
+?? Pertanyaan "berapa cuti saya tersisa?" datang 40 kali seminggu. Perbaikan yang paling berdampak?
+= Sediakan tempat karyawan bisa melihatnya sendiri
+- Tambah satu orang untuk menjawab
+- Batasi pertanyaan jadi seminggu sekali
+- Minta semua orang bertanya lewat atasannya masing-masing dulu
+> Waktu HR lebih berguna untuk hal yang butuh pertimbangan manusia.
+?? Kepala HR ditanya direksi "kerja tim HR apa hasilnya?". Jawaban paling kuat berisi...
+= Perubahan angka yang penting bagi bisnis
+- Jumlah acara yang diadakan
+- Jumlah surat yang dibuat
+- Daftar lengkap kegiatan harian seluruh anggota tim HR
+> Misalnya turnover turun, posisi terisi lebih cepat, dan artinya dalam rupiah.
+?? Fungsi HR yang mengurus gaji pokok, tunjangan, dan insentif disebut...
+= Compensation & Benefit
+- Talent Acquisition
+- Learning & Development
+- Industrial Relations dan Hubungan Masyarakat
+> Sering disingkat C&B atau comben.
+?? FPK (Formulir Permintaan Karyawan) dipakai saat...
+= Departemen meminta tambahan atau pengganti orang
+- Karyawan mengajukan cuti
+- Kandidat melamar lewat situs
+- Karyawan mengundurkan diri dan meminta surat keterangan kerja
+> Tanggal FPK disetujui jadi titik awal menghitung lama posisi kosong.
+?? "HRIS" adalah...
+= Sistem informasi untuk data dan proses HR
+- Serikat pekerja tingkat nasional
+- Jenis tes kepribadian
+- Sertifikat yang wajib dimiliki setiap manajer HR
+> Data dari HRIS inilah yang diolah people analytics.
+?? Karyawan bercerita rahasia tentang masalah kesehatannya. HR sebaiknya...
+= Menjaga rahasianya dan hanya berbagi yang perlu, seizin dia
+- Menceritakan ke atasannya supaya dimaklumi
+- Mencatatnya di grup tim
+- Menyarankan ia mundur sebelum masalahnya mengganggu kerja
+> Kepercayaan adalah modal utama HR. Sekali rusak, orang berhenti bercerita.
+?? Lulusan S1 Psikologi tanpa izin praktik boleh...
+= Mewawancarai kandidat dengan panduan terstruktur
+- Menandatangani laporan pemeriksaan psikologis
+- Membuka praktik konseling berbayar
+- Menafsirkan tes kepribadian untuk keputusan promosi seseorang
+> Tafsir dan kesimpulan tes psikologi adalah wewenang psikolog yang berizin.
+?? Bulan apa HR biasanya paling sibuk dengan THR?
+= Sebelum hari raya keagamaan
+- Selalu Desember
+- Selalu Januari
+- Setelah hari raya selesai dan semua orang kembali bekerja
+> Tanggalnya bergeser tiap tahun, jadi anggarannya harus disiapkan sejak awal.
+?? Turnover 14,5% setahun. Untuk 179 karyawan itu kira-kira...
+= 25 orang
+- 14 orang
+- 145 orang
+- 12 orang, karena dihitung per bulan lalu disetahunkan
+> 14,5% dari rata-rata sekitar 172 orang.
+?? Peran "HR generalist" berbeda dari spesialis karena...
+= Menangani banyak fungsi sekaligus
+- Gajinya selalu lebih besar
+- Hanya mengurus rekrutmen
+- Hanya ada di perusahaan yang punya ribuan karyawan
+> Di perusahaan kecil, hampir semua orang HR adalah generalis.
+?? Karyawan meminta salinan data pribadinya. Sikap HR yang tepat?
+= Memberikannya sesuai prosedur, karena itu data miliknya
+- Menolak karena rahasia perusahaan
+- Meminta izin seluruh karyawan
+- Mengirimkan data seluruh departemen supaya sekalian
+> UU Pelindungan Data Pribadi memberi hak akses kepada pemilik data.
+?? Kapan siklus hidup karyawan sebenarnya dimulai?
+= Saat orang pertama kali tertarik pada perusahaan
+- Hari pertama kerja
+- Setelah lulus masa percobaan
+- Setelah menandatangani kontrak yang kedua kalinya
+> Pengalaman melamar sudah membentuk kesan, termasuk bagi yang tidak diterima.
+?? Exit interview paling berguna kalau...
+= Hasilnya dikumpulkan dan dilihat polanya
+- Dilakukan atasannya sendiri
+- Dipakai membujuk orang supaya batal pergi
+- Disimpan di map masing-masing orang tanpa pernah dibuka
+> Satu cerita bisa kebetulan. Lima belas cerita yang mirip adalah pola.
+?? Atasan ingin memecat seseorang hari ini juga karena kesal. Peran HR?
+= Menahan, memeriksa fakta, dan menjelaskan prosedurnya
+- Langsung menyiapkan suratnya
+- Menolak bicara dengan atasan itu
+- Menyuruh karyawannya pulang tanpa penjelasan apa pun
+> PHK punya syarat dan urutan. Emosi satu sore bisa jadi perkara berbulan-bulan.
+?? Employer branding adalah...
+= Citra perusahaan sebagai tempat bekerja
+- Logo di kartu nama karyawan
+- Seragam yang dipakai saat pameran
+- Merek barang yang boleh dibeli karyawan dengan potongan harga
+> Cerita karyawan yang nyata lebih dipercaya daripada poster.
+?? Yang membuat kebijakan HR baru benar-benar dipakai?
+= Orang mengerti alasannya dan mudah mengikutinya
+- Ditulis dengan bahasa hukum
+- Dikirim lewat email malam hari
+- Hukumannya disebut di kalimat pertama supaya semua takut
+> Kebijakan yang tidak dimengerti hanya akan dicari celahnya.
+?? Tiga orang HR mengurus 60 karyawan. Rasio ini...
+= 1 banding 20, lebih banyak HR daripada umumnya
+- 1 banding 60
+- 3 banding 1
+- 1 banding 200, jauh lebih sedikit daripada umumnya
+> Patokan kasar 1 orang HR untuk 50-100 karyawan. Perusahaan kecil memang cenderung lebih rapat.
+?? Mana yang termasuk data sensitif dan aksesnya harus dibatasi?
+= Hasil pemeriksaan kesehatan
+- Nama jabatan
+- Alamat email kantor
+- Jadwal piket kebersihan yang ditempel di dapur
+> Data kesehatan termasuk data pribadi yang bersifat spesifik.
+?? Karyawan mengeluh soal rekan yang melontarkan candaan merendahkan. Langkah pertama HR?
+= Mendengarkan, mencatat, dan menjamin tidak ada pembalasan
+- Menyuruhnya jangan baper
+- Mempertemukan keduanya saat itu juga
+- Menunggu sampai ada tiga orang lain yang mengeluh hal sama
+> Penanganan pertama menentukan apakah orang lain berani melapor.
+?? HR sebagai mitra bisnis berarti...
+= Ikut memecahkan masalah bisnis lewat orang dan organisasinya
+- Ikut menjual produk
+- Selalu menyetujui permintaan manajer
+- Memiliki saham di perusahaan tempatnya bekerja
+> Dimulai dari mengerti bagaimana perusahaan menghasilkan uang.
+
+## hr-02
+?? Lowongan sepi pelamar. Data menunjukkan 900 orang membuka halamannya, 12 melamar. Yang diperiksa dulu?
+= Isi iklan dan panjang formulirnya
+- Jumlah pewawancara
+- Soal psikotesnya
+- Kampus asal pelamar yang sudah masuk selama ini
+> Orang datang tapi pergi sebelum melamar. Masalahnya ada di halaman itu.
+?? "Berpenampilan menarik, maksimal 25 tahun, belum menikah" di iklan lowongan. Masalahnya?
+= Tidak berhubungan dengan pekerjaan dan diskriminatif
+- Terlalu pendek
+- Usia maksimalnya terlalu muda
+- Tidak ada, perusahaan bebas menentukan syarat apa saja
+> Syarat harus bisa dilacak ke tugasnya.
+?? Dua pewawancara memberi nilai 5 dan 2 untuk jawaban yang sama. Yang paling menolong?
+= Rubrik dengan contoh jawaban tiap nilai
+- Mengambil nilai tertinggi
+- Mengganti kandidatnya
+- Menambah pewawancara ketiga yang memutuskan sendirian
+> Lalu bahas perbedaannya dengan merujuk pada kutipan jawabannya.
+?? Pertanyaan yang sama diberikan ke semua kandidat supaya...
+= Jawabannya bisa dibandingkan
+- Pewawancara tidak perlu menyiapkan apa-apa
+- Wawancaranya cepat selesai
+- Kandidat bisa saling memberi tahu pertanyaannya
+> Itu inti wawancara terstruktur.
+?? Time to fill 60 hari, time to hire 25 hari. Artinya?
+= Lama terbuang sebelum kandidatnya melamar
+- Kandidat lama memutuskan
+- Hitungannya pasti salah
+- Prosesnya lambat di tahap wawancara dengan atasan
+> 35 hari habis antara permintaan disetujui dan kandidat itu melamar. Percepat pemasangan iklannya.
+?? Kontras: kandidat biasa terlihat hebat setelah tiga kandidat lemah. Cara menguranginya?
+= Nilai tiap orang terhadap rubrik, bukan terhadap yang lain
+- Wawancarai yang terbaik lebih dulu
+- Wawancarai semua orang bersamaan
+- Beri nilai setelah semua wawancara minggu itu selesai
+> Isi nilainya segera setelah tiap wawancara.
+?? Work sample test untuk Admin Gudang yang masuk akal?
+= Mencocokkan 30 baris stok dengan surat jalan dalam 20 menit
+- Menulis esai tentang cita-cita
+- Tes menggambar pohon
+- Membuat strategi gudang lima tahun ke depan untuk direksi
+> Contoh pekerjaan yang sebenarnya, singkat, dan bisa dinilai dengan kunci.
+?? Kandidat diminta mengerjakan proyek tiga hari penuh tanpa bayaran. Dampaknya?
+= Kandidat bagus yang sibuk akan mundur
+- Hasilnya pasti lebih teliti
+- Menunjukkan perusahaan serius
+- Tidak ada, karena semua pelamar punya waktu yang sama
+> Batasi satu sampai dua jam, atau bayar waktunya.
+?? Dari 40 pelamar perempuan 8 diterima, dari 40 laki-laki 16 diterima. Rasio dampaknya?
+= 0,5, di bawah patokan 0,8
+- 2,0, sangat baik
+- 0,8, tepat di batas
+- 0,2, dihitung dari yang diterima saja tanpa pembanding
+> 20% dibagi 40%. Di bawah 0,8 perlu diperiksa tahap mana yang menyaring tidak merata.
+?? Kandidat yang ditolak sebaiknya...
+= Diberi kabar singkat dan sopan
+- Tidak perlu dihubungi
+- Diberi tahu semua kekurangannya secara rinci
+- Diminta melamar lagi setiap bulan sampai diterima
+> Mereka mungkin pelanggan, atau kandidat yang tepat untuk posisi berikutnya.
+?? Gaji yang ditawarkan 15% di bawah pasar. Dampak di data rekrutmen biasanya terlihat pada...
+= Offer acceptance rate
+- Jumlah halaman CV
+- Nilai psikotes
+- Lamanya kandidat mengerjakan tes di hari pertama
+> Kandidat bertahan sampai akhir, lalu menolak saat angkanya disebut.
+?? Pertanyaan situasional yang baik dimulai dengan...
+= "Apa yang akan kamu lakukan kalau..."
+- "Apakah kamu orang yang teliti?"
+- "Kenapa harus kami pilih kamu?"
+- "Sebutkan tiga kelebihan dan tiga kekuranganmu yang utama."
+> Pertanyaan perilaku menanyakan yang pernah terjadi, situasional menanyakan yang akan dilakukan.
+?? Validitas sebuah tes seleksi berarti...
+= Nilainya benar-benar berkaitan dengan kinerja
+- Tesnya mahal
+- Hasilnya selalu sama
+- Dipakai oleh banyak perusahaan besar selama bertahun-tahun
+> Hasil yang selalu sama disebut reliabel. Reliabel belum tentu valid.
+?? Referensi kerja paling berguna kalau menanyakan...
+= Contoh nyata cara ia bekerja
+- Apakah ia orang baik
+- Berapa umurnya
+- Alasan pribadinya pindah rumah dan keadaan keluarganya
+> "Ceritakan saat ia menghadapi tenggat yang mepet" lebih berisi daripada "bagaimana orangnya?".
+?? Kandidat terbaik menunggu kabar tiga minggu lalu menerima tempat lain. Pelajaran datanya?
+= Ukur lama tiap tahap, bukan hanya totalnya
+- Tambah jumlah tahap
+- Cari kandidat yang lebih sabar
+- Kirim tawaran ke semua kandidat sebelum diwawancarai
+> Biasanya ada satu tahap yang menumpuk, misalnya jadwal atasan.
+?? Mengecek media sosial kandidat berisiko karena...
+= Informasi pribadi yang tidak relevan memengaruhi penilaian
+- Akunnya selalu palsu
+- Terlalu lama membacanya
+- Kandidat pasti langsung mengetahui siapa yang membukanya
+> Agama, kehamilan, atau pilihan politik tidak boleh ikut menentukan.
+?? Biaya iklan sumber A Rp10 juta untuk 2 orang diterima, B Rp12 juta untuk 6. Biaya per orangnya?
+= A Rp5 juta, B Rp2 juta
+- A Rp10 juta, B Rp12 juta
+- Sama saja
+- A lebih murah karena total biayanya lebih kecil
+> Lihat juga apakah mereka bertahan setahun kemudian.
+?? Posisi yang sama dibuka berulang tiap empat bulan. Yang perlu diperiksa?
+= Kenapa orangnya cepat pergi
+- Desain iklannya
+- Jumlah psikotesnya
+- Apakah bulan pembukaannya sudah sesuai dengan kalender
+> Merekrut terus-menerus untuk kursi yang bocor hanya menguras biaya.
+?? Wawancara panel (tiga pewawancara) paling adil kalau tiap orang...
+= Menulis nilainya sendiri sebelum berdiskusi
+- Mengikuti nilai yang paling senior
+- Bertanya bebas sesuai selera
+- Langsung berdiskusi begitu kandidat menutup pintunya
+> Kalau yang senior bicara dulu, yang lain cenderung menyesuaikan.
+?? Skor tes kandidat disimpan dan dibandingkan dengan kinerja setahun kemudian. Tujuannya?
+= Tahu tes mana yang benar-benar berguna
+- Mencari alasan memecat
+- Mengisi arsip
+- Membuktikan bahwa semua tes yang dipakai sudah tepat
+> Kalau tidak ada hubungannya, buang tesnya. Kandidat pun senang.
+
+## hr-03
+?? Karyawan baru sudah seminggu belum punya akun email. Bagian onboarding mana yang gagal?
+= Compliance dan persiapan dasar
+- Culture
+- Connection
+- Karakter karyawannya yang kurang aktif bertanya
+> Hal sepele di minggu pertama membentuk kesan apakah perusahaan ini rapi.
+?? Buddy untuk karyawan baru sebaiknya...
+= Rekan setingkat yang mau ditanya apa saja
+- Atasan langsungnya
+- Orang HR
+- Orang paling senior yang jadwalnya selalu penuh
+> Banyak pertanyaan kecil yang orang segan tanyakan ke atasan.
+?? Kinerja turun karena sistemnya sering mati. Pelatihan akan...
+= Tidak menyelesaikan masalahnya
+- Membuat sistem lebih stabil
+- Selalu membantu
+- Menaikkan kinerja asalkan durasinya lebih panjang
+> Tanya dulu: kalau sistemnya normal, bisakah ia mengerjakannya? Kalau bisa, masalahnya bukan kemampuan.
+?? Tujuan pelatihan yang baik ditulis seperti...
+= "Peserta bisa membuat PivotTable turnover dalam 10 menit"
+- "Peserta memahami Excel"
+- "Peserta mengenal data"
+- "Peserta mendapat wawasan yang luas tentang dunia digital"
+> Kata kerjanya bisa dilihat, dan ada ukuran berhasilnya.
+?? Peserta memberi nilai 4,8 dari 5 untuk pelatihannya. Ini membuktikan...
+= Mereka menyukainya
+- Mereka jadi lebih terampil
+- Kinerjanya naik
+- Pelatihannya pantas diulang untuk seluruh perusahaan
+> Itu baru level 1 Kirkpatrick. Suka dan bisa adalah dua hal berbeda.
+?? Dua minggu setelah pelatihan, kebanyakan isinya sudah terlupa. Yang paling menolong?
+= Latihan singkat yang diulang berjarak
+- Modul yang lebih tebal
+- Pelatihan yang lebih lama sekali jalan
+- Sertifikat yang dicetak dan dipajang di meja kerja
+> Mengingat kembali secara berkala jauh lebih kuat daripada membaca ulang.
+?? Rencana 60 hari untuk analis baru yang masuk akal?
+= Mengerjakan laporan rutin sendiri dengan pemeriksaan
+- Memimpin perubahan strategi
+- Masih membaca buku panduan
+- Menggantikan atasannya di semua rapat tingkat direksi
+> 30 hari belajar, 60 hari mulai mandiri, 90 hari memberi usulan.
+?? Kelompok yang dilatih naik 10 poin, yang tidak dilatih naik 6 poin. Dampak pelatihannya sekitar...
+= 4 poin
+- 10 poin
+- 16 poin
+- 6 poin, karena itu yang terjadi pada kedua kelompok
+> Enam poin akan terjadi juga tanpa pelatihan.
+?? Suksesi berbeda dari promosi karena suksesi...
+= Menyiapkan orang sebelum kursinya kosong
+- Selalu untuk karyawan tertua
+- Dilakukan setelah orangnya pergi
+- Hanya berlaku untuk keluarga pemilik perusahaan
+> Pertanyaannya: kalau besok ia pergi, siapa yang siap?
+?? Karyawan baru sering keluar di bulan ke-3. Data apa yang paling dulu dibandingkan?
+= Janji saat rekrutmen dengan pekerjaan sebenarnya
+- Nilai kuliahnya
+- Jarak rumahnya
+- Jumlah hari libur nasional pada tiga bulan pertamanya
+> Harapan yang tidak sesuai adalah sebab klasik keluar cepat. Gambaran jujur sejak awal menurunkannya.
+?? Program mentoring gagal karena pasangannya tidak pernah bertemu. Perbaikan paling sederhana?
+= Jadwal tetap dan satu topik tiap pertemuan
+- Mengganti semua mentornya
+- Memberi hadiah besar
+- Mewajibkan laporan sepuluh halaman setelah tiap pertemuan
+> Orang sibuk butuh struktur yang ringan.
+?? Pelatihan online selesai ditonton 95% orang. Ukuran yang lebih berguna?
+= Berapa yang bisa mengerjakan tugasnya setelah itu
+- Berapa menit rata-rata menonton
+- Berapa yang memberi tanda suka
+- Berapa yang menontonnya sampai dua kali dari awal
+> Video bisa diputar sambil mengerjakan hal lain.
+?? IDP yang baik memuat...
+= Satu atau dua kemampuan, cara melatihnya, dan tenggatnya
+- Semua kelemahan karyawan
+- Target penjualan tim
+- Janji promosi beserta besar kenaikan gajinya
+> Sedikit tapi dikerjakan lebih baik daripada sepuluh yang dilupakan.
+?? Biaya pelatihan Rp20 juta, manfaat Rp50 juta. ROI-nya?
+= 150%
+- 250%
+- 40%
+- 30%
+> (50 - 20) / 20 = 1,5.
+?? Tugas dengan tingkat kesulitan sedikit di atas kemampuan disebut...
+= Stretch assignment
+- Hukuman
+- Job rotation
+- Beban kerja berlebih yang sebaiknya dihindari
+> Bagian dari 70% belajar lewat pengalaman. Beri dukungan, bukan dilepas sendirian.
+?? Analisis kebutuhan pelatihan dilakukan di tiga tingkat, yaitu...
+= Organisasi, tugas, dan orang
+- Direksi, manajer, dan staf
+- Harian, bulanan, dan tahunan
+- Teori, praktik, dan ujian akhir di akhir program
+> Apa tujuan perusahaan, apa yang dituntut tugasnya, dan siapa yang belum mampu.
+?? Hari pertama karyawan baru, yang paling diingat orang biasanya...
+= Apakah ada yang menyambut dan tahu ia datang
+- Jumlah slide presentasi
+- Warna kartu identitasnya
+- Banyaknya formulir yang harus diisi sebelum siang
+> Meja yang siap dan makan siang bersama lebih berarti daripada presentasi tiga jam.
+?? Setelah pelatihan, atasan tidak memberi kesempatan mempraktikkannya. Akibatnya?
+= Kemampuannya tidak pernah pindah ke pekerjaan
+- Kemampuannya bertahan lebih lama
+- Tidak berpengaruh
+- Peserta akan mempraktikkannya sendiri di rumah
+> Dukungan atasan adalah salah satu penentu terkuat. Libatkan mereka sebelum pelatihan dimulai.
+?? Angka "lulus masa percobaan 98%" bisa berarti dua hal. Yang kurang enak adalah...
+= Tidak ada yang benar-benar dievaluasi
+- Rekrutmennya sangat bagus
+- Pelatihannya berhasil
+- Karyawan barunya terlalu sedikit untuk dihitung
+> Cek apakah ada yang berkinerja rendah di bulan ke-6. Kalau banyak, evaluasinya hanya formalitas.
+?? Siapa yang paling menentukan keberhasilan onboarding?
+= Atasan langsung
+- Direktur
+- Vendor pelatihan
+- Bagian umum yang menyiapkan meja dan kursinya
+> HR menyiapkan kerangkanya, atasanlah yang ditemui setiap hari.
+
+## hr-04
+?? "Jumlah telepon per hari" dijadikan satu-satunya KPI layanan pelanggan. Yang akan terjadi?
+= Telepon dipercepat, masalahnya tidak selesai
+- Pelanggan makin puas
+- Karyawan bekerja lebih santai
+- Jumlah keluhan yang sama akan turun dengan sendirinya
+> Pasangkan dengan ukuran mutu, misalnya persentase selesai sekali telepon.
+?? KPI yang baik untuk staf rekrutmen adalah yang...
+= Bisa ia pengaruhi sendiri
+- Paling mudah tercapai
+- Sama dengan KPI direktur
+- Bergantung sepenuhnya pada keputusan calon karyawan
+> "Kandidat layak diajukan dalam 10 hari" lebih adil daripada "turnover perusahaan turun".
+?? OKR: "Objective: rekrutmen lebih cepat." Key Result yang tepat?
+= Median waktu dari melamar ke tawaran turun dari 33 ke 21 hari
+- Bekerja lebih keras
+- Mengadakan rapat tiap minggu
+- Membuat dashboard rekrutmen yang lebih bagus dari tahun lalu
+> Key Result mengukur hasil, bukan kegiatan.
+?? Atasan menilai tinggi orang yang hobinya sama dengannya. Bias ini disebut...
+= Similarity
+- Recency
+- Central tendency
+- Contrast, karena dibandingkan dengan orang lain yang berbeda hobi
+> Kriteria tertulis dan contoh perilaku menguranginya.
+?? Karyawan mendapat nilai rendah dan terkejut saat penilaian tahunan. Yang gagal?
+= Umpan balik sepanjang tahun
+- Formulir penilaiannya
+- Karyawannya yang tidak peka
+- Skala nilainya yang seharusnya sampai sepuluh
+> Penilaian tahunan seharusnya hanya merangkum yang sudah dibicarakan.
+?? Dalam 9-box, kinerja tinggi tapi potensi terbatas sebaiknya...
+= Dihargai dan dipertahankan sebagai ahli di perannya
+- Dipindahkan
+- Dipaksa jadi manajer
+- Dianggap gagal karena tidak bisa naik ke level berikutnya
+> Tidak semua orang harus naik jabatan untuk dianggap berharga.
+?? Rencana perbaikan kinerja (PIP) yang adil memuat...
+= Target jelas, bantuan, dan tanggal evaluasi
+- Hanya daftar kesalahan
+- Ancaman pemecatan di tiap halaman
+- Target yang sengaja dibuat mustahil dicapai dalam sebulan
+> Kalau tujuannya memang memperbaiki, bantuannya harus nyata.
+?? "Kamu selalu terlambat!" Cara mengubahnya jadi umpan balik yang baik?
+= Sebut tanggal, jamnya, dan akibatnya
+- Ganti "selalu" jadi "sering"
+- Sampaikan lewat grup
+- Tunggu sampai penilaian tahunan supaya datanya lengkap
+> Kata "selalu" mudah dibantah. Fakta tidak.
+?? Target penjualan sama untuk semua wilayah, padahal pasarnya berbeda. Akibatnya?
+= Yang dinilai wilayahnya, bukan orangnya
+- Semua orang jadi lebih giat
+- Penilaiannya jadi lebih mudah dan adil
+- Wilayah kecil otomatis mengejar wilayah yang besar
+> Pakai pertumbuhan terhadap potensi wilayah, atau target yang berbeda.
+?? Umpan balik positif paling berguna kalau...
+= Menyebut perilaku yang ingin diulang
+- Diucapkan setiap hari tanpa kecuali
+- Hanya "kerja bagus"
+- Diberikan bersamaan dengan kritik supaya seimbang
+> "Ringkasan satu halamanmu membuat rapat selesai 20 menit lebih cepat."
+?? Nilai kinerja 5 diberikan ke 60% orang di satu tim. Langkah HR?
+= Meminta contoh bukti di rapat kalibrasi
+- Menurunkan semuanya jadi 3
+- Memotong bonus tim itu
+- Membiarkannya karena penilaian adalah hak penuh atasan
+> Bisa jadi timnya memang hebat, bisa jadi atasannya sungkan.
+?? Penilaian dipakai untuk bonus sekaligus pengembangan. Kelemahannya?
+= Orang enggan jujur soal kelemahannya
+- Terlalu hemat waktu
+- Bonusnya jadi lebih kecil
+- Karyawan jadi terlalu banyak meminta pelatihan
+> Banyak perusahaan memisahkan dua percakapan itu.
+?? Target "naik 40%" ditetapkan tanpa melibatkan orangnya. Teori penetapan tujuan mengingatkan bahwa...
+= Target sulit hanya bekerja kalau ada komitmen
+- Target harus selalu mudah
+- Angkanya harus genap
+- Makin tinggi targetnya, makin tinggi pula hasilnya selalu
+> Komitmen lahir dari keterlibatan dan keyakinan bahwa itu mungkin.
+?? Percakapan satu lawan satu yang rutin sebaiknya diisi...
+= Hambatan, prioritas, dan perkembangan orangnya
+- Laporan yang sudah ada di email
+- Evaluasi gaji
+- Pembacaan seluruh daftar tugas dari atas sampai bawah
+> Yang bisa dibaca sendiri tidak perlu dirapatkan.
+?? Karyawan terbaikmu mulai sering absen. Pembuka percakapan yang tepat?
+= "Belakangan aku lihat kamu beberapa kali tidak masuk. Ada yang bisa kubantu?"
+- "Kenapa kamu jadi malas?"
+- "Kalau begini terus, bonusmu hilang."
+- "Teman-temanmu sudah mulai membicarakan kamu di belakang."
+> Sampaikan yang terlihat, lalu buka ruang. Jangan menebak sebabnya.
+?? Forced ranking (10% terbawah harus ada) berisiko...
+= Menghukum orang di tim yang semuanya bagus
+- Membuat semua orang puas
+- Menghilangkan semua bias
+- Terlalu sedikit orang yang bisa dipromosikan setiap tahunnya
+> Orang juga jadi enggan bekerja sama dengan rekan yang hebat.
+?? KPI "menurunkan keluhan" tercapai karena formulir keluhannya dipersulit. Pelajarannya?
+= Angka bisa membaik tanpa keadaannya membaik
+- Formulir memang harus sulit
+- Pelanggan sudah puas
+- KPI tentang keluhan tidak pernah boleh dipakai lagi
+> Saat ukuran jadi target, orang mencari jalan termudah menuju angkanya.
+?? Berapa KPI yang wajar untuk satu orang?
+= 3 sampai 5
+- 1 saja
+- 15 sampai 20
+- Sebanyak jumlah tugas di uraian jabatannya
+> Kalau semuanya prioritas, tidak ada yang prioritas.
+?? Karyawan jarak jauh dinilai lebih rendah padahal hasilnya sama. Ini kemungkinan...
+= Bias karena jarang terlihat
+- Bukti kerja jarak jauh gagal
+- Kesalahan hitung
+- Hal wajar karena mereka menghemat ongkos perjalanan
+> Nilai hasilnya, dan bandingkan sebaran nilai menurut lokasi kerja.
+?? Dokumentasi pembicaraan kinerja penting karena...
+= Ingatan orang berbeda setelah enam bulan
+- Supaya karyawan takut
+- Kertasnya harus dipakai
+- Atasan bisa membacakannya di depan seluruh tim
+> Cukup beberapa kalimat: apa yang dibahas, apa yang disepakati, kapan ditinjau.

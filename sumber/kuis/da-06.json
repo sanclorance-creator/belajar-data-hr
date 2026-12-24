@@ -6,7 +6,7 @@
    "id": "da-06-01",
    "q": "PivotTable paling cocok untuk menjawab pertanyaan berbentuk...",
    "options": [
-    "\"Siapa nama karyawan dengan ID tertentu?\"",
+    "\"Siapa nama karyawan yang ID-nya tertulis di kartu identitas ini?\"",
     "\"Berapa [ukuran] per [kelompok]?\", misalnya headcount per departemen",
     "\"Bagaimana cara membersihkan spasi?\"",
     "\"Berapa usia satu karyawan?\""
@@ -31,7 +31,7 @@
    "q": "Kamu ingin melihat persentase tiap alasan keluar terhadap TOTAL orang yang keluar. Pilihan yang tepat adalah...",
    "options": [
     "Show Values As: % of Column Total",
-    "Value Field Settings: Sum",
+    "Value Field Settings: Sum of Total",
     "Group by Years",
     "Insert Slicer"
    ],
@@ -55,7 +55,7 @@
    "q": "Apa masalahnya kalau kolom Rating_Kinerja diringkas dengan Sum di PivotTable?",
    "options": [
     "Total rating tidak bermakna; yang bermakna adalah rata-ratanya",
-    "Sum tidak bisa dipakai untuk angka",
+    "Sum tidak bisa dipakai untuk kolom yang isinya angka satu digit",
     "Hasilnya selalu nol",
     "Tidak ada masalah"
    ],
@@ -68,7 +68,7 @@
    "options": [
     "Menyalin slicer ke setiap PivotTable",
     "Klik kanan slicer > Report Connections, lalu centang PivotTable lainnya",
-    "Membuat semua PivotTable di sheet yang sama",
+    "Membuat semua PivotTable di sheet yang sama, lalu di-Group jadi satu",
     "Tidak bisa dilakukan di Excel"
    ],
    "answer": 1,
@@ -78,7 +78,7 @@
    "id": "da-06-07",
    "q": "Rumus turnover rate yang umum dipakai adalah...",
    "options": [
-    "Jumlah karyawan aktif ÷ jumlah karyawan keluar",
+    "Jumlah karyawan aktif ÷ jumlah karyawan keluar sejak perusahaan berdiri",
     "Jumlah keluar ÷ jumlah pelamar",
     "Jumlah keluar dalam periode ÷ rata-rata headcount periode itu × 100%",
     "Jumlah masuk − jumlah keluar"
@@ -90,10 +90,10 @@
    "id": "da-06-08",
    "q": "Headcount per 1 Januari 2026 dihitung dari karyawan yang masuk sebelum 1 Jan 2026 dan...",
    "options": [
-    "Rating kinerjanya minimal 3",
+    "Rating kinerjanya minimal 3 pada penilaian tahun sebelumnya",
     "Status saat ini Aktif",
     "Masuk di tahun 2025",
-    "Tanggal keluarnya kosong ATAU tanggal keluarnya pada/sesudah 1 Jan 2026"
+    "Tanggal keluarnya kosong ATAU pada/sesudah 1 Jan 2026"
    ],
    "answer": 3,
    "explain": "Orang yang keluar di 2026 masih bekerja pada 1 Januari 2026, jadi tetap dihitung di headcount awal."
@@ -103,8 +103,8 @@
    "q": "Turnover HR tercatat 5.3%, tapi itu hanya 1 orang. Sikap analis yang tepat adalah...",
    "options": [
     "Menyembunyikan angka HR dari laporan",
-    "Menyebut jumlah orangnya, karena persentase dari kelompok kecil tidak stabil",
-    "Membulatkan jadi 10% supaya terlihat jelas",
+    "Menyebut jumlah orangnya, karena kelompoknya kecil",
+    "Membulatkannya jadi 10% supaya terlihat jelas di grafik",
     "Menganggap HR departemen terbaik"
    ],
    "answer": 1,

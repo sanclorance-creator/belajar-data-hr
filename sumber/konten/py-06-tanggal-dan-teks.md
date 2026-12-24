@@ -279,7 +279,7 @@ for kalimat, skor in terendah.items():
 = Mengubahnya dengan `pd.to_datetime` dan menyebut `format`
 - Mengurutkan kolomnya dari yang terlama
 - Memecah teksnya dengan `split("/")`
-- Mengganti garis miring dengan tanda hubung
+- Mengganti garis miringnya dengan tanda hubung satu per satu
 > `.dt` hanya bekerja pada kolom bertipe tanggal. Menyebut `format` mencegah hari dan bulan tertukar.
 ?? Kenapa menambah tiga bulan sebaiknya memakai `pd.DateOffset(months=3)`, bukan 90 hari?
 = Panjang bulan berbeda-beda, jadi 90 hari bisa meleset
@@ -290,7 +290,7 @@ for kalimat, skor in terendah.items():
 ?? Apa kelebihan `resample("MS").size()` dibanding `groupby` pada teks bulan?
 = Bulan yang tidak punya data tetap muncul dengan nilai 0
 - Hasilnya otomatis jadi grafik
-- Bisa dipakai pada kolom teks apa pun
+- Bisa dipakai pada kolom teks apa pun, termasuk nama orang
 - Tidak perlu tanggal sebagai indeks
 > `resample` mengenal kalender, jadi celahnya terlihat.
 ?? Pola `\d{4}` cocok dengan apa?
@@ -327,11 +327,11 @@ for kalimat, skor in terendah.items():
 = Belum ada tiga periode untuk dirata-ratakan
 - Datanya mengandung nilai negatif
 - Kolomnya belum diurutkan
-- Fungsinya gagal dan harus diulang
+- Fungsinya gagal dan harus diulang sekali lagi
 > Itu perilaku yang jujur. Kalau tetap ingin angka, isi `min_periods=1`, dan sebutkan di laporannya.
 ?? Sebelum membagikan catatan wawancara keluar ke tim lain, apa yang sebaiknya dilakukan?
 = Menyensor telepon, email, dan identitas lain
-- Mengubah semua hurufnya jadi kecil
+- Mengubah semua hurufnya jadi kecil dan rapi
 - Mengubah tabelnya jadi memanjang
 - Menghapus kolom tanggalnya saja
 > Data pribadi hanya dibagikan seperlunya. Regex bisa menyensor polanya sekaligus.

@@ -1,0 +1,365 @@
+## py-10
+?? Dari 100 orang yang ditandai model, 30 benar-benar keluar. Ukuran ini disebut...
+= Presisi 30%
+- Recall 30%
+- Akurasi 30%
+- AUC 0,30, karena dihitung dari yang ditandai saja
+> Presisi: dari yang ditandai, berapa yang benar. Recall: dari yang seharusnya tertangkap, berapa yang tertangkap.
+?? Ambang diturunkan dari 0,5 jadi 0,3. Umumnya...
+= Recall naik, presisi turun
+- Recall turun, presisi naik
+- Keduanya naik
+- Tidak ada yang berubah karena modelnya sama
+> Lebih banyak yang ditandai, jadi lebih banyak yang tertangkap dan lebih banyak salah tandanya.
+?? Model hebat di data latih (0,99) dan biasa di data uji (0,65). Namanya?
+= Overfitting
+- Underfitting
+- Kebocoran data
+- Data uji yang terlalu sulit dan perlu diganti
+> Modelnya menghafal. Sederhanakan, atau tambah data.
+?? Penyetelan model dilakukan berulang sambil melihat nilai data uji. Masalahnya?
+= Data uji perlahan ikut dipelajari
+- Data uji jadi rusak
+- Modelnya jadi terlalu sederhana
+- Tidak ada, justru itulah fungsi dari data uji
+> Setel dengan cross-validation, buka data uji sekali saja di akhir.
+?? Data transaksi 2024-2026 dibagi acak untuk menguji ramalan. Yang salah?
+= Model bisa belajar dari masa depan
+- Pembagiannya harus tepat 50:50
+- Data 2024 terlalu tua
+- Ramalan tidak pernah boleh diuji
+> Untuk data waktu, latih dengan yang lama dan uji dengan yang baru.
+?? Pohon keputusan sedalam 25 tingkat di data 300 baris kemungkinan besar...
+= Menghafal data
+- Lebih akurat untuk data baru
+- Terlalu sederhana
+- Gagal dibuat karena datanya kurang dari seribu
+> Batasi dengan max_depth atau min_samples_leaf.
+?? Fitur "tanggal wawancara keluar" sangat menentukan di model turnover. Ini tanda...
+= Kebocoran
+- Penemuan penting
+- Data yang bersih
+- Fitur itu harus diberi bobot dua kali lipat
+> Wawancara itu baru ada setelah orangnya memutuskan pergi.
+?? One-hot encoding mengubah kolom kota jadi...
+= Satu kolom 0/1 untuk tiap kota
+- Nomor urut kota
+- Rata-rata gaji tiap kota
+- Satu angka acak yang mewakili tiap kota
+> Nomor urut membuat model mengira Medan lebih besar daripada Bandung.
+?? Kenapa skala disamakan (StandardScaler) untuk regresi logistik?
+= Supaya gaji dalam jutaan tidak menenggelamkan skor 1-5
+- Supaya datanya jadi lebih sedikit
+- Karena teks harus jadi angka
+- Supaya semua nilainya menjadi positif lebih dulu
+> Pohon keputusan tidak membutuhkannya, karena hanya membandingkan urutan.
+?? Rata-rata kesalahan (MAE) ramalan gaji Rp900.000. Cara menjelaskannya?
+= Rata-rata tebakannya meleset sembilan ratus ribu
+- Semua tebakan kurang sembilan ratus ribu
+- 90% tebakan benar
+- Tebakan terburuknya meleset sembilan ratus ribu
+> Bandingkan dengan garis dasar, misalnya menebak median untuk semua orang.
+?? Model lebih akurat 0,3 poin tapi tidak bisa dijelaskan ke direksi. Untuk keputusan tentang karyawan, sebaiknya...
+= Pilih yang bisa dijelaskan
+- Pilih yang paling akurat
+- Pakai keduanya bergantian
+- Sembunyikan bahwa keputusannya memakai model
+> Orang yang terkena dampaknya berhak tahu alasannya.
+?? Data berisi 95% bertahan. `class_weight="balanced"` membuat...
+= Kesalahan pada kelompok kecil dihitung lebih berat
+- Datanya jadi 50:50 di file asli
+- Akurasinya pasti naik
+- Kelompok besarnya dibuang sampai jumlahnya sama
+> Akurasi biasanya turun sedikit, tapi yang jarang jadi tertangkap.
+?? Setelah dipakai setahun, kemampuan model turun. Kemungkinan penyebabnya?
+= Keadaannya sudah berubah dari saat dilatih
+- Model bisa aus seperti mesin
+- Komputernya makin tua
+- Pengguna terlalu sering menjalankannya setiap hari
+> Pantau kemampuannya, dan latih ulang dengan data terbaru.
+?? Fitur penting di model: "jumlah lembur". Boleh disimpulkan lembur menyebabkan orang keluar?
+= Belum, ini baru hubungan
+- Boleh, karena paling penting
+- Boleh, asal akurasinya di atas 90%
+- Tidak, karena lembur tidak bisa diukur dengan tepat
+> Model mencari pola yang berguna untuk menebak, bukan sebab.
+?? Model memakai alamat rumah untuk menyaring pelamar. Risikonya?
+= Alamat bisa jadi pengganti latar belakang sosial
+- Alamat terlalu panjang
+- Alamat harus jadi angka dulu
+- Pelamar dari jauh datanya selalu tidak lengkap
+> Menghapus kolom gender atau suku tidak cukup kalau ada kolom lain yang membocorkannya.
+?? Cross-validation lima lipat memberi...
+= Lima nilai dari lima pembagian berbeda
+- Data lima kali lebih banyak
+- Lima model yang digabung jadi satu
+- Nilai yang pasti lebih tinggi daripada sekali uji
+> Sebarannya sama pentingnya dengan rata-ratanya.
+?? Mana masalah yang lebih cocok diselesaikan dengan aturan biasa?
+= Diskon 10% untuk belanja di atas 500 ribu
+- Menebak pelanggan yang akan berhenti
+- Mengenali tulisan tangan
+- Memperkirakan permintaan barang di musim hujan
+> Kalau aturannya bisa ditulis dalam satu kalimat, tidak perlu model.
+?? AUC 0,63 untuk menebak siapa yang belanja lagi. Penilaian yang adil?
+= Lemah, tapi bisa berguna kalau biaya salahnya kecil
+- Buruk dan harus dibuang
+- Sangat baik karena lebih dari separuh
+- Sama persis dengan akurasi sebesar 63%
+> Bandingkan 20% teratasnya dengan rata-rata. Selisih itu yang bisa dijual ke atasan.
+?? Random forest berbeda dari satu pohon karena...
+= Menggabungkan banyak pohon yang berbeda-beda
+- Hanya memakai daun terakhir
+- Tidak butuh data latih
+- Selalu bisa digambar dalam satu halaman saja
+> Kesalahan tiap pohon saling menutupi, tapi alasannya jadi lebih sulit dibaca.
+?? Sebelum memakai model untuk keputusan nyata, langkah terakhirnya?
+= Uji coba kecil sambil dibandingkan dengan cara lama
+- Langsung diterapkan ke semua orang
+- Menaikkan akurasinya sampai 100%
+- Menghapus data latihnya supaya aman dari kebocoran
+> Yang dibandingkan hasil akhirnya, misalnya jumlah orang yang bertahan, bukan nilai AUC.
+
+## py-11
+?? `git status` dipakai untuk...
+= Melihat file yang berubah dan belum disimpan
+- Mengirim kode ke GitHub
+- Menghapus perubahan
+- Memeriksa apakah kodenya bebas dari kesalahan
+> Kebiasaan baik: lihat status sebelum tiap commit.
+?? Urutan menyimpan pekerjaan ke GitHub?
+= add, commit, push
+- push, add, commit
+- commit, push, add
+- clone, push, lalu commit setelah terkirim
+> add memilih, commit mencatat, push mengirim.
+?? Kapan sebaiknya membuat branch baru?
+= Saat mencoba sesuatu tanpa mengganggu versi yang jalan
+- Setiap kali menyimpan file
+- Hanya setelah proyek selesai
+- Saat ukuran foldernya sudah melebihi satu gigabita
+> Kalau gagal, branch-nya tinggal dihapus.
+?? File data mentah 400 MB sebaiknya...
+= Tidak dimasukkan ke Git, cukup jelaskan cara mendapatkannya
+- Dimasukkan supaya lengkap
+- Dipecah jadi 400 file
+- Diubah jadi gambar supaya bisa dikompres
+> GitHub menolak file di atas 100 MB, dan riwayatnya jadi berat selamanya.
+?? Tes `assert turnover(5, 20, 20) == 25` gagal karena hasilnya 24.999999. Perbaikannya?
+= `pytest.approx(25)`
+- Bulatkan 24.999999 jadi 25 di dalam assert dengan if
+- Hapus tesnya
+- Ganti angkanya jadi 24
+> approx memberi toleransi kecil untuk pecahan.
+?? Tes yang baik untuk fungsi pembagi memuat kasus...
+= Pembagi nol
+- Hanya angka yang bulat
+- Angka yang sangat besar saja
+- Data asli bulan lalu yang diambil langsung dari server
+> Kasus tepi menemukan lebih banyak kesalahan daripada kasus biasa.
+?? Semua tes lulus. Artinya?
+= Kasus yang dites benar
+- Programnya bebas kesalahan
+- Datanya sudah bersih
+- Tidak perlu lagi memeriksa hasil laporannya
+> Tes hanya membuktikan apa yang diperiksanya.
+?? `pip install pandas` dijalankan tanpa environment aktif. Akibatnya?
+= Terpasang untuk seluruh komputer dan bisa berbenturan
+- Tidak terpasang sama sekali
+- Hanya bertahan satu hari
+- Terpasang di semua proyek dengan versi berbeda-beda
+> Aktifkan .venv dulu.
+?? Data test: `assert df["gaji"].between(1e6, 2e8).all()` memeriksa...
+= Tidak ada gaji yang mustahil
+- Gajinya sudah urut
+- Rata-ratanya wajar
+- Tidak ada orang yang gajinya sama persis
+> Sel kosong menghasilkan False, jadi baris yang kosong juga ketahuan.
+?? Nama fungsi `proses()` kurang baik karena...
+= Tidak memberi tahu apa yang dilakukan
+- Terlalu pendek untuk Python
+- Kata itu dipakai Python
+- Harus berbahasa Inggris supaya bisa dijalankan
+> `hitung_turnover()` langsung dimengerti.
+?? Merge conflict di Git terjadi saat...
+= Dua perubahan menyentuh baris yang sama
+- File terlalu besar
+- Lupa menulis pesan commit
+- Dua orang membuka GitHub pada jam yang sama
+> Buka filenya, pilih isi yang benar, hapus penandanya, lalu commit.
+?? Pembaca kode lebih terbantu oleh komentar yang menjelaskan...
+= Kenapa cara itu dipilih
+- Apa arti tiap baris
+- Siapa yang menulis
+- Jam berapa kodenya terakhir kali diubah
+> Apa yang dilakukan sudah terbaca dari kodenya. Alasannya yang tidak terlihat.
+?? Formatter seperti Black atau Ruff berguna karena...
+= Menghentikan perdebatan soal gaya penulisan
+- Memperbaiki rumus yang salah
+- Mempercepat program
+- Menulis dokumentasi dan tes secara otomatis
+> Semua kode terlihat seragam, dan perubahan yang tampil hanya yang bermakna.
+?? AI memberi kode yang memakai fungsi `df.auto_clean()`. Fungsi itu tidak ada. Pelajarannya?
+= Jalankan dan cek dokumentasinya sebelum percaya
+- Pasang versi pandas terbaru sampai ada
+- Tulis ulang seluruh proyeknya
+- Fungsi itu pasti tersembunyi dan perlu diaktifkan
+> AI bisa mengarang nama yang terdengar masuk akal.
+?? `.gitignore` memuat `data/mentah/`. File yang sudah terlanjur di-commit?
+= Tetap ada di riwayat dan masih dilacak
+- Otomatis terhapus dari GitHub
+- Disembunyikan dari semua orang
+- Dipindah ke folder lain begitu baris itu disimpan
+> Keluarkan dengan `git rm --cached`. Untuk rahasia, ganti juga kuncinya.
+?? Struktur folder yang membantu orang lain memahami proyek?
+= data, src, tests, dan README di depan
+- Semua file di satu folder
+- Folder menurut tanggal dibuat
+- Folder bernama final, final2, dan final-banget
+> Orang baru tahu harus melihat ke mana tanpa bertanya.
+?? `python -m pytest -q` menampilkan "1 failed". Yang pertama dibaca?
+= Baris assert beserta nilai yang didapat
+- Jumlah tes yang lulus
+- Versi pytest
+- Waktu yang dibutuhkan untuk menjalankan semua tes
+> pytest menunjukkan nilai yang diharapkan dan yang didapat.
+?? Mengunci versi paket (`pandas==2.2.3`) berguna supaya...
+= Hasilnya sama di komputer lain dan bulan depan
+- pandas lebih cepat
+- Tidak perlu internet
+- Paketnya tidak bisa dihapus oleh orang lain
+> Pembaruan versi kadang mengubah perilaku secara halus.
+?? Data harian diperiksa sebelum diproses, bukan sesudah. Alasannya?
+= Kesalahan ditemukan sebelum menyebar ke hasil lain
+- Supaya lognya lebih panjang
+- Karena Python membaca dari atas ke bawah
+- Supaya hasil yang salah bisa langsung diperbaiki otomatis
+> Makin jauh kesalahannya berjalan, makin mahal menelusurinya.
+?? Commit yang baik berisi...
+= Satu perubahan yang utuh dan bisa dijelaskan
+- Semua pekerjaan selama seminggu
+- Satu huruf tiap commit
+- Perubahan apa saja asalkan dikirim pada sore hari
+> Kalau ada masalah, satu commit itu saja yang dibatalkan.
+
+## py-12
+?? Proyek portofolio memakai data latihan yang dipakai semua orang (misalnya Titanic). Kelemahannya?
+= Sulit menonjol dan pertanyaannya bukan milikmu
+- Datanya pasti salah
+- Dilarang dipakai
+- Terlalu besar untuk laptop biasa
+> Data kecil dari sekitarmu, dengan pertanyaan nyata, lebih diingat perekrut.
+?? `@st.cache_data` dipakai supaya...
+= Data tidak dibaca ulang tiap kali pengguna mengklik
+- Tampilannya lebih berwarna
+- Data tersimpan selamanya di laptop pengguna
+- Aplikasi bisa dibuka tanpa internet sama sekali
+> Streamlit menjalankan ulang seluruh skrip di tiap interaksi.
+?? Aplikasi berjalan di laptopmu tapi gagal setelah diunggah: "ModuleNotFoundError". Penyebabnya?
+= Paketnya tidak ada di requirements.txt
+- Laptopmu terlalu bagus
+- Internet servernya lambat
+- Nama aplikasinya mengandung huruf besar
+> Uji dari environment kosong sebelum mengunggah.
+?? Halaman pertama aplikasi sebaiknya menampilkan...
+= Jawaban atas pertanyaan utamanya
+- Semua saringan yang tersedia
+- Penjelasan cara kerja kodenya
+- Tabel data mentah supaya pengguna bisa memeriksa sendiri
+> Rincian dan saringan menyusul untuk yang ingin tahu lebih jauh.
+?? Perekrut hanya punya dua menit. Yang harus terlihat di README?
+= Pertanyaan, temuan utama, satu gambar, dan tautan aplikasinya
+- Daftar semua fungsi
+- Cara memasang Python
+- Seluruh proses pembersihan data dari awal sampai akhir
+> Rinciannya boleh ada, tapi di bawah.
+?? Angka di aplikasi berbeda dengan di laporan Excel. Langkah pertama?
+= Bandingkan definisi dan tanggal acuannya
+- Percaya pada aplikasinya
+- Hapus salah satunya
+- Bulatkan keduanya sampai terlihat sama
+> Biasanya bedanya ada di siapa yang dihitung.
+?? Pengguna memilih departemen berisi 2 orang. Aplikasi sebaiknya...
+= Menampilkan peringatan bahwa datanya terlalu sedikit
+- Menampilkan persentasenya seperti biasa
+- Memunculkan pesan error
+- Mengganti pilihannya diam-diam ke departemen lain
+> Turnover 50% dari dua orang mudah disalahartikan, dan rahasia orangnya bisa terbuka.
+?? Yang paling sering membuat proyek akhir tidak pernah selesai?
+= Cakupannya terlalu besar sejak awal
+- Laptopnya kurang cepat
+- Datanya terlalu rapi
+- Kurang banyak menonton video tutorial sebelumnya
+> Selesaikan versi terkecil yang berguna dulu, lalu tambah.
+?? Presentasi tiga menit. Pembagian waktunya?
+= Masalah, temuan, saran, lalu sekilas caranya
+- Dua menit untuk kode, satu menit untuk hasil
+- Seluruhnya untuk menunjukkan aplikasinya
+- Perkenalan diri dua menit, sisanya tanya jawab
+> Yang ingin tahu caranya akan bertanya.
+?? Bagian "Batasan" menulis: data hanya satu cabang. Ini membuat proyekmu...
+= Lebih dipercaya
+- Terlihat gagal
+- Tidak layak ditampilkan
+- Harus diulang dari awal dengan semua cabang
+> Orang berpengalaman tahu tiap analisis punya batas. Yang mencurigakan justru yang tidak menyebutkannya.
+?? Kode proyek ditulis dibantu AI. Saat ditanya di wawancara?
+= Jujur, dan bisa menjelaskan tiap bagiannya
+- Menyembunyikannya
+- Mengatakan semuanya ditulis sendiri
+- Menolak menjawab karena bukan bagian dari proyek
+> Yang dinilai pemahamanmu. Kode yang tidak bisa kamu jelaskan jangan ditampilkan.
+?? Aplikasi publik memuat grafik gaji per orang dari data asli kantor. Ini...
+= Pelanggaran kerahasiaan
+- Boleh karena namanya disingkat
+- Boleh asal tautannya tidak dibagikan
+- Boleh setelah kamu keluar dari perusahaan itu
+> Pakai data buatan yang polanya mirip.
+?? Setelah proyek selesai, cara termurah mendapat masukan yang jujur?
+= Minta satu orang memakainya sambil kamu diam memperhatikan
+- Bertanya "bagus, kan?"
+- Menghitung jumlah bintang di GitHub
+- Mengirimnya ke seratus orang tanpa penjelasan apa pun
+> Tempat mereka bingung adalah daftar perbaikanmu.
+?? Urutan membangun yang paling aman?
+= Data bersih, rumus dan tesnya, baru tampilan
+- Tampilan dulu, datanya belakangan
+- Semua sekaligus
+- README dulu, sisanya menyesuaikan tulisan di sana
+> Tampilan cantik di atas rumus yang salah harus dibongkar lagi.
+?? `st.metric("Turnover", "11,9%", "-2,1", delta_color="inverse")`. inverse dipakai karena...
+= Turun berarti kabar baik
+- Angkanya negatif
+- Warnanya mengikuti tema
+- Streamlit tidak mengenal koma sebagai desimal
+> Tanpa itu, penurunan tampil merah.
+?? Proyek mana yang paling meyakinkan untuk melamar sebagai people analyst?
+= Mencari sebab turnover, lengkap dengan saran dan batasannya
+- Menebak harga rumah
+- Menghitung kata di lirik lagu
+- Mengumpulkan sepuluh dashboard dengan warna berbeda
+> Pilih masalah yang mirip dengan pekerjaan yang dilamar.
+?? Teks di aplikasi: "Error: KeyError 'dept'". Untuk pengguna sebaiknya jadi...
+= "Datanya belum memuat kolom departemen. Coba unggah ulang."
+- "Terjadi kesalahan"
+- Dibiarkan supaya pengguna bisa memperbaikinya
+- Halaman kosong supaya pengguna tidak khawatir
+> Sebut apa yang salah dan apa yang bisa dilakukan. Pesan teknisnya simpan di log.
+?? Data proyek diperbarui otomatis tiap hari. Di aplikasi perlu ditulis...
+= Kapan terakhir diperbarui
+- Nama server
+- Jumlah baris kodenya
+- Ukuran file database sesudah diperbarui
+> Tanpa itu, angka yang basi tidak bisa dibedakan dari yang baru.
+?? Kamu menemukan kesalahan setelah tautan proyek dikirim ke perekrut. Yang dilakukan?
+= Perbaiki dan catat perubahannya
+- Hapus proyeknya
+- Diam dan berharap tidak ketahuan
+- Salahkan data yang diberikan situs latihannya
+> Catatan perbaikan menunjukkan cara kerja yang sehat.
+?? Dari tiga ide: A butuh data 6 bulan, B datanya ada tapi membosankan, C datanya ada dan kamu penasaran. Pilih...
+= C
+- A, supaya paling mengesankan
+- B, supaya paling cepat
+- Ketiganya bersamaan supaya ada cadangan
+> Rasa penasaran yang akan membawamu melewati bagian yang melelahkan.

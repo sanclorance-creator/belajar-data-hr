@@ -20,8 +20,8 @@
    "options": [
     "Tidak ada risiko, hanya tampilan",
     "Angkanya otomatis dibulatkan",
-    "Angka itu tersimpan sebagai teks, sehingga `SUM` bisa mengabaikannya tanpa peringatan",
-    "Sel itu terkunci dan tidak bisa diedit"
+    "Angka itu tersimpan sebagai teks, jadi `SUM` bisa mengabaikannya",
+    "Sel itu terkunci oleh pemilik file dan tidak bisa diedit siapa pun"
    ],
    "answer": 2,
    "explain": "Angka yang tersimpan sebagai teks diabaikan oleh fungsi seperti SUM. Totalmu bisa salah tanpa ada error. Cek dengan `ISNUMBER`."
@@ -43,9 +43,9 @@
    "q": "Rumus `=M2*(1+T1)` disalin ke bawah dan hasil di baris berikutnya salah. Kenapa?",
    "options": [
     "M2 seharusnya dikunci jadi $M$2",
-    "Referensi T1 ikut bergeser jadi T2, T3, dan seterusnya; seharusnya ditulis $T$1",
+    "T1 ikut bergeser jadi T2, T3, dan seterusnya; tulis $T$1",
     "Rumus perkalian tidak boleh disalin",
-    "Persentase harus ditulis 0.05, bukan 5%"
+    "Persentase harus ditulis 0.05 di dalam rumus, bukan 5% di sel"
    ],
    "answer": 1,
    "explain": "Saat disalin, alamat relatif bergeser. Sel asumsi persentase harus dikunci dengan `$T$1`, sedangkan M2 memang harus bergeser per orang."
@@ -67,9 +67,9 @@
    "q": "Apa keuntungan utama mengubah data menjadi Excel Table (Ctrl+T)?",
    "options": [
     "File menjadi lebih kecil",
-    "Tabel otomatis meluas saat ada baris baru, rumus kolom terisi otomatis, dan PivotTable ikut ter-update setelah Refresh",
+    "Tabel otomatis meluas dan rumus kolomnya terisi saat ada baris baru",
     "Data tidak bisa diubah orang lain",
-    "Semua angka otomatis diformat rupiah"
+    "Semua angka otomatis diformat rupiah, lengkap dengan titik dan komanya"
    ],
    "answer": 1,
    "explain": "Excel Table membuat data \"hidup\": baris baru otomatis masuk, rumus terisi ke bawah, dan referensinya mudah dibaca seperti `tblKaryawan[Gaji_Pokok]`."
@@ -79,7 +79,7 @@
    "q": "Error `#N/A` paling sering berarti...",
    "options": [
     "Pembagian dengan nol",
-    "Nama fungsi salah ketik",
+    "Nama fungsinya salah ketik atau tidak ada",
     "Nilai yang dicari tidak ditemukan",
     "Kolom terlalu sempit"
    ],
@@ -115,9 +115,9 @@
    "q": "Kenapa angka asumsi seperti \"kenaikan 5%\" sebaiknya ditulis di sel tersendiri, bukan langsung di dalam rumus?",
    "options": [
     "Supaya rumus terlihat lebih panjang",
-    "Karena Excel tidak bisa menghitung persen di dalam rumus",
+    "Karena Excel tidak bisa menghitung persen yang ditulis di dalam rumus",
     "Supaya file bisa dibuka di Google Sheets",
-    "Supaya simulasi mudah: cukup ubah satu sel dan semua hasil ikut berubah"
+    "Supaya cukup ubah satu sel dan semua hasil ikut berubah"
    ],
    "answer": 3,
    "explain": "Kalau atasan bertanya \"kalau naiknya 7% bagaimana?\", kamu cukup mengubah satu sel. Asumsi yang tertanam di banyak rumus mudah terlewat saat diubah."

@@ -235,7 +235,7 @@ JOIN karyawan AS m ON m.id = t.mentor_id;
 > Kunci utama mengenali satu baris. Isinya boleh angka atau teks, yang penting unik dan tidak kosong.
 ?? Kenapa gaji sebaiknya tidak disimpan sebagai `REAL` atau `FLOAT`?
 = Bilangan pecahan di komputer tidak persis, jadi muncul selisih kecil
-- Ukurannya dua kali lebih besar daripada teks
+- Ukurannya dua kali lebih besar daripada teks, jadi tabelnya lambat
 - Tidak bisa diurutkan dari yang terbesar
 - Tidak bisa menyimpan angka di atas satu juta
 > `0.1 + 0.2` tidak persis 0,3 dalam bentuk pecahan biner. Untuk uang pakai `INTEGER` atau `numeric`.
@@ -243,7 +243,7 @@ JOIN karyawan AS m ON m.id = t.mentor_id;
 = `SELECT` dengan `WHERE` yang sama untuk melihat baris yang kena
 - Menjalankan `DELETE` tanpa `WHERE` di salinannya
 - Menghapus indeks supaya prosesnya cepat
-- Mengubah nama tabel supaya tidak dipakai orang lain
+- Mengubah nama tabelnya dulu supaya tidak sedang dipakai orang lain
 > Lihat dulu baris mana yang akan hilang. Kalau bisa, bungkus dengan `BEGIN` supaya masih bisa `ROLLBACK`.
 ?? Hubungan karyawan dan kursus: satu orang bisa ikut banyak kursus, satu kursus diikuti banyak orang. Rancangannya?
 = Tabel penghubung berisi pasangan `karyawan_id` dan `kursus_id`
@@ -255,7 +255,7 @@ JOIN karyawan AS m ON m.id = t.mentor_id;
 = `CHECK (jam > 0)`
 - `NOT NULL`
 - `DEFAULT 0`
-- `UNIQUE (jam)`
+- `UNIQUE (jam, tanggal)`
 > `CHECK` memeriksa syarat pada isinya. `NOT NULL` hanya memastikan ada isinya.
 ?? Kolom mana yang sebaiknya tidak disimpan di tabel karyawan?
 = Usia, karena bisa dihitung dari tanggal lahir

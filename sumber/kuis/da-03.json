@@ -44,8 +44,8 @@
    "options": [
     "Tidak ada masalah",
     "Rumus IF tidak boleh bertingkat",
-    "Angka harus ditulis dengan titik ribuan",
-    "Gaji 20 juta akan masuk kategori \"Menengah\" karena syarat ≥ 8 juta dicek lebih dulu"
+    "Angkanya harus ditulis dengan titik ribuan supaya dikenali oleh Excel",
+    "Gaji 20 juta jadi \"Menengah\" karena syarat 8 juta dicek lebih dulu"
    ],
    "answer": 3,
    "explain": "IF bertingkat dicek berurutan. Syarat yang lebih ketat (≥ 15 juta) harus diletakkan lebih dulu."
@@ -79,8 +79,8 @@
    "q": "Apa beda `COUNT` dan `COUNTA`?",
    "options": [
     "Tidak ada bedanya",
-    "`COUNT` menghitung sel kosong, `COUNTA` tidak",
-    "`COUNT` hanya menghitung sel berisi angka, `COUNTA` menghitung semua sel yang tidak kosong termasuk teks",
+    "`COUNT` menghitung sel kosong, `COUNTA` hanya menghitung sel berisi teks",
+    "`COUNT` menghitung sel berisi angka, `COUNTA` semua yang tidak kosong",
     "`COUNTA` hanya untuk tanggal"
    ],
    "answer": 2,
@@ -102,10 +102,10 @@
    "id": "da-03-09",
    "q": "Apa risiko memakai `IFERROR` sembarangan?",
    "options": [
-    "Menyembunyikan semua jenis error, termasuk error yang seharusnya kamu ketahui",
+    "Menyembunyikan semua jenis error, termasuk yang perlu kamu tahu",
     "Membuat file lebih lambat dibuka",
     "Mengubah angka menjadi teks",
-    "Tidak bisa dipakai bersama SUMIFS"
+    "Tidak bisa dipakai bersama SUMIFS, COUNTIFS, atau rumus lookup lainnya"
    ],
    "answer": 0,
    "explain": "IFERROR menangkap semua error. Pakai hanya setelah kamu paham kenapa error-nya muncul, supaya kesalahan data tidak ikut tersembunyi."
@@ -114,8 +114,8 @@
    "id": "da-03-10",
    "q": "Rata-rata engagement karyawan Sales yang MASIH AKTIF ternyata tidak jauh beda dengan departemen lain. Kenapa ini belum cukup untuk menyimpulkan \"Sales baik-baik saja\"?",
    "options": [
-    "Karena rata-rata tidak boleh dipakai untuk skor engagement",
-    "Karena data aktif saja tidak menangkap orang Sales yang engagement-nya rendah dan sudah keluar",
+    "Rata-rata tidak boleh dipakai untuk skor engagement",
+    "Yang engagement-nya rendah bisa jadi sudah keluar",
     "Karena Sales punya karyawan paling banyak",
     "Karena engagement harus dihitung dengan SUM"
    ],

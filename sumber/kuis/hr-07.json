@@ -6,10 +6,10 @@
    "id": "hr-07-01",
    "q": "People analytics adalah...",
    "options": [
-    "Penggunaan data tentang karyawan dan pekerjaan untuk membuat keputusan yang lebih baik tentang orang",
+    "Memakai data karyawan untuk membuat keputusan yang lebih baik",
     "Sistem absensi karyawan",
     "Software penggajian",
-    "Survei kepuasan pelanggan"
+    "Survei kepuasan pelanggan yang dilakukan oleh bagian personalia"
    ],
    "answer": 0,
    "explain": "Contoh pertanyaannya: kenapa turnover naik, sumber rekrutmen mana yang terbaik, dan apakah pelatihan berdampak."
@@ -32,8 +32,8 @@
    "options": [
     "Supaya laporan lebih tebal",
     "Karena diwajibkan UU",
-    "Supaya karyawan tidak bisa melihat datanya",
-    "Supaya dua orang tidak membawa angka turnover berbeda karena memakai definisi berbeda"
+    "Supaya karyawan tidak bisa melihat data mentahnya sendiri",
+    "Supaya semua orang memakai definisi turnover yang sama"
    ],
    "answer": 3,
    "explain": "Kamus metrik berisi definisi, rumus, sumber data, dan pemilik tiap metrik."
@@ -45,7 +45,7 @@
     "Langsung membuat dashboard",
     "Memecah pertanyaan menjadi beberapa pertanyaan yang bisa dijawab data",
     "Mengirim survei ke semua karyawan",
-    "Mewawancarai karyawan yang sudah keluar"
+    "Mewawancarai ulang semua karyawan yang sudah keluar sejak perusahaan berdiri"
    ],
    "answer": 1,
    "explain": "Misalnya: apakah memang lebih banyak, di mana, siapa, kenapa, apa dampaknya ke rekrutmen, dan apa yang perlu dilakukan."
@@ -68,7 +68,7 @@
    "options": [
     "Karena satu sumber terlalu sedikit barisnya",
     "Karena Excel tidak bisa membuka satu file besar",
-    "Karena setiap sumber punya kelemahan: exit interview berisi jawaban aman, survei hanya mengukur yang bertahan",
+    "Karena setiap sumber punya kelemahannya sendiri",
     "Karena direktur meminta tiga grafik"
    ],
    "answer": 2,
@@ -92,8 +92,8 @@
    "options": [
     "Metodologi lengkap",
     "Daftar semua tabel",
-    "Keterbatasan analisis",
-    "Jawaban dulu: apa yang terjadi dan apa yang harus dilakukan, dalam 2–3 kalimat"
+    "Keterbatasan analisis dan daftar data yang masih belum lengkap",
+    "Jawaban dulu: apa yang terjadi dan apa yang harus dilakukan"
    ],
    "answer": 3,
    "explain": "Lalu 3 temuan utama, rekomendasi dengan pemilik dan tenggat, dan keterbatasan. Direktur yang sibuk membaca bagian atas dulu."
@@ -116,7 +116,7 @@
    "options": [
     "Model terlalu lambat",
     "Model mewarisi diskriminasi yang ada di data masa lalu",
-    "Model tidak bisa dibuat di Excel",
+    "Model jenis ini tidak bisa dibuat atau dibuka di Excel",
     "Model terlalu akurat"
    ],
    "answer": 1,

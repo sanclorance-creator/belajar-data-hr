@@ -28,6 +28,20 @@ export function sampleExam(allQuestions, count = 30, perQuizMax = 2, rng = Math.
   return shuffle(selected.concat(reserve).slice(0, count), rng)
 }
 
+// Kuis modul: 10 dari 30. Yang terakhir salah didahulukan (paling banyak 4), lalu yang belum pernah keluar, lalu yang paling lama tidak keluar.
+// catatan = { idSoal: [benar 0/1, giliran] }
+export function pilihKuis(questions, catatan = {}, count = 10, rng = Math.random) {
+  const acak = shuffle(questions, rng)
+  const salah = acak.filter(q => catatan[q.id]?.[0] === 0).slice(0, 4)
+  const sisa = acak.filter(q => !salah.includes(q)).sort((a, b) => (catatan[a.id]?.[1] ?? 0) - (catatan[b.id]?.[1] ?? 0))
+  return shuffle(salah.concat(sisa).slice(0, count), rng)
+}
+
+export function ringkasKuis(questions, catatan = {}) {
+  const c = questions.map(q => catatan[q.id]).filter(Boolean)
+  return { keluar: c.length, salah: c.filter(x => x[0] === 0).length }
+}
+
 export function scorePractice(answers) {
   return { correct: answers.filter(a => a.correct).length, total: answers.length }
 }

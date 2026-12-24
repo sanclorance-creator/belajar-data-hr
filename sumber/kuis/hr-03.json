@@ -32,8 +32,8 @@
    "options": [
     "Vendor mana yang paling murah?",
     "Pelatihan apa yang sedang tren?",
-    "Apakah tahun lalu ada pelatihan serupa?",
-    "Apakah masalahnya kurang kemampuan (bisa dilatih) atau kurang kemauan/kondisi (tidak selesai dengan pelatihan)?"
+    "Apakah tahun lalu sudah pernah ada pelatihan serupa dan berapa biayanya?",
+    "Apakah masalahnya kurang kemampuan, atau kurang kemauan dan dukungan?"
    ],
    "answer": 3,
    "explain": "Kalau Sales gagal target karena atasannya tidak pernah memberi arahan, pelatihan teknik menjual tidak akan menyelesaikan masalah."
@@ -54,7 +54,7 @@
    "id": "hr-03-05",
    "q": "Menurut pedoman 70-20-10, porsi 70% pembelajaran di tempat kerja berasal dari...",
    "options": [
-    "Pelatihan formal di kelas",
+    "Pelatihan formal di kelas dengan modul, ujian, dan sertifikat",
     "Mentoring dan coaching",
     "Pengalaman kerja langsung, seperti proyek baru dan tugas menantang",
     "Membaca buku"
@@ -91,8 +91,8 @@
    "q": "Untuk membuktikan bahwa pelatihan MENYEBABKAN kinerja naik, apa yang paling dibutuhkan?",
    "options": [
     "Kuesioner kepuasan peserta",
-    "Kelompok pembanding yang tidak/belum ikut pelatihan dan data sebelum-sesudah",
-    "Testimoni dari peserta terbaik",
+    "Kelompok pembanding dan data sebelum-sesudah",
+    "Testimoni dari peserta terbaik dan pelatihnya",
     "Sertifikat pelatihan"
    ],
    "answer": 1,
@@ -105,7 +105,7 @@
     "Rencana pengembangan pribadi yang disepakati karyawan dan atasan",
     "Dokumen hukuman disiplin",
     "Daftar gaji individu",
-    "Formulir permintaan karyawan baru"
+    "Formulir permintaan karyawan baru yang diisi atasan ke HR"
    ],
    "answer": 0,
    "explain": "Isinya tujuan karier, kompetensi yang perlu dikembangkan, kegiatan (proyek, mentoring, pelatihan), dan tenggat."
@@ -115,7 +115,7 @@
    "q": "Metrik \"new hire turnover\" mengukur...",
    "options": [
     "Jumlah pelamar per lowongan",
-    "Lama waktu sampai karyawan baru produktif",
+    "Lama waktu dari hari pertama sampai karyawan baru produktif",
     "Persentase karyawan baru yang keluar sebelum 3, 6, atau 12 bulan",
     "Biaya pelatihan per karyawan baru"
    ],

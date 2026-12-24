@@ -273,12 +273,12 @@ ORDER BY n DESC;
 ?? Grafik karyawan keluar per bulan melompat dari Januari ke Maret. Penyebabnya?
 = Tidak ada yang keluar di Februari, jadi barisnya tidak ada
 - Data Februari terhapus dari database
-- `GROUP BY` mengurutkan bulan secara abjad
+- `GROUP BY` mengurutkan nama bulannya menurut abjad
 - Februari hanya punya 28 hari
 > Buat kalender lebih dulu, lalu `LEFT JOIN` datanya supaya bulan kosong muncul sebagai nol.
 ?? Membaca tabel kohort ke arah menurun (satu kolom, beda angkatan) menjawab apa?
 = Apakah angkatan baru bertahan lebih baik atau lebih buruk
-- Berapa orang yang keluar di satu angkatan
+- Berapa orang yang keluar di satu angkatan sejak bulan pertama
 - Berapa lama satu orang bekerja
 - Berapa karyawan aktif saat ini
 > Kolom yang sama berarti lama bekerja yang sama, jadi yang dibandingkan adalah kualitas angkatannya.
@@ -289,7 +289,7 @@ ORDER BY n DESC;
 - Keluar setelah T, tanpa melihat tanggal masuk
 > Kolom status menggambarkan hari ini, bukan masa lalu. Untuk tanggal lampau, bandingkan kedua tanggalnya.
 ?? Referral mengonversi 27,6 persen dari 29 pelamar, Jobstreet 11 persen dari 73. Pernyataan mana yang paling jujur?
-= Referral tampak lebih efisien, tapi jumlahnya kecil sehingga perlu dipantau lagi
+= Referral tampak lebih efisien, tapi jumlahnya masih kecil
 - Referral terbukti selalu lebih baik, hentikan Jobstreet
 - Jobstreet lebih baik karena pelamarnya lebih banyak
 - Keduanya sama karena sama-sama menghasilkan 8 orang
@@ -309,7 +309,7 @@ ORDER BY n DESC;
 ?? Kolom persentase sebaiknya selalu ditemani apa?
 = Jumlah orang yang jadi dasarnya
 - Tanggal laporan dibuat
-- Nama analis yang menghitung
+- Nama analis yang menghitungnya
 - Persentase tahun sebelumnya
 > Lima puluh persen dari dua orang dan dari dua ratus orang adalah cerita yang sangat berbeda.
 ?? Di query funnel, kenapa tabel `tahap` di-`LEFT JOIN` ke pelamar, bukan sebaliknya?

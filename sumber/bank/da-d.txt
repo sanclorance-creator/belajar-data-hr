@@ -1,0 +1,365 @@
+## da-11
+?? Tabel Penjualan punya kolom Produk_ID, tabel Produk juga. Relasinya jenis apa?
+= Satu ke banyak, dari Produk ke Penjualan
+- Banyak ke satu, dari Produk ke Penjualan
+- Satu ke satu
+- Banyak ke banyak
+> Tiap produk muncul sekali di tabel Produk, tapi berkali-kali di Penjualan.
+?? Measure `Total = SUM(Penjualan[Nilai])` ditaruh di PivotTable dengan Toko di baris. Kenapa angkanya berbeda di tiap baris?
+= Tiap baris menyaring data ke toko itu sebelum dijumlahkan
+- Measure-nya ditulis ulang oleh Excel untuk tiap baris toko
+- PivotTable membagi rata totalnya
+- Excel membuat satu measure per toko
+> Rumusnya satu, konteksnya yang berganti.
+?? `CALCULATE([Total], Toko[Kabupaten]="Bekasi")` di PivotTable per toko menampilkan angka yang sama di semua baris kabupaten. Kenapa?
+= Syarat di CALCULATE menggantikan saringan kabupaten yang ada
+- CALCULATE mengabaikan semua data selain Kabupaten Bekasi itu
+- Relasi tokonya terputus
+- Rumusnya harus memakai SUMX
+> Saringan baru pada kolom yang sama menimpa saringan dari baris PivotTable.
+?? SUMX berbeda dari SUM karena...
+= Menghitung sesuatu di tiap baris dulu, baru dijumlahkan
+- Lebih cepat dari SUM
+- Hanya menjumlahkan angka positif di kolom itu
+- Bisa menjumlahkan teks
+> `SUMX(Penjualan, Penjualan[Jumlah]*Penjualan[Harga])` tidak butuh kolom bantu.
+?? Kapan memilih kolom hitungan, bukan measure?
+= Saat hasilnya mau dipakai sebagai baris, kolom, atau slicer
+- Saat hasilnya berupa total
+- Selalu, karena kolom lebih mudah dilihat daripada measure
+- Saat datanya sangat besar
+> Misalnya kelompok harga "Murah" dan "Mahal". Angka ringkasan sebaiknya measure.
+?? RELATED dipakai untuk...
+= Mengambil nilai dari tabel sisi satu, misalnya harga modal produk
+- Menghapus relasi
+- Menghitung berapa baris yang isinya mirip di dua tabel berbeda
+- Mengurutkan tabel
+> Mirip VLOOKUP, tapi lewat relasi yang sudah dibuat.
+?? Hasil `SAMEPERIODLASTYEAR` kosong untuk 2024. Kenapa?
+= Datanya mulai 2024, jadi tidak ada tahun sebelumnya
+- Fungsinya hanya bekerja untuk tahun yang angkanya ganjil
+- Kalendernya terlalu lengkap
+- Relasinya terbalik
+> Itu wajar. Tampilkan tanda "-" supaya pembaca tidak mengira rusak.
+?? Skema bintang berarti...
+= Satu tabel transaksi di tengah, dikelilingi tabel keterangan
+- Semua tabel terhubung langsung ke semua tabel yang lainnya
+- Satu tabel besar berisi semua kolom
+- Tabel yang diberi tanda bintang
+> Fakta di tengah, dimensi di sekelilingnya. Bentuk ini paling mudah dihitung dan dimengerti.
+?? Dua tabel transaksi, Penjualan dan Target, mau dibandingkan per toko. Cara menghubungkannya?
+= Lewat tabel Toko yang terhubung ke keduanya
+- Langsung antara Penjualan dan Target
+- Digabung jadi satu tabel dengan VLOOKUP
+- Tidak perlu dihubungkan
+> Tabel dimensi bersama membuat satu slicer menyaring keduanya.
+?? Penjualan tidak bisa disaring menurut Kategori, padahal relasinya ada. Yang dicek?
+= Arah saringan dan apakah kolom kuncinya bertipe sama
+- Warna PivotTable
+- Jumlah kategorinya, karena relasi hanya menerima sepuluh
+- Nama file
+> Kunci bertipe teks di satu tabel dan angka di tabel lain sering jadi penyebabnya.
+?? Total di baris paling bawah untuk measure Margin % bukan rata-rata baris di atasnya. Ini...
+= Benar, karena dihitung ulang dari angka totalnya
+- Salah, seharusnya rata-rata biasa dari baris di atasnya
+- Salah, seharusnya dijumlahkan
+- Kebetulan saja
+> Baris total punya konteksnya sendiri: semua data.
+?? Apa gunanya menyembunyikan kolom Produk_ID di tabel Penjualan dari daftar field?
+= Supaya orang memakai kolom dari tabel Produk yang benar
+- Supaya datanya aman dari orang yang membuka file itu
+- Supaya relasinya terhapus
+- Supaya file lebih kecil
+> Kalau kolom dari sisi banyak dipakai sebagai baris, saringannya tidak sampai ke tabel lain.
+?? Penjualan disaring Januari 2026, lalu `CALCULATE([Total], ALL(Kalender))` menghasilkan...
+= Total seluruh waktu
+- Total Januari 2026
+- Nol
+- Total tahun 2026
+> ALL membuang saringan kalender. Berguna untuk menghitung persentase dari seluruhnya.
+?? Tabel kalender punya kolom Bulan berisi teks, dan urutannya jadi April, Agustus, Desember. Solusinya?
+= Sort by Column memakai nomor bulan
+- Ganti nama bulannya jadi angka saja
+- Tambahkan spasi di depan nama bulan
+- Urutkan manual tiap kali dibuka
+> Nama bulan tetap terbaca, urutannya mengikuti kolom Bulan_Ke.
+?? `TOTALYTD` di bulan Maret 2026 memberi...
+= Jumlah Januari sampai Maret 2026
+- Jumlah Maret 2026 saja
+- Jumlah 12 bulan terakhir
+- Rata-rata Januari sampai Maret
+> YTD berarti sejak awal tahun sampai periode yang dilihat.
+?? Kenapa measure diberi nama yang jelas seperti "Penjualan Bersih"?
+= Supaya semua laporan memakai definisi yang sama
+- Supaya hitungannya lebih cepat di laporan besar
+- Karena nama pendek ditolak
+- Supaya muncul paling atas
+> Satu definisi di satu tempat. Kalau rumusnya berubah, semua laporan ikut berubah.
+?? Data harga modal berubah tiap tahun. Cara menyimpannya supaya laba lama tetap benar?
+= Simpan harga modal per periode, atau catat di tiap transaksi
+- Perbarui harga modal di tabel Produk
+- Pakai harga modal rata-rata semua tahun untuk seluruh transaksi
+- Hapus transaksi lama
+> Kalau hanya diganti, laba tahun lalu ikut berubah padahal kejadiannya sudah lewat.
+?? DISTINCTCOUNT(Penjualan[Nota]) menghitung...
+= Jumlah nota yang berbeda
+- Jumlah baris penjualan
+- Nota terbesar
+- Nota yang hanya muncul sekali
+> Satu nota berisi beberapa produk, jadi jumlah baris selalu lebih besar.
+?? Nilai per nota paling tepat dihitung dengan...
+= DIVIDE([Penjualan],[Jumlah Nota])
+- AVERAGE(Penjualan[Nilai Barang])
+- SUM(Penjualan[Nota])
+- [Penjualan]*[Jumlah Nota]
+> AVERAGE pada baris memberi nilai per baris produk, bukan per nota.
+?? Excel-mu tidak punya Power Pivot. Alternatif yang paling dekat untuk model beberapa tabel?
+= Power BI Desktop, yang gratis dan memakai DAX yang sama
+- Menggabungkan semua tabelnya dengan salin tempel setiap minggu
+- Memakai Word
+- Tidak ada alternatif
+> Semua yang dipelajari di sini tentang relasi dan measure terpakai lagi di Power BI.
+
+## da-12
+?? Di model untung rugi, sel mana yang sebaiknya diberi warna khusus?
+= Sel asumsi yang boleh diubah
+- Sel hasil akhir saja
+- Semua sel yang berisi rumus
+- Sel judul
+> Pembaca langsung tahu mana yang boleh diutak-atik dan mana yang jangan disentuh.
+?? Skenario pesimis sebaiknya berisi...
+= Beberapa hal buruk yang masuk akal terjadi bersamaan
+- Semua angka dibuat nol
+- Angka optimis dibagi dua
+- Hanya satu asumsi yang diturunkan 1% dari rencana awal
+> Penjualan turun sering datang bersama biaya naik. Mengubah satu hal saja terlalu ramah.
+?? Data Table menunjukkan laba tetap positif di semua kombinasi yang wajar. Artinya?
+= Keputusannya cukup tahan terhadap salah tebak
+- Modelnya pasti salah
+- Labanya dijamin
+- Asumsinya tidak penting dan boleh dihapus saja
+> Kalau hasil baru buruk di kombinasi yang ekstrem, kamu bisa lebih tenang mengambil keputusan.
+?? Satu asumsi diubah 10% dan laba berubah 60%. Yang dilakukan?
+= Cari data terbaik untuk asumsi itu, karena paling menentukan
+- Hapus asumsi itu dari model
+- Ubah asumsi lain ke arah sebaliknya supaya labanya seimbang
+- Abaikan karena hanya satu
+> Waktumu paling berguna untuk memperjelas asumsi yang paling berpengaruh.
+?? Solver berkata "could not find a feasible solution". Artinya?
+= Batasan yang kamu tulis saling bertentangan
+- Laba maksimalnya nol
+- Excel perlu diperbarui
+- Jawabannya terlalu besar untuk ditulis di sel
+> Misalnya jumlah minimal semua produk sudah melebihi modal. Longgarkan salah satunya.
+?? Kenapa jumlah dus diberi batasan int di Solver?
+= Supaya hasilnya bilangan bulat
+- Supaya hasilnya lebih besar
+- Supaya hitungannya lebih cepat
+- Supaya hasilnya positif
+> Tidak ada 41,7 dus. Hati-hati, membulatkan sendiri bisa melanggar batas modal.
+?? Penjualan es naik tiap April sampai Agustus. Ini disebut...
+= Pola musiman
+- Tren
+- Gangguan acak
+- Kesalahan data
+> Musiman berulang di waktu yang sama tiap tahun. Tren adalah arah jangka panjangnya.
+?? Ramalanmu selalu lebih rendah dari kenyataan, enam bulan berturut-turut. Ini tanda...
+= Ramalannya condong ke satu arah dan perlu diperbaiki
+- Kebetulan biasa
+- Kenyataannya yang salah karena tidak mengikuti ramalan
+- MAPE-nya pasti kecil
+> Kesalahan yang sehat kadang di atas, kadang di bawah. Kalau searah terus, ada yang belum tertangkap.
+?? Kenapa MAPE bermasalah untuk produk yang penjualannya sering nol?
+= Pembaginya nol, jadi tidak bisa dihitung
+- Hasilnya selalu 100%
+- MAPE hanya untuk uang
+- Nol membuat ramalannya selalu dianggap akurat
+> Pakai rata-rata selisih mutlak (MAE), atau ramal totalnya dulu.
+?? Penjualan aktual 200, ramalan 170. Kesalahan persennya?
+= 15%
+- 17,6%
+- 30%
+- 85%
+> 30 dibagi 200, yaitu kenyataannya, bukan ramalannya.
+?? Ramalan untuk stok toko sebaiknya disertai...
+= Rentang, misalnya 420 sampai 510 dus
+- Nama orang yang meramal
+- Tiga angka di belakang koma
+- Grafik tiga dimensi
+> Rentang membantu memutuskan stok cadangan. Satu angka memberi rasa pasti yang palsu.
+?? Kenapa data promo 11.11 perlu ditandai sebelum meramal Desember?
+= Lonjakan sesaat bisa terbaca sebagai kenaikan yang menetap
+- Data promo tidak sah
+- November tidak punya pola
+- Promo tidak memengaruhi penjualan sehingga boleh dihapus
+> Pisahkan kejadian khusus supaya ramalan bulan biasa tidak ikut melambung.
+?? Balik modal 25 bulan, tapi sewa hanya 24 bulan. Saranmu?
+= Jangan dibuka kalau sewa atau biayanya tidak bisa diubah
+- Tetap buka, karena selisih satu bulan sudah hampir balik modal
+- Buka dua toko supaya lebih cepat
+- Ubah asumsi sampai hasilnya 20 bulan
+> Pada bulan ke-24 uangnya belum kembali. Asumsi yang diubah harus punya alasan, bukan karena hasilnya kurang enak.
+?? Goal Seek hanya bisa mengubah satu sel. Kalau ada tiga yang bisa diubah, pakai...
+= Solver
+- Goal Seek tiga kali lalu dirata-rata
+- Data Validation
+- PivotTable
+> Solver mengubah banyak sel sekaligus dengan batasan.
+?? "Penjualan tahun depan naik 10% karena tahun ini naik 10%." Kelemahannya?
+= Menganggap penyebab kenaikan tahun ini akan berulang
+- Seharusnya 20%
+- Persentase tidak boleh dipakai untuk membuat ramalan
+- Tidak ada kelemahannya
+> Kenaikan tahun ini mungkin karena toko baru. Kalau tahun depan tidak ada toko baru, alasannya hilang.
+?? Forecast Sheet memberi pita di sekitar garis ramalan. Pita itu makin lebar karena...
+= Makin jauh ke depan, makin tidak pasti
+- Datanya makin banyak
+- Garisnya makin tebal
+- Excel menambah cadangan 5% otomatis tiap baris
+> Meramal bulan depan lebih mudah daripada meramal tahun depan.
+?? Mana cara menyampaikan skenario ke direksi yang terbaik?
+= "Rencananya A. Kalau sampai Maret di bawah 400 juta, pindah ke B."
+- "Ada 27 skenario lengkap di lampiran, silakan dipilih yang disukai."
+- "Semoga yang optimis yang terjadi."
+- "Skenarionya terlalu rumit untuk dijelaskan."
+> Skenario berguna kalau ada tanda yang jelas kapan harus berpindah rencana.
+?? Biaya tetap 30 juta, laba kotor 25% dari penjualan. Penjualan impasnya?
+= 120 juta
+- 37,5 juta
+- 30 juta
+- 75 juta
+> 30 juta dibagi 0,25. Di bawah 120 juta, toko rugi.
+?? Kamu menguji ramalan dengan data yang juga dipakai untuk membuatnya. Masalahnya?
+= Hasilnya terlihat lebih bagus daripada kemampuan aslinya
+- Hasilnya selalu nol
+- Datanya jadi berubah
+- Ramalannya jadi terlalu hati-hati dan angkanya terlalu kecil
+> Seperti ujian dengan soal yang sudah dibagikan kemarin.
+?? Setelah ramalan dipakai tiga bulan, yang harus dilakukan?
+= Bandingkan dengan kenyataan dan perbaiki caranya
+- Simpan dan jangan dibuka lagi
+- Ubah angka ramalannya supaya cocok dengan kenyataan
+- Ganti aplikasi peramalannya
+> Ramalan yang tidak pernah diperiksa tidak akan pernah membaik.
+
+## da-09
+?? Penjualan = pengunjung x persen yang membeli x nilai per nota. Pengunjung naik 10%, dua lainnya tetap. Penjualan...
+= Naik 10%
+- Naik 30%
+- Tetap
+- Naik 3,3%
+> Ketiganya dikalikan, jadi kenaikan satu bagian langsung terasa penuh di hasilnya.
+?? Pohon pertanyaan yang baik punya cabang yang...
+= Tidak tumpang tindih dan bersama-sama menutup semua kemungkinan
+- Sebanyak mungkin
+- Semuanya sudah pasti benar dan punya datanya masing-masing
+- Diurutkan menurut abjad
+> Kalau cabangnya tumpang tindih, satu penyebab terhitung dua kali.
+?? Laba turun 12 juta: harga modal naik menyumbang 9 juta, diskon 3 juta. Yang dibahas lebih dulu?
+= Harga modal, karena menjelaskan tiga perempatnya
+- Diskon, karena lebih mudah diubah
+- Keduanya sama rata
+- Diskon, karena angkanya lebih kecil dan mudah selesai
+> Mulai dari yang terbesar. Yang mudah diubah tetap disebut sebagai langkah cepat.
+?? "Pelanggan komplain pengiriman lama. Kenapa? Kurirnya terlambat. Kenapa?" Kapan berhenti bertanya kenapa?
+= Saat sampai ke sebab yang bisa kamu ubah
+- Setelah tepat lima kali
+- Saat orang yang ditanya mulai terlihat kesal
+- Saat menemukan siapa yang salah
+> Lima hanya patokan. Tujuannya sebab yang bisa diperbaiki, bukan orang yang bisa disalahkan.
+?? Uji A/B halaman baru dijalankan hanya pada hari Senin untuk A dan Sabtu untuk B. Kesalahannya?
+= Beda harinya ikut memengaruhi hasil
+- Harusnya diuji tiga halaman
+- Sampelnya pasti terlalu besar
+- Tidak ada kesalahan
+> A dan B harus berjalan bersamaan, dengan pengunjung dibagi acak.
+?? Uji A/B dirancang 10.000 per kelompok, tapi A mendapat 10.050 dan B 8.200. Yang diperiksa dulu?
+= Apakah pembagian acaknya rusak
+- Apakah warnanya berbeda
+- Apakah B terlalu bagus
+- Tidak ada, langsung lihat konversinya
+> Selisih sebesar itu tidak wajar. Kalau pembagiannya bermasalah, hasilnya tidak bisa dipercaya.
+?? Uji menunjukkan B menaikkan klik 5% tapi menurunkan pembelian 2%. Keputusannya?
+= Jangan pakai B kalau tujuannya pembelian
+- Pakai B karena kliknya naik lebih banyak
+- Rata-ratakan jadi naik 1,5%
+- Ulangi sampai keduanya naik
+> Tentukan ukuran utama sebelum uji dimulai, supaya tidak memilih angka yang menyenangkan belakangan.
+?? Peluang berhasil 30% dengan untung 100 juta, peluang gagal 70% dengan rugi 20 juta. Nilai harapannya?
+= 16 juta
+- 80 juta
+- 30 juta
+- Rugi 14 juta
+> 0,3 x 100 dikurangi 0,7 x 20 = 30 - 14 = 16 juta. Tanyakan juga: sanggupkah menanggung rugi 20 juta?
+?? Rekomendasi satu halaman sebaiknya memuat...
+= Usulan, alasan, biaya, risiko, dan langkah berikutnya
+- Semua tabel yang sudah dibuat
+- Riwayat lengkap cara mengumpulkan data dari hari pertama
+- Daftar rumus yang dipakai
+> Tabel dan rumus masuk lampiran. Yang membaca perlu tahu apa yang diputuskan.
+?? Manajer menolak dengan "datanya pasti salah". Tanggapan terbaik?
+= "Bagian mana yang tidak cocok dengan yang Bapak lihat?"
+- "Data tidak pernah salah."
+- "Baik, saya ubah angkanya."
+- "Datanya dari sistem, jadi tidak mungkin salah, Pak."
+> Kadang ia benar dan tahu sesuatu yang tidak tercatat. Kadang ia hanya perlu didengar dulu.
+?? Kapan keputusan boleh diambil dengan data yang belum lengkap?
+= Saat mudah dibatalkan dan menunggu lebih mahal
+- Tidak pernah
+- Selalu, supaya cepat
+- Saat atasannya sedang libur dan sulit dihubungi
+> Keputusan yang bisa dibatalkan boleh cepat. Yang sulit dibatalkan butuh bukti lebih kuat.
+?? Kamu meminta AI merangkum tabel penjualan, dan ia menyebut toko yang tidak ada di datamu. Tindakanmu?
+= Cocokkan setiap angka dan nama dengan data asli sebelum dipakai
+- Menambahkan toko itu ke data
+- Mempercayainya, karena AI membaca tabel lebih teliti daripada orang
+- Berhenti memakai AI selamanya
+> AI bisa mengarang dengan sangat meyakinkan. Yang bertanggung jawab tetap kamu.
+?? Data apa yang tidak boleh ditempel ke alat AI umum tanpa izin?
+= Nama dan gaji karyawan
+- Rumus COUNTIFS yang error
+- Pertanyaan tentang cara membuat grafik
+- Contoh data buatan sendiri
+> Samarkan dulu atau pakai data contoh. Ikuti juga aturan perusahaanmu.
+?? "Kami merekomendasikan menutup toko D." Kalimat berikutnya yang paling dibutuhkan pembaca?
+= Berapa uang yang dihemat dan apa risikonya
+- Kapan toko D dibuka dulu
+- Siapa yang dulu mengusulkan membuka toko itu
+- Rumus yang dipakai menghitung
+> Pembaca langsung bertanya "seberapa besar?" dan "apa yang bisa salah?".
+?? Tiga pilihan dinilai. Pilihan "tidak melakukan apa-apa" perlu ikut dibandingkan karena...
+= Diam juga punya biaya dan hasil
+- Supaya jumlahnya jadi empat
+- Karena selalu paling murah
+- Untuk menunjukkan analisnya malas
+> Kadang membiarkan memang paling masuk akal. Kadang justru paling mahal.
+?? Hasil analisismu berbeda dengan analisis minggu lalu. Yang dilakukan sebelum dikirim?
+= Cari dan jelaskan penyebab bedanya
+- Kirim yang terbaru saja tanpa komentar
+- Kirim yang angkanya lebih bagus
+- Rata-ratakan keduanya
+> Pembaca pasti akan membandingkan. Lebih baik kamu yang menjelaskan lebih dulu.
+?? Diskon menaikkan jumlah terjual 20%, margin turun dari 30% jadi 22%. Laba kotornya...
+= Turun, karena 1,2 x 22% lebih kecil dari 30%
+- Naik 20%
+- Tetap sama
+- Naik, karena penjualan bertambah
+> Dengan harga jual yang kira-kira sama, 1,2 x 22 = 26,4, di bawah 30. Diskonnya merugikan.
+?? Uji sudah selesai dan hasilnya "tidak ada beda". Nilainya untuk perusahaan?
+= Menghemat biaya membangun sesuatu yang tidak berpengaruh
+- Tidak ada, ujinya gagal
+- Tidak ada, ujinya harus diulang terus sampai ditemukan bedanya
+- Pasti salah pasang
+> Tahu bahwa sesuatu tidak berhasil juga pengetahuan yang berguna.
+?? Setelah rekomendasimu dijalankan, apa yang harus sudah disepakati?
+= Angka apa yang dipantau dan kapan ditinjau
+- Siapa yang disalahkan kalau gagal
+- Kapan laporan berikutnya dicetak
+- Berapa banyak grafik di laporan berikutnya
+> Tanpa itu, tidak ada yang tahu apakah usulanmu berhasil.
+?? Portofolio data analyst pemula paling kuat kalau berisi...
+= Dua atau tiga proyek dengan pertanyaan dan temuan yang jelas
+- Dua puluh sertifikat kursus
+- Daftar semua fungsi Excel yang dihafal
+- Tangkapan layar dari sepuluh dashboard tanpa penjelasan apa pun
+> Perekrut ingin melihat cara berpikirmu, bukan daftar alatmu.

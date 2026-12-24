@@ -253,7 +253,7 @@ Simpan query dan halamannya di repositori GitHub-mu. Ini bahan portofolio yang j
 > `RANK` melompat dari 1 ke 3, sehingga posisi 2 tidak ada. `DENSE_RANK` tidak melompat.
 ?? Trik *gaps and islands* bekerja karena apa?
 = Selisih tanggal dan nomor urut tetap selama barisnya berurutan
-- Nomor urut selalu sama dengan nomor bulannya
+- Nomor urut selalu sama dengan nomor bulannya di kalender biasa
 - Baris yang berurutan punya nilai yang sama
 - Database otomatis mengisi bulan yang kosong
 > Begitu ada yang terlewat, selisihnya berubah dan kelompok baru dimulai.
@@ -266,7 +266,7 @@ Simpan query dan halamannya di repositori GitHub-mu. Ini bahan portofolio yang j
 ?? Risiko utama `WITH RECURSIVE` pada struktur atasan adalah apa?
 = Berputar tanpa henti kalau datanya melingkar
 - Hanya bisa membaca dua tingkat
-- Menghapus baris yang tidak punya atasan
+- Menghapus semua baris yang tidak punya atasan
 - Hasilnya tidak bisa diurutkan
 > A atasan B dan B atasan A membuat rekursi tidak pernah selesai. Batasi jumlah tingkatnya.
 ?? Pewawancara bertanya "siapa pelanggan terbaik kita?". Langkah pertama yang paling tepat?
@@ -283,7 +283,7 @@ Simpan query dan halamannya di repositori GitHub-mu. Ini bahan portofolio yang j
 > 22 / 2 = 11 dan 23 / 2 = 11 dalam pembagian bulat. Untuk jumlah ganjil keduanya menunjuk nilai tengah yang sama.
 ?? Angkamu berbeda dari laporan tim lain. Cara menelusuri yang paling cepat?
 = Samakan definisi dan periodenya, lalu bandingkan per bagian
-- Menjalankan ulang query sampai angkanya sama
+- Menjalankan ulang query berkali-kali sampai angkanya jadi sama
 - Memakai rata-rata dari kedua angka
 - Meminta atasan memilih salah satu
 > Mempersempit per bulan lalu per kelompok akan menunjukkan titik mulai bedanya.
@@ -295,13 +295,13 @@ Simpan query dan halamannya di repositori GitHub-mu. Ini bahan portofolio yang j
 > Kunci di tabel kanan tidak unik. Ringkas dulu atau periksa duplikatnya.
 ?? Kenapa menguji jawaban sendiri dengan `NULL` dan nilai kembar dianggap tanda senior?
 = Karena di situlah query yang tampak benar paling sering salah
-- Karena pewawancara selalu memakai data kosong
+- Karena pewawancara selalu memakai data yang separuhnya kosong
 - Karena `NULL` membuat query lebih lambat
 - Karena nilai kembar dilarang di database
 > Orang yang mencari kelemahan jawabannya sendiri menghemat banyak masalah di kemudian hari.
 ?? `SUM(level = 'Staff')` tidak berjalan di PostgreSQL. Penggantinya?
 = `COUNT(*) FILTER (WHERE level = 'Staff')`
-- `COUNT(level = 'Staff')`
+- `COUNT(level = 'Staff') OVER (ALL)`
 - `SUM('Staff' IN level)`
 - `COUNT(DISTINCT level)`
 > PostgreSQL tidak menganggap benar sebagai angka 1. `COUNT(level = 'Staff')` pun salah, karena ia menghitung semua yang tidak `NULL`.
