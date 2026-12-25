@@ -11,7 +11,7 @@ Bagian yang hanya untuk salah satu situs diapit <!--lengkap-->..<!--/lengkap--> 
 Yang diedit: sumber/konten/*.md|*.html (materi), sumber/kuis/*.json (soal),
 sumber/gambar.py (diagram), sumber/kurikulum.py (urutan dan level), sumber/templat.html (kerangka).
 Halaman *.html di akar repo dan seluruh isi jualan/ adalah HASIL; jangan diedit langsung."""
-import re, json, html, hashlib, math, random, shutil, sqlite3, subprocess, tomllib, urllib.parse, pathlib, sys
+import re, io, json, html, hashlib, math, random, shutil, sqlite3, subprocess, tomllib, urllib.parse, pathlib, sys, zipfile
 import markdown
 from pygments import highlight
 from pygments.lexers import SqlLexer, PythonLexer
@@ -471,6 +471,28 @@ def salin_rujukan():
         for r in re.findall(r'(?:href|src)="((?:latihan|lembar-kerja|assets/foto)/[^"?#]+)', f.read_text('utf8')):
             if not (A/r).exists(): (A/r).parent.mkdir(exist_ok=True); shutil.copy(AKAR/r, A/r)
 
+def tautan_lembar():
+    """Tiap lembar kerja Excel punya satu tautan ke materinya. Tautannya mengikuti situs yang sedang dibangun."""
+    situs = alamat.JUALAN if DEMO else alamat.LENGKAP
+    for f in sorted((A/'lembar-kerja').glob('*.xlsx')):
+        lama = f.read_bytes(); isi = io.BytesIO()
+        with zipfile.ZipFile(f) as z, zipfile.ZipFile(isi, 'w') as b:
+            for i in z.infolist():
+                x = z.read(i)
+                if i.filename.endswith('.rels'): x = re.sub(rb'Target="https://[^"]*/([\w-]+\.html)"', lambda m: f'Target="{situs}{m[1].decode()}"'.encode(), x)
+                b.writestr(i, x)
+        if isi.getvalue() != lama: f.write_bytes(isi.getvalue())
+def periksa_alamat():
+    """Situs jualan tidak boleh menyebut alamat situs lama atau situs yang dikunci di tempat yang bisa diklik pengunjung."""
+    asing = re.compile(rb'https?://[\w.-]*github\.io[^\s"<]*|https://github\.com/sanclorance[^\s"<]*')
+    for f in A.rglob('*'):
+        if not f.is_file(): continue
+        bagian = {f.name: f.read_bytes()}
+        if f.suffix in ('.xlsx', '.zip'):
+            with zipfile.ZipFile(f) as z: bagian = {n: z.read(n) for n in z.namelist()}
+        for n, b in bagian.items():
+            m = asing.search(b); assert not m, (str(f.relative_to(A)), n, m[0])
+
 # ---------- halaman penawaran, beranda situs jualan ----------
 def jam(L): return round(sum(m['menit'] for m in L)/60)
 def ribu(n): return f'{n:,}'.replace(',', '.')
@@ -551,7 +573,8 @@ def bangun(hanya=None):
     notebook()
     if DEMO: salin_rujukan()
     katalog(); untuk_hp()
-    if DEMO: nama_simpanan()
+    tautan_lembar()
+    if DEMO: nama_simpanan(); periksa_alamat()
     versi(); awan(); sw(); print('selesai', 'situs jualan:' if DEMO else 'situs lengkap:', len(BANK), 'modul,', sum(map(len,BANK.values())), 'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
     if not DEMO: subprocess.run([sys.executable, __file__, '--demo'], check=True)
 
