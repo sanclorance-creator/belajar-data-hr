@@ -81,11 +81,8 @@ export function pasangSenter() {
   addEventListener('pointerdown', catat, { passive: true })
   const padam = () => { titik = null; lampu.tuju.n = 0; for (const b of batu) b.tuju.n = 0; jalan() }
   document.documentElement.addEventListener('pointerleave', padam)
-  // Di layar sentuh, cahaya padam saat jari diangkat atau halaman digulir. Menekan lama tidak memunculkan menu gambar.
-  let sentuh = false
-  addEventListener('pointerdown', e => { sentuh = e.pointerType !== 'mouse' }, { passive: true })
+  // Di layar sentuh, cahaya padam saat jari diangkat atau halaman digulir.
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType !== 'mouse') padam() }, { passive: true })
-  addEventListener('contextmenu', e => { if (sentuh && e.target.closest?.('.batu')) e.preventDefault() })
 
   // Saat halaman ditinggalkan, senternya langsung dimatikan. Kalau tidak, cahayanya masih menyala waktu halaman dibuka lagi lewat tombol kembali.
   addEventListener('pagehide', () => {

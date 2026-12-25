@@ -338,6 +338,12 @@ code { font-family: var(--font-mono); font-size: 0.93em; }
 .prose :not(pre) > code.utuh { white-space: nowrap; overflow-wrap: normal; }
 .info-hp, .perbesar { display: none; }
 .prose li:has(> input[type="checkbox"]) { position: relative; list-style: none; } .prose li > input[type="checkbox"] { position: absolute; left: -1.45rem; top: 0.42em; width: 0.95rem; height: 0.95rem; margin: 0; }
+/* Sentuhan: tanpa kotak biru bawaan browser. Gantinya, yang disentuh sedikit meredup. Kartu batu sudah punya cahayanya sendiri. */
+html { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { a:not(.slot):active, button:active, summary:active { opacity: 0.7; } .slot { -webkit-user-select: none; user-select: none; } }
+/* Tekan lama tidak menawarkan unduhan. Ini untuk iPhone; Android diurus initTekanLama di ui.js. */
+img, a[href*=".html"]:not([href^="http"]) { -webkit-touch-callout: none; }
+img { -webkit-user-drag: none; }
 .batu img, .kurva__batu img { pointer-events: none; -webkit-touch-callout: none; user-select: none; } .batu { -webkit-touch-callout: none; user-select: none; }
 .besar { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); }
 .besar[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); } .besar__tutup { justify-self: end; margin: 0.75rem 0.9rem; min-height: 2.75rem; padding: 0 1.2rem; border: 1px solid var(--line-2); border-radius: 8px; background: var(--raised); color: var(--text); font: 450 1rem/1 var(--font-judul); }

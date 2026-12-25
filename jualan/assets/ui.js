@@ -577,6 +577,21 @@ function initCodeCopy() {
   });
 }
 
+/**
+ * Tekan lama di HP memunculkan menu browser, yang isinya termasuk unduh. Batu, gambar, dan tautan antarhalaman tidak memakainya.
+ * Di laptop, klik kanan tetap biasa kecuali di atas gambar. Tulisan, tautan ke luar, dan file unduhan tidak disentuh.
+ */
+function initTekanLama() {
+  let sentuh = false;
+  document.addEventListener('pointerdown', e => { sentuh = e.pointerType !== 'mouse'; }, { passive: true, capture: true });
+  const halaman = a => a && a.origin === location.origin && !a.hasAttribute('download') && /(\/|\.html)$/.test(a.pathname);
+  document.addEventListener('contextmenu', e => {
+    const di = e.target.closest?.bind(e.target);
+    if (di && (di('img') || (sentuh && (di('.batu') || halaman(di('a[href]')))))) e.preventDefault();
+  });
+  document.addEventListener('dragstart', e => { if (e.target.closest?.('img')) e.preventDefault(); });
+}
+
 /** Info "paling nyaman di laptop" di layar kecil. Sekali ditutup, tidak muncul lagi di perangkat itu. */
 function initInfoHp() {
   document.querySelector('#info-hp button')?.addEventListener('click', () => {
@@ -659,6 +674,7 @@ function initGeser() {
 }
 
 initGeser();
+initTekanLama();
 initInfoHp();
 initPembesar();
 initActiveAppNav();
