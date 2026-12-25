@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sanclorance-creator.github.io/belajar-data-hr/belajar/sitemap.xml
