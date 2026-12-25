@@ -1,4 +1,5 @@
-# Isi halaman penawaran yang hanya Santos yang tahu. Yang masih kosong tampil bertanda "belum diisi" di halamannya.
+# Isi halaman penawaran yang hanya Santos yang tahu.
+# Selama wa kosong, versi lengkapnya ditulis "Belum dibuka" dan tidak ada tombol beli. Kalau hanya harga yang kosong, tombolnya jadi "Tanya lewat WhatsApp".
 
 harga = ""        # contoh: "Rp149.000"
 harga_ket = ""    # boleh kosong. contoh: "sekali bayar, tanpa langganan"

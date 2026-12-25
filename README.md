@@ -2,7 +2,7 @@
 
 Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul (sekitar 82 jam), 16 ujian teori, 16 ujian praktik berisi 128 soal, dan 10 proyek tanpa panduan. Ada juga jalur tambahan Power BI, 12 modul sekitar 28 jam. Kuisnya 1.800 soal, 30 untuk tiap modul. Semua contoh memakai data fiktif: PT Kantor Maju Bersama dan Toko Maju Online.
 
-**Situs:** https://sanclorance-creator.github.io/belajar-data-hr/
+**Situs:** https://kelas.santosaacademy.online, dan versi gratisnya di https://belajar.santosaacademy.online
 
 Setiap jalur adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tiap kali satu level lulus, sampai jadi cincin. Kalau keempatnya jadi, ada animasi penutup yang tidak bisa dibuka sebelum itu.
 
@@ -23,13 +23,16 @@ Power BI sengaja tidak punya batu dan tidak ikut syarat animasi penutup.
 |---|---|---|
 | Isinya | semuanya | level Beginner dan halaman penawaran |
 | Hasil bangun | folder utama | folder `jualan/` |
+| Alamat | https://kelas.santosaacademy.online | https://belajar.santosaacademy.online |
 | Yang bisa membuka | pemilik dan pembeli, dengan kode | semua orang |
 
 Halaman di atas level Beginner tidak pernah dibuat di `jualan/`, jadi tidak ada materi berbayar yang bisa ditemukan di sana. Yang tampil hanya judul dan kemampuannya, sebagai daftar isi.
 
+File dan API latihan untuk Python juga tinggal di situs jualan, di `latihan/`. Notebook dan modul API mengambilnya dari sana tanpa login, jadi situs jualan harus tetap hidup walaupun yang dipakai hanya situs lengkapnya.
+
 | Yang ingin diubah | File |
 |---|---|
-| Harga dan nomor WhatsApp | `sumber/penawaran/isi.toml` |
+| Harga dan nomor WhatsApp | `sumber/penawaran/isi.toml`. Selama nomornya kosong, versi lengkapnya ditulis "Belum dibuka" |
 | Tulisan halaman penawaran | `sumber/penawaran/index.html` |
 | Tampilan khusus situs jualan | `sumber/penawaran/jual.css` |
 | Gambar pratinjau tautan di WhatsApp | `sumber/penawaran/og.html`, hasilnya `og.jpg` |
@@ -47,6 +50,7 @@ Dua proyek dari repo yang sama:
 | Build output directory | `/` | `/` |
 | Variables and Secrets | `RAHASIA` (jenis Secret, minimal 20 huruf), `DICABUT` kalau perlu | tidak ada |
 | Runtime, Fail open / closed | Fail closed | biarkan |
+| Custom domain | `kelas.santosaacademy.online` | `belajar.santosaacademy.online` |
 
 Kalau `RAHASIA` belum diisi, atau Root directory situs jualan lupa diisi, yang terjadi adalah situsnya terkunci, bukan bocor.
 

@@ -50,8 +50,7 @@
 .tawar__beli h3 { font: 450 1.1rem/1.3 var(--font-judul); letter-spacing: 0; color: var(--kabut); } .tawar__harga { margin-top: 0.35rem; font: 340 clamp(2.4rem, 4vw, 3.4rem)/1.1 var(--font-judul); letter-spacing: -0.04em; } .tawar__harga small { display: block; margin-top: 0.4rem; font: 400 1rem/1.4 var(--font-judul); letter-spacing: 0; color: var(--kabut); }
 .tawar__beli ol { margin-top: 1.3rem; padding-left: 1.25rem; color: #c3ccc8; } .tawar__beli li + li { margin-top: 0.5rem; } .tawar__beli li::marker { color: var(--kabut); } .tawar__aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.5rem; } .tawar__catat { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid var(--garis); color: var(--kabut); font-size: 0.98rem; } .tawar__catat a { color: var(--putih); }
 .jual--lengkap .btn--primary { --c: #19c98b; --c-tua: #075c3f; }
-/* penanda isian yang belum diisi pemilik situs, sengaja mencolok */
-.isi-nanti { display: inline-block; padding: 0.2rem 0.6rem; border: 1px dashed #a08a3c; border-radius: 6px; color: #ecd9a4; font: 400 0.95rem/1.4 var(--font-judul); letter-spacing: 0; } .is-kosong { opacity: 0.55; cursor: default; }
+.tawar__tunggu { margin-top: 0.8rem; color: #c3ccc8; }
 
 .tanya { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5.5rem); align-items: start; }
 .tanya__daftar details { border-top: 1px solid var(--garis); } .tanya__daftar details:last-child { border-bottom: 1px solid var(--garis); } .tanya__daftar summary { padding: 1.05rem 0; font-size: 1.2rem; line-height: 1.35; } .tanya__daftar summary:hover { color: var(--terang); } .tanya__daftar p { max-width: 42rem; padding: 0 0 1.3rem 1.15rem; color: #b9c3be; }

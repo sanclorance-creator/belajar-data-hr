@@ -461,7 +461,9 @@ def siapkan_demo():
     for d in ('batu','fonts','sql'): shutil.copytree(AKAR/'assets'/d, A/'assets'/d)
     for f in [*(AKAR/'assets').glob('*.css'), *(AKAR/'assets').glob('*.js'), AKAR/'assets/favicon.svg', *(S/'penawaran').glob('jual.*'), S/'penawaran/og.jpg']:
         if f.name not in ('catalog.js','proyek.js','tamat.js'): shutil.copy(f, A/'assets')
-    for f in ('kantor.db','toko-online.db'): shutil.copy(AKAR/'latihan'/f, A/'latihan')
+    # file yang diunduh notebook dan API latihan tetap terbuka di sini, karena situs lengkapnya dikunci
+    for f in ('toko-online.db', *DATA_PY): shutil.copy(AKAR/'latihan'/f, A/'latihan')
+    shutil.copytree(AKAR/'latihan/api', A/'latihan/api')
     shutil.copy(AKAR/'sw.js', A)
 def salin_rujukan():
     """File latihan, lembar kerja, dan foto yang benar-benar ditautkan halaman di situs jualan."""
@@ -488,16 +490,21 @@ def banding(isi):
     P = [m for m in MOD if m['level']<=BUKA]; lk = [f.name for f in (AKAR/'lembar-kerja').glob('lk-*.xlsx')]; u = len(K.JALUR)
     R = [('Modul', len(P), f'{len(MOD)}, ditambah {len(MODB)} modul Power BI'), ('Lama belajar', f'{jam(P)} jam', f'{jam(MOD)+jam(MODB)} jam'),
          ('Soal kuis', ribu(len(P)*K.SOAL_KUIS), ribu((len(MOD)+len(MODB))*K.SOAL_KUIS)), ('Ujian naik level', 2*u*BUKA, 2*u*len(K.LEVEL)), ('Soal ujian praktik', u*BUKA*K.SOAL_PRAKTIK, u*len(K.LEVEL)*K.SOAL_PRAKTIK),
-         ('Lembar kerja Excel', sum(any(x.startswith('lk-'+m['slug'][:5]) for m in P) for x in lk), len(lk)), ('Proyek tanpa panduan', 'Tidak ada', len(PROYEK)), ('Harga', 'Gratis', isi['harga'] or NANTI('harga belum diisi'))]
+         ('Lembar kerja Excel', sum(any(x.startswith('lk-'+m['slug'][:5]) for m in P) for x in lk), len(lk)), ('Proyek tanpa panduan', 'Tidak ada', len(PROYEK))]
+    if isi['harga']: R.append(('Harga', 'Gratis', E(isi['harga'])))
     return '<table class="banding"><thead><tr><td></td><th scope="col">Versi gratis</th><th scope="col">Versi lengkap</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a,b,c in R)+'</tbody></table>'
-def NANTI(t): return f'<span class="isi-nanti">{t}</span>'
+def beli(isi):
+    """Kotak pembelian. Tanpa nomor WhatsApp, versi lengkapnya ditulis belum dibuka. Tanpa harga, tombolnya jadi Tanya."""
+    besar = lambda t: f'<p class="tawar__harga">{t}</p>'
+    if not isi['wa']: return besar('Belum dibuka')+f'<p class="tawar__tunggu">Sambil menunggu, level Beginner bisa kamu kerjakan sampai selesai.</p><p class="tawar__aksi"><a class="btn btn--primary btn--lg" href="{MOD[0]["slug"]}.html">Mulai dari Excel</a></p>'
+    harga = besar(E(isi['harga'])+(f'<small>{E(isi["harga_ket"])}</small>' if isi['harga_ket'] else '')) if isi['harga'] else ''
+    langkah = ('Kirim pesan lewat tombol di bawah.', 'Setelah pembayaran diterima, kamu mendapat tautan dan kode akses atas namamu.', 'Buka tautannya sekali, dan semua level langsung terbuka.')
+    return harga+'<ol>'+''.join(f'<li>{x}</li>' for x in langkah)+f'</ol><p class="tawar__aksi"><a class="btn btn--primary btn--lg" href="https://wa.me/{isi["wa"]}?text={urllib.parse.quote(isi["pesan"])}" target="_blank" rel="noopener">{"Beli" if isi["harga"] else "Tanya"} lewat WhatsApp</a></p>'
 def halaman_penawaran():
     isi = tomllib.loads((S/'penawaran/isi.toml').read_text('utf8')); kosong = [k for k in ('harga','wa') if not isi[k]]
-    if kosong: print('BELUM DIISI di sumber/penawaran/isi.toml:', ', '.join(kosong))
-    beli = f'<a class="btn btn--primary btn--lg" href="https://wa.me/{isi["wa"]}?text={urllib.parse.quote(isi["pesan"])}" target="_blank" rel="noopener">Beli lewat WhatsApp</a>' if isi['wa'] else f'<span class="btn btn--primary btn--lg is-kosong">Beli lewat WhatsApp</span>{NANTI("nomor WhatsApp belum diisi")}'
-    harga = (E(isi['harga']) if isi['harga'] else NANTI('harga belum diisi')) + (f'<small>{E(isi["harga_ket"])}</small>' if isi['harga_ket'] else '')
+    if kosong: print('masih kosong di sumber/penawaran/isi.toml:', ', '.join(kosong))
     proyeknya = ''.join(f'<li><b>{E(p["judul"])}</b><span>{p["tingkat"]}, {p["jam"]}</span></li>' for t in ('Junior','Intermediate','Senior') for p in PROYEK if p['tingkat']==t)
-    d = dict(slot=beranda()[0], coba=coba(), peta=peta(), pb=''.join(f'<li>{E(m["judul"])}</li>' for m in MODB), jam_pb=str(jam(MODB)), dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, banding=banding(isi), beli=beli, harga=harga)
+    d = dict(slot=beranda()[0], coba=coba(), peta=peta(), pb=''.join(f'<li>{E(m["judul"])}</li>' for m in MODB), jam_pb=str(jam(MODB)), dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, banding=banding(isi), beli=beli(isi))
     u = pilah((S/'penawaran/index.html').read_text('utf8')); u = re.sub(r'\{\{(\w+)\}\}', lambda m: d[m[1]], u)
     rakit('index', 'Belajar Data &amp; HR: Excel, SQL, Python, dan HR dari nol', 'Materi belajar mandiri berbahasa Indonesia dengan latihan yang langsung diperiksa. Level Beginner keempat jalurnya gratis, tanpa daftar.', '', u, skrip='<script type="module" src="assets/lab.js"></script><script type="module" src="assets/jual.js"></script>')
 
@@ -546,6 +553,7 @@ def bangun(hanya=None):
     katalog(); untuk_hp(); versi(); awan(); sw(); print('selesai', 'situs jualan:' if DEMO else 'situs lengkap:', len(BANK), 'modul,', sum(map(len,BANK.values())), 'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
     if not DEMO: subprocess.run([sys.executable, __file__, '--demo'], check=True)
 
+DATA_PY = ('latihan-people-analytics.xlsx','kantor.db','pelamar-per-bulan.zip','eksperimen-pelatihan.csv')   # yang dipakai jalur Python
 NB = ['latihan/python-1-beginner.ipynb','latihan/python-2-junior.ipynb','latihan/python-3-intermediate.ipynb','latihan/python-4-senior.ipynb']
 def notebook():
     """Kode jalur Python jadi satu notebook per level. Soal jadi sel kosong untuk diisi."""
@@ -553,13 +561,13 @@ def notebook():
     pola=re.compile(r'^(## .*?|### .*?)$|^:::soal (\S+) python\n(.*?)\n---\n.*?^:::$|^```python run( galat)?\n(.*?)^```$',re.S|re.M)
     for lv in range(BUKA):
         sel=[]; isinya=''.join(f.read_text('utf8') for f in [S/f'konten/{h["slug"]}.md' for h in MOD if h['jalur']=='py' and h['level']==lv+1] if f.exists())
-        berkas=json.dumps([x for x in ('latihan-people-analytics.xlsx','kantor.db','pelamar-per-bulan.zip','eksperimen-pelatihan.csv') if x in isinya])
+        berkas=json.dumps([x for x in DATA_PY if x in isinya])
         def tambah(jenis,isi):
             c={'cell_type':jenis,'id':f'sel-{len(sel):03d}','metadata':{},'source':isi.strip('\n').splitlines(True)}
             if jenis=='code': c.update(execution_count=None,outputs=[])
             sel.append(c)
         tambah('markdown',f'# Python {K.LEVEL[lv]}\nNotebook pendamping [{situs}]({situs}). Jalankan sel dari atas ke bawah dengan `Shift + Enter`. Penjelasan tiap kode ada di halaman materinya.')
-        tambah('code','# Jalankan sel ini dulu: mengunduh file latihan kalau belum ada.\nimport os, urllib.request\n\nSUMBER = "'+alamat.DATA+'"\nfor nama in '+berkas+':\n    if not os.path.exists(nama):\n        urllib.request.urlretrieve(SUMBER + nama, nama)\nprint("siap")')
+        tambah('code','# Jalankan sel ini dulu: mengunduh file latihan kalau belum ada.\nimport os, urllib.request\n\nSUMBER = "'+alamat.DATA+'"\nfor nama in '+berkas+':\n    if not os.path.exists(nama):\n        minta = urllib.request.Request(SUMBER + nama, headers={"User-Agent": "notebook-latihan"})\n        isi = urllib.request.urlopen(minta, timeout=60).read()\n        with open(nama, "wb") as berkas:\n            berkas.write(isi)\nprint("siap")')
         for h in MOD:
             f=S/f'konten/{h["slug"]}.md'
             if h['jalur']!='py' or h['level']!=lv+1 or not f.exists(): continue

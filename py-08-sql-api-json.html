@@ -144,7 +144,7 @@ jumlah baris: 300</pre></div></div>
 <p>Situs ini menyediakan API kecil untuk latihan:</p>
 <div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">requests</span>
 
-<span class="k-n">ALAMAT</span> <span class="k-o">=</span> <span class="k-s2">"https://sanclorance-creator.github.io/belajar-data-hr/latihan/api/"</span>
+<span class="k-n">ALAMAT</span> <span class="k-o">=</span> <span class="k-s2">"https://belajar.santosaacademy.online/latihan/api/"</span>
 
 <span class="k-n">r</span> <span class="k-o">=</span> <span class="k-n">requests</span><span class="k-o">.</span><span class="k-n">get</span><span class="k-p">(</span><span class="k-n">ALAMAT</span> <span class="k-o">+</span> <span class="k-s2">"karyawan-1.json"</span><span class="k-p">,</span> <span class="k-n">timeout</span><span class="k-o">=</span><span class="k-mi">20</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">r</span><span class="k-o">.</span><span class="k-n">status_code</span><span class="k-p">)</span>
@@ -257,7 +257,7 @@ dict_keys([&#x27;halaman&#x27;, &#x27;total_halaman&#x27;, &#x27;total_data&#x27
 <p>Dua baris yang paling berharga di sini bukan yang mengambil data, melainkan yang memeriksanya. <code class="utuh">raise_for_status()</code> menghentikan program kalau kodenya bukan 200. Pembandingan jumlah di akhir memastikan tidak ada halaman yang terlewat diam-diam.</p>
 <p>Lihat apa yang terjadi kalau alamatnya salah:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">r</span> <span class="k-o">=</span> <span class="k-n">requests</span><span class="k-o">.</span><span class="k-n">get</span><span class="k-p">(</span><span class="k-n">ALAMAT</span> <span class="k-o">+</span> <span class="k-s2">"karyawan-99.json"</span><span class="k-p">,</span> <span class="k-n">timeout</span><span class="k-o">=</span><span class="k-mi">20</span><span class="k-p">)</span>
-<span class="k-n">r</span><span class="k-o">.</span><span class="k-n">raise_for_status</span><span class="k-p">()</span></code></pre><div class="py__hasil"><pre class="py__teks py__galat">HTTPError: 404 Client Error: Not Found for url: https://sanclorance-creator.github.io/belajar-data-hr/latihan/api/karyawan-99.json</pre></div></div>
+<span class="k-n">r</span><span class="k-o">.</span><span class="k-n">raise_for_status</span><span class="k-p">()</span></code></pre><div class="py__hasil"><pre class="py__teks py__galat">HTTPError: 404 Client Error: Not Found for url: https://belajar.santosaacademy.online/latihan/api/karyawan-99.json</pre></div></div>
 <h2 id="mencoba-lagi-dengan-sabar">Mencoba lagi dengan sabar<a class="heading-anchor" href="#mencoba-lagi-dengan-sabar" aria-label="Tautan ke bagian Mencoba lagi dengan sabar">#</a></h2>
 <p>Jaringan kadang putus. Program yang baik mencoba lagi beberapa kali dengan jeda yang makin panjang, lalu menyerah dengan pesan yang jelas:</p>
 <div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">time</span>
