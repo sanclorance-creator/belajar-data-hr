@@ -74,7 +74,7 @@ gabung.sort_values("turnover", ascending=False)
 | `how="inner"` (bawaan) | `JOIN` |
 | `how="left"` | `LEFT JOIN` |
 
-Jebakan baris berlipat dari SQL-03 berlaku juga di sini. Tambahkan `validate="one_to_one"` supaya pandas langsung error kalau kuncinya ternyata tidak unik.
+Hati-hati baris yang berlipat: kalau kuncinya kembar di kedua tabel, tiap pasangannya jadi satu baris. Tambahkan `validate="one_to_one"` supaya pandas langsung error kalau kuncinya ternyata tidak unik.
 
 Untuk mencari yang tidak cocok, pakai `indicator=True`. pandas menambahkan kolom `_merge` yang menyebutkan asal tiap baris:
 
@@ -116,7 +116,7 @@ Marketing punya porsi atasan paling besar, sekitar 38 persen. Bandingkan persent
 
 ## 3. Membersihkan Data_Kotor
 
-Di DA-05 kamu membersihkannya dengan rumus dan Power Query. Sekarang dengan kode.
+Di petak Excel data ini dibersihkan dengan rumus dan Power Query. Di sini dengan kode.
 
 ```python run
 kotor = pd.read_excel(FILE, sheet_name="Data_Kotor")

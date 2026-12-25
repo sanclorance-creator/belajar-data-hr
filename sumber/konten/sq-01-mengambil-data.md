@@ -8,7 +8,7 @@ ringkas: Menulis query SQL pertama: memilih kolom, menyaring baris, mengurutkan,
 
 Di kantor, data karyawan jarang datang sebagai file Excel yang rapi. Biasanya data itu tersimpan di **database**, dan orang yang butuh harus memintanya. SQL (*Structured Query Language*) adalah bahasa untuk meminta. Satu permintaan disebut **query**.
 
-Kamu tidak perlu memasang apa pun. Setiap kotak query di modul ini bisa diubah dan dijalankan langsung di halaman. Isinya data PT Kantor Maju Bersama, sama dengan file Excel yang sudah kamu kenal, dan data aslinya tidak akan rusak apa pun yang kamu ketik.
+Kamu tidak perlu memasang apa pun. Setiap kotak query di modul ini bisa diubah dan dijalankan langsung di halaman. Isinya data PT Kantor Maju Bersama, perusahaan fiktif yang juga dipakai di petak Excel dan HR. Data aslinya tidak akan rusak apa pun yang kamu ketik.
 
 ## 1. Empat tabel yang akan kamu pakai
 
@@ -21,7 +21,7 @@ Database adalah kumpulan **tabel**. Satu tabel mirip satu sheet: tiap baris satu
 | `rekrutmen` | Pelamar sepanjang 2026 | 240 |
 | `survei` | Jawaban survei engagement anonim | 250 |
 
-Nama kolomnya sama dengan di Excel, hanya ditulis huruf kecil: `nama`, `departemen`, `gaji_pokok`, `status`, dan seterusnya. Tabel `departemen` baru ada di petak ini, dan akan dipakai di SQL-03.
+Nama kolomnya sama dengan di file Excel-nya, hanya ditulis huruf kecil: `nama`, `departemen`, `gaji_pokok`, `status`, dan seterusnya. Tabel `departemen` baru ada di petak ini, dan akan dipakai di SQL-03.
 
 ## 2. Query pertama
 
@@ -92,7 +92,7 @@ WHERE departemen = 'Sales' OR departemen = 'IT'
   AND status = 'Aktif';
 ```
 
-Hasilnya 96, padahal menurut DA-03 dan DA-06 karyawan aktif Sales ada 28 dan IT ada 23. Totalnya harusnya 51. (`COUNT(*)` menghitung jumlah baris. Pembahasannya ada di SQL-02.)
+Hasilnya 96. Padahal kalau dihitung satu per satu, karyawan aktif Sales ada 28 dan IT ada 23, jadi harusnya 51. (`COUNT(*)` menghitung jumlah baris. Pembahasannya ada di SQL-02.)
 
 {{gambar:sql_andor}}
 

@@ -20,7 +20,7 @@ WHERE status = 'Aktif'
 ORDER BY gaji_pokok DESC;
 ```
 
-Query di dalam kurung dikerjakan dulu dan menghasilkan satu angka, Rp 10.586.313. Hanya 54 dari 179 orang yang di atasnya. Itu bukan keanehan: gaji yang sangat tinggi di beberapa orang menarik rata-rata ke atas, seperti dibahas di DA-08.
+Query di dalam kurung dikerjakan dulu dan menghasilkan satu angka, Rp 10.586.313. Hanya 54 dari 179 orang yang di atasnya. Itu bukan keanehan: gaji yang sangat tinggi di beberapa orang menarik rata-rata ke atas, seperti dibahas di ST-01.
 
 ## 2. WITH: memberi nama pada tiap langkah
 

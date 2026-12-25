@@ -39,7 +39,7 @@ Tanda `=` di sini berarti *simpan*, bukan *sama dengan*. Nilai di kanan disimpan
 | `float` | bilangan desimal, pakai titik | `3.44` |
 | `bool` | benar atau salah | `True`, `False` |
 
-Tipe menentukan apa yang terjadi. Ini jebakan yang sama dengan "angka tersimpan sebagai teks" di DA-05:
+Tipe menentukan apa yang terjadi. Ini jebakan yang sama dengan "angka tersimpan sebagai teks" di Excel:
 
 ```python run
 print(28 + 2)
@@ -89,7 +89,7 @@ print(sum(absen) / len(absen), max(absen), sorted(absen))
 
 ## 4. Dict: pasangan nama dan nilai
 
-Kalau list dipanggil dengan nomor, dict dipanggil dengan nama. Ini mirip tabel pemetaan di DA-05.
+Kalau list dipanggil dengan nomor, dict dipanggil dengan nama. Bayangkan tabel dua kolom: kodenya di kiri, artinya di kanan.
 
 ```python run
 baku = {

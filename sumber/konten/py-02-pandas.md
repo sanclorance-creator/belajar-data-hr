@@ -128,7 +128,7 @@ aktif["Kategori_Gaji"] = pd.cut(aktif["Gaji_Pokok"], bins=batas,
 aktif["Kategori_Gaji"].value_counts()
 ```
 
-`right=False` membuat gaji tepat 8 juta masuk ke "Menengah". Hasilnya 88 orang, sama dengan jawaban 3.9 di Excel dan query `CASE WHEN` di SQL-02.
+`right=False` membuat gaji tepat 8 juta masuk ke "Menengah". Hasilnya 88 orang, sama dengan hasil versi Excel di DA-03 dan versi SQL di SQL-02.
 
 ## loc: baris dan kolom sekaligus
 
@@ -203,7 +203,7 @@ print(len(sales), round(sales["Skor_Engagement"].mean(), 2))
 :::
 
 :::soal P2.2 python
-Tampilkan `Nama`, `Kota`, dan `Rating_Kinerja` karyawan aktif Marketing di Jakarta dengan rating minimal 4, urut dari rating tertinggi. Ini versi pandas dari soal 4 di SQL-01.
+Tampilkan `Nama`, `Kota`, dan `Rating_Kinerja` karyawan aktif Marketing di Jakarta dengan rating minimal 4, urut dari rating tertinggi. Soal yang sama ada di SQL-01, kalau kamu mau mencocokkan.
 ---
 hasil = aktif[(aktif["Departemen"] == "Marketing")
               & (aktif["Kota"] == "Jakarta")

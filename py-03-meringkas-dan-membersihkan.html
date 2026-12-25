@@ -289,7 +289,7 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
 </tr>
 </tbody>
 </table></div>
-<p>Jebakan baris berlipat dari <a href="sq-03-menggabungkan-tabel.html">Menggabungkan tabel</a> berlaku juga di sini. Tambahkan <code class="utuh">validate="one_to_one"</code> supaya pandas langsung error kalau kuncinya ternyata tidak unik.</p>
+<p>Hati-hati baris yang berlipat: kalau kuncinya kembar di kedua tabel, tiap pasangannya jadi satu baris. Tambahkan <code class="utuh">validate="one_to_one"</code> supaya pandas langsung error kalau kuncinya ternyata tidak unik.</p>
 <p>Untuk mencari yang tidak cocok, pakai <code class="utuh">indicator=True</code>. pandas menambahkan kolom <code class="utuh">_merge</code> yang menyebutkan asal tiap baris:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">sudah_isi</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">DataFrame</span><span class="k-p">({</span><span class="k-s2">"Departemen"</span><span class="k-p">:</span> <span class="k-p">[</span><span class="k-s2">"HR"</span><span class="k-p">,</span> <span class="k-s2">"IT"</span><span class="k-p">,</span> <span class="k-s2">"Sales"</span><span class="k-p">,</span> <span class="k-s2">"Legal"</span><span class="k-p">]})</span>
 <span class="k-n">cek</span> <span class="k-o">=</span> <span class="k-n">atasan</span><span class="k-o">.</span><span class="k-n">reset_index</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">merge</span><span class="k-p">(</span><span class="k-n">sudah_isi</span><span class="k-p">,</span> <span class="k-n">on</span><span class="k-o">=</span><span class="k-s2">"Departemen"</span><span class="k-p">,</span>
@@ -450,7 +450,7 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
 </table></div></div></div>
 <p>Marketing punya porsi atasan paling besar, sekitar 38 persen. Bandingkan persentase, bukan jumlah, kalau ukuran kelompoknya berbeda.</p>
 <h2 id="membersihkan-data-kotor">Membersihkan Data_Kotor<a class="heading-anchor" href="#membersihkan-data-kotor" aria-label="Tautan ke bagian Membersihkan Data_Kotor">#</a></h2>
-<p>Di <a href="da-05-excel-data-cleaning.html">Data cleaning</a> kamu membersihkannya dengan rumus dan Power Query. Sekarang dengan kode.</p>
+<p>Di petak Excel data ini dibersihkan dengan rumus dan Power Query. Di sini dengan kode.</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">kotor</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-n">FILE</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Data_Kotor"</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">kotor</span><span class="k-o">.</span><span class="k-n">shape</span><span class="k-p">)</span>
 <span class="k-n">kotor</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">5</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">(45, 7)</pre><div class="lab__tabel"><table class="dataframe">

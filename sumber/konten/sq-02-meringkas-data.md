@@ -34,7 +34,7 @@ Perhatikan bedanya 300 dan 121. `COUNT(tanggal_keluar)` melewati baris yang koso
 
 {{gambar:sql_groupby}}
 
-Pertanyaan dari DA-06: berapa karyawan aktif dan rata-rata gaji tiap departemen?
+Pertanyaannya: berapa karyawan aktif dan rata-rata gaji tiap departemen?
 
 ```sql run
 SELECT departemen,
@@ -83,7 +83,7 @@ Gambar ini juga menjawab banyak kebingungan lain. `WHERE` tidak mengenal nama ya
 
 ## 4. CASE WHEN: IF versi SQL
 
-Di DA-03 kamu membuat kategori gaji dengan IF bertingkat. Versi SQL-nya:
+Di Excel, kategori gaji dibuat dengan `IF` bertingkat. Versi SQL-nya:
 
 ```sql run
 SELECT CASE
@@ -98,7 +98,7 @@ GROUP BY kategori
 ORDER BY jumlah DESC;
 ```
 
-Syarat dibaca dari atas, dan yang pertama cocok langsung dipakai. Jadi urutkan dari yang paling ketat. "Menengah" berisi 88 orang, sama dengan soal 3.9 di DA-03.
+Syarat dibaca dari atas, dan yang pertama cocok langsung dipakai. Jadi urutkan dari yang paling ketat. "Menengah" berisi 88 orang, sama dengan hasil versi Excel-nya di DA-03.
 
 ### Menghitung persentase dengan CASE
 
@@ -115,7 +115,7 @@ GROUP BY sumber
 ORDER BY persen_diterima DESC;
 ```
 
-Referral paling sering berujung diterima: 27.6%, dari hanya 29 pelamar. Website cuma 3.1%. Ini tabel R.6 dari HR-02.
+Referral paling sering berujung diterima: 27.6%, dari hanya 29 pelamar. Website cuma 3.1%. Versi Excel-nya ada di HR-02.
 
 Kenapa `100.0`, bukan `100`? Di SQLite dan beberapa database lain, bilangan bulat dibagi bilangan bulat hasilnya dipotong jadi bulat, sehingga `8 / 29` menjadi 0. Satu angka berdesimal cukup untuk mencegahnya.
 
