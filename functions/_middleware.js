@@ -109,9 +109,10 @@ function halaman(judul, isi, status, kepala = {}) {
   })
 }
 // Statusnya selalu 401, supaya simpanan offline di browser tidak pernah menyimpan halaman ini sebagai materi.
+// Link pembeli berbentuk /masuk#KODE. Kodenya dibaca lagi saat hash berubah, karena menempel link itu di tab yang sudah ada di /masuk tidak memuat ulang halamannya.
 const halamanMasuk = (ke, salah = '', sudah = false) => halaman('Masukkan kode akses', `<p>Situs ini untuk yang sudah punya kode. Cukup sekali di tiap perangkat.</p>${salah && `<p class="salah" role="alert">${E(salah)}</p>`}
 <form method="post" action="/masuk"><input type="hidden" name="ke" value="${E(ke)}"><label for="kode">Kode akses</label><div class="baris"><input id="kode" name="kode" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus><button>Buka</button><button type="button" class="polos" id="lihat">Tampilkan</button></div></form>
-<script>{const k=document.getElementById('kode'),l=document.getElementById('lihat');l.onclick=()=>{const t=k.type==='text';k.type=t?'password':'text';l.textContent=t?'Tampilkan':'Sembunyikan';k.focus()};const isi=location.pathname==='/masuk'&&decodeURIComponent(location.hash.slice(1));if(isi){history.replaceState(null,'','/masuk');k.value=isi;k.form.submit()}${sudah ? "else location.replace('/')" : ''}}</script>`, 401)
+<script>{const k=document.getElementById('kode'),l=document.getElementById('lihat');l.onclick=()=>{const t=k.type==='text';k.type=t?'password':'text';l.textContent=t?'Tampilkan':'Sembunyikan';k.focus()};const baca=()=>{const isi=location.pathname==='/masuk'&&decodeURIComponent(location.hash.slice(1));if(isi){history.replaceState(null,'','/masuk');k.value=isi;k.form.submit()}${sudah ? "else location.replace('/')" : ''}};baca();addEventListener('hashchange',baca)}</script>`, 401)
 
 // Halaman milik batu yang belum dibeli. Statusnya 403, jadi tidak pernah tersimpan sebagai materi.
 function halamanKunci(env, b, ke, orang) {
@@ -126,7 +127,7 @@ function halamanKunci(env, b, ke, orang) {
 function halamanKelola(asal, nama, batu, kode, dicoba) {
   const isinya = batu.length === PETAK.length ? 'semua batu' : 'batu ' + urai(batu.map(j => NAMA[j]))
   const pesan = kode && `Halo ${nama}, ini aksesmu untuk Belajar Data & HR, ${isinya}:\n${asal}/masuk#${kode}\n\nBuka sekali di laptop dan di HP yang mau dipakai belajar. Kalau diminta kode, isi ini:\n${kode}\n\nKodenya atas namamu, jadi jangan dibagikan ya. Progres dari versi gratis bisa dibawa: salin kodenya di halaman Progres, lalu tempel di halaman Progres yang baru.`
-  return halaman('Buat kode pembeli', `<p>Satu kode untuk satu orang, dan hanya membuka batu yang dicentang. Halaman ini tidak menyimpan daftar pembeli, jadi catat sendiri siapa membeli apa.</p>
+  return halaman('Buat kode pembeli', `<p>Satu kode untuk satu orang, dan hanya membuka batu yang dicentang. Halaman ini tidak menyimpan daftar pembeli, jadi catat sendiri siapa membeli apa. Kalau ada dua pembeli bernama sama, tambahkan nama belakangnya.</p>
 ${dicoba && !kode ? '<p class="salah" role="alert">Isi namanya, lalu centang minimal satu batu.</p>' : ''}<form method="post" action="/kelola"><label for="nama">Nama pembeli</label><div class="baris"><input id="nama" name="nama" value="${E(nama)}" maxlength="40" autocomplete="off" required autofocus></div>
 <fieldset class="pilih"><legend>Batu yang dibeli. Kalau menambah, centang juga batu lamanya.</legend>${PETAK.map(j => `<label><input type="checkbox" name="batu" value="${j}"${batu.includes(j) ? ' checked' : ''}>${NAMA[j]}</label>`).join('')}</fieldset><div class="baris" style="margin-top:1rem"><button>Buat kode</button><button type="button" class="polos" id="semua">Centang semua</button></div></form>
 <script>document.getElementById('semua').onclick=()=>{const k=[...document.querySelectorAll('[name=batu]')],s=!k.every(x=>x.checked);for(const x of k)x.checked=s}</script>

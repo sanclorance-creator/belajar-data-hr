@@ -56,7 +56,7 @@ Dua proyek dari repo yang sama:
 | Root directory | kosong | `jualan` |
 | Build command | kosong | kosong |
 | Build output directory | `/` | `/` |
-| Variables and Secrets | `RAHASIA` (jenis Secret, minimal 20 huruf), `DICABUT` kalau perlu | tidak ada |
+| Variables and Secrets | `RAHASIA` (jenis Secret, minimal 20 huruf), `DICABUT` kalau perlu, `JUALAN` kalau alamat situs jualannya bukan belajar.santosaacademy.online | tidak ada |
 | Runtime, Fail open / closed | Fail closed | biarkan |
 | Custom domain | `kelas.santosaacademy.online` | `belajar.santosaacademy.online` |
 
@@ -64,7 +64,13 @@ Kalau `RAHASIA` belum diisi, atau Root directory situs jualan lupa diisi, yang t
 
 ### Kode pembeli
 
-Gerbangnya `functions/_middleware.js`. Pemilik masuk dengan isi `RAHASIA`, lalu membuka `/kelola` untuk membuat kode. Satu nama selalu menghasilkan kode yang sama, jadi tidak ada daftar yang disimpan di server. Untuk mencabut akses seseorang, tulis nama di kodenya ke `DICABUT`, lalu jalankan ulang pemasangannya. Mengganti `RAHASIA` mematikan semua kode lama sekaligus. `/keluar` untuk keluar dari satu perangkat.
+Gerbangnya `functions/_middleware.js`. Pemilik masuk dengan isi `RAHASIA`, lalu membuka `/kelola`: tulis nama pembelinya, centang batu yang dibeli, dan salin pesannya. Batu yang tidak dicentang tetap terkunci, termasuk ujian, lembar kerja, bank soal, dan kunci jawabannya. Proyek dan ujian akhir terbuka kalau sepuluh batunya lengkap.
+
+- Bentuk kodenya `NAMA-BB-XXXX-XXXX-XXXX-XXXX`. Dua huruf `BB` adalah daftar batunya, dan sisanya tanda tangan, jadi nama dan batunya tidak bisa diubah sendiri.
+- Nama dan batu yang sama selalu menghasilkan kode yang sama. Tidak ada daftar pembeli di server, jadi catat sendiri siapa membeli apa. Kalau ada dua pembeli bernama sama, bedakan dengan nama belakang atau angka.
+- Pembeli menambah batu: buat kode baru dengan nama yang sama, centang batu lama dan barunya.
+- Mencabut akses seseorang: tulis namanya di `DICABUT` (pisahkan dengan koma), lalu jalankan ulang pemasangannya. Simpanan offline di perangkatnya terhapus saat ia membuka situsnya lagi.
+- Mengganti `RAHASIA` mematikan semua kode lama sekaligus. `/keluar` untuk keluar dari satu perangkat.
 
 ## Mengubah isi
 
