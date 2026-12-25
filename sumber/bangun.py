@@ -17,28 +17,32 @@ from pygments import highlight
 from pygments.lexers import SqlLexer, PythonLexer
 from pygments.formatters import HtmlFormatter
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import alamat, gambar, jalan_py, buat_db, buat_data, ujian_praktik, proyek
+import alamat, gambar, jalan_py, buat_db, buat_data, buat_bisnis, ujian_praktik, proyek, kamus
 import kurikulum as K
 
 S = pathlib.Path(__file__).resolve().parent
 AKAR = S.parent
 DEMO = '--demo' in sys.argv            # situs jualan
-BUKA = 1 if DEMO else 4                # level yang halamannya dibuat
 A = AKAR/'jualan' if DEMO else AKAR    # tempat hasilnya
 LENGKAP = 'index.html#lengkap'         # penawaran di situs jualan
 E = lambda t: html.escape(str(t), quote=True)
 
-MOD = K.semua()                       # 48 modul, urut belajar
+MOD = K.semua()                       # semua modul, urut belajar
+def BUKA(j): return (1 if j in K.GRATIS else 0) if DEMO else len(K.JALUR[j]['level'])   # level yang terbuka penuh, lengkap dengan ujiannya
 MULAI = dict(slug='00-mulai-di-sini', jalur='', level=0, nomor=0, kode='Panduan', menit=12, judul='Cara main', bisa=[])
 KJ = dict(slug='kunci-jawaban', jalur='', level=0, nomor=0, kode='Kunci', menit=0, judul='Kunci jawaban', bisa=[])
 URUT = [MULAI] + MOD + [KJ]
-MODB = K.semua(K.BONUS, K.MODUL_BONUS)   # 12 modul Power BI, di luar empat batu
-_dari = {('00-mulai-di-sini' if h is MULAI else 'kunci-jawaban' if h is KJ else h['slug'][:5]): h for h in URUT+MODB}
+_dari = {('00-mulai-di-sini' if h is MULAI else 'kunci-jawaban' if h is KJ else h['slug'][:5]): h for h in URUT}
 H = [_dari[k] for k in K.URUTAN_KODE]  # urutan tetap untuk Kunci Progres
-KUIS = [h for h in H if h['jalur'] in ('da', 'hr') and h['slug'][:5] < {'da': 'da-10', 'hr': 'hr-09'}[h['jalur']]]
+KUIS = [h for h in H if h['jalur'] and h['slug'][:2] in ('da', 'hr') and h['slug'][:5] < {'da': 'da-10', 'hr': 'hr-09'}[h['slug'][:2]]]
 KUIS += [h for h in H if h['jalur'] and h not in KUIS]
-NAMA = {j: v['nama'] for j, v in (K.JALUR | K.BONUS).items()}
-def buka(h): return h['level'] <= BUKA and not (DEMO and h['jalur'] in K.BONUS)
+NAMA = {j: v['nama'] for j, v in K.JALUR.items()}
+RUMAH = {j: v['rumah'] for j, v in K.JALUR.items()}   # halaman tiap petak
+NL = {j: len(v['level']) for j, v in K.JALUR.items()}
+BARU = ('pb', 'st', 'ed', 'mk', 'sl', 'ku')           # materinya memakai hitungan langsung dari data toko
+def lv_nama(j, lv): return K.JALUR[j]['level'][lv-1]
+def buka(h): return not DEMO or not h['jalur'] or h['level'] <= BUKA(h['jalur']) or (h['level'], h['nomor']) == (1, 1)
+KATA = {1: 'satu', 2: 'dua', 3: 'tiga', 4: 'empat', 5: 'lima', 6: 'enam'}
 
 def pilah(t):
     """Menyisakan bagian milik situs yang sedang dibangun, dan mengisi {{alamat:NAMA}} dari alamat.py."""
@@ -100,8 +104,8 @@ def tabel_hasil(kol, baris, maks=12):
 def lab(q, soal=None, db=''):
     q = q.strip('\n')
     if soal is None:
-        kol, baris = jalankan_sql(q)
-        return f'<div class="lab" data-lab="sql"><div class="lab__kode"><pre><code>{warnai(q,"sql")}</code></pre></div><div class="lab__hasil">{tabel_hasil(kol,baris)}</div></div>'
+        kol, baris = jalankan_sql(q, TOKO if db=='toko' else None)
+        return f'<div class="lab" data-lab="sql"{' data-db="toko"' if db=='toko' else ''}><div class="lab__kode"><pre><code>{warnai(q,"sql")}</code></pre></div><div class="lab__hasil">{tabel_hasil(kol,baris)}</div></div>'
     kol, baris = jalankan_sql(q, TOKO if db=='toko' else None)
     data = json.dumps({'kolom':kol,'baris':[list(b) for b in baris],'urut':'ORDER BY' in q.upper().split(')')[-1]},ensure_ascii=False).replace('<','\\u003c')
     return f'<div class="lab lab--soal" data-lab="sql"{' data-db="toko"' if db=='toko' else ''} data-soal="{soal}"><div class="lab__kode"><pre><code></code></pre></div><div class="lab__hasil"></div><script type="application/json" class="lab__kunci">{data}</script><noscript><p>Kotak latihan ini butuh JavaScript.</p></noscript></div>'
@@ -112,14 +116,15 @@ def dari_md(teks, h, G):
     """Markdown + blok khusus -> HTML. Blok disimpan dulu supaya tidak disentuh parser markdown."""
     simpan = []
     def taruh(x): simpan.append(x); return f'\n\nXBLOK{len(simpan)-1}X\n\n'
-    py = jalan_py.Sesi(AKAR, A) if h['jalur']=='py' else None
+    py = jalan_py.Sesi(AKAR, A) if re.search(r'^```python run|^:::soal \S+ python', teks, re.M) else None
     soalnya = []
     def fsoal(m):
         no, bhs, badan, jwb = m[1], m[2], m[3].strip(), m[4].strip('\n')
         isi = MD(badan)
-        if bhs=='sql':
-            soalnya.append((no, isi, f'{blok(jwb,"sql")}<div class="lab__hasil lab__hasil--diam">{tabel_hasil(*jalankan_sql(jwb))}</div>'))
-            return taruh(f'<div class="soal" id="soal-{no}"><p class="soal__no">Soal {no.split(".")[-1]}</p><div class="soal__isi">{isi}</div>{lab(jwb,no)}</div>')
+        if bhs in ('sql','toko'):
+            db = 'toko' if bhs=='toko' else ''
+            soalnya.append((no, isi, f'{blok(jwb,"sql")}<div class="lab__hasil lab__hasil--diam">{tabel_hasil(*jalankan_sql(jwb, TOKO if db else None))}</div>'))
+            return taruh(f'<div class="soal" id="soal-{no}"><p class="soal__no">Soal {no.split(".")[-1]}</p><div class="soal__isi">{isi}</div>{lab(jwb,no,db)}</div>')
         if bhs=='angka':   # baris '? label | angka:1 | ekspresi | satuan', diperiksa di halamannya
             L = [proyek.isian_baris(x) for x in badan.split('\n') if x.startswith('? ')]; isi = MD('\n'.join(x for x in badan.split('\n') if not x.startswith('? '))); jwb = re.sub(r'\{\{(\d)\}\}', lambda m: L[int(m[1])]['tampil'], jwb)
             jawab = MD(re.sub(r'```dax\n(.*?)\n```', lambda m: taruh(blok_dax(m[1])), jwb, flags=re.S)); soalnya.append((no, isi, jawab))
@@ -130,7 +135,7 @@ def dari_md(teks, h, G):
     def fkode(m):
         info, kode = m[1].split(), m[2].rstrip('\n')
         if not info: return taruh(f'<pre><code>{E(kode)}</code></pre>')
-        if info[0]=='sql': return taruh(lab(kode) if 'run' in info else blok(kode,'sql'))
+        if info[0]=='sql': return taruh(lab(kode, db='toko' if 'toko' in info else '') if 'run' in info else blok(kode,'sql'))
         if info[0]=='dax': return taruh(blok_dax(kode))
         if info[0]=='python':
             if 'run' not in info: return taruh(blok(kode,'python'))
@@ -155,13 +160,13 @@ def idkan(t):
     t = html.unescape(re.sub('<[^>]+>','',t)); t = re.sub(r'^\d+\.\s*','',t).lower()
     return re.sub(r'[^a-z0-9]+','-',t).strip('-')
 
-KODE = {f"{ {'da':'DA','hr':'HR','sq':'SQL','py':'PY'}[m['jalur']] }-{m['slug'][3:5]}": m for m in MOD}
+KODE = {f"{ {'sq':'SQL'}.get(m['slug'][:2], m['slug'][:2].upper()) }-{m['slug'][3:5]}": m for m in MOD}
 def tautkan(isi, h):
     """'DA-08' di dalam teks -> tautan bernama 'Statistik untuk analis'. 'bagian 4' -> tautan ke bagian itu."""
     nomor = {}
     for m in re.finditer(r'<h2([^>]*)>\s*(\d+)\.\s+(.*?)</h2>', isi, re.S):
-        i = re.search(r'id="([^"]+)"', m[1]); nomor[m[2]] = (i[1] if i else idkan(m[3]), re.sub(r'\s*(?:DA|HR|SQL|PY)-\d\d$', '', re.sub('<[^>]+>', '', m[3])))
-    isi = re.sub(r'(<h[23][^>]*>\s*(?:\d+\.\s+)?Latihan) (?:DA|HR|SQL|PY)-\d\d', r'\1', isi)
+        i = re.search(r'id="([^"]+)"', m[1]); nomor[m[2]] = (i[1] if i else idkan(m[3]), re.sub(r'\s*(?:DA|HR|SQL|PY|PB|ST|ED|MK|SL|KU)-\d\d$', '', re.sub('<[^>]+>', '', m[3])))
+    isi = re.sub(r'(<h[23][^>]*>\s*(?:\d+\.\s+)?Latihan) (?:DA|HR|SQL|PY|PB|ST|ED|MK|SL|KU)-\d\d', r'\1', isi)
     out, tumpuk = [], []
     for bag in re.split(r'(<[^>]+>)', isi):
         if bag.startswith('<'):
@@ -177,7 +182,7 @@ def tautkan(isi, h):
             if not x: return m[0]
             if x is h: return 'modul ini'
             return E(x['judul']) if polos else f'<a href="{x["slug"]}.html">{E(x["judul"])}</a>'
-        bag = re.sub(r'\b((?:DA|HR|SQL|PY)-\d\d)\b(?: · [^<.,;]+)?', ganti, bag)
+        bag = re.sub(r'\b((?:DA|HR|SQL|PY|PB|ST|ED|MK|SL|KU)-\d\d)\b(?: · [^<.,;]+)?', ganti, bag)
         if not polos: bag = re.sub(r'\bbagian (\d+)\b', lambda m: f'bagian <a href="#{nomor[m[1]][0]}">{nomor[m[1]][1]}</a>' if m[1] in nomor else m[0], bag)
         out.append(bag)
     return ''.join(out)
@@ -229,7 +234,7 @@ def batu(j, t=0, ukur=720, malas=True, kelas=''):
     return f'<span class="batu{" "+kelas if kelas else ""}" data-batu-untuk="{j}"><img class="batu__siang" src="assets/batu/{b}-{t}.webp" width="{ukur}" height="{ukur}" alt=""{l} decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/{b}-{t}-senter.webp" width="{ukur}" height="{ukur}" alt=""{l} decoding="async"></span></span>'
 def kecil(j, t): return f'<img src="assets/batu/{K.JALUR[j]["batu"]}-{t}-k.webp" width="240" height="240" alt="" loading="lazy" decoding="async">'
 
-# kurva S: x 60..960 = langkah 0..32, y naik seperti kurva belajar. Rumus yang sama ada di assets/level.js
+# kurva S: x 60..960 = langkah pertama sampai terakhir, y naik seperti kurva belajar. Rumus yang sama ada di assets/level.js
 def ky(x): return 400 - 330/(1+math.exp(-(x-500)/125))
 def kurva(j):
     tt = [(x, ky(x)) for x in range(60, 961, 10)]; d = 'M'+'L'.join(f'{x} {y:.1f}' for x,y in tt)
@@ -238,18 +243,20 @@ def kurva(j):
     svg = f'<svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">{tegak}</svg><div class="kurva__tirai"><div><svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true"><path class="kurva__garis" d="{d}"/><g class="kurva__potong"><path class="kurva__luas" d="{luas}"/><path class="kurva__sinar" d="{d}"/><path class="kurva__isi" d="{d}"/></g></svg></div></div>'
     b = ''.join(f'<span class="kurva__batu{" is-punya" if t==0 else ""}" data-tahap="{t}" style="left:{x/10:g}%;top:{(ky(x)-14-46*(400-ky(x))*(ky(x)-70)/330/125)/4.4:.1f}%;--i:{t}">{kecil(j,t)}{K.TAHAP[t][0]}</span>' for t,x in enumerate((60,285,510,735,960)))
     jam = [round(sum(m[1] for m in L)/60) for L in K.MODUL[j]]
-    sumbu = ''.join(f'<span data-sumbu="{i+1}"{" class=is-kini" if i==0 else ""}>{n}<small>{jam[i]} jam</small></span>' for i,n in enumerate(K.LEVEL))
-    return f'<div class="kurva" role="img" aria-label="Kurva belajar {NAMA[j]} dari Beginner sampai Senior" data-kurva="{j}"><div class="kurva__bidang">{svg}{b}<i class="kurva__kini"></i></div><div class="kurva__sumbu">{sumbu}</div></div>'
+    sumbu = ''.join(f'<span data-sumbu="{i+1}"{" class=is-kini" if i==0 else ""}>{n}<small>{jam[i]} jam</small></span>' for i,n in enumerate(K.JALUR[j]['level']))
+    return f'<div class="kurva" role="img" aria-label="Kurva belajar {NAMA[j]} dari {lv_nama(j,1)} sampai {lv_nama(j,NL[j])}" data-kurva="{j}"><div class="kurva__bidang">{svg}{b}<i class="kurva__kini"></i></div><div class="kurva__sumbu" style="--n:{NL[j]}">{sumbu}</div></div>'
 
 def slug_praktik(j, lv): return f'praktik-{RUMAH[j]}-{lv}'
 def isi_level(j, lv):
-    L = [m for m in MOD if m['jalur']==j and m['level']==lv]; n = K.LEVEL[lv-1]
-    if lv > BUKA: return ''.join(f'<article class="modul modul--kunci"><h3>{E(m["judul"])}</h3><p class="modul__menit">{lama(m)}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in m["bisa"])}</ul></article>' for m in L) + f'<article class="modul modul--ujian"><h3>{n} ada di versi lengkap</h3><p>Tiga modul ini, kuisnya, ujian teori, dan ujian praktiknya. Progresmu di sini bisa dibawa ke sana.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="{LENGKAP}">Lihat versi lengkap</a></p></article>'
-    s = ''
+    L = [m for m in MOD if m['jalur']==j and m['level']==lv]; n = lv_nama(j, lv); s = ''
     for m in L:
+        if not buka(m): s += f'<article class="modul modul--kunci"><h3>{E(m["judul"])}</h3><p class="modul__menit">{lama(m)}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in m["bisa"])}</ul></article>'; continue
         s += f'<article class="modul" data-modul="{m["slug"]}"><h3><a href="{m["slug"]}.html">{E(m["judul"])}</a></h3><p class="modul__menit">{lama(m)}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in m["bisa"])}</ul><p class="modul__status"><span class="cek" data-cek="baca">Dibaca</span><span class="cek" data-cek="kuis">Kuis minimal {K.AMBANG_KUIS}</span></p></article>'
-    naik = f'naik ke {K.LEVEL[lv]}' if lv<4 else 'menjadikan batunya cincin'
-    s += f'<article class="modul modul--ujian" data-ujian="{j}-l{lv}"><h3>Ujian {n}</h3><p>Teori sepuluh soal, benar minimal {K.AMBANG_UJIAN}. Praktik delapan soal dengan data seukuran kerja, benar minimal {K.AMBANG_PRAKTIK}. Lulus keduanya dan kuasai tiga modulnya untuk {naik}.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="ujian.html?level={j}-l{lv}">Teori</a><a class="btn btn--primary btn--sm" href="{slug_praktik(j,lv)}.html">Praktik</a></p><p class="modul__status"><span class="cek" data-cek="ujian">Teori</span><span class="cek" data-cek="praktik">Praktik</span></p></article>'
+    if lv > BUKA(j):
+        sisa = sum(not buka(m) for m in L)
+        return s + f'<article class="modul modul--ujian"><h3>{"Sisanya" if sisa < len(L) else n} ada di versi lengkap</h3><p>{KATA[sisa].capitalize()} modul ini, kuisnya, ujian teori, dan ujian praktiknya. Progresmu di sini bisa dibawa ke sana.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="{LENGKAP}">Lihat versi lengkap</a></p></article>'
+    naik = f'naik ke {lv_nama(j, lv+1)}' if lv < NL[j] else 'menjadikan batunya cincin'
+    s += f'<article class="modul modul--ujian" data-ujian="{j}-l{lv}"><h3>Ujian {n}</h3><p>Teori sepuluh soal, benar minimal {K.AMBANG_UJIAN}. Praktik delapan soal dengan data seukuran kerja, benar minimal {K.AMBANG_PRAKTIK}. Lulus keduanya dan kuasai {KATA[len(L)]} modulnya untuk {naik}.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="ujian.html?level={j}-l{lv}">Teori</a><a class="btn btn--primary btn--sm" href="{slug_praktik(j,lv)}.html">Praktik</a></p><p class="modul__status"><span class="cek" data-cek="ujian">Teori</span><span class="cek" data-cek="praktik">Praktik</span></p></article>'
     return s
 
 def lama(h):
@@ -257,51 +264,69 @@ def lama(h):
     return f'{h["menit"]} menit' if h['menit']<=60 else f'{j} jam'+(f' {m} menit' if m else '')
 
 GEMBOK = '<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span>'
-# tiap batu punya halaman sendiri; beranda hanya empat menu
-RUMAH = {'da':'excel','sq':'sql','py':'python','hr':'hr','pb':'power-bi'}
+# tiap petak punya halaman sendiri; beranda hanya menunjukkan petaknya
+DEKAT = {'st': ('ed','da','py'), 'ed': ('st','sl','pb')}
+PEMBUKA = {}   # petak -> catatan sebelum mulai, dari sumber/petak/<jalur>.md
 def kotak(j):
     v = K.JALUR[j]
-    tab = ''.join(f'<button type="button" role="tab" id="tab-{j}-{i+1}" aria-controls="lv-{j}-{i+1}" aria-selected="{"true" if i==0 else "false"}"{"" if i==0 else " tabindex=-1"} data-level="{i+1}">{n} {f'<span class="tab__hitung" data-hitung="{j}-{i+1}">0/3</span>' if i < BUKA else GEMBOK}</button>' for i,n in enumerate(K.LEVEL))
-    panel = ''.join(f'<div class="isi-level" role="tabpanel" id="lv-{j}-{i+1}" aria-labelledby="tab-{j}-{i+1}"{"" if i==0 else " hidden"}>{isi_level(j,i+1)}</div>' for i in range(4))
+    tab = ''.join(f'<button type="button" role="tab" id="tab-{j}-{i+1}" aria-controls="lv-{j}-{i+1}" aria-selected="{"true" if i==0 else "false"}"{"" if i==0 else " tabindex=-1"} data-level="{i+1}">{n} {f'<span class="tab__hitung" data-hitung="{j}-{i+1}">0/{len(K.MODUL[j][i])}</span>' if i < max(BUKA(j), 1) else GEMBOK}</button>' for i,n in enumerate(v['level']))
+    panel = ''.join(f'<div class="isi-level" role="tabpanel" id="lv-{j}-{i+1}" aria-labelledby="tab-{j}-{i+1}"{"" if i==0 else " hidden"}>{isi_level(j,i+1)}</div>' for i in range(NL[j]))
     M = [m for m in MOD if m['jalur']==j]
-    lain = ''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{batu(k)}<span><b>{w["nama"]}</b>{w["kekuatan"]}</span></a>' for k,w in K.JALUR.items() if k!=j)
+    lain = ''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{batu(k)}<span><b>{w["nama"]}</b>{w["kekuatan"]}</span></a>' for k in DEKAT.get(j) or [x for x in K.JALUR if x!=j and K.JALUR[x]['kelompok']==v['kelompok']] for w in [K.JALUR[k]])
+    f = S/f'petak/{j}.md'; buka_ = f'<div class="wadah kotak__catat">{MD(pilah(f.read_text("utf8")))}</div>' if f.exists() else ''
     return f"""<section class="kotak" data-jalur="{j}" aria-labelledby="jdl-{j}">
 <div class="kotak__atas"><div class="kotak__judul"><nav class="jejak" aria-label="Posisi"><a href="index.html">Beranda</a><span>{v['nama']}</span></nav><h1 id="jdl-{j}">{v['nama']}</h1><p>{v['kekuatan']} {v['desk']}</p>{batu(j, malas=False)}<p class="kotak__asal"><b>{v['nama_batu']}</b>, {v['asal']}</p></div>{kurva(j)}</div>
-<div class="posisi" data-posisi="{j}"><div><h2>Posisimu</h2><p class="posisi__besar" data-isi="level">Beginner</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div class="posisi__bisa kosong"><h2 data-isi="judul-bisa">Yang sudah kamu bisa</h2><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h2 data-isi="judul-lanjut">Supaya naik ke Junior</h2><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
-<div class="tab" role="tablist" aria-label="Level {v['nama']}">{tab}</div><div class="lembar">{panel}</div></section>
-<nav class="saudara wadah" aria-label="Batu lain">{lain}</nav>"""
-
-def kotak_bonus(j, G):
-    v = K.BONUS[j]; s = ''
-    for i, n in enumerate(K.LEVEL):
-        s += f'<section aria-labelledby="bn-{i+1}"><h2 id="bn-{i+1}">{n}</h2><p>{E(v["posisi"][i])}</p><ul class="kisi-kartu kisi-kartu--tiga">'+''.join(f'<li class="wb-card wb-card--klik" data-modul-bonus="{m["slug"]}"><h3 class="wb-card__title"><a href="{m["slug"]}.html">{E(m["judul"])}</a></h3><ul class="wb-card__bisa">{"".join(f"<li>{E(x)}</li>" for x in m["bisa"])}</ul><p class="wb-card__status" data-status>{lama(m)[0].upper()+lama(m)[1:]}</p></li>' for m in MODB if m['jalur']==j and m['level']==i+1)+'</ul></section>'
-    jam = round(sum(m['menit'] for m in MODB if m['jalur']==j)/60)
-    return f'''<header class="kepala kepala--pb" data-jalur="{j}"><div class="wadah kepala__dua"><div><h1>{v['nama']}</h1><p>{E(v['kekuatan'])} {E(v['desk'])}</p><p class="kepala__info">12 modul, sekitar {jam} jam. <span data-hitung-bonus="{j}">0 dari 12 modul dikuasai</span>.</p><p class="kepala__aksi"><a class="btn btn--primary btn--lg" data-lanjut-bonus="{j}" href="{MODB[0]['slug']}.html">Mulai dari modul pertama</a></p></div><div class="bab__layar">{G["pb_ikon"]}</div></div></header>
-<div class="lembar baca"><div class="badan"><section aria-labelledby="bn-tahu"><h2 id="bn-tahu">Sebelum mulai</h2><ul class="langkah-proyek"><li>Butuh laptop Windows 10 atau 11 dan Power BI Desktop yang gratis. Tidak perlu akun untuk belajar dan membuat laporannya. <a href="unduhan.html#un-pb">Unduh di sini</a>.</li><li>Datanya toko online yang sama dengan di menu Proyek, tujuh file CSV yang sudah rapi: <a href="latihan/toko-powerbi.zip" download>toko-powerbi.zip</a>.</li><li>Jalur ini tidak punya batu dan tidak punya ujian level. Ukurannya kuis di tiap modul, dan satu dashboard yang jadi di modul terakhir.</li><li>Paling pas dibuka setelah Excel sampai modul PivotTable. Kalau modul Model data &amp; DAX di Excel sudah selesai, level Junior akan terasa ringan.</li></ul></section>{s}</div></div>'''
+<div class="posisi" data-posisi="{j}"><div><h2>Posisimu</h2><p class="posisi__besar" data-isi="level">{lv_nama(j,1)}</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div class="posisi__bisa kosong"><h2 data-isi="judul-bisa">Yang sudah kamu bisa</h2><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h2 data-isi="judul-lanjut">Supaya naik ke {lv_nama(j,2)}</h2><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
+{buka_}<div class="tab" role="tablist" aria-label="Level {v['nama']}" style="--n:{NL[j]}">{tab}</div><div class="lembar">{panel}</div></section>
+<nav class="saudara wadah" aria-label="Petak lain">{lain}</nav>"""
 
 def beranda():
-    slot = ''.join(f'<a class="slot" data-jalur="{j}" href="{RUMAH[j]}.html">{batu(j, malas=False)}<span class="slot__nama">{v["nama"]}</span><span class="slot__kuat">{v["kekuatan"]}</span><span class="ukur" data-ukur="{j}" role="img" aria-label="Kemajuan {v["nama"]}: 0 persen"><i></i></span></a>' for j,v in K.JALUR.items())
-    empat = ''.join(f'<li data-empat="{j}"><img src="assets/batu/{v["batu"]}-4-k.webp" width="240" height="240" alt="" loading="lazy">{v["nama"]}</li>' for j,v in K.JALUR.items())
-    return slot, empat
+    """Petak menurut kelompoknya. Dipakai di beranda situs lengkap dan di halaman penawaran."""
+    s = ''
+    for k, nama, ket in K.KELOMPOK:
+        P = [(j, v) for j, v in K.JALUR.items() if v['kelompok']==k]
+        slot = ''.join(f'<a class="slot" data-jalur="{j}" href="{RUMAH[j]}.html">{batu(j, malas=k!="alat")}<span class="slot__isi"><span class="slot__nama">{v["nama"]}</span><span class="slot__kuat">{v["kekuatan"]}</span><span class="ukur" data-ukur="{j}" role="img" aria-label="Kemajuan {v["nama"]}: 0 persen"><i></i></span></span></a>' for j, v in P)
+        s += f'<section class="kelompok kelompok--{k}" aria-labelledby="kl-{k}"><div class="kelompok__nama"><h2 id="kl-{k}">{nama}</h2><p>{ket}</p></div><div class="nampan" style="--n:{len(P)}">{slot}</div></section>'
+    return s
+def pilih_ujian():
+    def baris(j, i, l):
+        if i >= BUKA(j): return f'<li class="is-kunci"><b>{l}</b>{GEMBOK}</li>'
+        return f'<li data-pilih="{j}-l{i+1}"><b>{l}</b><a class="pilih-ujian__modul" href="{RUMAH[j]}.html"><small data-nilai="modul">0/{len(K.MODUL[j][i])} modul</small></a><a href="ujian.html?level={j}-l{i+1}">Teori<small data-nilai="teori">Belum</small></a><a href="{slug_praktik(j,i+1)}.html">Praktik<small data-nilai="praktik">Belum</small></a></li>'
+    return ''.join(f'<h3 class="pilih-ujian__kelompok">{nama}</h3><div class="pilih-ujian" style="--n:{sum(v["kelompok"]==k for v in K.JALUR.values())}">'+''.join(f'<div data-jalur="{j}"><h4>{v["nama"]}</h4><ul>{"".join(baris(j, i, l) for i, l in enumerate(v["level"]))}</ul></div>' for j, v in K.JALUR.items() if v['kelompok']==k)+'</div>' for k, nama, _ in K.KELOMPOK)
+def peta_belajar():
+    """Langkah tiap peta dari kurikulum.py. Tanda selesainya diisi page.js."""
+    s = ''
+    for x in K.PETA:
+        li = ''
+        for j, lv, ket in x['langkah']:
+            L = [m for m in MOD if m['jalur']==j and m['level']==lv]; terbuka = buka(L[0]); jam = round(sum(m['menit'] for m in L)/60)
+            nama = f'{NAMA[j]} {lv_nama(j, lv)}'; judul = f'<a href="{RUMAH[j]}.html#lv-{lv}">{nama}</a>' if terbuka else f'{nama}{GEMBOK}'
+            li += f'<li class="jalan" data-jalur="{j}" data-jalan="{j}-l{lv}">{kecil(j, lv if NL[j]==4 else lv*2)}<div><h3>{judul}</h3><p>{ket}</p><p class="jalan__isi">{KATA[len(L)].capitalize()} modul, {jam} jam. <span data-jalan-status></span></p></div></li>'
+        jam = round(sum(m['menit'] for j, lv, _ in x['langkah'] for m in MOD if m['jalur']==j and m['level']==lv)/60)
+        s += f'<section class="peta-jalan" aria-labelledby="pj-{x["id"]}"><div class="peta-jalan__nama"><h2 id="pj-{x["id"]}">{x["judul"]}</h2><p>{x["ket"]}</p><p class="peta-jalan__jam">{len(x["langkah"])} langkah, sekitar {jam} jam.</p><p><a class="btn btn--primary" data-peta-lanjut="{x["id"]}" href="{RUMAH[x["langkah"][0][0]]}.html">Mulai</a></p></div><ol class="peta-jalan__baris">{li}</ol></section>'
+    return s
+def tes_ulang():
+    return ''.join(f'<li data-jalur="{j}"><b>{v["nama"]}</b><span>'+''.join(f'<a href="ujian.html?level={j}-l{i+1}">{l}</a>' if i < BUKA(j) else f'<span class="terkunci">{l}{GEMBOK}</span>' for i, l in enumerate(v['level']))+'</span></li>' for j, v in K.JALUR.items())
 
 def navigasi(slug):
     def link(h, no):
         c = ' is-current" aria-current="page' if h['slug']==slug else ''
         return f'<li><a class="side-nav__link{c}" href="{h["slug"]}.html" data-slug="{h["slug"]}"><span class="side-nav__code">{no}</span><span class="side-nav__label">{E(h["judul"])}</span></a></li>'
     s = '<nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list">'+link(MULAI,'')+link(KJ,'')+'</ul>'
-    for j in K.JALUR:
-        L = [m for m in MOD if m['jalur']==j and buka(m)]
-        s += f'<p class="side-nav__group" data-jalur="{j}"><span class="side-nav__group-name">{NAMA[j]}</span><span class="side-nav__count" data-count-for="{j}">0/{len(L)}</span></p><ul class="side-nav__list" data-jalur="{j}">'+''.join(link(m, f'{m["level"]}.{m["nomor"]}') for m in L)+'</ul>'
-    if DEMO: return s+f'</nav><p class="side-nav__lagi">{len(MOD)-sum(map(buka, MOD))} modul lagi dan {len(MODB)} modul Power BI ada di <a href="{LENGKAP}">versi lengkap</a>.</p>'
-    for j in K.BONUS:
-        s += f'<p class="side-nav__group" data-jalur="{j}"><span class="side-nav__group-name">{NAMA[j]}</span><span class="side-nav__count" data-count-for="{j}">0/12</span></p><ul class="side-nav__list" data-jalur="{j}">'+''.join(link(m, f'{m["level"]}.{m["nomor"]}') for m in MODB if m['jalur']==j)+'</ul>'
+    for k, nama, _ in K.KELOMPOK:
+        s += f'<p class="side-nav__kelompok">{nama}</p>'
+        for j, v in K.JALUR.items():
+            if v['kelompok'] != k: continue
+            L = [m for m in MOD if m['jalur']==j and buka(m)]; terbuka = ' open' if any(m['slug']==slug for m in L) or slug==RUMAH[j] or slug.startswith(f'praktik-{RUMAH[j]}-') else ''
+            s += f'<details class="side-nav__petak" data-jalur="{j}"{terbuka}><summary class="side-nav__group"><span class="side-nav__group-name">{NAMA[j]}</span><span class="side-nav__count" data-count-for="{j}">0/{len(L)}</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="{RUMAH[j]}.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak {NAMA[j]}</span></a></li>'+''.join(link(m, f'{m["level"]}.{m["nomor"]}') for m in L)+'</ul></details>'
+    if DEMO: s += f'<p class="side-nav__lagi">{sum(not buka(m) for m in MOD)} modul lagi ada di <a href="{LENGKAP}">versi lengkap</a>.</p>'
     return s+'</nav>'
 
-MENU = [('home','index.html','Beranda'),('proyek','proyek.html','Proyek'),('lembar-kerja','lembar-kerja.html','Lembar kerja'),('ujian','ujian.html','Ujian'),('progres','progres.html','Progres'),('unduhan','unduhan.html','Unduhan')]
+MENU = [('home','index.html','Beranda'),('peta-belajar','peta-belajar.html','Peta belajar'),('proyek','proyek.html','Proyek'),('ujian','ujian.html','Ujian'),('dataset','dataset.html','Dataset'),('progres','progres.html','Progres'),('unduhan','unduhan.html','Unduhan')]
 if DEMO: MENU = [m for m in MENU if m[0]!='proyek']
 def menu(aktif, kelas): return ''.join(f'<a class="{kelas}__link{" is-active" if k==aktif else ""}" data-nav="{k}" href="{u}"{" aria-current=page" if k==aktif else ""}>{n}</a>' for k,u,n in MENU)
 
-ADA = {h['slug'] for h in URUT+MODB if buka(h)} | {slug_praktik(j, lv) for j in K.JALUR for lv in range(1, BUKA+1)} | {RUMAH[j] for j in K.JALUR} | {'index','ujian','progres','unduhan','lembar-kerja','404'}
+ADA = {h['slug'] for h in URUT if buka(h)} | {slug_praktik(j, lv) for j in K.JALUR for lv in range(1, BUKA(j)+1)} | {RUMAH[j] for j in K.JALUR} | {'index','peta-belajar','ujian','dataset','progres','unduhan','lembar-kerja','404'}
 def tutup_tautan(t):
     """Situs jualan: tautan ke halaman yang tidak dibuat jadi teks biasa bergembok."""
     def ganti(m):
@@ -336,8 +361,8 @@ def kuis_ringkas(teks, h, mulai=0):
 BANK = {}
 TAMBAHAN = {m.split('\n',1)[0].strip(): m.split('\n',1)[1] for f in sorted((S/'bank').glob('*.txt')) for m in re.split(r'^## ', f.read_text('utf8'), flags=re.M)[1:]}
 def muat_kuis(h, teks=None):
-    if h['jalur'] in K.BONUS:   # semua 30 soalnya di sumber/bank
-        q = kuis_ringkas(TAMBAHAN[h['slug'][:5]], h); assert len(q['questions'])==K.SOAL_KUIS, (h['slug'], len(q['questions'])); BANK[h['slug'][:5]] = q['questions']; return q
+    if h['slug'][:2] in BARU:   # semua soalnya di sumber/bank
+        q = kuis_ringkas(TAMBAHAN[h['slug'][:5]], h); assert len(q['questions'])==(K.SOAL_KUIS if h['jalur']=='pb' else K.SOAL_KUIS_BARU), (h['slug'], len(q['questions'])); BANK[h['slug'][:5]] = q['questions']; return q
     f = S/f'kuis/{h["slug"][:5]}.json'
     q = kuis_ringkas(teks, h) if teks else json.loads(f.read_text('utf8'))
     assert len(q['questions'])==10, (h['slug'], len(q['questions']))
@@ -351,11 +376,13 @@ def kuis_html(h, q):
     return f'<section class="quiz" id="kuis" data-quiz-id="{q["id"]}" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis {E(h["judul"])}</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{data}</script></section>'
 
 def pager(h):
-    L = [m for m in (MOD+MODB if h['jalur'] else URUT) if buka(m) and (m['jalur']==h['jalur'] or not h['jalur'])]; i = L.index(h); s = '<nav class="pager" aria-label="Modul sebelumnya dan berikutnya">'
+    L = [m for m in (MOD if h['jalur'] else URUT) if buka(m) and (m['jalur']==h['jalur'] or not h['jalur'])]; i = L.index(h); s = '<nav class="pager" aria-label="Modul sebelumnya dan berikutnya">'
     for j,k,t in ((i-1,'prev','Sebelumnya'),(i+1,'next','Berikutnya')):
         if 0<=j<len(L):
-            x=L[j]; s+=f'<a class="pager__link pager__link--{k}" href="{x["slug"]}.html"><span class="pager__hint">{t}{", "+K.LEVEL[x["level"]-1] if x["level"] else ""}</span><span class="pager__title">{E(x["judul"])}</span></a>'
-    if DEMO and h['jalur'] and h is L[-1]: s += f'<a class="pager__link pager__link--next" href="ujian.html?level={h["jalur"]}-l{h["level"]}"><span class="pager__hint">Berikutnya</span><span class="pager__title">Ujian teori {K.LEVEL[h["level"]-1]}</span></a>'
+            x=L[j]; s+=f'<a class="pager__link pager__link--{k}" href="{x["slug"]}.html"><span class="pager__hint">{t}{", "+lv_nama(x["jalur"], x["level"]) if x["level"] else ""}</span><span class="pager__title">{E(x["judul"])}</span></a>'
+    if DEMO and h['jalur'] and h is L[-1]:
+        u = (f'ujian.html?level={h["jalur"]}-l{h["level"]}', f'Ujian teori {lv_nama(h["jalur"], h["level"])}') if BUKA(h['jalur']) else (LENGKAP, 'Lanjutannya ada di versi lengkap')
+        s += f'<a class="pager__link pager__link--next" href="{u[0]}"><span class="pager__hint">Berikutnya</span><span class="pager__title">{u[1]}</span></a>'
     return s+'</nav>'
 
 def halaman_materi(h, G):
@@ -364,7 +391,7 @@ def halaman_materi(h, G):
     t = pilah(f.read_text('utf8')); m = re.match(r'<!--\n(.*?)\n-->\n', t, re.S)
     meta = dict(x.split(': ',1) for x in m[1].split('\n')); isi = t[m.end():]; soal = None
     if '\n===KUIS===\n' in isi: isi, soal = isi.split('\n===KUIS===\n')
-    if h['jalur']=='pb': isi, G = hitung_bonus(isi, G)
+    if h['slug'][:2] in BARU: isi, G = hitung_bonus(isi, G)
     if md: isi = dari_md(isi, h, G)
     if h is KJ: isi += kunci_baru()
     else: isi = sisipkan(isi, h, G)
@@ -374,15 +401,14 @@ def halaman_materi(h, G):
     else: lead = E(meta['ringkas'])
     isi = siapkan(tautkan(isi, h), G); j = h['jalur']
     if j:
-        q = muat_kuis(h, soal); jejak = f'<nav class="jejak" aria-label="Posisi"><a href="{RUMAH[j]}.html">{NAMA[j]}</a><span>{K.LEVEL[h["level"]-1]}</span><span>Modul {h["nomor"]} dari 3</span></nav>'
+        q = muat_kuis(h, soal); jejak = f'<nav class="jejak" aria-label="Posisi"><a href="{RUMAH[j]}.html">{NAMA[j]}</a><span>{lv_nama(j, h["level"])}</span><span>Modul {h["nomor"]} dari {h["dari"]}</span></nav>'
         bisa = f'<div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul>{"".join(f"<li>{E(x)}</li>" for x in h["bisa"])}</ul></div>'
-        if j in K.JALUR: sisi = f'<div class="bab__batu">{batu(j, malas=False)}<p><b data-tahap-untuk="{j}">Bongkahan</b><br><span data-langkah-untuk="{j}">0 dari {K.LANGKAH} langkah {NAMA[j]}</span></p></div>'
-        if j in K.BONUS: sisi = f'<div class="bab__batu bab__layar">{G["pb_ikon"]}<p><b data-hitung-bonus="{j}">0 dari 12 modul dikuasai</b></p></div>'
+        sisi = f'<div class="bab__batu">{batu(j, malas=False)}<p><b data-tahap-untuk="{j}">Bongkahan</b><br><span data-langkah-untuk="{j}">0 dari {K.langkah(j)} langkah {NAMA[j]}</span></p></div>'
         info = f'<p class="bab__info">Sekitar {lama(h)}, sudah termasuk latihan dan kuis.</p>'
         selesai = f'<section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal {K.AMBANG_KUIS} dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section>'
         ekor = selesai + kuis_html(h, q)
     else:
-        jejak = bisa = info = ''; sisi = '' if h is KJ else '<div class="bab__batu bab__empat">'+''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{batu(k, malas=False)}{NAMA[k]}</a>' for k in K.JALUR)+'</div>'; ekor = '' if h is KJ else '<section class="selesai"><h2>Siap mulai?</h2><p>Pilih satu batu dulu. Kalau bingung, mulai dari Excel.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="excel.html">Buka Excel</a></div></section>'
+        jejak = bisa = info = ''; sisi = '' if h is KJ else '<div class="bab__batu bab__sepuluh">'+''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{kecil(k, 0)}{NAMA[k]}</a>' for k in K.JALUR)+'</div>'; ekor = '' if h is KJ else '<section class="selesai"><h2>Siap mulai?</h2><p>Pilih satu petak, atau ikuti peta belajar kalau bingung mulai dari mana.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="peta-belajar.html">Buka peta belajar</a></div></section>'
     utama = f"""<header class="bab"><div class="wadah bab__isi"><div>{jejak}<h1>{judul}</h1><p class="bab__lead">{lead}</p>{bisa}{info}</div>{sisi}</div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi">{daftar_isi(isi, bool(j))}</aside><div><article class="prose">{isi}</article>{ekor}{pager(h)}</div></div></div>"""
     skrip = ('<script type="module" src="assets/quiz.js" blocking="render"></script>' if j else '')+('<script type="module" src="assets/lab.js"></script>' if 'data-lab=' in isi else '')+('<script type="module" src="assets/latihan.js"></script>' if 'class="isian"' in isi else '')
@@ -398,14 +424,14 @@ def isian(L):
 
 def halaman_praktik(j, lv, G):
     """Ujian praktik satu level. Soalnya dari sumber/praktik/<jalur>-l<level>.md, kuncinya dihitung ulang tiap kali dibangun."""
-    awal, L = ujian_praktik.baca(S/f'praktik/{j}-l{lv}.md', pilah); assert len(L)==K.SOAL_PRAKTIK, (j, lv, len(L)); n = K.LEVEL[lv-1]; isi = ''
+    awal, L = ujian_praktik.baca(S/f'praktik/{j}-l{lv}.md', pilah); assert len(L)==K.SOAL_PRAKTIK, (j, lv, len(L)); n = lv_nama(j, lv); isi = ''
     for i, s in enumerate(L, 1):
         kotak_ = lab(s['sql'], f'P-{j}-l{lv}.{i}', s['db']) if s['sql'] else isian(s['isian'])
         kunci = f'{blok(s["sql"],"sql")}<div class="lab__hasil lab__hasil--diam">{tabel_hasil(*jalankan_sql(s["sql"], TOKO if s["db"]=="toko" else None))}</div>' if s['sql'] else ''
         isi += f'<section class="tugas" data-tugas="{i}"><h2 id="tugas-{i}">{E(s["judul"])}</h2>{MD(s["teks"])}{kotak_}<div class="tugas__bantu"><button type="button" class="tugas__tombol" data-buka="petunjuk" aria-expanded="false">Petunjuk</button><button type="button" class="tugas__tombol" data-buka="bahas" hidden>Lihat pembahasan, soal ini tidak dihitung</button><button type="button" class="tugas__tombol" data-buka="ulang" hidden>Ulangi soal ini</button></div><div class="tugas__petunjuk" hidden>{MD(s["petunjuk"])}</div><div class="tugas__bahas" hidden><h3 class="tugas__judul">Pembahasan</h3>{kunci}{MD(s["bahas"])}</div></section>'
     isi = re.sub(r'(?<!lab__tabel">)<table>.*?</table>', lambda m: f'<div class="table-wrap">{m[0]}</div>', isi, flags=re.S)
-    isi = siapkan(isi, G); toc = daftar_isi(isi, False); naik = f'naik ke {K.LEVEL[lv]}' if lv<4 else 'menjadikan batunya cincin'
-    utama = f"""<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="{RUMAH[j]}.html">{NAMA[j]}</a><span>{n}</span><span>Ujian praktik</span></nav><h1>Praktik {NAMA[j]} {n}</h1><p class="bab__lead">Delapan soal dengan data seukuran kerja. Benar minimal {K.AMBANG_PRAKTIK}, ditambah lulus teori dan tiga modulnya, untuk {naik}.</p><p class="bab__info">Tidak ada batas waktu. Jawabanmu tersimpan di browser ini, jadi boleh dicicil.</p></div><div class="bab__batu">{batu(j, malas=False)}<p><b data-tahap-untuk="{j}">Bongkahan</b><br><span data-langkah-untuk="{j}">0 dari {K.LANGKAH} langkah {NAMA[j]}</span></p></div></div></header>
+    isi = siapkan(isi, G); toc = daftar_isi(isi, False); naik = f'naik ke {lv_nama(j, lv+1)}' if lv<NL[j] else 'menjadikan batunya cincin'
+    utama = f"""<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="{RUMAH[j]}.html">{NAMA[j]}</a><span>{n}</span><span>Ujian praktik</span></nav><h1>Praktik {NAMA[j]} {n}</h1><p class="bab__lead">Delapan soal dengan data seukuran kerja. Benar minimal {K.AMBANG_PRAKTIK}, ditambah lulus teori dan menguasai modulnya, untuk {naik}.</p><p class="bab__info">Tidak ada batas waktu. Jawabanmu tersimpan di browser ini, jadi boleh dicicil.</p></div><div class="bab__batu">{batu(j, malas=False)}<p><b data-tahap-untuk="{j}">Bongkahan</b><br><span data-langkah-untuk="{j}">0 dari {K.langkah(j)} langkah {NAMA[j]}</span></p></div></div></header>
 <div class="lembar baca" data-praktik="{j}-l{lv}"><div class="baca__kisi"><aside aria-label="Daftar soal">{toc.replace('Di halaman ini','Daftar soal')}</aside><div><article class="prose">{MD(awal)}{isi}</article>
 <section class="selesai" id="nilai" aria-live="polite"><h2 data-nilai-judul>Belum ada yang benar</h2><p data-nilai-ket>Benar minimal {K.AMBANG_PRAKTIK} dari 8 untuk lulus praktik.</p><div class="selesai__aksi"><a class="btn btn--primary" href="{RUMAH[j]}.html" data-nilai-tombol>Kembali ke {NAMA[j]}</a><button type="button" class="btn btn--ghost" id="praktik-ulang">Kosongkan semua jawaban</button></div></section></div></div></div>"""
     rakit(slug_praktik(j,lv), f'Praktik {NAMA[j]} {n} | Belajar Data &amp; HR', f'Ujian praktik {NAMA[j]} level {n}: delapan soal dengan data seukuran kerja.', j, utama, skrip='<script type="module" src="assets/praktik.js" blocking="render"></script>'+('<script type="module" src="assets/lab.js"></script>' if 'data-lab=' in isi else ''))
@@ -445,13 +471,15 @@ def daftar_proyek(L):
 
 def kunci_baru():
     s=''
-    for k in ('da','sq','py','hr','pb'):
+    for k in K.JALUR:
         for kode,judul,L,m in sorted(KUNCI.get(k,[]), key=lambda x: x[0]):
             s += f'<h2>{kode} {E(judul)}</h2>' + ''.join(f'<div class="jwb" data-soal="{m} {no}"><p><strong>Soal {no.split(".")[-1]}</strong></p>{q}<details><summary>Lihat jawaban</summary>{a}</details></div>' for no,q,a in L)
     return s
 
-JUDUL = {'index':('Belajar Data &amp; HR: empat batu, empat kekuatan','Belajar Excel, SQL, Python, dan HR dari Beginner sampai Senior. Tiap modul mengasah batunya, dari bongkahan sampai jadi cincin.'),
- 'lembar-kerja':('Lembar kerja | Belajar Data &amp; HR','File Excel latihan per modul.'),'ujian':('Ujian | Belajar Data &amp; HR','Ujian naik level untuk tiap batu dan ujian akhir campuran.'),
+JUDUL = {'index':('Belajar Data &amp; HR: sepuluh petak, sepuluh batu','Excel, SQL, Python, Power BI, Statistik, EDA, HR, Marketing, Sales, dan Keuangan. Tiap petak berdiri sendiri, dari dasar sampai bisa dipakai kerja.'),
+ 'peta-belajar':('Peta belajar | Belajar Data &amp; HR','Urutan belajar yang disarankan: data analyst dari nol, HR analyst, analis bisnis, dan jalur singkat untuk mengulang.'),
+ 'dataset':('Dataset | Belajar Data &amp; HR','Semua data latihan, dengan kamus kolom, konteks, dan pertanyaan untuk dijawab.'),
+ 'lembar-kerja':('Lembar kerja | Belajar Data &amp; HR','File Excel latihan per modul.'),'ujian':('Ujian | Belajar Data &amp; HR','Ujian naik level untuk tiap petak dan ujian akhir campuran.'),
  'proyek':('Proyek | Belajar Data &amp; HR','Sepuluh permintaan yang kabur, data yang besar, dan tidak ada panduan. Dikerjakan seperti di kantor.'),
  'progres':('Progres | Belajar Data &amp; HR','Yang sudah kamu kuasai dan langkah berikutnya.'),'unduhan':('Unduhan | Belajar Data &amp; HR','Tautan resmi untuk Python, SQL, dan Excel, file latihan, dan referensi gratis.')}
 
@@ -502,19 +530,25 @@ def coba():
     kol, baris = jalankan_sql(awal.replace('Aktif','Keluar')); kunci = json.dumps({'kolom':kol,'baris':[list(b) for b in baris],'urut':True}, ensure_ascii=False).replace('<','\\u003c')
     return f'<div class="lab lab--soal" data-lab="sql" data-soal="coba"><div class="lab__kode"><pre><code>{warnai(awal,"sql")}</code></pre></div><div class="lab__hasil">{tabel_hasil(*jalankan_sql(awal))}</div><script type="application/json" class="lab__kunci">{kunci}</script></div>'
 def peta():
+    """Isi semua petak. Yang bisa dibuka di situs jualan berupa tautan."""
     s = ''
-    for lv, n in enumerate(K.LEVEL, 1):
-        def judul(m): return f'<a href="{m["slug"]}.html">{E(m["judul"])}</a>' if buka(m) else E(m['judul'])
-        sel = ''.join(f'<li class="peta__sel" data-jalur="{j}">{kecil(j, lv)}<div><h4>{NAMA[j]}</h4><ul>{"".join(f"<li>{judul(m)}</li>" for m in MOD if m["jalur"]==j and m["level"]==lv)}</ul></div></li>' for j in K.JALUR)
-        s += f'<section class="peta__level{" is-gratis" if lv<=BUKA else ""}" aria-labelledby="pt-{lv}"><div class="peta__nama"><h3 id="pt-{lv}">{n}</h3><p>{jam([m for m in MOD if m["level"]==lv])} jam</p><p class="peta__akses">{"Gratis" if lv<=BUKA else "Versi lengkap"}</p></div><ul class="peta__baris">{sel}</ul></section>'
+    def judul(m): return f'<a href="{m["slug"]}.html">{E(m["judul"])}</a>' if buka(m) else E(m['judul'])
+    for k, nama, ket in K.KELOMPOK:
+        s += f'<section class="isi-petak" aria-labelledby="ip-{k}"><h3 id="ip-{k}">{nama}</h3><ul>'
+        for j, v in K.JALUR.items():
+            if v['kelompok'] != k: continue
+            L = [m for m in MOD if m['jalur']==j]; n = sum(map(buka, L))
+            s += f'<li data-jalur="{j}">{kecil(j, 4)}<div><h4>{v["nama"]}</h4><p>{len(L)} modul, {jam(L)} jam. <b>{KATA[n].capitalize()} modul gratis.</b></p><ul>{"".join(f"<li>{judul(m)}</li>" for m in L)}</ul></div></li>'
+        s += '</ul></section>'
     return s
 def banding(isi):
-    P = [m for m in MOD if m['level']<=BUKA]; lk = [f.name for f in (AKAR/'lembar-kerja').glob('lk-*.xlsx')]; u = len(K.JALUR)
-    R = [('Modul', len(P), f'{len(MOD)}, ditambah {len(MODB)} modul Power BI'), ('Lama belajar', f'{jam(P)} jam', f'{jam(MOD)+jam(MODB)} jam'),
-         ('Soal kuis', ribu(len(P)*K.SOAL_KUIS), ribu((len(MOD)+len(MODB))*K.SOAL_KUIS)), ('Ujian naik level', 2*u*BUKA, 2*u*len(K.LEVEL)), ('Soal ujian praktik', u*BUKA*K.SOAL_PRAKTIK, u*len(K.LEVEL)*K.SOAL_PRAKTIK),
+    P = [m for m in MOD if buka(m)]; lk = [f.name for f in (AKAR/'lembar-kerja').glob('lk-*.xlsx')]; nu = sum(BUKA(j) for j in K.JALUR); U = sum(NL.values())
+    soal = lambda L: sum(30 if m['slug'][:2] not in BARU or m['slug'][:2]=='pb' else K.SOAL_KUIS_BARU for m in L)
+    R = [('Petak', 'Sepuluh, sebagian isinya', 'Sepuluh, seluruhnya'), ('Modul', len(P), len(MOD)), ('Lama belajar', f'{jam(P)} jam', f'{jam(MOD)} jam'), ('Soal kuis', ribu(soal(P)), ribu(soal(MOD))),
+         ('Ujian naik level', 2*nu, 2*U), ('Soal ujian praktik', nu*K.SOAL_PRAKTIK, U*K.SOAL_PRAKTIK),
          ('Lembar kerja Excel', sum(any(x.startswith('lk-'+m['slug'][:5]) for m in P) for x in lk), len(lk)), ('Proyek tanpa panduan', 'Tidak ada', len(PROYEK))]
     if isi['harga']: R.append(('Harga', 'Gratis', E(isi['harga'])))
-    return '<table class="banding"><thead><tr><td></td><th scope="col">Versi gratis</th><th scope="col">Versi lengkap</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a,b,c in R)+'</tbody></table>'
+    return ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a,b,c in R)
 def beli(isi):
     """Kotak pembelian. Tanpa nomor WhatsApp, versi lengkapnya ditulis belum dibuka. Tanpa harga, tombolnya jadi Tanya."""
     besar = lambda t: f'<p class="tawar__harga">{t}</p>'
@@ -526,9 +560,9 @@ def halaman_penawaran():
     isi = tomllib.loads((S/'penawaran/isi.toml').read_text('utf8')); kosong = [k for k in ('harga','wa') if not isi[k]]
     if kosong: print('masih kosong di sumber/penawaran/isi.toml:', ', '.join(kosong))
     proyeknya = ''.join(f'<li><b>{E(p["judul"])}</b><span>{p["tingkat"]}, {p["jam"]}</span></li>' for t in ('Junior','Intermediate','Senior') for p in PROYEK if p['tingkat']==t)
-    d = dict(slot=beranda()[0], coba=coba(), peta=peta(), pb=''.join(f'<li>{E(m["judul"])}</li>' for m in MODB), jam_pb=str(jam(MODB)), dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, banding=banding(isi), beli=beli(isi))
+    d = dict(slot=beranda(), coba=coba(), peta=peta(), n_modul=str(len(MOD)), n_gratis=str(sum(map(buka, MOD))), dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, banding=banding(isi), beli=beli(isi))
     u = pilah((S/'penawaran/index.html').read_text('utf8')); u = re.sub(r'\{\{(\w+)\}\}', lambda m: d[m[1]], u)
-    rakit('index', 'Belajar Data &amp; HR: Excel, SQL, Python, dan HR dari nol', 'Materi belajar mandiri berbahasa Indonesia dengan latihan yang langsung diperiksa. Level Beginner keempat jalurnya gratis, tanpa daftar.', '', u, skrip='<script type="module" src="assets/lab.js"></script><script type="module" src="assets/jual.js"></script>')
+    rakit('index', 'Belajar Data &amp; HR: sepuluh petak dari Excel sampai Keuangan', 'Materi belajar mandiri berbahasa Indonesia dengan latihan yang langsung diperiksa. Tiap petak bisa dicoba gratis, tanpa daftar.', '', u, skrip='<script type="module" src="assets/lab.js"></script><script type="module" src="assets/jual.js"></script>')
 
 def awan():
     """Pengaturan untuk Cloudflare Pages. Tanpa _redirects, tiap alamat berakhiran .html dialihkan dulu ke alamat tanpa akhiran."""
@@ -544,31 +578,29 @@ PROYEK = []
 def bangun(hanya=None):
     global DB, TOKO
     if DEMO: siapkan_demo()
-    else: buat_db.buat(); buat_data.api(); buat_data.bulanan(); buat_data.proyek()
+    else: buat_db.buat(); buat_data.api(); buat_data.bulanan(); buat_data.proyek(); buat_bisnis.buat()
     DB = sqlite3.connect(AKAR/'latihan/kantor.db'); TOKO = sqlite3.connect(f'file:{AKAR}/latihan/toko-online.db?mode=ro', uri=True); G = gambar.semua()
-    kurang = [h['slug'] for h in MOD+MODB if not any((S/f'konten/{h["slug"]}{x}').exists() for x in ('.md','.html'))]
+    kurang = [h['slug'] for h in MOD if not any((S/f'konten/{h["slug"]}{x}').exists() for x in ('.md','.html'))]
     for j in K.JALUR:
-        for lv in range(1,BUKA+1):
+        for lv in range(1,BUKA(j)+1):
+            if not (S/f'praktik/{j}-l{lv}.md').exists(): kurang.append(f'{j}-l{lv}'); continue
             if not hanya or f'{j}-l{lv}' in hanya: halaman_praktik(j, lv, G)
-    for h in MOD+MODB:
+    for h in MOD:
         if not buka(h) or h['slug'] in kurang or (hanya and h['slug'][:5] not in hanya): continue
         halaman_materi(h, G)
     if hanya: return print('sebagian:', hanya)
     for h in (MULAI, KJ): halaman_materi(h, G)
-    PROYEK[:] = proyek.semua(); slot, empat = beranda(); n = sum(len(x) for k,x in BANK.items() if k[:2] in K.JALUR)
-    pilih = ''.join(f'<div data-jalur="{j}"><h3>{NAMA[j]}</h3><ul>'+''.join(f'<li data-pilih="{j}-l{i+1}"><b>{l}</b><a class="pilih-ujian__modul" href="{RUMAH[j]}.html"><small data-nilai="modul">0/3 modul</small></a><a href="ujian.html?level={j}-l{i+1}">Teori<small data-nilai="teori">Belum</small></a><a href="{slug_praktik(j,i+1)}.html">Praktik<small data-nilai="praktik">Belum</small></a></li>' if i<BUKA else f'<li class="is-kunci"><b>{l}</b>{GEMBOK}</li>' for i,l in enumerate(K.LEVEL))+'</ul></div>' for j in K.JALUR)
+    PROYEK[:] = proyek.semua(); n = sum(map(len, BANK.values()))
     for s,(ju,r) in JUDUL.items():
         if DEMO and s in ('index','proyek'): continue
         u = pilah((S/f'halaman/{s}.html').read_text('utf8'))
-        for a,b in dict(slot=slot, empat=empat, pilih=pilih, proyek=daftar_proyek(PROYEK), kamus_toko=kamus_toko(), jml_soal=f"{n:,}".replace(",","."), jam=str(sum(m['menit'] for m in MOD)//60)).items(): u = u.replace('{{'+a+'}}', b)
+        for a,b in dict(slot=beranda(), pilih=pilih_ujian(), jalan=peta_belajar(), tes=tes_ulang(), dataset=kamus.halaman(DEMO), jml_modul=str(len(MOD)), jml_petak=str(len(K.JALUR)), proyek=daftar_proyek(PROYEK), kamus_toko=kamus_toko(), jml_soal=f"{n:,}".replace(",","."), jam=str(sum(m['menit'] for m in MOD)//60)).items(): u = u.replace('{{'+a+'}}', b)
         u = re.sub(r'\{\{ukuran:([^}]+)\}\}', lambda m: (lambda b: f'{b/1048576:.1f} MB'.replace('.',',') if b >= 1048576 else f'{b/1024:.0f} KB' if b >= 1024 else f'{b} byte')((AKAR/m[1]).stat().st_size), u)
         rakit(s, ju, r, '', u, skrip='<script type="module" src="assets/quiz.js" blocking="render"></script>' if s=='ujian' else '')
     rakit('404', 'Halaman tidak ada | Belajar Data &amp; HR', 'Halaman yang kamu buka tidak ada.', '', pilah((S/'halaman/404.html').read_text('utf8')))
     if DEMO: halaman_penawaran()
     for p in [] if DEMO else PROYEK: halaman_proyek(p, G)
-    if not DEMO: rakit('power-bi', 'Power BI | Belajar Data &amp; HR', E(K.BONUS['pb']['kekuatan']+' '+K.BONUS['pb']['desk']), 'pb', kotak_bonus('pb', G))
-    for j,s in RUMAH.items():
-        if j in K.JALUR: rakit(s, f'{NAMA[j]} | Belajar Data &amp; HR', E(K.JALUR[j]['kekuatan']+' '+K.JALUR[j]['desk']), j, kotak(j))
+    for j,s in RUMAH.items(): rakit(s, f'{NAMA[j]} | Belajar Data &amp; HR', E(K.JALUR[j]['kekuatan']+' '+K.JALUR[j]['desk']), j, kotak(j))
     (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
     notebook()
     if DEMO: salin_rujukan()
@@ -576,26 +608,27 @@ def bangun(hanya=None):
     tautan_lembar()
     if DEMO: nama_simpanan(); periksa_alamat()
     versi(); awan(); sw(); print('selesai', 'situs jualan:' if DEMO else 'situs lengkap:', len(BANK), 'modul,', sum(map(len,BANK.values())), 'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
-    if not DEMO: subprocess.run([sys.executable, __file__, '--demo'], check=True)
+    if not DEMO and not kurang: subprocess.run([sys.executable, __file__, '--demo'], check=True)
 
 DATA_PY = ('latihan-people-analytics.xlsx','kantor.db','pelamar-per-bulan.zip','eksperimen-pelatihan.csv')   # yang dipakai jalur Python
-NB = ['latihan/python-1-beginner.ipynb','latihan/python-2-junior.ipynb','latihan/python-3-intermediate.ipynb','latihan/python-4-senior.ipynb']
+NB = ['latihan/python-1-beginner.ipynb','latihan/python-2-junior.ipynb','latihan/python-3-intermediate.ipynb','latihan/python-4-senior.ipynb','latihan/python-statistik-eda.ipynb']
 def notebook():
     """Kode jalur Python jadi satu notebook per level. Soal jadi sel kosong untuk diisi."""
     situs=alamat.JUALAN if DEMO else alamat.LENGKAP
     pola=re.compile(r'^(## .*?|### .*?)$|^:::soal (\S+) python\n(.*?)\n---\n.*?^:::$|^```python run( galat)?\n(.*?)^```$',re.S|re.M)
-    for lv in range(BUKA):
-        sel=[]; isinya=''.join(f.read_text('utf8') for f in [S/f'konten/{h["slug"]}.md' for h in MOD if h['jalur']=='py' and h['level']==lv+1] if f.exists())
+    for lv, berkas_nb in enumerate(NB[:1] if DEMO else NB):
+        # empat notebook jalur Python, lalu satu untuk kode di petak Statistik dan EDA
+        M_ = [h for h in MOD if (h['jalur']=='py' and h['level']==lv+1 if lv<4 else h['jalur'] in ('st','ed')) and (S/f'konten/{h["slug"]}.md').exists() and pola.search(pilah((S/f'konten/{h["slug"]}.md').read_text('utf8')))]
+        sel=[]; isinya=''.join((S/f'konten/{h["slug"]}.md').read_text('utf8') for h in M_)
         berkas=json.dumps([x for x in DATA_PY if x in isinya])
         def tambah(jenis,isi):
             c={'cell_type':jenis,'id':f'sel-{len(sel):03d}','metadata':{},'source':isi.strip('\n').splitlines(True)}
             if jenis=='code': c.update(execution_count=None,outputs=[])
             sel.append(c)
-        tambah('markdown',f'# Python {K.LEVEL[lv]}\nNotebook pendamping [{situs}]({situs}). Jalankan sel dari atas ke bawah dengan `Shift + Enter`. Penjelasan tiap kode ada di halaman materinya.')
+        tambah('markdown',f'# Python {K.LEVEL[lv] if lv<4 else "untuk Statistik dan EDA"}\nNotebook pendamping [{situs}]({situs}). Jalankan sel dari atas ke bawah dengan `Shift + Enter`. Penjelasan tiap kode ada di halaman materinya.')
         tambah('code','# Jalankan sel ini dulu: mengunduh file latihan kalau belum ada.\nimport os, urllib.request\n\nSUMBER = "'+alamat.DATA+'"\nfor nama in '+berkas+':\n    if not os.path.exists(nama):\n        minta = urllib.request.Request(SUMBER + nama, headers={"User-Agent": "notebook-latihan"})\n        isi = urllib.request.urlopen(minta, timeout=60).read()\n        with open(nama, "wb") as berkas:\n            berkas.write(isi)\nprint("siap")')
-        for h in MOD:
+        for h in M_:
             f=S/f'konten/{h["slug"]}.md'
-            if h['jalur']!='py' or h['level']!=lv+1 or not f.exists(): continue
             t=pilah(f.read_text('utf8')).split('\n===KUIS===\n')[0]; tambah('markdown',f'# {h["judul"]}\n[Buka materinya]({situs}{h["slug"]}.html)'); tunda=''
             for m in pola.finditer(t):
                 if m[1]: tunda=m[1]; continue
@@ -614,20 +647,22 @@ def katalog():
 // Urutan PAGES, QUIZZES, dan UJIAN dipakai Kunci Progres: isi baru hanya boleh ditambah di akhir.
 export const PAGES = [\n{p}\n];
 export const QUIZZES = [\n{q}\n];
-export const UJIAN = {J([f'{j}-l{i}' for j in K.JALUR for i in range(1,5)])};
+export const UJIAN = {J(K.UJIAN)};
 // Jumlah halaman dan kuis pada Kunci Progres versi lama, supaya kodenya tetap terbaca.
 export const V1 = {J(K.V1)};
 export const V2 = {J(K.V2)};
 export const V3 = {J(K.V3)};
 export const BERKAS = {J({f: cap(f) for f in DATA_BERCAP})};
-export const LEVEL = {J(K.LEVEL)};
-// Level yang halamannya ada di situs ini. Di situs jualan hanya level pertama.
-export const BUKA = {BUKA};
+export const DEMO = {J(DEMO)};
+// Banyak level yang terbuka penuh di tiap petak. Di situs jualan 1 atau 0.
+export const BUKA = {J({j: BUKA(j) for j in K.JALUR})};
+// Halaman yang tidak ada di situs ini.
+export const TERKUNCI = {J([m['slug'] for m in MOD if not buka(m)])};
+export const PETA = {J({x['id']: [f'{j}-l{lv}' for j, lv, _ in x['langkah']] for x in K.PETA})};
 export const TAHAP = {J([list(t) for t in K.TAHAP])};
-export const JALUR = {json.dumps({j:{k:v[k] for k in ('nama','batu','nama_batu','asal','kekuatan','posisi')} for j,v in K.JALUR.items()}, ensure_ascii=False, indent=1)};
+export const JALUR = {json.dumps({j:{k:v[k] for k in ('nama','kelompok','rumah','level','batu','nama_batu','asal','kekuatan','posisi')} for j,v in K.JALUR.items()}, ensure_ascii=False, indent=1)};
 export const DISPLAY_ORDER = {J([h['slug'] for h in URUT])};
-export const PRAKTIK = {J({f'{j}-l{i}': slug_praktik(j,i)+'.html' for j in K.JALUR for i in range(1,5)})};
-export const BONUS = {J({j:{'nama':v['nama'],'rumah':RUMAH[j]+'.html'} for j,v in K.BONUS.items()})};
+export const PRAKTIK = {J({f'{j}-l{i}': slug_praktik(j,i)+'.html' for j in K.JALUR for i in range(1,NL[j]+1)})};
 export const PROYEK = {J([{'id':p['id'],'slug':p['slug'],'judul':p['judul'],'tingkat':p['tingkat'],'angka':len(p['isian']),'rubrik':len(p['rubrik'])} for p in sorted(PROYEK, key=lambda p: p['id'])])};
 export const AMBANG = {J({'kuis':K.AMBANG_KUIS,'ujian':K.AMBANG_UJIAN,'praktik':K.AMBANG_PRAKTIK})};
 export const SOAL_PRAKTIK = {K.SOAL_PRAKTIK};

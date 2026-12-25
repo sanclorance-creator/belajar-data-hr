@@ -13,6 +13,8 @@
 /da-10-power-query.html /da-10-power-query 200
 /da-11-model-data-dan-dax.html /da-11-model-data-dan-dax 200
 /da-12-skenario-dan-peramalan.html /da-12-skenario-dan-peramalan 200
+/dataset.html /dataset 200
+/eda.html /eda 200
 /excel.html /excel 200
 /hr.html /hr 200
 /hr-01-peta-dunia-hr.html /hr-01-peta-dunia-hr 200
@@ -27,8 +29,10 @@
 /hr-10-payroll.html /hr-10-payroll 200
 /hr-11-perencanaan-tenaga-kerja.html /hr-11-perencanaan-tenaga-kerja 200
 /hr-12-desain-organisasi.html /hr-12-desain-organisasi 200
+/keuangan.html /keuangan 200
 /kunci-jawaban.html /kunci-jawaban 200
 /lembar-kerja.html /lembar-kerja 200
+/marketing.html /marketing 200
 /pb-01-laporan-pertama.html /pb-01-laporan-pertama 200
 /pb-02-membersihkan-di-power-query.html /pb-02-membersihkan-di-power-query 200
 /pb-03-visual-yang-tepat.html /pb-03-visual-yang-tepat 200
@@ -41,6 +45,7 @@
 /pb-10-model-yang-cepat.html /pb-10-model-yang-cepat 200
 /pb-11-berbagi-dan-mengamankan.html /pb-11-berbagi-dan-mengamankan 200
 /pb-12-proyek-portofolio.html /pb-12-proyek-portofolio 200
+/peta-belajar.html /peta-belajar 200
 /power-bi.html /power-bi 200
 /praktik-excel-1.html /praktik-excel-1 200
 /praktik-excel-2.html /praktik-excel-2 200
@@ -83,6 +88,7 @@
 /py-11-kode-yang-bisa-dipercaya.html /py-11-kode-yang-bisa-dipercaya 200
 /py-12-proyek-akhir.html /py-12-proyek-akhir 200
 /python.html /python 200
+/sales.html /sales 200
 /sq-01-mengambil-data.html /sq-01-mengambil-data 200
 /sq-02-meringkas-data.html /sq-02-meringkas-data 200
 /sq-03-menggabungkan-tabel.html /sq-03-menggabungkan-tabel 200
@@ -96,5 +102,6 @@
 /sq-11-model-dan-kualitas-data.html /sq-11-model-dan-kualitas-data 200
 /sq-12-kasus-senior.html /sq-12-kasus-senior 200
 /sql.html /sql 200
+/statistik.html /statistik 200
 /ujian.html /ujian 200
 /unduhan.html /unduhan 200

@@ -1,8 +1,8 @@
 // Animasi empat batu lengkap: cincin datang dari empat penjuru, berputar makin rapat, meledak jadi cahaya, lalu berjajar.
 import { JALUR } from './catalog.js'
 
-const URUT = ['da', 'sq', 'py', 'hr']
-const WARNA = { da: [25, 201, 139], sq: [74, 130, 255], py: [255, 156, 26], hr: [255, 82, 56] }
+let URUT = [] // empat petak pertama yang batunya jadi cincin
+const WARNA = { da: [25, 201, 139], sq: [74, 130, 255], py: [255, 156, 26], pb: [232, 190, 40], st: [160, 104, 255], ed: [40, 200, 224], hr: [255, 82, 56], mk: [255, 84, 150], sl: [168, 214, 40], ku: [168, 192, 232] }
 const DIAM = 2 // dari 13 bingkai ayunan (kisi 4 x 4, tiap 5 derajat), nomor yang posisinya sama dengan gambar diam
 const rgba = (w, a) => 'rgba(' + w[0] + ',' + w[1] + ',' + w[2] + ',' + a + ')'
 const jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
@@ -20,6 +20,7 @@ let aktif = false
 export async function tamat(h) {
   if (aktif || h.cincin < 4) return
   aktif = true
+  URUT = Object.values(h.jalur).filter(j => j.tamat).slice(0, 4).map(j => j.jalur)
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches
   const d = el('dialog', 'tamat')
   d.setAttribute('aria-labelledby', 'tamat-judul')
@@ -31,7 +32,7 @@ export async function tamat(h) {
   const judul = el('h2', '', 'Empat batu, lengkap.')
   judul.id = 'tamat-judul'
   const jam = Math.round(h.menit / 60)
-  const ket = el('p', '', 'Excel, SQL, Python, dan HR sudah di tanganmu. ' + h.kuasai + ' modul, sekitar ' + jam + ' jam belajar, selesai ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.')
+  const ket = el('p', '', URUT.map(j => JALUR[j].nama).join(', ').replace(/, ([^,]*)$/, ', dan $1') + ' sudah di tanganmu. ' + h.kuasai + ' modul, sekitar ' + jam + ' jam belajar, selesai ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.')
   const aksi = el('div', 'baris-aksi')
   const ulang = el('button', 'btn btn--ghost', 'Putar lagi')
   ulang.type = 'button'

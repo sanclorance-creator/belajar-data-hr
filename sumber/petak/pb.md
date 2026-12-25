@@ -1,0 +1,1 @@
+**Sebelum mulai.** Butuh laptop Windows 10 atau 11 dan Power BI Desktop yang gratis, tanpa akun. [Unduh di sini](unduhan.html#un-pb). Datanya toko online, tujuh CSV yang sudah rapi: [toko-powerbi.zip](latihan/toko-powerbi.zip). Semua angka di materinya bisa kamu cocokkan.

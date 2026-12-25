@@ -2,15 +2,15 @@
 // Urutan PAGES, QUIZZES, dan UJIAN dipakai Kunci Progres: isi baru hanya boleh ditambah di akhir.
 export const PAGES = [
   {"slug": "00-mulai-di-sini", "jalur": "", "level": 0, "nomor": 0, "code": "Panduan", "title": "Cara main", "minutes": 12, "bisa": []},
-  {"slug": "da-01-apa-itu-data-analyst", "jalur": "da", "level": 1, "nomor": 1, "code": "Excel 1.1", "title": "Apa itu data analyst", "minutes": 45, "bisa": ["Menjelaskan kerja data analyst dengan bahasa sederhana", "Membedakan empat jenis analisis", "Mengubah pertanyaan kabur jadi pertanyaan yang bisa dihitung"]},
-  {"slug": "da-02-excel-fondasi", "jalur": "da", "level": 1, "nomor": 2, "code": "Excel 1.2", "title": "Fondasi Excel", "minutes": 120, "bisa": ["Menyusun data jadi Excel Table yang rapi", "Mengunci sel dengan tanda dolar secara tepat", "Membaca arti pesan error Excel"]},
-  {"slug": "da-03-excel-rumus-inti", "jalur": "da", "level": 1, "nomor": 3, "code": "Excel 1.3", "title": "Rumus inti", "minutes": 150, "bisa": ["Menghitung dengan COUNTIFS, SUMIFS, dan AVERAGEIFS", "Membuat tabel ringkasan dengan satu rumus", "Menulis logika IF bertingkat tanpa bingung"]},
+  {"slug": "da-01-apa-itu-data-analyst", "jalur": "ed", "level": 1, "nomor": 1, "code": "EDA 1.1", "title": "Apa itu data analyst", "minutes": 45, "bisa": ["Menjelaskan kerja data analyst dengan bahasa sederhana", "Membedakan empat jenis analisis", "Mengubah pertanyaan kabur jadi pertanyaan yang bisa dihitung"]},
+  {"slug": "da-02-excel-fondasi", "jalur": "da", "level": 1, "nomor": 1, "code": "Excel 1.1", "title": "Fondasi Excel", "minutes": 120, "bisa": ["Menyusun data jadi Excel Table yang rapi", "Mengunci sel dengan tanda dolar secara tepat", "Membaca arti pesan error Excel"]},
+  {"slug": "da-03-excel-rumus-inti", "jalur": "da", "level": 1, "nomor": 2, "code": "Excel 1.2", "title": "Rumus inti", "minutes": 150, "bisa": ["Menghitung dengan COUNTIFS, SUMIFS, dan AVERAGEIFS", "Membuat tabel ringkasan dengan satu rumus", "Menulis logika IF bertingkat tanpa bingung"]},
   {"slug": "da-04-excel-lookup-tanggal-teks", "jalur": "da", "level": 2, "nomor": 1, "code": "Excel 2.1", "title": "Lookup, tanggal, teks", "minutes": 180, "bisa": ["Mengambil data antartabel dengan VLOOKUP dan INDEX MATCH", "Menghitung usia dan masa kerja", "Memecah dan menggabungkan teks"]},
   {"slug": "da-05-excel-data-cleaning", "jalur": "da", "level": 2, "nomor": 2, "code": "Excel 2.2", "title": "Data cleaning", "minutes": 180, "bisa": ["Menemukan duplikat, spasi liar, dan format campur", "Menstandarkan kategori dengan tabel pemetaan", "Mencatat perubahan supaya bisa diperiksa orang lain"]},
   {"slug": "da-06-excel-pivottable", "jalur": "da", "level": 2, "nomor": 3, "code": "Excel 2.3", "title": "PivotTable", "minutes": 150, "bisa": ["Meringkas ribuan baris tanpa rumus", "Menampilkan persentase dan kelompok umur", "Menghitung turnover rate dengan benar"]},
   {"slug": "da-07-excel-visualisasi-dashboard", "jalur": "da", "level": 3, "nomor": 1, "code": "Excel 3.1", "title": "Visualisasi & dashboard", "minutes": 180, "bisa": ["Memilih grafik dari pertanyaannya", "Merancang dashboard satu halaman", "Mengenali grafik yang menipu"]},
-  {"slug": "da-08-statistik-untuk-analis", "jalur": "da", "level": 3, "nomor": 2, "code": "Excel 3.2", "title": "Statistik untuk analis", "minutes": 180, "bisa": ["Membaca mean, median, dan simpangan baku", "Menguji beda dua kelompok dengan T.TEST", "Melaporkan effect size, bukan cuma p-value"]},
-  {"slug": "da-09-langkah-berikutnya", "jalur": "da", "level": 4, "nomor": 3, "code": "Excel 4.3", "title": "Dari angka ke keputusan", "minutes": 80, "bisa": ["Membedah masalah bisnis jadi pohon pertanyaan", "Merancang dan membaca uji A/B", "Menulis rekomendasi satu halaman"]},
+  {"slug": "da-08-statistik-untuk-analis", "jalur": "st", "level": 2, "nomor": 1, "code": "Statistik 2.1", "title": "Uji statistik di Excel", "minutes": 180, "bisa": ["Membaca mean, median, dan simpangan baku", "Menguji beda dua kelompok dengan T.TEST", "Melaporkan effect size, bukan cuma p-value"]},
+  {"slug": "da-09-langkah-berikutnya", "jalur": "ed", "level": 2, "nomor": 3, "code": "EDA 2.3", "title": "Dari angka ke keputusan", "minutes": 80, "bisa": ["Membedah masalah bisnis jadi pohon pertanyaan", "Merancang dan membaca uji A/B", "Menulis rekomendasi satu halaman"]},
   {"slug": "hr-01-peta-dunia-hr", "jalur": "hr", "level": 1, "nomor": 1, "code": "HR 1.1", "title": "Peta dunia HR", "minutes": 50, "bisa": ["Menjelaskan fungsi-fungsi di dalam HR", "Mengikuti siklus hidup karyawan", "Tahu siapa yang boleh menafsirkan psikotes"]},
   {"slug": "hr-02-rekrutmen-dan-seleksi", "jalur": "hr", "level": 1, "nomor": 2, "code": "HR 1.2", "title": "Rekrutmen & seleksi", "minutes": 75, "bisa": ["Memilih metode seleksi yang terbukti", "Menjalankan wawancara terstruktur", "Menghitung metrik rekrutmen"]},
   {"slug": "hr-03-onboarding-dan-pengembangan", "jalur": "hr", "level": 1, "nomor": 3, "code": "HR 1.3", "title": "Onboarding & pengembangan", "minutes": 70, "bisa": ["Menyusun rencana 30-60-90 hari", "Menganalisis kebutuhan pelatihan", "Mengukur dampak pelatihan"]},
@@ -28,7 +28,7 @@ export const PAGES = [
   {"slug": "py-02-pandas", "jalur": "py", "level": 1, "nomor": 3, "code": "Python 1.3", "title": "Mengenal pandas", "minutes": 80, "bisa": ["Membuka file Excel dan CSV", "Memilih kolom dan menyaring baris", "Membuat kolom baru dari kolom lama"]},
   {"slug": "py-03-meringkas-dan-membersihkan", "jalur": "py", "level": 2, "nomor": 1, "code": "Python 2.1", "title": "Meringkas & membersihkan", "minutes": 95, "bisa": ["Meringkas dengan groupby dan pivot_table", "Menggabungkan tabel dengan merge", "Membereskan data kotor langkah demi langkah"]},
   {"slug": "py-04-grafik-dan-statistik", "jalur": "py", "level": 2, "nomor": 3, "code": "Python 2.3", "title": "Grafik & laporan", "minutes": 90, "bisa": ["Membuat grafik batang, histogram, dan sebar", "Memberi judul yang menyampaikan temuan", "Menyusun laporan bulanan otomatis"]},
-  {"slug": "da-10-power-query", "jalur": "da", "level": 3, "nomor": 3, "code": "Excel 3.3", "title": "Power Query", "minutes": 150, "bisa": ["Menggabungkan banyak file sekaligus", "Mengubah tabel melebar jadi memanjang", "Memperbarui laporan bulanan dengan sekali klik"]},
+  {"slug": "da-10-power-query", "jalur": "da", "level": 3, "nomor": 2, "code": "Excel 3.2", "title": "Power Query", "minutes": 150, "bisa": ["Menggabungkan banyak file sekaligus", "Mengubah tabel melebar jadi memanjang", "Memperbarui laporan bulanan dengan sekali klik"]},
   {"slug": "da-11-model-data-dan-dax", "jalur": "da", "level": 4, "nomor": 1, "code": "Excel 4.1", "title": "Model data & DAX", "minutes": 180, "bisa": ["Menghubungkan tabel lewat relasi", "Menulis measure dengan CALCULATE", "Membandingkan angka antarperiode"]},
   {"slug": "da-12-skenario-dan-peramalan", "jalur": "da", "level": 4, "nomor": 2, "code": "Excel 4.2", "title": "Skenario & peramalan", "minutes": 150, "bisa": ["Menghitung skenario dengan Data Table dan Goal Seek", "Mencari pilihan terbaik dengan Solver", "Meramal dan mengukur kesalahan ramalan"]},
   {"slug": "sq-05-teks-tanggal-kosong", "jalur": "sq", "level": 1, "nomor": 3, "code": "SQL 1.3", "title": "Teks, tanggal, nilai kosong", "minutes": 75, "bisa": ["Membersihkan teks dengan TRIM, UPPER, dan REPLACE", "Menghitung umur dan selisih hari", "Mengisi nilai kosong dengan COALESCE"]},
@@ -41,9 +41,9 @@ export const PAGES = [
   {"slug": "sq-12-kasus-senior", "jalur": "sq", "level": 4, "nomor": 3, "code": "SQL 4.3", "title": "Kasus senior & wawancara", "minutes": 110, "bisa": ["Memecahkan soal gaps and islands", "Menelusuri struktur atasan dengan rekursi", "Menjelaskan jawaban sambil berpikir di wawancara"]},
   {"slug": "py-05-logika-fungsi-error", "jalur": "py", "level": 1, "nomor": 2, "code": "Python 1.2", "title": "Logika, fungsi, dan error", "minutes": 80, "bisa": ["Menulis list comprehension", "Membaca dan menulis file", "Menangani error dengan try dan except"]},
   {"slug": "py-06-tanggal-dan-teks", "jalur": "py", "level": 2, "nomor": 2, "code": "Python 2.2", "title": "Tanggal & teks", "minutes": 80, "bisa": ["Mengolah tanggal dengan .dt dan resample", "Mencari pola teks dengan regex", "Mengubah bentuk tabel dengan melt dan pivot"]},
-  {"slug": "py-07-uji-hipotesis-dan-regresi", "jalur": "py", "level": 3, "nomor": 1, "code": "Python 3.1", "title": "Uji hipotesis & regresi", "minutes": 100, "bisa": ["Memilih uji statistik yang tepat", "Melaporkan selang kepercayaan dan effect size", "Membaca hasil regresi"]},
-  {"slug": "py-08-sql-api-json", "jalur": "py", "level": 3, "nomor": 2, "code": "Python 3.2", "title": "SQL, API, dan JSON", "minutes": 85, "bisa": ["Menjalankan SQL dari Python", "Mengambil data dari API", "Meratakan JSON jadi tabel"]},
-  {"slug": "py-09-laporan-otomatis", "jalur": "py", "level": 3, "nomor": 3, "code": "Python 3.3", "title": "Laporan yang jalan sendiri", "minutes": 90, "bisa": ["Mengolah satu folder berisi banyak file", "Membuat Excel berformat dari Python", "Menjadwalkan skrip di Windows"]},
+  {"slug": "py-07-uji-hipotesis-dan-regresi", "jalur": "st", "level": 2, "nomor": 2, "code": "Statistik 2.2", "title": "Uji hipotesis & regresi di Python", "minutes": 100, "bisa": ["Memilih uji statistik yang tepat", "Melaporkan selang kepercayaan dan effect size", "Membaca hasil regresi"]},
+  {"slug": "py-08-sql-api-json", "jalur": "py", "level": 3, "nomor": 1, "code": "Python 3.1", "title": "SQL, API, dan JSON", "minutes": 85, "bisa": ["Menjalankan SQL dari Python", "Mengambil data dari API", "Meratakan JSON jadi tabel"]},
+  {"slug": "py-09-laporan-otomatis", "jalur": "py", "level": 3, "nomor": 2, "code": "Python 3.2", "title": "Laporan yang jalan sendiri", "minutes": 90, "bisa": ["Mengolah satu folder berisi banyak file", "Membuat Excel berformat dari Python", "Menjadwalkan skrip di Windows"]},
   {"slug": "py-10-machine-learning", "jalur": "py", "level": 4, "nomor": 1, "code": "Python 4.1", "title": "Machine learning", "minutes": 120, "bisa": ["Membagi data latih dan data uji", "Menilai model dengan recall dan precision", "Mengenali model yang bocor dan tidak adil"]},
   {"slug": "py-11-kode-yang-bisa-dipercaya", "jalur": "py", "level": 4, "nomor": 2, "code": "Python 4.2", "title": "Kode yang bisa dipercaya", "minutes": 95, "bisa": ["Menyusun proyek dan lingkungan Python", "Menulis tes otomatis dengan pytest", "Menyimpan riwayat kerja dengan Git"]},
   {"slug": "py-12-proyek-akhir", "jalur": "py", "level": 4, "nomor": 3, "code": "Python 4.3", "title": "Proyek akhir", "minutes": 180, "bisa": ["Membangun alur data dari mentah sampai laporan", "Membuat aplikasi data dengan Streamlit", "Menulis README yang meyakinkan perekrut"]},
@@ -62,18 +62,44 @@ export const PAGES = [
   {"slug": "pb-09-satu-layar-lima-detik", "jalur": "pb", "level": 3, "nomor": 3, "code": "Power BI 3.3", "title": "Satu layar, lima detik", "minutes": 140, "bisa": ["Menyusun layar menurut urutan mata membaca", "Membuat kartu yang punya pembanding", "Menguji dashboard dengan orang sungguhan"]},
   {"slug": "pb-10-model-yang-cepat", "jalur": "pb", "level": 4, "nomor": 1, "code": "Power BI 4.1", "title": "Model yang cepat", "minutes": 150, "bisa": ["Menemukan visual yang lambat dengan Performance Analyzer", "Mengecilkan ukuran model", "Mengurangi measure kembar dengan calculation group"]},
   {"slug": "pb-11-berbagi-dan-mengamankan", "jalur": "pb", "level": 4, "nomor": 2, "code": "Power BI 4.2", "title": "Berbagi dan mengamankan", "minutes": 130, "bisa": ["Membatasi baris yang boleh dilihat tiap orang", "Memilih cara berbagi sesuai lisensinya", "Menjadwalkan pembaruan data"]},
-  {"slug": "pb-12-proyek-portofolio", "jalur": "pb", "level": 4, "nomor": 3, "code": "Power BI 4.3", "title": "Proyek portofolio", "minutes": 180, "bisa": ["Menyelesaikan dashboard dari nol sampai jadi", "Mendokumentasikan model dan keputusanmu", "Menjawab pertanyaan wawancara Power BI"]}
+  {"slug": "pb-12-proyek-portofolio", "jalur": "pb", "level": 4, "nomor": 3, "code": "Power BI 4.3", "title": "Proyek portofolio", "minutes": 180, "bisa": ["Menyelesaikan dashboard dari nol sampai jadi", "Mendokumentasikan model dan keputusanmu", "Menjawab pertanyaan wawancara Power BI"]},
+  {"slug": "st-01-pusat-dan-sebaran", "jalur": "st", "level": 1, "nomor": 1, "code": "Statistik 1.1", "title": "Pusat dan sebaran", "minutes": 80, "bisa": ["Memilih mean, median, atau modus", "Membaca simpangan baku dan kuartil", "Mengenali data yang miring sebelum merata-ratakannya"]},
+  {"slug": "st-02-peluang-dan-distribusi", "jalur": "st", "level": 1, "nomor": 2, "code": "Statistik 1.2", "title": "Peluang dan distribusi", "minutes": 85, "bisa": ["Menghitung peluang dan peluang bersyarat", "Memakai distribusi binomial dan normal", "Menilai apakah sebuah kejadian memang langka"]},
+  {"slug": "st-03-sampel-dan-ketidakpastian", "jalur": "st", "level": 1, "nomor": 3, "code": "Statistik 1.3", "title": "Sampel dan ketidakpastian", "minutes": 85, "bisa": ["Mengambil sampel yang mewakili", "Menghitung selang kepercayaan", "Menentukan jumlah responden"]},
+  {"slug": "st-04-eksperimen-ab", "jalur": "st", "level": 2, "nomor": 3, "code": "Statistik 2.3", "title": "Eksperimen A/B", "minutes": 90, "bisa": ["Menghitung ukuran sampel sebelum mulai", "Membaca hasil lewat selangnya, bukan cuma p-value", "Mengenali uji yang rusak"]},
+  {"slug": "ed-01-kenalan-dengan-data", "jalur": "ed", "level": 1, "nomor": 2, "code": "EDA 1.2", "title": "Kenalan dengan data", "minutes": 75, "bisa": ["Memeriksa file baru dengan daftar periksa yang sama", "Menulis kamus data", "Menemukan baris yang hilang atau kembar"]},
+  {"slug": "ed-02-satu-kolom-dulu", "jalur": "ed", "level": 1, "nomor": 3, "code": "EDA 1.3", "title": "Satu kolom dulu", "minutes": 75, "bisa": ["Membaca bentuk sebaran dari histogram", "Memutuskan nasib pencilan", "Meringkas satu kolom dalam satu kalimat"]},
+  {"slug": "ed-03-membandingkan-kelompok", "jalur": "ed", "level": 2, "nomor": 1, "code": "EDA 2.1", "title": "Membandingkan kelompok", "minutes": 85, "bisa": ["Memilih pembanding yang adil", "Membongkar rata-rata yang menipu", "Membedakan hubungan dan sebab"]},
+  {"slug": "ed-04-waktu-dan-keanehan", "jalur": "ed", "level": 2, "nomor": 2, "code": "EDA 2.2", "title": "Waktu dan keanehan", "minutes": 85, "bisa": ["Memisahkan tren, musim, dan kebetulan", "Menandai hari yang tidak wajar", "Menelusuri penyebabnya sampai ketemu"]},
+  {"slug": "mk-01-corong-pemasaran", "jalur": "mk", "level": 1, "nomor": 1, "code": "Marketing 1.1", "title": "Corong pemasaran", "minutes": 80, "bisa": ["Menghitung CTR, CPC, dan conversion rate", "Menemukan tahap yang paling bocor", "Membandingkan kanal dengan adil"]},
+  {"slug": "mk-02-biaya-dan-hasil-iklan", "jalur": "mk", "level": 1, "nomor": 2, "code": "Marketing 1.2", "title": "Biaya dan hasil iklan", "minutes": 85, "bisa": ["Menghitung CAC dan ROAS", "Mencari ROAS impas dari margin", "Mengenali iklan yang rugi walaupun ramai"]},
+  {"slug": "mk-03-nilai-pelanggan", "jalur": "mk", "level": 1, "nomor": 3, "code": "Marketing 1.3", "title": "Nilai pelanggan", "minutes": 85, "bisa": ["Menghitung CLV dengan dua cara", "Membandingkan CLV dengan CAC", "Menghitung waktu balik modal"]},
+  {"slug": "mk-04-segmentasi-rfm", "jalur": "mk", "level": 2, "nomor": 1, "code": "Marketing 2.1", "title": "Segmentasi pelanggan", "minutes": 85, "bisa": ["Membuat skor RFM", "Memberi nama dan tindakan untuk tiap segmen", "Memeriksa apakah segmennya berguna"]},
+  {"slug": "mk-05-retensi-dan-kohort", "jalur": "mk", "level": 2, "nomor": 2, "code": "Marketing 2.2", "title": "Retensi dan kohort", "minutes": 85, "bisa": ["Membaca tabel kohort", "Menghitung tingkat pembelian ulang", "Membedakan retensi yang membaik dan yang kebetulan"]},
+  {"slug": "mk-06-atribusi-dan-anggaran", "jalur": "mk", "level": 2, "nomor": 3, "code": "Marketing 2.3", "title": "Atribusi dan anggaran", "minutes": 90, "bisa": ["Membandingkan aturan atribusi", "Mengukur dampak iklan dengan kelompok pembanding", "Memindahkan anggaran dengan alasan yang kuat"]},
+  {"slug": "sl-01-membaca-penjualan", "jalur": "sl", "level": 1, "nomor": 1, "code": "Sales 1.1", "title": "Membaca penjualan", "minutes": 80, "bisa": ["Memecah penjualan jadi pesanan dan nilai per pesanan", "Membedakan penjualan kotor dan bersih", "Membandingkan bulan dengan adil"]},
+  {"slug": "sl-02-produk-dan-wilayah", "jalur": "sl", "level": 1, "nomor": 2, "code": "Sales 1.2", "title": "Produk dan wilayah", "minutes": 80, "bisa": ["Mengurutkan produk dengan analisis ABC", "Menemukan produk laku yang tidak untung", "Membandingkan wilayah yang ukurannya beda"]},
+  {"slug": "sl-03-perilaku-pembelian", "jalur": "sl", "level": 1, "nomor": 3, "code": "Sales 1.3", "title": "Perilaku pembelian", "minutes": 80, "bisa": ["Memisahkan pembeli baru dan pembeli lama", "Mencari produk yang dibeli bersamaan", "Mengukur ketergantungan pada sedikit pembeli"]},
+  {"slug": "sl-04-target-dan-tim", "jalur": "sl", "level": 2, "nomor": 1, "code": "Sales 2.1", "title": "Target dan kinerja tim", "minutes": 85, "bisa": ["Menghitung pencapaian dan laju ke target", "Menilai tenaga penjual dengan adil", "Menyusun target yang masuk akal"]},
+  {"slug": "sl-05-pipeline-penjualan", "jalur": "sl", "level": 2, "nomor": 2, "code": "Sales 2.2", "title": "Pipeline penjualan", "minutes": 85, "bisa": ["Menghitung win rate dan lama penjualan", "Menimbang nilai pipeline", "Menemukan tahap yang macet"]},
+  {"slug": "sl-06-meramal-penjualan", "jalur": "sl", "level": 2, "nomor": 3, "code": "Sales 2.3", "title": "Meramal penjualan", "minutes": 90, "bisa": ["Membuat ramalan pembanding yang sederhana", "Memasukkan pola musiman", "Mengukur kesalahan ramalan"]},
+  {"slug": "ku-01-membaca-laba-rugi", "jalur": "ku", "level": 1, "nomor": 1, "code": "Keuangan 1.1", "title": "Membaca laba rugi", "minutes": 80, "bisa": ["Mengikuti uang dari penjualan sampai laba bersih", "Mengubah laporan jadi persentase penjualan", "Menjelaskan kenapa omzet naik tapi laba turun"]},
+  {"slug": "ku-02-margin-dan-titik-impas", "jalur": "ku", "level": 1, "nomor": 2, "code": "Keuangan 1.2", "title": "Margin dan titik impas", "minutes": 80, "bisa": ["Memisahkan biaya tetap dan biaya variabel", "Menghitung titik impas", "Menilai diskon sebelum diberikan"]},
+  {"slug": "ku-03-anggaran-dan-realisasi", "jalur": "ku", "level": 1, "nomor": 3, "code": "Keuangan 1.3", "title": "Anggaran dan realisasi", "minutes": 85, "bisa": ["Menghitung selisih yang menguntungkan dan merugikan", "Memecah selisih jadi harga dan volume", "Menulis penjelasan selisih yang berguna"]},
+  {"slug": "ku-04-arus-kas-dan-neraca", "jalur": "ku", "level": 2, "nomor": 1, "code": "Keuangan 2.1", "title": "Arus kas dan neraca", "minutes": 90, "bisa": ["Membaca neraca dan arus kas", "Menjelaskan kenapa untung tapi kas kosong", "Menghitung berapa bulan kas bertahan"]},
+  {"slug": "ku-05-piutang-dan-persediaan", "jalur": "ku", "level": 2, "nomor": 2, "code": "Keuangan 2.2", "title": "Piutang dan persediaan", "minutes": 80, "bisa": ["Menyusun umur piutang", "Menghitung DSO, DIO, dan DPO", "Menemukan uang yang tertahan"]},
+  {"slug": "ku-06-proyeksi-dan-kelayakan", "jalur": "ku", "level": 2, "nomor": 3, "code": "Keuangan 2.3", "title": "Proyeksi dan kelayakan", "minutes": 90, "bisa": ["Menyusun proyeksi laba dengan asumsi yang jelas", "Menghitung NPV dan waktu balik modal", "Menguji asumsi yang paling berpengaruh"]}
 ];
 export const QUIZZES = [
-  {"id": "da-01", "slug": "da-01-apa-itu-data-analyst", "code": "Excel 1.1", "title": "Apa itu data analyst"},
-  {"id": "da-02", "slug": "da-02-excel-fondasi", "code": "Excel 1.2", "title": "Fondasi Excel"},
-  {"id": "da-03", "slug": "da-03-excel-rumus-inti", "code": "Excel 1.3", "title": "Rumus inti"},
+  {"id": "da-01", "slug": "da-01-apa-itu-data-analyst", "code": "EDA 1.1", "title": "Apa itu data analyst"},
+  {"id": "da-02", "slug": "da-02-excel-fondasi", "code": "Excel 1.1", "title": "Fondasi Excel"},
+  {"id": "da-03", "slug": "da-03-excel-rumus-inti", "code": "Excel 1.2", "title": "Rumus inti"},
   {"id": "da-04", "slug": "da-04-excel-lookup-tanggal-teks", "code": "Excel 2.1", "title": "Lookup, tanggal, teks"},
   {"id": "da-05", "slug": "da-05-excel-data-cleaning", "code": "Excel 2.2", "title": "Data cleaning"},
   {"id": "da-06", "slug": "da-06-excel-pivottable", "code": "Excel 2.3", "title": "PivotTable"},
   {"id": "da-07", "slug": "da-07-excel-visualisasi-dashboard", "code": "Excel 3.1", "title": "Visualisasi & dashboard"},
-  {"id": "da-08", "slug": "da-08-statistik-untuk-analis", "code": "Excel 3.2", "title": "Statistik untuk analis"},
-  {"id": "da-09", "slug": "da-09-langkah-berikutnya", "code": "Excel 4.3", "title": "Dari angka ke keputusan"},
+  {"id": "da-08", "slug": "da-08-statistik-untuk-analis", "code": "Statistik 2.1", "title": "Uji statistik di Excel"},
+  {"id": "da-09", "slug": "da-09-langkah-berikutnya", "code": "EDA 2.3", "title": "Dari angka ke keputusan"},
   {"id": "hr-01", "slug": "hr-01-peta-dunia-hr", "code": "HR 1.1", "title": "Peta dunia HR"},
   {"id": "hr-02", "slug": "hr-02-rekrutmen-dan-seleksi", "code": "HR 1.2", "title": "Rekrutmen & seleksi"},
   {"id": "hr-03", "slug": "hr-03-onboarding-dan-pengembangan", "code": "HR 1.3", "title": "Onboarding & pengembangan"},
@@ -90,7 +116,7 @@ export const QUIZZES = [
   {"id": "py-02", "slug": "py-02-pandas", "code": "Python 1.3", "title": "Mengenal pandas"},
   {"id": "py-03", "slug": "py-03-meringkas-dan-membersihkan", "code": "Python 2.1", "title": "Meringkas & membersihkan"},
   {"id": "py-04", "slug": "py-04-grafik-dan-statistik", "code": "Python 2.3", "title": "Grafik & laporan"},
-  {"id": "da-10", "slug": "da-10-power-query", "code": "Excel 3.3", "title": "Power Query"},
+  {"id": "da-10", "slug": "da-10-power-query", "code": "Excel 3.2", "title": "Power Query"},
   {"id": "da-11", "slug": "da-11-model-data-dan-dax", "code": "Excel 4.1", "title": "Model data & DAX"},
   {"id": "da-12", "slug": "da-12-skenario-dan-peramalan", "code": "Excel 4.2", "title": "Skenario & peramalan"},
   {"id": "sq-05", "slug": "sq-05-teks-tanggal-kosong", "code": "SQL 1.3", "title": "Teks, tanggal, nilai kosong"},
@@ -103,9 +129,9 @@ export const QUIZZES = [
   {"id": "sq-12", "slug": "sq-12-kasus-senior", "code": "SQL 4.3", "title": "Kasus senior & wawancara"},
   {"id": "py-05", "slug": "py-05-logika-fungsi-error", "code": "Python 1.2", "title": "Logika, fungsi, dan error"},
   {"id": "py-06", "slug": "py-06-tanggal-dan-teks", "code": "Python 2.2", "title": "Tanggal & teks"},
-  {"id": "py-07", "slug": "py-07-uji-hipotesis-dan-regresi", "code": "Python 3.1", "title": "Uji hipotesis & regresi"},
-  {"id": "py-08", "slug": "py-08-sql-api-json", "code": "Python 3.2", "title": "SQL, API, dan JSON"},
-  {"id": "py-09", "slug": "py-09-laporan-otomatis", "code": "Python 3.3", "title": "Laporan yang jalan sendiri"},
+  {"id": "py-07", "slug": "py-07-uji-hipotesis-dan-regresi", "code": "Statistik 2.2", "title": "Uji hipotesis & regresi di Python"},
+  {"id": "py-08", "slug": "py-08-sql-api-json", "code": "Python 3.1", "title": "SQL, API, dan JSON"},
+  {"id": "py-09", "slug": "py-09-laporan-otomatis", "code": "Python 3.2", "title": "Laporan yang jalan sendiri"},
   {"id": "py-10", "slug": "py-10-machine-learning", "code": "Python 4.1", "title": "Machine learning"},
   {"id": "py-11", "slug": "py-11-kode-yang-bisa-dipercaya", "code": "Python 4.2", "title": "Kode yang bisa dipercaya"},
   {"id": "py-12", "slug": "py-12-proyek-akhir", "code": "Python 4.3", "title": "Proyek akhir"},
@@ -124,21 +150,58 @@ export const QUIZZES = [
   {"id": "pb-09", "slug": "pb-09-satu-layar-lima-detik", "code": "Power BI 3.3", "title": "Satu layar, lima detik"},
   {"id": "pb-10", "slug": "pb-10-model-yang-cepat", "code": "Power BI 4.1", "title": "Model yang cepat"},
   {"id": "pb-11", "slug": "pb-11-berbagi-dan-mengamankan", "code": "Power BI 4.2", "title": "Berbagi dan mengamankan"},
-  {"id": "pb-12", "slug": "pb-12-proyek-portofolio", "code": "Power BI 4.3", "title": "Proyek portofolio"}
+  {"id": "pb-12", "slug": "pb-12-proyek-portofolio", "code": "Power BI 4.3", "title": "Proyek portofolio"},
+  {"id": "st-01", "slug": "st-01-pusat-dan-sebaran", "code": "Statistik 1.1", "title": "Pusat dan sebaran"},
+  {"id": "st-02", "slug": "st-02-peluang-dan-distribusi", "code": "Statistik 1.2", "title": "Peluang dan distribusi"},
+  {"id": "st-03", "slug": "st-03-sampel-dan-ketidakpastian", "code": "Statistik 1.3", "title": "Sampel dan ketidakpastian"},
+  {"id": "st-04", "slug": "st-04-eksperimen-ab", "code": "Statistik 2.3", "title": "Eksperimen A/B"},
+  {"id": "ed-01", "slug": "ed-01-kenalan-dengan-data", "code": "EDA 1.2", "title": "Kenalan dengan data"},
+  {"id": "ed-02", "slug": "ed-02-satu-kolom-dulu", "code": "EDA 1.3", "title": "Satu kolom dulu"},
+  {"id": "ed-03", "slug": "ed-03-membandingkan-kelompok", "code": "EDA 2.1", "title": "Membandingkan kelompok"},
+  {"id": "ed-04", "slug": "ed-04-waktu-dan-keanehan", "code": "EDA 2.2", "title": "Waktu dan keanehan"},
+  {"id": "mk-01", "slug": "mk-01-corong-pemasaran", "code": "Marketing 1.1", "title": "Corong pemasaran"},
+  {"id": "mk-02", "slug": "mk-02-biaya-dan-hasil-iklan", "code": "Marketing 1.2", "title": "Biaya dan hasil iklan"},
+  {"id": "mk-03", "slug": "mk-03-nilai-pelanggan", "code": "Marketing 1.3", "title": "Nilai pelanggan"},
+  {"id": "mk-04", "slug": "mk-04-segmentasi-rfm", "code": "Marketing 2.1", "title": "Segmentasi pelanggan"},
+  {"id": "mk-05", "slug": "mk-05-retensi-dan-kohort", "code": "Marketing 2.2", "title": "Retensi dan kohort"},
+  {"id": "mk-06", "slug": "mk-06-atribusi-dan-anggaran", "code": "Marketing 2.3", "title": "Atribusi dan anggaran"},
+  {"id": "sl-01", "slug": "sl-01-membaca-penjualan", "code": "Sales 1.1", "title": "Membaca penjualan"},
+  {"id": "sl-02", "slug": "sl-02-produk-dan-wilayah", "code": "Sales 1.2", "title": "Produk dan wilayah"},
+  {"id": "sl-03", "slug": "sl-03-perilaku-pembelian", "code": "Sales 1.3", "title": "Perilaku pembelian"},
+  {"id": "sl-04", "slug": "sl-04-target-dan-tim", "code": "Sales 2.1", "title": "Target dan kinerja tim"},
+  {"id": "sl-05", "slug": "sl-05-pipeline-penjualan", "code": "Sales 2.2", "title": "Pipeline penjualan"},
+  {"id": "sl-06", "slug": "sl-06-meramal-penjualan", "code": "Sales 2.3", "title": "Meramal penjualan"},
+  {"id": "ku-01", "slug": "ku-01-membaca-laba-rugi", "code": "Keuangan 1.1", "title": "Membaca laba rugi"},
+  {"id": "ku-02", "slug": "ku-02-margin-dan-titik-impas", "code": "Keuangan 1.2", "title": "Margin dan titik impas"},
+  {"id": "ku-03", "slug": "ku-03-anggaran-dan-realisasi", "code": "Keuangan 1.3", "title": "Anggaran dan realisasi"},
+  {"id": "ku-04", "slug": "ku-04-arus-kas-dan-neraca", "code": "Keuangan 2.1", "title": "Arus kas dan neraca"},
+  {"id": "ku-05", "slug": "ku-05-piutang-dan-persediaan", "code": "Keuangan 2.2", "title": "Piutang dan persediaan"},
+  {"id": "ku-06", "slug": "ku-06-proyeksi-dan-kelayakan", "code": "Keuangan 2.3", "title": "Proyeksi dan kelayakan"}
 ];
-export const UJIAN = ["da-l1", "da-l2", "da-l3", "da-l4", "sq-l1", "sq-l2", "sq-l3", "sq-l4", "py-l1", "py-l2", "py-l3", "py-l4", "hr-l1", "hr-l2", "hr-l3", "hr-l4"];
+export const UJIAN = ["da-l1", "da-l2", "da-l3", "da-l4", "sq-l1", "sq-l2", "sq-l3", "sq-l4", "py-l1", "py-l2", "py-l3", "py-l4", "hr-l1", "hr-l2", "hr-l3", "hr-l4", "pb-l1", "pb-l2", "pb-l3", "pb-l4", "st-l1", "st-l2", "ed-l1", "ed-l2", "mk-l1", "mk-l2", "sl-l1", "sl-l2", "ku-l1", "ku-l2"];
 // Jumlah halaman dan kuis pada Kunci Progres versi lama, supaya kodenya tetap terbaca.
 export const V1 = {"pages": 19, "quizzes": 17};
 export const V2 = {"pages": 27, "quizzes": 25};
 export const V3 = {"pages": 50, "quizzes": 48, "levels": 16};
-export const BERKAS = {"assets/bank.json": "assets/bank.json?v=b7af9287", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
-export const LEVEL = ["Beginner", "Junior", "Intermediate", "Senior"];
-// Level yang halamannya ada di situs ini. Di situs jualan hanya level pertama.
-export const BUKA = 4;
+export const BERKAS = {"assets/bank.json": "assets/bank.json?v=f6274626", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
+export const DEMO = false;
+// Banyak level yang terbuka penuh di tiap petak. Di situs jualan 1 atau 0.
+export const BUKA = {"da": 4, "sq": 4, "py": 4, "pb": 4, "st": 2, "ed": 2, "hr": 4, "mk": 2, "sl": 2, "ku": 2};
+// Halaman yang tidak ada di situs ini.
+export const TERKUNCI = [];
+export const PETA = {"analis": ["ed-l1", "da-l1", "sq-l1", "st-l1", "da-l2", "sq-l2", "pb-l1", "sl-l1", "pb-l2", "py-l1", "st-l2", "ed-l2"], "hr": ["hr-l1", "da-l1", "hr-l2", "st-l1", "da-l2", "hr-l3", "st-l2", "hr-l4"], "bisnis": ["da-l1", "sl-l1", "mk-l1", "ku-l1", "st-l1", "mk-l2", "sl-l2", "ku-l2", "pb-l1"]};
 export const TAHAP = [["Bongkahan", "Masih berkulit. Warnanya baru mengintip."], ["Dipotong", "Kulitnya mulai lepas, warnanya mulai kelihatan."], ["Dibentuk", "Sudah melengkung, tinggal menghaluskan."], ["Digosok", "Cahaya sudah tembus. Hampir jadi."], ["Jadi cincin", "Dipoles, diikat perak, siap dipakai."]];
 export const JALUR = {
  "da": {
   "nama": "Excel",
+  "kelompok": "alat",
+  "rumah": "excel",
+  "level": [
+   "Beginner",
+   "Junior",
+   "Intermediate",
+   "Senior"
+  ],
   "batu": "bacan",
   "nama_batu": "Bacan",
   "asal": "Halmahera Selatan, Maluku Utara",
@@ -146,12 +209,20 @@ export const JALUR = {
   "posisi": [
    "Merapikan data ke dalam tabel dan menjawab pertanyaan \"berapa\" dengan rumus.",
    "Menggabungkan tabel, membereskan data kotor, dan meringkas ribuan baris dengan PivotTable.",
-   "Membuat dashboard, menguji dugaan dengan statistik, dan mengimpor data tanpa kerja ulang.",
-   "Membangun model data, meramal, menghitung skenario, dan meyakinkan atasan dengan angka."
+   "Membuat dashboard satu halaman dan mengimpor data tanpa kerja ulang.",
+   "Membangun model data, meramal, dan menghitung skenario."
   ]
  },
  "sq": {
   "nama": "SQL",
+  "kelompok": "alat",
+  "rumah": "sql",
+  "level": [
+   "Beginner",
+   "Junior",
+   "Intermediate",
+   "Senior"
+  ],
   "batu": "spiritus",
   "nama_batu": "Spiritus",
   "asal": "Baturaja, Sumatera Selatan",
@@ -165,6 +236,14 @@ export const JALUR = {
  },
  "py": {
   "nama": "Python",
+  "kelompok": "alat",
+  "rumah": "python",
+  "level": [
+   "Beginner",
+   "Junior",
+   "Intermediate",
+   "Senior"
+  ],
   "batu": "wonogiri",
   "nama_batu": "Fire Opal",
   "asal": "Wonogiri, Jawa Tengah",
@@ -172,12 +251,75 @@ export const JALUR = {
   "posisi": [
    "Menulis kode kecil, memahami pesan error, dan membuka data dengan pandas.",
    "Membersihkan, menggabungkan, dan menggambar data tanpa menyentuh Excel.",
-   "Menguji hipotesis, menarik data dari API dan database, dan membuat laporan yang jalan sendiri.",
+   "Menarik data dari API dan database, dan membuat laporan yang jalan sendiri.",
    "Melatih model prediksi, menulis kode yang bisa dipercaya, dan merilis proyek akhir."
+  ]
+ },
+ "pb": {
+  "nama": "Power BI",
+  "kelompok": "alat",
+  "rumah": "power-bi",
+  "level": [
+   "Beginner",
+   "Junior",
+   "Intermediate",
+   "Senior"
+  ],
+  "batu": "belimbing",
+  "nama_batu": "Belimbing",
+  "asal": "Nagan Raya, Aceh",
+  "kekuatan": "Dashboard yang dibuka orang.",
+  "posisi": [
+   "Memuat data, membersihkannya, dan memilih visual yang tepat.",
+   "Menyusun model bintang, menulis measure, dan membuat laporan yang bisa ditelusuri.",
+   "Menguasai CALCULATE, membandingkan waktu, dan merancang satu layar yang terbaca dalam lima detik.",
+   "Mempercepat model, mengatur siapa boleh melihat apa, dan menyelesaikan proyek portofolio."
+  ]
+ },
+ "st": {
+  "nama": "Statistik",
+  "kelompok": "dasar",
+  "rumah": "statistik",
+  "level": [
+   "Dasar",
+   "Lanjut"
+  ],
+  "batu": "kecubung",
+  "nama_batu": "Kecubung",
+  "asal": "Ketapang, Kalimantan Barat",
+  "kekuatan": "Membedakan pola dari kebetulan.",
+  "posisi": [
+   "Meringkas data dengan ukuran yang tepat dan menyebut seberapa pasti angkanya.",
+   "Menguji dugaan, membaca hubungan antarvariabel, dan merancang eksperimen A/B."
+  ]
+ },
+ "ed": {
+  "nama": "EDA",
+  "kelompok": "dasar",
+  "rumah": "eda",
+  "level": [
+   "Dasar",
+   "Lanjut"
+  ],
+  "batu": "kalimaya",
+  "nama_batu": "Kalimaya",
+  "asal": "Lebak, Banten",
+  "kekuatan": "Mengenal data sebelum menyimpulkan.",
+  "posisi": [
+   "Memeriksa file yang baru diterima dan membaca satu kolom sampai tuntas.",
+   "Membandingkan kelompok, menemukan keanehan, dan mengubah temuan jadi rekomendasi."
   ]
  },
  "hr": {
   "nama": "HR",
+  "kelompok": "bisnis",
+  "rumah": "hr",
+  "level": [
+   "Beginner",
+   "Junior",
+   "Intermediate",
+   "Senior"
+  ],
   "batu": "raflesia",
   "nama_batu": "Raflesia",
   "asal": "Bengkulu",
@@ -188,11 +330,61 @@ export const JALUR = {
    "Menganalisis jabatan, menghitung payroll, dan memecahkan kasus turnover dengan data.",
    "Merencanakan tenaga kerja, merancang organisasi, dan jadi mitra bisnis."
   ]
+ },
+ "mk": {
+  "nama": "Marketing",
+  "kelompok": "bisnis",
+  "rumah": "marketing",
+  "level": [
+   "Dasar",
+   "Lanjut"
+  ],
+  "batu": "pancawarna",
+  "nama_batu": "Pancawarna",
+  "asal": "Garut, Jawa Barat",
+  "kekuatan": "Tahu iklan mana yang membawa pembeli.",
+  "posisi": [
+   "Membaca corong, biaya, dan nilai pelanggan tanpa tertipu angka yang terlihat bagus.",
+   "Mengelompokkan pelanggan, mengukur retensi, dan membagi anggaran iklan."
+  ]
+ },
+ "sl": {
+  "nama": "Sales",
+  "kelompok": "bisnis",
+  "rumah": "sales",
+  "level": [
+   "Dasar",
+   "Lanjut"
+  ],
+  "batu": "solar",
+  "nama_batu": "Bio Solar",
+  "asal": "Nagan Raya, Aceh",
+  "kekuatan": "Menjelaskan kenapa penjualan naik atau turun.",
+  "posisi": [
+   "Memecah penjualan jadi bagian yang bisa dijelaskan: pesanan, produk, wilayah, dan pembeli.",
+   "Menilai target dengan adil, membaca pipeline, dan meramal penjualan."
+  ]
+ },
+ "ku": {
+  "nama": "Keuangan",
+  "kelompok": "bisnis",
+  "rumah": "keuangan",
+  "level": [
+   "Dasar",
+   "Lanjut"
+  ],
+  "batu": "es",
+  "nama_batu": "Kecubung Es",
+  "asal": "Pontianak, Kalimantan Barat",
+  "kekuatan": "Omzet naik belum tentu untung.",
+  "posisi": [
+   "Membaca laba rugi, menghitung titik impas, dan menjelaskan selisih anggaran.",
+   "Mengikuti uangnya sampai ke kas, memeriksa piutang, dan menilai sebuah rencana."
+  ]
  }
 };
-export const DISPLAY_ORDER = ["00-mulai-di-sini", "da-01-apa-itu-data-analyst", "da-02-excel-fondasi", "da-03-excel-rumus-inti", "da-04-excel-lookup-tanggal-teks", "da-05-excel-data-cleaning", "da-06-excel-pivottable", "da-07-excel-visualisasi-dashboard", "da-08-statistik-untuk-analis", "da-10-power-query", "da-11-model-data-dan-dax", "da-12-skenario-dan-peramalan", "da-09-langkah-berikutnya", "sq-01-mengambil-data", "sq-02-meringkas-data", "sq-05-teks-tanggal-kosong", "sq-03-menggabungkan-tabel", "sq-06-subquery-dan-himpunan", "sq-07-merancang-tabel", "sq-04-query-bertingkat", "sq-08-window-function", "sq-09-kohort-dan-funnel", "sq-10-query-cepat", "sq-11-model-dan-kualitas-data", "sq-12-kasus-senior", "py-01-dasar-python", "py-05-logika-fungsi-error", "py-02-pandas", "py-03-meringkas-dan-membersihkan", "py-06-tanggal-dan-teks", "py-04-grafik-dan-statistik", "py-07-uji-hipotesis-dan-regresi", "py-08-sql-api-json", "py-09-laporan-otomatis", "py-10-machine-learning", "py-11-kode-yang-bisa-dipercaya", "py-12-proyek-akhir", "hr-01-peta-dunia-hr", "hr-02-rekrutmen-dan-seleksi", "hr-03-onboarding-dan-pengembangan", "hr-04-manajemen-kinerja", "hr-05-kompensasi-dan-aturan-ketenagakerjaan", "hr-06-engagement-dan-hubungan-karyawan", "hr-09-analisis-jabatan", "hr-10-payroll", "hr-07-people-analytics", "hr-11-perencanaan-tenaga-kerja", "hr-12-desain-organisasi", "hr-08-karier-dan-portofolio", "kunci-jawaban"];
-export const PRAKTIK = {"da-l1": "praktik-excel-1.html", "da-l2": "praktik-excel-2.html", "da-l3": "praktik-excel-3.html", "da-l4": "praktik-excel-4.html", "sq-l1": "praktik-sql-1.html", "sq-l2": "praktik-sql-2.html", "sq-l3": "praktik-sql-3.html", "sq-l4": "praktik-sql-4.html", "py-l1": "praktik-python-1.html", "py-l2": "praktik-python-2.html", "py-l3": "praktik-python-3.html", "py-l4": "praktik-python-4.html", "hr-l1": "praktik-hr-1.html", "hr-l2": "praktik-hr-2.html", "hr-l3": "praktik-hr-3.html", "hr-l4": "praktik-hr-4.html"};
-export const BONUS = {"pb": {"nama": "Power BI", "rumah": "power-bi.html"}};
+export const DISPLAY_ORDER = ["00-mulai-di-sini", "da-02-excel-fondasi", "da-03-excel-rumus-inti", "da-04-excel-lookup-tanggal-teks", "da-05-excel-data-cleaning", "da-06-excel-pivottable", "da-07-excel-visualisasi-dashboard", "da-10-power-query", "da-11-model-data-dan-dax", "da-12-skenario-dan-peramalan", "sq-01-mengambil-data", "sq-02-meringkas-data", "sq-05-teks-tanggal-kosong", "sq-03-menggabungkan-tabel", "sq-06-subquery-dan-himpunan", "sq-07-merancang-tabel", "sq-04-query-bertingkat", "sq-08-window-function", "sq-09-kohort-dan-funnel", "sq-10-query-cepat", "sq-11-model-dan-kualitas-data", "sq-12-kasus-senior", "py-01-dasar-python", "py-05-logika-fungsi-error", "py-02-pandas", "py-03-meringkas-dan-membersihkan", "py-06-tanggal-dan-teks", "py-04-grafik-dan-statistik", "py-08-sql-api-json", "py-09-laporan-otomatis", "py-10-machine-learning", "py-11-kode-yang-bisa-dipercaya", "py-12-proyek-akhir", "pb-01-laporan-pertama", "pb-02-membersihkan-di-power-query", "pb-03-visual-yang-tepat", "pb-04-model-bintang", "pb-05-measure-pertama", "pb-06-laporan-yang-bisa-ditelusuri", "pb-07-calculate-dan-konteks", "pb-08-membandingkan-waktu", "pb-09-satu-layar-lima-detik", "pb-10-model-yang-cepat", "pb-11-berbagi-dan-mengamankan", "pb-12-proyek-portofolio", "st-01-pusat-dan-sebaran", "st-02-peluang-dan-distribusi", "st-03-sampel-dan-ketidakpastian", "da-08-statistik-untuk-analis", "py-07-uji-hipotesis-dan-regresi", "st-04-eksperimen-ab", "da-01-apa-itu-data-analyst", "ed-01-kenalan-dengan-data", "ed-02-satu-kolom-dulu", "ed-03-membandingkan-kelompok", "ed-04-waktu-dan-keanehan", "da-09-langkah-berikutnya", "hr-01-peta-dunia-hr", "hr-02-rekrutmen-dan-seleksi", "hr-03-onboarding-dan-pengembangan", "hr-04-manajemen-kinerja", "hr-05-kompensasi-dan-aturan-ketenagakerjaan", "hr-06-engagement-dan-hubungan-karyawan", "hr-09-analisis-jabatan", "hr-10-payroll", "hr-07-people-analytics", "hr-11-perencanaan-tenaga-kerja", "hr-12-desain-organisasi", "hr-08-karier-dan-portofolio", "mk-01-corong-pemasaran", "mk-02-biaya-dan-hasil-iklan", "mk-03-nilai-pelanggan", "mk-04-segmentasi-rfm", "mk-05-retensi-dan-kohort", "mk-06-atribusi-dan-anggaran", "sl-01-membaca-penjualan", "sl-02-produk-dan-wilayah", "sl-03-perilaku-pembelian", "sl-04-target-dan-tim", "sl-05-pipeline-penjualan", "sl-06-meramal-penjualan", "ku-01-membaca-laba-rugi", "ku-02-margin-dan-titik-impas", "ku-03-anggaran-dan-realisasi", "ku-04-arus-kas-dan-neraca", "ku-05-piutang-dan-persediaan", "ku-06-proyeksi-dan-kelayakan", "kunci-jawaban"];
+export const PRAKTIK = {"da-l1": "praktik-excel-1.html", "da-l2": "praktik-excel-2.html", "da-l3": "praktik-excel-3.html", "da-l4": "praktik-excel-4.html", "sq-l1": "praktik-sql-1.html", "sq-l2": "praktik-sql-2.html", "sq-l3": "praktik-sql-3.html", "sq-l4": "praktik-sql-4.html", "py-l1": "praktik-python-1.html", "py-l2": "praktik-python-2.html", "py-l3": "praktik-python-3.html", "py-l4": "praktik-python-4.html", "pb-l1": "praktik-power-bi-1.html", "pb-l2": "praktik-power-bi-2.html", "pb-l3": "praktik-power-bi-3.html", "pb-l4": "praktik-power-bi-4.html", "st-l1": "praktik-statistik-1.html", "st-l2": "praktik-statistik-2.html", "ed-l1": "praktik-eda-1.html", "ed-l2": "praktik-eda-2.html", "hr-l1": "praktik-hr-1.html", "hr-l2": "praktik-hr-2.html", "hr-l3": "praktik-hr-3.html", "hr-l4": "praktik-hr-4.html", "mk-l1": "praktik-marketing-1.html", "mk-l2": "praktik-marketing-2.html", "sl-l1": "praktik-sales-1.html", "sl-l2": "praktik-sales-2.html", "ku-l1": "praktik-keuangan-1.html", "ku-l2": "praktik-keuangan-2.html"};
 export const PROYEK = [{"id": "01", "slug": "proyek-pesanan-ramai-uangnya-turun", "judul": "Pesanan ramai, uangnya turun", "tingkat": "Junior", "angka": 6, "rubrik": 8}, {"id": "02", "slug": "proyek-kampanye-mana-yang-dihentikan", "judul": "Kampanye mana yang dihentikan", "tingkat": "Junior", "angka": 6, "rubrik": 8}, {"id": "03", "slug": "proyek-checkout-baru", "judul": "Checkout baru, dipasang atau tidak", "tingkat": "Intermediate", "angka": 6, "rubrik": 8}, {"id": "04", "slug": "proyek-diskon-pelanggan-baru", "judul": "Diskon pelanggan baru", "tingkat": "Intermediate", "angka": 6, "rubrik": 8}, {"id": "05", "slug": "proyek-lima-ratus-hadiah", "judul": "Lima ratus hadiah akhir tahun", "tingkat": "Intermediate", "angka": 6, "rubrik": 8}, {"id": "06", "slug": "proyek-gudang-retur-penuh", "judul": "Gudang retur penuh", "tingkat": "Junior", "angka": 6, "rubrik": 8}, {"id": "07", "slug": "proyek-ongkir-luar-jawa", "judul": "Ongkir luar Jawa", "tingkat": "Intermediate", "angka": 6, "rubrik": 8}, {"id": "08", "slug": "proyek-angka-yang-tidak-pernah-cocok", "judul": "Angka yang tidak pernah cocok", "tingkat": "Junior", "angka": 6, "rubrik": 8}, {"id": "09", "slug": "proyek-stok-ramadan", "judul": "Stok Ramadan 2027", "tingkat": "Senior", "angka": 6, "rubrik": 8}, {"id": "10", "slug": "proyek-satu-layar-untuk-direksi", "judul": "Satu layar untuk direksi", "tingkat": "Senior", "angka": 6, "rubrik": 8}];
 export const AMBANG = {"kuis": 7, "ujian": 7, "praktik": 6};
 export const SOAL_PRAKTIK = 8;

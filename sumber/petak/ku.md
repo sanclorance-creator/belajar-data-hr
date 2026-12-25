@@ -1,0 +1,1 @@
+**Sebelum mulai.** Cukup Excel dan satu file: [latihan-bisnis.xlsx](latihan/latihan-bisnis.xlsx), laporan keuangan Toko Maju Online yang fiktif. Petak ini mengajarkan membaca keuangan sebagai data. Untuk pembukuan dan pajak sungguhan, tetap tanyakan ke akuntan.

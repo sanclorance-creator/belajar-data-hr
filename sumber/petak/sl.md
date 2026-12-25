@@ -1,0 +1,1 @@
+**Sebelum mulai.** Datanya Toko Maju Online dan tim penjualan grosirnya, semuanya fiktif. Kotak SQL-nya jalan langsung di halaman. Kalau lebih nyaman di Excel, pakai [latihan-bisnis.xlsx](latihan/latihan-bisnis.xlsx).

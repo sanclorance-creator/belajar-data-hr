@@ -2,7 +2,7 @@
 import sys, os, glob
 from PIL import Image
 AK=os.path.dirname(os.path.abspath(__file__)); D=os.path.join(AK,'..','..','assets','batu'); os.makedirs(D,exist_ok=True)
-B=['bacan','spiritus','wonogiri','raflesia']; n=0; kurang=[]
+B=sys.argv[1:] or ['bacan','spiritus','wonogiri','raflesia','belimbing','kecubung','kalimaya','pancawarna','solar','es']; n=0; kurang=[]
 for b in B:
     for t in range(5):
         for m in ('studio','senter'):
