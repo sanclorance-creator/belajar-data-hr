@@ -1,10 +1,11 @@
 // Menghitung posisi belajar dari progres yang tersimpan. Tanpa DOM, jadi mudah diuji.
-import { PAGES, QUIZZES, JALUR, TAHAP, AMBANG, PRAKTIK, SOAL_PRAKTIK, BUKA, TERKUNCI } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, TAHAP, AMBANG, PRAKTIK, SOAL_PRAKTIK, JUALAN } from './catalog.js'
+import { BUKA, TERKUNCI } from './akses.js'
 
 const kuisDari = new Map(QUIZZES.map(q => [q.slug, q.id]))
 const tutup = new Set(TERKUNCI)
-// Di situs jualan sebagian halaman tidak dibuat. Setelah yang terbuka habis, langkah berikutnya menuju penawarannya.
-const dikunci = teks => ({ dikunci: true, teks: teks + ' ada di versi lengkap.', tombol: 'Lihat harganya', url: 'index.html#lengkap' })
+// Yang belum dibeli: di situs jualan halamannya tidak dibuat, di situs lengkap ditahan gerbang. Langkah berikutnya menuju harganya.
+const dikunci = (teks, jalur) => ({ dikunci: true, teks: teks + ' terbuka dengan batu ' + JALUR[jalur].nama + '.', tombol: 'Lihat harganya', url: JUALAN + 'index.html?batu=' + jalur + '#lengkap' })
 
 export function hitungJalur(state, jalur) {
   const levels = JALUR[jalur].level.map((nama, i) => {
@@ -52,9 +53,10 @@ export function yangKurang(state, id) {
   return 'Level ' + level.nama + ' lulus.' + (j.lulus < l ? ' Batunya naik setelah level sebelumnya juga lulus.' : '')
 }
 
+const modulTerbuka = level => level.modul.some(m => !m.tutup) || level.id.slice(-1) > 1
 function langkahBerikut(level, terbuka, jalur) {
   for (const m of level.modul) {
-    if (m.tutup) return dikunci(terbuka ? m.title : 'Sisa petak ' + JALUR[jalur].nama)
+    if (m.tutup) return dikunci(terbuka ? m.title : (modulTerbuka(level) ? 'Sisa petak ' : 'Petak ') + JALUR[jalur].nama, jalur)
     if (!m.baca) return { teks: 'Baca ' + m.title + '.', tombol: 'Buka modulnya', url: m.slug + '.html' }
     if (!m.kuis) return {
       teks: m.skor == null ? 'Kerjakan kuis ' + m.title + ', minimal ' + AMBANG.kuis + ' dari 10.'
@@ -62,7 +64,7 @@ function langkahBerikut(level, terbuka, jalur) {
       tombol: 'Kerjakan kuis', url: m.slug + '.html#kuis'
     }
   }
-  if (!terbuka) return dikunci('Ujian ' + level.nama)
+  if (!terbuka) return dikunci('Ujian ' + level.nama, jalur)
   if (!level.ujianLulus) return {
     teks: level.ujian == null ? 'Semua modulnya sudah kamu kuasai. Kerjakan ujian teori ' + level.nama + '.'
       : 'Ulangi ujian teori ' + level.nama + '. Nilaimu ' + level.ujian + ', perlu ' + AMBANG.ujian + '.',

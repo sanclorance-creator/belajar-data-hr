@@ -1,11 +1,7 @@
 /* Khusus situs jualan: beranda penawaran, dan tanda untuk bagian yang hanya ada di versi lengkap. Token dan komponen dasarnya dari batu.css. */
 
 /* ---------- tanda versi lengkap ---------- */
-.gembok { display: inline-block; width: 0.74em; height: 0.86em; margin-left: 0.42em; vertical-align: -0.07em; background: currentColor; opacity: 0.7; -webkit-mask: var(--gembok) center / contain no-repeat; mask: var(--gembok) center / contain no-repeat; }
-:root { --gembok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.7' d='M4 7.5V4.6a3 3 0 0 1 6 0v2.9'/%3E%3Crect x='1.6' y='7' width='10.8' height='7.8' rx='1.6'/%3E%3C/svg%3E"); }
-.tab .gembok { margin-left: 0; }
-.modul--kunci:hover { background: none; }
-.pilih-ujian .is-kunci { padding: 0.7rem 0; color: var(--muted); } .pilih-ujian .is-kunci b { flex-basis: auto; } .pilih-ujian .is-kunci .gembok { font-size: 0.95rem; } .pilih-ujian + p { margin-top: 1.1rem; }
+.pilih-ujian + p { margin-top: 1.1rem; }
 .kisi-kartu { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .side-nav__lagi { margin: 1.6rem 0.5rem 0; padding-top: 1rem; border-top: 1px solid var(--garis); color: var(--kabut); line-height: 1.5; } .side-nav__lagi a { color: var(--putih); }
 .topbar__ajakan { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 1rem; border: 1px solid rgb(var(--c-rgb) / 0.55); border-radius: 8px; color: var(--c-terang); font: 450 0.95rem/1 var(--font-judul); text-decoration: none; white-space: nowrap; transition: background 0.2s, border-color 0.2s; }

@@ -183,8 +183,10 @@ export const UJIAN = ["da-l1", "da-l2", "da-l3", "da-l4", "sq-l1", "sq-l2", "sq-
 export const V1 = {"pages": 19, "quizzes": 17};
 export const V2 = {"pages": 27, "quizzes": 25};
 export const V3 = {"pages": 50, "quizzes": 48, "levels": 16};
-export const BERKAS = {"assets/bank.json": "assets/bank.json?v=3481d00d", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
+export const BERKAS = {"assets/bank-da.json": "assets/bank-da.json?v=176bf960", "assets/bank-sq.json": "assets/bank-sq.json?v=7f431d24", "assets/bank-py.json": "assets/bank-py.json?v=6d70219d", "assets/bank-pb.json": "assets/bank-pb.json?v=f3868f56", "assets/bank-st.json": "assets/bank-st.json?v=23a37a66", "assets/bank-ed.json": "assets/bank-ed.json?v=7ed12c77", "assets/bank-hr.json": "assets/bank-hr.json?v=a0d9a88b", "assets/bank-mk.json": "assets/bank-mk.json?v=226842d5", "assets/bank-sl.json": "assets/bank-sl.json?v=3c0ba429", "assets/bank-ku.json": "assets/bank-ku.json?v=38783463", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
 export const DEMO = true;
+// alamat situs jualan, untuk batu yang belum dibeli
+export const JUALAN = "";
 // Banyak level yang terbuka penuh di tiap petak. Di situs jualan 1 atau 0.
 export const BUKA = {"da": 1, "sq": 1, "py": 1, "pb": 0, "st": 0, "ed": 0, "hr": 1, "mk": 0, "sl": 0, "ku": 0};
 // Halaman yang tidak ada di situs ini.
