@@ -40,15 +40,15 @@
   const dibuka = document.prerendering ? new Promise(r => document.addEventListener('prerenderingchange', r, { once: true })) : Promise.resolve()
   // true kalau orangnya baru datang dari luar situs: bukan tombol kembali, bukan muat ulang, bukan pindah dari halaman lain di sini
   window.bdhPertama = dibuka.then(() => {
-    const baru = jenis === 'navigate' && !document.referrer.startsWith(location.origin) && !catatan('coba-bdh:masuk')
-    catat('coba-bdh:masuk', '1')
+    const baru = jenis === 'navigate' && !document.referrer.startsWith(location.origin) && !catatan('bdh:masuk')
+    catat('bdh:masuk', '1')
     return baru
   })
   // true sekali saja untuk tiap nama, dan tidak pernah saat kembali lewat tombol browser
   window.bdhSekali = nama => {
-    const sudah = catatan('coba-bdh:sudah').split(' ')
+    const sudah = catatan('bdh:sudah').split(' ')
     if (jenis === 'back_forward' || jenis === 'reload' || sudah.includes(nama)) return false
-    return { tandai: () => catat('coba-bdh:sudah', [...new Set([...catatan('coba-bdh:sudah').split(' '), nama])].join(' ').trim()) }
+    return { tandai: () => catat('bdh:sudah', [...new Set([...catatan('bdh:sudah').split(' '), nama])].join(' ').trim()) }
   }
   // Gulir halus hanya untuk tautan di dalam halaman. Dipasang belakangan, supaya posisi gulir lama dipulihkan seketika, bukan digulirkan dari atas.
   const luwes = () => setTimeout(() => akar.classList.add('luwes'), 400)

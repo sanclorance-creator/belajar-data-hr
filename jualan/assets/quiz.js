@@ -1,5 +1,5 @@
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS, PRAKTIK, BUKA } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, UJIAN, AMBANG, BERKAS, PRAKTIK, BUKA, DEMO } from './catalog.js'
 import { yangKurang } from './level.js'
 import { prepareQuestion, pulihkanSoal, sampleExam, pilihKuis, ringkasKuis, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
@@ -50,7 +50,7 @@ let bankSoal
 const muatBank = () => bankSoal ??= fetch(BERKAS['assets/bank.json']).then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
 
 // Catatan soal yang pernah keluar, supaya kuis berikutnya memilih soal lain dan mengulang yang salah.
-const KELUAR = 'coba-bdh:kuis'
+const KELUAR = 'bdh:kuis'
 const bacaKeluar = () => { try { return JSON.parse(localStorage.getItem(KELUAR)) ?? {} } catch { return {} } }
 function catatKeluar(id, answers) {
   const semua = bacaKeluar()
@@ -62,7 +62,7 @@ function catatKeluar(id, answers) {
 
 // Kuis yang sedang dikerjakan, supaya tidak hilang kalau halamannya dimuat ulang atau tertutup.
 // { idKuis: { s: soal dan urutan pilihannya, j: jawaban, n: banyak soal yang sudah dilewati, w: 1 kalau latihan ulang yang salah } }
-const JALAN = 'coba-bdh:jalan'
+const JALAN = 'bdh:jalan'
 const bacaJalan = () => { try { return JSON.parse(localStorage.getItem(JALAN)) ?? {} } catch { return {} } }
 function catatJalan(id, isi) {
   const semua = bacaJalan()
@@ -145,7 +145,7 @@ function init(section) {
   function start(wrong, lama) {
     const pulih = lama && pulihkanSoal(questions, lama.s)
     if (pulih) wrong = lama.w ? pulih : null
-    const round = pulih || (level ? sampleExam(questions, 10, 4) : exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? pilihKuis(questions, bacaKeluar()[id]))
+    const round = pulih || (level ? sampleExam(questions, 10, Math.ceil(10 / new Set(questions.map(q => q.quiz)).size)) : exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? pilihKuis(questions, bacaKeluar()[id]))
       .map(q => prepareQuestion(q))
     const jawaban = pulih ? lama.j.slice() : [] // termasuk soal yang sudah dipilih tapi belum dilewati
     const answers = pulih ? jawaban.slice(0, lama.n).map((choice, i) => ({ q: round[i], choice, correct: choice === round[i].answer })) : []
@@ -275,20 +275,22 @@ const modulLevel = (jalur, level) => PAGES.filter(p => p.jalur === jalur && p.le
 
 // ujian.html?level=sq-l2 membuka ujian naik level, tanpa parameter membuka ujian akhir.
 // Di situs jualan hanya ujian level yang terbuka. Ujian akhir dan level lainnya ada di versi lengkap.
-const pilihan = /^(da|sq|py|hr)-l([1-4])$/.exec(new URLSearchParams(location.search).get('level') ?? '')
-if (document.body.dataset.page === 'ujian' && BUKA < 4 && !(pilihan?.[2] <= BUKA)) {
+const cocok = /^([a-z]{2})-l([1-4])$/.exec(new URLSearchParams(location.search).get('level') ?? '')
+const pilihan = UJIAN.includes(cocok?.[0]) ? cocok : null
+if (document.body.dataset.page === 'ujian' && DEMO && !(pilihan?.[2] <= BUKA[pilihan?.[1]])) {
   document.querySelector('section.quiz').parentElement.remove()
-  if (pilihan) document.getElementById('uj-ket').textContent = 'Ujian ' + JALUR[pilihan[1]].nama + ' ' + LEVEL[pilihan[2] - 1] + ' ada di versi lengkap. Yang bisa dikerjakan di sini ada di bawah.'
+  if (pilihan) document.getElementById('uj-ket').textContent = 'Ujian ' + JALUR[pilihan[1]].nama + ' ' + JALUR[pilihan[1]].level[pilihan[2] - 1] + ' ada di versi lengkap. Yang bisa dikerjakan di sini ada di bawah.'
 } else if (document.body.dataset.page === 'ujian' && pilihan) {
   const [id, jalur, l] = pilihan
-  const nama = JALUR[jalur].nama + ' ' + LEVEL[l - 1]
+  const { level } = JALUR[jalur]
+  const nama = JALUR[jalur].nama + ' ' + level[l - 1]
   const section = document.querySelector('section.quiz')
   section.dataset.quizId = id
   section.dataset.mode = 'level'
   document.body.dataset.jalur = jalur
   document.title = 'Teori ' + nama + ' | Belajar Data & HR'
   document.getElementById('uj-judul').textContent = 'Teori ' + nama
-  document.getElementById('uj-ket').textContent = l < 4 ? 'Bagian teori. Lulus ini, lulus praktiknya, dan kuasai tiga modulnya, lalu batunya naik ke ' + LEVEL[l] + '.' : 'Bagian teori dari ujian terakhir ' + JALUR[jalur].nama + '. Setelah praktiknya juga lulus, batunya jadi cincin.'
+  document.getElementById('uj-ket').textContent = l < level.length ? 'Bagian teori. Lulus ini, lulus praktiknya, dan kuasai semua modulnya, lalu kamu naik ke ' + level[l] + '.' : 'Bagian teori dari ujian terakhir ' + JALUR[jalur].nama + '. Setelah praktiknya juga lulus, batunya jadi cincin.'
   section.querySelector('.quiz__title').textContent = 'Sepuluh soal'
   document.getElementById('uj-pilih').remove()
 }

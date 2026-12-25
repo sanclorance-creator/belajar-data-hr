@@ -39,7 +39,7 @@ Laporan **arus kas** dimulai dari laba, lalu membetulkan semua yang bukan uang:
 
 [[batang Dari laba Rp111 juta sampai kas turun Rp397 juta, Juni sampai November 2026 (juta rupiah) | {'Laba bersih':KAS6['Laba bersih'],'Penyusutan':KAS6['Penyusutan'],'Pemasok ditunda':KAS6['Kenaikan utang usaha'],'Cicilan pinjaman':-KAS6['Pinjaman bank'],'Tagihan bertambah':-KAS6['Kenaikan piutang'],'Stok bertambah':-KAS6['Kenaikan persediaan']} | 0 | Cicilan pinjaman;Tagihan bertambah;Stok bertambah | Tiga batang pertama menambah kas. Tiga batang terang menguranginya.]]
 
-Cara membacanya: laba Rp111 juta, ditambah penyusutan Rp54 juta yang tidak keluar sebagai uang, ditambah Rp121 juta karena pembayaran ke pemasok ditunda. Total Rp286 juta masuk. Lalu Rp439 juta dipakai menambah stok, Rp185 juta tertahan di klien, dan Rp60 juta mencicil bank. Hasilnya **−Rp397 juta**.
+Cara membacanya: laba Rp111 juta, ditambah penyusutan Rp54 juta yang tidak keluar sebagai uang, ditambah Rp121 juta karena pembayaran ke pemasok ditunda. Total Rp286 juta masuk. Lalu Rp439 juta dipakai menambah stok, Rp184 juta tertahan di klien, dan Rp60 juta mencicil bank. Hasilnya **−Rp397 juta**.
 
 Dua pertiga masalahnya ada di satu baris: **stok**. Itu berarti juga jalan keluarnya.
 

@@ -69,21 +69,22 @@ function checksum(payload) {
 }
 
 // Tata letak kode: versi (4 bit), 1 bit per halaman, 4 bit per kuis, ujian akhir (7 bit), 4 bit per ujian teori, 4 bit per ujian praktik, 1 bit per proyek, cadangan, checksum (14 bit).
-// Versi 4 menyediakan tempat tetap (TEMPAT). Yang belum terpakai berisi nol, jadi modul baru bisa ditambah di akhir tanpa mengubah panjang kodenya.
-// v1 = 24 karakter, v2 = 32 karakter (ada SQL & Python), v3 = 68 karakter (48 modul dan 16 ujian naik level), v4 = 100 karakter (praktik, proyek, Power BI).
+// Versi 4 dan 5 menyediakan tempat tetap (TEMPAT). Yang belum terpakai berisi nol, jadi modul baru bisa ditambah di akhir tanpa mengubah panjang kodenya.
+// v1 = 24 karakter, v2 = 32 karakter (ada SQL & Python), v3 = 68 karakter (48 modul dan 16 ujian naik level), v4 = 100 karakter (praktik, proyek, Power BI), v5 = 188 karakter (sepuluh petak).
 const isi = (daftar, tempat) => Array.from({ length: tempat }, (_, i) => daftar[i] ?? null)
 const LAYOUT = {
   1: { chars: 24, pages: PAGES.slice(0, V1.pages), quizzes: QUIZZES.slice(0, V1.quizzes), levels: [] },
   2: { chars: 32, pages: PAGES.slice(0, V2.pages), quizzes: QUIZZES.slice(0, V2.quizzes), levels: [] },
   3: { chars: 68, pages: PAGES.slice(0, V3.pages), quizzes: QUIZZES.slice(0, V3.quizzes), levels: UJIAN.slice(0, V3.levels) },
-  4: { chars: 100, pages: isi(PAGES, 62), quizzes: isi(QUIZZES, 60), levels: isi(UJIAN, 20), praktik: isi(UJIAN, 20), proyek: isi(PROYEK, 13) }
+  4: { chars: 100, pages: isi(PAGES, 62), quizzes: isi(QUIZZES, 60), levels: isi(UJIAN, 20), praktik: isi(UJIAN, 20), proyek: isi(PROYEK, 13) },
+  5: { chars: 188, pages: isi(PAGES, 110), quizzes: isi(QUIZZES, 108), levels: isi(UJIAN, 44), praktik: isi(UJIAN, 44), proyek: isi(PROYEK, 20) }
 }
 const spare = ({ chars, pages, quizzes, levels, praktik = [], proyek = [] }) => chars * 5 - 14 - (4 + pages.length + (quizzes.length + levels.length + praktik.length) * 4 + proyek.length + 7)
 
 export function encodeProgress(state) {
   const s = normalizeState(state)
-  const layout = LAYOUT[4]
-  let payload = '0100'
+  const layout = LAYOUT[5]
+  let payload = '0101'
   for (const p of layout.pages) payload += s.done[p?.slug] ? '1' : '0'
   for (const q of layout.quizzes) payload += bits((s.quiz[q?.id] ?? -1) + 1, 4)
   payload += bits((s.exam ?? -1) + 1, 7)
@@ -105,7 +106,7 @@ export function decodeProgress(input) {
   const invalid = fail('Kode tidak valid. Cek lagi, mungkin ada huruf yang salah ketik.')
   if (!code.length) return fail('Kode masih kosong.')
   const layout = Object.values(LAYOUT).find(l => l.chars === code.length)
-  if (!layout) return fail('Kode harus 100 huruf dan angka tanpa tanda hubung (kode lama: 68, 32, atau 24). Yang kamu masukkan: ' + code.length + '.')
+  if (!layout) return fail('Kode harus 188 huruf dan angka tanpa tanda hubung (kode lama: 100, 68, 32, atau 24). Yang kamu masukkan: ' + code.length + '.')
   let data = ''
   for (const c of code) {
     if (c === 'U') return fail('Huruf "U" tidak dipakai di Kunci Progres. Mungkin maksudnya "V"?')

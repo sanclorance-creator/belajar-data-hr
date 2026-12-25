@@ -1,4 +1,4 @@
-Level Senior. Pakai [latihan-penjualan.xlsx](latihan/latihan-penjualan.xlsx) untuk enam soal pertama, dan [toko-online-mentah.zip](latihan/toko-online-mentah.zip) untuk dua terakhir. Kalau Excel-mu tidak punya Power Pivot, semua soal DAX di sini juga bisa dijawab dengan kolom bantu dan PivotTable biasa.
+Level Senior. Pakai [latihan-penjualan.xlsx](latihan/latihan-penjualan.xlsx) untuk semua soal. Kalau Excel-mu tidak punya Power Pivot, semua soal DAX di sini juga bisa dijawab dengan kolom bantu dan PivotTable biasa.
 
 @@ Laba kotor, bukan omzet
 Hitung laba kotor Januari sampai Oktober 2026: penjualan bersih dikurangi Jumlah x Harga_Modal dari sheet Produk. Berapa persen marginnya?
@@ -37,6 +37,14 @@ Di sheet **Toko_Baru**, laba bersihnya hampir nol. Pakai Goal Seek untuk dua per
 ! Untuk pertanyaan kedua, ubah dulu targetnya jadi laba per bulan: modal awal dibagi 36.
 > Goal Seek pada B15 dengan target 5.000.000 mengubah B2 jadi sekitar {{0}} orang (dibulatkan ke atas, karena pelanggan tidak bisa setengah). Untuk balik modal 36 bulan, laba yang dibutuhkan Rp6.944.444 sebulan, dan belanja rata-ratanya harus sekitar Rp{{1}}. Tanyakan mana yang lebih masuk akal: menambah pengunjung atau menaikkan isi keranjang.
 
+@@ Tabel seribu kemungkinan
+Di sheet **Toko_Baru**, buat Data Table dua arah: pelanggan per hari 150 sampai 240 ke bawah, belanja rata-rata Rp38.000 sampai Rp50.000 ke samping, isinya laba bersih per bulan.
+? Laba pada 210 pelanggan dan belanja Rp45.000 | angka:0~2 | .145*45000*210*30-32300000 | rupiah
+? Laba pada 150 pelanggan dan belanja Rp50.000 | angka:0~2 | .145*50000*150*30-32300000 | rupiah
+? Belanja minimal supaya impas dengan 240 pelanggan | angka:0~50 | 32300000/(.145*240*30) | rupiah
+! Sel pojoknya `=B15`. Row input belanja (B3), Column input pelanggan (B2). Rugi ditulis minus.
+> Rp{{0}} dan Rp{{1}}. Dengan 240 pelanggan, belanjanya cukup Rp{{2}}. Satu tabel ini menjawab puluhan pertanyaan "bagaimana kalau" tanpa mengubah satu asumsi pun di modelnya.
+
 @@ Tambah gudang atau tidak
 Di sheet **Belanja_Stok**, pemilik ditawari sewa gudang tambahan yang menaikkan batas volume dari 14 jadi **18** meter kubik. Modalnya tetap Rp100 juta. Jalankan Solver dua kali.
 ? Laba maksimal dengan 14 meter kubik | angka:0~1 | solver(1e8,14) | rupiah
@@ -45,19 +53,11 @@ Di sheet **Belanja_Stok**, pemilik ditawari sewa gudang tambahan yang menaikkan 
 ! Integer Optimality harus 0, kalau tidak Solver berhenti di jawaban yang hampir terbaik.
 > Dari Rp{{0}} jadi Rp{{1}}. Tambahan labanya Rp{{2}}, dan itulah batas tertinggi sewa yang masih masuk akal untuk sekali belanja. Kalau sewanya di atas itu, gudang kecil justru lebih menguntungkan.
 
-@@ Uji halaman bayar
-Di **sesi.csv**, selama 1 sampai 28 Oktober 2026 pengunjung dibagi acak ke halaman bayar lama (A) dan baru (B). Bandingkan persen kunjungan yang berakhir dengan **bayar = 1**.
-? Konversi A | angka:2 | toko1("select 100.0*avg(bayar) from sesi where varian='A'") | %
-? Konversi B | angka:2 | toko1("select 100.0*avg(bayar) from sesi where varian='B'") | %
-? Kenaikan B dibanding A pada pengguna HP saja | angka:2 | toko1("select 100.0*(avg(case when varian='B' then bayar end)-avg(case when varian='A' then bayar end)) from sesi where perangkat='HP' and varian is not null") | poin persen
-? Kenaikan pada pengguna laptop | angka:2 | toko1("select 100.0*(avg(case when varian='B' then bayar end)-avg(case when varian='A' then bayar end)) from sesi where perangkat='Laptop' and varian is not null") | poin persen
-! Baris dengan varian kosong adalah kunjungan setelah uji selesai. Jangan ikut dihitung.
-> Keseluruhan {{0}}% lawan {{1}}%. Bedanya tipis dan bisa saja kebetulan (nilai p sekitar 0,30). Dipecah per perangkat ceritanya berubah: di HP naik {{2}} poin dan cukup meyakinkan (p sekitar 0,01), sedangkan di laptop justru {{3}} poin (p sekitar 0,08). Rekomendasi yang bisa dipertanggungjawabkan: pasang B untuk HP, tahan dulu untuk laptop. Rata-rata keseluruhan menyembunyikan dua kabar yang berlawanan.
+@@ Meramal lalu mengaku salah
+Dari sheet **Bulanan**, ramal **Mei sampai Oktober 2026** dengan cara "bulan yang sama tahun lalu", lalu ukur kesalahannya.
+? MAPE | angka:1 | MPJ()[0] | %
+? Bulan dengan kesalahan terbesar | teks | MPJ()[1] | Juni 2026;Jun 2026;Jun
+? Rata-rata selisih, ramalan dikurangi kenyataan | angka:1 | MPJ()[2] | juta rupiah
+! Kesalahan = |ramalan − kenyataan| ÷ kenyataan. Selisih rata-ratanya bisa minus.
+> MAPE {{0}}%, paling meleset di bulan {{1}}. Selisih rata-ratanya {{2}} juta, jadi cara ini cenderung terlalu rendah untuk toko yang sedang tumbuh. Kalikan dengan pertumbuhannya, lalu ukur lagi.
 
-@@ Iklan yang merugi
-Dari **iklan.csv**, hitung ROAS tiap kampanye (pendapatan dibagi biaya) selama 2026. Anggap margin kotornya 38%. Artinya iklan baru impas kalau ROAS-nya melewati satu angka tertentu.
-? ROAS impas | angka:2 | 1/.38 |
-? Kampanye yang di atas impas | angka:0 | toko1("select count(*) from (select kampanye from iklan_harian where tanggal>='2026-01-01' group by 1 having 1.0*sum(pendapatan)/sum(biaya)>1/0.38)") | kampanye
-? Kampanye dengan ROAS terendah | teks | toko1("select kampanye from iklan_harian where tanggal>='2026-01-01' group by 1 order by 1.0*sum(pendapatan)/sum(biaya) limit 1")
-! Kalau tiap Rp1 iklan harus kembali jadi laba minimal Rp1, dan laba hanya 38% dari penjualan, berapa penjualan yang dibutuhkan?
-> Impasnya 1 / 0,38 = {{0}}. Hanya {{1}} kampanye yang melewatinya, dan yang terendah {{2}}. Sebelum mematikan semuanya, ingat dua hal: pelanggan baru bisa belanja lagi tanpa iklan, dan pencarian merek kelihatan hebat karena orangnya memang sudah mau membeli.

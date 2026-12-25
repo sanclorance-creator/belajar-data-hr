@@ -7,7 +7,8 @@ Kepala file: 'kunci: nilai' per baris (judul, tingkat, jam, alat, ringkas, dari)
   RUBRIK    satu baris satu butir
 Di CONTOH: {{0}} = jawaban angka kunci ke-0, {{=ekspresi|desimal}} = hitungan lain,
 [[batang judul | ekspresi dict/Series | desimal | yang disorot;.. | keterangan]] dan [[garis judul | ekspresi DataFrame | desimal | keterangan]]."""
-import re, html, pathlib, random
+import re, html, math, pathlib, random
+import pandas as pd
 import ujian_praktik as U
 from gambar import T, R, P, bungkus
 S = pathlib.Path(__file__).resolve().parent
@@ -34,6 +35,14 @@ def garis(judul, e, d, ket):
     if len(u)==2 and u[1][0]-u[0][0] < 18: u[1] = (u[0][0]+18, *u[1][1:])
     s += ''.join(T(b+14, y+4, k, 'g-tb' if j==0 else 'g-tm') for y, j, k in u)+''.join(T(X(i), dasar+20, k, 'g-tm', 'middle') for i, k in enumerate(t.index))
     return bungkus(660, dasar+28, s, judul+'. '+' '.join(f'{k}: '+', '.join(f'{i} {angka(v,d)}' for i, v in zip(t.index, t[k]))+'.' for k in t.columns), html.escape(ket))
+
+def histo(judul, e, sorot, sumbu, ket):
+    """Batang tegak yang berdempetan. e = Series atau dict {label: nilai}, sorot = syarat memakai x (labelnya) atau '-', sumbu = keterangan sumbu datar."""
+    v = pd.Series(eval(e, U.ns())); n = len(v); m = v.max(); w = 592/n; s = T(0, 14, judul, 'g-tb'); langkah = max(1, math.ceil(n/14)); lebar = max(len(str(k)) for k in v.index)*7.4 > w-2; langkah = max(langkah, 2 if lebar else 1)
+    for i, (k, y) in enumerate(v.items()):
+        h = max(158*y/m, 1 if y > 0 else 0); s += R(round(14+i*w, 1), round(200-h, 1), round(w-2, 1), round(h, 1), 'g-sor' if sorot != '-' and eval(sorot, {'x': k}) else 'g-w3')
+        if i % langkah == 0: s += T(round(14+(i+.5)*w, 1), 219, k, 'g-tm', 'middle')
+    return bungkus(620, 244, s+P('M8 200H612', 'g-put', False)+T(310, 240, sumbu, 'g-tm', 'middle'), judul+'. '+sumbu, html.escape(ket))
 
 def isian_baris(x):
     label, jenis, e, *lain = [y.strip() for y in re.split(r' \| ?', x[2:].rstrip())]; ket = lain[0] if lain else ''

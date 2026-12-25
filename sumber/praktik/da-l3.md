@@ -1,4 +1,4 @@
-Tiga file dipakai di level ini: [latihan-people-analytics.xlsx](latihan/latihan-people-analytics.xlsx), [latihan-penjualan.xlsx](latihan/latihan-penjualan.xlsx), dan untuk Power Query [pelamar-per-bulan.zip](latihan/pelamar-per-bulan.zip) serta [toko-online-mentah.zip](latihan/toko-online-mentah.zip). File terakhir berisi ratusan ribu baris, jadi buka lewat Power Query, jangan diklik dua kali.
+Tiga soal pertama memakai [latihan-penjualan.xlsx](latihan/latihan-penjualan.xlsx). Sisanya untuk Power Query: [latihan-bisnis.xlsx](latihan/latihan-bisnis.xlsx), [pelamar-per-bulan.zip](latihan/pelamar-per-bulan.zip), dan [toko-online-mentah.zip](latihan/toko-online-mentah.zip). File mentah itu berisi ratusan ribu baris, jadi buka lewat Power Query, jangan diklik dua kali.
 
 @@ Tumbuh atau tidak
 Di sheet **Penjualan**, nilai bersih satu baris adalah Jumlah x Harga x (1 - Diskon). Bandingkan Januari sampai Oktober 2026 dengan bulan yang sama di 2025.
@@ -15,26 +15,29 @@ Kenaikan di soal sebelumnya datang dari toko mana? Hitung selisih rupiah Jan-Okt
 ! Kolom bantu Tahun, PivotTable dengan toko di Rows dan tahun di Columns, saring bulan Januari sampai Oktober.
 > {{0}} menyumbang Rp{{1}}, kira-kira {{2}}% dari seluruh kenaikan. Grafik batang yang diurutkan dari yang terbesar jauh lebih cepat dibaca daripada empat garis yang saling silang.
 
-@@ Absen dan engagement
-Apakah karyawan yang jarang bersemangat juga lebih sering absen? Untuk karyawan **aktif**, hitung korelasi Hari_Absen_2026 dengan Skor_Engagement.
-? Korelasi | angka:2 | AK[['Hari_Absen_2026','Skor_Engagement']].corr().iloc[0,1] |
-? Keragaman absen yang dijelaskan (r kuadrat) | angka:1~0.3 | 100*AK[['Hari_Absen_2026','Skor_Engagement']].corr().iloc[0,1]**2 | %
-! Saring yang aktif dan salin ke sheet baru supaya dua kolomnya berdampingan tanpa baris kosong, lalu CORREL.
-> CORREL menghasilkan {{0}}. Dikuadratkan, engagement hanya menjelaskan sekitar {{1}}% dari naik turunnya absen. Arahnya sesuai dugaan, tapi sisanya dijelaskan hal lain. Kalau dipakai untuk menebak absen satu orang, hasilnya akan sering meleset.
+@@ Kartu utama dashboard
+Baris teratas dashboard-mu berisi tiga kartu untuk **Oktober 2026**: penjualan bersih, dibanding bulan lalu, dan dibanding Oktober tahun lalu. Pakai sheet **Penjualan**.
+? Penjualan Oktober 2026 | angka:0~2 | jp('2026-10-01','2026-10-31').Bersih.sum() | rupiah
+? Dibanding September 2026 | angka:1 | 100*(jp('2026-10-01','2026-10-31').Bersih.sum()/jp('2026-09-01','2026-09-30').Bersih.sum()-1) | %
+? Dibanding Oktober 2025 | angka:1 | 100*(jp('2026-10-01','2026-10-31').Bersih.sum()/jp('2025-10-01','2025-10-31').Bersih.sum()-1) | %
+! Satu angka tanpa pembanding tidak berarti apa-apa. Turun ditulis minus.
+> Rp{{0}}, {{1}}% dari bulan lalu, dan {{2}}% dari tahun lalu. Dua pembanding itu sering menunjuk arah yang berbeda, dan justru itu yang membuat orang bertanya.
 
-@@ Yang bertahan dan yang pergi
-Bandingkan Skor_Engagement karyawan yang masih aktif dengan yang sudah keluar.
-? Selisih rata-rata (aktif dikurangi keluar) | angka:2 | AK.Skor_Engagement.mean()-K[K.Status=='Keluar'].Skor_Engagement.mean() | poin
-? Cohen's d | angka:2~0.02 | cohen(AK.Skor_Engagement,K[K.Status=='Keluar'].Skor_Engagement) |
-! Cohen's d adalah selisih rata-rata dibagi simpangan baku gabungan. Pakai STDEV.S untuk tiap kelompok.
-> Selisihnya {{0}} poin dengan d {{1}}. Simpangan baku gabungan dihitung dari `=SQRT(((n1-1)*s1^2+(n2-1)*s2^2)/(n1+n2-2))`. Nilai p hampir pasti kecil karena datanya ratusan, jadi yang perlu dibahas dengan atasan adalah besarnya beda, bukan sekadar signifikan atau tidak.
+@@ Grafik untuk pertanyaannya
+Pilih grafik yang paling cepat menjawab tiap pertanyaan.
+? "Toko mana yang penjualannya paling besar bulan ini?" | pilih | Batang mendatar yang diurutkan | Lingkaran;Garis;Sebar
+? "Apakah penjualan naik selama 34 bulan terakhir?" | pilih | Garis | Batang bertumpuk;Lingkaran;Tabel berisi 34 angka
+? "Apakah barang yang lebih mahal lebih jarang terjual?" | pilih | Sebar | Garis;Lingkaran;Batang yang diurutkan
+! Membandingkan kategori, melihat waktu, atau mencari hubungan dua angka?
+> Pertama {{0}}, kedua {{1}}, ketiga {{2}}. Kalau ragu, coba baca grafiknya dari jarak tiga meter. Kalau jawabannya tidak kelihatan, grafiknya salah.
 
-@@ Seberapa pasti rata-ratanya
-Hitung selang kepercayaan 95% untuk rata-rata Skor_Engagement karyawan aktif.
-? Batas bawah | angka:2 | AK.Skor_Engagement.mean()-__import__('scipy.stats',fromlist=['t']).t.ppf(.975,AK.Skor_Engagement.count()-1)*AK.Skor_Engagement.sem() |
-? Batas atas | angka:2 | AK.Skor_Engagement.mean()+__import__('scipy.stats',fromlist=['t']).t.ppf(.975,AK.Skor_Engagement.count()-1)*AK.Skor_Engagement.sem() |
-! CONFIDENCE.T(0.05, simpangan baku, jumlah data) memberi jaraknya dari rata-rata ke tiap batas.
-> Rata-rata dikurangi dan ditambah `=CONFIDENCE.T(0.05,STDEV.S(...),COUNT(...))` memberi {{0}} sampai {{1}}. Kalau target perusahaan jatuh di dalam selang ini, kamu belum bisa bilang targetnya tercapai atau tidak.
+@@ Dari melebar ke memanjang
+Buka sheet **Laba_Rugi** di [latihan-bisnis.xlsx](latihan/latihan-bisnis.xlsx) lewat Power Query. Bulannya melebar ke samping. Ubah jadi tiga kolom: Akun, Bulan, Nilai.
+? Baris setelah diubah | angka:0 | LR.shape[0]*LR.shape[1] | baris
+? Total akun Iklan sepanjang 2026 | angka:0~1 | rp('Iklan','2026-01','2026-11') | rupiah
+? Bulan dengan Laba bersih tertinggi | teks | LR.loc['Laba bersih'].idxmax() | Maret 2026;Mar 2026
+! Klik kolom Akun, lalu Transform, **Unpivot Other Columns**.
+> Dari 20 akun × 23 bulan jadi {{0}} baris. Setelah memanjang, total Iklan tinggal disaring: Rp{{1}}. Laba tertinggi di {{2}}. Pilih Unpivot Other Columns, bukan Unpivot Columns, supaya bulan Desember yang ditambahkan nanti ikut terbaca.
 
 @@ Sembilan file jadi satu
 Ekstrak **pelamar-per-bulan.zip**, lalu gabungkan semua isinya dengan Power Query memakai From Folder.

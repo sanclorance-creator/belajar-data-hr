@@ -1,5 +1,5 @@
 // Dialog naik level: batu lama disapu jadi batu baru, dengan percikan gerinda di garis sapuannya.
-import { JALUR, LEVEL, TAHAP } from './catalog.js'
+import { JALUR, TAHAP } from './catalog.js'
 
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches
 function el(tag, kelas = '', teks = '') {
@@ -9,14 +9,15 @@ function el(tag, kelas = '', teks = '') {
   return x
 }
 
-export function naikLevel(j, setelah) {
+// dari = tahap batu sebelum naik; lulus = level yang baru saja lulus, atau null kalau baru semua modulnya yang dikuasai.
+export function naikLevel(j, dari, lulus, setelah) {
   const v = JALUR[j.jalur]
   const d = el('dialog', 'naik')
   d.dataset.jalur = j.jalur
   d.setAttribute('aria-labelledby', 'naik-judul')
   const isi = el('div', 'naik__isi')
   const bingkai = el('div', 'naik__batu')
-  for (const [kelas, t] of [['lama', j.tahap - 1], ['baru', j.tahap]]) {
+  for (const [kelas, t] of [['lama', dari], ['baru', j.tahap]]) {
     const i = el('img', kelas)
     i.src = 'assets/batu/' + v.batu + '-' + t + '.webp'
     i.alt = ''
@@ -25,17 +26,17 @@ export function naikLevel(j, setelah) {
   const kanvas = el('canvas')
   bingkai.append(kanvas)
   const kanan = el('div')
-  const judul = el('h2', '', j.tahap === 4 ? v.nama_batu + ' jadi cincin' : 'Naik ke ' + LEVEL[j.tahap])
+  const judul = el('h2', '', j.tamat ? v.nama_batu + ' jadi cincin' : lulus ? 'Naik ke ' + j.namaLevel : v.nama_batu + ' ' + TAHAP[j.tahap][0].toLowerCase())
   judul.id = 'naik-judul'
-  const lulus = j.levels[j.tahap - 1]
-  kanan.append(judul, el('p', '', 'Level ' + lulus.nama + ' ' + v.nama + ' lulus. ' + v.nama_batu + ' sekarang ' + TAHAP[j.tahap][0].toLowerCase() + '. ' + TAHAP[j.tahap][1]))
+  const asal = lulus ?? j.kini
+  kanan.append(judul, el('p', '', (lulus ? 'Level ' + lulus.nama + ' ' + v.nama + ' lulus. ' : 'Semua modul ' + asal.nama + ' ' + v.nama + ' kamu kuasai, tinggal ujiannya. ') + v.nama_batu + ' sekarang ' + TAHAP[j.tahap][0].toLowerCase() + '. ' + TAHAP[j.tahap][1]))
   const ul = el('ul')
-  for (const b of lulus.modul.map(m => m.bisa[0])) ul.append(el('li', '', b))
+  for (const b of asal.modul.map(m => m.bisa[0])) ul.append(el('li', '', b))
   kanan.append(el('p', '', 'Yang baru saja kamu kuasai:'), ul)
   const aksi = el('div', 'baris-aksi')
   if (j.berikut) {
     if (j.berikut.dikunci) kanan.append(el('p', '', j.berikut.teks + ' Progres di sini bisa kamu bawa ke sana.'))
-    const a = el('a', 'btn btn--primary', j.berikut.dikunci ? j.berikut.tombol : 'Mulai ' + LEVEL[j.tahap])
+    const a = el('a', 'btn btn--primary', j.berikut.dikunci || !lulus ? j.berikut.tombol : 'Mulai ' + j.namaLevel)
     a.href = j.berikut.url
     aksi.append(a)
   }

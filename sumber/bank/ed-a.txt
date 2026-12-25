@@ -1,0 +1,243 @@
+## ed-01
+?? Pertanyaan pertama untuk file yang baru diterima?
+= Satu baris mewakili apa
+- Warna apa yang cocok untuk grafiknya nanti
+- Berapa ukuran filenya
+- Siapa yang akan membaca laporannya
+> Salah menebak ini membuat semua hitungan berikutnya salah.
+?? File berisi 17.790 baris dan 17.600 ID yang berbeda. Artinya?
+= Ada 190 baris berlebih
+- Ada 190 ID yang hilang dari file itu
+- Filenya rusak dan tidak bisa dipakai
+- Tiap orang punya dua baris
+> Periksa apakah barisnya kembar persis atau hanya ID-nya yang berulang.
+?? Kolom kode_promo kosong di 79% baris. Langkah pertama?
+= Cari tahu apa arti kosongnya
+- Hapus semua baris yang kosong supaya datanya bersih
+- Isi dengan nol
+- Hapus kolomnya
+> Di file itu, kosong berarti tidak memakai promo.
+?? Tanggal keluar kosong untuk karyawan yang masih bekerja. Sebaiknya?
+= Dibiarkan kosong
+- Diisi tanggal hari ini supaya bisa dihitung
+- Diisi 1 Januari 1900
+- Barisnya dihapus
+> Kosongnya sendiri adalah informasi: belum keluar.
+?? Umur yang kosong diisi nol. Akibatnya?
+= Rata-rata umurnya jadi terlalu rendah
+- Tidak ada, karena nol tidak dihitung dalam rata-rata
+- Rata-ratanya jadi lebih tepat
+- Datanya jadi lebih banyak
+> Nol ikut dirata-ratakan sebagai umur sungguhan.
+?? "jakarta " dengan spasi di belakang dan "Jakarta". Di PivotTable keduanya?
+= Terhitung sebagai dua kota
+- Otomatis digabung karena bunyinya sama
+- Menyebabkan pesan error
+- Dihapus dua-duanya
+> TRIM dan PROPER membereskannya.
+?? 33 ejaan untuk 12 kota. Setelah TRIM dan PROPER tersisa 20. Sisanya dibereskan dengan?
+= Tabel pemetaan ejaan ke nama yang benar
+- Menghapus delapan kota yang paling sedikit muncul
+- PROPER sekali lagi
+- Mengganti semuanya dengan "Lainnya"
+> "Jogja" dan "Yogya" tidak bisa disamakan dengan rumus huruf.
+?? Orang yang lahir tahun 2008 empat kali lebih banyak daripada 2007. Penjelasan yang paling masuk akal?
+= Formulir menolak umur di bawah 18
+- Banyak sekali bayi yang lahir pada tahun 2008
+- Orang berumur 18 paling suka belanja
+- Kolomnya terbalik
+> Yang lebih muda memilih tahun paling akhir yang diizinkan.
+?? Mana pemeriksaan yang menemukan masalah tahun lahir tadi?
+= Histogram
+- Rata-rata dan simpangan bakunya
+- Banyaknya baris
+- Nilai terkecil dan terbesar
+> Batasnya wajar dan rata-ratanya wajar. Hanya bentuknya yang aneh.
+?? Dua baris bernama "Eko Susanti" dengan ID berbeda. Sikapmu?
+= Biarkan, mungkin dua orang yang berbeda
+- Gabungkan, karena nama yang sama pasti orang yang sama
+- Hapus keduanya
+- Ganti salah satu namanya
+> Untuk 17.600 orang hanya ada sekitar 3.300 nama.
+?? Hitunganmu 12% lebih besar daripada laporan keuangan. Yang dilakukan?
+= Cari selisihnya dulu sebelum melanjutkan
+- Lanjutkan, karena datamu lebih lengkap daripada mereka
+- Kurangi semua angka 12%
+- Pakai rata-rata keduanya
+> Biasanya dari pembatalan, tanggal, atau harga yang salah.
+?? Kamus data berisi?
+= Arti, contoh, dan catatan tiap kolom
+- Semua rumus yang pernah dipakai di file itu
+- Daftar kata sulit dalam bahasa Inggris
+- Salinan datanya
+> Orang lain bisa memakai datanya tanpa bertanya kepadamu.
+?? Kapan catatan mutu data dikirim?
+= Sebelum mulai menganalisis
+- Bersama laporan akhir, sebagai lampiran paling belakang
+- Hanya kalau ditanya
+- Setelah presentasi
+> Supaya anggapan yang salah ketahuan hari ini.
+?? Kenapa file asli tidak boleh diperbaiki langsung?
+= Supaya bisa diperiksa dan diulang dari awal
+- Supaya ukurannya tetap kecil saat dikirim lewat email
+- Karena Excel melarangnya
+- Karena filenya milik orang lain
+> Simpan yang asli, kerjakan salinannya.
+?? Tanggal `03/04/2026` di file dari sistem Indonesia dibaca aplikasi sebagai 4 Maret. Masalahnya?
+= Urutan hari dan bulannya tertukar
+- Tahunnya salah satu angka
+- Filenya tersimpan dalam format yang sudah kuno
+- Tidak ada masalah
+> Kalau tanggalnya di atas 12, malah gagal dibaca dan jadi teks.
+?? Kolom jam_pulang kosong, semuanya di satu cabang pada satu hari. Dugaan?
+= Mesin absennya bermasalah
+- Semua karyawan cabang itu lupa absen pulang bersamaan
+- Cabangnya tutup selamanya
+- Datanya memang tidak penting
+> Pola kosongnya menunjuk ke sebabnya.
+?? Perintah pandas untuk melihat jenis kolom dan banyaknya yang kosong sekaligus?
+= `df.info()`
+- `df.head()`
+- `df.plot()`
+- `df.sort_values()`
+> Tambahkan `df.nunique()` dan `df.describe(include="all")`.
+?? Semua baris yang punya sel kosong dihapus, dan tersisa 21%. Yang salah?
+= Kolom yang wajar kosong ikut dijadikan alasan menghapus
+- Tidak ada, data yang bersih memang selalu lebih sedikit
+- Seharusnya tersisa 100%
+- Rumusnya kurang tanda kurung
+> Hapus hanya kalau kolom yang kosong itu benar-benar dibutuhkan.
+?? Harga satuan terendah di file Rp1, di 37 baris berstatus TES. Ini?
+= Pesanan percobaan tim teknis
+- Diskon besar untuk pelanggan setia di akhir tahun
+- Barang gratis
+- Kesalahan pembulatan
+> Bukan penjualan sungguhan, jadi dipisahkan.
+?? Mana yang paling tepat ditulis di laporan mutu data?
+= "Kota ditulis 33 cara, sudah kusatukan jadi 12"
+- "Datanya kotor sekali, mohon lain kali tim teknis lebih teliti lagi sebelum mengirimkan file"
+- "Data sudah dibersihkan"
+- "Ada beberapa masalah kecil"
+> Sebutkan masalahnya, besarnya, dan apa yang kamu lakukan.
+
+## ed-02
+?? Histogram menunjukkan?
+= Berapa banyak data di tiap rentang nilai
+- Hubungan antara dua kolom yang berbeda
+- Perubahan dari waktu ke waktu
+- Peringkat dari terbesar ke terkecil
+> Yang dilihat adalah bentuknya.
+?? Histogram ongkir punya dua bukit. Artinya kemungkinan besar?
+= Ada dua kelompok yang tercampur
+- Datanya salah karena seharusnya satu bukit
+- Ongkirnya naik dua kali
+- Batangnya terlalu banyak
+> Cari kolom yang memisahkannya, misalnya wilayah.
+?? Rata-rata ongkir Rp19.000, tapi hampir tidak ada pesanan dengan ongkir itu. Kenapa?
+= Rata-ratanya jatuh di antara dua kelompok
+- Rata-ratanya salah hitung karena ada yang kosong
+- Ongkir tidak bisa dirata-ratakan
+- Pembulatannya terlalu kasar
+> Laporkan rata-rata tiap kelompok.
+?? Batang histogram terlalu lebar. Risikonya?
+= Bentuk aslinya tersembunyi
+- Gambarnya jadi bergerigi dan sulit dibaca orang
+- Datanya berkurang
+- Rata-ratanya berubah
+> Coba beberapa lebar sebelum memutuskan.
+?? 200 karyawan tercatat lahir 1 Januari. Dugaan?
+= Nilai bawaan formulir
+- Kebetulan yang wajar untuk perusahaan besar
+- Semuanya kembar
+- Tahun lahirnya salah
+> Angka yang menumpuk di satu tempat jarang alami.
+?? Pagar atas menurut aturan kuartil?
+= Q3 + 1,5 × IQR
+- Rata-rata + 1,5 × median
+- Q3 × 1,5
+- Nilai terbesar dikurangi IQR
+> IQR = Q3 − Q1.
+?? Q1 = 20, Q3 = 60. Nilai 130 termasuk pencilan?
+= Ya, pagar atasnya 120
+- Tidak, pagar atasnya 180
+- Ya, karena lebih dari dua kali Q3
+- Tidak, karena masih di bawah 200
+> 60 + 1,5 × 40.
+?? 3,6% pesanan melewati pagar dan menyumbang 12% penjualan. Kalau dihapus?
+= Penjualan di laporan berkurang 12%
+- Tidak ada akibatnya, karena hanya 3,6% dari data
+- Rata-ratanya naik
+- Mediannya jadi nol
+> Pagar untuk menemukan, bukan untuk membuang.
+?? Harga Rp4.085.000 untuk barang yang harganya Rp408.500. Ini pencilan jenis?
+= Salah catat
+- Sungguhan, karena barangnya memang mahal
+- Dari kelompok lain
+- Musiman
+> Persis sepuluh kali lipat: kelebihan satu nol.
+?? Seorang pembeli memesan 63 kali dalam 22 bulan, pembeli lain paling banyak sekitar 50. Yang dilakukan?
+= Biarkan, dan cari tahu siapa dia
+- Hapus, karena merusak rata-rata semua pembeli
+- Ganti jadi 50
+- Anggap salah catat
+> Mungkin pedagang. Pantas ditelepon.
+?? Ragu apakah sebuah pencilan harus dibuang. Cara paling jujur?
+= Laporkan hasilnya dengan dan tanpa nilai itu
+- Buang diam-diam supaya laporannya sederhana dan rapi
+- Simpan diam-diam
+- Ganti dengan rata-rata
+> Pembaca bisa menilai sendiri pengaruhnya.
+?? Kolom kategori dengan 92% isinya "Ya". Gunanya untuk membandingkan?
+= Kecil, hampir semua orang sama
+- Besar, karena datanya sangat konsisten dan rapi
+- Tidak bisa dihitung
+- Besar, karena 92% tinggi
+> Kolom yang nyaris tanpa ragam tidak menjelaskan perbedaan.
+?? Grafik terbaik untuk membandingkan delapan kategori?
+= Batang yang diurutkan
+- Lingkaran dengan delapan warna yang berbeda
+- Garis
+- Sebar
+> Mata lebih mudah membandingkan panjang daripada sudut.
+?? Nama hari sebaiknya diurutkan menurut?
+= Urutan harinya, Senin sampai Minggu
+- Abjad, supaya mudah dicari di tabel
+- Yang terbesar dulu
+- Panjang namanya
+> Urutan yang punya arti jangan dirusak.
+?? 40% nilai tepat nol, sisanya bukit di sekitar 3. Ringkasan yang baik?
+= "40% nol. Dari sisanya, median 3"
+- "Rata-ratanya 1,8, jadi kebanyakan orang sekitar 2"
+- "Datanya tidak normal"
+- "Mediannya 3"
+> Dua kelompok, dua kalimat.
+?? Ekor panjang ke kanan. Ukuran pusat yang cocok?
+= Median
+- Mean, karena menghitung semua nilai
+- Nilai terbesar
+- Modus dikurangi mean
+> Beberapa nilai besar menarik mean.
+?? Lama telepon menumpuk di tepat 60 menit. Kemungkinan sebabnya?
+= Sistem memutus telepon di 60 menit
+- Pelanggan sepakat menelepon selama satu jam
+- Pencatatnya malas
+- Kebetulan
+> Tumpukan di batas berarti ada aturan sistem.
+?? "Lainnya" di grafik kategori sebaiknya berisi?
+= Kategori yang masing-masing sangat kecil
+- Kategori yang tidak disukai atasan
+- Kategori terbesar kedua dan ketiga
+- Data yang kosong
+> Data kosong ditulis terpisah sebagai "Tidak diketahui".
+?? Kenapa satu kolom dipelajari dulu sebelum membuat grafik dua kolom?
+= Masalah satu kolom akan merusak semua grafik berikutnya
+- Karena grafik dua kolom tidak bisa dibuat di Excel
+- Supaya laporannya lebih panjang
+- Karena atasan memintanya
+> Tahun lahir yang rusak membuat semua grafik umur ikut rusak.
+?? Kalimat ringkasan mana yang lengkap?
+= "Biasanya Rp216 ribu, separuhnya Rp127 sampai Rp354 ribu, ekornya sampai Rp2,1 juta"
+- "Nilai pesanan kita rata-rata cukup tinggi dan memiliki sebaran yang bervariasi dari waktu ke waktu"
+- "Mean 264.208, SD 192.795"
+- "Pesanan terbesar Rp2,1 juta"
+> Memuat yang biasa, seberapa beragam, dan yang aneh.

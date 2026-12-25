@@ -95,12 +95,12 @@
 - Terima separuhnya dengan meminjam ke bank
 - Tolak, karena diskon selalu menipu
 > Stok yang murah tidak bisa membayar gaji.
-?? Laba enam bulan Rp111 juta, kas turun Rp397 juta. Baris penyebab terbesar: stok Rp439 juta, piutang Rp185 juta, cicilan Rp60 juta. Porsi stok?
+?? Laba enam bulan Rp111 juta, kas turun Rp397 juta. Baris penyebab terbesar: stok Rp439 juta, piutang Rp184 juta, cicilan Rp60 juta. Porsi stok?
 = Sekitar 64%
 - Sekitar 40%
 - Sekitar 111%
 - Sekitar 25%
-> 439 ÷ (439 + 185 + 60).
+> 439 ÷ (439 + 184 + 60).
 ?? Kas dari operasi negatif tiga tahun berturut-turut di usaha yang sudah mapan. Ini?
 = Tanda bahaya
 - Wajar, karena semua usaha mapan mengalaminya

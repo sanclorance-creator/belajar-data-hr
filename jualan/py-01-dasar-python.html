@@ -4,16 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dasar Python | Python</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=a35ae0ff","./assets/catalog.js":"./assets/catalog.js?v=d391e978","./assets/jual.js":"./assets/jual.js?v=54ca3b02","./assets/lab.js":"./assets/lab.js?v=2810d4ee","./assets/latihan.js":"./assets/latihan.js?v=4a1703b0","./assets/level.js":"./assets/level.js?v=dc5a2625","./assets/naik.js":"./assets/naik.js?v=39bd1712","./assets/page.js":"./assets/page.js?v=ea44948a","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=aa684b85","./assets/praktik.js":"./assets/praktik.js?v=a565bd53","./assets/progress-core.js":"./assets/progress-core.js?v=7d00fd6b","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=d0783157","./assets/store.js":"./assets/store.js?v=0d415590","./assets/ui.js":"./assets/ui.js?v=cc7907c7"}}</script>
   <meta name="description" content="Variabel, list, dict, if, for, dan fungsi: bekal Python secukupnya untuk mengolah data.">
   <meta name="theme-color" content="#070808">
   <meta name="color-scheme" content="dark">
-  <script>try{if(localStorage.getItem('coba-bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
-  <script src="assets/pindah.js?v=aa684b85"></script>
+  <script>try{if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
+  <script src="assets/pindah.js"></script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/diagrams.css?v=c16e37d0">
-  <link rel="stylesheet" href="assets/batu.css?v=f01791b1">
-  <link rel="stylesheet" href="assets/jual.css?v=acaf511b">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="stylesheet" href="assets/jual.css">
   <link rel="canonical" href="https://belajar.santosaacademy.online/py-01-dasar-python.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Belajar Data &amp; HR">
@@ -25,11 +24,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
-  <link rel="modulepreload" href="assets/progress-core.js?v=7d00fd6b"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=d391e978"><link rel="modulepreload" href="assets/level.js?v=dc5a2625"><link rel="modulepreload" href="assets/batu.js?v=a35ae0ff">
-  <script type="module" src="assets/ui.js?v=cc7907c7" blocking="render"></script>
-  <script type="module" src="assets/page.js?v=ea44948a" blocking="render"></script>
-  <link rel="modulepreload" href="assets/quiz-core.js?v=24987825"><script type="module" src="assets/quiz.js?v=d0783157" blocking="render"></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="assets/progress-core.js"><link rel="modulepreload" href="assets/store.js"><link rel="modulepreload" href="assets/catalog.js"><link rel="modulepreload" href="assets/level.js"><link rel="modulepreload" href="assets/batu.js">
+  <script type="module" src="assets/ui.js" blocking="render"></script>
+  <script type="module" src="assets/page.js" blocking="render"></script>
+  <link rel="modulepreload" href="assets/quiz-core.js"><script type="module" src="assets/quiz.js" blocking="render"></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="py-01-dasar-python" data-jalur="py" data-minutes="80">
@@ -40,16 +39,16 @@
       <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
       <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
-    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="peta-belajar" href="peta-belajar.html">Peta belajar</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="dataset" href="dataset.html">Dataset</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
     <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
-    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/3</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/3</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/3</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link is-current" aria-current="page" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/3</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li></ul></nav><p class="side-nav__lagi">36 modul lagi dan 12 modul Power BI ada di <a href="index.html#lengkap">versi lengkap</a>.</p><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__kelompok">Alat</p><details class="side-nav__petak" data-jalur="da"><summary class="side-nav__group"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/2</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="excel.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Excel</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.1</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rumus inti</span></a></li></ul></details><details class="side-nav__petak" data-jalur="sq"><summary class="side-nav__group"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/3</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="sql.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak SQL</span></a></li><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li></ul></details><details class="side-nav__petak" data-jalur="py" open><summary class="side-nav__group"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/3</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="python.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Python</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li></ul></details><details class="side-nav__petak" data-jalur="pb"><summary class="side-nav__group"><span class="side-nav__group-name">Power BI</span><span class="side-nav__count" data-count-for="pb">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="power-bi.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Power BI</span></a></li><li><a class="side-nav__link" href="pb-01-laporan-pertama.html" data-slug="pb-01-laporan-pertama"><span class="side-nav__code">1.1</span><span class="side-nav__label">Laporan pertama</span></a></li></ul></details><p class="side-nav__kelompok">Dasar analisis</p><details class="side-nav__petak" data-jalur="st"><summary class="side-nav__group"><span class="side-nav__group-name">Statistik</span><span class="side-nav__count" data-count-for="st">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="statistik.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Statistik</span></a></li><li><a class="side-nav__link" href="st-01-pusat-dan-sebaran.html" data-slug="st-01-pusat-dan-sebaran"><span class="side-nav__code">1.1</span><span class="side-nav__label">Pusat dan sebaran</span></a></li></ul></details><details class="side-nav__petak" data-jalur="ed"><summary class="side-nav__group"><span class="side-nav__group-name">EDA</span><span class="side-nav__count" data-count-for="ed">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="eda.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak EDA</span></a></li><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li></ul></details><p class="side-nav__kelompok">Bidang bisnis</p><details class="side-nav__petak" data-jalur="hr"><summary class="side-nav__group"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/3</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="hr.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak HR</span></a></li><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li></ul></details><details class="side-nav__petak" data-jalur="mk"><summary class="side-nav__group"><span class="side-nav__group-name">Marketing</span><span class="side-nav__count" data-count-for="mk">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="marketing.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Marketing</span></a></li><li><a class="side-nav__link" href="mk-01-corong-pemasaran.html" data-slug="mk-01-corong-pemasaran"><span class="side-nav__code">1.1</span><span class="side-nav__label">Corong pemasaran</span></a></li></ul></details><details class="side-nav__petak" data-jalur="sl"><summary class="side-nav__group"><span class="side-nav__group-name">Sales</span><span class="side-nav__count" data-count-for="sl">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="sales.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Sales</span></a></li><li><a class="side-nav__link" href="sl-01-membaca-penjualan.html" data-slug="sl-01-membaca-penjualan"><span class="side-nav__code">1.1</span><span class="side-nav__label">Membaca penjualan</span></a></li></ul></details><details class="side-nav__petak" data-jalur="ku"><summary class="side-nav__group"><span class="side-nav__group-name">Keuangan</span><span class="side-nav__count" data-count-for="ku">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="keuangan.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Keuangan</span></a></li><li><a class="side-nav__link" href="ku-01-membaca-laba-rugi.html" data-slug="ku-01-membaca-laba-rugi"><span class="side-nav__code">1.1</span><span class="side-nav__label">Membaca laba rugi</span></a></li></ul></details><p class="side-nav__lagi">69 modul lagi ada di <a href="index.html#lengkap">versi lengkap</a>.</p></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
     <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
   </aside>
   <div class="app-workspace">
     <header class="topbar">
       <div class="topbar__isi">
         <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
-        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="peta-belajar" href="peta-belajar.html">Peta belajar</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="dataset" href="dataset.html">Dataset</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
         <div class="topbar__kanan">
           <span class="topbar__reading" id="reading-time" hidden></span>
           <a class="topbar__ajakan" href="index.html#lengkap">Versi lengkap</a>
@@ -60,14 +59,14 @@
     </header>
     <aside class="info-hp" id="info-hp" aria-label="Catatan untuk layar kecil"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></aside>
     <main id="main-content" tabindex="-1">
-<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="python.html">Python</a><span>Beginner</span><span>Modul 1 dari 3</span></nav><h1>Dasar Python</h1><p class="bab__lead">Menjalankan Python tanpa memasang apa pun, dan menguasai enam hal yang benar-benar dipakai saat mengolah data: variabel, tipe data, list, dict, if dan for, serta fungsi.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menyimpan nilai di variabel, list, dan dict</li><li>Mengulang pekerjaan dengan for</li><li>Menulis fungsi pertama</li></ul></div><p class="bab__info">Sekitar 1 jam 20 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 32 langkah Python</span></p></div></div></header>
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="python.html">Python</a><span>Beginner</span><span>Modul 1 dari 3</span></nav><h1>Dasar Python</h1><p class="bab__lead">Menjalankan Python tanpa memasang apa pun, dan menguasai enam hal yang benar-benar dipakai saat mengolah data: variabel, tipe data, list, dict, if dan for, serta fungsi.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menyimpan nilai di variabel, list, dan dict</li><li>Mengulang pekerjaan dengan for</li><li>Menulis fungsi pertama</li></ul></div><p class="bab__info">Sekitar 1 jam 20 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 30 langkah Python</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#tempat-menulis-kode">Tempat menulis kode</a></li><li><a class="toc__link" href="#variabel-memberi-nama-pada-nilai">Variabel: memberi nama pada nilai</a></li><li><a class="toc__link" href="#list-deretan-nilai">List: deretan nilai</a></li><li><a class="toc__link" href="#dict-pasangan-nama-dan-nilai">Dict: pasangan nama dan nilai</a></li><li><a class="toc__link" href="#if-dan-for">if dan for</a></li><li><a class="toc__link" href="#fungsi-resep-yang-bisa-dipakai-ulang">Fungsi: resep yang bisa dipakai ulang</a></li><li><a class="toc__link" href="#mengolah-teks">Mengolah teks</a></li><li><a class="toc__link" href="#angka-dan-pembulatan">Angka dan pembulatan</a></li><li><a class="toc__link" href="#list-berisi-dict-tabel-kecil">List berisi dict: tabel kecil</a></li><li><a class="toc__link" href="#membaca-pesan-error">Membaca pesan error</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><p>Kamu tidak perlu jadi programmer. Untuk analisis data, sebagian besar pekerjaan berat dikerjakan oleh library bernama pandas (<a href="py-02-pandas.html">Mengenal pandas</a>). Modul ini memberi bekal supaya kode pandas terbaca, bukan sekadar disalin.</p>
 <h2 id="tempat-menulis-kode">Tempat menulis kode<a class="heading-anchor" href="#tempat-menulis-kode" aria-label="Tautan ke bagian Tempat menulis kode">#</a></h2>
 <p>Pakai <strong>Google Colab</strong>: gratis, berjalan di browser, cukup dengan akun Google.</p>
 <ol>
 <li>Unduh <a href="latihan/python-1-beginner.ipynb">notebook Python Beginner</a>. Isinya semua contoh kode di level ini. Tiap level punya notebook sendiri di halaman <a href="unduhan.html">Unduhan</a>.</li>
 <li>Buka <a href="https://colab.research.google.com">colab.research.google.com</a>, pilih <strong>Upload</strong>, lalu masukkan file itu.</li>
-<li>Klik sebuah kotak kode (namanya <strong>sel</strong>) lalu tekan <code class="utuh">Shift + Enter</code> untuk menjalankannya.</li>
+<li>Klik sebuah kotak kode (namanya <strong>sel</strong>) lalu tekan <code>Shift + Enter</code> untuk menjalankannya.</li>
 </ol>
 <p>Jalankan sel dari atas ke bawah. Sel di bawah sering memakai hasil sel di atasnya. Kalau urutannya sudah kacau, pilih <strong>Runtime &gt; Restart session and run all</strong>.</p>
 <p>Di halaman ini, kotak kode diikuti hasilnya, seperti di notebook.</p>
@@ -77,7 +76,7 @@
 <span class="k-n">rata_engagement</span> <span class="k-o">=</span> <span class="k-mf">3.44</span>
 
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">departemen</span><span class="k-p">,</span> <span class="k-n">headcount</span><span class="k-p">,</span> <span class="k-n">rata_engagement</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Sales 28 3.44</pre></div></div>
-<p>Tanda <code class="utuh">=</code> di sini berarti <em>simpan</em>, bukan <em>sama dengan</em>. Nilai di kanan disimpan dengan nama di kiri. Nama variabel tidak boleh memakai spasi, jadi gunakan garis bawah.</p>
+<p>Tanda <code>=</code> di sini berarti <em>simpan</em>, bukan <em>sama dengan</em>. Nilai di kanan disimpan dengan nama di kiri. Nama variabel tidak boleh memakai spasi, jadi gunakan garis bawah.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -88,24 +87,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code class="utuh">str</code></td>
+<td><code>str</code></td>
 <td>teks, diapit kutip</td>
-<td><code class="utuh">"Sales"</code></td>
+<td><code>"Sales"</code></td>
 </tr>
 <tr>
-<td><code class="utuh">int</code></td>
+<td><code>int</code></td>
 <td>bilangan bulat</td>
-<td><code class="utuh">28</code></td>
+<td><code>28</code></td>
 </tr>
 <tr>
-<td><code class="utuh">float</code></td>
+<td><code>float</code></td>
 <td>bilangan desimal, pakai titik</td>
-<td><code class="utuh">3.44</code></td>
+<td><code>3.44</code></td>
 </tr>
 <tr>
-<td><code class="utuh">bool</code></td>
+<td><code>bool</code></td>
 <td>benar atau salah</td>
-<td><code class="utuh">True</code>, <code class="utuh">False</code></td>
+<td><code>True</code>, <code>False</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -113,9 +112,9 @@
 <div class="py"><pre><code class="language-python"><span class="k-nb">print</span><span class="k-p">(</span><span class="k-mi">28</span> <span class="k-o">+</span> <span class="k-mi">2</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-s2">"28"</span> <span class="k-o">+</span> <span class="k-s2">"2"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">30
 282</pre></div></div>
-<p>Yang kedua menempelkan teks. Untuk mengubah teks jadi angka, pakai <code class="utuh">int("28")</code> atau <code class="utuh">float("3.44")</code>.</p>
+<p>Yang kedua menempelkan teks. Untuk mengubah teks jadi angka, pakai <code>int("28")</code> atau <code>float("3.44")</code>.</p>
 <h3 id="menyisipkan-nilai-ke-kalimat">Menyisipkan nilai ke kalimat<a class="heading-anchor" href="#menyisipkan-nilai-ke-kalimat" aria-label="Tautan ke bagian Menyisipkan nilai ke kalimat">#</a></h3>
-<p>Huruf <code class="utuh">f</code> di depan kutip membuat isi kurung kurawal dihitung dulu:</p>
+<p>Huruf <code>f</code> di depan kutip membuat isi kurung kurawal dihitung dulu:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">keluar</span> <span class="k-o">=</span> <span class="k-mi">12</span>
 <span class="k-n">awal</span> <span class="k-o">=</span> <span class="k-mi">32</span>
 <span class="k-n">akhir</span> <span class="k-o">=</span> <span class="k-mi">28</span>
@@ -124,7 +123,7 @@
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Turnover </span><span class="k-si">{</span><span class="k-n">departemen</span><span class="k-si">}</span><span class="k-s2"> tahun 2026: </span><span class="k-si">{</span><span class="k-n">turnover</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2">%"</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Gaji tertinggi: Rp </span><span class="k-si">{</span><span class="k-mi">42750000</span><span class="k-si">:</span><span class="k-s2">,</span><span class="k-si">}</span><span class="k-s2">"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Turnover Sales tahun 2026: 40.0%
 Gaji tertinggi: Rp 42,750,000</pre></div></div>
-<p><code class="utuh">:.1f</code> artinya satu angka desimal, dan <code class="utuh">:,</code> menambahkan pemisah ribuan.</p>
+<p><code>:.1f</code> artinya satu angka desimal, dan <code>:,</code> menambahkan pemisah ribuan.</p>
 <h2 id="list-deretan-nilai">List: deretan nilai<a class="heading-anchor" href="#list-deretan-nilai" aria-label="Tautan ke bagian List: deretan nilai">#</a></h2>
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 700 170" role="img" aria-label="Lima kotak list dengan indeks 0 sampai 4 dari depan dan minus 5 sampai minus 1 dari belakang."><defs><marker id="pn10" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><text class="g-tm" x="0" y="16" text-anchor="start">dept = [&#x27;Sales&#x27;, &#x27;IT&#x27;, &#x27;HR&#x27;, &#x27;Keuangan&#x27;, &#x27;Marketing&#x27;]</text><rect class="g-sel2" x="0" y="52" width="112" height="46" rx="3"/><text class="g-tb" x="56" y="80" text-anchor="middle">Sales</text><text class="g-tm" x="56" y="44" text-anchor="middle">0</text><text class="g-tm" x="56" y="118" text-anchor="middle">-5</text><rect class="g-pil" x="122" y="52" width="112" height="46" rx="3"/><text class="g-tb" x="178" y="80" text-anchor="middle">IT</text><text class="g-tm" x="178" y="44" text-anchor="middle">1</text><text class="g-tm" x="178" y="118" text-anchor="middle">-4</text><rect class="g-pil" x="244" y="52" width="112" height="46" rx="3"/><text class="g-tb" x="300" y="80" text-anchor="middle">HR</text><text class="g-tm" x="300" y="44" text-anchor="middle">2</text><text class="g-tm" x="300" y="118" text-anchor="middle">-3</text><rect class="g-sel2" x="366" y="52" width="112" height="46" rx="3"/><text class="g-tb" x="422" y="80" text-anchor="middle">Keuangan</text><text class="g-tm" x="422" y="44" text-anchor="middle">3</text><text class="g-tm" x="422" y="118" text-anchor="middle">-2</text><rect class="g-sel2" x="488" y="52" width="112" height="46" rx="3"/><text class="g-tb" x="544" y="80" text-anchor="middle">Marketing</text><text class="g-tm" x="544" y="44" text-anchor="middle">4</text><text class="g-tm" x="544" y="118" text-anchor="middle">-1</text><text class="g-ts" x="612" y="44" text-anchor="start">dari depan</text><text class="g-ts" x="612" y="118" text-anchor="start">dari belakang</text><path class="g-gar" d="M122 132V140H356V132"/><text class="g-ts" x="239" y="160" text-anchor="middle">dept[1:3] mengambil indeks 1 dan 2, berhenti sebelum 3</text></svg></div><figcaption>Python mulai menghitung dari 0. Indeks negatif menghitung dari belakang, jadi dept[-1] selalu berarti elemen terakhir.</figcaption></figure>
 <div class="py"><pre><code class="language-python"><span class="k-n">dept</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"Sales"</span><span class="k-p">,</span> <span class="k-s2">"IT"</span><span class="k-p">,</span> <span class="k-s2">"HR"</span><span class="k-p">,</span> <span class="k-s2">"Keuangan"</span><span class="k-p">,</span> <span class="k-s2">"Marketing"</span><span class="k-p">]</span>
@@ -136,7 +135,7 @@ Gaji tertinggi: Rp 42,750,000</pre></div></div>
 Marketing
 [&#x27;IT&#x27;, &#x27;HR&#x27;]
 5</pre></div></div>
-<p>List bisa ditambah dengan <code class="utuh">append</code>, dan angka di dalamnya bisa langsung diringkas:</p>
+<p>List bisa ditambah dengan <code>append</code>, dan angka di dalamnya bisa langsung diringkas:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">dept</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-s2">"Operasional"</span><span class="k-p">)</span>
 <span class="k-n">absen</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-mi">1</span><span class="k-p">,</span> <span class="k-mi">4</span><span class="k-p">,</span> <span class="k-mi">2</span><span class="k-p">,</span> <span class="k-mi">0</span><span class="k-p">,</span> <span class="k-mi">3</span><span class="k-p">]</span>
 
@@ -154,9 +153,9 @@ Marketing
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">baku</span><span class="k-p">[</span><span class="k-s2">"Mkt"</span><span class="k-p">])</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">baku</span><span class="k-o">.</span><span class="k-n">get</span><span class="k-p">(</span><span class="k-s2">"Sales"</span><span class="k-p">,</span> <span class="k-s2">"Sales"</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">Marketing
 Sales</pre></div></div>
-<p><code class="utuh">baku["Sales"]</code> akan error karena kuncinya tidak ada. <code class="utuh">get</code> lebih aman: kalau tidak ketemu, yang dipakai nilai kedua.</p>
+<p><code>baku["Sales"]</code> akan error karena kuncinya tidak ada. <code>get</code> lebih aman: kalau tidak ketemu, yang dipakai nilai kedua.</p>
 <h2 id="if-dan-for">if dan for<a class="heading-anchor" href="#if-dan-for" aria-label="Tautan ke bagian if dan for">#</a></h2>
-<p><code class="utuh">if</code> menjalankan kode hanya kalau syaratnya terpenuhi. Perhatikan titik dua di akhir baris dan <strong>isi yang menjorok ke dalam</strong>. Di Python, jarak menjorok itu bagian dari aturan, bukan hiasan.</p>
+<p><code>if</code> menjalankan kode hanya kalau syaratnya terpenuhi. Perhatikan titik dua di akhir baris dan <strong>isi yang menjorok ke dalam</strong>. Di Python, jarak menjorok itu bagian dari aturan, bukan hiasan.</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">gaji</span> <span class="k-o">=</span> <span class="k-mi">9_500_000</span>
 
 <span class="k-k">if</span> <span class="k-n">gaji</span> <span class="k-o">&gt;=</span> <span class="k-mi">15_000_000</span><span class="k-p">:</span>
@@ -167,14 +166,14 @@ Sales</pre></div></div>
     <span class="k-n">kategori</span> <span class="k-o">=</span> <span class="k-s2">"Standar"</span>
 
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">kategori</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Menengah</pre></div></div>
-<p>Garis bawah di <code class="utuh">9_500_000</code> hanya membantu mata membaca nolnya. Python mengabaikannya.</p>
-<p><code class="utuh">for</code> mengulang kode untuk setiap isi list:</p>
+<p>Garis bawah di <code>9_500_000</code> hanya membantu mata membaca nolnya. Python mengabaikannya.</p>
+<p><code>for</code> mengulang kode untuk setiap isi list:</p>
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 652 178" role="img" aria-label="Kode for menjumlahkan 5, 7, dan 6. Tabel menunjukkan total berubah 5, 12, lalu 18."><defs><marker id="pn11" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><text class="g-tb" x="0" y="16" text-anchor="start">Kode</text><rect class="g-sel2" x="0" y="28" width="210" height="28" rx="2"/><text class="g-tm" x="10" y="47" text-anchor="start">total = 0</text><rect class="g-w1" x="0" y="60" width="210" height="28" rx="2"/><text class="g-tm" x="10" y="79" text-anchor="start">for g in [5, 7, 6]:</text><rect class="g-pil" x="26" y="92" width="184" height="28" rx="2"/><text class="g-tm" x="36" y="111" text-anchor="start">total = total + g</text><rect class="g-sel2" x="0" y="124" width="210" height="28" rx="2"/><text class="g-tm" x="10" y="143" text-anchor="start">print(total)</text><path class="g-gar" d="M216 106C250 106 250 74 218 74" marker-end="url(#pn11)"/><text class="g-tb" x="290" y="16" text-anchor="start">Yang terjadi di setiap putaran</text><rect class="g-kep" x="290" y="28" width="82" height="28" rx="2"/><text class="g-tk" x="298" y="46.5" text-anchor="start">putaran</text><rect class="g-kep" x="374" y="28" width="58" height="28" rx="2"/><text class="g-tk" x="382" y="46.5" text-anchor="start">g</text><rect class="g-kep" x="434" y="28" width="128" height="28" rx="2"/><text class="g-tk" x="442" y="46.5" text-anchor="start">total = total + g</text><rect class="g-kep" x="564" y="28" width="82" height="28" rx="2"/><text class="g-tk" x="572" y="46.5" text-anchor="start">total</text><g class="g"><rect class="g-sel" x="290" y="58" width="82" height="28" rx="2"/><text class="g-tm" x="298" y="76.5" text-anchor="start">1</text></g><g class="g"><rect class="g-sel" x="374" y="58" width="58" height="28" rx="2"/><text class="g-tm" x="382" y="76.5" text-anchor="start">5</text></g><g class="g"><rect class="g-sel" x="434" y="58" width="128" height="28" rx="2"/><text class="g-tm" x="442" y="76.5" text-anchor="start">0 + 5</text></g><g class="g"><rect class="g-pil" x="564" y="58" width="82" height="28" rx="2"/><text class="g-tm" x="572" y="76.5" text-anchor="start">5</text></g><g class="g"><rect class="g-sel" x="290" y="88" width="82" height="28" rx="2"/><text class="g-tm" x="298" y="106.5" text-anchor="start">2</text></g><g class="g"><rect class="g-sel" x="374" y="88" width="58" height="28" rx="2"/><text class="g-tm" x="382" y="106.5" text-anchor="start">7</text></g><g class="g"><rect class="g-sel" x="434" y="88" width="128" height="28" rx="2"/><text class="g-tm" x="442" y="106.5" text-anchor="start">5 + 7</text></g><g class="g"><rect class="g-pil" x="564" y="88" width="82" height="28" rx="2"/><text class="g-tm" x="572" y="106.5" text-anchor="start">12</text></g><g class="g"><rect class="g-sel" x="290" y="118" width="82" height="28" rx="2"/><text class="g-tm" x="298" y="136.5" text-anchor="start">3</text></g><g class="g"><rect class="g-sel" x="374" y="118" width="58" height="28" rx="2"/><text class="g-tm" x="382" y="136.5" text-anchor="start">6</text></g><g class="g"><rect class="g-sel" x="434" y="118" width="128" height="28" rx="2"/><text class="g-tm" x="442" y="136.5" text-anchor="start">12 + 6</text></g><g class="g"><rect class="g-pil" x="564" y="118" width="82" height="28" rx="2"/><text class="g-tm" x="572" y="136.5" text-anchor="start">18</text></g><text class="g-ts" x="290" y="168" text-anchor="start">Setelah daftar habis, Python lanjut ke print(total): 18.</text></svg></div><figcaption>Baris yang menjorok ke dalam adalah isi perulangan. Baris itu dijalankan sekali untuk setiap elemen.</figcaption></figure>
 <div class="py"><pre><code class="language-python"><span class="k-n">total</span> <span class="k-o">=</span> <span class="k-mi">0</span>
 <span class="k-k">for</span> <span class="k-n">g</span> <span class="k-ow">in</span> <span class="k-p">[</span><span class="k-mi">5</span><span class="k-p">,</span> <span class="k-mi">7</span><span class="k-p">,</span> <span class="k-mi">6</span><span class="k-p">]:</span>
     <span class="k-n">total</span> <span class="k-o">=</span> <span class="k-n">total</span> <span class="k-o">+</span> <span class="k-n">g</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">total</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">18</pre></div></div>
-<p>Contoh yang lebih berguna, menggabungkan <code class="utuh">for</code> dan <code class="utuh">if</code>:</p>
+<p>Contoh yang lebih berguna, menggabungkan <code>for</code> dan <code>if</code>:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">turnover_dept</span> <span class="k-o">=</span> <span class="k-p">{</span><span class="k-s2">"Sales"</span><span class="k-p">:</span> <span class="k-mf">40.0</span><span class="k-p">,</span> <span class="k-s2">"Marketing"</span><span class="k-p">:</span> <span class="k-mf">15.4</span><span class="k-p">,</span> <span class="k-s2">"Keuangan"</span><span class="k-p">:</span> <span class="k-mf">10.0</span><span class="k-p">,</span> <span class="k-s2">"IT"</span><span class="k-p">:</span> <span class="k-mf">4.9</span><span class="k-p">}</span>
 
 <span class="k-k">for</span> <span class="k-n">nama</span><span class="k-p">,</span> <span class="k-n">persen</span> <span class="k-ow">in</span> <span class="k-n">turnover_dept</span><span class="k-o">.</span><span class="k-n">items</span><span class="k-p">():</span>
@@ -191,8 +190,8 @@ Marketing di atas rata-rata perusahaan (15.4%)</pre></div></div>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">hitung_turnover</span><span class="k-p">(</span><span class="k-mi">5</span><span class="k-p">,</span> <span class="k-mi">31</span><span class="k-p">,</span> <span class="k-mi">34</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">40.0
 15.4</pre></div></div>
 <ul>
-<li><code class="utuh">def</code> memulai fungsi, diikuti nama dan <strong>parameter</strong> di dalam kurung.</li>
-<li><code class="utuh">return</code> menentukan hasil yang dikembalikan. Tanpa <code class="utuh">return</code>, hasilnya <code class="utuh">None</code>.</li>
+<li><code>def</code> memulai fungsi, diikuti nama dan <strong>parameter</strong> di dalam kurung.</li>
+<li><code>return</code> menentukan hasil yang dikembalikan. Tanpa <code>return</code>, hasilnya <code>None</code>.</li>
 </ul>
 <p>Kalau kamu menyalin blok kode yang sama untuk ketiga kalinya, itu tanda untuk membuat fungsi.</p>
 <h2 id="mengolah-teks">Mengolah teks<a class="heading-anchor" href="#mengolah-teks" aria-label="Tautan ke bagian Mengolah teks">#</a></h2>
@@ -208,7 +207,7 @@ Budi Santoso
 [&#x27;SQL&#x27;, &#x27;Excel&#x27;]
 8500000
 True</pre></div></div>
-<p>Perintah teks tidak mengubah aslinya. Hasilnya harus disimpan lagi: <code class="utuh">nama = nama.strip()</code>.</p>
+<p>Perintah teks tidak mengubah aslinya. Hasilnya harus disimpan lagi: <code>nama = nama.strip()</code>.</p>
 <p>Potongan teks diambil dengan kurung siku, seperti list:</p>
 <div class="py"><pre><code class="language-python"><span class="k-n">kode</span> <span class="k-o">=</span> <span class="k-s2">"KRY-0226"</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">kode</span><span class="k-p">[:</span><span class="k-mi">3</span><span class="k-p">],</span> <span class="k-n">kode</span><span class="k-p">[</span><span class="k-mi">4</span><span class="k-p">:],</span> <span class="k-nb">int</span><span class="k-p">(</span><span class="k-n">kode</span><span class="k-p">[</span><span class="k-mi">4</span><span class="k-p">:]))</span></code></pre><div class="py__hasil"><pre class="py__teks">KRY 0226 226</pre></div></div>
@@ -220,9 +219,9 @@ True</pre></div></div>
 0.30000000000000004</pre></div></div>
 <p>Tiga hal yang mengejutkan pemula:</p>
 <ul>
-<li><code class="utuh">//</code> membuang pecahan dan <code class="utuh">%</code> memberi sisa bagi. Berguna untuk "berapa kardus penuh, dan sisanya berapa".</li>
-<li><code class="utuh">round(2.5)</code> menghasilkan 2, bukan 3. Python membulatkan angka yang tepat di tengah ke bilangan genap terdekat.</li>
-<li><code class="utuh">0.1 + 0.2</code> tidak persis 0,3. Untuk uang, hitung dalam rupiah bulat, dan bulatkan hanya saat ditampilkan.</li>
+<li><code>//</code> membuang pecahan dan <code>%</code> memberi sisa bagi. Berguna untuk "berapa kardus penuh, dan sisanya berapa".</li>
+<li><code>round(2.5)</code> menghasilkan 2, bukan 3. Python membulatkan angka yang tepat di tengah ke bilangan genap terdekat.</li>
+<li><code>0.1 + 0.2</code> tidak persis 0,3. Untuk uang, hitung dalam rupiah bulat, dan bulatkan hanya saat ditampilkan.</li>
 </ul>
 <h2 id="list-berisi-dict-tabel-kecil">List berisi dict: tabel kecil<a class="heading-anchor" href="#list-berisi-dict-tabel-kecil" aria-label="Tautan ke bagian List berisi dict: tabel kecil">#</a></h2>
 <p>Inilah bentuk data yang paling sering kamu temui sebelum memakai pandas. Setiap dict adalah satu baris:</p>
@@ -241,12 +240,12 @@ True</pre></div></div>
 <span class="k-n">sales</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-n">o</span><span class="k-p">[</span><span class="k-s2">"skor"</span><span class="k-p">]</span> <span class="k-k">for</span> <span class="k-n">o</span> <span class="k-ow">in</span> <span class="k-n">tim</span> <span class="k-k">if</span> <span class="k-n">o</span><span class="k-p">[</span><span class="k-s2">"dept"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Sales"</span><span class="k-p">]</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">round</span><span class="k-p">(</span><span class="k-nb">sum</span><span class="k-p">(</span><span class="k-n">sales</span><span class="k-p">)</span> <span class="k-o">/</span> <span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">sales</span><span class="k-p">),</span> <span class="k-mi">2</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">{&#x27;Sales&#x27;: 2, &#x27;IT&#x27;: 1}
 3.55</pre></div></div>
-<p>Baris <code class="utuh">total.get(d, 0) + 1</code> layak dihafal. Artinya: ambil hitungan sebelumnya, atau 0 kalau belum ada, lalu tambah satu. Itu <code class="utuh">COUNTIFS</code> buatan sendiri. Baris terakhir memakai bentuk ringkas yang dibahas di modul berikutnya.</p>
+<p>Baris <code>total.get(d, 0) + 1</code> layak dihafal. Artinya: ambil hitungan sebelumnya, atau 0 kalau belum ada, lalu tambah satu. Itu <code>COUNTIFS</code> buatan sendiri. Baris terakhir memakai bentuk ringkas yang dibahas di modul berikutnya.</p>
 <h2 id="membaca-pesan-error">Membaca pesan error<a class="heading-anchor" href="#membaca-pesan-error" aria-label="Tautan ke bagian Membaca pesan error">#</a></h2>
 <p>Pesan error Python terlihat panjang, tapi biasanya cukup baca <strong>baris terakhir</strong>.</p>
 <div class="py"><pre><code class="language-python"><span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">headcont</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks py__galat">NameError: name &#x27;headcont&#x27; is not defined</pre></div></div>
-<p><code class="utuh">NameError</code> berarti nama itu belum dikenal. Di sini salah ketik: seharusnya <code class="utuh">headcount</code>.</p>
-<div class="table-wrap tumpuk"><table>
+<p><code>NameError</code> berarti nama itu belum dikenal. Di sini salah ketik: seharusnya <code>headcount</code>.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Error</th>
@@ -256,45 +255,45 @@ True</pre></div></div>
 </thead>
 <tbody>
 <tr>
-<td><span class="sel"><code class="utuh">NameError</code></span></td>
-<td data-k="Artinya"><span class="sel">nama tidak dikenal</span></td>
-<td data-k="Periksa"><span class="sel">salah ketik, atau sel sebelumnya belum dijalankan</span></td>
+<td><code>NameError</code></td>
+<td>nama tidak dikenal</td>
+<td>salah ketik, atau sel sebelumnya belum dijalankan</td>
 </tr>
 <tr>
-<td><span class="sel"><code class="utuh">SyntaxError</code></span></td>
-<td data-k="Artinya"><span class="sel">tata tulis salah</span></td>
-<td data-k="Periksa"><span class="sel">kurung, kutip, atau titik dua yang kurang</span></td>
+<td><code>SyntaxError</code></td>
+<td>tata tulis salah</td>
+<td>kurung, kutip, atau titik dua yang kurang</td>
 </tr>
 <tr>
-<td><span class="sel"><code class="utuh">IndentationError</code></span></td>
-<td data-k="Artinya"><span class="sel">jarak menjorok tidak rapi</span></td>
-<td data-k="Periksa"><span class="sel">spasi di awal baris</span></td>
+<td><code>IndentationError</code></td>
+<td>jarak menjorok tidak rapi</td>
+<td>spasi di awal baris</td>
 </tr>
 <tr>
-<td><span class="sel"><code class="utuh">TypeError</code></span></td>
-<td data-k="Artinya"><span class="sel">tipenya tidak cocok</span></td>
-<td data-k="Periksa"><span class="sel">teks dicampur angka, misalnya <code class="utuh">"28" + 2</code></span></td>
+<td><code>TypeError</code></td>
+<td>tipenya tidak cocok</td>
+<td>teks dicampur angka, misalnya <code>"28" + 2</code></td>
 </tr>
 <tr>
-<td><span class="sel"><code class="utuh">KeyError</code></span></td>
-<td data-k="Artinya"><span class="sel">kunci dict atau kolom tidak ada</span></td>
-<td data-k="Periksa"><span class="sel">ejaan dan huruf besar-kecil</span></td>
+<td><code>KeyError</code></td>
+<td>kunci dict atau kolom tidak ada</td>
+<td>ejaan dan huruf besar-kecil</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
 <p>Kerjakan di Colab. Jawabannya ada di <a href="kunci-jawaban.html">Kunci jawaban</a>.</p>
-<div class="soal" id="soal-P1.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat variabel <code class="utuh">diterima = 26</code> dan <code class="utuh">ditolak = 7</code>. Hitung offer acceptance rate (diterima dibagi jumlah keduanya) dan cetak sebagai kalimat dengan satu desimal. Cocokkan dengan jawaban R.3.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">diterima</span> <span class="k-o">=</span> <span class="k-mi">26</span>
+<div class="soal" id="soal-P1.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Buat variabel <code>diterima = 26</code> dan <code>ditolak = 7</code>. Hitung offer acceptance rate (diterima dibagi jumlah keduanya) dan cetak sebagai kalimat dengan satu desimal. Cocokkan dengan jawaban R.3.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">diterima</span> <span class="k-o">=</span> <span class="k-mi">26</span>
 <span class="k-n">ditolak</span> <span class="k-o">=</span> <span class="k-mi">7</span>
 <span class="k-n">rate</span> <span class="k-o">=</span> <span class="k-n">diterima</span> <span class="k-o">/</span> <span class="k-p">(</span><span class="k-n">diterima</span> <span class="k-o">+</span> <span class="k-n">ditolak</span><span class="k-p">)</span> <span class="k-o">*</span> <span class="k-mi">100</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-sa">f</span><span class="k-s2">"Offer acceptance rate: </span><span class="k-si">{</span><span class="k-n">rate</span><span class="k-si">:</span><span class="k-s2">.1f</span><span class="k-si">}</span><span class="k-s2">%"</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">Offer acceptance rate: 78.8%</pre></div></details></div></div>
-<div class="soal" id="soal-P1.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Dari list <code>skor = [3.8, 2.4, 4.6, 3.1, 2.9, 4.0]</code>, buat list baru <code class="utuh">rendah</code> yang isinya hanya skor di bawah 3.5. Pakai <code class="utuh">for</code>, <code class="utuh">if</code>, dan <code class="utuh">append</code>.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">skor</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-mf">3.8</span><span class="k-p">,</span> <span class="k-mf">2.4</span><span class="k-p">,</span> <span class="k-mf">4.6</span><span class="k-p">,</span> <span class="k-mf">3.1</span><span class="k-p">,</span> <span class="k-mf">2.9</span><span class="k-p">,</span> <span class="k-mf">4.0</span><span class="k-p">]</span>
+<div class="soal" id="soal-P1.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Dari list <code>skor = [3.8, 2.4, 4.6, 3.1, 2.9, 4.0]</code>, buat list baru <code>rendah</code> yang isinya hanya skor di bawah 3.5. Pakai <code>for</code>, <code>if</code>, dan <code>append</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">skor</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-mf">3.8</span><span class="k-p">,</span> <span class="k-mf">2.4</span><span class="k-p">,</span> <span class="k-mf">4.6</span><span class="k-p">,</span> <span class="k-mf">3.1</span><span class="k-p">,</span> <span class="k-mf">2.9</span><span class="k-p">,</span> <span class="k-mf">4.0</span><span class="k-p">]</span>
 <span class="k-n">rendah</span> <span class="k-o">=</span> <span class="k-p">[]</span>
 <span class="k-k">for</span> <span class="k-n">s</span> <span class="k-ow">in</span> <span class="k-n">skor</span><span class="k-p">:</span>
     <span class="k-k">if</span> <span class="k-n">s</span> <span class="k-o">&lt;</span> <span class="k-mf">3.5</span><span class="k-p">:</span>
         <span class="k-n">rendah</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">)</span>
 <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">rendah</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">[2.4, 3.1, 2.9]</pre></div></details></div></div>
-<div class="soal" id="soal-P1.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Tulis fungsi <code class="utuh">kategori_enps(skor)</code> yang mengembalikan <code class="utuh">"promoter"</code> untuk 9 dan 10, <code class="utuh">"passive"</code> untuk 7 dan 8, dan <code class="utuh">"detractor"</code> untuk sisanya. Coba dengan 10, 7, dan 3.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kategori_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">):</span>
+<div class="soal" id="soal-P1.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Tulis fungsi <code>kategori_enps(skor)</code> yang mengembalikan <code>"promoter"</code> untuk 9 dan 10, <code>"passive"</code> untuk 7 dan 8, dan <code>"detractor"</code> untuk sisanya. Coba dengan 10, 7, dan 3.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-k">def</span><span class="k-w"> </span><span class="k-nf">kategori_enps</span><span class="k-p">(</span><span class="k-n">skor</span><span class="k-p">):</span>
     <span class="k-k">if</span> <span class="k-n">skor</span> <span class="k-o">&gt;=</span> <span class="k-mi">9</span><span class="k-p">:</span>
         <span class="k-k">return</span> <span class="k-s2">"promoter"</span>
     <span class="k-k">elif</span> <span class="k-n">skor</span> <span class="k-o">&gt;=</span> <span class="k-mi">7</span><span class="k-p">:</span>
@@ -306,7 +305,7 @@ True</pre></div></div>
     <span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">,</span> <span class="k-n">kategori_enps</span><span class="k-p">(</span><span class="k-n">s</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">10 promoter
 7 passive
 3 detractor</pre></div></details></div></div>
-<div class="soal" id="soal-P1.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>Dari <code>daftar = ["  rina S ", "BAGAS p", "Rina s"]</code>, rapikan setiap nama jadi huruf besar di awal kata tanpa spasi berlebih, lalu hitung berapa nama yang berbeda. Petunjuk: <code class="utuh">set</code>.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">daftar</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"  rina S "</span><span class="k-p">,</span> <span class="k-s2">"BAGAS p"</span><span class="k-p">,</span> <span class="k-s2">"Rina s"</span><span class="k-p">]</span>
+<div class="soal" id="soal-P1.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>Dari <code>daftar = ["  rina S ", "BAGAS p", "Rina s"]</code>, rapikan setiap nama jadi huruf besar di awal kata tanpa spasi berlebih, lalu hitung berapa nama yang berbeda. Petunjuk: <code>set</code>.</p><details><summary>Lihat jawaban</summary><pre><code class="language-python"><span class="k-n">daftar</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"  rina S "</span><span class="k-p">,</span> <span class="k-s2">"BAGAS p"</span><span class="k-p">,</span> <span class="k-s2">"Rina s"</span><span class="k-p">]</span>
 <span class="k-n">rapi</span> <span class="k-o">=</span> <span class="k-p">[]</span>
 <span class="k-k">for</span> <span class="k-n">n</span> <span class="k-ow">in</span> <span class="k-n">daftar</span><span class="k-p">:</span>
     <span class="k-n">rapi</span><span class="k-o">.</span><span class="k-n">append</span><span class="k-p">(</span><span class="k-n">n</span><span class="k-o">.</span><span class="k-n">strip</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">title</span><span class="k-p">())</span>
@@ -317,6 +316,6 @@ True</pre></div></div>
     </main>
     <footer class="app-footer"><div class="wadah"><div class="kaki"><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a><nav aria-label="Kaki halaman"><a href="00-mulai-di-sini.html">Cara main</a><a href="kunci-jawaban.html">Kunci jawaban</a><a href="unduhan.html">Unduhan</a><a href="progres.html">Progres</a><a href="index.html#lengkap">Versi lengkap</a></nav></div><p>Materi belajar mandiri dari Santosa Academy. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
-  <script>try{var t=JSON.parse(localStorage.getItem('coba-bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
 </body>
 </html>

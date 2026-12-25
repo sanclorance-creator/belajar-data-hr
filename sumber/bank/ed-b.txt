@@ -1,0 +1,243 @@
+## ed-03
+?? Paradoks Simpson terjadi saat?
+= Arah perbandingan berbalik setelah datanya dipecah
+- Dua orang menghitung data yang sama dan hasilnya berbeda
+- Rata-rata lebih besar daripada median
+- Data terlalu sedikit untuk dihitung
+> Penyebabnya komposisi kelompok yang berbeda.
+?? Di Berkeley 1973, kenapa gabungannya menunjukkan perempuan lebih jarang diterima?
+= Mereka lebih banyak melamar ke jurusan yang ketat
+- Nilai ujian mereka lebih rendah di semua jurusan
+- Datanya salah dicatat
+- Jurusannya hanya menerima laki-laki
+> Di empat dari enam jurusan terbesar, perempuan justru lebih sering diterima.
+?? Sebelum membandingkan dua rata-rata, pertanyaan yang paling penting?
+= Apa lagi yang berbeda di antara kedua kelompok
+- Berapa angka di belakang koma yang akan dipakai
+- Grafik apa yang paling menarik
+- Siapa yang mengumpulkan datanya
+> Lalu pecah menurut perbedaan itu.
+?? COD lebih sering batal, di Jawa maupun di luar Jawa. Artinya?
+= Wilayah bukan penjelasan dari perbedaan itu
+- COD pasti menyebabkan orang membatalkan pesanannya
+- Wilayah penyebab utamanya
+- Datanya bertentangan
+> Temuannya bertahan setelah dipecah.
+?? Setelah dipecah menurut level, selisih gaji dua departemen hampir hilang. Artinya?
+= Selisih tadi terutama karena susunan levelnya beda
+- Salah satu departemen membayar lebih mahal untuk semua orang
+- Datanya harus diulang
+- Level tidak berpengaruh
+> Pemecahnya yang menjelaskan.
+?? Tiga cabang terburuk bulan ini dilatih, bulan depan membaik. Kenapa ini belum bukti?
+= Yang terburuk biasanya membaik sendiri
+- Pelatihan butuh setahun baru terasa hasilnya
+- Tiga cabang terlalu banyak
+- Bulan depan belum terjadi
+> Namanya regresi ke rata-rata.
+?? Cara membuktikan pelatihan tadi manjur?
+= Latih separuh yang terburuk secara acak, lalu bandingkan
+- Latih semuanya, lalu bandingkan dengan bulan sebelumnya
+- Tanya peserta apakah mereka suka
+- Latih yang terbaik saja
+> Pembandingnya harus sama buruknya di awal.
+?? Manajer yakin pujian merusak kinerja karena setelah dipuji orang selalu menurun. Penjelasan lain?
+= Orang dipuji setelah bulan terbaiknya, lalu kembali ke biasanya
+- Orang yang dipuji jadi malas karena merasa sudah cukup
+- Pujian harus diberikan tertulis
+- Kinerjanya memang tidak bisa diukur
+> Bulan yang luar biasa bagus jarang terulang.
+?? Peserta yoga kantor absen lebih sedikit. Penjelasan yang harus disingkirkan dulu?
+= Yang ikut yoga memang sudah lebih sehat sejak awal
+- Yoga dilakukan di pagi hari sebelum jam kerja dimulai
+- Kelasnya terlalu penuh
+- Absennya salah catat
+> Mereka memilih sendiri untuk ikut.
+?? Dua hal berhubungan. Mana yang tidak termasuk penjelasan yang mungkin?
+= Keduanya pasti tidak ada kaitannya
+- Hal ketiga memengaruhi keduanya
+- Yang pertama memengaruhi yang kedua
+- Yang kedua memengaruhi yang pertama
+> Kemungkinan keempat: kebetulan.
+?? Kata mana yang aman untuk data tanpa percobaan?
+= "Berhubungan dengan"
+- "Menyebabkan"
+- "Meningkatkan"
+- "Mengakibatkan turunnya"
+> Kata sebab butuh pembagian acak.
+?? Kota kecil sering mengisi peringkat teratas dan terbawah sekaligus karena?
+= Datanya sedikit sehingga angkanya mudah terlempar
+- Orang di kota kecil sifatnya lebih ekstrem
+- Kota besar tidak ikut dihitung
+- Peringkatnya diacak
+> Selalu tampilkan banyaknya data.
+?? Karyawan yang masuk 2020 lebih banyak yang sudah keluar daripada yang masuk 2025. Pembanding yang adil?
+= Persen yang keluar dalam 12 bulan pertama masing-masing
+- Persen yang keluar sampai hari ini untuk keduanya
+- Jumlah orang yang keluar
+- Rata-rata gaji keduanya
+> Yang masuk 2020 punya waktu lima tahun lebih lama untuk keluar.
+?? A menyembuhkan 80% secara total, B 59%. B lebih baik untuk pasien ringan dan berat. Bagaimana bisa?
+= B menerima lebih banyak pasien berat
+- A menghitung pasiennya dua kali
+- B memakai obat yang lebih murah
+- Mustahil, ada yang salah hitung
+> Paradoks Simpson lagi.
+?? Sebelum pelatihan nilai 60, sesudahnya 72. Kelompok yang tidak dilatih naik dari 61 ke 69. Pengaruh pelatihan kira-kira?
+= 4 poin
+- 12 poin
+- 8 poin
+- 3 poin
+> 12 − 8. Sebagian kenaikannya terjadi juga tanpa pelatihan.
+?? Data dipecah ke 30 kelompok, dan satu sangat mencolok. Sikapmu?
+= Curiga itu kebetulan, periksa dengan data lain
+- Laporkan, karena itu temuan yang paling menarik
+- Hapus kelompok itu
+- Pecah lagi jadi 60
+> Dari 30 kelompok, beberapa pasti terlihat aneh.
+?? Mana perbandingan yang tidak adil?
+= Total penjualan toko 200 m² dan toko 40 m²
+- Penjualan per meter persegi dua toko
+- Konversi Senin ini dan Senin lalu
+- Retensi 90 hari dua angkatan
+> Ukurannya jauh berbeda, bagi dulu dengan luasnya.
+?? Tabel perbandingan yang baik selalu punya kolom?
+= Banyaknya data
+- Nama pembuat tabelnya
+- Tanggal cetak
+- Warna tiap kelompok
+> Persentase dari 6 orang tidak sama dengan dari 6.000.
+?? Pelanggan yang memakai aplikasi belanja lebih sering daripada yang lewat situs. Simpulan yang hati-hati?
+= Pelanggan setia mungkin lebih suka memasang aplikasi
+- Aplikasi membuat orang belanja dua kali lebih sering
+- Situsnya harus segera ditutup
+- Semua orang harus dipaksa memasang aplikasi
+> Arahnya bisa terbalik.
+?? Setelah memecah data, temuan semula "bertahan". Itu berarti?
+= Satu penjelasan lain sudah tersingkir
+- Sebab akibatnya sudah terbukti
+- Tidak perlu diperiksa lagi selamanya
+- Datanya harus dipecah sampai hilang
+> Lebih kuat, tapi belum bukti sebab.
+
+## ed-04
+?? Tiga lapis dalam data harian?
+= Arah, pola berulang, dan kejadian
+- Rata-rata, median, dan modus dari semua harinya
+- Pagi, siang, dan malam
+- Harga, jumlah, dan diskon
+> Sisanya kebetulan.
+?? Senin turun 16% dari Minggu. Perlu dilaporkan?
+= Tidak, Senin memang selalu lebih sepi
+- Ya, karena penurunan di atas 10% selalu penting
+- Ya, kalau terjadi dua kali
+- Tidak, karena angkanya negatif
+> Bandingkan dengan Senin lalu.
+?? Kenapa memakai median bergerak, bukan rata-rata bergerak, untuk mencari hari aneh?
+= Median tidak ikut tertarik oleh hari anehnya
+- Median lebih cepat dihitung oleh komputer mana pun
+- Rata-rata tidak bisa bergerak
+- Median selalu lebih kecil
+> Garis "biasanya" harus tetap biasa.
+?? Kenapa tidak dibandingkan dengan rata-rata seluruh dua tahun?
+= Tokonya tumbuh, jadi "biasanya" ikut berubah
+- Dua tahun terlalu pendek untuk dirata-ratakan
+- Rata-ratanya pasti salah
+- Karena jumlah harinya ganjil
+> Yang biasa di 2025 sudah sepi untuk ukuran 2026.
+?? Hari yang aneh ternyata tanggal 11.11. Langkah berikutnya?
+= Catat, lalu lanjut ke hari aneh berikutnya
+- Telusuri sampai ke tiap pelanggan yang membeli
+- Hapus harinya dari data
+- Laporkan sebagai penemuan
+> Sudah ada penjelasannya: promo.
+?? Pesanan melonjak dua kali. Aplikasi, COD, dan luar Jawa naik sebanding, tapi pembelian pertama naik empat kali. Petunjuknya?
+= Lonjakannya datang dari pembeli baru
+- Lonjakannya datang dari pengguna aplikasi
+- Lonjakannya merata di semua kelompok
+- Datanya tidak bisa ditelusuri
+> Cari yang naiknya tidak sebanding.
+?? Lonjakan terjadi di hari terakhir file. Yang paling dulu dicurigai?
+= Cara data diambil atau ditutup
+- Pembeli memborong karena akhir bulan sudah dekat
+- Kurs mata uang
+- Cuaca hari itu
+> Hari pertama dan terakhir sering tidak lengkap atau berisi sisa.
+?? Datanya tidak bisa menjelaskan lonjakan. Sikap yang benar?
+= Tulis apa yang diketahui, lalu tanyakan ke yang tahu
+- Pilih penjelasan yang paling masuk akal dan tulis di laporan
+- Hapus harinya tanpa memberi tahu
+- Abaikan
+> Jangan mengarang sisanya.
+?? Klik naik lima kali mendadak, berhenti tepat dua minggu kemudian, pesanan tetap. Dugaan?
+= Lalu lintas yang bukan calon pembeli
+- Iklannya mendadak disukai lalu orang mendadak bosan
+- Harga barangnya naik
+- Stoknya habis
+> Orang sungguhan tidak datang dan pergi serentak.
+?? Angka naik mendadak lalu menetap di tingkat baru. Dugaan?
+= Aturan atau definisi pencatatannya berubah
+- Promo satu hari yang sangat berhasil
+- Kebetulan
+- Gangguan yang sudah selesai
+> Tanyakan apa yang berubah pada tanggal itu.
+?? Pendaftaran nol selama tujuh jam. Dugaan pertama?
+= Pencatatan atau servernya mati
+- Semua orang serentak tidak berminat mendaftar
+- Pesaing meluncurkan produk baru
+- Kuotanya habis
+> Nol yang bersih jarang datang dari perilaku orang.
+?? Hari tanpa pesanan tidak muncul di hasil GROUP BY. Akibatnya di grafik garis?
+= Garisnya melompati hari itu tanpa tanda
+- Grafiknya turun ke nol di hari itu
+- Grafiknya menolak digambar
+- Harinya muncul dua kali
+> Gabungkan dengan tabel kalender yang lengkap.
+?? Skor sebuah hari = (nilai − median) ÷ (1,4826 × selisih biasa). Kapan mulai diperiksa?
+= Di atas 4 atau di bawah −4
+- Hanya kalau tepat sama dengan 1,4826
+- Di atas 0
+- Di atas 100
+> Batas yang lebih longgar menandai terlalu banyak hari.
+?? Median 82, selisih biasa 2, nilai hari ini 106. Skornya sekitar?
+= 8
+- 12
+- 24
+- 1,3
+> 24 ÷ (1,4826 × 2).
+?? Manfaat catatan kejadian?
+= Hari aneh bulan lalu tidak perlu ditelusuri dua kali
+- Mengurangi jumlah hari aneh di masa depan
+- Menggantikan laporan bulanan
+- Memenuhi syarat audit saja
+> Enam bulan lagi tidak ada yang ingat.
+?? Grafik harian bergerigi dan tidak ada ceritanya. Cobalah?
+= Potongan mingguan
+- Potongan per jam supaya lebih rinci
+- Warna yang lebih terang
+- Sumbu yang tidak dimulai dari nol
+> Pola hari dalam seminggu hilang, arahnya kelihatan.
+?? Maret naik 33%, April turun 24%. Sebelum panik, periksa?
+= Kapan Lebarannya
+- Berapa karyawan yang cuti
+- Apakah warna grafiknya benar
+- Harga saham pesaing
+> Musim yang jatuh di Maret membuat April terlihat buruk.
+?? Tim ingin menjelaskan semua naik turun harian di laporan. Masalahnya?
+= Sebagian besar hanya kebetulan
+- Laporannya jadi terlalu pendek untuk dibaca
+- Datanya jadi rusak
+- Tidak ada masalah
+> Yang dijelaskan hanya yang melewati batas.
+?? Kenaikan yang pelan selama empat bulan biasanya menunjukkan?
+= Perilaku orang yang berubah
+- Gangguan sistem yang baru saja selesai
+- Promo satu hari
+- Kesalahan ketik
+> Kejadian bentuknya tajam, perubahan perilaku bentuknya landai.
+?? Penjelasan pertama yang masuk akal sudah ditemukan. Langkah berikutnya?
+= Periksa apakah besarnya cocok
+- Berhenti, karena sudah ada jawabannya
+- Cari sepuluh penjelasan lain yang lebih menarik
+- Kirim laporannya
+> Hujan bisa mengurangi 10%, tidak mungkin 80%.

@@ -3,36 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apa itu data analyst | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=a35ae0ff","./assets/catalog.js":"./assets/catalog.js?v=d391e978","./assets/jual.js":"./assets/jual.js?v=54ca3b02","./assets/lab.js":"./assets/lab.js?v=2810d4ee","./assets/latihan.js":"./assets/latihan.js?v=4a1703b0","./assets/level.js":"./assets/level.js?v=dc5a2625","./assets/naik.js":"./assets/naik.js?v=39bd1712","./assets/page.js":"./assets/page.js?v=ea44948a","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=aa684b85","./assets/praktik.js":"./assets/praktik.js?v=a565bd53","./assets/progress-core.js":"./assets/progress-core.js?v=7d00fd6b","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=d0783157","./assets/store.js":"./assets/store.js?v=0d415590","./assets/ui.js":"./assets/ui.js?v=cc7907c7"}}</script>
+  <title>Apa itu data analyst | EDA</title>
   <meta name="description" content="Tujuan modul: setelah ini kamu bisa menjelaskan dengan kata-katamu sendiri apa yang dikerjakan data analyst, bedanya dengan peran data lain, dan bekal apa yang mungkin sudah kamu punya.">
   <meta name="theme-color" content="#070808">
   <meta name="color-scheme" content="dark">
-  <script>try{if(localStorage.getItem('coba-bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
-  <script src="assets/pindah.js?v=aa684b85"></script>
+  <script>try{if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
+  <script src="assets/pindah.js"></script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/diagrams.css?v=c16e37d0">
-  <link rel="stylesheet" href="assets/batu.css?v=f01791b1">
-  <link rel="stylesheet" href="assets/jual.css?v=acaf511b">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <link rel="stylesheet" href="assets/batu.css">
+  <link rel="stylesheet" href="assets/jual.css">
   <link rel="canonical" href="https://belajar.santosaacademy.online/da-01-apa-itu-data-analyst.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Belajar Data &amp; HR">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:title" content="Apa itu data analyst | Excel">
+  <meta property="og:title" content="Apa itu data analyst | EDA">
   <meta property="og:description" content="Tujuan modul: setelah ini kamu bisa menjelaskan dengan kata-katamu sendiri apa yang dikerjakan data analyst, bedanya dengan peran data lain, dan bekal apa yang mungkin sudah kamu punya.">
   <meta property="og:url" content="https://belajar.santosaacademy.online/da-01-apa-itu-data-analyst.html">
   <meta property="og:image" content="https://belajar.santosaacademy.online/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
-  <link rel="modulepreload" href="assets/progress-core.js?v=7d00fd6b"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=d391e978"><link rel="modulepreload" href="assets/level.js?v=dc5a2625"><link rel="modulepreload" href="assets/batu.js?v=a35ae0ff">
-  <script type="module" src="assets/ui.js?v=cc7907c7" blocking="render"></script>
-  <script type="module" src="assets/page.js?v=ea44948a" blocking="render"></script>
-  <link rel="modulepreload" href="assets/quiz-core.js?v=24987825"><script type="module" src="assets/quiz.js?v=d0783157" blocking="render"></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="assets/progress-core.js"><link rel="modulepreload" href="assets/store.js"><link rel="modulepreload" href="assets/catalog.js"><link rel="modulepreload" href="assets/level.js"><link rel="modulepreload" href="assets/batu.js">
+  <script type="module" src="assets/ui.js" blocking="render"></script>
+  <script type="module" src="assets/page.js" blocking="render"></script>
+  <link rel="modulepreload" href="assets/quiz-core.js"><script type="module" src="assets/quiz.js" blocking="render"></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body data-page="da-01-apa-itu-data-analyst" data-jalur="da" data-minutes="45">
+<body data-page="da-01-apa-itu-data-analyst" data-jalur="ed" data-minutes="45">
   <a class="skip-link" href="#main-content">Lewati ke konten</a>
   <div class="drawer-backdrop" id="nav-backdrop"></div>
   <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
@@ -40,16 +39,16 @@
       <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
       <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
-    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="peta-belajar" href="peta-belajar.html">Peta belajar</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="dataset" href="dataset.html">Dataset</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
     <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
-    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/3</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link is-current" aria-current="page" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/3</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/3</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/3</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li></ul></nav><p class="side-nav__lagi">36 modul lagi dan 12 modul Power BI ada di <a href="index.html#lengkap">versi lengkap</a>.</p><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__kelompok">Alat</p><details class="side-nav__petak" data-jalur="da"><summary class="side-nav__group"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/2</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="excel.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Excel</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.1</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rumus inti</span></a></li></ul></details><details class="side-nav__petak" data-jalur="sq"><summary class="side-nav__group"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/3</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="sql.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak SQL</span></a></li><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li></ul></details><details class="side-nav__petak" data-jalur="py"><summary class="side-nav__group"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/3</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="python.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Python</span></a></li><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li></ul></details><details class="side-nav__petak" data-jalur="pb"><summary class="side-nav__group"><span class="side-nav__group-name">Power BI</span><span class="side-nav__count" data-count-for="pb">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="power-bi.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Power BI</span></a></li><li><a class="side-nav__link" href="pb-01-laporan-pertama.html" data-slug="pb-01-laporan-pertama"><span class="side-nav__code">1.1</span><span class="side-nav__label">Laporan pertama</span></a></li></ul></details><p class="side-nav__kelompok">Dasar analisis</p><details class="side-nav__petak" data-jalur="st"><summary class="side-nav__group"><span class="side-nav__group-name">Statistik</span><span class="side-nav__count" data-count-for="st">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="statistik.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Statistik</span></a></li><li><a class="side-nav__link" href="st-01-pusat-dan-sebaran.html" data-slug="st-01-pusat-dan-sebaran"><span class="side-nav__code">1.1</span><span class="side-nav__label">Pusat dan sebaran</span></a></li></ul></details><details class="side-nav__petak" data-jalur="ed" open><summary class="side-nav__group"><span class="side-nav__group-name">EDA</span><span class="side-nav__count" data-count-for="ed">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="eda.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak EDA</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li></ul></details><p class="side-nav__kelompok">Bidang bisnis</p><details class="side-nav__petak" data-jalur="hr"><summary class="side-nav__group"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/3</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="hr.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak HR</span></a></li><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li></ul></details><details class="side-nav__petak" data-jalur="mk"><summary class="side-nav__group"><span class="side-nav__group-name">Marketing</span><span class="side-nav__count" data-count-for="mk">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="marketing.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Marketing</span></a></li><li><a class="side-nav__link" href="mk-01-corong-pemasaran.html" data-slug="mk-01-corong-pemasaran"><span class="side-nav__code">1.1</span><span class="side-nav__label">Corong pemasaran</span></a></li></ul></details><details class="side-nav__petak" data-jalur="sl"><summary class="side-nav__group"><span class="side-nav__group-name">Sales</span><span class="side-nav__count" data-count-for="sl">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="sales.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Sales</span></a></li><li><a class="side-nav__link" href="sl-01-membaca-penjualan.html" data-slug="sl-01-membaca-penjualan"><span class="side-nav__code">1.1</span><span class="side-nav__label">Membaca penjualan</span></a></li></ul></details><details class="side-nav__petak" data-jalur="ku"><summary class="side-nav__group"><span class="side-nav__group-name">Keuangan</span><span class="side-nav__count" data-count-for="ku">0/1</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="keuangan.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak Keuangan</span></a></li><li><a class="side-nav__link" href="ku-01-membaca-laba-rugi.html" data-slug="ku-01-membaca-laba-rugi"><span class="side-nav__code">1.1</span><span class="side-nav__label">Membaca laba rugi</span></a></li></ul></details><p class="side-nav__lagi">69 modul lagi ada di <a href="index.html#lengkap">versi lengkap</a>.</p></nav><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
     <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
   </aside>
   <div class="app-workspace">
     <header class="topbar">
       <div class="topbar__isi">
         <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
-        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="peta-belajar" href="peta-belajar.html">Peta belajar</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="dataset" href="dataset.html">Dataset</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
         <div class="topbar__kanan">
           <span class="topbar__reading" id="reading-time" hidden></span>
           <a class="topbar__ajakan" href="index.html#lengkap">Versi lengkap</a>
@@ -60,7 +59,7 @@
     </header>
     <aside class="info-hp" id="info-hp" aria-label="Catatan untuk layar kecil"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></aside>
     <main id="main-content" tabindex="-1">
-<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="excel.html">Excel</a><span>Beginner</span><span>Modul 1 dari 3</span></nav><h1>Apa itu data analyst</h1><p class="bab__lead">Setelah ini kamu bisa menjelaskan dengan kata-katamu sendiri apa yang dikerjakan data analyst, bedanya dengan peran data lain, dan bekal apa yang mungkin sudah kamu punya.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menjelaskan kerja data analyst dengan bahasa sederhana</li><li>Membedakan empat jenis analisis</li><li>Mengubah pertanyaan kabur jadi pertanyaan yang bisa dihitung</li></ul></div><p class="bab__info">Sekitar 45 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 32 langkah Excel</span></p></div></div></header>
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="eda.html">EDA</a><span>Dasar</span><span>Modul 1 dari 3</span></nav><h1>Apa itu data analyst</h1><p class="bab__lead">Setelah ini kamu bisa menjelaskan dengan kata-katamu sendiri apa yang dikerjakan data analyst, bedanya dengan peran data lain, dan bekal apa yang mungkin sudah kamu punya.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menjelaskan kerja data analyst dengan bahasa sederhana</li><li>Membedakan empat jenis analisis</li><li>Mengubah pertanyaan kabur jadi pertanyaan yang bisa dihitung</li></ul></div><p class="bab__info">Sekitar 45 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="ed"><img class="batu__siang" src="assets/batu/kalimaya-0.webp" width="720" height="720" alt="" decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/kalimaya-0-senter.webp" width="720" height="720" alt="" decoding="async"></span></span><p><b data-tahap-untuk="ed">Bongkahan</b><br><span data-langkah-untuk="ed">0 dari 16 langkah EDA</span></p></div></div></header>
 <div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#definisi-paling-sederhana">Definisi paling sederhana</a></li><li><a class="toc__link" href="#alur-kerja-data-analyst">Alur kerja data analyst</a></li><li><a class="toc__link" href="#empat-jenis-analisis">Empat jenis analisis</a></li><li><a class="toc__link" href="#beda-data-analyst-dengan-peran-lain">Beda data analyst dengan peran lain</a></li><li><a class="toc__link" href="#sehari-hari-seperti-apa">Sehari-hari seperti apa?</a></li><li><a class="toc__link" href="#satu-pertanyaan-dari-awal-sampai-akhir">Satu pertanyaan dari awal sampai akhir</a></li><li><a class="toc__link" href="#enam-pertanyaan-untuk-permintaan-yang-kabur">Enam pertanyaan untuk permintaan yang kabur</a></li><li><a class="toc__link" href="#kemampuan-yang-dibutuhkan">Kemampuan yang dibutuhkan</a></li><li><a class="toc__link" href="#bekal-yang-mungkin-sudah-kamu-punya">Bekal yang mungkin sudah kamu punya</a></li><li><a class="toc__link" href="#di-mana-data-analyst-bekerja">Di mana data analyst bekerja?</a></li><li><a class="toc__link" href="#kalau-hasilnya-tidak-sesuai-harapan">Kalau hasilnya tidak sesuai harapan</a></li><li><a class="toc__link" href="#latihan-refleksi">Latihan refleksi</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><h2 id="definisi-paling-sederhana">Definisi paling sederhana<a class="heading-anchor" href="#definisi-paling-sederhana" aria-label="Tautan ke bagian Definisi paling sederhana">#</a></h2>
 <blockquote>
 <p><strong>Data analyst adalah orang yang mengubah data menjadi jawaban, supaya orang lain bisa mengambil keputusan yang lebih baik.</strong></p>
@@ -76,7 +75,7 @@
 <h2 id="alur-kerja-data-analyst">Alur kerja data analyst<a class="heading-anchor" href="#alur-kerja-data-analyst" aria-label="Tautan ke bagian Alur kerja data analyst">#</a></h2>
 <figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 645 174" role="img" aria-label="Enam langkah kerja data analyst, dari Tanya sampai Tindak lanjut, lalu kembali ke awal."><defs><marker id="pn17" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><circle class="g-w1" cx="46" cy="36" r="24"/><text class="g-tb" x="46" y="42" text-anchor="middle">1</text><text class="g-tb" x="46" y="82" text-anchor="middle">Tanya</text><text class="g-ts" x="46" y="101" text-anchor="middle">Kenapa banyak</text><text class="g-ts" x="46" y="117" text-anchor="middle">yang resign?</text><path class="g-pan" d="M74 36H126" marker-end="url(#pn17)"/><circle class="g-w1" cx="156" cy="36" r="24"/><text class="g-tb" x="156" y="42" text-anchor="middle">2</text><text class="g-tb" x="156" y="82" text-anchor="middle">Siapkan</text><text class="g-ts" x="156" y="101" text-anchor="middle">HRIS, survei,</text><text class="g-ts" x="156" y="117" text-anchor="middle">exit interview</text><path class="g-pan" d="M184 36H236" marker-end="url(#pn17)"/><circle class="g-pil" cx="266" cy="36" r="24"/><text class="g-tb" x="266" y="42" text-anchor="middle">3</text><text class="g-tb" x="266" y="82" text-anchor="middle">Bersihkan</text><text class="g-ts" x="266" y="101" text-anchor="middle">duplikat, salah</text><text class="g-ts" x="266" y="117" text-anchor="middle">ketik, kosong</text><path class="g-pan" d="M294 36H346" marker-end="url(#pn17)"/><circle class="g-w1" cx="376" cy="36" r="24"/><text class="g-tb" x="376" y="42" text-anchor="middle">4</text><text class="g-tb" x="376" y="82" text-anchor="middle">Analisis</text><text class="g-ts" x="376" y="101" text-anchor="middle">turnover per</text><text class="g-ts" x="376" y="117" text-anchor="middle">departemen</text><path class="g-pan" d="M404 36H456" marker-end="url(#pn17)"/><circle class="g-w1" cx="486" cy="36" r="24"/><text class="g-tb" x="486" y="42" text-anchor="middle">5</text><text class="g-tb" x="486" y="82" text-anchor="middle">Sampaikan</text><text class="g-ts" x="486" y="101" text-anchor="middle">1 halaman,</text><text class="g-ts" x="486" y="117" text-anchor="middle">3 grafik</text><path class="g-pan" d="M514 36H566" marker-end="url(#pn17)"/><circle class="g-w1" cx="596" cy="36" r="24"/><text class="g-tb" x="596" y="42" text-anchor="middle">6</text><text class="g-tb" x="596" y="82" text-anchor="middle">Tindak lanjut</text><text class="g-ts" x="596" y="101" text-anchor="middle">coaching,</text><text class="g-ts" x="596" y="117" text-anchor="middle">ukur ulang</text><path class="g-gar" d="M596 128V146H46V128" marker-end="url(#pn17)"/><text class="g-ts" x="321" y="166" text-anchor="middle">hasilnya sering memunculkan pertanyaan baru</text></svg></div><figcaption>Enam langkah kerja analis. Langkah 3 disorot karena di pekerjaan nyata biasanya paling banyak makan waktu.</figcaption></figure>
 <p>Hampir semua pekerjaan analisis mengikuti enam langkah ini (kerangka yang populer dipakai di banyak kursus data analytics):</p>
-<div class="table-wrap tumpuk"><table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Langkah</th>
@@ -85,40 +84,40 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="sel"><strong>1. Tanya (Ask)</strong></span></td>
-<td data-k="Pertanyaan yang dijawab"><span class="sel">Masalahnya apa? Siapa yang butuh jawaban? Keputusan apa yang akan diambil?</span></td>
-<td data-k="Contoh di HR"><span class="sel">Direktur bertanya: &quot;Kenapa tahun ini banyak yang resign?&quot;</span></td>
+<td><strong>1. Tanya (Ask)</strong></td>
+<td>Masalahnya apa? Siapa yang butuh jawaban? Keputusan apa yang akan diambil?</td>
+<td>Direktur bertanya: &quot;Kenapa tahun ini banyak yang resign?&quot;</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>2. Siapkan (Prepare)</strong></span></td>
-<td data-k="Pertanyaan yang dijawab"><span class="sel">Data apa yang dibutuhkan? Ada di mana? Bisa dipercaya?</span></td>
-<td data-k="Contoh di HR"><span class="sel">Ekspor data karyawan dari HRIS, data exit interview, hasil survei engagement</span></td>
+<td><strong>2. Siapkan (Prepare)</strong></td>
+<td>Data apa yang dibutuhkan? Ada di mana? Bisa dipercaya?</td>
+<td>Ekspor data karyawan dari HRIS, data exit interview, hasil survei engagement</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>3. Bersihkan (Process)</strong></span></td>
-<td data-k="Pertanyaan yang dijawab"><span class="sel">Datanya rapi? Ada duplikat, salah ketik, data kosong?</span></td>
-<td data-k="Contoh di HR"><span class="sel">Nama departemen ditulis &quot;Sales&quot;, &quot;sales&quot;, &quot;SALES&quot; → disamakan</span></td>
+<td><strong>3. Bersihkan (Process)</strong></td>
+<td>Datanya rapi? Ada duplikat, salah ketik, data kosong?</td>
+<td>Nama departemen ditulis &quot;Sales&quot;, &quot;sales&quot;, &quot;SALES&quot; → disamakan</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>4. Analisis (Analyze)</strong></span></td>
-<td data-k="Pertanyaan yang dijawab"><span class="sel">Polanya apa? Apa yang berbeda antar kelompok?</span></td>
-<td data-k="Contoh di HR"><span class="sel">Turnover per departemen, per masa kerja, dihubungkan dengan skor survei</span></td>
+<td><strong>4. Analisis (Analyze)</strong></td>
+<td>Polanya apa? Apa yang berbeda antar kelompok?</td>
+<td>Turnover per departemen, per masa kerja, dihubungkan dengan skor survei</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>5. Sampaikan (Share)</strong></span></td>
-<td data-k="Pertanyaan yang dijawab"><span class="sel">Bagaimana supaya orang paham dalam 2 menit?</span></td>
-<td data-k="Contoh di HR"><span class="sel">Satu halaman ringkasan + 3 grafik + rekomendasi</span></td>
+<td><strong>5. Sampaikan (Share)</strong></td>
+<td>Bagaimana supaya orang paham dalam 2 menit?</td>
+<td>Satu halaman ringkasan + 3 grafik + rekomendasi</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>6. Tindak lanjut (Act)</strong></span></td>
-<td data-k="Pertanyaan yang dijawab"><span class="sel">Apa yang harus dilakukan? Bagaimana mengukur hasilnya?</span></td>
-<td data-k="Contoh di HR"><span class="sel">Pelatihan kepemimpinan untuk supervisor Sales, ukur ulang 6 bulan lagi</span></td>
+<td><strong>6. Tindak lanjut (Act)</strong></td>
+<td>Apa yang harus dilakukan? Bagaimana mengukur hasilnya?</td>
+<td>Pelatihan kepemimpinan untuk supervisor Sales, ukur ulang 6 bulan lagi</td>
 </tr>
 </tbody></table></div>
 <p>Di dunia nyata, langkah 3 (membersihkan data) sering memakan <strong>lebih dari separuh waktu</strong>. Karena itu modul <span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span> khusus membahasnya.</p>
 <h2 id="empat-jenis-analisis">Empat jenis analisis<a class="heading-anchor" href="#empat-jenis-analisis" aria-label="Tautan ke bagian Empat jenis analisis">#</a></h2>
 <p>Dari yang paling sederhana ke yang paling rumit:</p>
-<div class="table-wrap tumpuk"><table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Jenis</th>
@@ -128,33 +127,33 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="sel"><strong>Deskriptif</strong></span></td>
-<td data-k="Pertanyaan"><span class="sel">Apa yang terjadi?</span></td>
-<td data-k="Contoh"><span class="sel">&quot;Ada 25 orang resign di 2026.&quot;</span></td>
-<td data-k="Alat yang biasa dipakai"><span class="sel">Excel, PivotTable, dashboard</span></td>
+<td><strong>Deskriptif</strong></td>
+<td>Apa yang terjadi?</td>
+<td>&quot;Ada 25 orang resign di 2026.&quot;</td>
+<td>Excel, PivotTable, dashboard</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>Diagnostik</strong></span></td>
-<td data-k="Pertanyaan"><span class="sel">Kenapa terjadi?</span></td>
-<td data-k="Contoh"><span class="sel">&quot;Resign terkonsentrasi di Sales, dan skor atasan di Sales paling rendah.&quot;</span></td>
-<td data-k="Alat yang biasa dipakai"><span class="sel">Excel, statistik (korelasi, uji beda)</span></td>
+<td><strong>Diagnostik</strong></td>
+<td>Kenapa terjadi?</td>
+<td>&quot;Resign terkonsentrasi di Sales, dan skor atasan di Sales paling rendah.&quot;</td>
+<td>Excel, statistik (korelasi, uji beda)</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>Prediktif</strong></span></td>
-<td data-k="Pertanyaan"><span class="sel">Apa yang mungkin terjadi?</span></td>
-<td data-k="Contoh"><span class="sel">&quot;Karyawan dengan profil X punya risiko resign tinggi tahun depan.&quot;</span></td>
-<td data-k="Alat yang biasa dipakai"><span class="sel">Statistik lanjut, machine learning (Python/R)</span></td>
+<td><strong>Prediktif</strong></td>
+<td>Apa yang mungkin terjadi?</td>
+<td>&quot;Karyawan dengan profil X punya risiko resign tinggi tahun depan.&quot;</td>
+<td>Statistik lanjut, machine learning (Python/R)</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>Preskriptif</strong></span></td>
-<td data-k="Pertanyaan"><span class="sel">Apa yang sebaiknya dilakukan?</span></td>
-<td data-k="Contoh"><span class="sel">&quot;Kalau supervisor Sales ikut coaching, turnover diperkirakan turun.&quot;</span></td>
-<td data-k="Alat yang biasa dipakai"><span class="sel">Eksperimen, simulasi, penilaian bisnis</span></td>
+<td><strong>Preskriptif</strong></td>
+<td>Apa yang sebaiknya dilakukan?</td>
+<td>&quot;Kalau supervisor Sales ikut coaching, turnover diperkirakan turun.&quot;</td>
+<td>Eksperimen, simulasi, penilaian bisnis</td>
 </tr>
 </tbody></table></div>
 <p>Data analyst junior paling banyak mengerjakan <strong>deskriptif dan diagnostik</strong>. Itu bukan hal remeh: perusahaan yang bisa menjawab &quot;apa yang terjadi&quot; dan &quot;kenapa&quot; dengan rapi dan cepat sudah jauh di atas rata-rata.</p>
 <h2 id="beda-data-analyst-dengan-peran-lain">Beda data analyst dengan peran lain<a class="heading-anchor" href="#beda-data-analyst-dengan-peran-lain" aria-label="Tautan ke bagian Beda data analyst dengan peran lain">#</a></h2>
-<div class="table-wrap tumpuk"><table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Peran</th>
@@ -164,40 +163,40 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="sel"><strong>Data Analyst</strong></span></td>
-<td data-k="Fokus"><span class="sel">Menjawab pertanyaan bisnis dari data yang ada</span></td>
-<td data-k="Alat utama"><span class="sel">Excel, SQL, Power BI/Tableau, sedikit Python</span></td>
-<td data-k="Analogi"><span class="sel">Dokter umum: mendiagnosis dari hasil pemeriksaan</span></td>
+<td><strong>Data Analyst</strong></td>
+<td>Menjawab pertanyaan bisnis dari data yang ada</td>
+<td>Excel, SQL, Power BI/Tableau, sedikit Python</td>
+<td>Dokter umum: mendiagnosis dari hasil pemeriksaan</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>Business Analyst</strong></span></td>
-<td data-k="Fokus"><span class="sel">Memahami proses bisnis &amp; kebutuhan, menjembatani bisnis dan tim teknis</span></td>
-<td data-k="Alat utama"><span class="sel">Excel, diagram proses, dokumen kebutuhan</span></td>
-<td data-k="Analogi"><span class="sel">Penerjemah antara dua bahasa</span></td>
+<td><strong>Business Analyst</strong></td>
+<td>Memahami proses bisnis &amp; kebutuhan, menjembatani bisnis dan tim teknis</td>
+<td>Excel, diagram proses, dokumen kebutuhan</td>
+<td>Penerjemah antara dua bahasa</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>BI Analyst / BI Developer</strong></span></td>
-<td data-k="Fokus"><span class="sel">Membuat dashboard &amp; laporan rutin yang otomatis</span></td>
-<td data-k="Alat utama"><span class="sel">Power BI, Tableau, SQL</span></td>
-<td data-k="Analogi"><span class="sel">Pembuat panel instrumen mobil</span></td>
+<td><strong>BI Analyst / BI Developer</strong></td>
+<td>Membuat dashboard &amp; laporan rutin yang otomatis</td>
+<td>Power BI, Tableau, SQL</td>
+<td>Pembuat panel instrumen mobil</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>Data Scientist</strong></span></td>
-<td data-k="Fokus"><span class="sel">Model prediksi, eksperimen, statistik lanjut</span></td>
-<td data-k="Alat utama"><span class="sel">Python/R, machine learning</span></td>
-<td data-k="Analogi"><span class="sel">Peneliti di laboratorium</span></td>
+<td><strong>Data Scientist</strong></td>
+<td>Model prediksi, eksperimen, statistik lanjut</td>
+<td>Python/R, machine learning</td>
+<td>Peneliti di laboratorium</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>Data Engineer</strong></span></td>
-<td data-k="Fokus"><span class="sel">Membangun &quot;pipa&quot; agar data mengalir rapi ke tempat yang benar</span></td>
-<td data-k="Alat utama"><span class="sel">SQL, Python, cloud, ETL</span></td>
-<td data-k="Analogi"><span class="sel">Tukang ledeng dan arsitek saluran air</span></td>
+<td><strong>Data Engineer</strong></td>
+<td>Membangun &quot;pipa&quot; agar data mengalir rapi ke tempat yang benar</td>
+<td>SQL, Python, cloud, ETL</td>
+<td>Tukang ledeng dan arsitek saluran air</td>
 </tr>
 <tr>
-<td><span class="sel"><strong>People/HR Analyst</strong></span></td>
-<td data-k="Fokus"><span class="sel">Data analyst yang khusus di data karyawan</span></td>
-<td data-k="Alat utama"><span class="sel">Excel, HRIS, survei, Power BI</span></td>
-<td data-k="Analogi"><span class="sel">Data analyst + pemahaman HR dan perilaku orang di tempat kerja</span></td>
+<td><strong>People/HR Analyst</strong></td>
+<td>Data analyst yang khusus di data karyawan</td>
+<td>Excel, HRIS, survei, Power BI</td>
+<td>Data analyst + pemahaman HR dan perilaku orang di tempat kerja</td>
 </tr>
 </tbody></table></div>
 <p>Untuk pemula, jalur yang paling realistis adalah <strong>Data Analyst umum</strong> atau <strong>People/HR Analyst</strong>. Yang kedua cocok kalau kamu tertarik pada urusan orang di tempat kerja. Bahannya ada di menu <a href="hr.html">HR</a>.</p>
@@ -214,7 +213,7 @@
 <p>Perhatikan: porsi &quot;mengetik rumus&quot; hanya sebagian kecil. Sisanya adalah memahami masalah, mengecek data, berpikir kritis, dan berkomunikasi.</p>
 <h2 id="satu-pertanyaan-dari-awal-sampai-akhir">Satu pertanyaan dari awal sampai akhir<a class="heading-anchor" href="#satu-pertanyaan-dari-awal-sampai-akhir" aria-label="Tautan ke bagian Satu pertanyaan dari awal sampai akhir">#</a></h2>
 <p>Supaya tidak abstrak, ikuti satu kasus nyata dari data latihan kita. Direktur bertanya di lorong: "Kok kayaknya banyak yang resign ya tahun ini?"</p>
-<div class="table-wrap tumpuk"><table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Langkah</th>
@@ -224,29 +223,29 @@
 </thead>
 <tbody>
 <tr>
-<td><span class="sel">Menjernihkan</span></td>
-<td data-k="Yang dikerjakan analis"><span class="sel">"Banyak dibanding apa? Tahun lalu? Yang resign saja, atau termasuk yang diberhentikan?"</span></td>
-<td data-k="Hasilnya"><span class="sel">dibanding tahun lalu, semua yang keluar</span></td>
+<td>Menjernihkan</td>
+<td>"Banyak dibanding apa? Tahun lalu? Yang resign saja, atau termasuk yang diberhentikan?"</td>
+<td>dibanding tahun lalu, semua yang keluar</td>
 </tr>
 <tr>
-<td><span class="sel">Menghitung</span></td>
-<td data-k="Yang dikerjakan analis"><span class="sel">jumlah keluar dibagi rata-rata karyawan</span></td>
-<td data-k="Hasilnya"><span class="sel">14,5% tahun ini, 11,9% tahun lalu</span></td>
+<td>Menghitung</td>
+<td>jumlah keluar dibagi rata-rata karyawan</td>
+<td>14,5% tahun ini, 11,9% tahun lalu</td>
 </tr>
 <tr>
-<td><span class="sel">Mempersempit</span></td>
-<td data-k="Yang dikerjakan analis"><span class="sel">dihitung ulang per departemen</span></td>
-<td data-k="Hasilnya"><span class="sel">Sales 40%, departemen lain di bawah 16%</span></td>
+<td>Mempersempit</td>
+<td>dihitung ulang per departemen</td>
+<td>Sales 40%, departemen lain di bawah 16%</td>
 </tr>
 <tr>
-<td><span class="sel">Mencari sebab</span></td>
-<td data-k="Yang dikerjakan analis"><span class="sel">dibandingkan dengan hasil survei</span></td>
-<td data-k="Hasilnya"><span class="sel">di Sales, skor umpan balik atasan paling rendah: 2,31 dari 5</span></td>
+<td>Mencari sebab</td>
+<td>dibandingkan dengan hasil survei</td>
+<td>di Sales, skor umpan balik atasan paling rendah: 2,31 dari 5</td>
 </tr>
 <tr>
-<td><span class="sel">Menyampaikan</span></td>
-<td data-k="Yang dikerjakan analis"><span class="sel">tiga kalimat dan satu grafik</span></td>
-<td data-k="Hasilnya"><span class="sel">"Yang naik hanya Sales. Sebaiknya kita mulai dari cara supervisornya membimbing tim"</span></td>
+<td>Menyampaikan</td>
+<td>tiga kalimat dan satu grafik</td>
+<td>"Yang naik hanya Sales. Sebaiknya kita mulai dari cara supervisornya membimbing tim"</td>
 </tr>
 </tbody>
 </table></div>
@@ -268,7 +267,7 @@
 <li><strong>Excel/Google Sheets:</strong> wajib, dan tetap dipakai walau nanti sudah bisa alat lain. Modul <a href="da-02-excel-fondasi.html">Fondasi Excel</a> s.d. <span class="terkunci">Visualisasi &amp; dashboard<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>.</li>
 <li><strong>SQL:</strong> bahasa untuk mengambil data dari database. Hampir selalu ditanyakan di lowongan data analyst. Jalur <a href="sq-01-mengambil-data.html">SQL</a>.</li>
 <li><strong>Alat visualisasi/BI:</strong> Power BI, Tableau, atau Looker Studio. <span class="terkunci">Dari angka ke keputusan<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>.</li>
-<li><strong>Statistik dasar:</strong> rata-rata, sebaran, korelasi, dan uji sederhana. <span class="terkunci">Statistik untuk analis<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>.</li>
+<li><strong>Statistik dasar:</strong> rata-rata, sebaran, korelasi, dan uji sederhana. <span class="terkunci">Uji statistik di Excel<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>.</li>
 <li><strong>Python atau R:</strong> berguna, tapi tidak wajib untuk posisi junior di banyak perusahaan. Pelajari setelah Excel dan SQL lancar, di jalur <a href="py-01-dasar-python.html">Python</a>.</li>
 </ol>
 <p><strong>Kemampuan non-teknis (sering jadi pembeda):</strong></p>
@@ -281,7 +280,7 @@
 </ul>
 <h2 id="bekal-yang-mungkin-sudah-kamu-punya">Bekal yang mungkin sudah kamu punya<a class="heading-anchor" href="#bekal-yang-mungkin-sudah-kamu-punya" aria-label="Tautan ke bagian Bekal yang mungkin sudah kamu punya">#</a></h2>
 <p>Data analyst datang dari jurusan dan pekerjaan apa saja. Cari baris yang paling dekat denganmu:</p>
-<div class="table-wrap tumpuk"><table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Kalau kamu dari</th>
@@ -290,34 +289,34 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="sel">Psikologi, sosiologi, pendidikan</span></td>
-<td data-k="Yang sudah terlatih"><span class="sel">Merancang penelitian, menyusun survei, menguji perbedaan</span></td>
-<td data-k="Gunanya untuk data analyst"><span class="sel">Mengubah pertanyaan bisnis jadi hal yang bisa diukur, dan membaca survei dengan benar</span></td>
+<td>Psikologi, sosiologi, pendidikan</td>
+<td>Merancang penelitian, menyusun survei, menguji perbedaan</td>
+<td>Mengubah pertanyaan bisnis jadi hal yang bisa diukur, dan membaca survei dengan benar</td>
 </tr>
 <tr>
-<td><span class="sel">Akuntansi, manajemen, ekonomi</span></td>
-<td data-k="Yang sudah terlatih"><span class="sel">Laporan keuangan, margin, anggaran</span></td>
-<td data-k="Gunanya untuk data analyst"><span class="sel">Tahu angka mana yang penting bagi pemilik usaha</span></td>
+<td>Akuntansi, manajemen, ekonomi</td>
+<td>Laporan keuangan, margin, anggaran</td>
+<td>Tahu angka mana yang penting bagi pemilik usaha</td>
 </tr>
 <tr>
-<td><span class="sel">Teknik, matematika, statistik</span></td>
-<td data-k="Yang sudah terlatih"><span class="sel">Berpikir runtut, nyaman dengan rumus</span></td>
-<td data-k="Gunanya untuk data analyst"><span class="sel">Membuat hitungan yang rapi dan bisa diperiksa orang lain</span></td>
+<td>Teknik, matematika, statistik</td>
+<td>Berpikir runtut, nyaman dengan rumus</td>
+<td>Membuat hitungan yang rapi dan bisa diperiksa orang lain</td>
 </tr>
 <tr>
-<td><span class="sel">Informatika, sistem informasi</span></td>
-<td data-k="Yang sudah terlatih"><span class="sel">Database dan logika program</span></td>
-<td data-k="Gunanya untuk data analyst"><span class="sel">Mengambil dan menyiapkan data sendiri</span></td>
+<td>Informatika, sistem informasi</td>
+<td>Database dan logika program</td>
+<td>Mengambil dan menyiapkan data sendiri</td>
 </tr>
 <tr>
-<td><span class="sel">Komunikasi, desain, sastra</span></td>
-<td data-k="Yang sudah terlatih"><span class="sel">Menulis jelas, memilih apa yang ditonjolkan</span></td>
-<td data-k="Gunanya untuk data analyst"><span class="sel">Laporan yang dibaca sampai selesai</span></td>
+<td>Komunikasi, desain, sastra</td>
+<td>Menulis jelas, memilih apa yang ditonjolkan</td>
+<td>Laporan yang dibaca sampai selesai</td>
 </tr>
 <tr>
-<td><span class="sel">Kerja admin, kasir, gudang, lapangan</span></td>
-<td data-k="Yang sudah terlatih"><span class="sel">Tahu bagaimana data dicatat dan di mana biasanya salah</span></td>
-<td data-k="Gunanya untuk data analyst"><span class="sel">Menemukan data yang janggal lebih cepat daripada orang yang hanya melihat tabelnya</span></td>
+<td>Kerja admin, kasir, gudang, lapangan</td>
+<td>Tahu bagaimana data dicatat dan di mana biasanya salah</td>
+<td>Menemukan data yang janggal lebih cepat daripada orang yang hanya melihat tabelnya</td>
 </tr></tbody></table></div>
 <p>Tidak ada yang cocok? Tidak apa-apa. Rasa ingin tahu dan kebiasaan memeriksa ulang dilatih dari modul pertama. Yang perlu dikejar semua orang sama: Excel yang lebih dalam, SQL, dan satu alat visualisasi.</p>
 <h2 id="di-mana-data-analyst-bekerja">Di mana data analyst bekerja?<a class="heading-anchor" href="#di-mana-data-analyst-bekerja" aria-label="Tautan ke bagian Di mana data analyst bekerja?">#</a></h2>
@@ -345,10 +344,10 @@
 <li>Dari tabel di bagian <a href="#bekal-yang-mungkin-sudah-kamu-punya">Bekal yang mungkin sudah kamu punya</a>, baris mana yang paling dekat denganmu? Bekal mana yang belum kamu punya dan paling perlu dikejar?</li>
 </ol>
 <p>Lanjut ke <strong><a href="da-02-excel-fondasi.html">Fondasi Excel</a></strong>.</p>
-</article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-01" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Apa itu data analyst</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-01", "title": "Apa itu data analyst", "questions": [{"id": "da-01-01", "q": "Definisi mana yang paling tepat menggambarkan pekerjaan data analyst?", "options": ["Orang yang paling cepat mengetik rumus Excel di kantor", "Orang yang mengubah data menjadi jawaban untuk mengambil keputusan", "Orang yang membangun, merawat, dan mengamankan database perusahaan besar", "Orang yang tugasnya hanya mengumpulkan data survei"], "answer": 1, "explain": "Excel dan coding hanyalah alat. Inti pekerjaan data analyst adalah menjawab pertanyaan dari data supaya keputusan jadi lebih baik."}, {"id": "da-01-02", "q": "Dalam alur kerja analisis (tanya, siapkan, bersihkan, analisis, sampaikan, tindak lanjut), langkah mana yang di dunia nyata sering memakan lebih dari separuh waktu?", "options": ["Menyampaikan hasil ke atasan", "Membuat grafik", "Membersihkan data", "Menentukan pertanyaan"], "answer": 2, "explain": "Data dari sistem atau formulir hampir selalu berantakan: duplikat, salah ketik, format campur. Membersihkannya sering memakan waktu paling banyak."}, {"id": "da-01-03", "q": "Kalimat \"Ada 25 orang resign sepanjang 2026\" adalah contoh analisis jenis apa?", "options": ["Deskriptif", "Diagnostik", "Prediktif", "Preskriptif"], "answer": 0, "explain": "Analisis deskriptif menjawab \"apa yang terjadi\". Belum ada penjelasan kenapa, prediksi, atau saran tindakan."}, {"id": "da-01-04", "q": "Kalimat \"Resign terkonsentrasi di Sales, dan skor umpan balik atasan di Sales paling rendah\" paling tepat disebut analisis jenis apa?", "options": ["Deskriptif", "Diagnostik", "Prediktif", "Preskriptif"], "answer": 1, "explain": "Analisis diagnostik mencari penjelasan \"kenapa terjadi\" dengan menghubungkan beberapa data."}, {"id": "da-01-05", "q": "Peran yang tugas utamanya membangun \"pipa\" agar data mengalir rapi dari sistem ke tempat analisis adalah...", "options": ["Business analyst", "Data scientist", "BI analyst", "Data engineer"], "answer": 3, "explain": "Data engineer membangun dan merawat aliran data (ETL, database, cloud). Data analyst memakai data yang sudah tersedia untuk menjawab pertanyaan."}, {"id": "da-01-06", "q": "Mana yang termasuk \"jawaban\", bukan sekadar \"angka\"?", "options": ["Turnover 14.5%", "Headcount aktif 179 orang, tersebar di enam departemen dan tiga kota", "Turnover naik karena Sales kehilangan 40% orangnya, terkait atasan", "Rata-rata engagement 3.27"], "answer": 2, "explain": "Jawaban menjelaskan apa artinya dan mengarah ke keputusan. Tiga pilihan lain hanya angka tanpa makna tambahan."}, {"id": "da-01-07", "q": "Ilmu mana yang paling langsung membantu saat merancang dan menganalisis survei karyawan?", "options": ["Psikometri: cara mengukur sikap dengan skala yang tepat dan konsisten", "Akuntansi biaya: cara membagi biaya ke tiap produk dan departemen", "Jaringan komputer: cara menghubungkan server antar kantor cabang", "Hukum dagang: cara menyusun kontrak dengan pemasok"], "answer": 0, "explain": "Survei karyawan adalah alat ukur. Psikometri membantu memastikan item mengukur hal yang benar secara konsisten."}, {"id": "da-01-08", "q": "Apa langkah PERTAMA yang sebaiknya dilakukan saat direktur bertanya \"Kenapa tahun ini banyak yang resign?\"", "options": ["Langsung membuat dashboard", "Memahami masalahnya, lalu memecahnya jadi pertanyaan yang bisa dijawab data", "Mengirim survei baru ke semua karyawan", "Mencari rumus Excel yang paling canggih supaya jawabannya langsung kelihatan"], "answer": 1, "explain": "Langkah pertama adalah \"Tanya\": memahami masalah dan memecah pertanyaan kabur menjadi pertanyaan yang bisa diukur."}, {"id": "da-01-09", "q": "Setelah Excel, keterampilan teknis apa yang hampir selalu diminta di lowongan data analyst?", "options": ["Desain grafis", "Akuntansi pajak", "SQL", "Bahasa pemrograman game"], "answer": 2, "explain": "SQL dipakai untuk mengambil data dari database dan muncul di hampir semua lowongan data analyst."}, {"id": "da-01-10", "q": "Kapan sebuah analisis dianggap belum selesai?", "options": ["Kalau belum memakai Python", "Kalau grafiknya kurang berwarna", "Kalau datanya kurang dari 1.000 baris atau kurang dari setahun", "Kalau setelah dibaca tidak ada keputusan yang bisa diambil"], "answer": 3, "explain": "Tujuan analisis adalah membantu keputusan. Kalau hasilnya tidak bisa dipakai, pekerjaannya belum tuntas."}, {"id": "da-01-11", "q": "Manajer gudang meminta \"tolong buatkan dashboard stok\". Balasan pertama yang paling berguna?", "options": ["\"Mau pakai warna apa dan berapa halaman?\"", "\"Boleh, besok pagi saya kirim, semua kolomnya saya masukkan.\"", "\"Keputusan apa yang nanti diambil dari dashboard ini?\"", "\"Saya kirim contohnya sore ini, ya.\""], "answer": 2, "explain": "Bentuknya baru bisa dipilih setelah tahu keputusannya. Mungkin yang dibutuhkan cuma satu daftar barang yang hampir habis."}, {"id": "da-01-12", "q": "\"Kalau diskon dinaikkan jadi 15%, penjualan diperkirakan naik 8%, tapi laba turun 3%. Sebaiknya jangan.\" Jenis analisis apa ini?", "options": ["Diagnostik, karena menjelaskan penyebab", "Preskriptif, karena menyarankan tindakan", "Prediktif saja, karena menyebut perkiraan", "Deskriptif, karena menyebut angka penjualan"], "answer": 1, "explain": "Ada perkiraan di dalamnya, tapi ujungnya rekomendasi tindakan. Itu yang membuatnya preskriptif."}, {"id": "da-01-13", "q": "Kamu menemukan penjualan naik 20% bulan ini. Hal pertama yang diperiksa sebelum melapor?", "options": ["Apakah atasan akan senang mendengarnya", "Apakah grafiknya sudah menarik", "Apakah kenaikannya bisa ditulis lebih besar di judul", "Apakah datanya lengkap dan pembandingnya setara"], "answer": 3, "explain": "Kenaikan mendadak sering datang dari data kembar atau pembanding yang tidak setara, misalnya bulan dengan lebih banyak akhir pekan."}, {"id": "da-01-14", "q": "Mana pertanyaan yang sudah bisa dihitung?", "options": ["Seberapa bagus proses rekrutmen kita?", "Apakah karyawan kita bahagia?", "Berapa persen karyawan baru 2025 yang keluar sebelum satu tahun?", "Kenapa suasana kantor terasa berbeda sejak pindah gedung baru?"], "answer": 2, "explain": "Pertanyaan yang bisa dihitung menyebut siapa, ukuran apa, dan rentang waktunya."}, {"id": "da-01-15", "q": "Apa beda utama data analyst dan data scientist di kebanyakan perusahaan?", "options": ["Analyst menjawab pertanyaan bisnis, scientist lebih banyak membuat model", "Tidak ada bedanya, hanya nama jabatannya yang lebih keren", "Analyst mengurus server, scientist mengurus laporan", "Analyst hanya memakai Excel, scientist hanya memakai Python dan statistik"], "answer": 0, "explain": "Batasnya memang kabur dan berbeda di tiap perusahaan. Baca uraian tugasnya, bukan nama jabatannya."}, {"id": "da-01-16", "q": "Seorang analis langsung membuat grafik begitu menerima file. Risiko terbesarnya?", "options": ["Atasan jadi tahu cara kerjanya", "Filenya jadi terlalu besar untuk dikirim lewat email kantor", "Kesimpulan dibangun di atas data yang salah atau tidak lengkap", "Grafiknya tidak bisa dicetak"], "answer": 2, "explain": "Memeriksa dan membersihkan memakan waktu paling lama justru karena di situ kesalahan paling mahal terjadi."}, {"id": "da-01-17", "q": "\"Rata-rata lama rekrutmen 33 hari.\" Apa yang membuat kalimat ini jadi berguna?", "options": ["Nama aplikasi dan versi yang dipakai menghitungnya", "Dua angka di belakang koma", "Jumlah halaman laporannya", "Pembanding, misalnya target 25 hari atau angka tahun lalu"], "answer": 3, "explain": "Angka tanpa pembanding tidak memberi tahu apakah 33 itu baik atau buruk."}, {"id": "da-01-18", "q": "Dua laporan menyebut jumlah karyawan aktif berbeda, 179 dan 183. Penjelasan yang paling mungkin?", "options": ["Salah satu analisnya pasti berbohong", "Salah satu komputernya rusak", "Definisi atau tanggal acuannya berbeda", "Excel membulatkan jumlah orang"], "answer": 2, "explain": "Mungkin yang satu menghitung per akhir bulan, yang lain hari ini, atau yang satu memasukkan karyawan magang. Tulis definisinya di laporan."}, {"id": "da-01-19", "q": "Temuanmu berlawanan dengan keyakinan direktur. Sikap yang tepat?", "options": ["Menyimpannya dan menunggu ditanya", "Mengubah angkanya sedikit supaya tidak terlalu berbeda dari harapannya", "Mengirimnya ke semua karyawan supaya didukung", "Menyampaikan dengan tenang, lengkap dengan data dan batasannya"], "answer": 3, "explain": "Tugas analis memberi gambaran yang jujur. Cara menyampaikannya boleh lembut, isinya jangan berubah."}, {"id": "da-01-20", "q": "Mana yang paling menunjukkan analisis sudah \"selesai\"?", "options": ["Semua kolom sudah dijadikan grafik", "Laporannya lebih dari sepuluh halaman dan sudah dijilid", "Filenya sudah dikirim lewat email", "Ada keputusan yang diambil dan cara mengukur hasilnya"], "answer": 3, "explain": "Analisis yang tidak mengubah apa pun hanya jadi arsip."}, {"id": "da-01-21", "q": "Kamu diminta membuktikan bahwa pelatihan meningkatkan penjualan. Apa masalah dari kata \"membuktikan\"?", "options": ["Data tidak pernah bisa menjawab apa pun", "Kata itu hanya boleh dipakai peneliti", "Pelatihan tidak ada hubungannya dengan data penjualan", "Jawabannya sudah ditentukan sebelum datanya dilihat"], "answer": 3, "explain": "Ubah jadi pertanyaan terbuka: apakah pelatihan berhubungan dengan penjualan, dan seberapa besar?"}, {"id": "da-01-22", "q": "Mana contoh pertanyaan diagnostik?", "options": ["Berapa pesanan yang batal bulan lalu?", "Berapa pesanan yang akan batal bulan depan?", "Apa yang harus dilakukan supaya pembatalan turun?", "Kenapa pembatalan pesanan naik sejak September?"], "answer": 3, "explain": "Diagnostik mencari sebab. Tiga lainnya deskriptif, prediktif, dan preskriptif."}, {"id": "da-01-23", "q": "Untuk pertanyaan \"berapa karyawan yang perlu direkrut tahun depan?\", data apa yang paling sering terlupa?", "options": ["Berapa lowongan di perusahaan lain", "Berapa lama perusahaan berdiri", "Berapa kursi di ruang rapat", "Berapa orang yang diperkirakan keluar"], "answer": 3, "explain": "Menambah tujuh orang tidak cukup kalau sepuluh orang juga pergi di tahun yang sama."}, {"id": "da-01-24", "q": "Kenapa menulis asumsi di laporan itu penting?", "options": ["Supaya laporannya terlihat lebih panjang dan terasa lebih meyakinkan", "Karena diwajibkan oleh Excel", "Supaya analis tidak bisa disalahkan", "Orang bisa menilai kesimpulannya, dan mengubahnya kalau keadaan berubah"], "answer": 3, "explain": "Asumsi yang terbuka membuat diskusi beralih dari \"angkamu salah\" ke \"asumsi mana yang perlu diganti\"."}, {"id": "da-01-25", "q": "Tim produk bilang \"pengguna suka fitur baru\". Pertanyaan lanjutan yang paling tajam?", "options": ["Siapa yang membuat fiturnya?", "Apakah fiturnya mahal dibuat?", "Diukur dari apa, dan dibanding siapa?", "Kapan fitur berikutnya keluar?"], "answer": 2, "explain": "Suka bisa berarti dipakai berulang, diberi nilai tinggi, atau hanya dibuka sekali karena penasaran."}, {"id": "da-01-26", "q": "Kamu punya waktu dua jam untuk pertanyaan mendesak. Strategi terbaik?", "options": ["Kerjakan analisis lengkap dan kirim besok", "Tebak angkanya dari pengalaman bulan lalu", "Jawab versi sederhana yang benar, sebutkan yang belum dicek", "Kirim data mentahnya supaya mereka bisa menghitungnya sendiri"], "answer": 2, "explain": "Jawaban kasar yang jujur soal batasannya lebih berguna daripada jawaban sempurna yang datang terlambat."}, {"id": "da-01-27", "q": "\"Karyawan yang ikut pelatihan kinerjanya lebih tinggi.\" Penjelasan lain yang harus dipikirkan?", "options": ["Kinerja tidak bisa diukur dengan angka dalam bentuk apa pun", "Yang dipilih ikut mungkin sudah lebih baik sejak awal", "Data pelatihan selalu rahasia", "Pelatihan selalu menurunkan kinerja"], "answer": 1, "explain": "Ini bias seleksi. Bandingkan kinerja mereka sebelum pelatihan juga."}, {"id": "da-01-28", "q": "Bagian mana dari pekerjaan analis yang paling sulit digantikan AI?", "options": ["Membuat grafik batang", "Menentukan pertanyaan dan menilai apakah jawabannya masuk akal", "Mengubah format tanggal di ratusan file yang bentuknya berbeda", "Menulis rumus COUNTIFS"], "answer": 1, "explain": "Alat makin pintar menghitung. Mengerti konteks dan berani berkata \"angka ini aneh\" tetap pekerjaan manusia."}, {"id": "da-01-29", "q": "Atasan meminta \"semua data yang kita punya tentang pelanggan\". Yang sebaiknya dilakukan?", "options": ["Mengirim semuanya sekaligus supaya tidak perlu ditanya dua kali lagi", "Menanyakan tujuannya, lalu memberi yang relevan dan boleh dibagikan", "Mengirim satu grafik acak dulu", "Mengirim seluruh database lewat email"], "answer": 1, "explain": "Selain tidak berguna, membagikan semua data pelanggan berisiko melanggar kerahasiaan."}, {"id": "da-01-30", "q": "Mana urutan bercerita yang paling enak dibaca direktur?", "options": ["Kesimpulan, bukti utama, lalu cara kerjanya", "Data mentah, grafik, lalu daftar pustaka", "Cara kerjanya, bukti, lalu kesimpulan di akhir", "Sejarah perusahaan, tabel, lalu saran"], "answer": 0, "explain": "Direktur mungkin hanya membaca dua kalimat pertama. Taruh yang terpenting di sana."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--next" href="da-02-excel-fondasi.html"><span class="pager__hint">Berikutnya, Beginner</span><span class="pager__title">Fondasi Excel</span></a></nav></div></div></div>
+</article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-01" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Apa itu data analyst</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-01", "title": "Apa itu data analyst", "questions": [{"id": "da-01-01", "q": "Definisi mana yang paling tepat menggambarkan pekerjaan data analyst?", "options": ["Orang yang paling cepat mengetik rumus Excel di kantor", "Orang yang mengubah data menjadi jawaban untuk mengambil keputusan", "Orang yang membangun, merawat, dan mengamankan database perusahaan besar", "Orang yang tugasnya hanya mengumpulkan data survei"], "answer": 1, "explain": "Excel dan coding hanyalah alat. Inti pekerjaan data analyst adalah menjawab pertanyaan dari data supaya keputusan jadi lebih baik."}, {"id": "da-01-02", "q": "Dalam alur kerja analisis (tanya, siapkan, bersihkan, analisis, sampaikan, tindak lanjut), langkah mana yang di dunia nyata sering memakan lebih dari separuh waktu?", "options": ["Menyampaikan hasil ke atasan", "Membuat grafik", "Membersihkan data", "Menentukan pertanyaan"], "answer": 2, "explain": "Data dari sistem atau formulir hampir selalu berantakan: duplikat, salah ketik, format campur. Membersihkannya sering memakan waktu paling banyak."}, {"id": "da-01-03", "q": "Kalimat \"Ada 25 orang resign sepanjang 2026\" adalah contoh analisis jenis apa?", "options": ["Deskriptif", "Diagnostik", "Prediktif", "Preskriptif"], "answer": 0, "explain": "Analisis deskriptif menjawab \"apa yang terjadi\". Belum ada penjelasan kenapa, prediksi, atau saran tindakan."}, {"id": "da-01-04", "q": "Kalimat \"Resign terkonsentrasi di Sales, dan skor umpan balik atasan di Sales paling rendah\" paling tepat disebut analisis jenis apa?", "options": ["Deskriptif", "Diagnostik", "Prediktif", "Preskriptif"], "answer": 1, "explain": "Analisis diagnostik mencari penjelasan \"kenapa terjadi\" dengan menghubungkan beberapa data."}, {"id": "da-01-05", "q": "Peran yang tugas utamanya membangun \"pipa\" agar data mengalir rapi dari sistem ke tempat analisis adalah...", "options": ["Business analyst", "Data scientist", "BI analyst", "Data engineer"], "answer": 3, "explain": "Data engineer membangun dan merawat aliran data (ETL, database, cloud). Data analyst memakai data yang sudah tersedia untuk menjawab pertanyaan."}, {"id": "da-01-06", "q": "Mana yang termasuk \"jawaban\", bukan sekadar \"angka\"?", "options": ["Turnover 14.5%", "Headcount aktif 179 orang, tersebar di enam departemen dan tiga kota", "Turnover naik karena Sales kehilangan 40% orangnya, terkait atasan", "Rata-rata engagement 3.27"], "answer": 2, "explain": "Jawaban menjelaskan apa artinya dan mengarah ke keputusan. Tiga pilihan lain hanya angka tanpa makna tambahan."}, {"id": "da-01-07", "q": "Ilmu mana yang paling langsung membantu saat merancang dan menganalisis survei karyawan?", "options": ["Psikometri: cara mengukur sikap dengan skala yang tepat dan konsisten", "Akuntansi biaya: cara membagi biaya ke tiap produk dan departemen", "Jaringan komputer: cara menghubungkan server antar kantor cabang", "Hukum dagang: cara menyusun kontrak dengan pemasok"], "answer": 0, "explain": "Survei karyawan adalah alat ukur. Psikometri membantu memastikan item mengukur hal yang benar secara konsisten."}, {"id": "da-01-08", "q": "Apa langkah PERTAMA yang sebaiknya dilakukan saat direktur bertanya \"Kenapa tahun ini banyak yang resign?\"", "options": ["Langsung membuat dashboard", "Memahami masalahnya, lalu memecahnya jadi pertanyaan yang bisa dijawab data", "Mengirim survei baru ke semua karyawan", "Mencari rumus Excel yang paling canggih supaya jawabannya langsung kelihatan"], "answer": 1, "explain": "Langkah pertama adalah \"Tanya\": memahami masalah dan memecah pertanyaan kabur menjadi pertanyaan yang bisa diukur."}, {"id": "da-01-09", "q": "Setelah Excel, keterampilan teknis apa yang hampir selalu diminta di lowongan data analyst?", "options": ["Desain grafis", "Akuntansi pajak", "SQL", "Bahasa pemrograman game"], "answer": 2, "explain": "SQL dipakai untuk mengambil data dari database dan muncul di hampir semua lowongan data analyst."}, {"id": "da-01-10", "q": "Kapan sebuah analisis dianggap belum selesai?", "options": ["Kalau belum memakai Python", "Kalau grafiknya kurang berwarna", "Kalau datanya kurang dari 1.000 baris atau kurang dari setahun", "Kalau setelah dibaca tidak ada keputusan yang bisa diambil"], "answer": 3, "explain": "Tujuan analisis adalah membantu keputusan. Kalau hasilnya tidak bisa dipakai, pekerjaannya belum tuntas."}, {"id": "da-01-11", "q": "Manajer gudang meminta \"tolong buatkan dashboard stok\". Balasan pertama yang paling berguna?", "options": ["\"Mau pakai warna apa dan berapa halaman?\"", "\"Boleh, besok pagi saya kirim, semua kolomnya saya masukkan.\"", "\"Keputusan apa yang nanti diambil dari dashboard ini?\"", "\"Saya kirim contohnya sore ini, ya.\""], "answer": 2, "explain": "Bentuknya baru bisa dipilih setelah tahu keputusannya. Mungkin yang dibutuhkan cuma satu daftar barang yang hampir habis."}, {"id": "da-01-12", "q": "\"Kalau diskon dinaikkan jadi 15%, penjualan diperkirakan naik 8%, tapi laba turun 3%. Sebaiknya jangan.\" Jenis analisis apa ini?", "options": ["Diagnostik, karena menjelaskan penyebab", "Preskriptif, karena menyarankan tindakan", "Prediktif saja, karena menyebut perkiraan", "Deskriptif, karena menyebut angka penjualan"], "answer": 1, "explain": "Ada perkiraan di dalamnya, tapi ujungnya rekomendasi tindakan. Itu yang membuatnya preskriptif."}, {"id": "da-01-13", "q": "Kamu menemukan penjualan naik 20% bulan ini. Hal pertama yang diperiksa sebelum melapor?", "options": ["Apakah atasan akan senang mendengarnya", "Apakah grafiknya sudah menarik", "Apakah kenaikannya bisa ditulis lebih besar di judul", "Apakah datanya lengkap dan pembandingnya setara"], "answer": 3, "explain": "Kenaikan mendadak sering datang dari data kembar atau pembanding yang tidak setara, misalnya bulan dengan lebih banyak akhir pekan."}, {"id": "da-01-14", "q": "Mana pertanyaan yang sudah bisa dihitung?", "options": ["Seberapa bagus proses rekrutmen kita?", "Apakah karyawan kita bahagia?", "Berapa persen karyawan baru 2025 yang keluar sebelum satu tahun?", "Kenapa suasana kantor terasa berbeda sejak pindah gedung baru?"], "answer": 2, "explain": "Pertanyaan yang bisa dihitung menyebut siapa, ukuran apa, dan rentang waktunya."}, {"id": "da-01-15", "q": "Apa beda utama data analyst dan data scientist di kebanyakan perusahaan?", "options": ["Analyst menjawab pertanyaan bisnis, scientist lebih banyak membuat model", "Tidak ada bedanya, hanya nama jabatannya yang lebih keren", "Analyst mengurus server, scientist mengurus laporan", "Analyst hanya memakai Excel, scientist hanya memakai Python dan statistik"], "answer": 0, "explain": "Batasnya memang kabur dan berbeda di tiap perusahaan. Baca uraian tugasnya, bukan nama jabatannya."}, {"id": "da-01-16", "q": "Seorang analis langsung membuat grafik begitu menerima file. Risiko terbesarnya?", "options": ["Atasan jadi tahu cara kerjanya", "Filenya jadi terlalu besar untuk dikirim lewat email kantor", "Kesimpulan dibangun di atas data yang salah atau tidak lengkap", "Grafiknya tidak bisa dicetak"], "answer": 2, "explain": "Memeriksa dan membersihkan memakan waktu paling lama justru karena di situ kesalahan paling mahal terjadi."}, {"id": "da-01-17", "q": "\"Rata-rata lama rekrutmen 33 hari.\" Apa yang membuat kalimat ini jadi berguna?", "options": ["Nama aplikasi dan versi yang dipakai menghitungnya", "Dua angka di belakang koma", "Jumlah halaman laporannya", "Pembanding, misalnya target 25 hari atau angka tahun lalu"], "answer": 3, "explain": "Angka tanpa pembanding tidak memberi tahu apakah 33 itu baik atau buruk."}, {"id": "da-01-18", "q": "Dua laporan menyebut jumlah karyawan aktif berbeda, 179 dan 183. Penjelasan yang paling mungkin?", "options": ["Salah satu analisnya pasti berbohong", "Salah satu komputernya rusak", "Definisi atau tanggal acuannya berbeda", "Excel membulatkan jumlah orang"], "answer": 2, "explain": "Mungkin yang satu menghitung per akhir bulan, yang lain hari ini, atau yang satu memasukkan karyawan magang. Tulis definisinya di laporan."}, {"id": "da-01-19", "q": "Temuanmu berlawanan dengan keyakinan direktur. Sikap yang tepat?", "options": ["Menyimpannya dan menunggu ditanya", "Mengubah angkanya sedikit supaya tidak terlalu berbeda dari harapannya", "Mengirimnya ke semua karyawan supaya didukung", "Menyampaikan dengan tenang, lengkap dengan data dan batasannya"], "answer": 3, "explain": "Tugas analis memberi gambaran yang jujur. Cara menyampaikannya boleh lembut, isinya jangan berubah."}, {"id": "da-01-20", "q": "Mana yang paling menunjukkan analisis sudah \"selesai\"?", "options": ["Semua kolom sudah dijadikan grafik", "Laporannya lebih dari sepuluh halaman dan sudah dijilid", "Filenya sudah dikirim lewat email", "Ada keputusan yang diambil dan cara mengukur hasilnya"], "answer": 3, "explain": "Analisis yang tidak mengubah apa pun hanya jadi arsip."}, {"id": "da-01-21", "q": "Kamu diminta membuktikan bahwa pelatihan meningkatkan penjualan. Apa masalah dari kata \"membuktikan\"?", "options": ["Data tidak pernah bisa menjawab apa pun", "Kata itu hanya boleh dipakai peneliti", "Pelatihan tidak ada hubungannya dengan data penjualan", "Jawabannya sudah ditentukan sebelum datanya dilihat"], "answer": 3, "explain": "Ubah jadi pertanyaan terbuka: apakah pelatihan berhubungan dengan penjualan, dan seberapa besar?"}, {"id": "da-01-22", "q": "Mana contoh pertanyaan diagnostik?", "options": ["Berapa pesanan yang batal bulan lalu?", "Berapa pesanan yang akan batal bulan depan?", "Apa yang harus dilakukan supaya pembatalan turun?", "Kenapa pembatalan pesanan naik sejak September?"], "answer": 3, "explain": "Diagnostik mencari sebab. Tiga lainnya deskriptif, prediktif, dan preskriptif."}, {"id": "da-01-23", "q": "Untuk pertanyaan \"berapa karyawan yang perlu direkrut tahun depan?\", data apa yang paling sering terlupa?", "options": ["Berapa lowongan di perusahaan lain", "Berapa lama perusahaan berdiri", "Berapa kursi di ruang rapat", "Berapa orang yang diperkirakan keluar"], "answer": 3, "explain": "Menambah tujuh orang tidak cukup kalau sepuluh orang juga pergi di tahun yang sama."}, {"id": "da-01-24", "q": "Kenapa menulis asumsi di laporan itu penting?", "options": ["Supaya laporannya terlihat lebih panjang dan terasa lebih meyakinkan", "Karena diwajibkan oleh Excel", "Supaya analis tidak bisa disalahkan", "Orang bisa menilai kesimpulannya, dan mengubahnya kalau keadaan berubah"], "answer": 3, "explain": "Asumsi yang terbuka membuat diskusi beralih dari \"angkamu salah\" ke \"asumsi mana yang perlu diganti\"."}, {"id": "da-01-25", "q": "Tim produk bilang \"pengguna suka fitur baru\". Pertanyaan lanjutan yang paling tajam?", "options": ["Siapa yang membuat fiturnya?", "Apakah fiturnya mahal dibuat?", "Diukur dari apa, dan dibanding siapa?", "Kapan fitur berikutnya keluar?"], "answer": 2, "explain": "Suka bisa berarti dipakai berulang, diberi nilai tinggi, atau hanya dibuka sekali karena penasaran."}, {"id": "da-01-26", "q": "Kamu punya waktu dua jam untuk pertanyaan mendesak. Strategi terbaik?", "options": ["Kerjakan analisis lengkap dan kirim besok", "Tebak angkanya dari pengalaman bulan lalu", "Jawab versi sederhana yang benar, sebutkan yang belum dicek", "Kirim data mentahnya supaya mereka bisa menghitungnya sendiri"], "answer": 2, "explain": "Jawaban kasar yang jujur soal batasannya lebih berguna daripada jawaban sempurna yang datang terlambat."}, {"id": "da-01-27", "q": "\"Karyawan yang ikut pelatihan kinerjanya lebih tinggi.\" Penjelasan lain yang harus dipikirkan?", "options": ["Kinerja tidak bisa diukur dengan angka dalam bentuk apa pun", "Yang dipilih ikut mungkin sudah lebih baik sejak awal", "Data pelatihan selalu rahasia", "Pelatihan selalu menurunkan kinerja"], "answer": 1, "explain": "Ini bias seleksi. Bandingkan kinerja mereka sebelum pelatihan juga."}, {"id": "da-01-28", "q": "Bagian mana dari pekerjaan analis yang paling sulit digantikan AI?", "options": ["Membuat grafik batang", "Menentukan pertanyaan dan menilai apakah jawabannya masuk akal", "Mengubah format tanggal di ratusan file yang bentuknya berbeda", "Menulis rumus COUNTIFS"], "answer": 1, "explain": "Alat makin pintar menghitung. Mengerti konteks dan berani berkata \"angka ini aneh\" tetap pekerjaan manusia."}, {"id": "da-01-29", "q": "Atasan meminta \"semua data yang kita punya tentang pelanggan\". Yang sebaiknya dilakukan?", "options": ["Mengirim semuanya sekaligus supaya tidak perlu ditanya dua kali lagi", "Menanyakan tujuannya, lalu memberi yang relevan dan boleh dibagikan", "Mengirim satu grafik acak dulu", "Mengirim seluruh database lewat email"], "answer": 1, "explain": "Selain tidak berguna, membagikan semua data pelanggan berisiko melanggar kerahasiaan."}, {"id": "da-01-30", "q": "Mana urutan bercerita yang paling enak dibaca direktur?", "options": ["Kesimpulan, bukti utama, lalu cara kerjanya", "Data mentah, grafik, lalu daftar pustaka", "Cara kerjanya, bukti, lalu kesimpulan di akhir", "Sejarah perusahaan, tabel, lalu saran"], "answer": 0, "explain": "Direktur mungkin hanya membaca dua kalimat pertama. Taruh yang terpenting di sana."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--next" href="index.html#lengkap"><span class="pager__hint">Berikutnya</span><span class="pager__title">Lanjutannya ada di versi lengkap</span></a></nav></div></div></div>
     </main>
     <footer class="app-footer"><div class="wadah"><div class="kaki"><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a><nav aria-label="Kaki halaman"><a href="00-mulai-di-sini.html">Cara main</a><a href="kunci-jawaban.html">Kunci jawaban</a><a href="unduhan.html">Unduhan</a><a href="progres.html">Progres</a><a href="index.html#lengkap">Versi lengkap</a></nav></div><p>Materi belajar mandiri dari Santosa Academy. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
-  <script>try{var t=JSON.parse(localStorage.getItem('coba-bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
 </body>
 </html>

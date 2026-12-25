@@ -568,7 +568,7 @@ function initCodeCopy() {
 function initInfoHp() {
   document.querySelector('#info-hp button')?.addEventListener('click', () => {
     document.documentElement.classList.add('info-tutup');
-    try { localStorage.setItem('coba-bdh:info-hp', '1'); } catch { /* mode privat */ }
+    try { localStorage.setItem('bdh:info-hp', '1'); } catch { /* mode privat */ }
   });
 }
 

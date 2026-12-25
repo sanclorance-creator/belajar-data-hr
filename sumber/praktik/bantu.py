@@ -279,3 +279,61 @@ def _proy(potong=0):
     for i, (on, gr, pm, thr) in enumerate([(640,230,640,0),(600,240,570,0),(760,250,640,0),(640,240,600,106)]): k += on*.903+gr-pm+(potong if i else 0)-106-thr-97-12; o.append(k)
     return o
 PROYEKSI = pd.DataFrame({'Diteruskan':_proy(),'Pesanan dikurangi':_proy(60)}, index=['Des','Jan','Feb','Mar'])
+OK26P = PS[(PS.status == 'Selesai') & (PS.waktu >= '2026-01-01')].nilai   # nilai tiap pesanan selesai 2026
+HISTP = pd.cut(OK26P/1000, list(range(0,1001,50))+[9999], right=False, labels=list(range(0,1000,50))+['1000+']).value_counts().sort_index(); HISTP.index = [k if isinstance(k, str) else int(k) for k in HISTP.index]
+def _gajid(): g = AK.groupby('Departemen').Gaji_Pokok; return pd.DataFrame({'Orang':g.size(),'Rata-rata (juta)':g.mean()/1e6,'Median (juta)':g.median()/1e6,'SD (juta)':g.std()/1e6})
+GAJID = _gajid()
+def BINOM(k, n, p): return math.comb(n, k)*p**k*(1-p)**(n-k)
+def PHI(z): return .5*(1+math.erf(z/math.sqrt(2)))
+def _histh(): h = PS[(PS.status == 'Selesai') & (PS.waktu >= '2026-04-01') & (PS.waktu < '2026-08-01')].groupby(PS.waktu.dt.normalize()).size(); s = pd.cut(h, list(range(40,111,5)), right=False, labels=list(range(40,110,5))).value_counts().sort_index(); s.index = [int(k) for k in s.index]; return s.loc[40:100]
+HISTH = _histh()
+def _simm():
+    r = np.random.default_rng(7); b = RFM.M.values; m = np.array([r.choice(b, 100, replace=False).mean() for _ in range(2000)])/1000; s = pd.cut(m, list(range(450,1201,50)), right=False, labels=list(range(450,1200,50))); s = pd.Series(s).value_counts().sort_index(); s.index = [int(k) for k in s.index]; return s
+SIMM = _simm()
+def _nsamp():
+    o = {}
+    for e in (.10,.05,.03,.02,.01): n = 1.96**2*.25/e**2; o[f'±{e*100:.0f}%'] = [math.ceil(n-1e-9), math.ceil(n/(1+(n-1)/800)-1e-9)]
+    return pd.DataFrame(o, index=['Populasi besar','Populasi 800 orang']).T.rename_axis('Boleh meleset')
+NSAMP = _nsamp()
+def UJIAB(alat=None):
+    x = UJ if not alat else UJ[UJ.perangkat == alat]; a, b = x[x.varian == 'A'].bayar, x[x.varian == 'B'].bayar; p, q = a.mean(), b.mean(); se = (p*(1-p)/len(a)+q*(1-q)/len(b))**.5; return dict(a=100*p, b=100*q, d=100*(q-p), se=100*se, lo=100*(q-p-1.96*se), hi=100*(q-p+1.96*se), p=2*(1-PHI(abs(q-p)/se)))
+ABALAT = pd.DataFrame({k: [UJIAB(k)[i] for i in ('a','b','d','lo','hi')] for k in ('HP','Laptop')}, index=['Lama (%)','Baru (%)','Selisih (poin)','Batas bawah','Batas atas']).T.rename_axis('Perangkat')
+NAB = pd.DataFrame({'Orang per kelompok':{f'{d:.2f} poin'.replace('.', ','): 16*.065*.935/(d/100)**2 for d in (2,1.3,.65,.33)}}).rename_axis('Beda yang ingin ditemukan, dari 6,5%')
+def _profil():
+    l = mentah('pelanggan.csv'); J = dict(pelanggan_id='angka', tahun_lahir='angka'); C = dict(pelanggan_id='255', nama='Eko Susanti', gender='L', tahun_lahir='1999', kota='Yogyakarta', tgl_daftar='2025-01-13', sumber_daftar='Influencer', kode_promo='BARU50'); f = lambda v: jawab_(v, 0)
+    return pd.DataFrame({'Terbaca sebagai':{c: J.get(c, 'teks') for c in l}, 'Kosong':{c: f(int(l[c].isna().sum())) for c in l}, 'Nilai berbeda':{c: f(l[c].nunique()) for c in l}, 'Contoh':C}).rename_axis('Kolom')
+PROFILP = _profil()
+def _histl(): s = toko('select tahun_lahir t, count(*) n from pelanggan group by 1').set_index('t').n; s = s.reindex(range(1975, 2009), fill_value=0); s.index = [int(k) for k in s.index]; return s
+HISTL = _histl()
+_o = PS[PS.waktu >= '2026-01-01']; ONGK, ONGL = _o.ongkir, _o.wilayah
+def _hist(v, a, b, w): s = pd.cut(v, list(np.arange(a, b+w, w)), right=False, labels=[int(k) for k in np.arange(a, b, w)]).value_counts().sort_index(); s.index = [int(k) for k in s.index]; return s
+HISTO, HISTO20 = _hist(ONGK/1000, 8, 58, 2), _hist(ONGK/1000, 0, 60, 20)
+PAGAR = OK26P.quantile(.75)+1.5*(OK26P.quantile(.75)-OK26P.quantile(.25))
+_B = {'A':(825,512,108,89),'B':(560,353,25,17),'C':(325,120,593,202),'D':(417,138,375,131),'E':(191,53,393,94),'F':(373,22,341,24)}   # UCBAdmissions, enam jurusan terbesar, 1973
+BERK = pd.DataFrame({k: [a, 100*b/a, c, 100*d/c] for k, (a, b, c, d) in _B.items()}, index=['Pelamar laki-laki','Diterima (%)','Pelamar perempuan','Diterima (%) ']).T.rename_axis('Jurusan')
+BERKL = dict(p_l=sum(v[1] for v in _B.values())/sum(v[0] for v in _B.values()), p_p=sum(v[3] for v in _B.values())/sum(v[2] for v in _B.values()))
+def _codw(): p = rentang(PS, '2026-01-01', '2026-11-30'); return pd.DataFrame({n: {w: 100*(x[(x.wilayah == 'Jawa') == j].status == 'Dibatalkan').mean() for w, j in (('Jawa', True), ('Luar Jawa', False))} for n, x in (('COD (% batal)', p[p.metode_bayar == 'COD']), ('Lainnya (% batal)', p[p.metode_bayar != 'COD']))}).rename_axis('Pembeli di')
+CODW = _codw()
+def _regr():
+    w = TIM.assign(p=100*TIM.Realisasi/TIM.Target).pivot(index='Sales', columns='Bulan', values='p'); B = list(w.columns); r = []
+    for a, b in zip(B, B[1:]): x = w[[a, b]].dropna(); lo, hi = x.nsmallest(3, a), x.nlargest(3, a); r.append((lo[a].mean(), lo[b].mean(), hi[a].mean(), hi[b].mean()))
+    return pd.Series(np.mean(r, axis=0), index=['Tiga terendah','Bulan berikutnya ','Tiga tertinggi','Bulan berikutnya'])
+REGR = _regr()
+def _harian7(): d = PS[PS.status == 'Selesai'].groupby(PS.waktu.dt.normalize()).size(); g = 100*d.groupby(d.index.dayofweek).mean()/d.mean(); g.index = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu']; return g
+HARIAN7 = _harian7()
+def _aneh():
+    h = PS.groupby(PS.waktu.dt.normalize()).size(); m = h.rolling(29, center=True, min_periods=15).median(); d = h-m; z = d/(1.4826*d.abs().rolling(59, center=True, min_periods=20).median()); k = z[z.abs() > 4]
+    return pd.DataFrame({'Pesanan':h[k.index].values,'Biasanya':m[k.index].values,'Skor':k.values}, index=[f'{t.day} {_BI[t.month-1]} {t.year}' for t in k.index]).rename_axis('Tanggal')
+ANEH = _aneh()
+def _telusur():
+    a = PS[PS.waktu.dt.normalize() == '2026-11-30']; b = PS[(PS.waktu >= '2026-11-01') & (PS.waktu < '2026-11-30') & (PS.waktu.dt.day != 11)]; f = lambda d: [len(d), (d.kanal == 'Aplikasi').sum(), (d.metode_bayar == 'COD').sum(), (d.wilayah != 'Jawa').sum(), (d.ke == 1).sum(), (d.ke > 1).sum()]
+    return pd.DataFrame({'30 November':f(a),'Hari biasa di bulan itu':[x/28 for x in f(b)]}, index=['Semua pesanan','Lewat aplikasi','COD','Dari luar Jawa','Pembelian pertama','Pembeli lama'])
+TELUSUR = _telusur()
+def _klikm(): q = toko("select tanggal, klik from iklan_harian where kampanye='Katalog dinamis' and tanggal between '2026-04-28' and '2026-05-24' order by 1"); return pd.Series(q.klik.values, index=[f'{int(t[8:])}/{int(t[5:7])}' for t in q.tanggal])
+KLIKM = _klikm()
+def REG3(b): w = TIM.assign(p=100*TIM.Realisasi/TIM.Target).pivot(index='Sales', columns='Bulan', values='p'); n = str(pd.Period(b, 'M')+1); x = w[[b, n]].dropna().nsmallest(3, b); return x[b].mean(), x[n].mean()
+def MPJ():  # ramalan "bulan yang sama tahun lalu", latihan-penjualan.xlsx
+    s = B.set_index(pd.to_datetime(B.Bulan).dt.to_period('M')).Penjualan; k = pd.period_range('2026-05', '2026-10', freq='M'); a = s[k].values; f = s[k-12].values; e = 100*np.abs(f-a)/a; i = int(e.argmax()); return e.mean(), {5:'Mei',6:'Juni',7:'Juli',8:'Agustus',9:'September',10:'Oktober'}[k[i].month], (f-a).mean()/1e6
+def KOTAQ(): f = lambda a, b: rentang(OK_, a, b).groupby('kota').nilai.sum(); x, y = f('2026-04-01','2026-06-30'), f('2026-07-01','2026-09-30'); return 100*(y/x-1)
+def KURANG(): d = kant('select * from departemen'); k = 'departemen' if 'departemen' in d else d.columns[0]; return d.set_index(k).target_headcount-API.departemen.value_counts().reindex(d[k]).fillna(0).values
+def PSQ3(): return rentang(PS[PS.status == 'Selesai'], '2026-07-01', '2026-09-30').groupby('kota').size()

@@ -71,9 +71,9 @@ def hitung_bonus(isi, G):
         if m[1]=='tabel':
             d = eval(x[0], ujian_praktik.ns()); des = [int(y) for y in x[1].split(',')] if len(x)>1 else [0]; des += [des[-1]]*(len(d.columns)-len(des))
             G[n] = '<div class="table-wrap hasil-pb"><table><thead><tr>'+f'<th>{E(d.index.name or "")}</th>'+''.join(f'<th class="num">{E(c)}</th>' for c in d.columns)+'</tr></thead><tbody>'+''.join(f'<tr><td>{E(i)}</td>'+''.join(f'<td class="num">{E(v) if isinstance(v, str) else ujian_praktik.jawab_angka(float(v), 0 if float(v).is_integer() and abs(v) >= 100 else e) if v==v and v is not None else ""}</td>' for v, e in zip(r, des))+'</tr>' for i, r in zip(d.index, d.to_numpy()))+'</tbody></table></div>'
-        else: G[n] = (proyek.batang if m[1]=='batang' else proyek.garis)(*x)
+        else: G[n] = {'batang':proyek.batang, 'garis':proyek.garis, 'histo':proyek.histo}[m[1]](*x)
         return f'{{{{gambar:{n}}}}}'
-    isi = re.sub(r'\[\[(batang|garis|tabel) (.+)\]\]', g, isi)
+    isi = re.sub(r'\[\[(batang|garis|tabel|histo) (.+)\]\]', g, isi)
     def e(m): a, _, d = m[1].rpartition('|'); return ujian_praktik.jawab_angka(float(ujian_praktik.hitung(a)), int(d))
     return re.sub(r'\{\{=(.+?)\}\}', e, isi), G
 
