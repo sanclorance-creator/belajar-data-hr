@@ -112,7 +112,7 @@
   },
   {
    "id": "da-08-10",
-   "q": "Kapan sebaiknya pindah dari Excel ke JASP?",
+   "q": "Kapan sebaiknya pindah dari Excel ke aplikasi statistik seperti JASP?",
    "options": [
     "Saat ingin menghitung rata-rata dan jumlah satu kolom",
     "Saat ingin membuat grafik bar sederhana",
@@ -120,7 +120,7 @@
     "Saat data kurang dari 10 baris"
    ],
    "answer": 2,
-   "explain": "Excel cukup untuk deskriptif, korelasi, dan uji-t cepat. Analisis inferensial yang lebih lengkap lebih nyaman di JASP."
+   "explain": "Excel cukup untuk deskriptif, korelasi, dan uji-t cepat. Analisis inferensial yang lebih lengkap lebih nyaman di aplikasi statistik."
   }
  ]
 }

@@ -197,7 +197,7 @@
 = Tidak ada yang tahu 90% dari apa
 - Angkanya terlalu kecil
 - Harusnya ditulis dalam bintang
-- Python tidak boleh disebut di CV lulusan psikologi
+- Python tidak boleh disebut di CV untuk posisi HR
 > Tulis apa yang pernah dibuat dengannya.
 ?? Ditanya gaji yang diharapkan. Persiapan terbaik?
 = Rentang dari riset pasar, dengan alasannya
@@ -211,11 +211,11 @@
 - Kode tanpa keterangan
 - Musik latar supaya pengunjungnya betah berlama-lama
 > Perekrut hanya punya semenit. Tiga proyek rapi mengalahkan dua puluh yang berantakan.
-?? Latar psikologi memberi kelebihan apa untuk seorang analis?
+?? Pernah membuat penelitian sendiri memberi kelebihan apa untuk seorang analis?
 = Terbiasa merancang pengukuran dan menguji dugaan
-- Bisa membaca pikiran klien
+- Bisa menebak jawabannya tanpa data
 - Tidak perlu belajar statistik lagi
-- Lebih cepat menghafal rumus dibandingkan lulusan lain
+- Lebih cepat menghafal rumus dibandingkan pelamar lain
 > Metode penelitian adalah inti pekerjaan analis. Banyak orang teknis justru lemah di sini.
 ?? Kamu ditolak setelah wawancara kedua. Langkah yang berguna?
 = Ucapkan terima kasih dan minta satu masukan

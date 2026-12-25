@@ -6,7 +6,7 @@ Dari **eksperimen-pelatihan.csv**, jangan bandingkan posttest begitu saja. Buat 
 ? Batas bawah selang kepercayaan 95% | angka:2 | AN.conf_int().iloc[1,0] | poin
 ? Beda posttest mentah | angka:2 | EX[EX.kelompok=='pelatihan'].posttest.mean()-EX[EX.kelompok=='kontrol'].posttest.mean() | poin
 ! smf.ols('posttest ~ pretest + C(kelompok, Treatment("kontrol"))', data=df).fit(), lalu lihat params dan conf_int().
-> Setelah pretest disamakan, pengaruhnya {{0}} poin dengan batas bawah {{1}}. Beda mentahnya {{2}} poin. Model ini persis yang dipakai di penelitian kuasi-eksperimen dengan pretest dan posttest, termasuk skripsi.
+> Setelah pretest disamakan, pengaruhnya {{0}} poin dengan batas bawah {{1}}. Beda mentahnya {{2}} poin. Model ini juga yang dipakai di penelitian dengan pretest, posttest, dan kelompok pembanding.
 
 @@ Gaji, level, atau gender
 Orang bertanya apakah ada kesenjangan gaji antara laki-laki dan perempuan. Untuk karyawan **aktif**, hitung beda rata-ratanya. Lalu masukkan level, departemen, dan masa kerja (tahun, per 1 Desember 2026) ke regresi.

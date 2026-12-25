@@ -112,7 +112,7 @@ Dari lima belas pasangan, hanya tiga yang bedanya meyakinkan. Sales dan Operasio
 
 ## Pretest dan posttest dengan kelompok kontrol
 
-Ini desain yang paling sering muncul di skripsi psikologi dan evaluasi pelatihan. File `eksperimen-pelatihan.csv` berisi 64 peserta fiktif: 32 ikut pelatihan, 32 tidak. Semuanya diukur dua kali.
+Ini desain yang sering dipakai untuk menilai apakah sebuah pelatihan berhasil. Tugas akhir juga banyak yang memakainya. File `eksperimen-pelatihan.csv` berisi 64 peserta fiktif: 32 ikut pelatihan, 32 tidak. Semuanya diukur dua kali.
 
 ```python run
 eks = pd.read_csv("eksperimen-pelatihan.csv")

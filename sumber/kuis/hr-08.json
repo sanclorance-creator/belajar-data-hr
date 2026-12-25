@@ -40,15 +40,15 @@
   },
   {
    "id": "hr-08-04",
-   "q": "Bagaimana cara terbaik menceritakan skripsi psikologi di portofolio atau wawancara kerja?",
+   "q": "Bagaimana cara terbaik menceritakan penelitian atau tugas akhirmu di wawancara kerja?",
    "options": [
     "\"H1 diterima, p < .05.\"",
     "Dalam bahasa bisnis: apa yang ditemukan dan apa artinya bagi organisasi",
-    "Tidak perlu diceritakan, karena penelitian kampus bukan pengalaman kerja",
-    "Tempelkan seluruh output SPSS/JASP"
+    "Tidak perlu diceritakan, karena tugas kampus bukan pengalaman kerja",
+    "Tempelkan seluruh output aplikasi statistiknya"
    ],
    "answer": 1,
-   "explain": "Skripsi adalah proyek data: ada pertanyaan, pengumpulan data, cleaning, analisis, dan kesimpulan."
+   "explain": "Penelitian adalah proyek data: ada pertanyaan, pengumpulan data, cleaning, analisis, dan kesimpulan."
   },
   {
    "id": "hr-08-05",

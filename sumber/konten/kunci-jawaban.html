@@ -5,7 +5,7 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <h1>Kunci Jawaban</h1>
 <blockquote>
 <p>Coba kerjakan dulu, baru buka jawabannya. Di atas ada soal-soal yang dikerjakan di file Excel latihan. Di bawahnya soal dari modul Excel, SQL, Python, dan HR lainnya. Kalau jawabanmu beda, cek dulu: (1) filternya sudah benar? (2) ada sel kosong atau teks yang ikut terhitung? (3) tanggal acuannya 1 Des 2026?</p>
-<p>Angka ditulis seperti tampilan Excel di laptopmu (setting en-US): koma = pemisah ribuan, titik = desimal. Rp 8,123,456 = delapan juta seratus dua puluh tiga ribu.</p>
+<p>Angka dan rumus ditulis seperti di Excel dengan setting Amerika: koma untuk ribuan, titik untuk desimal, dan isi rumus dipisah koma. Rp 8,123,456 berarti delapan juta seratus dua puluh tiga ribu. Kalau Excel-mu bersetting Indonesia, ganti koma di dalam rumus dengan titik koma.</p>
 <p>Rumus di sini bisa diketik di sheet baru (misalnya sheet &quot;Jawaban&quot;). Satu soal sering bisa dijawab dengan lebih dari satu cara; yang penting angkanya sama.</p>
 </blockquote>
 <h2 id="da-03-rumus-inti-sheet-karyawan">Rumus inti, sheet Karyawan</h2>
@@ -146,7 +146,7 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <p>Petunjuk singkat:</p>
 <ul>
 <li>Departemen: <code>=PROPER(TRIM(D2))</code> belum cukup, karena singkatan dan sinonim (Mkt, Finance, Human Resources, keuangan) harus dipetakan dulu ke nama baku. Paling rapi pakai tabel pemetaan + XLOOKUP, atau Power Query (Replace Values).</li>
-<li>Tanggal teks: ada 3 format (2025-02-21, 27/06/2025, 17 Mei 2023). Ingat Excel-mu en-US, jadi teks hari/bulan/tahun seperti 05/03/2021 akan dibaca <strong>3 Mei</strong>, bukan 5 Maret, dan 27/06/2025 malah gagal. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
+<li>Tanggal teks: ada 3 format (2025-02-21, 27/06/2025, 17 Mei 2023). Di Excel dengan setting Amerika, teks hari/bulan/tahun seperti 05/03/2021 dibaca <strong>3 Mei</strong>, bukan 5 Maret, dan 27/06/2025 malah gagal. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
 <li>Gaji teks: <code>=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;))</code>. Gaji yang sudah berupa angka tinggal dipakai langsung (cek dengan <code>ISNUMBER</code>).</li>
 </ul>
 <h2 id="da-06-pivottable-sheet-karyawan">PivotTable, sheet Karyawan</h2>

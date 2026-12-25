@@ -40,7 +40,7 @@
   },
   {
    "id": "da-05-04",
-   "q": "Di Excel dengan setting en-US, teks \"05/03/2021\" (maksudnya 5 Maret) akan dibaca sebagai tanggal...",
+   "q": "Di Excel dengan setting Amerika, teks \"05/03/2021\" (maksudnya 5 Maret) akan dibaca sebagai tanggal...",
    "options": [
     "5 Maret 2021",
     "Error",

@@ -209,7 +209,7 @@ Aman untuk campuran angka &amp; teks:     =IF(ISNUMBER(G2),G2,VALUE(SUBSTITUTE(S
 </code></pre>
 <p>Selalu cek hasilnya dengan filter: kolom baru hanya boleh berisi <code>L</code> dan <code>P</code>.</p>
 <h3 id="d-tanggal-dengan-format-campur-dan-jebakan-dd-mm">d. Tanggal dengan format campur, dan jebakan DD/MM</h3>
-<p>Ini jebakan yang sangat sering terjadi di Indonesia. Kita menulis tanggal <strong>hari/bulan/tahun</strong> (05/03/2021 = 5 Maret). Excel di laptopmu memakai setting <strong>Amerika (en-US)</strong>, yang membaca <strong>bulan/hari/tahun</strong>. Jadi kalau teks &quot;05/03/2021&quot; dikonversi otomatis, Excel menganggapnya <strong>3 Mei 2021</strong>. Tidak ada error, tanggalnya diam-diam salah. Yang lebih parah, &quot;27/06/2025&quot; akan gagal dikonversi (tidak ada bulan ke-27), jadi dalam satu kolom sebagian tanggal salah dan sebagian error.</p>
+<p>Ini jebakan yang sangat sering terjadi di Indonesia. Kita menulis tanggal <strong>hari/bulan/tahun</strong> (05/03/2021 = 5 Maret). Excel dengan setting <strong>Amerika</strong> membaca <strong>bulan/hari/tahun</strong>. Jadi kalau teks &quot;05/03/2021&quot; dikonversi otomatis di sana, Excel menganggapnya <strong>3 Mei 2021</strong>. Tidak ada error, tanggalnya diam-diam salah. Yang lebih parah, &quot;27/06/2025&quot; akan gagal dikonversi (tidak ada bulan ke-27), jadi dalam satu kolom sebagian tanggal salah dan sebagian error. Kalau setting Excel-mu Indonesia, jebakannya terbalik: file dari aplikasi luar negeri yang menulis bulan di depan akan salah dibaca.</p>
 <p>Solusinya: jangan biarkan Excel menebak. Pecah sendiri dengan <code>DATE(tahun, bulan, hari)</code>:</p>
 <pre><code>Format 27/06/2025:   =DATE(RIGHT(F2,4), MID(F2,4,2), LEFT(F2,2))
 Format 2025-02-21:   =DATE(LEFT(F2,4), MID(F2,6,2), RIGHT(F2,2))
@@ -299,7 +299,7 @@ Format 2025-02-21:   =DATE(LEFT(F2,4), MID(F2,6,2), RIGHT(F2,2))
 </tr>
 <tr>
 <td>Tanggal hasil konversi bergeser bulan dan hari</td>
-<td>Excel menebak format en-US</td>
+<td>Excel menebak urutan bulan dan hari dari setting-nya</td>
 <td>Pecah sendiri dengan DATE, atau Change Type Using Locale</td>
 </tr>
 <tr>
@@ -330,9 +330,9 @@ Format 2025-02-21:   =DATE(LEFT(F2,4), MID(F2,6,2), RIGHT(F2,2))
 </tbody></table></div>
 <h2 id="cek-pemahaman">9. Cek pemahaman</h2>
 <details>
-<summary><strong>1. Teks "05/03/2021" dikonversi otomatis oleh Excel en-US. Jadi tanggal berapa, dan kenapa berbahaya?</strong></summary>
+<summary><strong>1. Teks "05/03/2021" dikonversi otomatis oleh Excel dengan setting Amerika. Jadi tanggal berapa, dan kenapa berbahaya?</strong></summary>
 
-<p>Jadi 3 Mei 2021, karena en-US membaca bulan/hari/tahun. Berbahaya karena tidak ada error: tanggalnya terlihat wajar padahal salah.</p>
+<p>Jadi 3 Mei 2021, karena setting Amerika membaca bulan/hari/tahun. Berbahaya karena tidak ada error: tanggalnya terlihat wajar padahal salah.</p>
 </details>
 
 <details>

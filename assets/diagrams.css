@@ -568,7 +568,7 @@
   color: var(--muted);
 }
 
-.chain > li {
+.diagram .chain > li {
   position: relative;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--line);

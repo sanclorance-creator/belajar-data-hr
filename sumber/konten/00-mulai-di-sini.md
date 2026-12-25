@@ -31,11 +31,11 @@ Pilih satu batu di beranda untuk masuk ke dalamnya. Tiap batu punya empat level,
 Aturannya hanya dua:
 
 1. **Modul dikuasai** kalau sudah kamu tandai selesai dan nilai kuisnya minimal 7 dari 10.
-2. **Level lulus** kalau ketiga modulnya dikuasai, ujian teorinya minimal 7 dari 10, dan ujian praktiknya minimal 6 dari 8.
+2. **Level lulus** kalau ketiga modulnya dikuasai, ujian teorinya minimal 7 dari 10, dan ujian praktiknya minimal 6 dari 8. Batunya naik urut dari Beginner.
 
 Ujian praktik tidak punya pilihan ganda. SQL ditulis dan dijalankan di halamannya. Excel, Python, dan HR dikerjakan di file latihan, lalu hasilnya kamu ketik untuk diperiksa. Setelah tiga kali salah, pembahasannya boleh dibuka, tapi soal itu tidak dihitung.
 
-Kuis dan ujian boleh diulang sesering yang kamu mau. Yang dihitung nilai terbaikmu. Tiap modul punya 30 soal dan sekali kuis keluar 10, jadi mengulang berarti bertemu soal lain. Soal yang terakhir kamu jawab salah akan muncul lagi.
+Kuis dan ujian boleh diulang sesering yang kamu mau. Yang dihitung nilai terbaikmu. Tiap modul punya 30 soal dan sekali kuis keluar 10, jadi mengulang berarti bertemu soal lain. Soal yang terakhir kamu jawab salah akan muncul lagi. Kalau halamannya tertutup di tengah kuis, buka lagi dan tekan Lanjutkan.
 
 ## Mulai dari mana
 
@@ -54,7 +54,7 @@ Sesudahnya, naikkan keempat batu bersama-sama, satu level demi satu level:
 | 3 | Intermediate untuk empat batu | 23 jam | 5 minggu |
 | 4 | Senior untuk empat batu | 23 jam | 5 minggu |
 
-Sekitar empat bulan sampai semuanya jadi cincin. Kalau ada minggu ujian, geser saja. Tidak ada hitungan hari berturut-turut yang hilang di sini.
+Sekitar empat bulan sampai semuanya jadi cincin. Kalau ada minggu yang sibuk, geser saja. Tidak ada hitungan hari berturut-turut yang hilang di sini.
 
 ## Di luar batu
 
@@ -89,5 +89,5 @@ Kalau data browser dibersihkan, progres ikut hilang. Simpan kodenya di catatan s
 
 - **Semua data latihan fiktif.** Nama, gaji, dan kejadiannya dibuat komputer.
 - **Aturan kerja mengikuti UU No. 27 Tahun 2026.** Sebelum memakainya untuk keputusan nyata, periksa lagi naskah resminya.
-- **Tanda pemisah rumus.** Contoh di sini memakai koma: `=IF(A2>5,"ya","tidak")`. Kalau Excel-mu berpengaturan Indonesia, ganti komanya dengan titik koma.
+- **Tanda pemisah rumus.** Contoh di sini memakai koma: `=IF(A2>5,"ya","tidak")`. Kalau Excel-mu berpengaturan Indonesia, ganti komanya dengan titik koma: `=IF(A2>5;"ya";"tidak")`.
 - **Alat dan file latihan** ada di halaman [Unduhan](unduhan.html). Semuanya gratis.

@@ -11,7 +11,7 @@ export const PAGES = [
   {"slug": "da-07-excel-visualisasi-dashboard", "jalur": "da", "level": 3, "nomor": 1, "code": "Excel 3.1", "title": "Visualisasi & dashboard", "minutes": 180, "bisa": ["Memilih grafik dari pertanyaannya", "Merancang dashboard satu halaman", "Mengenali grafik yang menipu"]},
   {"slug": "da-08-statistik-untuk-analis", "jalur": "da", "level": 3, "nomor": 2, "code": "Excel 3.2", "title": "Statistik untuk analis", "minutes": 180, "bisa": ["Membaca mean, median, dan simpangan baku", "Menguji beda dua kelompok dengan T.TEST", "Melaporkan effect size, bukan cuma p-value"]},
   {"slug": "da-09-langkah-berikutnya", "jalur": "da", "level": 4, "nomor": 3, "code": "Excel 4.3", "title": "Dari angka ke keputusan", "minutes": 80, "bisa": ["Membedah masalah bisnis jadi pohon pertanyaan", "Merancang dan membaca uji A/B", "Menulis rekomendasi satu halaman"]},
-  {"slug": "hr-01-peta-dunia-hr", "jalur": "hr", "level": 1, "nomor": 1, "code": "HR 1.1", "title": "Peta dunia HR", "minutes": 50, "bisa": ["Menjelaskan fungsi-fungsi di dalam HR", "Mengikuti siklus hidup karyawan", "Tahu batas kewenangan lulusan psikologi"]},
+  {"slug": "hr-01-peta-dunia-hr", "jalur": "hr", "level": 1, "nomor": 1, "code": "HR 1.1", "title": "Peta dunia HR", "minutes": 50, "bisa": ["Menjelaskan fungsi-fungsi di dalam HR", "Mengikuti siklus hidup karyawan", "Tahu siapa yang boleh menafsirkan psikotes"]},
   {"slug": "hr-02-rekrutmen-dan-seleksi", "jalur": "hr", "level": 1, "nomor": 2, "code": "HR 1.2", "title": "Rekrutmen & seleksi", "minutes": 75, "bisa": ["Memilih metode seleksi yang terbukti", "Menjalankan wawancara terstruktur", "Menghitung metrik rekrutmen"]},
   {"slug": "hr-03-onboarding-dan-pengembangan", "jalur": "hr", "level": 1, "nomor": 3, "code": "HR 1.3", "title": "Onboarding & pengembangan", "minutes": 70, "bisa": ["Menyusun rencana 30-60-90 hari", "Menganalisis kebutuhan pelatihan", "Mengukur dampak pelatihan"]},
   {"slug": "hr-04-manajemen-kinerja", "jalur": "hr", "level": 2, "nomor": 1, "code": "HR 2.1", "title": "Manajemen kinerja", "minutes": 70, "bisa": ["Menulis KPI yang bisa diukur", "Memberi umpan balik dengan model SBI", "Mengenali bias penilai di data"]},
@@ -131,7 +131,7 @@ export const UJIAN = ["da-l1", "da-l2", "da-l3", "da-l4", "sq-l1", "sq-l2", "sq-
 export const V1 = {"pages": 19, "quizzes": 17};
 export const V2 = {"pages": 27, "quizzes": 25};
 export const V3 = {"pages": 50, "quizzes": 48, "levels": 16};
-export const BERKAS = {"assets/bank.json": "assets/bank.json?v=07828194", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
+export const BERKAS = {"assets/bank.json": "assets/bank.json?v=b7af9287", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
 export const LEVEL = ["Beginner", "Junior", "Intermediate", "Senior"];
 export const TAHAP = [["Bongkahan", "Masih berkulit. Warnanya baru mengintip."], ["Dipotong", "Kulitnya mulai lepas, warnanya mulai kelihatan."], ["Dibentuk", "Sudah melengkung, tinggal menghaluskan."], ["Digosok", "Cahaya sudah tembus. Hampir jadi."], ["Jadi cincin", "Dipoles, diikat perak, siap dipakai."]];
 export const JALUR = {

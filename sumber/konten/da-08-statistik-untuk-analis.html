@@ -1,6 +1,6 @@
 <!--
 judul: DA-08 · Statistik untuk Analis
-ringkas: Tujuan modul: menghubungkan statistik yang sudah kamu pelajari di kuliah (dan di JASP) dengan pertanyaan bisnis, tahu kapan cukup pakai Excel dan kapan pindah ke JASP, dan menghindari jebakan kesimpulan yang paling sering terjadi.
+ringkas: Tujuan modul: memakai statistik untuk menjawab pertanyaan bisnis, tahu kapan Excel sudah cukup dan kapan perlu aplikasi statistik, dan menghindari jebakan kesimpulan yang paling sering terjadi.
 -->
 <h1>DA-08 · Statistik untuk Analis</h1>
 <aside class="wb-callout" aria-label="Lembar kerja Excel">
@@ -13,13 +13,13 @@ ringkas: Tujuan modul: menghubungkan statistik yang sudah kamu pelajari di kulia
     <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
-<p><strong>Tujuan modul:</strong> menghubungkan statistik yang sudah kamu pelajari di kuliah (dan di JASP) dengan pertanyaan bisnis, tahu kapan cukup pakai Excel dan kapan pindah ke JASP, dan menghindari jebakan kesimpulan yang paling sering terjadi.</p>
-<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (sheet Karyawan dan Survei). JASP opsional untuk latihan T.5–T.7.</p>
-<h2 id="bedanya-statistik-di-kuliah-dan-di-kantor">1. Bedanya statistik di kuliah dan di kantor</h2>
+<p><strong>Tujuan modul:</strong> memakai statistik untuk menjawab pertanyaan bisnis, tahu kapan Excel sudah cukup dan kapan perlu aplikasi statistik, dan menghindari jebakan kesimpulan yang paling sering terjadi.</p>
+<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (sheet Karyawan dan Survei). Latihan T.5 sampai T.7 memakai JASP, aplikasi statistik gratis, dan boleh dilewati.</p>
+<h2 id="bedanya-statistik-di-penelitian-dan-di-kantor">1. Bedanya statistik di penelitian dan di kantor</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Di kuliah</th>
+<th>Di penelitian</th>
 <th>Di kantor</th>
 </tr>
 </thead>
@@ -36,7 +36,7 @@ ringkas: Tujuan modul: menghubungkan statistik yang sudah kamu pelajari di kulia
 <td>Sering kali <strong>seluruh populasi</strong> (semua karyawan)</td>
 </tr>
 <tr>
-<td>Laporan APA untuk dosen</td>
+<td>Laporan ilmiah lengkap dengan angka ujinya</td>
 <td>Satu kalimat yang bisa dipahami manajer</td>
 </tr>
 <tr>
@@ -45,6 +45,17 @@ ringkas: Tujuan modul: menghubungkan statistik yang sudah kamu pelajari di kulia
 </tr>
 </tbody></table></div>
 <p>Poin penting di baris ketiga: kalau kamu menganalisis <strong>semua</strong> 300 karyawan, kamu tidak sedang menebak populasi dari sampel. Rata-rata engagement Sales <em>memang</em> sekian. Uji signifikansi tetap berguna kalau kamu ingin tahu apakah pola itu kemungkinan akan bertahan (misalnya menganggap tahun ini sebagai sampel dari tahun-tahun lain), tapi jangan jadikan p-value satu-satunya dasar keputusan.</p>
+<h3 id="istilah-yang-dipakai-di-modul-ini">Istilah yang dipakai di modul ini</h3>
+<p>Belum pernah belajar statistik? Baca tujuh baris ini dulu. Kalau sudah, lewati saja.</p>
+<ul>
+<li><strong>Populasi dan sampel.</strong> Populasi adalah semua orang yang ingin kamu ketahui. Sampel adalah sebagian yang datanya kamu punya.</li>
+<li><strong>SD (simpangan baku).</strong> Jarak yang wajar antara satu orang dan rata-ratanya. SD kecil berarti orang-orangnya mirip.</li>
+<li><strong>p-value.</strong> Peluang melihat selisih sebesar ini atau lebih, seandainya sebenarnya tidak ada beda sama sekali. p = .10 berarti sekitar 10 dari 100 kali.</li>
+<li><strong>Signifikan.</strong> p di bawah batas yang ditetapkan di awal, biasanya α = .05. Artinya sulit dijelaskan sebagai kebetulan, bukan berarti selisihnya besar.</li>
+<li><strong>Uji-t.</strong> Cara menghitung p-value untuk selisih rata-rata dua kelompok. Versi <em>Welch</em> dipakai kalau sebaran kedua kelompok tidak sama.</li>
+<li><strong>df (derajat bebas).</strong> Angka yang mengikuti banyaknya data dan ikut dilaporkan bersama hasil uji.</li>
+<li><strong>Effect size.</strong> Ukuran besarnya perbedaan (<em>d</em>) atau eratnya hubungan (<em>r</em>). Tidak membesar hanya karena datanya banyak.</li>
+</ul>
 <h2 id="statistik-deskriptif-tetap-jadi-menu-utama">2. Statistik deskriptif: tetap jadi menu utama</h2>
 <p>Sebagian besar pekerjaan analis adalah statistik deskriptif yang disajikan dengan baik.</p>
 <div class="table-wrap"><table>
@@ -161,7 +172,7 @@ ringkas: Tujuan modul: menghubungkan statistik yang sudah kamu pelajari di kulia
 <li>Centang <strong>Analysis ToolPak</strong> &gt; OK.</li>
 <li>Muncul tombol <strong>Data &gt; Data Analysis</strong>. Pilih <em>Descriptive Statistics</em>, pilih range, centang <em>Summary statistics</em>.</li>
 </ol>
-<p>Kamu langsung dapat mean, median, SD, skewness, kurtosis, min, max. Isinya mirip tabel Descriptives di JASP. Hasilnya berupa angka mati (bukan rumus): kalau data berubah, jalankan ulang.</p>
+<p>Kamu langsung dapat mean, median, SD, skewness, kurtosis, min, max. Hasilnya berupa angka mati (bukan rumus): kalau data berubah, jalankan ulang.</p>
 <h2 id="korelasi">3. Korelasi</h2>
 <pre><code>=CORREL(Karyawan!O2:O301, Karyawan!N2:N301)
 </code></pre>
@@ -200,7 +211,7 @@ ringkas: Tujuan modul: menghubungkan statistik yang sudah kamu pelajari di kulia
 <pre><code>t = r × √((n − 2) ÷ (1 − r²))       → =B1*SQRT((179-2)/(1-B1^2))      → 5.74
 p = dua arah, df = n − 2             → =T.DIST.2T(ABS(B2),179-2)        → &lt; .001
 </code></pre>
-<p>(B1 berisi r, B2 berisi t.) Format APA: <em>r(177) = .40, p &lt; .001</em>. Angka dalam kurung adalah df = n − 2.</p>
+<p>(B1 berisi r, B2 berisi t.) Format APA, gaya penulisan angka statistik di laporan ilmiah: <em>r(177) = .40, p &lt; .001</em>. Angka dalam kurung adalah df = n − 2.</p>
 <p><strong>Sebagai pembanding:</strong> korelasi gaji pokok dengan rating kinerja (karyawan aktif) hanya <strong>r = .08</strong>, p = .27. Hampir tidak ada hubungan. Untuk HR, ini temuan yang menarik sendiri: gaji di perusahaan ini nyaris tidak terkait dengan kinerja (lihat juga HR-05 tentang struktur gaji).</p>
 <h3 id="korelasi-bukan-sebab-akibat">Korelasi bukan sebab-akibat</h3>
 <p>Kamu pasti sudah sering mendengar kalimat ini. Ini contoh nyatanya di HR.</p>
@@ -262,8 +273,8 @@ Cohen d:  =(B2-B3)/SQRT(((D2-1)*C2^2+(D3-1)*C3^2)/(D2+D3-2))
 <li>Selisih mentah dalam satuan aslinya: &quot;0.18 poin lebih tinggi (skala 1–5)&quot;. Ini yang paling mudah dipahami manajer.</li>
 <li>Cohen&#39;s d: d ≈ 0.2 kecil, 0.5 sedang, 0.8 besar. Sertakan untuk pembaca yang paham statistik.</li>
 </ul>
-<h2 id="kapan-pindah-ke-jasp">5. Kapan pindah ke JASP?</h2>
-<p>Excel cukup untuk deskriptif, korelasi sederhana, dan uji-t cepat. Pindah ke JASP (yang sudah kamu kenal) untuk:</p>
+<h2 id="kapan-pindah-ke-aplikasi-statistik">5. Kapan pindah ke aplikasi statistik?</h2>
+<p>Excel cukup untuk deskriptif, korelasi sederhana, dan uji-t cepat. Untuk analisis di bawah ini, aplikasi statistik jauh lebih nyaman. Contoh di sini memakai <a href="https://jasp-stats.org/download/" target="_blank" rel="noopener">JASP</a>, gratis dan tinggal klik. SPSS, jamovi, R, dan Python juga bisa.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -308,7 +319,7 @@ Cohen d:  =(B2-B3)/SQRT(((D2-1)*C2^2+(D3-1)*C3^2)/(D2+D3-2))
 <li>Kolom tanggal biasanya terbaca sebagai teks di JASP. Kalau butuh masa kerja, hitung dulu di Excel (DATEDIF, DA-04) sebelum disimpan sebagai CSV.</li>
 </ol>
 <h2 id="survei-likert-hal-hal-yang-sering-terlewat">6. Survei Likert: hal-hal yang sering terlewat</h2>
-<p>Ini wilayah yang sangat dekat dengan psikometri.</p>
+<p>Skala setuju sampai tidak setuju terlihat mudah, tapi enam hal ini sering membuat hasilnya keliru.</p>
 <ol>
 <li><strong>Item terbalik (reverse-scored).</strong> Q5 di data latihan (&quot;Saya sering berpikir untuk keluar&quot;) arahnya berlawanan dengan item lain. Sebelum dirata-rata, balik dulu: skor baru = (skor maksimum + skor minimum) − skor lama = <strong>6 − skor</strong> untuk skala 1–5. Lupa membalik item adalah kesalahan yang sangat umum dan membuat skor total kacau.</li>
 <li><strong>Data kosong.</strong> Rata-rata per responden dari item yang dijawab (AVERAGE otomatis mengabaikan sel kosong). Tetapkan aturan, misalnya skor hanya dihitung kalau minimal 5 dari 7 item terjawab.</li>

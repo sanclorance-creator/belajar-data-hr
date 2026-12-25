@@ -284,6 +284,9 @@ def menu(aktif, kelas): return ''.join(f'<a class="{kelas}__link{" is-active" if
 T = (S/'templat.html').read_text('utf8')
 def rakit(slug, judul, ringkas, jalur, utama, menit='', skrip=''):
     halaman = {'index':'home'}.get(slug, slug)
+    # modul yang diimpor skrip halaman ikut diunduh dari awal, supaya tidak antre satu per satu
+    ikut = [b for a, b in (('quiz.js','quiz-core.js'), ('praktik.js','periksa.js'), ('proyek.js','periksa.js'), ('latihan.js','periksa.js')) if f'assets/{a}"' in skrip]
+    skrip = ''.join(f'<link rel="modulepreload" href="assets/{b}">' for b in dict.fromkeys(ikut)) + skrip
     d = dict(judul=judul, ringkas=ringkas, halaman=halaman, jalur=jalur, menit=f' data-minutes="{menit}"' if menit else '',
              navigasi=navigasi(slug), menu_sisi=menu(halaman,'app-nav'), menu_atas=menu(halaman,'menu'), utama=utama, skrip=skrip)
     (A/f'{slug}.html').write_text(re.sub(r'\{\{(\w+)\}\}', lambda m: d[m[1]] if m[1] in d else m[0], T), 'utf8')

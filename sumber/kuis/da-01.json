@@ -76,12 +76,12 @@
   },
   {
    "id": "da-01-07",
-   "q": "Ilmu dari kuliah psikologi yang paling langsung membantu saat merancang dan menganalisis survei karyawan adalah...",
+   "q": "Ilmu mana yang paling langsung membantu saat merancang dan menganalisis survei karyawan?",
    "options": [
-    "Psikometri: validitas, reliabilitas, dan skala Likert",
-    "Psikologi perkembangan: tahap usia, bermain, dan keterikatan",
-    "Neuropsikologi",
-    "Sejarah aliran psikologi"
+    "Psikometri: cara mengukur sikap dengan skala yang tepat dan konsisten",
+    "Akuntansi biaya: cara membagi biaya ke tiap produk dan departemen",
+    "Jaringan komputer: cara menghubungkan server antar kantor cabang",
+    "Hukum dagang: cara menyusun kontrak dengan pemasok"
    ],
    "answer": 0,
    "explain": "Survei karyawan adalah alat ukur. Psikometri membantu memastikan item mengukur hal yang benar secara konsisten."

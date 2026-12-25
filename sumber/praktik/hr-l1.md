@@ -53,7 +53,7 @@ Dua puluh orang ikut pelatihan. Kesalahan input mereka turun dari 24 jadi 15 per
 > Yang diakui {{0}} kesalahan per minggu, bukan 9. Hematnya Rp{{1}} dan hasil bersihnya {{2}}% dari biaya. Mengaku 9 akan membuat laporanmu lebih indah selama satu hari, sampai ada yang bertanya soal tim lain.
 
 @@ Siapa yang boleh
-Kamu lulusan S1 Psikologi, bukan psikolog, dan bekerja sebagai staf rekrutmen. Pilih tindakan yang tepat.
+Bayangkan kamu staf rekrutmen lulusan S1 Psikologi, tapi bukan psikolog. Pilih tindakan yang tepat.
 ? Atasan memintamu menandatangani laporan hasil tes kepribadian | pilih | Menolak dan meminta psikolog berizin yang menandatangani | Menandatangani karena kamu lulusan psikologi;Menandatangani dengan catatan "tidak resmi";Menandatangani kalau atasan ikut tanda tangan
 ? Kandidat bertanya kenapa ia gugur di psikotes | pilih | Menyampaikan bahwa hasilnya belum sesuai kebutuhan posisi, tanpa membuka skor | Mengirimkan foto lembar jawabannya;Menyebut ia punya gangguan kepribadian;Tidak membalas sama sekali
 ? Manajer meminta kandidat perempuan ditanya rencana menikah | pilih | Menolak pertanyaannya dan menggantinya dengan pertanyaan tentang pekerjaan | Menanyakannya dengan nada bercanda;Menanyakannya hanya ke kandidat terakhir;Mencatatnya tanpa memberi tahu manajer

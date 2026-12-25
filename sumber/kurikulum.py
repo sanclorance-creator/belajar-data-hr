@@ -93,7 +93,7 @@ MODUL = {
  ('py-12-proyek-akhir', 180, 'Proyek akhir', ['Membangun alur data dari mentah sampai laporan', 'Membuat aplikasi data dengan Streamlit', 'Menulis README yang meyakinkan perekrut']),
 ]],
 'hr': [[
- ('hr-01-peta-dunia-hr', 50, 'Peta dunia HR', ['Menjelaskan fungsi-fungsi di dalam HR', 'Mengikuti siklus hidup karyawan', 'Tahu batas kewenangan lulusan psikologi']),
+ ('hr-01-peta-dunia-hr', 50, 'Peta dunia HR', ['Menjelaskan fungsi-fungsi di dalam HR', 'Mengikuti siklus hidup karyawan', 'Tahu siapa yang boleh menafsirkan psikotes']),
  ('hr-02-rekrutmen-dan-seleksi', 75, 'Rekrutmen & seleksi', ['Memilih metode seleksi yang terbukti', 'Menjalankan wawancara terstruktur', 'Menghitung metrik rekrutmen']),
  ('hr-03-onboarding-dan-pengembangan', 70, 'Onboarding & pengembangan', ['Menyusun rencana 30-60-90 hari', 'Menganalisis kebutuhan pelatihan', 'Mengukur dampak pelatihan']),
 ],[

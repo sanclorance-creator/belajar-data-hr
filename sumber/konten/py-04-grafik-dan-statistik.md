@@ -4,7 +4,7 @@ ringkas: Membuat grafik dengan matplotlib, uji korelasi dan uji-t dengan scipy, 
 -->
 # Grafik, statistik, dan laporan otomatis
 
-**Tujuan modul:** membuat empat grafik yang paling sering dipakai analis, menjalankan korelasi dan uji-t yang sudah kamu kenal dari JASP, lalu merangkai semuanya jadi laporan yang bisa dibuat ulang dengan sekali jalan.
+**Tujuan modul:** membuat empat grafik yang paling sering dipakai analis, menjalankan korelasi dan uji-t, lalu merangkai semuanya jadi laporan yang bisa dibuat ulang dengan sekali jalan.
 
 ```python run
 import pandas as pd
@@ -79,7 +79,7 @@ plt.show()
 
 ## 4. Scatter dan korelasi
 
-Di DA-08, korelasi engagement dan jam pelatihan butuh beberapa langkah di Excel. Dengan scipy cukup satu baris, lengkap dengan p-value:
+Di DA-08, korelasi engagement dan jam pelatihan butuh beberapa langkah di Excel. Dengan scipy cukup satu baris, lengkap dengan p-value. Kalau istilah itu masih asing, baca dulu [penjelasan singkatnya](da-08-statistik-untuk-analis.html#istilah-yang-dipakai-di-modul-ini).
 
 ```python run
 r, p = stats.pearsonr(aktif["Jam_Pelatihan_2026"],
