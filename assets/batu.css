@@ -563,7 +563,9 @@ dialog[open]::backdrop { animation: nyala 0.3s ease both; } .naik[open] { animat
   .tab[style*='4'] { grid-template-columns: 1fr 0.86fr 1.3fr 0.86fr; } .tab button { font-size: 0.9rem; }
   .modul { padding: 1.05rem 1rem 1rem; } .modul:not(.modul--ujian) ul { display: none; } .modul:not(.modul--ujian) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; align-items: baseline; } .modul h3 { font-size: 1.25rem; } .modul .modul__menit { margin: 0; white-space: nowrap; } .modul .modul__status { grid-column: 1 / -1; margin: 0; padding: 0; }
 }
-@media (max-width: 340px) { .prose :not(pre) > code.utuh { white-space: pre-wrap; overflow-wrap: anywhere; } }
+@media (max-width: 340px) { .modul h3 { font-size: 1.1rem; } .prose :not(pre) > code.utuh { white-space: pre-wrap; overflow-wrap: anywhere; } }
+/* zoom pada tabel diukur seketika oleh initGeser(), jadi tidak boleh ikut transisi 0,01 md di bawah */
+:is(.table-wrap, .lab__tabel) > table { transition-property: none; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } html.luwes { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; } }
 @media print { .topbar, .sidebar, .toc-shell, .quiz, .pager, .selesai, .bab__batu, .kabar { display: none !important; } body, .lembar, .bab { background: #fff !important; color: #000 !important; } .lembar { color-scheme: light; --bg: #fff; --surface: #f1f3f2; --raised: #fff; --text: #111; --muted: #444; --line: #ddd; --line-2: #aaa; --aksen: #111; --aksen-isi: #444; --isi-tua: #dfe4e2; --isi-teks: #111; --ok: #0a6241; --bad: #9d2814; --ok-tint: #e6f3ec; --bad-tint: #fbe9e4; --kuning: #fff3cf; --kuning-teks: #2a1d00; --k-kunci: #7a1fa2; --k-teks: #0b6a45; --k-angka: #a2430a; --k-fungsi: #1c49b4; } .baca { margin: 0; } .baca__kisi { display: block; } .bab__lead, .bab__bisa p, .jejak, .bab__info { color: #333; } }
 /* daftar petak di halaman Cara main */

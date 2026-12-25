@@ -59,10 +59,11 @@ Tiga hal yang membuat dua bulan tidak setara:
 ```sql run toko
 SELECT SUBSTR(p.waktu, 1, 7) AS bulan,
        COUNT(DISTINCT p.pesanan_id) AS pesanan,
-       ROUND(SUM(i.jumlah * i.harga_satuan * (1 - i.diskon_persen / 100.0)) / 1e6, 1) AS juta,
+       ROUND(SUM(i.jumlah * i.harga_satuan * (1 - i.diskon_persen / 100.0))
+             / 1e6, 1) AS juta,
        ROUND(SUM(i.jumlah * i.harga_satuan * (1 - i.diskon_persen / 100.0))
              / COUNT(DISTINCT p.pesanan_id)) AS per_pesanan,
-       ROUND(1.0 * SUM(i.jumlah) / COUNT(DISTINCT p.pesanan_id), 2) AS barang_per_pesanan
+       ROUND(1.0 * SUM(i.jumlah) / COUNT(DISTINCT p.pesanan_id), 2) AS barang
 FROM pesanan p
 JOIN item_pesanan i ON i.pesanan_id = p.pesanan_id
 WHERE p.status = 'Selesai' AND p.waktu >= '2026-01-01'

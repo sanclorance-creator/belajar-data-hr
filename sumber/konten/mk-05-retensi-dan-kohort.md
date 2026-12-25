@@ -39,15 +39,18 @@ Kalimat terakhir di keterangan grafik itu penting. Pembeli Oktober 2026 baru pun
 ```sql run toko
 WITH urut AS (
   SELECT pelanggan_id, waktu,
-         ROW_NUMBER() OVER (PARTITION BY pelanggan_id ORDER BY waktu, pesanan_id) AS ke
+         ROW_NUMBER() OVER (PARTITION BY pelanggan_id
+                            ORDER BY waktu, pesanan_id) AS ke
   FROM pesanan WHERE status = 'Selesai'
 ), dua AS (
   SELECT a.pelanggan_id, a.waktu AS pertama, b.waktu AS kedua
-  FROM urut a LEFT JOIN urut b ON b.pelanggan_id = a.pelanggan_id AND b.ke = 2
+  FROM urut a
+  LEFT JOIN urut b ON b.pelanggan_id = a.pelanggan_id AND b.ke = 2
   WHERE a.ke = 1
 )
 SELECT SUBSTR(pertama, 1, 7) AS bulan, COUNT(*) AS pembeli_baru,
-       ROUND(100.0 * SUM(JULIANDAY(kedua) - JULIANDAY(pertama) < 90) / COUNT(*), 1) AS ulang_90
+       ROUND(100.0 * SUM(JULIANDAY(kedua) - JULIANDAY(pertama) < 90)
+             / COUNT(*), 1) AS ulang_90
 FROM dua
 WHERE pertama < '2026-09-01'
 GROUP BY bulan ORDER BY bulan;

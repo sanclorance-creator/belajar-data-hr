@@ -35,7 +35,8 @@ WITH pertama AS (
   HAVING MIN(waktu) < '2025-12-01'
 )
 SELECT COUNT(DISTINCT p.pelanggan_id) AS pembeli,
-       ROUND(SUM(i.jumlah * (i.harga_satuan * (1 - i.diskon_persen / 100.0) - r.harga_modal))
+       ROUND(SUM(i.jumlah * (i.harga_satuan * (1 - i.diskon_persen / 100.0)
+                             - r.harga_modal))
              / COUNT(DISTINCT p.pelanggan_id)) AS clv_365
 FROM pertama p
 JOIN pesanan s ON s.pelanggan_id = p.pelanggan_id AND s.status = 'Selesai'

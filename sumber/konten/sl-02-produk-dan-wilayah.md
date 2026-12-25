@@ -59,7 +59,8 @@ Kolom terakhir menceritakan hal lain. Pembatalan di luar Jawa jauh lebih tinggi.
 
 ```sql run toko
 SELECT SUBSTR(p.waktu, 1, 7) AS bulan,
-       CASE WHEN k.wilayah = 'Jawa' THEN 'Jawa' ELSE 'Luar Jawa' END AS daerah,
+       CASE WHEN k.wilayah = 'Jawa' THEN 'Jawa'
+            ELSE 'Luar Jawa' END AS daerah,
        COUNT(*) AS pesanan,
        ROUND(AVG(p.ongkir)) AS ongkir,
        ROUND(100.0 * AVG(p.status = 'Dibatalkan'), 1) AS batal

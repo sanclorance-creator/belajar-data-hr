@@ -21,7 +21,8 @@ Tapi lihat arahnya. Porsinya naik sampai {{=LAMA('2026-02')|0}}% di bulan Februa
 ```sql run toko
 WITH selesai AS (
   SELECT p.pesanan_id, SUBSTR(p.waktu, 1, 7) AS bulan,
-         ROW_NUMBER() OVER (PARTITION BY p.pelanggan_id ORDER BY p.waktu, p.pesanan_id) AS ke
+         ROW_NUMBER() OVER (PARTITION BY p.pelanggan_id
+                            ORDER BY p.waktu, p.pesanan_id) AS ke
   FROM pesanan p WHERE p.status = 'Selesai'
 )
 SELECT s.bulan,

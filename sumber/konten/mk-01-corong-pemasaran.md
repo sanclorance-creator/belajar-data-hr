@@ -65,9 +65,9 @@ Setelah iklan diklik, corongnya pindah ke dalam toko. Tabel `sesi` mencatat 60.0
 SELECT perangkat,
        COUNT(*) AS kunjungan,
        ROUND(100.0 * SUM(lihat_produk) / COUNT(*), 1) AS lihat_produk,
-       ROUND(100.0 * SUM(keranjang) / SUM(lihat_produk), 1) AS lalu_keranjang,
-       ROUND(100.0 * SUM(checkout) / SUM(keranjang), 1) AS lalu_checkout,
-       ROUND(100.0 * SUM(bayar) / SUM(checkout), 1) AS lalu_bayar
+       ROUND(100.0 * SUM(keranjang) / SUM(lihat_produk), 1) AS ke_keranjang,
+       ROUND(100.0 * SUM(checkout) / SUM(keranjang), 1) AS ke_checkout,
+       ROUND(100.0 * SUM(bayar) / SUM(checkout), 1) AS ke_bayar
 FROM sesi
 GROUP BY perangkat;
 ```

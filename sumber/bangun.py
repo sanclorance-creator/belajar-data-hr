@@ -556,11 +556,11 @@ def peta():
     def judul(m): return f'<a href="{m["slug"]}.html">{E(m["judul"])}</a>' if buka(m) else E(m['judul'])
     for k, nama, ket in K.KELOMPOK:
         P = [(j, v) for j, v in K.JALUR.items() if v['kelompok'] == k]
-        s += f'<section class="isi-petak" style="--n:{len(P)}" aria-labelledby="ip-{k}"><div class="isi-petak__nama"><h3 id="ip-{k}">{nama}</h3><p>{ket}</p></div><ul class="isi-petak__baris">'
+        s += f'<div class="isi-petak" style="--n:{len(P)}"><div class="isi-petak__nama"><h3 id="ip-{k}">{nama}</h3><p>{ket}</p></div><ul class="isi-petak__baris">'
         for j, v in P:
             L = [m for m in MOD if m['jalur']==j]; n = sum(map(buka, L))
             s += f'<li data-jalur="{j}"><div class="isi-petak__kepala">{kecil(j, 4)}<div><h4><a href="{RUMAH[j]}.html">{v["nama"]}</a></h4><p>{len(L)} modul, {jam(L)} jam</p><p class="isi-petak__gratis">{KATA[n].capitalize()} gratis</p></div></div><ul>{"".join(f"<li>{judul(m)}</li>" for m in L)}</ul></li>'
-        s += '</ul></section>'
+        s += '</ul></div>'
     return s
 def banding(isi):
     P = [m for m in MOD if buka(m)]; lk = [f.name for f in (AKAR/'lembar-kerja').glob('lk-*.xlsx')]; nu = sum(BUKA(j) for j in K.JALUR); U = sum(NL.values())

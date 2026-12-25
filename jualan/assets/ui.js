@@ -626,10 +626,18 @@ function initGeser() {
     e.style.setProperty('--kiri', Math.min(1, e.scrollLeft / 24).toFixed(2));
     e.style.setProperty('--kanan', Math.min(1, Math.max(0, e.scrollWidth - e.clientWidth - e.scrollLeft - 1) / 24).toFixed(2));
   };
+  let nanti = 0;
+  const jadwal = () => { cancelAnimationFrame(nanti); nanti = requestAnimationFrame(cek); };
+  // Lebar tabel berubah sendiri saat hurufnya baru datang, jadi tabelnya diamati, bukan hurufnya.
+  const amati = new ResizeObserver(jadwal);
+  const diamati = new WeakSet();
   const cek = () => {
     const semua = [...document.querySelectorAll('.table-wrap, .lab__tabel, .prose pre')];
     const tabel = semua.filter((e) => !e.matches('.tumpuk')).map((e) => e.querySelector(':scope > table')).filter(Boolean);
-    for (const t of tabel) if (t.style.zoom) t.style.zoom = '';
+    for (const t of tabel) {
+      if (t.style.zoom) t.style.zoom = '';
+      if (!diamati.has(t)) { diamati.add(t); amati.observe(t); }
+    }
     const pas = tabel.map((t) => t.parentElement.clientWidth / t.parentElement.scrollWidth);
     tabel.forEach((t, i) => { if (pas[i] < 0.998 && pas[i] >= 0.84) t.style.zoom = (pas[i] - 0.004).toFixed(3); });
     const bisa = semua.map((e) => e.scrollWidth - e.clientWidth > 3 && !/hidden|visible/.test(getComputedStyle(e).overflowX));
@@ -643,11 +651,8 @@ function initGeser() {
       else e.removeAttribute('tabindex');
     });
   };
-  let nanti = 0;
-  const jadwal = () => { cancelAnimationFrame(nanti); nanti = requestAnimationFrame(cek); };
   cek();
   window.addEventListener('resize', jadwal);
-  document.fonts?.ready.then(jadwal);
   document.addEventListener('toggle', jadwal, true);
   const pantau = new MutationObserver(jadwal);
   document.querySelectorAll('.lab__hasil').forEach((e) => pantau.observe(e, { childList: true, subtree: true }));
