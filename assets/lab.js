@@ -226,6 +226,8 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
   wadah.after(bar)
   hasil.setAttribute('aria-live', 'polite')
   const contoh = [...hasil.childNodes]
+  // Query yang tersimpan sudah diubah dari contohnya, jadi hasil contohnya tidak cocok lagi.
+  if (soal && kotak.value !== awal) hasil.replaceChildren()
   ulang.onclick = () => {
     kotak.value = awal
     if (soal || bebas) try { localStorage.removeItem(simpanan) } catch { /* mode privat */ }
