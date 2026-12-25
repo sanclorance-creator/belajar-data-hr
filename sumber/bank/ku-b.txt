@@ -1,0 +1,365 @@
+## ku-04
+?? Menjual Rp50 juta dengan tempo 45 hari. Hari ini kasnya?
+= Tidak berubah
+- Naik Rp50 juta
+- Turun Rp50 juta
+- Naik sebesar laba kotornya
+> Labanya dicatat sekarang, uangnya datang 45 hari lagi.
+?? Neraca selalu seimbang karena?
+= Tiap aset pasti dibiayai utang atau modal
+- Akuntan menyesuaikan angkanya di akhir tahun supaya pas
+- Kas selalu sama dengan laba
+- Penjualan sama dengan pembelian
+> Aset = utang + modal.
+?? Mana yang bukan aset?
+= Utang ke pemasok
+- Barang di gudang
+- Tagihan yang belum dibayar klien
+- Uang di bank
+> Utang adalah sumber uangnya, bukan yang dimiliki.
+?? Laba Rp40 juta, penyusutan Rp6 juta, piutang naik Rp25 juta, stok naik Rp30 juta. Kas dari operasi?
+= −Rp9 juta
+- Rp46 juta
+- Rp101 juta
+- Rp40 juta
+> 40 + 6 − 25 − 30.
+?? Kenapa penyusutan ditambahkan kembali di laporan arus kas?
+= Ia mengurangi laba tapi tidak mengeluarkan uang
+- Ia adalah uang masuk dari penjualan mesin yang lama
+- Ia dibayar oleh bank
+- Ia mengurangi pajak tahun depan
+> Uangnya sudah keluar saat asetnya dibeli.
+?? Kenaikan persediaan berpengaruh ke kas bagaimana?
+= Mengurangi, uangnya berubah jadi barang
+- Menambah, karena barangnya bisa dijual kapan saja
+- Tidak berpengaruh sama sekali
+- Mengurangi labanya juga
+> Laba baru terpengaruh saat barangnya terjual.
+?? Utang usaha naik Rp20 juta. Terhadap kas?
+= Menahan Rp20 juta lebih lama
+- Mengeluarkan Rp20 juta
+- Tidak ada hubungannya dengan kas perusahaan
+- Menambah laba Rp20 juta
+> Barangnya sudah diterima, uangnya belum dibayarkan.
+?? Kas naik Rp139 juta di bulan saat pinjaman Rp300 juta cair. Yang diperiksa?
+= Kas dari operasinya saja
+- Jumlah karyawan yang bekerja di bulan itu
+- Harga barang terlaris
+- Pajak tahun lalu
+> Uang pinjaman bukan hasil berjualan.
+?? Kas Rp180 juta, tiap bulan habis Rp60 juta. Napas kasnya?
+= 3 bulan
+- 10 bulan
+- 30 hari
+- 6 bulan
+> 180 ÷ 60.
+?? Dari kas Rp487 juta, Rp300 juta baru cair dari bank. Yang benar-benar milik usaha?
+= Sekitar Rp187 juta
+- Rp487 juta
+- Rp300 juta
+- Rp787 juta
+> Sisanya harus dikembalikan bersama bunganya.
+?? Usaha untung tapi kasnya kering. Penyebab yang paling umum?
+= Uangnya tertahan di stok dan tagihan
+- Karyawannya terlalu sedikit untuk melayani pembeli
+- Harga jualnya terlalu tinggi
+- Penyusutannya terlalu besar
+> Ini justru sering terjadi saat usaha tumbuh cepat.
+?? Membeli rak Rp190 juta tunai masuk ke arus kas bagian?
+= Investasi
+- Operasi
+- Pendanaan
+- Tidak masuk ke mana pun
+> Pembelian aset jangka panjang.
+?? Membayar cicilan pokok pinjaman berpengaruh ke?
+= Kas, tapi tidak ke laba
+- Laba, tapi tidak ke kas
+- Keduanya
+- Tidak keduanya
+> Yang masuk laba rugi hanya bunganya.
+?? Total aset naik Rp172 juta, sementara kas turun Rp397 juta. Artinya?
+= Uangnya berubah jadi aset lain
+- Ada uang yang dicuri dari rekening perusahaan
+- Neracanya salah hitung
+- Labanya negatif
+> Periksa piutang dan persediaan.
+?? Langkah yang paling cepat memperbaiki kas saat stok menumpuk?
+= Berhenti memesan barang yang masih cukup
+- Memesan lebih banyak supaya mendapat potongan harga
+- Membeli mesin baru yang lebih hemat
+- Menambah tempo untuk klien
+> Tidak butuh izin siapa pun, dan terasa bulan itu juga.
+?? Pemasok menawarkan diskon 5% untuk pembelian besar. Kasmu tinggal satu bulan. Sebaiknya?
+= Tolak, hemat 5% tidak sebanding dengan kehabisan kas
+- Terima, karena 5% itu keuntungan yang sudah pasti
+- Terima separuhnya dengan meminjam ke bank
+- Tolak, karena diskon selalu menipu
+> Stok yang murah tidak bisa membayar gaji.
+?? Laba enam bulan Rp111 juta, kas turun Rp397 juta. Baris penyebab terbesar: stok Rp439 juta, piutang Rp185 juta, cicilan Rp60 juta. Porsi stok?
+= Sekitar 64%
+- Sekitar 40%
+- Sekitar 111%
+- Sekitar 25%
+> 439 ÷ (439 + 185 + 60).
+?? Kas dari operasi negatif tiga tahun berturut-turut di usaha yang sudah mapan. Ini?
+= Tanda bahaya
+- Wajar, karena semua usaha mapan mengalaminya
+- Bagus, artinya sedang tumbuh
+- Tidak penting selama labanya positif
+> Suatu saat pinjaman dan modal pemilik akan habis.
+?? Arus kas bagian pendanaan berisi?
+= Pinjaman, cicilan pokok, dan setoran pemilik
+- Penjualan, pembelian barang, dan pembayaran gaji karyawan
+- Pembelian dan penjualan mesin
+- Bunga dan pajak saja
+> Uang dari dan ke pihak yang mendanai usaha.
+?? Kalimat mana yang harus sampai ke pemilik hari ini?
+= "Kas cukup untuk 1,2 bulan kalau pembelian stok tidak dihentikan"
+- "Laporan arus kas bulan November sudah selesai disusun sesuai dengan format yang diminta"
+- "Total aset kita tertinggi sepanjang masa"
+- "Laba kita masih positif"
+> Ada angka, batas waktu, dan penyebabnya.
+
+## ku-05
+?? Umur piutang dihitung sejak?
+= Tanggal jatuh tempo
+- Tanggal klien pertama kali mendaftar
+- Awal tahun buku
+- Tanggal barang dipesan ke pemasok
+> Supaya klien dengan tempo berbeda dinilai setara.
+?? Faktur tanggal 1 Oktober, tempo 30 hari. Hari ini 30 November. Lewat berapa hari?
+= 30 hari
+- 60 hari
+- 0 hari
+- 90 hari
+> Jatuh tempo 31 Oktober.
+?? Klien A menunggak Rp50 juta, lewat 5 hari. Klien B Rp20 juta, lewat 90 hari. Ditagih lebih dulu menurut nilai × hari?
+= B
+- A
+- Sama
+- Tidak keduanya
+> A 250, B 1.800.
+?? Piutang Rp300 juta, penjualan kredit 90 hari terakhir Rp540 juta. DSO-nya?
+= 50 hari
+- 55 hari
+- 162 hari
+- 30 hari
+> 300 ÷ 540 × 90.
+?? Tempo yang diberikan 30 hari, DSO-nya 57. Artinya?
+= Banyak klien membayar lewat dari tempo
+- Klien membayar 27 hari lebih cepat dari seharusnya
+- Penjualannya turun
+- Temponya terlalu panjang
+> Selisihnya menunjukkan seberapa longgar penagihan.
+?? DIO naik dari 34 jadi 63 hari. Yang terjadi?
+= Barang diam di gudang hampir dua kali lebih lama
+- Barang terjual dua kali lebih cepat daripada tahun lalu
+- Klien membayar lebih lambat
+- Pemasok mengirim lebih sering
+> Uangnya tertahan sebagai stok.
+?? DSO 57, DIO 63, DPO 24. Siklus kasnya?
+= 96 hari
+- 144 hari
+- 18 hari
+- 30 hari
+> 57 + 63 − 24.
+?? Mana yang memperpendek siklus kas?
+= Menagih lebih cepat
+- Memberi tempo lebih panjang ke klien besar
+- Menambah stok pengaman semua barang
+- Membayar pemasok lebih awal
+> DSO turun, siklusnya ikut turun.
+?? Kenapa DPO yang sangat tinggi tidak selalu bagus?
+= Pemasok bisa berhenti mengirim atau menaikkan harga
+- Kasnya jadi terlalu banyak dan sulit dikelola tim
+- DPO tidak berhubungan dengan kas
+- Labanya otomatis turun
+> Menunda pembayaran ada batasnya.
+?? Terjual 10 buah per hari, pengiriman 12 hari, cadangan 50 buah. Pesan lagi saat stok tinggal?
+= 170 buah
+- 120 buah
+- 60 buah
+- 500 buah
+> 10 × 12 + 50.
+?? Gudang penuh, tapi barang terlaris kosong. Penyebab yang paling mungkin?
+= Semua barang dipesan dengan jumlah yang sama
+- Gudangnya terlalu kecil untuk barang yang terlaris
+- Pembelinya terlalu banyak bulan ini
+- Harganya terlalu murah
+> Pesanan harus mengikuti kecepatan jual tiap barang.
+?? Kenapa penjualan online tidak ikut dihitung di DSO toko ini?
+= Pembelinya membayar saat itu juga
+- Jumlahnya terlalu besar untuk dihitung di Excel
+- Karena tidak punya faktur pajak
+- Karena marginnya berbeda
+> Memasukkannya membuat DSO terlihat jauh lebih baik.
+?? Penjualan grosir Rp7,9 juta per hari. DSO turun 17 hari. Kas yang cair sekitar?
+= Rp134 juta
+- Rp7,9 juta
+- Rp17 juta
+- Rp465 juta
+> 7,9 × 17.
+?? Klien menunggak Rp47 juta dan memesan lagi. Langkah paling seimbang?
+= Kirim setelah sebagian tunggakan dibayar
+- Kirim seperti biasa supaya kliennya tidak tersinggung
+- Putus hubungan hari itu juga
+- Kirim dengan diskon supaya cepat dibayar
+> Risikonya tidak bertambah, hubungannya tetap terjaga.
+?? Margin grosir 22%. Tagihan Rp10 juta tidak pernah dibayar. Penjualan tambahan untuk menutup kerugiannya sekitar?
+= Rp35 juta
+- Rp10 juta
+- Rp12 juta
+- Rp100 juta
+> Modal yang hilang Rp7,8 juta ÷ 0,22 = Rp35 juta.
+?? Tabel umur piutang: 62% belum jatuh tempo. Artinya?
+= Wajar, fokuskan ke sisanya
+- Buruk, semuanya harus ditagih hari ini juga
+- Bagus, tidak perlu menagih siapa pun
+- Tidak bisa disimpulkan
+> Belum jatuh tempo berarti memang belum waktunya.
+?? Cadangan kerugian untuk tagihan yang lewat 90 hari biasanya lebih besar karena?
+= Makin tua, makin kecil kemungkinan dibayar
+- Nilainya selalu lebih besar daripada tagihan yang baru
+- Pajaknya lebih tinggi
+- Klien lama lebih banyak
+> Karena itu yang tua dikerjakan lebih dulu.
+?? Diskon besar untuk menghabiskan stok hanya berguna kalau?
+= Pemesanan barang yang sama juga dihentikan
+- Diskonnya diberikan ke semua barang di toko
+- Diskonnya di atas 50%
+- Dilakukan di akhir tahun
+> Kalau tidak, gudangnya penuh lagi bulan depan.
+?? Persediaan Rp600 juta, modal barang 90 hari terakhir Rp1,2 miliar. DIO-nya?
+= 45 hari
+- 180 hari
+- 50 hari
+- 20 hari
+> 600 ÷ 1.200 × 90.
+?? Usaha A siklus kasnya 20 hari, B 96 hari. Keduanya mau tumbuh dua kali lipat. Mana yang butuh modal lebih besar?
+= B, uangnya lebih lama tertahan
+- A, karena perputarannya lebih cepat daripada B
+- Sama saja
+- Tidak ada yang butuh modal
+> Tumbuh dengan siklus panjang menghabiskan kas.
+
+## ku-06
+?? Mana yang tidak masuk proyeksi kas?
+= Penyusutan
+- THR
+- Cicilan pinjaman
+- Pembayaran ke pemasok
+> Tidak ada uang yang berpindah.
+?? Lebaran sekitar 10 Maret. Uang THR paling lambat harus keluar kira-kira?
+= Awal Maret
+- Akhir Maret, bersama gaji bulan itu
+- Pertengahan April
+- Akhir Desember
+> Aturannya paling lambat tujuh hari sebelum hari raya.
+?? Aturan pertama model Excel yang bisa dipercaya?
+= Asumsi dikumpulkan di tempat sendiri
+- Semua angka diketik langsung di dalam rumusnya
+- Warnanya harus lebih dari lima
+- Semua lembar disembunyikan
+> Mengubah skenario cukup dengan mengubah satu sel.
+?? Mesin Rp240 juta menghemat Rp7,5 juta per bulan. Balik modalnya?
+= 32 bulan
+- 18 bulan
+- 7,5 bulan
+- 240 bulan
+> 240 ÷ 7,5.
+?? Kelemahan waktu balik modal?
+= Mengabaikan hasil setelah modalnya kembali
+- Terlalu sulit dihitung tanpa program khusus keuangan
+- Selalu lebih lama daripada kenyataan
+- Tidak bisa dipakai untuk mesin
+> Dua proyek bisa balik di bulan yang sama dengan hasil akhir yang jauh berbeda.
+?? Kenapa Rp100 juta tahun depan nilainya kurang dari Rp100 juta hari ini?
+= Uang hari ini bisa menghasilkan selama setahun
+- Karena jumlah angka nolnya berkurang tiap tahun
+- Karena bank memotongnya
+- Karena pajaknya naik
+> Dengan 14%, nilainya sekarang sekitar Rp87,7 juta.
+?? NPV positif berarti?
+= Hasilnya melebihi bunga pembandingnya
+- Uangnya kembali dalam waktu kurang dari setahun
+- Kasnya pasti cukup
+- Proyeknya bebas risiko
+> NPV tidak menjawab apakah uangnya tersedia.
+?? Rp121 juta dua tahun lagi, bunga 10%. Nilai sekarangnya?
+= Rp100 juta
+- Rp110 juta
+- Rp96,8 juta
+- Rp101 juta
+> 121 ÷ 1,1².
+?? Rumus NPV Excel yang benar, dengan pengeluaran awal di B2 dan hasil di C2:F2?
+= `=NPV(14%,C2:F2)+B2`
+- `=NPV(14%,B2:F2)`
+- `=NPV(14%,B2:F2)+B2`
+- `=SUM(B2:F2)*14%`
+> Fungsi NPV menganggap angka pertama terjadi setahun lagi.
+?? IRR 23%, bunga pembanding 14%. Keputusan menurut angka ini saja?
+= Layak
+- Tidak layak
+- Impas
+- Tidak bisa dibandingkan karena satuannya berbeda
+> Tetap periksa apakah kasnya cukup.
+?? IRR adalah tingkat bunga yang membuat?
+= NPV sama dengan nol
+- Balik modalnya tepat setahun
+- Laba sama dengan penjualan
+- Kasnya tidak pernah turun
+> Batas bunga tertinggi yang masih sepadan.
+?? Penghematan harus minimal Rp6,2 juta per bulan supaya mesinnya sepadan. Gunanya angka ini?
+= Menanyakan ke bagian gudang apakah itu bisa dicapai
+- Membuktikan bahwa mesinnya pasti menguntungkan
+- Menentukan harga jual barang
+- Menghitung gaji operator
+> Diskusinya jadi tentang satu asumsi yang jelas.
+?? Dua skenario proyeksi: terendah Rp17 juta dan Rp42 juta. Biaya tetap Rp200 juta per bulan. Kesimpulannya?
+= Keduanya tipis, siapkan cadangan
+- Keduanya aman, karena tidak pernah di bawah nol
+- Yang kedua sangat aman
+- Proyeksinya pasti salah
+> Satu pembayaran besar yang terlambat sudah cukup membuatnya minus.
+?? Mesin menggantikan pekerjaan dua orang, tapi keduanya tetap digaji dan tidak dipindah. Penghematan gajinya?
+= Nol
+- Gaji dua orang selama umur mesinnya
+- Separuh gaji keduanya
+- Sama dengan harga mesinnya
+> Hanya hitung uang yang benar-benar tidak jadi keluar.
+?? NPV proyek A Rp46 juta, modalnya Rp240 juta. Proyek B Rp15 juta, modalnya Rp150 juta. Kas tersedia Rp160 juta. Pilihan yang mungkin?
+= B, atau A dengan pembiayaan lain
+- A, karena NPV-nya tiga kali lebih besar
+- Keduanya sekaligus
+- Tidak ada, karena B terlalu kecil
+> Kelayakan dan kemampuan membayar adalah dua hal yang berbeda.
+?? Analisis sensitivitas mengubah?
+= Satu asumsi, yang lain tetap
+- Semua asumsi sekaligus secara acak tiap kali
+- Rumusnya
+- Hasil akhirnya
+> Untuk menemukan asumsi yang paling menentukan.
+?? Kas akhir Januari harus sama dengan?
+= Kas awal Februari
+- Laba bersih bulan Januari
+- Penjualan Februari
+- Kas awal Januari
+> Ini sekaligus baris pemeriksaan modelnya.
+?? Direktur meminta asumsinya dinaikkan supaya proyeknya terlihat layak. Yang kamu lakukan?
+= Tunjukkan angka berapa yang harus tercapai supaya layak
+- Naikkan diam-diam, karena keputusan ada di tangannya
+- Menolak mengerjakan proyeknya
+- Menaikkan semua asumsi lain juga
+> Ia tetap memutuskan, tapi dengan tahu risikonya.
+?? Skenario apa yang wajib ada selain yang paling mungkin?
+= Yang lebih buruk
+- Yang dua kali lebih bagus
+- Yang sama persis tapi beda warna
+- Yang disukai pemilik modal dan semua karyawannya
+> Keputusan harus tetap bisa ditanggung kalau keadaannya buruk.
+?? Mesin dibiayai pinjaman yang harus lunas dalam 12 bulan, sedangkan balik modalnya 32 bulan. Masalahnya?
+= Cicilannya lebih besar daripada penghematannya
+- Mesinnya akan rusak sebelum pinjamannya lunas
+- NPV-nya jadi negatif secara otomatis
+- Bank pasti menolaknya
+> Rp20 juta cicilan pokok sebulan dibanding hemat Rp7,5 juta.

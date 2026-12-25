@@ -1,0 +1,365 @@
+## sl-04
+?? Target Rp400 juta, realisasi Rp340 juta. Pencapaiannya?
+= 85%
+- 118%
+- 60%
+- 15%
+> 340 ÷ 400.
+?? Pencapaian tim dihitung dengan cara?
+= Jumlah realisasi ÷ jumlah target
+- Rata-rata persentase pencapaian semua orang di tim
+- Pencapaian orang terbaik
+- Jumlah persentase semua orang
+> Merata-ratakan persentase menyamakan target kecil dan target besar.
+?? Tanggal 10 dari 30 hari, realisasi 28% dari target. Bagaimana kondisinya?
+= Sedikit tertinggal, seharusnya 33%
+- Jauh tertinggal, karena seharusnya sudah lewat separuh
+- Aman, karena masih ada 20 hari
+- Unggul 28%
+> 10 ÷ 30 = 33%.
+?? Sisa target Rp120 juta, sisa 8 hari. Yang dibutuhkan per hari?
+= Rp15 juta
+- Rp12 juta
+- Rp8 juta
+- Rp96 juta
+> 120 ÷ 8.
+?? Rekor bulanan Rp280 juta. Supaya target tahunan tercapai, Desember harus Rp370 juta. Kabar yang paling berguna?
+= Target tahunan hampir pasti tidak tercapai, ini perkiraan akhirnya
+- Tinggal 4% lagi menuju target tahunan, semuanya semangat
+- Belum bisa dikatakan apa-apa sebelum tahun berakhir
+- Targetnya salah ketik
+> Sampaikan selagi masih ada waktu menyesuaikan rencana.
+?? Seorang penjual win rate-nya rata-rata, nilai per kesepakatannya di atas rata-rata, tapi pencapaiannya terendah. Yang kurang?
+= Banyaknya peluang
+- Kemampuannya menutup kesepakatan
+- Harga barangnya
+- Semangat kerjanya
+> Penjualan = peluang × win rate × nilai.
+?? Pencapaian 90%, tapi 0 menang dari 32 peluang baru. Artinya?
+= Penjualannya hanya dari klien lama, ada masalah di klien baru
+- Kinerjanya baik karena sudah mendekati target tahunan
+- Datanya pasti salah, tidak mungkin nol
+- Targetnya terlalu tinggi
+> Kalau klien lamanya berkurang, penjualannya ikut turun.
+?? Win rate tim 20%. Peluang kalah 10 kali berturut-turut karena kebetulan sekitar?
+= 11%
+- 2%
+- 50%
+- 0,1%
+> 0,8 dipangkatkan 10. Sepuluh kali kalah masih mungkin sial.
+?? Kenapa penjual grosir sebaiknya dinilai per tiga bulan, bukan per bulan?
+= Satu pesanan besar bisa mengubah hasil sebulan
+- Karena laporan bulanan terlalu mahal untuk dibuat tim
+- Karena bulan punya jumlah hari berbeda
+- Karena bonus dibayar per tahun
+> Nilainya besar dan jarang, jadi hasil bulanannya bergelombang.
+?? Dua wilayah diberi target sama. Wilayah A punya 70 calon klien, wilayah B 24. Masalahnya?
+= Pencapaian rendah di B bisa jadi karena targetnya
+- Tidak ada, target yang sama berarti adil untuk semua
+- Wilayah A harus diberi target nol
+- Penjual di B pasti lebih malas
+> Adil bukan berarti angkanya sama.
+?? Target Rp900 juta dari klien baru, nilai rata-rata Rp30 juta, win rate 25%. Peluang yang dibutuhkan?
+= 120
+- 30
+- 36
+- 270
+> 900 ÷ 30 = 30 kesepakatan, dibagi 0,25.
+?? Win rate naik dari 20% ke 25%. Peluang yang dibutuhkan untuk hasil yang sama jadi?
+= Berkurang 20%
+- Berkurang 5%
+- Berkurang 25%
+- Tetap
+> Dari 5 peluang per kesepakatan jadi 4.
+?? Semua orang mencapai lebih dari 140% target. Yang perlu ditinjau?
+= Targetnya mungkin terlalu rendah
+- Bonusnya harus dihapus supaya mereka tetap berusaha
+- Datanya pasti digandakan
+- Tidak ada yang perlu ditinjau
+> Target yang terlalu mudah tidak memberi informasi.
+?? Target dari atas Rp3 miliar, perhitungan dari bawah Rp2,6 miliar. Langkah yang baik?
+= Bahas dari mana tambahan Rp400 juta akan datang
+- Pakai angka Rp3 miliar, tim harus bisa menyesuaikan diri
+- Pakai rata-ratanya, Rp2,8 miliar
+- Tunda target sampai akhir tahun
+> Selisihnya adalah pekerjaan yang belum punya pemilik.
+?? Karyawan baru tiga bulan pertama mendapat target separuh. Saat membandingkan dengan yang lain?
+= Sebutkan bedanya, atau bandingkan setelah target penuh
+- Langsung diurutkan bersama, karena persentasenya sudah adil
+- Keluarkan mereka dari semua laporan selamanya
+- Gandakan realisasinya
+> 100% dari target separuh bukan hal yang sama.
+?? Rata-rata pencapaian 10 orang 95%, tapi pencapaian tim 90%. Kenapa bisa beda?
+= Yang targetnya besar pencapaiannya lebih rendah
+- Salah satunya pasti salah hitung, karena harus sama
+- Ada orang yang tidak punya target
+- Karena pembulatan
+> Bobot orang bertarget besar lebih berat di angka tim.
+?? Apa yang paling membantu penjual dengan win rate rendah?
+= Mendengarkan percakapannya di tahap yang paling bocor
+- Menambah jumlah telepon yang harus dilakukan tiap hari
+- Menurunkan targetnya jadi separuh
+- Memindahkannya ke bagian gudang
+> Kalau caranya yang bermasalah, menambah jumlah hanya menambah kekalahan.
+?? Kalau laju sampai hari ke-20 diteruskan, akhir bulan Rp378 juta dari target Rp450 juta. Perkiraan pencapaiannya?
+= 84%
+- 56%
+- 67%
+- 119%
+> 378 ÷ 450.
+?? Bonus hanya dihitung dari penjualan, tanpa melihat margin. Akibat yang sering terjadi?
+= Penjual memberi diskon berlebihan untuk mengejar angka
+- Penjual jadi terlalu lama menulis laporan mingguan
+- Stok gudang otomatis berkurang
+- Pelanggan membayar lebih cepat
+> Orang mengejar apa yang dihitung.
+?? Sebelum menegur penjual dengan pencapaian terendah, tabel apa yang paling perlu dilihat?
+= Peluang, win rate, dan nilai per peluangnya
+- Daftar hadir dan jam pulangnya selama setahun
+- Peringkat penjual tahun lalu
+- Daftar harga barang
+> Tabel itu menunjukkan apa yang harus dibantu.
+
+## sl-05
+?? Win rate dihitung dari?
+= Menang ÷ (menang + kalah)
+- Menang ÷ semua peluang, termasuk yang masih terbuka
+- Menang ÷ kalah
+- Nilai menang ÷ nilai target
+> Yang terbuka belum punya hasil.
+?? 60 menang, 140 kalah, 50 terbuka. Win rate-nya?
+= 30%
+- 24%
+- 43%
+- 60%
+> 60 ÷ 200.
+?? Tahap 1 lolos 50%, tahap 2 lolos 60%, tahap 3 lolos 40%. Dari awal sampai menang?
+= 12%
+- 50%
+- 150%
+- 40%
+> 0,5 × 0,6 × 0,4.
+?? Peluang Rp200 juta di tahap dengan kemungkinan menang 40%. Nilai tertimbangnya?
+= Rp80 juta
+- Rp200 juta
+- Rp40 juta
+- Rp120 juta
+> 200 × 0,4.
+?? Total pipeline Rp1 miliar, tertimbang Rp300 juta. Yang dipakai untuk memperkirakan penjualan?
+= Rp300 juta
+- Rp1 miliar
+- Rp700 juta
+- Rp650 juta, rata-ratanya
+> Total pipeline menganggap semua orang akan membeli.
+?? Kenapa win rate kuartal yang sedang berjalan hampir selalu terlihat rendah?
+= Yang kalah selesai lebih cepat daripada yang menang
+- Penjual biasanya kurang semangat di akhir tahun
+- Peluangnya belum dimasukkan semua
+- Klien menunggu tahun baru
+> Yang akan menang masih berjalan.
+?? Rata-rata yang menang butuh 53 hari. Sebuah peluang sudah 120 hari di tahap Penawaran. Sebaiknya?
+= Hubungi sekali lagi, lalu tutup kalau tetap diam
+- Biarkan, karena makin lama makin besar peluangnya
+- Naikkan nilainya di laporan
+- Pindahkan ke tahap Negosiasi
+> Peluang mati membuat perkiraan terlalu tinggi.
+?? Rujukan menang 33%, telepon dingin 6%. Perbandingannya?
+= Satu rujukan setara lima sampai enam telepon
+- Satu rujukan setara dua puluh tujuh kali telepon dingin
+- Satu telepon setara dua rujukan
+- Keduanya sama kalau jumlahnya banyak
+> 33 ÷ 6.
+?? Alasan kalah terbanyak yang tercatat adalah "Harga". Sebelum menurunkan harga?
+= Tanyakan langsung ke beberapa klien yang kalah
+- Turunkan dulu 10% untuk melihat apakah win rate naik
+- Hapus kolom alasannya
+- Naikkan target penjual
+> "Harga" sering jadi jawaban yang paling mudah diketik.
+?? Kecepatan pipeline: 30 peluang, win rate 20%, nilai Rp40 juta, siklus 60 hari. Penjualan per hari?
+= Rp4 juta
+- Rp24 juta
+- Rp240 juta
+- Rp0,4 juta
+> 30 × 0,2 × 40 ÷ 60.
+?? Mana yang menaikkan kecepatan pipeline?
+= Memperpendek lama siklusnya
+- Menambah tahap persetujuan supaya lebih rapi
+- Menyimpan peluang lama lebih lama
+- Mengurangi peluang yang masuk
+> Empat tuasnya: peluang, win rate, nilai, dan lama.
+?? Pipeline hanya berisi 5 peluang, tertimbang Rp100 juta. Seberapa bisa dipercaya?
+= Kasar, hasilnya bisa Rp0 atau dua kali lipat
+- Sangat tepat, karena sudah dikalikan kemungkinannya
+- Pasti lebih dari Rp100 juta
+- Tidak bisa dihitung sama sekali
+> Makin sedikit peluangnya, makin lebar kemungkinannya.
+?? Peluang di atas Rp60 juta menang 23% (22 buah), yang lain 18% (374 buah). Kesimpulan?
+= Belum cukup bukti, 22 terlalu sedikit
+- Fokuskan semua penjual ke peluang yang besar mulai besok
+- Peluang kecil harus ditolak
+- Harga harus dinaikkan
+> Satu kemenangan lebih sedikit sudah menghapus bedanya.
+?? Dari tahap Kebutuhan ke Penawaran, seorang penjual lolos 90%, tim 64%. Tapi win rate akhirnya sama. Mungkin karena?
+= Ia mengirim penawaran ke yang belum siap
+- Ia paling pandai menemukan kebutuhan klien di timnya
+- Datanya tertukar dengan orang lain
+- Klien di wilayahnya lebih banyak
+> Yang tidak cocok lolos dulu, lalu gugur di tahap berikutnya.
+?? Kenapa tanggal pindah tahap perlu dicatat?
+= Supaya peluang yang macet kelihatan
+- Supaya laporan pipeline punya lebih banyak kolom
+- Supaya klien bisa melihatnya
+- Supaya nilai peluangnya bertambah
+> Umur di tahap yang sama lebih berguna daripada umur totalnya.
+?? Target kuartal Rp600 juta, tertimbang Rp420 juta. Kekurangan Rp180 juta sebaiknya ditutup dengan?
+= Peluang baru yang siklusnya masih sempat selesai
+- Menaikkan kemungkinan menang di tabel tertimbang
+- Mengganti definisi kuartalnya
+- Menunggu keajaiban bulan terakhir
+> Kalau siklusnya 53 hari, peluang baru harus masuk di awal kuartal.
+?? Keempat tahap masing-masing lolos 70%. Win rate-nya sekitar?
+= 24%
+- 70%
+- 17,5%
+- 280%
+> 0,7 pangkat 4.
+?? Peluang yang kalah rata-rata selesai dalam 24 hari, yang menang 53 hari. Apa artinya bagi peluang yang baru berumur 10 hari dan ditolak?
+= Wajar, kebanyakan penolakan datang di awal
+- Aneh, seharusnya penolakan datang setelah 53 hari
+- Penjualnya bekerja terlalu cepat
+- Kliennya pasti kembali
+> Penolakan cepat menghemat waktu semua orang.
+?? Nilai pipeline naik 50% dalam sebulan, jumlah peluang tetap. Yang diperiksa?
+= Apakah ada satu peluang besar yang baru masuk
+- Apakah semua penjual bekerja 50% lebih keras
+- Apakah harga semua barang naik
+- Apakah targetnya sudah tercapai
+> Satu peluang raksasa membuat rata-rata menipu.
+?? Kapan sebuah peluang dicatat sebagai kalah?
+= Saat klien menolak, atau setelah batas waktu diam yang disepakati
+- Hanya kalau klien mengirim surat penolakan resmi yang ditandatangani direkturnya
+- Setelah satu minggu tanpa balasan
+- Tidak pernah, supaya semangat tetap tinggi
+> Batasnya disepakati di awal, supaya semua orang memakai aturan yang sama.
+
+## sl-06
+?? Ramalan naif untuk bulan depan adalah?
+= Sama dengan bulan ini
+- Rata-rata semua bulan sejak toko pertama kali buka
+- Nol
+- Dua kali bulan ini
+> Pembanding wajib untuk cara apa pun.
+?? Model buatanmu salah rata-rata 12%, ramalan naif 7%. Keputusanmu?
+= Pakai naif, dan cari tahu kenapa modelnya kalah
+- Pakai model, karena rumusnya jauh lebih lengkap
+- Rata-ratakan keduanya tanpa diperiksa
+- Tambah variabel sampai modelnya lebih rumit
+> Rumit tidak berarti lebih tepat.
+?? Ramalan 100, kenyataan 80. Kesalahan persennya?
+= 25%
+- 20%
+- 80%
+- 125%
+> Dibagi kenyataan: 20 ÷ 80.
+?? MAPE mengukur?
+= Rata-rata besar kesalahan dalam persen
+- Arah kesalahannya, terlalu tinggi atau terlalu rendah
+- Selisih rupiah terbesar yang pernah terjadi
+- Persen ramalan yang tepat sama
+> Untuk arah, lihat rata-rata selisihnya.
+?? Ramalan selalu 5% di atas kenyataan selama setahun. Ini disebut?
+= Bias
+- Musiman
+- Pencilan
+- Kebetulan
+> Bias bisa dikoreksi, kebetulan tidak.
+?? Cara menguji ramalan yang benar?
+= Sembunyikan bulan terakhir, ramal, lalu bandingkan
+- Pilih cara yang garisnya paling menempel ke data lama
+- Tanya siapa yang paling yakin
+- Uji di satu bulan saja
+> Menempel ke data lama mudah. Meramal yang belum dilihat itu yang sulit.
+?? Kenapa cara "tahun lalu" buruk untuk toko yang baru setahun buka?
+= Tahun lalu tokonya masih jauh lebih kecil
+- Data tahun lalu selalu hilang sebagian
+- Musimnya berubah tiap tahun
+- Karena tahun lalu tidak ada Lebaran
+> Pertumbuhan awal membuat tahun lalu bukan cermin.
+?? Penjualan harian biasa Rp10 juta, hari puncak 1,8 kali. Bulan 30 hari berisi 12 hari puncak. Ramalannya?
+= Rp396 juta
+- Rp300 juta
+- Rp540 juta
+- Rp216 juta
+> 18 × 10 + 12 × 18.
+?? Lebaran tahun depan maju 11 hari. Ramalan per bulan dari tahun lalu akan?
+= Salah menempatkan puncaknya
+- Tetap tepat, karena jumlah harinya sama saja
+- Selalu terlalu rendah di semua bulan
+- Tidak terpengaruh
+> Sebagian puncaknya pindah ke bulan sebelumnya.
+?? Setelah tanggal 11 November yang melonjak, ramalan naif **harian** untuk 12 November akan?
+= Jauh terlalu tinggi
+- Tepat, karena harinya hanya berselisih satu
+- Jauh terlalu rendah
+- Sama dengan rata-rata bulan
+> Lonjakan sehari tidak berlanjut esoknya.
+?? Ramalan meleset jauh ke atas selama dua bulan. Selain mengganti cara, periksa?
+= Apakah ada kejadian khusus, seperti stok kosong
+- Apakah orang yang meramal sedang kurang tidur
+- Apakah warna grafiknya salah
+- Apakah kalender kantornya benar
+> Selisihnya bisa jadi perkiraan penjualan yang hilang.
+?? Kenapa memberi rentang lebih berguna daripada satu angka?
+= Tiap bagian bisa bersiap untuk kemungkinan terburuknya
+- Supaya peramalnya tidak pernah bisa disalahkan siapa pun
+- Supaya laporannya lebih panjang
+- Karena Excel selalu memberi dua angka
+> Gudang memakai batas atas, keuangan memakai batas bawah.
+?? Ramalan Rp500 juta dan kesalahan biasanya 8%. Rentang kasarnya?
+= Rp460 sampai Rp540 juta
+- Rp492 sampai Rp508 juta
+- Rp420 sampai Rp580 juta
+- Rp500 sampai Rp580 juta
+> 8% dari 500 = 40.
+?? Hal yang wajib ditulis bersama ramalan?
+= Asumsinya
+- Nama semua anggota tim yang ikut rapat
+- Riwayat lengkap semua rumus Excel
+- Jumlah karyawan
+> Saat meleset, asumsi mana yang tidak terjadi bisa ditelusuri.
+?? Rata-rata tiga bulan 400, 430, 460 meramal bulan depan berapa?
+= 430
+- 460
+- 490
+- 1.290
+> Kalau trennya naik terus, cara ini selalu terlambat.
+?? Penjualan naik terus tiap bulan. Rata-rata tiga bulan akan cenderung?
+= Terlalu rendah
+- Terlalu tinggi
+- Tepat
+- Naik turun tanpa pola
+> Rata-rata masa lalu tertinggal dari tren.
+?? Dua cara punya MAPE sama. A selalu terlalu tinggi, B kadang tinggi kadang rendah. Mana yang lebih mudah diperbaiki?
+= A, biasnya bisa dikurangi
+- B, karena kesalahannya lebih kecil daripada A
+- Keduanya sama sulitnya
+- Tidak ada yang bisa diperbaiki
+> Kalau selalu 6% terlalu tinggi, kalikan dengan sekitar 0,94.
+?? Ramalan lama yang meleset sebaiknya?
+= Disimpan, supaya bisa dipelajari
+- Dihapus, supaya tidak membingungkan tim yang baru
+- Diperbaiki supaya terlihat tepat
+- Disembunyikan dari atasan
+> Riwayat kesalahan adalah sumber rentangmu.
+?? Direktur meminta satu angka pasti untuk tahun depan. Jawaban terbaik?
+= Tiga skenario dengan asumsi, dan mana yang paling mungkin
+- Angka tahun ini dikali dua supaya semua orang termotivasi
+- Menolak, karena masa depan tidak bisa diketahui
+- Angka yang paling disukai direktur
+> Sebutkan juga kapan angkanya akan diperbarui.
+?? Kesalahan ramalan cara A: 5%, 6%, 4%, 45%. Cara B: 14%, 15%, 16%, 15%. MAPE keduanya sama-sama 15%. Bedanya?
+= A biasanya tepat, tapi pernah gagal total sekali
+- B lebih baik, karena kesalahannya paling besar 16%
+- Tidak ada bedanya, karena MAPE-nya sama
+- A selalu lebih buruk daripada B
+> Cari tahu apa yang terjadi di bulan 45% itu. Mungkin ada kejadian yang bisa diperkirakan.

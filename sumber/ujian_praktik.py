@@ -34,7 +34,7 @@ class Data:
         d['usia'] = usia
         for n in ('kantor','toko-online'):
             c = sqlite3.connect(f'file:{A}/latihan/{n}.db?mode=ro', uri=True); d[n[:4]] = (lambda c: lambda q: pd.read_sql(q, c))(c); d[n[:4]+'1'] = (lambda c: lambda q: c.execute(q).fetchone()[0])(c)
-        for a, n, i in (('IKB','Iklan',0),('PGB','Pelanggan',0),('PJB','Penjualan',0),('PRB','Produk',0),('TIM','Tim_Sales',0),('PP','Pipeline',0),('FK','Faktur',0),('LR','Laba_Rugi',1),('AGR','Anggaran',1),('AKT','Anggaran_Kategori',0),('NRC','Neraca',1),('KAS','Arus_Kas',1)):
+        for a, n, i in (('IKB','Iklan',0),('PGB','Pelanggan',0),('BUL','Bulanan',0),('PJB','Penjualan',0),('PRB','Produk',0),('TIM','Tim_Sales',0),('PP','Pipeline',0),('FK','Faktur',0),('LR','Laba_Rugi',1),('AGR','Anggaran',1),('AKT','Anggaran_Kategori',0),('NRC','Neraca',1),('KAS','Arus_Kas',1)):
             x = s.buku('latihan/latihan-bisnis.xlsx', n); d[a] = x.set_index('Akun') if i else x
         p = A/'sumber/praktik/bantu.py'
         if p.exists(): exec(compile(p.read_text('utf8'), str(p), 'exec'), d)

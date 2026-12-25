@@ -1,0 +1,365 @@
+## ku-01
+?? Laba kotor adalah?
+= Penjualan dikurangi modal barang
+- Penjualan dikurangi semua biaya, termasuk gaji dan sewa
+- Penjualan dikurangi pajak
+- Uang yang tersisa di bank
+> Gaji, sewa, dan iklan dipotong di baris berikutnya.
+?? Penjualan naik, margin kotor tetap, laba bersih turun. Penyebabnya ada di?
+= Biaya operasional, bunga, atau pajak
+- Harga beli barang dari pemasok yang naik diam-diam
+- Harga jual yang terlalu murah
+- Jumlah barang yang terjual
+> Margin kotor yang tetap berarti harga jual dan modalnya baik-baik saja.
+?? Penjualan Rp500 juta, modal barang Rp320 juta, biaya operasional Rp150 juta. Laba usahanya?
+= Rp30 juta
+- Rp180 juta
+- Rp350 juta
+- Rp150 juta
+> 500 − 320 − 150.
+?? Dari angka yang sama, margin kotornya?
+= 36%
+- 6%
+- 64%
+- 56%
+> 180 ÷ 500.
+?? Kenapa laporan laba rugi diubah jadi persen dari penjualan?
+= Supaya bulan yang penjualannya berbeda bisa dibandingkan
+- Supaya rahasia perusahaan tidak bisa dibaca orang lain
+- Supaya totalnya selalu 100 dan mudah dijumlahkan
+- Karena rupiah tidak bisa dipakai di grafik
+> Tiap baris dibagi penjualan bulannya sendiri.
+?? Gaji naik dari 9% jadi 14% dari penjualan. Penjualannya Rp760 juta. Tambahan biayanya kira-kira?
+= Rp38 juta
+- Rp5 juta
+- Rp106 juta
+- Rp14 juta
+> 5% × 760.
+?? Penyusutan adalah?
+= Harga aset yang dibebankan sedikit demi sedikit selama dipakai
+- Uang yang ditransfer ke bank tiap bulan untuk membeli aset baru
+- Penurunan harga jual barang di toko
+- Kerugian karena barang dicuri
+> Uangnya sudah keluar saat asetnya dibeli.
+?? Bulan ini membeli mesin Rp120 juta yang dipakai lima tahun. Yang muncul di laba rugi bulan ini?
+= Sekitar Rp2 juta penyusutan
+- Rp120 juta biaya mesin
+- Tidak ada sama sekali
+- Rp24 juta penyusutan
+> 120 ÷ 60 bulan.
+?? EBITDA adalah laba usaha ditambah?
+= Penyusutan dan amortisasi
+- Bunga pinjaman dan cicilan pokoknya
+- Penjualan bulan depan
+- Modal pemilik
+> Dipakai untuk membandingkan usaha dengan cara membeli aset yang berbeda.
+?? Kelemahan EBITDA?
+= Mengabaikan bahwa aset akan rusak dan harus diganti
+- Tidak bisa dihitung dari laporan laba rugi biasa
+- Selalu lebih kecil daripada laba bersih
+- Hanya berlaku untuk toko online
+> Usaha dengan banyak mesin terlihat lebih sehat daripada sebenarnya.
+?? "Margin kita 36%." Pertanyaan pertama yang tepat?
+= Margin kotor, usaha, atau bersih?
+- Berapa jumlah karyawan yang menghitungnya?
+- Sejak kapan tokonya buka?
+- Berapa harga barang termahalnya?
+> Di toko ini, margin kotor 36% dan margin bersih 1%.
+?? Program gratis ongkir dimulai Juli dan biaya ongkir hampir dua kali lipat. Sebelum menghentikannya, periksa?
+= Apakah jumlah pesanan ikut naik sejak Juli
+- Apakah kurirnya memakai motor atau mobil
+- Apakah penyusutannya ikut naik
+- Apakah pajaknya sudah dibayar
+> Kalau pesanan dan labanya tidak naik, programnya tidak membayar dirinya sendiri.
+?? Kenapa Maret tidak cocok dijadikan patokan bulan biasa di toko ini?
+= Penjualannya terdorong Lebaran
+- Bulan Maret selalu punya hari paling sedikit
+- Datanya belum lengkap
+- Pajak dibayar di bulan Maret
+> Pakai beberapa bulan, atau bulan yang tidak ada musimnya.
+?? Dua toko punya laba bersih Rp20 juta. Penjualan A Rp200 juta, B Rp2 miliar. Mana yang lebih rentan saat biaya naik 2%?
+= B, karena marginnya hanya 1%
+- A, karena penjualannya lebih kecil sepuluh kali
+- Sama saja, karena labanya sama
+- Tidak ada yang rentan
+> Biaya B hampir Rp2 miliar. Naik 2% sudah menghapus labanya.
+?? Di Excel, rumus persen `=W9/W$4` disalin ke bawah. Gunanya tanda dolar?
+= Baris penjualannya tetap terkunci
+- Kolomnya tidak ikut bergeser ke kanan
+- Hasilnya jadi rupiah
+- Mempercepat hitungan
+> Baris 4 berisi Penjualan.
+?? Bunga pinjaman ditaruh di bawah laba usaha karena?
+= Ia bergantung pada cara membiayai, bukan cara berjualan
+- Ia dibayar paling akhir tiap bulan oleh bagian keuangan
+- Nilainya selalu paling kecil
+- Bank memintanya begitu
+> Laba usaha menunjukkan apakah kegiatan utamanya menguntungkan.
+?? Laba usaha positif, laba bersih negatif. Artinya?
+= Berjualannya untung, tapi bunga dan lainnya lebih besar
+- Barangnya dijual di bawah modal sejak awal bulan
+- Ada kesalahan hitung, karena itu mustahil
+- Penjualannya nol
+> Terjadi pada usaha yang pinjamannya terlalu besar.
+?? Mana yang bukan biaya operasional?
+= Modal barang yang terjual
+- Gaji penjaga gudang
+- Iklan di media sosial
+- Sewa toko
+> Modal barang dikurangkan lebih dulu untuk mendapat laba kotor.
+?? Laba kotor bertambah Rp30 juta, biaya bertambah Rp83 juta. Laba usahanya berubah?
+= Turun Rp53 juta
+- Naik Rp30 juta
+- Turun Rp83 juta
+- Naik Rp53 juta
+> 30 − 83.
+?? Penjelasan mana yang paling berguna untuk pemilik?
+= "Laba turun Rp51 juta, terutama karena gaji naik Rp44 juta sejak perekrutan"
+- "Laba bersih mengalami penurunan yang cukup signifikan dibandingkan periode sebelumnya pada tahun yang lalu"
+- "Margin bersih 0,77%"
+- "Biaya kita naik"
+> Menyebut besarnya, penyebabnya, dan sejak kapan.
+
+## ku-02
+?? Biaya mana yang variabel?
+= Modal barang yang terjual
+- Sewa gudang yang dibayar tiap bulan
+- Gaji karyawan tetap
+- Langganan perangkat lunak
+> Naik turun mengikuti banyaknya penjualan.
+?? Harga Rp50.000, biaya variabel Rp30.000. Kontribusinya per barang?
+= Rp20.000
+- Rp80.000
+- Rp30.000
+- Rp50.000
+> Itu yang tersisa untuk membayar biaya tetap.
+?? Dengan kontribusi Rp20.000 dan biaya tetap Rp12 juta, titik impasnya?
+= 600 barang
+- 240 barang
+- 400 barang
+- 6.000 barang
+> 12 juta ÷ 20.000.
+?? Biaya tetap Rp90 juta, margin kontribusi 30%. Penjualan impasnya?
+= Rp300 juta
+- Rp27 juta
+- Rp120 juta
+- Rp117 juta
+> 90 ÷ 0,3.
+?? Penjualan Rp400 juta, titik impas Rp360 juta. Jarak amannya?
+= 10%
+- 90%
+- 40%
+- 11%
+> 40 ÷ 400.
+?? Jarak aman turun dari 31% ke 4%. Artinya?
+= Penjualan turun sedikit saja sudah membuat rugi
+- Labanya turun 27% dibandingkan tahun yang lalu
+- Biaya variabelnya hilang
+- Penjualannya turun 27%
+> Bukan labanya yang diukur, melainkan seberapa dekat dengan rugi.
+?? Margin 40%, diskon 10%. Tambahan volume supaya laba kotornya tetap?
+= Sekitar 33%
+- 10%
+- 40%
+- 4%
+> 40 ÷ 30 = 1,33.
+?? Margin 20%, diskon 20%. Volume yang dibutuhkan?
+= Tidak ada yang cukup, labanya nol
+- Dua kali lipat dari penjualan yang sekarang
+- Naik 20%
+- Naik 100%
+> Tiap barang dijual sama dengan modalnya.
+?? Modal Rp60.000 dijual Rp90.000. Marginnya?
+= 33%
+- 50%
+- 67%
+- 30%
+> 30 ÷ 90. Kalau dibagi modal, itu markup 50%.
+?? Ingin margin 40% dari modal Rp60.000. Harga jualnya?
+= Rp100.000
+- Rp84.000
+- Rp96.000
+- Rp150.000
+> 60.000 ÷ (1 − 0,4). Harga Rp84.000 hanya memberi margin 29%.
+?? Kenapa titik impas tidak dihitung dengan margin kotor saja?
+= Ongkir dan biaya pembayaran juga ikut naik dengan penjualan
+- Margin kotor tidak pernah tersedia di laporan bulanan
+- Margin kotor selalu lebih kecil
+- Karena margin kotor sudah termasuk gaji
+> Semua biaya variabel harus dikurangkan.
+?? Titik impas dihitung ulang kapan?
+= Tiap ada perubahan biaya tetap atau margin
+- Cukup sekali saat usahanya pertama kali dibuka
+- Hanya saat rugi
+- Tiap ada pembeli baru
+> Karyawan baru saja sudah menggesernya.
+?? Diskon mana yang paling masuk akal?
+= Diskon untuk barang yang akan kedaluwarsa bulan depan
+- Diskon untuk barang terlaris yang tetap laku tanpa promo
+- Diskon permanen untuk semua barang
+- Diskon karena pesaing juga memberi
+> Barang yang tidak terjual tidak menghasilkan apa-apa.
+?? "Gratis ongkir minimal belanja Rp250.000" lebih baik daripada gratis untuk semua, karena?
+= Nilai pesanan yang naik ikut menutup ongkirnya
+- Pembeli lebih suka syarat yang panjang dan rumit
+- Ongkirnya jadi nol bagi toko
+- Kurirnya memberi potongan
+> Ongkir satu paket hampir sama, belanjanya lebih besar.
+?? Kedai impas di 1.500 gelas sebulan. Ingin laba Rp11 juta, kontribusi per gelas Rp11.000. Targetnya?
+= 2.500 gelas
+- 1.000 gelas
+- 1.511 gelas
+- 16.500 gelas
+> Tambahan 11 juta ÷ 11.000 = 1.000 gelas.
+?? Penjualan naik tiga kali lipat dan butuh gudang kedua. Ini menunjukkan?
+= Biaya tetap hanya tetap dalam rentang tertentu
+- Sewa gudang sebenarnya adalah biaya variabel sejak awal
+- Titik impas tidak berlaku lagi
+- Margin kontribusinya negatif
+> Setelah melewati kapasitas, biayanya melompat.
+?? Margin kontribusi naik dari 29% ke 30%, biaya tetap Rp212 juta. Titik impas berubah?
+= Turun sekitar Rp24 juta
+- Turun sekitar Rp2 juta
+- Naik sekitar Rp24 juta
+- Tidak berubah
+> 212 ÷ 0,29 = 731, dan 212 ÷ 0,30 = 707.
+?? Dua usaha punya laba sama. A biaya tetapnya besar, B kecil. Saat penjualan naik 20%, laba siapa yang naik lebih banyak?
+= A
+- B
+- Sama
+- Keduanya turun
+> Biaya tetap yang besar melipatgandakan laba saat naik, dan melipatgandakan rugi saat turun.
+?? Promo menaikkan penjualan 30%, tapi laba kotor turun. Kesimpulannya?
+= Diskonnya terlalu besar untuk tambahan volumenya
+- Promonya berhasil, karena penjualan adalah tujuan utama
+- Datanya salah, keduanya harus searah
+- Biaya tetapnya naik
+> Nilai promo dari laba kotornya.
+?? Satu dari enam orang yang lewat harus membeli supaya impas. Gunanya mengetahui ini?
+= Bisa dinilai masuk akal atau tidak sebelum menyewa tempat
+- Bisa memaksa orang yang lewat untuk membeli tiap hari
+- Bisa menghitung pajaknya
+- Bisa menentukan warna tokonya
+> Titik impas paling berguna kalau diterjemahkan ke hal yang bisa diamati.
+
+## ku-03
+?? Penjualan realisasi Rp90 juta, anggaran Rp100 juta. Selisihnya?
+= −Rp10 juta, merugikan
+- +Rp10 juta, menguntungkan
+- −Rp10 juta, menguntungkan
+- +Rp90 juta, merugikan
+> Penjualan di bawah rencana mengurangi laba.
+?? Biaya listrik realisasi Rp8 juta, anggaran Rp10 juta. Akibatnya terhadap laba?
+= Menguntungkan Rp2 juta
+- Merugikan Rp2 juta
+- Tidak ada akibatnya
+- Merugikan Rp8 juta
+> Biaya di bawah anggaran menambah laba.
+?? Selisih volume dihitung dengan harga yang mana?
+= Harga anggaran
+- Harga realisasi
+- Rata-rata keduanya
+- Harga pesaing
+> Dan selisih harga memakai unit realisasi. Dengan begitu jumlahnya pas.
+?? Anggaran 100 unit × Rp10.000. Realisasi 120 unit × Rp9.000. Selisih volumenya?
+= +Rp200.000
+- +Rp180.000
+- +Rp80.000
+- −Rp120.000
+> 20 × 10.000.
+?? Dari soal yang sama, selisih harganya?
+= −Rp120.000
+- −Rp100.000
+- +Rp80.000
+- −Rp1.000
+> 120 × (−1.000). Totalnya +Rp80.000.
+?? Batas materialitas dipakai untuk?
+= Memilih selisih mana yang perlu dijelaskan
+- Menentukan berapa banyak karyawan yang harus dikurangi
+- Menghapus selisih kecil dari pembukuan
+- Mengubah anggaran di tengah tahun
+> Laporan yang menjelaskan semuanya tidak dibaca siapa pun.
+?? Kenapa batasnya memakai persen dan rupiah sekaligus?
+= Supaya selisih kecil yang persennya besar tidak ikut
+- Supaya hasilnya selalu lebih dari dua puluh baris
+- Karena aturan pajak memintanya
+- Karena Excel butuh dua syarat
+> 50% dari Rp200 ribu tidak perlu dibahas direksi.
+?? Penjualan 14% di bawah anggaran, modal barang 17% di bawah anggaran. Apakah pembelian hemat?
+= Sebagian besar karena yang terjual lebih sedikit
+- Ya, seluruh 17% itu hasil kerja keras tim pembelian
+- Tidak, justru boros
+- Tidak bisa diketahui
+> Bandingkan dengan anggaran fleksibel.
+?? Anggaran fleksibel artinya?
+= Biaya variabel dihitung ulang memakai penjualan sebenarnya
+- Anggaran yang boleh diubah siapa saja kalau diperlukan
+- Anggaran tanpa batas atas
+- Anggaran yang disusun tiap minggu
+> Yang dibandingkan jadi setara volumenya.
+?? Anggaran bahan Rp5.000 × 1.000 roti. Terjual 1.200 roti, biaya bahan Rp6,2 juta. Terhadap anggaran fleksibel?
+= Boros Rp200 ribu
+- Boros Rp1,2 juta
+- Hemat Rp200 ribu
+- Hemat Rp1,2 juta
+> Fleksibelnya 1.200 × 5.000 = Rp6 juta.
+?? Penjelasan selisih yang kuat memuat empat hal. Mana yang paling sering dilupakan?
+= Apakah selisihnya akan berlanjut
+- Berapa besar selisihnya dalam rupiah
+- Nama akunnya
+- Bulan terjadinya
+> Denda sekali bayar berbeda dengan sewa yang naik tiap bulan.
+?? "Biaya iklan naik karena pengeluaran iklan lebih tinggi." Masalah kalimat ini?
+= Hanya mengulang angkanya, tidak ada sebabnya
+- Terlalu panjang untuk dimasukkan ke dalam laporan
+- Memakai kata "karena"
+- Tidak menyebut nama platform
+> Tanya sekali lagi: kenapa pengeluarannya lebih tinggi?
+?? Dua selisih +Rp80 juta dan −Rp80 juta. Totalnya nol. Sikapmu?
+= Tetap jelaskan keduanya
+- Lewati, karena totalnya sudah sesuai dengan anggaran
+- Gabungkan jadi satu baris
+- Hapus dari laporan
+> Total yang tenang bisa menyembunyikan dua masalah.
+?? Volume dan harga elektronik sama-sama turun. Artinya?
+= Menurunkan harga tidak menarik pembeli
+- Harga masih terlalu mahal, turunkan sekali lagi segera
+- Volumenya salah catat
+- Kategori lain pasti naik
+> Kalau masalahnya harga, volume seharusnya naik saat harga turun.
+?? Setelah sembilan bulan meleset jauh, yang dilakukan pada anggaran tahun ini?
+= Tetap disimpan, lalu buat perkiraan baru di sampingnya
+- Diubah supaya mendekati realisasi dan selisihnya kecil
+- Dihapus dari semua laporan
+- Diganti anggaran tahun lalu
+> Mengubah anggaran menghapus pelajaran dari kesalahannya.
+?? Rumus Excel supaya minus selalu berarti buruk, untuk baris biaya?
+= Anggaran − realisasi
+- Realisasi − anggaran
+- Realisasi ÷ anggaran
+- Anggaran × realisasi
+> Untuk penjualan kebalikannya.
+?? Ongkir naik 72% dari anggaran, penjualan turun 14%. Kesimpulan awal?
+= Ada keputusan atau tarif baru, bukan soal volume
+- Pengirimannya makin banyak karena penjualan naik
+- Anggarannya sudah tepat
+- Kurirnya salah menagih semua paket
+> Biaya variabel yang bergerak berlawanan dengan volume pasti punya sebab lain.
+?? Sewa naik Rp11 juta per bulan sejak Mei. Sampai Desember melewati anggaran?
+= Rp88 juta
+- Rp11 juta
+- Rp132 juta
+- Rp77 juta
+> Mei sampai Desember = 8 bulan.
+?? Siapa yang paling tepat ditanya tentang selisih biaya gudang?
+= Orang yang mengelola gudangnya
+- Direktur, karena dia yang menyetujui semua anggaran
+- Siapa saja yang sedang tidak sibuk
+- Tidak perlu bertanya, tebak dari angkanya
+> Angka menunjukkan di mana, orangnya tahu kenapa.
+?? Laba usaha triwulan Rp23 juta dari anggaran Rp201 juta. Selisih persennya?
+= −89%
+- −11%
+- −178%
+- −23%
+> (23 − 201) ÷ 201.

@@ -1,0 +1,365 @@
+## sl-01
+?? Penjualan bisa dipecah jadi perkalian apa?
+= Jumlah pesanan × nilai per pesanan
+- Jumlah pengunjung × harga rata-rata semua barang
+- Jumlah barang di gudang × harga jual
+- Laba × jumlah hari dalam sebulan
+> Tiap perubahan penjualan pasti datang dari salah satunya, atau keduanya.
+?? Pesanan naik 10%, nilai per pesanan turun 10%. Penjualannya?
+= Turun 1%
+- Tetap
+- Naik 1%
+- Turun 10%
+> 1,1 × 0,9 = 0,99.
+?? Pesanan 500 dengan AOV Rp200.000. Penjualannya?
+= Rp100 juta
+- Rp10 juta
+- Rp250 juta
+- Rp400 ribu
+> 500 × 200.000.
+?? Pesanan naik dari 1.000 ke 1.200, AOV turun dari Rp300.000 ke Rp250.000. Dampak dari jumlah pesanan?
+= +Rp60 juta
+- +Rp50 juta
+- −Rp60 juta
+- +Rp200 juta
+> 200 pesanan tambahan × AOV lama Rp300.000.
+?? Dari soal yang sama, dampak dari nilai per pesanan?
+= −Rp60 juta
+- −Rp50 juta
+- +Rp60 juta
+- −Rp10 juta
+> 1.200 pesanan × (−Rp50.000). Totalnya jadi nol: penjualan tetap Rp300 juta.
+?? AOV turun. Mana yang bukan kemungkinan penyebabnya?
+= Pengunjung toko bertambah, tapi tidak membeli
+- Barang mahal kehabisan stok
+- Pembeli mengambil lebih sedikit barang per pesanan
+- Diskon diperbesar
+> Pengunjung yang tidak membeli tidak mengubah nilai pesanan yang terjadi.
+?? Penjualan bersih adalah?
+= Kotor dikurangi diskon, pembatalan, dan pengembalian
+- Kotor dikurangi modal barang dan biaya iklan bulan itu
+- Kotor dikurangi pajak
+- Penjualan yang dibayar tunai
+> Modal barang dan iklan dipotong belakangan, di laba.
+?? Marketplace melaporkan Rp1 miliar, bagian keuangan mencatat Rp820 juta. Dugaan pertama?
+= Yang satu angka kotor, yang satu bersih
+- Salah satu dari keduanya pasti memalsukan laporannya
+- Marketplace memotong pajak 18%
+- Bagian keuangan terlambat setahun
+> Samakan dulu definisinya sebelum mencari kesalahan.
+?? Februari (28 hari) menjual Rp560 juta, Maret (31 hari) Rp589 juta. Per harinya?
+= Februari lebih tinggi
+- Maret lebih tinggi karena totalnya lebih besar
+- Sama persis
+- Tidak bisa dihitung
+> 20 juta per hari dibanding 19 juta per hari.
+?? Kenapa April tahun ini berbahaya dibandingkan dengan April tahun lalu di toko Indonesia?
+= Lebaran bisa jatuh di bulan yang berbeda
+- April punya jumlah hari yang berubah-ubah tiap tahun
+- Data tahun lalu sudah tidak berlaku
+- Harga barang selalu naik di bulan April
+> Lebaran maju sekitar 11 hari tiap tahun.
+?? Pertumbuhan Januari 267% dibanding tahun lalu. Yang harus diperiksa?
+= Seberapa kecil angka tahun lalunya
+- Berapa banyak iklan yang dipasang bulan ini
+- Apakah Excel salah membulatkan
+- Apakah barangnya berubah
+> Tumbuh dari angka kecil selalu terlihat hebat.
+?? Untuk melihat perubahan yang baru saja terjadi, pembanding yang cocok?
+= Bulan lalu, setelah menyamakan jumlah harinya
+- Rata-rata sejak toko pertama kali dibuka
+- Bulan yang sama dua tahun lalu
+- Target tahun depan
+> Pembanding yang jauh menyembunyikan perubahan baru.
+?? Satu pesanan berisi panci dan kaus. Kalau jumlah pesanan per kategori dijumlahkan, pesanan itu terhitung?
+= Dua kali
+- Satu kali
+- Setengah kali di tiap kategori
+- Tidak terhitung sama sekali
+> Jumlah pesanan tidak bisa dijumlahkan antarkategori.
+?? Setelah tabel pesanan digabung ke item_pesanan, COUNT(*) menghitung apa?
+= Baris barang
+- Pesanan yang unik
+- Pelanggan yang unik
+- Pesanan yang sudah selesai saja
+> Pakai COUNT(DISTINCT pesanan_id) untuk pesanan.
+?? Penjualan turun 8%. Jumlah pesanan tetap. Usul mana yang paling masuk akal?
+= Cari kenapa nilai per pesanannya turun
+- Tambah iklan supaya lebih banyak orang datang
+- Beri ongkir gratis untuk menambah pesanan
+- Tambah admin untuk membalas pesan
+> Orangnya masih membeli, tapi lebih sedikit rupiahnya.
+?? Tanggal 12, penjualan bulan ini baru 35% dari bulan lalu. Artinya?
+= Belum tentu buruk, bulannya baru berjalan 40%
+- Bulan ini pasti turun 65% dari bulan lalu
+- Target harus diturunkan sekarang
+- Datanya rusak
+> Bandingkan 12 hari dengan 12 hari pertama bulan lalu.
+?? Rata-rata tiga bulan berguna untuk?
+= Melihat arah tanpa terganggu naik turun sesaat
+- Menemukan hari mana yang penjualannya paling tinggi
+- Menghitung laba bersih
+- Mengetahui stok yang tersisa
+> Kelemahannya, perubahan mendadak terlambat kelihatan.
+?? Total penjualan terlihat tenang selama empat bulan. Kenapa tetap perlu dipecah?
+= Dua perubahan yang berlawanan bisa saling menutupi
+- Supaya laporannya terlihat lebih panjang dan lengkap
+- Karena total selalu salah
+- Karena direktur tidak suka angka besar
+> Pesanan naik dan nilainya turun menghasilkan garis yang datar.
+?? Kalimat laporan yang paling baik?
+= "Penjualan tetap, tapi nilai per pesanan turun 15% karena tiga barang kosong"
+- "Penjualan bulan Oktober Rp535,7 juta, bulan Juli Rp539,9 juta, bulan Agustus Rp526,6 juta"
+- "Penjualan bulan ini stabil"
+- "Pesanan mencapai rekor baru"
+> Menyebut apa yang berubah, seberapa besar, dan sebabnya.
+?? Diskon 10% diberikan dan jumlah pesanan naik 6%. Penjualan bersihnya kira-kira?
+= Turun sekitar 5%
+- Naik 6%
+- Naik sekitar 16%
+- Turun 10%
+> 1,06 × 0,9 = 0,954.
+
+## sl-02
+?? Analisis ABC mengurutkan barang menurut?
+= Sumbangannya terhadap penjualan
+- Urutan abjad nama barangnya di katalog
+- Tanggal barang masuk gudang
+- Ukuran kemasannya
+> Lalu dibagi menurut persentase kumulatif.
+?? Kelas A biasanya berisi?
+= Barang yang bersama-sama mencapai 80% penjualan pertama
+- 80% barang dengan harga paling mahal dan margin paling besar di toko
+- Barang dengan margin di atas 80%
+- Delapan puluh barang pertama
+> Yang dipotong 80% adalah penjualannya, bukan jumlah barangnya.
+?? Di toko ini 28 dari 48 barang masuk kelas A. Pelajarannya?
+= Aturan 80/20 harus dihitung, bukan diandaikan
+- Aturan 80/20 selalu berlaku di toko mana pun
+- Toko ini terlalu banyak menjual barang murah
+- Kelas B dan C harus dihapus
+> Ada toko yang penjualannya terpusat, ada yang merata.
+?? Barang X margin 15% dan laba kotor Rp200 juta. Barang Y margin 55% dan laba kotor Rp12 juta. Mana yang lebih penting dijaga stoknya?
+= X, karena laba rupiahnya jauh lebih besar
+- Y, karena marginnya hampir empat kali lipat
+- Sama saja
+- Tidak bisa ditentukan tanpa warna barangnya
+> Rupiahnya yang membayar biaya. Marginnya tetap dicatat.
+?? Barang terlaris nomor dua punya tingkat pengembalian 11%, barang lain 3 sampai 5%. Langkah pertama?
+= Lihat sejak kapan naik dan apa alasan pengembaliannya
+- Hentikan penjualannya mulai hari ini di semua kota
+- Naikkan harganya untuk menutup kerugian
+- Abaikan, karena masih laris
+> Lonjakan yang punya tanggal mulai biasanya punya sebab yang jelas.
+?? 100 barang kembali. Ongkir dan pemeriksaan Rp40.000 per barang, 30% rusak, modal Rp100.000. Biayanya?
+= Rp7 juta
+- Rp4 juta
+- Rp14 juta
+- Rp3 juta
+> 100 × (40.000 + 0,3 × 100.000).
+?? Wilayah P menjual Rp900 juta ke 1.500 pembeli, wilayah Q Rp400 juta ke 500 pembeli. Belanja per pembeli lebih tinggi di?
+= Q
+- P
+- Sama
+- Tidak bisa dihitung dari angka itu
+> 600 ribu dibanding 800 ribu.
+?? Kenapa total penjualan bukan ukuran yang adil untuk membandingkan wilayah?
+= Jumlah pembelinya bisa jauh berbeda
+- Karena mata uang tiap wilayah berbeda-beda
+- Karena wilayah kecil selalu lebih rajin
+- Karena total tidak bisa dijumlahkan
+> Bagi dengan jumlah pembeli, toko, atau penduduk.
+?? Kota kecil tumbuh 98%, kota besar 62%. Kalimat yang adil?
+= Kota kecil tumbuh lebih cepat, kota besar menambah rupiah lebih banyak
+- Kota kecil lebih penting daripada kota besar, jadi pindahkan semua anggarannya ke sana
+- Kota besar sedang menurun
+- Pertumbuhan kota kecil pasti kebetulan
+> Sebutkan persen dan rupiahnya bersama-sama.
+?? Pembatalan luar Jawa naik dari 4% ke 16% sejak September, bersamaan dengan kenaikan ongkir. Kesimpulan yang tepat?
+= Ongkir dugaan terkuat, periksa alasan pembatalannya
+- Ongkir terbukti menjadi penyebab satu-satunya pembatalan
+- Pembeli luar Jawa makin tidak setia
+- Kurirnya harus diganti minggu ini
+> Waktunya cocok, tapi pastikan dari alasan atau dari percobaan ongkir.
+?? Di Excel, `=SUM(D$2:D2)/SUM(D$2:D$49)` yang disalin ke bawah menghasilkan?
+= Persentase kumulatif
+- Persentase tiap barang terhadap barang di atasnya
+- Rata-rata bergerak
+- Peringkat tiap barang
+> Awal rentangnya terkunci, ujungnya bergerak.
+?? Sebelum menghapus barang kelas C, periksa?
+= Apakah ia sering dibeli bersama barang kelas A
+- Apakah namanya lebih panjang daripada barang lain
+- Apakah warnanya masih disukai
+- Apakah pemasoknya jauh
+> Barang kecil bisa menarik penjualan barang besar.
+?? Barang A menyumbang 40% dari laba kotor kategori. Artinya?
+= Kalau kosong, laba kategorinya paling terpukul
+- Marginnya pasti 40% dari harga jualnya, lebih tinggi dari barang lain
+- Barang itu paling murah
+- Pembelinya 40% dari semua pembeli
+> Porsi laba berbeda dengan margin.
+?? Persentase pengembalian sebaiknya dihitung dari?
+= Yang kembali ÷ (yang selesai + yang kembali)
+- Yang kembali ÷ semua barang yang ada di gudang
+- Yang kembali ÷ jumlah pelanggan
+- Yang kembali ÷ jumlah hari
+> Penyebutnya barang yang sudah sampai ke tangan pembeli.
+?? Penjualan rice cooker tertinggi, marginnya terendah. Tindakan yang masuk akal?
+= Jaga stoknya, dan tawar harga modalnya ke pemasok
+- Hentikan penjualannya, karena marginnya terendah dari semua barang
+- Turunkan harganya lagi
+- Pindahkan ke halaman terakhir
+> Turun modal sedikit saja, dengan volume sebesar itu, dampaknya besar.
+?? Kota dengan 60 pesanan sebulan naik 40% bulan ini. Sikap yang tepat?
+= Tunggu beberapa bulan, bisa jadi kebetulan
+- Buka cabang di sana sebelum pesaing masuk
+- Alihkan semua iklan ke kota itu
+- Laporkan sebagai tren baru
+> Dari 60 ke 84 pesanan. Beberapa pembeli saja sudah cukup mengubahnya.
+?? Pembatalan 16% dari 2.000 pesanan, nilai rata-rata Rp240.000. Nilai yang hilang?
+= Rp76,8 juta
+- Rp7,7 juta
+- Rp480 juta
+- Rp32 juta
+> 320 × 240.000.
+?? ABC sebaiknya dihitung ulang?
+= Tiap beberapa bulan, karena kelas barang berpindah
+- Cukup sekali saat toko pertama kali dibuka
+- Setiap ada barang yang terjual, supaya kelasnya selalu tepat
+- Hanya kalau ada barang baru
+> Barang musiman bisa A di bulan puasa dan C di bulan lain.
+?? Barang mana yang harus diperiksa stoknya paling sering?
+= Kelas A
+- Kelas C, karena paling jarang ada yang melihat
+- Yang paling baru datang
+- Semua dengan jadwal yang sama
+> Kehabisan barang A paling mahal akibatnya.
+?? Dua barang punya laba rupiah sama. Yang satu butuh rak tiga kali lebih besar. Pilihan yang lebih baik, kalau gudang penuh?
+= Yang lebih kecil, labanya per rak lebih tinggi
+- Yang lebih besar, karena terlihat lebih penuh
+- Keduanya sama
+- Yang harganya lebih mahal
+> Bagi laba dengan sumber daya yang terbatas.
+
+## sl-03
+?? Penjualan makin bergantung pada pembeli baru. Risikonya?
+= Biaya iklan harus terus dibayar supaya penjualan bertahan
+- Gudang jadi terlalu penuh oleh barang yang tidak laku
+- Harga barang harus turun
+- Datanya jadi sulit dihitung
+> Pembeli lama kembali dengan biaya yang jauh lebih murah.
+?? Cara menentukan pesanan itu dari pembeli baru?
+= Pesanan selesai pertama milik orang itu
+- Pesanan dari orang yang mendaftar di bulan yang sama
+- Pesanan yang memakai kode promo
+- Pesanan yang nilainya kecil
+> Orang bisa mendaftar jauh sebelum pertama kali membeli.
+?? Lift 1 artinya?
+= Kedua barang dibeli bersama hanya karena kebetulan
+- Kedua barang selalu dibeli bersama oleh pembeli
+- Kedua barang tidak pernah dibeli bersama
+- Kedua barang harganya sama
+> Lift membandingkan kenyataan dengan kebetulan.
+?? Dari 10.000 pesanan, 500 berisi A, 400 berisi B, 80 berisi keduanya. Lift-nya?
+= 4
+- 0,8
+- 20
+- 2
+> Kalau kebetulan: 500 × 400 ÷ 10.000 = 20. Yang terjadi 80.
+?? Dari pesanan yang sama, confidence A ke B?
+= 16%
+- 20%
+- 80%
+- 4%
+> 80 ÷ 500.
+?? Kenapa pasangan yang paling sering muncul bersama belum tentu berhubungan?
+= Keduanya mungkin memang sama-sama laris
+- Karena data keranjang tidak pernah lengkap
+- Karena pembelinya berbeda-beda
+- Karena harganya berbeda
+> Barang laris muncul di mana-mana.
+?? Lift 25 dari pasangan yang hanya muncul 3 kali. Sikapmu?
+= Abaikan dulu, terlalu sedikit untuk dipercaya
+- Pasang di halaman depan, karena lift-nya sangat tinggi
+- Jual sebagai paket
+- Naikkan harga keduanya
+> Tetapkan batas minimal jumlah pesanan bersama.
+?? 46% pembeli kompor sekaligus membeli regulator. Peluang yang terlihat?
+= Mengingatkan 54% sisanya di halaman kompor
+- Berhenti menjual regulator secara terpisah di toko
+- Menaikkan harga regulator dua kali lipat
+- Menghapus kompor dari katalog
+> Sebagian dari mereka mungkin hanya lupa.
+?? Lift di bawah 1 biasanya berarti?
+= Kedua barang cenderung saling menggantikan
+- Datanya salah masuk
+- Kedua barang sangat berhubungan erat satu sama lain
+- Kedua barang belum pernah terjual
+> Orang yang membeli wajan jarang sekaligus membeli wajan merek lain.
+?? Confidence roti ke selai 23%, selai ke roti 47%. Di mana sebaiknya menawarkan pasangannya?
+= Tawarkan roti kepada pembeli selai
+- Tawarkan selai kepada semua orang yang membeli roti
+- Tidak perlu ditawarkan
+- Gabungkan keduanya jadi satu harga
+> Hampir separuh pembeli selai memang butuh roti.
+?? Satu klien memegang 35% penjualan. Ini disebut risiko?
+= Konsentrasi
+- Inflasi harga barang
+- Musiman
+- Atribusi
+> Kalau klien itu pergi, sepertiga penjualan ikut hilang.
+?? Cara paling jelas menunjukkan konsentrasi ke direksi?
+= Porsi lima klien terbesar terhadap penjualan
+- Jumlah klien yang terdaftar di dalam sistem
+- Rata-rata belanja semua klien
+- Umur klien tertua
+> Jumlah klien banyak tidak berarti risikonya kecil.
+?? Harga dipotong 12% dari 100, modalnya 78. Labanya tinggal berapa persen dari semula?
+= Sekitar 45%
+- 88%
+- Sekitar 12%
+- 78%
+> Dari 22 jadi 10.
+?? Nilai pesanan pembeli lama dan baru hampir sama. Dari mana nilai pembeli lama datang?
+= Dari seringnya mereka kembali
+- Dari harga khusus yang lebih mahal untuk mereka
+- Dari ongkir yang mereka bayar
+- Dari promo pembeli baru
+> Mereka tidak membeli lebih banyak sekali jalan, tapi lebih sering.
+?? Data keranjang menunjukkan A dan B sering bersama. Bolehkah disimpulkan menurunkan harga A akan menaikkan penjualan B?
+= Belum, itu hanya hubungan, harus dicoba dulu
+- Boleh, karena lift-nya sudah di atas satu
+- Boleh, kalau datanya lebih dari setahun
+- Tidak, harga tidak pernah berpengaruh
+> Cara membuktikannya: turunkan harga A untuk sebagian pembeli saja.
+?? 72% pesanan hanya berisi satu jenis barang. Usaha yang masuk akal?
+= Menyarankan barang pelengkap sebelum membayar
+- Menghapus barang yang jarang dibeli sendirian
+- Melarang pembelian satu barang
+- Menaikkan ongkir untuk satu barang
+> Nilai per pesanan naik tanpa mencari pembeli baru.
+?? Porsi pembeli lama 70%, lalu turun ke 62% sementara total penjualan naik. Yang perlu diperiksa?
+= Apakah pembeli baru tahun ini lebih jarang kembali
+- Apakah total penjualannya salah dijumlahkan
+- Apakah pembeli lamanya sudah dihapus dari data
+- Apakah harga barangnya naik
+> Bisa juga karena iklan ditambah. Lihat tabel kohort.
+?? Fungsi `SUM(s.ke > 1)` di SQLite menghitung?
+= Banyak baris yang syaratnya benar
+- Jumlah nilai kolom ke yang lebih dari satu
+- Rata-rata kolom ke
+- Nilai terbesar kolom ke
+> Perbandingan menghasilkan 1 atau 0, lalu dijumlahkan.
+?? Sepuluh pembeli terbesar menyumbang 1% penjualan. Artinya?
+= Toko tidak bergantung pada segelintir orang
+- Toko harus mencari pembeli yang lebih besar
+- Pembelinya terlalu sedikit
+- Datanya tidak lengkap
+> Kehilangan satu pembeli tidak terasa.
+?? Rencana cadangan yang masuk akal untuk klien yang memegang 30% penjualan?
+= Tambah klien menengah supaya porsinya mengecil
+- Berhenti menjual ke klien itu mulai bulan depan
+- Naikkan harga untuknya
+- Beri tempo pembayaran tanpa batas
+> Tujuannya mengurangi ketergantungan, bukan mengusir klien.

@@ -137,6 +137,7 @@ def npes(a, b): return rentang(OK_, a, b).pesanan_id.nunique()
 B2 = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des']
 
 # ---------- petak Marketing, Sales, Keuangan, Statistik, EDA ----------
+def jawab_(v, k): s = f'{abs(v):,.{k}f}'.replace(',', '_').replace('.', ',').replace('_', '.'); return ('-' if v < 0 and float(f'{v:.{k}f}') != 0 else '')+s   # angka gaya Indonesia, untuk tabel yang desimalnya beda tiap baris
 def ikl(a='2025-01', b='2026-11', **s):  # baris iklan bulanan dalam rentang bulan, disaring kolomnya
     x = IKB[(IKB.Bulan >= a) & (IKB.Bulan <= b)]
     for k, v in s.items(): x = x[x[k] == v]
@@ -192,3 +193,89 @@ def _tambah():
         a, b = (ikl(f'{y}-07', f'{y}-11', Kampanye=k) for y in (2025, 2026)); d = (b.Biaya.sum()-a.Biaya.sum())/1e6; e = (b.Pendapatan.sum()-a.Pendapatan.sum())/1e6; o[k] = [d, e, b.Pendapatan.sum()/b.Biaya.sum(), e/d]
     return pd.DataFrame(o, index=['Tambahan biaya (juta)','Tambahan penjualan (juta)','ROAS rata-rata 2026','ROAS tambahannya']).T
 TAMBAH = _tambah()
+def _pecah():
+    o = {}
+    for nm, m in (('Juli 2026','2026-07'), ('Oktober 2026','2026-10')):
+        x = OK_[OK_.waktu.dt.strftime('%Y-%m') == m]; n = x.pesanan_id.nunique(); o[nm] = [x.nilai.sum()/1e6, n, x.nilai.sum()/n, x.jumlah.sum()/n, x.nilai.sum()/x.jumlah.sum()]
+    d = pd.DataFrame(o, index=['Penjualan bersih (juta)','Pesanan','Nilai per pesanan (Rp)','Barang per pesanan','Harga per barang (Rp)']); u = 100*(d.iloc[:,1]/d.iloc[:,0]-1); f = lambda v, k: jawab_(v, k); return pd.DataFrame({**{c: [f(v, k) for v, k in zip(d[c], (1,0,0,2,0))] for c in d.columns}, 'Berubah': [('+' if v > 0 else '')+f(v, 1)+'%' for v in u]}, index=d.index)
+PECAH = _pecah()
+def _abc():
+    d = PRB.sort_values('Penjualan', ascending=False); k = 100*d.Penjualan.cumsum()/d.Penjualan.sum(); c = np.select([k <= 80, k <= 95], ['A','B'], 'C'); g = d.assign(l=d.Penjualan-d.Modal).groupby(c)
+    return pd.DataFrame({'Barang':g.size(),'Penjualan (juta)':g.Penjualan.sum()/1e6,'Laba kotor (juta)':g.l.sum()/1e6,'Porsi penjualan (%)':100*g.Penjualan.sum()/d.Penjualan.sum()}).rename_axis('Kelas')
+ABC = _abc()
+MPR = PRB.set_index('Produk').assign(laba=lambda d: d.Penjualan-d.Modal, margin=lambda d: 100*(1-d.Modal/d.Penjualan), retur=lambda d: 100*d.Diretur/(d.Diretur+d.Terjual), penjualan=lambda d: d.Penjualan)
+OK26 = rentang(OK_, '2026-01-01', '2026-11-30')
+def _wil():
+    g = OK26.groupby('wilayah'); p = rentang(PS, '2026-01-01', '2026-11-30'); d = pd.DataFrame({'Penjualan (juta)':g.nilai.sum()/1e6,'Pembeli':g.pelanggan_id.nunique()}); d['Belanja per pembeli (Rp)'] = 1e6*d.iloc[:,0]/d.Pembeli; d['Dibatalkan (%)'] = 100*(p.status == 'Dibatalkan').groupby(p.wilayah).mean(); return d.sort_values('Pembeli', ascending=False).rename_axis('Wilayah')
+WIL = _wil()
+TUMBUH = 100*(OK26.groupby('kota').nilai.sum()/rentang(OK_, '2025-01-01', '2025-11-30').groupby('kota').nilai.sum()-1)
+def NM26(b): return _BI[int(b[5:])-1]
+def LAMA(b): x = BUL.set_index('Bulan').loc[b]; return 100*(1-x.Bersih_Pembeli_Baru/x.Bersih)
+def _timt():
+    c = PP[PP.Status != 'Terbuka'].groupby('Sales'); g = TIM.groupby('Sales')[['Target','Realisasi']].sum(); d = pd.DataFrame({'Pencapaian (%)':100*g.Realisasi/g.Target,'Peluang baru':c.size(),'Win rate (%)':100*c.Status.agg(lambda s: (s == 'Menang').mean()),'Nilai per peluang (juta)':c.Nilai.mean()/1e6}); return d.sort_values('Pencapaian (%)', ascending=False)
+TIMT = _timt()
+_TH = ['Kontak awal','Kebutuhan','Penawaran','Negosiasi']
+def _tahapan():
+    i = PP.Tahap_Terakhir.map({k: n for n, k in enumerate(_TH)}); o = []
+    for n, k in enumerate(_TH): kalah = ((i == n) & (PP.Status == 'Kalah')).sum(); lanjut = ((i > n) | ((i == n) & (PP.Status == 'Menang'))).sum(); o.append([lanjut+kalah, lanjut, 100*lanjut/(lanjut+kalah)])
+    d = pd.DataFrame(o, index=_TH, columns=['Ada hasilnya','Lolos','Lolos (%)']); d['Peluang menang dari sini (%)'] = 100*d['Lolos (%)'].div(100)[::-1].cumprod()[::-1]; return d
+TAHAPAN = _tahapan()
+def _timbang():
+    g = PP[PP.Status == 'Terbuka'].groupby('Tahap_Terakhir').Nilai.agg(['size','sum']).reindex(_TH); d = pd.DataFrame({'Peluang':g['size'],'Nilai (juta)':g['sum']/1e6,'Kemungkinan menang (%)':TAHAPAN.iloc[:,3]}); d['Nilai tertimbang (juta)'] = d.iloc[:,1]*d.iloc[:,2]/100; return d
+TIMBANG = _timbang()
+def _diam():
+    d = PP[PP.Status == 'Terbuka'].assign(d=(HARI_INI-PP.Pindah_Tahap).dt.days, u=(HARI_INI-PP.Masuk).dt.days).sort_values(['d','Nilai'], ascending=False).head(4); return pd.DataFrame({'Nilai (juta)':(d.Nilai/1e6).values,'Umur (hari)':d.u.values,'Diam (hari)':d.d.values}, index=[f'{a}, {b}' for a, b in zip(d.Klien, d.Tahap_Terakhir)])
+DIAM = _diam()
+def _winq(): c = PP[PP.Status != 'Terbuka']; g = c.groupby('Kuartal '+c.Masuk.dt.quarter.astype(str)).Status; return pd.DataFrame({'Sudah ada hasilnya':g.size(),'Win rate (%)':100*g.agg(lambda s: (s == 'Menang').mean())})
+WINQ = _winq()
+def _ramal():
+    P = lambda m, k: bln(str(pd.Period(m, 'M')-k))/1e6; o = {}
+    for m in ('2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'): o[_BI[int(m[5:])-1]] = [P(m,0), P(m,1), (P(m,1)+P(m,2)+P(m,3))/3, P(m,12), P(m,12)*P(m,1)/P(m,13)]
+    return pd.DataFrame(o, index=['Yang terjadi','Naif','Rata-rata 3 bulan','Tahun lalu','Tahun lalu × tumbuh']).T
+RAMAL = _ramal()
+MAPER = pd.Series({k: 100*((RAMAL[k]-RAMAL['Yang terjadi']).abs()/RAMAL['Yang terjadi']).mean() for k in RAMAL.columns[1:]})
+def _harian(): h = PS[PS.status == 'Selesai'].groupby(PS.waktu.dt.normalize()).nilai.sum()/1e6; return pd.Series({'1 sampai 25 Feb':h['2026-02-01':'2026-02-25'].mean(),'26 Feb sampai 18 Mar':h['2026-02-26':'2026-03-18'].mean(),'19 sampai 25 Mar':h['2026-03-19':'2026-03-25'].mean(),'26 Mar sampai 30 Apr':h['2026-03-26':'2026-04-30'].mean()})
+HARIAN = _harian()
+def _persenlr():
+    a, b = ('2025-12','2026-10'); k = ['Modal barang','Laba kotor','Iklan','Gaji','Sewa gudang','Ongkir ditanggung','Biaya pembayaran dan marketplace','Laba usaha','Laba bersih']; d = pd.DataFrame({'Desember 2025 (%)':100*LR.loc[k, a]/LR.loc['Penjualan', a], 'Oktober 2026 (%)':100*LR.loc[k, b]/LR.loc['Penjualan', b]}); d['Berubah (poin)'] = d.iloc[:,1]-d.iloc[:,0]; return d.rename_axis('Dari Rp100 penjualan')
+PERSENLR = _persenlr()
+def IMP(m):  # titik impas satu bulan, dalam juta
+    x = LR[m]/1e6; v = x['Modal barang']+x['Ongkir ditanggung']+x['Biaya pembayaran dan marketplace']; t = x['Biaya operasional']-x['Ongkir ditanggung']-x['Biaya pembayaran dan marketplace']; k = 1-v/x['Penjualan']; return dict(variabel=v, tetap=t, kontribusi=100*k, impas=t/k, aman=100*(1-t/k/x['Penjualan']))
+BLN12 = [str(p) for p in pd.period_range('2025-12','2026-11',freq='M')]
+def _selq3():
+    q = ('2026-07','2026-09'); k = ['Penjualan online','Penjualan grosir','Modal barang online','Modal barang grosir','Laba kotor','Iklan','Gaji','Sewa gudang','Ongkir ditanggung','Biaya pembayaran dan marketplace','Penyusutan','Laba usaha']; o = {}
+    for a in k: r, g = rp(a, *q)/1e6, rp(a, *q, AGR)/1e6; o[a] = [g, r, r-g, 100*(r/g-1), 'U' if (r > g) == (a.startswith(('Penjualan','Laba'))) else 'R']
+    d = pd.DataFrame(o, index=['Anggaran (juta)','Realisasi (juta)','Selisih (juta)','Selisih (%)','Akibatnya']).T; return d.rename_axis('Triwulan 3, 2026')
+SELQ3 = _selq3()
+def _selkat():
+    d = AKT.set_index('Kategori'); o = pd.DataFrame({'Karena volume (juta)':(d.Unit_Realisasi-d.Unit_Anggaran)*d.Harga_Anggaran/1e6,'Karena harga (juta)':(d.Harga_Realisasi-d.Harga_Anggaran)*d.Unit_Realisasi/1e6}); o['Total selisih (juta)'] = o.sum(axis=1); o.loc['Jumlah'] = o.sum(); return o.rename_axis('Kategori')
+SELKAT = _selkat()
+def _neraca():
+    d = NRC[['2026-05','2026-11']]/1e6; d = d.loc[['Kas','Piutang grosir','Persediaan','Aset tetap','Total aset','Utang usaha','Pinjaman bank','Modal pemilik','Laba ditahan','Total utang dan modal']]; d.columns = ['Akhir Mei 2026 (juta)','Akhir November 2026 (juta)']; d['Berubah (juta)'] = d.iloc[:,1]-d.iloc[:,0]; return d.rename_axis('Neraca')
+NERACA = _neraca()
+KAS6 = KAS.loc[:, '2026-06':'2026-11'].sum(axis=1)/1e6
+_AKHIR = T('2026-11-30')
+def _tung(): f = FK[(FK.Tanggal <= _AKHIR) & (FK.Dibayar.isna() | (FK.Dibayar > _AKHIR))].copy(); f['telat'] = (_AKHIR-f.Jatuh_Tempo).dt.days; return f
+TUNG = _tung()
+def _umur():
+    k = pd.cut(TUNG.telat, [-999,0,30,60,90,9999], labels=['Belum jatuh tempo','1 sampai 30 hari','31 sampai 60 hari','61 sampai 90 hari','Lebih dari 90 hari']).astype(str); g = TUNG.groupby(k).Nilai.agg(['size','sum']).reindex(['Belum jatuh tempo','1 sampai 30 hari','31 sampai 60 hari','61 sampai 90 hari','Lebih dari 90 hari']); return pd.DataFrame({'Faktur':g['size'],'Nilai (juta)':g['sum']/1e6,'Porsi (%)':100*g['sum']/g['sum'].sum()}).rename_axis('Lewat jatuh tempo')
+UMUR = _umur()
+def _tagih(): t = TUNG[TUNG.telat > 0].assign(b=lambda d: d.Nilai*d.telat/1e6); g = t.groupby('Klien').agg(n=('Nilai','sum'), b=('b','sum')).sort_values('b', ascending=False).head(5); return pd.DataFrame({'Sudah lewat (juta)':g.n/1e6,'Nilai × hari telat':g.b}).rename_axis('Klien')
+TAGIH = _tagih()
+def SIK(m): q = [str(pd.Period(m,'M')-i) for i in range(3)]; n = sum(pd.Period(x).days_in_month for x in q); g, h = LR.loc['Penjualan grosir', q].sum(), LR.loc['Modal barang', q].sum(); a, b, c = n*nr('Piutang grosir', m)/g, n*nr('Persediaan', m)/h, n*nr('Utang usaha', m)/h; return [a, b, c, a+b-c]
+SIKLUS = pd.DataFrame({'Des 2025':SIK('2025-12'),'Jun 2026':SIK('2026-06'),'Sep 2026':SIK('2026-09'),'Nov 2026':SIK('2026-11')}, index=['DSO','DIO','DPO','Siklus kas']).rename_axis('Hari')
+def NPVX(r, k): return sum(x/(1+r)**i for i, x in enumerate(k))
+def IRRX(k):
+    a, b = -.9, 5.
+    for _ in range(200): c = (a+b)/2; a, b = (c, b) if NPVX(c, k) > 0 else (a, c)
+    return (a+b)/2
+def SOLV(): # penghematan per bulan yang membuat NPV mesin kemas nol
+    a, b = 0., 20.
+    for _ in range(100): c = (a+b)/2; a, b = (a, c) if NPVX(.14, [-240]+[12*c]*3+[12*c+40]) > 0 else (c, b)
+    return (a+b)/2
+NPVT = pd.DataFrame({'Uang masuk atau keluar (juta)':[-240,90,90,90,130],'Nilai hari ini, bunga 14% (juta)':[x/1.14**i for i, x in enumerate([-240,90,90,90,130])]}, index=['Sekarang','Tahun 1','Tahun 2','Tahun 3','Tahun 4 (dengan nilai sisa)']).rename_axis('Kapan')
+def _proy(potong=0):
+    k, o = nr('Kas','2026-11')/1e6, []
+    for i, (on, gr, pm, thr) in enumerate([(640,230,640,0),(600,240,570,0),(760,250,640,0),(640,240,600,106)]): k += on*.903+gr-pm+(potong if i else 0)-106-thr-97-12; o.append(k)
+    return o
+PROYEKSI = pd.DataFrame({'Diteruskan':_proy(),'Pesanan dikurangi':_proy(60)}, index=['Des','Jan','Feb','Mar'])

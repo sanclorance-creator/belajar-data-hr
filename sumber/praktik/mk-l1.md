@@ -24,10 +24,10 @@ Sebuah kampanye hanya menjual kategori **Elektronik**. Hitung margin kategori it
 > Marginnya {{0}}%, jadi kampanyenya baru impas di ROAS {{1}}. Kategori Pakaian yang marginnya lebih tebal sudah impas di ROAS yang lebih rendah.
 
 @@ Rupiahnya, bukan rasionya
-Hitung laba setelah iklan untuk kanal **Meta** dan kampanye **Pencarian merek**, Januari sampai Juni 2026. Pakai margin 41,9%.
+Hitung laba setelah iklan untuk kanal **Meta** dan kampanye **Pencarian merek**, Januari sampai Juni 2026. Pakai margin 41,9%. Kalau rugi, tulis dengan tanda minus.
 ? Meta | angka:1 | (ikl('2026-01','2026-06',Kanal='Meta').Pendapatan.sum()*.419-ikl('2026-01','2026-06',Kanal='Meta').Biaya.sum())/1e6 | juta rupiah
 ? Pencarian merek | angka:1 | (ikl('2026-01','2026-06',Kampanye='Pencarian merek').Pendapatan.sum()*.419-ikl('2026-01','2026-06',Kampanye='Pencarian merek').Biaya.sum())/1e6 | juta rupiah
-! Penjualan × margin − biaya. Kalau rugi, tulis dengan tanda minus.
+! Penjualan × margin − biaya.
 > Meta Rp{{0}} juta, Pencarian merek Rp{{1}} juta. Meta tidak otomatis harus dihentikan. Lihat dulu berapa pembeli baru yang dibawanya dan berapa yang kembali.
 
 @@ CAC semester pertama
