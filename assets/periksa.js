@@ -42,3 +42,9 @@ export function nilai(kunci, isi) {
   if (kunci.k && calon.some(x => Math.abs(x / kunci.k - 1) < 0.004)) return { ok: false, pesan: 'Sudah sangat dekat. Bulatkan di langkah terakhir saja, dan jangan memotong desimal di tengah.' }
   return { ok: false }
 }
+
+// Petunjuk pertama dari beberapa kotak, dengan nomor kotaknya
+export function saran(hasil) {
+  const i = hasil.findIndex(h => h.pesan)
+  return i < 0 ? '' : (hasil.length > 1 ? 'Kotak ke-' + (i + 1) + ': ' : '') + hasil[i].pesan
+}

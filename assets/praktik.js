@@ -2,7 +2,7 @@
 import { store } from './store.js'
 import { AMBANG, SOAL_PRAKTIK } from './catalog.js'
 import { yangKurang } from './level.js'
-import { nilai } from './periksa.js'
+import { nilai, saran } from './periksa.js'
 
 const KUNCI = 'bdh:praktik'
 const lembar = document.querySelector('[data-praktik]')
@@ -96,9 +96,8 @@ for (const t of lembar.querySelectorAll('.tugas')) {
       })
       const ok = hasil.filter(h => h.ok).length
       const benar = ok === hasil.length
-      const saran = hasil.find(h => h.pesan)?.pesan
       pesan.className = 'isian__pesan ' + (benar ? 'is-benar' : 'is-belum')
-      pesan.textContent = benar ? 'Benar.' : (hasil.length > 1 ? ok + ' dari ' + hasil.length + ' isian sudah benar. ' : 'Belum. ') + (saran ?? (hasil.some(h => h.kosong) ? 'Masih ada yang kosong.' : ''))
+      pesan.textContent = benar ? 'Benar.' : (hasil.length > 1 ? ok + ' dari ' + hasil.length + ' isian sudah benar. ' : 'Belum. ') + (saran(hasil) || (hasil.some(h => h.kosong) ? 'Masih ada yang kosong.' : ''))
       // Yang belum lengkap diisi tidak dihitung sebagai percobaan yang salah.
       if (benar || !hasil.some(h => h.kosong)) catat(t, benar)
     })

@@ -74,14 +74,16 @@ function sahJalan(c) {
   return Array.isArray(c?.s) && Array.isArray(c.j) && c.s.every(x => Array.isArray(x) && Array.isArray(x[1])) && c.j.length > 0 && c.j.length <= c.s.length && c.j.every(x => x >= 0 && x < 4) && c.n >= 0 && c.n <= c.j.length && c.n < c.s.length
 }
 
-// Setelah soalnya berganti, letak tombol ikut bergeser. Klik kedua dari klik ganda diabaikan,
+// Setelah soalnya berganti, letak tombol ikut bergeser. Klik kedua di tempat yang sama dari klik ganda diabaikan,
 // supaya tidak menjawab soal berikutnya atau menekan tautan yang kebetulan ada di bawah kursor. Klik dari papan ketik (detail 0) tetap jalan.
 let jeda = 0
+let letak = [0, 0]
 document.addEventListener('click', event => {
-  if (event.detail && performance.now() < jeda) {
+  if (!event.detail) return
+  if (performance.now() < jeda && Math.hypot(event.clientX - letak[0], event.clientY - letak[1]) < 48) {
     event.preventDefault()
     event.stopImmediatePropagation()
-  }
+  } else letak = [event.clientX, event.clientY]
 }, true)
 
 let active

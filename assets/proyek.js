@@ -1,7 +1,7 @@
 // Halaman satu proyek: angka kunci, petunjuk bertahap, rubrik, dan contoh jawaban yang terkunci.
 import { store } from './store.js'
 import { PROYEK } from './catalog.js'
-import { nilai } from './periksa.js'
+import { nilai, saran } from './periksa.js'
 
 const KUNCI = 'bdh:proyek'
 const lembar = document.querySelector('[data-proyek]')
@@ -79,7 +79,7 @@ form.addEventListener('submit', e => {
   const semua = c.ok.length === kunci.length
   pesan.className = 'isian__pesan ' + (semua ? 'is-benar' : hasil.some(h => !h.ok && !h.kosong) ? 'is-belum' : '')
   pesan.textContent = semua ? 'Semua benar. Sekarang tulis laporannya, lalu nilai dengan rubrik di bawah.'
-    : c.ok.length + ' dari ' + kunci.length + ' sudah benar. ' + (hasil.find(h => h.pesan)?.pesan ?? '')
+    : c.ok.length + ' dari ' + kunci.length + ' sudah benar. ' + saran(hasil)
 })
 centang.forEach(x => {
   const i = Number(x.dataset.r)

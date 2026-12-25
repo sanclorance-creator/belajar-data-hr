@@ -1,5 +1,5 @@
 // Isian angka di dalam materi: diperiksa di tempat, isinya diingat, tidak dinilai.
-import { nilai } from './periksa.js'
+import { nilai, saran } from './periksa.js'
 
 const simpanan = 'bdh:latihan:' + document.body.dataset.page
 let isi = {}
@@ -32,6 +32,6 @@ for (const form of document.querySelectorAll('.prose .isian')) {
     })
     const ok = hasil.filter(h => h.ok).length
     pesan.className = 'isian__pesan ' + (ok === hasil.length ? 'is-benar' : 'is-belum')
-    pesan.textContent = ok === hasil.length ? 'Benar.' : (hasil.length > 1 ? ok + ' dari ' + hasil.length + ' sudah benar. ' : 'Belum. ') + (hasil.find(h => h.pesan)?.pesan ?? '')
+    pesan.textContent = ok === hasil.length ? 'Benar.' : (hasil.length > 1 ? ok + ' dari ' + hasil.length + ' sudah benar. ' : 'Belum. ') + saran(hasil)
   })
 }
