@@ -134,7 +134,7 @@ Mengambil tarif dari tabel di Excel memakai `LOOKUP`, yang mencari batas bawah t
 
 Biaya perusahaan untuk Rina bulan itu Rp10.712.597, karena iuran bagian perusahaan ditanggung di luar slip. Selisihnya sekitar Rp1,4 juta. Angka inilah yang dipakai saat menyusun anggaran.
 
-Buka sheet Slip dan ganti kode di sel kuning. Slipnya dibuat dengan `INDEX` dan `MATCH`, teknik yang sama dengan modul Lookup di jalur Excel.
+Buka sheet Slip dan ganti kode di sel kuning. Slipnya dibuat dengan `INDEX` dan `MATCH`, teknik yang sama dengan modul Lookup di petak Excel.
 
 ## Kenapa THR terasa dipotong besar
 

@@ -140,5 +140,5 @@ ORDER BY perangkat, varian;
 :::soal 4.4 teks
 Percobaan tim lain sudah berjalan 5 dari 14 hari. Hasil sementara: B unggul, p = 0,03. Manajer ingin menghentikannya dan memasang B hari ini. Apa jawabanmu?
 ---
-"Kalau kita berhenti setiap kali angkanya sedang bagus, lebih dari seperempat percobaan yang tidak ada bedanya akan terlihat menang. Kita sudah sepakat 14 hari, jadi tunggu 9 hari lagi. Sampai hari kelima pun belum satu akhir pekan penuh yang terwakili. Kalau B memang lebih baik, 9 hari menunggu harganya kecil. Kalau ternyata tidak, kita terhindar dari memasang perubahan yang tidak menolong." Satu-satunya alasan berhenti lebih awal: ada yang rusak atau merugikan pembeli.
+"Kalau kita berhenti setiap kali angkanya sedang bagus, lebih dari seperempat percobaan yang tidak ada bedanya akan terlihat menang. Kita sudah sepakat 14 hari, jadi tunggu 9 hari lagi. Lima hari juga belum mewakili satu minggu penuh, padahal hari kerja dan akhir pekan pembelinya berbeda. Kalau B memang lebih baik, 9 hari menunggu harganya kecil. Kalau ternyata tidak, kita terhindar dari memasang perubahan yang tidak menolong." Satu-satunya alasan berhenti lebih awal: ada yang rusak atau merugikan pembeli.
 :::

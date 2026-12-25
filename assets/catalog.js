@@ -183,7 +183,7 @@ export const UJIAN = ["da-l1", "da-l2", "da-l3", "da-l4", "sq-l1", "sq-l2", "sq-
 export const V1 = {"pages": 19, "quizzes": 17};
 export const V2 = {"pages": 27, "quizzes": 25};
 export const V3 = {"pages": 50, "quizzes": 48, "levels": 16};
-export const BERKAS = {"assets/bank.json": "assets/bank.json?v=b971f794", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
+export const BERKAS = {"assets/bank.json": "assets/bank.json?v=5378e371", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
 export const DEMO = false;
 // Banyak level yang terbuka penuh di tiap petak. Di situs jualan 1 atau 0.
 export const BUKA = {"da": 4, "sq": 4, "py": 4, "pb": 4, "st": 2, "ed": 2, "hr": 4, "mk": 2, "sl": 2, "ku": 2};

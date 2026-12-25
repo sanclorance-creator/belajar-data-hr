@@ -156,7 +156,7 @@ Dengan measure yang sudah setara, taruh Nama_Toko di Rows dan 2026 di filter:
 | Cikampek | 184.132.300 | 165.317.510 | 11,4% |
 | Purwakarta | 89.837.535 | 108.927.760 | -17,5% |
 
-Totalnya tumbuh, tapi satu cabang menyusut. Kalau kamu hanya melaporkan total, berita terpentingnya hilang. Modul terakhir jalur ini membedah kasus Purwakarta sampai ke rekomendasinya.
+Totalnya tumbuh, tapi satu cabang menyusut. Kalau kamu hanya melaporkan total, berita terpentingnya hilang. Kasus Purwakarta dibedah sampai ke rekomendasinya di petak EDA, modul [Dari angka ke keputusan](da-09-langkah-berikutnya.html).
 
 ## Jebakan harga modal
 

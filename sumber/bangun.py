@@ -350,6 +350,7 @@ T = pilah((S/'templat.html').read_text('utf8'))
 def rakit(slug, judul, ringkas, jalur, utama, menit='', skrip=''):
     halaman = {'index':'home'}.get(slug, slug)
     if DEMO: utama = tutup_tautan(utama)
+    utama = re.sub(r'Rp-(?=\d)', '-Rp', utama)   # hasil hitungan yang negatif: -Rp7,45 juta
     # modul yang diimpor skrip halaman ikut diunduh dari awal, supaya tidak antre satu per satu
     ikut = [b for a, b in (('quiz.js','quiz-core.js'), ('praktik.js','periksa.js'), ('proyek.js','periksa.js'), ('latihan.js','periksa.js')) if f'assets/{a}"' in skrip]
     skrip = ''.join(f'<link rel="modulepreload" href="assets/{b}">' for b in dict.fromkeys(ikut)) + skrip
@@ -369,9 +370,14 @@ def kuis_ringkas(teks, h, mulai=0):
         out.append(dict(id=f'{i}-{n+1:02d}', q=q, options=o, answer=o.index(benar[0]), explain=ket[0]))
     return dict(id=i, title=h['judul'], questions=out)
 
+def nama_modul(t): return re.sub(r'\b(?:modul )?((?:DA|HR|SQL|PY|PB|ST|ED|MK|SL|KU)-\d\d)\b', lambda m: 'modul '+KODE[m[1]]['judul'] if m[1] in KODE else m[0], t)
 BANK = {}
 TAMBAHAN = {m.split('\n',1)[0].strip(): m.split('\n',1)[1] for f in sorted((S/'bank').glob('*.txt')) for m in re.split(r'^## ', f.read_text('utf8'), flags=re.M)[1:]}
 def muat_kuis(h, teks=None):
+    q = _muat_kuis(h, teks)
+    for x in q['questions']: x['q'], x['explain'], x['options'] = nama_modul(x['q']), nama_modul(x['explain']), [nama_modul(o) for o in x['options']]
+    return q
+def _muat_kuis(h, teks):
     if h['slug'][:2] in BARU:   # semua soalnya di sumber/bank
         q = kuis_ringkas(TAMBAHAN[h['slug'][:5]], h); assert len(q['questions'])==n_soal(h), (h['slug'], len(q['questions'])); BANK[h['slug'][:5]] = q['questions']; return q
     f = S/f'kuis/{h["slug"][:5]}.json'

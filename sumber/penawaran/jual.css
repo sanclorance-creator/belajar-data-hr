@@ -6,7 +6,7 @@
 .tab .gembok { margin-left: 0; }
 .modul--kunci:hover { background: none; }
 .pilih-ujian .is-kunci { padding: 0.7rem 0; color: var(--muted); } .pilih-ujian .is-kunci b { flex-basis: auto; } .pilih-ujian .is-kunci .gembok { font-size: 0.95rem; } .pilih-ujian + p { margin-top: 1.1rem; }
-.kisi-kartu { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); } .kisi-kartu:has(> :only-child) { max-width: 34rem; }
+.kisi-kartu { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .side-nav__lagi { margin: 1.6rem 0.5rem 0; padding-top: 1rem; border-top: 1px solid var(--garis); color: var(--kabut); line-height: 1.5; } .side-nav__lagi a { color: var(--putih); }
 .topbar__ajakan { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 1rem; border: 1px solid rgb(var(--c-rgb) / 0.55); border-radius: 8px; color: var(--c-terang); font: 450 0.95rem/1 var(--font-judul); text-decoration: none; white-space: nowrap; transition: background 0.2s, border-color 0.2s; }
 .topbar__ajakan:hover { background: rgb(var(--c-rgb) / 0.16); border-color: var(--c); }

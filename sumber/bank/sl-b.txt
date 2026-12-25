@@ -297,7 +297,7 @@
 - Selalu terlalu rendah di semua bulan
 - Tidak terpengaruh
 > Sebagian puncaknya pindah ke bulan sebelumnya.
-?? Setelah tanggal 11 November yang melonjak, ramalan naif **harian** untuk 12 November akan?
+?? Setelah tanggal 11 November yang melonjak, ramalan naif harian untuk 12 November akan?
 = Jauh terlalu tinggi
 - Tepat, karena harinya hanya berselisih satu
 - Jauh terlalu rendah

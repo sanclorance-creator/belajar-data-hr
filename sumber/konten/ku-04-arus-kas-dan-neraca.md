@@ -88,7 +88,7 @@ Pakai sheet **Arus_Kas**, **Agustus 2026**. Uang yang keluar ditulis minus.
 ? Kas dari operasi | angka:2 | rp('Kas dari operasi','2026-08',None,KAS)/1e6 | juta rupiah
 ? Penyebab terbesar selisihnya | pilih | Kenaikan piutang | Penyusutan;Kenaikan utang usaha;Cicilan pinjaman
 ---
-Untung Rp{{0}} juta, tapi operasinya menghabiskan Rp{{1}} juta. {{2}} yang paling besar: penjualan grosir ditagihkan, tapi belum dibayar.
+Untung Rp{{0}} juta, tapi arus kas operasinya Rp{{1}} juta. {{2}} yang paling besar: penjualan grosir ditagihkan, tapi belum dibayar.
 :::
 
 :::soal 4.2 angka

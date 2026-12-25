@@ -572,3 +572,4 @@ dialog[open]::backdrop { animation: nyala 0.3s ease both; } .naik[open] { animat
 .prose .tabel-petak .tabel-petak__kelompok th { padding-top: 1.5rem; color: var(--muted); font-weight: 400; border-bottom-color: var(--line); } .prose .tabel-petak tbody tr:first-child th { padding-top: 0.9rem; } .prose .tabel-petak td:first-child a { color: var(--c-terang); text-decoration-color: rgb(var(--c-rgb) / 0.6); }
 @media (max-width: 620px) { .prose .tabel-petak tr > :nth-child(2) { display: none; } .prose .tabel-petak td { padding-block: 0.7rem; } }
 .prose sup { font-size: 0.72em; line-height: 0; }
+.kisi-kartu:has(> :only-child) { grid-template-columns: minmax(0, 1fr); max-width: 34rem; }

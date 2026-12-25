@@ -179,13 +179,14 @@ Batasan: jangan mengarang angka. Kalau butuh informasi tambahan, tanyakan.
 
 Perhatikan permintaannya: data yang bisa **membantah**. Itu yang membuat jawabannya berguna, dan itu juga cara berpikir yang sebaiknya kamu pakai untuk dugaanmu sendiri.
 
-## Setelah jalur Excel
+## Kalau yang kurang alatnya
 
-Batu Bacan-mu hampir jadi cincin. Tiga arah berikutnya:
+Cara berpikir di petak ini berlaku untuk alat apa pun. Kalau pertanyaannya sudah jelas tapi tanganmu belum sanggup menjawabnya, pilih menurut hambatannya:
 
-- **SQL** kalau datamu ada di database. Pohon pertanyaan yang sama, dijawab lebih cepat.
-- **Python** kalau pekerjaanmu berulang atau butuh statistik yang lebih dalam.
-- **Power BI** kalau laporanmu dibaca banyak orang setiap hari. Power Query dan DAX yang sudah kamu kuasai terpakai utuh di sana.
+- **[SQL](sql.html)** kalau datamu ada di database. Pohon pertanyaan yang sama, dijawab lebih cepat.
+- **[Python](python.html)** kalau pekerjaanmu berulang, atau datanya tidak kuat lagi dibuka di Excel.
+- **[Power BI](power-bi.html)** kalau laporanmu dibaca banyak orang setiap hari.
+- **[Statistik](statistik.html)** kalau hambatannya bukan alat, tapi yakin atau tidaknya kamu pada hasilnya.
 
 ## Latihan DA-09
 
