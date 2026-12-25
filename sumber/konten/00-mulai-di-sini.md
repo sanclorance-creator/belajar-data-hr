@@ -1,72 +1,60 @@
 <!--
 judul: Cara main
-ringkas: Empat batu, empat level, dan cara paling cepat menaikkannya.
+ringkas: Sepuluh petak yang berdiri sendiri, cara batunya naik, dan cara paling cepat memulai.
 -->
 # Cara main
 
-**Tujuan modul:** tahu aturan mainnya dalam lima menit, lalu mulai. Kamu memegang empat batu akik yang masih berupa bongkahan. Setiap materi mengasahnya sedikit demi sedikit sampai jadi cincin.
+**Tujuan modul:** tahu aturannya dalam lima menit, lalu mulai. Ada sepuluh petak, dan tiap petak berdiri sendiri. Kamu boleh membuka satu saja, atau semuanya.
 
 <!--demo-->
-> **Kamu sedang di versi gratis.** Level Beginner keempat batu terbuka penuh: dua belas modul dengan kuisnya, empat ujian teori, dan empat ujian praktik. Junior sampai Senior, proyek, dan Power BI ada di [versi lengkap](index.html#lengkap). Progresmu di sini bisa dibawa ke sana.
+> **Kamu sedang di versi gratis.** Level Beginner di Excel, SQL, Python, dan HR terbuka penuh, lengkap dengan ujian teori dan praktiknya. Di enam petak lain, modul pertamanya yang terbuka. Sisanya, proyek, dan dataset ada di [versi lengkap](index.html#lengkap). Progresmu di sini bisa dibawa ke sana.
 
 <!--/demo-->
-## Empat batu, empat kekuatan
+## Sepuluh petak, tiga kelompok
 
-| Batu | Jalur | Kekuatannya |
-|---|---|---|
-| Bacan, Halmahera Selatan | Excel | membuat angka berantakan jadi jawaban |
-| Spiritus, Baturaja | SQL | bertanya langsung ke database |
-| Fire Opal, Wonogiri | Python | kerja sekali, jalan berkali-kali |
-| Raflesia, Bengkulu | HR | paham orang di balik datanya |
+{{gambar:tabel_petak}}
 
-Masing-masing kuat sendirian. Digabung, keempatnya jadi satu keahlian yang jarang: orang yang bisa mengambil data, mengolahnya, mengotomatiskannya, dan tahu apa artinya untuk manusia di baliknya. Di lowongan kerja, itu biasa disebut *people analytics*.
+**Alat** adalah yang kamu pegang. **Dasar analisis** adalah cara berpikirnya, apa pun alatnya. **Bidang bisnis** adalah tempat semuanya dipakai. Tidak ada yang lebih tinggi dari yang lain, dan tidak ada yang wajib dibuka lebih dulu.
+
+Kalau sebuah modul butuh bekal dari petak lain, itu ditulis di awal modulnya.
 
 ## Bagaimana batunya naik
 
-Pilih satu batu di beranda untuk masuk ke dalamnya. Tiap batu punya empat level, dan tiap level berisi tiga modul ditambah dua ujian: teori dan praktik.
+Tiap petak punya satu batu akik yang masih berupa bongkahan. Lulus satu level, batunya diasah satu tahap: dipotong, dibentuk, digosok, lalu jadi cincin.
 
-| Level | Batunya | Setelah lulus kamu bisa |
+| Petak | Levelnya | Sekali lulus |
 |---|---|---|
-| Beginner | bongkahan | mengerjakan tugas sederhana sendiri |
-| Junior | dipotong | menyelesaikan pekerjaan rutin tanpa dibimbing |
-| Intermediate | dibentuk | menjawab pertanyaan yang belum jelas jawabannya |
-| Senior | digosok | merancang cara kerja yang dipakai orang lain |
+| Excel, SQL, Python, Power BI, HR | Beginner, Junior, Intermediate, Senior | batunya naik satu tahap |
+| Statistik, EDA, Marketing, Sales, Keuangan | Dasar, Lanjut | batunya naik dua tahap |
 
-Aturannya hanya dua:
+Tiap level berisi dua atau tiga modul, ditutup dua ujian: teori dan praktik. Aturannya hanya dua:
 
 1. **Modul dikuasai** kalau sudah kamu tandai selesai dan nilai kuisnya minimal 7 dari 10.
-2. **Level lulus** kalau ketiga modulnya dikuasai, ujian teorinya minimal 7 dari 10, dan ujian praktiknya minimal 6 dari 8. Batunya naik urut dari Beginner.
+2. **Level lulus** kalau semua modulnya dikuasai, ujian teorinya minimal 7 dari 10, dan ujian praktiknya minimal 6 dari 8. Batunya naik urut dari level pertama.
 
-Ujian praktik tidak punya pilihan ganda. SQL ditulis dan dijalankan di halamannya. Excel, Python, dan HR dikerjakan di file latihan, lalu hasilnya kamu ketik untuk diperiksa. Setelah tiga kali salah, pembahasannya boleh dibuka, tapi soal itu tidak dihitung.
+Ujian praktik tidak seperti kuis. SQL ditulis dan dijalankan di halamannya. Petak lain dikerjakan di file latihan, lalu hasilnya kamu isi di halamannya untuk diperiksa. Setelah tiga kali salah, pembahasannya boleh dibuka, tapi soal itu tidak dihitung.
 
-Kuis dan ujian boleh diulang sesering yang kamu mau. Yang dihitung nilai terbaikmu. Tiap modul punya 30 soal dan sekali kuis keluar 10, jadi mengulang berarti bertemu soal lain. Soal yang terakhir kamu jawab salah akan muncul lagi. Kalau halamannya tertutup di tengah kuis, buka lagi dan tekan Lanjutkan.
+Kuis dan ujian boleh diulang sesering yang kamu mau. Yang dihitung nilai terbaikmu. Tiap modul punya 20 sampai 30 soal dan sekali kuis keluar 10, jadi mengulang berarti bertemu soal lain. Soal yang terakhir kamu jawab salah akan muncul lagi. Kalau halamannya tertutup di tengah kuis, buka lagi dan tekan Lanjutkan.
 
 ## Mulai dari mana
 
-**Belum pernah belajar data?** Mulai dari Excel Beginner, lalu HR Beginner. Keduanya tidak butuh kode.
+**Belum pernah belajar data?** Buka [Peta belajar](peta-belajar.html) dan ikuti "Data analyst, dari nol". Urutannya sudah disusun dari cara berpikir, Excel, SQL, sampai rekomendasi.
 
-**Sudah lancar Excel?** Kerjakan kuis di bawah tiap modul Beginner tanpa membaca materinya. Kalau nilainya sudah 7 ke atas, tandai selesai dan lanjut. Yang di bawah 7, itulah yang perlu kamu baca.
+**Hanya butuh satu hal?** Langsung buka petaknya. Pemilik usaha yang ingin tahu iklannya untung atau rugi cukup membuka Marketing.
 
-**Ingin cepat melamar kerja?** Utamakan Excel sampai Intermediate dan SQL sampai Junior. Dua itu yang paling sering diminta untuk posisi awal.
+**Pernah belajar, tapi sudah lupa?** Kerjakan ujian teorinya tanpa membaca apa pun. Kalau nilainya 7 ke atas, tandai modulnya selesai dan kerjakan kuisnya. Yang di bawah 7, itulah yang perlu kamu baca.
 
-Sesudahnya, naikkan keempat batu bersama-sama, satu level demi satu level:
+**Ingin cepat melamar kerja?** Utamakan Excel dan SQL sampai Junior, lalu satu alat untuk menampilkan hasil. Tiga itu yang paling sering diminta untuk posisi awal.
 
-| Putaran | Yang dikerjakan | Lama belajar | Kalau 5 jam seminggu |
-|---|---|---:|---:|
-| 1 | Beginner untuk empat batu | 16 jam | 3 minggu |
-| 2 | Junior untuk empat batu | 21 jam | 4 minggu |
-| 3 | Intermediate untuk empat batu | 23 jam | 5 minggu |
-| 4 | Senior untuk empat batu | 23 jam | 5 minggu |
-
-Sekitar empat bulan sampai semuanya jadi cincin. Kalau ada minggu yang sibuk, geser saja. Tidak ada hitungan hari berturut-turut yang hilang di sini.
+Kalau semuanya dikerjakan, sekitar {{gambar:jam_total}} jam. Dengan lima jam seminggu, kira-kira {{gambar:bulan_total}} bulan. Kalau ada minggu yang sibuk, geser saja. Tidak ada hitungan hari berturut-turut yang hilang di sini.
 
 <!--lengkap-->
-## Di luar batu
+## Di luar petak
 
-Dua menu ini tidak mengasah batu, tapi yang paling mirip dengan pekerjaan sungguhan.
+Dua menu ini tidak mengasah batu, tapi paling mirip dengan pekerjaan sungguhan.
 
-- **[Proyek](proyek.html)**, sepuluh permintaan tanpa panduan. Tiap proyek tiga sampai dua belas jam. Mulai yang pertama setelah lulus Junior di Excel atau SQL.
-- **[Power BI](power-bi.html)**, dua belas modul, sekitar 28 jam. Paling pas dibuka setelah modul PivotTable di Excel, dan diakhiri satu dashboard untuk portofolio.
+- **[Proyek](proyek.html)**, sepuluh permintaan tanpa panduan. Di sinilah petak-petak itu digabung. Tiap proyek tiga sampai dua belas jam. Mulai yang pertama setelah lulus Junior di Excel atau SQL.
+- **[Dataset](dataset.html)**, semua data latihan beserta arti tiap kolomnya dan pertanyaan yang bisa kamu jawab sendiri.
 
 <!--/lengkap-->
 ## Supaya nempel
@@ -83,7 +71,7 @@ Minta dijelaskan, minta soal tambahan, minta diperiksa logikanya. Jangan minta d
 
 - "Jelaskan COUNTIFS seperti ke anak SMA, lalu beri 3 soal memakai data karyawan."
 - "Ini rumusku dan hasilnya #N/A. Beri petunjuk dulu, jangan langsung jawabannya."
-- "Aku menemukan engagement Sales paling rendah. Apa yang sebaiknya kuperiksa sebelum menyimpulkan?"
+- "Aku menemukan pembatalan di luar Jawa naik. Apa yang sebaiknya kuperiksa sebelum menyimpulkan?"
 
 ## Menyimpan progres
 
@@ -95,5 +83,6 @@ Kalau data browser dibersihkan, progres ikut hilang. Simpan kodenya di catatan s
 
 - **Semua data latihan fiktif.** Nama, gaji, dan kejadiannya dibuat komputer.
 - **Aturan kerja mengikuti UU No. 27 Tahun 2026.** Sebelum memakainya untuk keputusan nyata, periksa lagi naskah resminya.
+- **Petak Keuangan bukan nasihat pajak atau investasi.** Isinya cara membaca angka, bukan pengganti akuntan.
 - **Tanda pemisah rumus.** Contoh di sini memakai koma: `=IF(A2>5,"ya","tidak")`. Kalau Excel-mu berpengaturan Indonesia, ganti komanya dengan titik koma: `=IF(A2>5;"ya";"tidak")`.
 - **Alat dan file latihan** ada di halaman [Unduhan](unduhan.html). Semuanya gratis.

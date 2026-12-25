@@ -4,7 +4,7 @@ import { AMBANG, SOAL_PRAKTIK } from './catalog.js'
 import { yangKurang } from './level.js'
 import { nilai, saran } from './periksa.js'
 
-const KUNCI = 'bdh:praktik'
+const KUNCI = 'coba-bdh:praktik'
 const lembar = document.querySelector('[data-praktik]')
 const id = lembar.dataset.praktik
 const COBA = 3 // setelah sekian kali salah, pembahasan boleh dibuka
@@ -102,7 +102,7 @@ for (const t of lembar.querySelectorAll('.tugas')) {
       if (benar || !hasil.some(h => h.kosong)) catat(t, benar)
     })
   }
-  t.addEventListener('bdh:cek', e => catat(t, e.detail.benar))
+  t.addEventListener('coba-bdh:cek', e => catat(t, e.detail.benar))
   t.addEventListener('click', e => {
     const b = e.target.closest('[data-buka]')
     if (!b) return

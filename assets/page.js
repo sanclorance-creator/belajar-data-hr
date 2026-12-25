@@ -71,6 +71,7 @@ function beranda(state, h) {
   const lengkap = byId('empat-lengkap')
   if (lengkap) {
     lengkap.hidden = h.cincin < 4
+    byId('jml-cincin').textContent = ['empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'][h.cincin - 4] ?? 'empat'
     byId('cincinmu').replaceChildren(...Object.values(h.jalur).filter(j => j.tamat).map(j => {
       const li = el('li', 'is-punya')
       const img = el('img')
@@ -303,14 +304,14 @@ function perbarui(state) {
   return h
 }
 
-// Bandingkan sebelum dan sesudah: kabar kecil untuk satu langkah, dialog untuk naik level, animasi penuh saat batu keempat jadi cincin.
+// Bandingkan sebelum dan sesudah: kabar kecil untuk satu langkah, dialog untuk naik level, animasi penuh saat batu keempat dan kesepuluh jadi cincin.
 let lalu = perbarui(store.getState())
 store.subscribe(state => {
   const kini = perbarui(state)
   if (document.prerendering) { lalu = kini; return }
   const naik = Object.values(kini.jalur).find(j => j.tahap > lalu.jalur[j.jalur].tahap)
   const maju = Object.values(kini.jalur).find(j => j.langkah > lalu.jalur[j.jalur].langkah)
-  const lengkap = kini.cincin >= 4 && lalu.cincin < 4
+  const lengkap = [4, Object.keys(JALUR).length].some(n => kini.cincin >= n && lalu.cincin < n)
   const dari = naik && lalu.jalur[naik.jalur]
   lalu = kini
   if (slug === 'progres') return

@@ -317,7 +317,7 @@ CODW = _codw()
 def _regr():
     w = TIM.assign(p=100*TIM.Realisasi/TIM.Target).pivot(index='Sales', columns='Bulan', values='p'); B = list(w.columns); r = []
     for a, b in zip(B, B[1:]): x = w[[a, b]].dropna(); lo, hi = x.nsmallest(3, a), x.nlargest(3, a); r.append((lo[a].mean(), lo[b].mean(), hi[a].mean(), hi[b].mean()))
-    return pd.Series(np.mean(r, axis=0), index=['Tiga terendah','Bulan berikutnya ','Tiga tertinggi','Bulan berikutnya'])
+    return pd.Series(np.mean(r, axis=0), index=['Tiga terendah','Terendah, bulan berikutnya','Tiga tertinggi','Tertinggi, bulan berikutnya'])
 REGR = _regr()
 def _harian7(): d = PS[PS.status == 'Selesai'].groupby(PS.waktu.dt.normalize()).size(); g = 100*d.groupby(d.index.dayofweek).mean()/d.mean(); g.index = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu']; return g
 HARIAN7 = _harian7()

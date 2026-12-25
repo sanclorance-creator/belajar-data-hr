@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rumus inti | Excel</title>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=b853ea56","./assets/catalog.js":"./assets/catalog.js?v=b43b53d3","./assets/jual.js":"./assets/jual.js?v=54ca3b02","./assets/lab.js":"./assets/lab.js?v=2810d4ee","./assets/latihan.js":"./assets/latihan.js?v=4a1703b0","./assets/level.js":"./assets/level.js?v=bfae738c","./assets/naik.js":"./assets/naik.js?v=8de22e8a","./assets/page.js":"./assets/page.js?v=e5ff79bd","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=aa684b85","./assets/praktik.js":"./assets/praktik.js?v=a565bd53","./assets/progress-core.js":"./assets/progress-core.js?v=b2114be9","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=8d7851cb","./assets/store.js":"./assets/store.js?v=0d415590","./assets/ui.js":"./assets/ui.js?v=cc7907c7"}}</script>
   <meta name="description" content="Tujuan modul: menguasai rumus yang dipakai di hampir setiap analisis: menghitung, menjumlah, merata-rata dengan syarat, dan membuat logika IF. Kalau kamu hanya sempat menguasai satu modul Excel, pilih modul ini.">
   <meta name="theme-color" content="#070808">
   <meta name="color-scheme" content="dark">
-  <script>try{if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
-  <script src="assets/pindah.js"></script>
+  <script>try{if(localStorage.getItem('coba-bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
+  <script src="assets/pindah.js?v=aa684b85"></script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/diagrams.css">
-  <link rel="stylesheet" href="assets/batu.css">
-  <link rel="stylesheet" href="assets/jual.css">
+  <link rel="stylesheet" href="assets/diagrams.css?v=c16e37d0">
+  <link rel="stylesheet" href="assets/batu.css?v=73595cd3">
+  <link rel="stylesheet" href="assets/jual.css?v=236c8eb7">
   <link rel="canonical" href="https://belajar.santosaacademy.online/da-03-excel-rumus-inti.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Belajar Data &amp; HR">
@@ -24,11 +25,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="modulepreload" href="assets/progress-core.js"><link rel="modulepreload" href="assets/store.js"><link rel="modulepreload" href="assets/catalog.js"><link rel="modulepreload" href="assets/level.js"><link rel="modulepreload" href="assets/batu.js">
-  <script type="module" src="assets/ui.js" blocking="render"></script>
-  <script type="module" src="assets/page.js" blocking="render"></script>
-  <link rel="modulepreload" href="assets/quiz-core.js"><script type="module" src="assets/quiz.js" blocking="render"></script>
+  <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
+  <link rel="modulepreload" href="assets/progress-core.js?v=b2114be9"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=b43b53d3"><link rel="modulepreload" href="assets/level.js?v=bfae738c"><link rel="modulepreload" href="assets/batu.js?v=b853ea56">
+  <script type="module" src="assets/ui.js?v=cc7907c7" blocking="render"></script>
+  <script type="module" src="assets/page.js?v=e5ff79bd" blocking="render"></script>
+  <link rel="modulepreload" href="assets/quiz-core.js?v=24987825"><script type="module" src="assets/quiz.js?v=8d7851cb" blocking="render"></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="da-03-excel-rumus-inti" data-jalur="da" data-minutes="150">
@@ -70,7 +71,7 @@
     <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
   </div>
 </aside>
-<p><strong>Siapkan:</strong> <code>latihan-kerja.xlsx</code> (salinan file latihan dari <a href="da-02-excel-fondasi.html">Fondasi Excel</a>). Buat sheet baru bernama <strong>Jawaban</strong> untuk mengetik rumus-rumus soal.</p>
+<p><strong>Siapkan:</strong> <code class="utuh">latihan-kerja.xlsx</code> (salinan file latihan dari <a href="da-02-excel-fondasi.html">Fondasi Excel</a>). Buat sheet baru bernama <strong>Jawaban</strong> untuk mengetik rumus-rumus soal.</p>
 <blockquote>
 <p>Semua angka contoh di modul ini dihitung langsung dari data latihan, jadi kamu bisa mencocokkan hasilmu. Angka jawaban <strong>latihan</strong> sengaja tidak ditulis di sini; cek di kunci jawaban atau di lembar kerja Excel.</p>
 </blockquote>
@@ -87,22 +88,22 @@
 </figure>
 
 <ul>
-<li>Rumus selalu diawali <code>=</code>.</li>
-<li>Argumen dipisah <strong>koma</strong> di Excel dengan setting Amerika, seperti semua contoh di sini. Di setting Indonesia, pemisahnya <strong>titik koma</strong> <code>;</code>. Kalau rumus dari internet ditolak, cek dulu pemisahnya.</li>
-<li>Teks ditulis di dalam <strong>tanda kutip lurus</strong> <code>&quot;Sales&quot;</code>. Angka dan alamat sel tidak pakai kutip.</li>
-<li><code>Karyawan!F:F</code> artinya seluruh kolom F di sheet Karyawan. Header (teks) otomatis tidak ikut dihitung oleh fungsi angka.</li>
+<li>Rumus selalu diawali <code class="utuh">=</code>.</li>
+<li>Argumen dipisah <strong>koma</strong> di Excel dengan setting Amerika, seperti semua contoh di sini. Di setting Indonesia, pemisahnya <strong>titik koma</strong> <code class="utuh">;</code>. Kalau rumus dari internet ditolak, cek dulu pemisahnya.</li>
+<li>Teks ditulis di dalam <strong>tanda kutip lurus</strong> <code class="utuh">&quot;Sales&quot;</code>. Angka dan alamat sel tidak pakai kutip.</li>
+<li><code class="utuh">Karyawan!F:F</code> artinya seluruh kolom F di sheet Karyawan. Header (teks) otomatis tidak ikut dihitung oleh fungsi angka.</li>
 </ul>
 <h3 id="langkah-demi-langkah-mengetik-rumus-pertamamu">Langkah demi langkah: mengetik rumus pertamamu<a class="heading-anchor" href="#langkah-demi-langkah-mengetik-rumus-pertamamu" aria-label="Tautan ke bagian Langkah demi langkah: mengetik rumus pertamamu">#</a></h3>
 <p>Kita hitung jumlah karyawan level <strong>Manager</strong> yang masih aktif.</p>
 <ol>
-<li>Di sheet <strong>Jawaban</strong>, klik sel <code>B2</code>.</li>
-<li>Ketik <code>=COUNTIFS(</code>. Excel menampilkan petunjuk kecil <code>COUNTIFS(criteria_range1, criteria1, ...)</code>. Bagian yang <strong>tebal</strong> adalah argumen yang sedang kamu isi.</li>
-<li>Klik tab sheet <strong>Karyawan</strong>, lalu klik huruf kolom <strong>G</strong> (Level). Formula bar sekarang berisi <code>=COUNTIFS(Karyawan!G:G</code>.</li>
-<li>Ketik <code>,&quot;Manager&quot;,</code> (koma, teks dalam kutip, koma).</li>
-<li>Klik huruf kolom <strong>K</strong> (Status), lalu ketik <code>,&quot;Aktif&quot;)</code>.</li>
+<li>Di sheet <strong>Jawaban</strong>, klik sel <code class="utuh">B2</code>.</li>
+<li>Ketik <code class="utuh">=COUNTIFS(</code>. Excel menampilkan petunjuk kecil <code>COUNTIFS(<wbr>criteria_range1, criteria1, ...)</code>. Bagian yang <strong>tebal</strong> adalah argumen yang sedang kamu isi.</li>
+<li>Klik tab sheet <strong>Karyawan</strong>, lalu klik huruf kolom <strong>G</strong> (Level). Formula bar sekarang berisi <code class="utuh">=COUNTIFS(Karyawan!G:G</code>.</li>
+<li>Ketik <code class="utuh">,&quot;Manager&quot;,</code> (koma, teks dalam kutip, koma).</li>
+<li>Klik huruf kolom <strong>K</strong> (Status), lalu ketik <code class="utuh">,&quot;Aktif&quot;)</code>.</li>
 <li>Tekan <strong>Enter</strong>. Excel otomatis kembali ke sheet Jawaban.</li>
 </ol>
-<p>Hasilnya <strong>10</strong>. Rumus lengkapnya: <code>=COUNTIFS(Karyawan!G:G,&quot;Manager&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code>.</p>
+<p>Hasilnya <strong>10</strong>. Rumus lengkapnya: <code>=COUNTIFS(<wbr>Karyawan!G:G,<wbr>&quot;Manager&quot;,<wbr>Karyawan!K:K,<wbr>&quot;Aktif&quot;)</code>.</p>
 <p><strong>Tiga cara memeriksa rumus:</strong></p>
 <ul>
 <li>Klik selnya, lalu baca di <strong>formula bar</strong>.</li>
@@ -111,7 +112,7 @@
 </ul>
 <p>Trik tambahan: di formula bar, blok sebagian rumus lalu tekan <strong>F9</strong>. Excel menampilkan hasil bagian itu saja. Tekan <strong>Esc</strong> sesudahnya. Kalau kamu menekan Enter, bagian itu akan diganti angka permanen.</p>
 <h2 id="fungsi-agregat-dasar">Fungsi agregat dasar<a class="heading-anchor" href="#fungsi-agregat-dasar" aria-label="Tautan ke bagian Fungsi agregat dasar">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Fungsi</th>
@@ -121,60 +122,60 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>SUM</code></td>
-<td>Jumlah</td>
-<td><code>=SUM(Karyawan!M:M)</code></td>
-<td>3,100,500,000 (total gaji pokok 300 baris)</td>
+<td><span class="sel"><code class="utuh">SUM</code></span></td>
+<td data-k="Menghitung"><span class="sel">Jumlah</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=SUM(Karyawan!M:M)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">3,100,500,000 (total gaji pokok 300 baris)</span></td>
 </tr>
 <tr>
-<td><code>AVERAGE</code></td>
-<td>Rata-rata (mean)</td>
-<td><code>=AVERAGE(Karyawan!M:M)</code></td>
-<td>10,335,000</td>
+<td><span class="sel"><code class="utuh">AVERAGE</code></span></td>
+<td data-k="Menghitung"><span class="sel">Rata-rata (mean)</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=AVERAGE(Karyawan!M:M)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">10,335,000</span></td>
 </tr>
 <tr>
-<td><code>MEDIAN</code></td>
-<td>Nilai tengah</td>
-<td><code>=MEDIAN(Karyawan!M:M)</code></td>
-<td>8,525,000</td>
+<td><span class="sel"><code class="utuh">MEDIAN</code></span></td>
+<td data-k="Menghitung"><span class="sel">Nilai tengah</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=MEDIAN(Karyawan!M:M)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">8,525,000</span></td>
 </tr>
 <tr>
-<td><code>MIN</code> / <code>MAX</code></td>
-<td>Terkecil / terbesar</td>
-<td><code>=MAX(Karyawan!M:M)</code></td>
-<td>4,450,000 / 42,750,000</td>
+<td><span class="sel"><code class="utuh">MIN</code> / <code class="utuh">MAX</code></span></td>
+<td data-k="Menghitung"><span class="sel">Terkecil / terbesar</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=MAX(Karyawan!M:M)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">4,450,000 / 42,750,000</span></td>
 </tr>
 <tr>
-<td><code>COUNT</code></td>
-<td>Banyaknya sel berisi <strong>angka</strong></td>
-<td><code>=COUNT(Karyawan!M:M)</code></td>
-<td>Teks tidak dihitung</td>
+<td><span class="sel"><code class="utuh">COUNT</code></span></td>
+<td data-k="Menghitung"><span class="sel">Banyaknya sel berisi <strong>angka</strong></span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=COUNT(Karyawan!M:M)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">Teks tidak dihitung</span></td>
 </tr>
 <tr>
-<td><code>COUNTA</code></td>
-<td>Banyaknya sel <strong>tidak kosong</strong></td>
-<td><code>=COUNTA(Karyawan!A:A)</code></td>
-<td>Header ikut terhitung, jadi kurangi 1</td>
+<td><span class="sel"><code class="utuh">COUNTA</code></span></td>
+<td data-k="Menghitung"><span class="sel">Banyaknya sel <strong>tidak kosong</strong></span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=COUNTA(Karyawan!A:A)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">Header ikut terhitung, jadi kurangi 1</span></td>
 </tr>
 <tr>
-<td><code>COUNTBLANK</code></td>
-<td>Banyaknya sel kosong</td>
-<td><code>=COUNTBLANK(Karyawan!J2:J301)</code></td>
-<td>Butuh range yang jelas batasnya</td>
+<td><span class="sel"><code class="utuh">COUNTBLANK</code></span></td>
+<td data-k="Menghitung"><span class="sel">Banyaknya sel kosong</span></td>
+<td data-k="Contoh"><span class="sel"><code>=COUNTBLANK(<wbr>Karyawan!J2:J301)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">Butuh range yang jelas batasnya</span></td>
 </tr>
 <tr>
-<td><code>ROUND</code></td>
-<td>Membulatkan</td>
-<td><code>=ROUND(AVERAGE(Karyawan!M:M),0)</code></td>
-<td>Mengubah nilainya, bukan cuma tampilannya</td>
+<td><span class="sel"><code class="utuh">ROUND</code></span></td>
+<td data-k="Menghitung"><span class="sel">Membulatkan</span></td>
+<td data-k="Contoh"><span class="sel"><code>=ROUND(<wbr>AVERAGE(<wbr>Karyawan!M:M),<wbr>0)</code></span></td>
+<td data-k="Hasil di data latihan"><span class="sel">Mengubah nilainya, bukan cuma tampilannya</span></td>
 </tr>
 </tbody></table></div>
-<p><strong>ROUND vs format angka.</strong> Tombol <em>Decrease Decimal</em> hanya mengubah <em>tampilan</em>. Nilai aslinya tetap 10.3350... dan seterusnya. <code>ROUND</code> benar-benar mengubah nilainya. Di laporan, biasanya cukup format tampilan. Pakai <code>ROUND</code> kalau hasil pembulatan dipakai lagi di perhitungan lain, misalnya nominal rupiah yang harus bulat.</p>
+<p><strong>ROUND vs format angka.</strong> Tombol <em>Decrease Decimal</em> hanya mengubah <em>tampilan</em>. Nilai aslinya tetap 10.3350... dan seterusnya. <code class="utuh">ROUND</code> benar-benar mengubah nilainya. Di laporan, biasanya cukup format tampilan. Pakai <code class="utuh">ROUND</code> kalau hasil pembulatan dipakai lagi di perhitungan lain, misalnya nominal rupiah yang harus bulat.</p>
 <p><strong>COUNT vs COUNTA vs COUNTBLANK.</strong> Ketiganya sering tertukar:</p>
 <ul>
-<li><code>COUNT</code> hanya menghitung angka (dan tanggal, karena tanggal itu angka).</li>
-<li><code>COUNTA</code> menghitung semua yang tidak kosong, termasuk teks.</li>
-<li><code>COUNTBLANK</code> menghitung yang kosong. Di kolom Tanggal_Keluar, sel kosong berarti orangnya masih bekerja.</li>
+<li><code class="utuh">COUNT</code> hanya menghitung angka (dan tanggal, karena tanggal itu angka).</li>
+<li><code class="utuh">COUNTA</code> menghitung semua yang tidak kosong, termasuk teks.</li>
+<li><code class="utuh">COUNTBLANK</code> menghitung yang kosong. Di kolom Tanggal_Keluar, sel kosong berarti orangnya masih bekerja.</li>
 </ul>
 <h3 id="mean-atau-median-ini-pertanyaan-analis-bukan-pertanyaan-exce">Mean atau median? Ini pertanyaan analis, bukan pertanyaan Excel<a class="heading-anchor" href="#mean-atau-median-ini-pertanyaan-analis-bukan-pertanyaan-exce" aria-label="Tautan ke bagian Mean atau median? Ini pertanyaan analis, bukan pertanyaan Excel">#</a></h3>
 <p>Gaji hampir selalu <strong>menceng ke kanan</strong> (<em>positively skewed</em>): banyak orang bergaji sedang, sedikit orang bergaji sangat tinggi. Di data latihan, rata-rata gaji semua karyawan <strong>10,335,000</strong>, sedangkan mediannya <strong>8,525,000</strong>. Selisihnya hampir 2 juta.</p>
@@ -194,30 +195,30 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>COUNTIFS(range1, kriteria1, range2, kriteria2, ...)</code></td>
+<td><code>COUNTIFS(<wbr>range1, kriteria1, range2, kriteria2, ...)</code></td>
 <td>Hitung baris yang memenuhi <strong>semua</strong> syarat</td>
 </tr>
 <tr>
-<td><code>SUMIFS(range_dijumlah, range1, kriteria1, ...)</code></td>
+<td><code>SUMIFS(<wbr>range_dijumlah, range1, kriteria1, ...)</code></td>
 <td>Jumlahkan, dengan syarat</td>
 </tr>
 <tr>
-<td><code>AVERAGEIFS(range_dirata, range1, kriteria1, ...)</code></td>
+<td><code>AVERAGEIFS(<wbr>range_dirata, range1, kriteria1, ...)</code></td>
 <td>Rata-rata, dengan syarat</td>
 </tr>
 <tr>
-<td><code>MAXIFS</code> / <code>MINIFS</code></td>
+<td><code class="utuh">MAXIFS</code> / <code class="utuh">MINIFS</code></td>
 <td>Terbesar/terkecil, dengan syarat</td>
 </tr>
 <tr>
-<td><code>COUNTIF</code> / <code>SUMIF</code> / <code>AVERAGEIF</code></td>
+<td><code class="utuh">COUNTIF</code> / <code class="utuh">SUMIF</code> / <code class="utuh">AVERAGEIF</code></td>
 <td>Versi satu syarat (urutan argumen SUMIF &amp; AVERAGEIF berbeda, hati-hati)</td>
 </tr>
 </tbody></table></div>
 <p><strong>Saran:</strong> biasakan memakai versi <strong>-IFS</strong> (dengan S) walau syaratnya cuma satu. Urutan argumennya konsisten (range hasil di depan), jadi lebih jarang salah.</p>
 <h3 id="cara-excel-membaca-countifs">Cara Excel membaca COUNTIFS<a class="heading-anchor" href="#cara-excel-membaca-countifs" aria-label="Tautan ke bagian Cara Excel membaca COUNTIFS">#</a></h3>
 <p>Bayangkan Excel memeriksa data <strong>baris demi baris</strong>:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Baris</th>
@@ -229,33 +230,33 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>2</td>
-<td>Staff</td>
-<td>Keluar</td>
-<td>tidak</td>
-<td>tidak</td>
-<td>tidak</td>
+<td><span class="sel">2</span></td>
+<td data-k="Level (G)"><span class="sel">Staff</span></td>
+<td data-k="Status (K)"><span class="sel">Keluar</span></td>
+<td data-k="Syarat 1: Level = Manager?"><span class="sel">tidak</span></td>
+<td data-k="Syarat 2: Status = Aktif?"><span class="sel">tidak</span></td>
+<td data-k="Dihitung?"><span class="sel">tidak</span></td>
 </tr>
 <tr>
-<td>...</td>
-<td>Manager</td>
-<td>Aktif</td>
-<td>ya</td>
-<td>ya</td>
-<td><strong>ya</strong></td>
+<td><span class="sel">...</span></td>
+<td data-k="Level (G)"><span class="sel">Manager</span></td>
+<td data-k="Status (K)"><span class="sel">Aktif</span></td>
+<td data-k="Syarat 1: Level = Manager?"><span class="sel">ya</span></td>
+<td data-k="Syarat 2: Status = Aktif?"><span class="sel">ya</span></td>
+<td data-k="Dihitung?"><span class="sel"><strong>ya</strong></span></td>
 </tr>
 <tr>
-<td>...</td>
-<td>Manager</td>
-<td>Keluar</td>
-<td>ya</td>
-<td>tidak</td>
-<td>tidak</td>
+<td><span class="sel">...</span></td>
+<td data-k="Level (G)"><span class="sel">Manager</span></td>
+<td data-k="Status (K)"><span class="sel">Keluar</span></td>
+<td data-k="Syarat 1: Level = Manager?"><span class="sel">ya</span></td>
+<td data-k="Syarat 2: Status = Aktif?"><span class="sel">tidak</span></td>
+<td data-k="Dihitung?"><span class="sel">tidak</span></td>
 </tr>
 </tbody></table></div>
-<p>Sebuah baris hanya dihitung kalau <strong>semua</strong> syaratnya terpenuhi (DAN). Karena itu semua range di COUNTIFS harus <strong>sama panjang</strong>: <code>G2:G301</code> berpasangan dengan <code>K2:K301</code>, bukan <code>K2:K300</code>. Kalau panjangnya beda, hasilnya <code>#VALUE!</code>.</p>
+<p>Sebuah baris hanya dihitung kalau <strong>semua</strong> syaratnya terpenuhi (DAN). Karena itu semua range di COUNTIFS harus <strong>sama panjang</strong>: <code class="utuh">G2:G301</code> berpasangan dengan <code class="utuh">K2:K301</code>, bukan <code class="utuh">K2:K300</code>. Kalau panjangnya beda, hasilnya <code class="utuh">#VALUE!</code>.</p>
 <h3 id="cara-menulis-kriteria">Cara menulis kriteria<a class="heading-anchor" href="#cara-menulis-kriteria" aria-label="Tautan ke bagian Cara menulis kriteria">#</a></h3>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Maksud</th>
@@ -264,48 +265,48 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Sama dengan teks</td>
-<td><code>&quot;Sales&quot;</code></td>
-<td><code>=COUNTIFS(Karyawan!F:F,&quot;Sales&quot;)</code></td>
+<td><span class="sel">Sama dengan teks</span></td>
+<td data-k="Kriteria"><span class="sel"><code class="utuh">&quot;Sales&quot;</code></span></td>
+<td data-k="Contoh"><span class="sel"><code>=COUNTIFS(<wbr>Karyawan!F:F,<wbr>&quot;Sales&quot;)</code></span></td>
 </tr>
 <tr>
-<td>Tidak sama dengan</td>
-<td><code>&quot;&lt;&gt;Sales&quot;</code></td>
-<td>Semua kecuali Sales (di data: 227 orang)</td>
+<td><span class="sel">Tidak sama dengan</span></td>
+<td data-k="Kriteria"><span class="sel"><code>&quot;&lt;&gt;Sales&quot;</code></span></td>
+<td data-k="Contoh"><span class="sel">Semua kecuali Sales (di data: 227 orang)</span></td>
 </tr>
 <tr>
-<td>Lebih dari / kurang dari</td>
-<td><code>&quot;&gt;=4&quot;</code>, <code>&quot;&lt;8000000&quot;</code></td>
-<td>Rating 4 ke atas</td>
+<td><span class="sel">Lebih dari / kurang dari</span></td>
+<td data-k="Kriteria"><span class="sel"><code class="utuh">&quot;&gt;=4&quot;</code>, <code>&quot;&lt;8000000&quot;</code></span></td>
+<td data-k="Contoh"><span class="sel">Rating 4 ke atas</span></td>
 </tr>
 <tr>
-<td>Mengandung kata</td>
-<td><code>&quot;*Putri*&quot;</code></td>
-<td>Tanda <code>*</code> = huruf apa saja. Nama yang mengandung &quot;Putri&quot;: 11 orang</td>
+<td><span class="sel">Mengandung kata</span></td>
+<td data-k="Kriteria"><span class="sel"><code class="utuh">&quot;*Putri*&quot;</code></span></td>
+<td data-k="Contoh"><span class="sel">Tanda <code class="utuh">*</code> = huruf apa saja. Nama yang mengandung &quot;Putri&quot;: 11 orang</span></td>
 </tr>
 <tr>
-<td>Diawali kata</td>
-<td><code>&quot;Andi *&quot;</code></td>
-<td>Nama depan Andi: 9 orang</td>
+<td><span class="sel">Diawali kata</span></td>
+<td data-k="Kriteria"><span class="sel"><code class="utuh">&quot;Andi *&quot;</code></span></td>
+<td data-k="Contoh"><span class="sel">Nama depan Andi: 9 orang</span></td>
 </tr>
 <tr>
-<td>Kosong / tidak kosong</td>
-<td><code>&quot;&quot;</code> / <code>&quot;&lt;&gt;&quot;</code></td>
-<td>Belum keluar / sudah keluar</td>
+<td><span class="sel">Kosong / tidak kosong</span></td>
+<td data-k="Kriteria"><span class="sel"><code class="utuh">&quot;&quot;</code> / <code class="utuh">&quot;&lt;&gt;&quot;</code></span></td>
+<td data-k="Contoh"><span class="sel">Belum keluar / sudah keluar</span></td>
 </tr>
 <tr>
-<td>Dibandingkan dengan isi sel</td>
-<td><code>&quot;&gt;=&quot;&amp;T1</code></td>
-<td>Operator dalam kutip, disambung <code>&amp;</code> dengan sel</td>
+<td><span class="sel">Dibandingkan dengan isi sel</span></td>
+<td data-k="Kriteria"><span class="sel"><code>&quot;&gt;=&quot;&amp;T1</code></span></td>
+<td data-k="Contoh"><span class="sel">Operator dalam kutip, disambung <code class="utuh">&amp;</code> dengan sel</span></td>
 </tr>
 <tr>
-<td>Dibandingkan dengan tanggal</td>
-<td><code>&quot;&gt;=&quot;&amp;DATE(2026,1,1)</code></td>
-<td>Keluar sejak awal 2026</td>
+<td><span class="sel">Dibandingkan dengan tanggal</span></td>
+<td data-k="Kriteria"><span class="sel"><code>&quot;&gt;=&quot;&amp;DATE(<wbr>2026,1,1)</code></span></td>
+<td data-k="Contoh"><span class="sel">Keluar sejak awal 2026</span></td>
 </tr>
 </tbody></table></div>
-<p>Kesalahan paling umum: menulis <code>&quot;&gt;=T1&quot;</code>. Excel akan mencari teks &quot;T1&quot;, bukan isi sel T1. Yang benar <code>&quot;&gt;=&quot;&amp;T1</code>.</p>
-<p><strong><code>&gt;</code> dan <code>&gt;=</code> itu beda.</strong> Coba hitung karyawan aktif bergaji di atas 8 juta:</p>
+<p>Kesalahan paling umum: menulis <code class="utuh">&quot;&gt;=T1&quot;</code>. Excel akan mencari teks &quot;T1&quot;, bukan isi sel T1. Yang benar <code>&quot;&gt;=&quot;&amp;T1</code>.</p>
+<p><strong><code class="utuh">&gt;</code> dan <code class="utuh">&gt;=</code> itu beda.</strong> Coba hitung karyawan aktif bergaji di atas 8 juta:</p>
 <pre><code>=COUNTIFS(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!M:M,&quot;&gt;8000000&quot;)    → 110
 =COUNTIFS(Karyawan!K:K,&quot;Aktif&quot;,Karyawan!M:M,&quot;&gt;=8000000&quot;)   → lebih banyak
 </code></pre>
@@ -338,13 +339,13 @@ Rata-rata skor engagement Manager aktif
 <p>Daripada menulis rumus satu per satu untuk tiap kelompok, buat tabel kecil dan satu rumus yang disalin.</p>
 <p><strong>Langkah demi langkah</strong> (contoh per level):</p>
 <ol>
-<li>Di sheet Jawaban, ketik <code>Level</code> di <code>D1</code>, <code>Headcount aktif</code> di <code>E1</code>, <code>Rata-rata gaji aktif</code> di <code>F1</code>.</li>
-<li>Ketik <code>Staff</code>, <code>Supervisor</code>, <code>Manager</code> di <code>D2:D4</code>.</li>
-<li>Di <code>E2</code> ketik:
-<code>=COUNTIFS(Karyawan!$G:$G,$D2,Karyawan!$K:$K,&quot;Aktif&quot;)</code></li>
-<li>Di <code>F2</code> ketik:
-<code>=AVERAGEIFS(Karyawan!$M:$M,Karyawan!$G:$G,$D2,Karyawan!$K:$K,&quot;Aktif&quot;)</code></li>
-<li>Blok <code>E2:F2</code>, lalu klik dua kali kotak kecil di pojok kanan bawah blok (<em>fill handle</em>). Rumus tersalin ke bawah.</li>
+<li>Di sheet Jawaban, ketik <code class="utuh">Level</code> di <code class="utuh">D1</code>, <code class="utuh">Headcount aktif</code> di <code class="utuh">E1</code>, <code class="utuh">Rata-rata gaji aktif</code> di <code class="utuh">F1</code>.</li>
+<li>Ketik <code class="utuh">Staff</code>, <code class="utuh">Supervisor</code>, <code class="utuh">Manager</code> di <code class="utuh">D2:D4</code>.</li>
+<li>Di <code class="utuh">E2</code> ketik:
+<code>=COUNTIFS(<wbr>Karyawan!$G:$G,<wbr>$D2,<wbr>Karyawan!$K:$K,<wbr>&quot;Aktif&quot;)</code></li>
+<li>Di <code class="utuh">F2</code> ketik:
+<code>=AVERAGEIFS(<wbr>Karyawan!$M:$M,<wbr>Karyawan!$G:$G,<wbr>$D2,<wbr>Karyawan!$K:$K,<wbr>&quot;Aktif&quot;)</code></li>
+<li>Blok <code class="utuh">E2:F2</code>, lalu klik dua kali kotak kecil di pojok kanan bawah blok (<em>fill handle</em>). Rumus tersalin ke bawah.</li>
 </ol>
 <p>Hasil yang benar:</p>
 <div class="table-wrap"><table>
@@ -371,27 +372,27 @@ Rata-rata skor engagement Manager aktif
 <td class="num">29,740,000</td>
 </tr>
 </tbody></table></div>
-<p><strong>Kenapa ada tanda <code>$</code> di mana-mana?</strong></p>
+<p><strong>Kenapa ada tanda <code class="utuh">$</code> di mana-mana?</strong></p>
 <ul>
-<li><code>Karyawan!$G:$G</code> dikunci penuh, karena range data tidak boleh bergeser saat rumus disalin.</li>
-<li><code>$D2</code> hanya kunci <strong>kolom</strong>. Saat disalin ke bawah, barisnya ikut berubah jadi <code>$D3</code>, <code>$D4</code>. Rumus di setiap baris otomatis membaca level di baris itu.</li>
+<li><code class="utuh">Karyawan!$G:$G</code> dikunci penuh, karena range data tidak boleh bergeser saat rumus disalin.</li>
+<li><code class="utuh">$D2</code> hanya kunci <strong>kolom</strong>. Saat disalin ke bawah, barisnya ikut berubah jadi <code class="utuh">$D3</code>, <code class="utuh">$D4</code>. Rumus di setiap baris otomatis membaca level di baris itu.</li>
 </ul>
 <p><strong>Cek total.</strong> 134 + 35 + 10 = 179, sama dengan jumlah karyawan aktif. Kalau totalnya tidak cocok, ada yang salah: mungkin salah ketik level, ada spasi tersembunyi, atau ada kelompok yang terlewat.</p>
-<p><strong>Tips:</strong> daftar kelompok unik bisa dibuat otomatis dengan <code>=UNIQUE(Karyawan!G2:G301)</code> (dibahas di <span class="terkunci">Lookup, tanggal, teks<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>).</p>
+<p><strong>Tips:</strong> daftar kelompok unik bisa dibuat otomatis dengan <code>=UNIQUE(<wbr>Karyawan!G2:G301)</code> (dibahas di <span class="terkunci">Lookup, tanggal, teks<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>).</p>
 <h2 id="logika-if-ifs-and-or">Logika: IF, IFS, AND, OR<a class="heading-anchor" href="#logika-if-ifs-and-or" aria-label="Tautan ke bagian Logika: IF, IFS, AND, OR">#</a></h2>
 <h3 id="if">IF<a class="heading-anchor" href="#if" aria-label="Tautan ke bagian IF">#</a></h3>
-<pre><code>=IF(syarat, nilai_kalau_benar, nilai_kalau_salah)
+<pre class="lunak"><code>=IF(syarat, nilai_kalau_benar, nilai_kalau_salah)
 
 =IF(N2&gt;=4,&quot;Kinerja tinggi&quot;,&quot;Lainnya&quot;)
 </code></pre>
 <p>Baca dalam bahasa sehari-hari: &quot;<strong>Kalau</strong> rating di N2 minimal 4, <strong>tulis</strong> Kinerja tinggi, <strong>kalau tidak</strong>, tulis Lainnya.&quot;</p>
-<p>Syarat bisa memakai semua operator perbandingan: <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. Teks dalam syarat juga pakai kutip: <code>=IF(K2=&quot;Aktif&quot;,&quot;Masih bekerja&quot;,&quot;Sudah keluar&quot;)</code>.</p>
+<p>Syarat bisa memakai semua operator perbandingan: <code class="utuh">=</code>, <code class="utuh">&lt;&gt;</code>, <code class="utuh">&gt;</code>, <code class="utuh">&lt;</code>, <code class="utuh">&gt;=</code>, <code class="utuh">&lt;=</code>. Teks dalam syarat juga pakai kutip: <code>=IF(<wbr>K2=&quot;Aktif&quot;,<wbr>&quot;Masih bekerja&quot;,<wbr>&quot;Sudah keluar&quot;)</code>.</p>
 <h3 id="if-bertingkat-dan-ifs">IF bertingkat dan IFS<a class="heading-anchor" href="#if-bertingkat-dan-ifs" aria-label="Tautan ke bagian IF bertingkat dan IFS">#</a></h3>
 <p>Untuk lebih dari dua kategori, misalnya kategori gaji:</p>
-<pre><code>=IF(M2&gt;=15000000,&quot;Tinggi&quot;,IF(M2&gt;=8000000,&quot;Menengah&quot;,&quot;Standar&quot;))
+<pre class="lunak"><code>=IF(M2&gt;=15000000,&quot;Tinggi&quot;,IF(M2&gt;=8000000,&quot;Menengah&quot;,&quot;Standar&quot;))
 </code></pre>
 <p>Cara membacanya: kalau ≥15 juta → Tinggi. Kalau tidak, cek lagi: ≥8 juta → Menengah. Kalau tidak juga → Standar.</p>
-<p><strong>Urutan syarat penting.</strong> Excel berhenti di syarat pertama yang benar. Kalau syarat ≥8 juta ditaruh pertama, gaji 20 juta akan masuk &quot;Menengah&quot;, karena 20 juta memang ≥8 juta. Selalu urutkan dari batas <strong>tertinggi</strong> ke terendah (atau sebaliknya untuk <code>&lt;</code>).</p>
+<p><strong>Urutan syarat penting.</strong> Excel berhenti di syarat pertama yang benar. Kalau syarat ≥8 juta ditaruh pertama, gaji 20 juta akan masuk &quot;Menengah&quot;, karena 20 juta memang ≥8 juta. Selalu urutkan dari batas <strong>tertinggi</strong> ke terendah (atau sebaliknya untuk <code class="utuh">&lt;</code>).</p>
 <p>Coba telusuri dengan contoh nyata:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -422,13 +423,13 @@ Rata-rata skor engagement Manager aktif
 </tr>
 </tbody></table></div>
 <p>Versi yang lebih mudah dibaca (Excel 2019 ke atas):</p>
-<pre><code>=IFS(M2&gt;=15000000,&quot;Tinggi&quot;,M2&gt;=8000000,&quot;Menengah&quot;,TRUE,&quot;Standar&quot;)
+<pre class="lunak"><code>=IFS(M2&gt;=15000000,&quot;Tinggi&quot;,M2&gt;=8000000,&quot;Menengah&quot;,TRUE,&quot;Standar&quot;)
 </code></pre>
-<p><code>TRUE</code> di akhir berarti &quot;selain itu semua&quot;.</p>
-<p><strong>Hitung tanda kurungnya.</strong> IF bertingkat sering error karena kurung tutup kurang. Setiap <code>IF(</code> butuh satu <code>)</code>. Excel memberi warna berbeda pada tiap pasangan kurung saat kamu mengetik; perhatikan warnanya.</p>
+<p><code class="utuh">TRUE</code> di akhir berarti &quot;selain itu semua&quot;.</p>
+<p><strong>Hitung tanda kurungnya.</strong> IF bertingkat sering error karena kurung tutup kurang. Setiap <code class="utuh">IF(</code> butuh satu <code class="utuh">)</code>. Excel memberi warna berbeda pada tiap pasangan kurung saat kamu mengetik; perhatikan warnanya.</p>
 <h3 id="and-dan-or">AND dan OR<a class="heading-anchor" href="#and-dan-or" aria-label="Tautan ke bagian AND dan OR">#</a></h3>
-<p><code>AND(...)</code> bernilai TRUE kalau <strong>semua</strong> syaratnya benar. <code>OR(...)</code> bernilai TRUE kalau <strong>minimal satu</strong> benar.</p>
-<pre><code>Karyawan berisiko: engagement rendah DAN rating tinggi (orang bagus yang mulai tidak betah)
+<p><code class="utuh">AND(...)</code> bernilai TRUE kalau <strong>semua</strong> syaratnya benar. <code class="utuh">OR(...)</code> bernilai TRUE kalau <strong>minimal satu</strong> benar.</p>
+<pre class="lunak"><code>Karyawan berisiko: engagement rendah DAN rating tinggi (orang bagus yang mulai tidak betah)
 =IF(AND(O2&lt;3,N2&gt;=4),&quot;Perlu perhatian&quot;,&quot;&quot;)
 
 Perlu dicek: absen tinggi ATAU engagement sangat rendah
@@ -461,21 +462,21 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 </tbody></table></div>
 <h3 id="iferror">IFERROR<a class="heading-anchor" href="#iferror" aria-label="Tautan ke bagian IFERROR">#</a></h3>
 <p>Menangkap error dan menggantinya dengan sesuatu yang lebih bersih:</p>
-<pre><code>=IFERROR(SUMIFS(...)/COUNTIFS(...),0)
+<pre class="lunak"><code>=IFERROR(SUMIFS(...)/COUNTIFS(...),0)
 =IFERROR(AVERAGEIFS(Karyawan!M:M,Karyawan!F:F,&quot;Legal&quot;),&quot;Tidak ada data&quot;)
 </code></pre>
-<p>Contoh kedua: tidak ada departemen Legal di data, jadi AVERAGEIFS menghasilkan <code>#DIV/0!</code> (rata-rata dari nol orang). IFERROR menggantinya dengan teks.</p>
+<p>Contoh kedua: tidak ada departemen Legal di data, jadi AVERAGEIFS menghasilkan <code class="utuh">#DIV/0!</code> (rata-rata dari nol orang). IFERROR menggantinya dengan teks.</p>
 <p>Hati-hati: IFERROR menyembunyikan <strong>semua</strong> error, termasuk error yang seharusnya kamu ketahui, misalnya salah ketik nama sheet. Pakai hanya kalau kamu sudah paham kenapa error-nya muncul.</p>
 <h2 id="kolom-bantu-helper-column">Kolom bantu (helper column)<a class="heading-anchor" href="#kolom-bantu-helper-column" aria-label="Tautan ke bagian Kolom bantu (helper column)">#</a></h2>
 <p>Analis berpengalaman sering menambah kolom baru di samping data untuk menyimpan hasil perhitungan per baris: usia, masa kerja, kategori gaji, flag &quot;keluar di 2026&quot;, dan sebagainya. Lalu kolom itu dipakai di COUNTIFS/PivotTable.</p>
 <p>Ini <strong>bukan</strong> cara amatir. Justru lebih mudah dicek daripada satu rumus raksasa. Beri nama header yang jelas dan, kalau perlu, warnai header kolom bantu supaya terlihat bedanya dengan data asli.</p>
 <p><strong>Langkah membuat kolom bantu Kategori_Gaji:</strong></p>
 <ol>
-<li>Di sheet Karyawan, klik sel <code>R1</code> (kolom kosong pertama setelah data), ketik <code>Kategori_Gaji</code>.</li>
-<li>Di <code>R2</code> ketik rumus IF bertingkat di atas.</li>
-<li>Klik dua kali fill handle di pojok kanan bawah <code>R2</code>. Rumus tersalin sampai baris 301.</li>
+<li>Di sheet Karyawan, klik sel <code class="utuh">R1</code> (kolom kosong pertama setelah data), ketik <code class="utuh">Kategori_Gaji</code>.</li>
+<li>Di <code class="utuh">R2</code> ketik rumus IF bertingkat di atas.</li>
+<li>Klik dua kali fill handle di pojok kanan bawah <code class="utuh">R2</code>. Rumus tersalin sampai baris 301.</li>
 <li>Cek beberapa baris secara manual: gaji 7,800,000 di baris 2 harus &quot;Standar&quot;.</li>
-<li>Hitung dengan COUNTIFS: <code>=COUNTIFS(Karyawan!R:R,&quot;Tinggi&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code>, lalu ulangi untuk &quot;Menengah&quot; dan &quot;Standar&quot;.</li>
+<li>Hitung dengan COUNTIFS: <code>=COUNTIFS(<wbr>Karyawan!R:R,<wbr>&quot;Tinggi&quot;,<wbr>Karyawan!K:K,<wbr>&quot;Aktif&quot;)</code>, lalu ulangi untuk &quot;Menengah&quot; dan &quot;Standar&quot;.</li>
 <li><strong>Cek total:</strong> jumlah ketiga kategori untuk karyawan aktif harus sama dengan jumlah karyawan aktif.</li>
 </ol>
 <blockquote>
@@ -483,19 +484,19 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 </blockquote>
 <h2 id="menghitung-menurut-rentang-tanggal">Menghitung menurut rentang tanggal<a class="heading-anchor" href="#menghitung-menurut-rentang-tanggal" aria-label="Tautan ke bagian Menghitung menurut rentang tanggal">#</a></h2>
 <p>Laporan bulanan hampir selalu butuh "berapa yang terjadi di bulan Juli". Pakai dua syarat pada kolom yang sama: mulai dari tanggal 1, dan sebelum tanggal 1 bulan berikutnya.</p>
-<pre><code>=COUNTIFS(J:J,&quot;&gt;=&quot;&amp;DATE(2026,7,1), J:J,&quot;&lt;&quot;&amp;DATE(2026,8,1))</code></pre>
-<p>Kolom J adalah Tanggal_Keluar, dan hasilnya <strong>5 orang</strong>. Dengan tanda <code>&lt;</code> pada bulan berikutnya, kamu tidak perlu mengingat bulan mana yang 30 atau 31 hari.</p>
-<p>Untuk satu tabel berisi dua belas bulan, taruh tanggal 1 tiap bulan di kolom A, lalu geser batasnya dengan <code>EDATE</code>:</p>
-<pre><code>B2  =COUNTIFS(Karyawan!$J:$J,&quot;&gt;=&quot;&amp;$A2, Karyawan!$J:$J,&quot;&lt;&quot;&amp;EDATE($A2,1))</code></pre>
-<p>Salin ke bawah. Kalau A3 diisi <code>=EDATE(A2,1)</code>, seluruh tabel ikut bergeser saat kamu mengganti tanggal pertamanya.</p>
+<pre class="lunak"><code>=COUNTIFS(<wbr>J:J,<wbr>&quot;&gt;=&quot;&amp;DATE(<wbr>2026,7,1), J:J,<wbr>&quot;&lt;&quot;&amp;DATE(<wbr>2026,8,1))</code></pre>
+<p>Kolom J adalah Tanggal_Keluar, dan hasilnya <strong>5 orang</strong>. Dengan tanda <code class="utuh">&lt;</code> pada bulan berikutnya, kamu tidak perlu mengingat bulan mana yang 30 atau 31 hari.</p>
+<p>Untuk satu tabel berisi dua belas bulan, taruh tanggal 1 tiap bulan di kolom A, lalu geser batasnya dengan <code class="utuh">EDATE</code>:</p>
+<pre class="lunak"><code>B2  =COUNTIFS(<wbr>Karyawan!$J:$J,<wbr>&quot;&gt;=&quot;&amp;$A2, Karyawan!$J:$J,<wbr>&quot;&lt;&quot;&amp;EDATE(<wbr>$A2,1))</code></pre>
+<p>Salin ke bawah. Kalau A3 diisi <code class="utuh">=EDATE(A2,1)</code>, seluruh tabel ikut bergeser saat kamu mengganti tanggal pertamanya.</p>
 <h2 id="sumproduct-saat-keluarga-ifs-tidak-cukup">SUMPRODUCT: saat keluarga IFS tidak cukup<a class="heading-anchor" href="#sumproduct-saat-keluarga-ifs-tidak-cukup" aria-label="Tautan ke bagian SUMPRODUCT: saat keluarga IFS tidak cukup">#</a></h2>
-<p><code>COUNTIFS</code> hanya bisa "dan", tidak bisa "atau". <code>SUMPRODUCT</code> mengalikan baris demi baris, lalu menjumlahkan. Syarat yang benar bernilai 1, yang salah bernilai 0.</p>
+<p><code class="utuh">COUNTIFS</code> hanya bisa "dan", tidak bisa "atau". <code class="utuh">SUMPRODUCT</code> mengalikan baris demi baris, lalu menjumlahkan. Syarat yang benar bernilai 1, yang salah bernilai 0.</p>
 <p><strong>Dan sekaligus atau:</strong> karyawan aktif di Sales atau Marketing yang ratingnya 4 ke atas.</p>
-<pre><code>=SUMPRODUCT((K2:K301=&quot;Aktif&quot;)*((F2:F301=&quot;Sales&quot;)+(F2:F301=&quot;Marketing&quot;))*(N2:N301&gt;=4))</code></pre>
+<pre class="lunak"><code>=SUMPRODUCT(<wbr>(<wbr>K2:K301=&quot;Aktif&quot;)*(<wbr>(<wbr>F2:F301=&quot;Sales&quot;)+(<wbr>F2:F301=&quot;Marketing&quot;))*(<wbr>N2:N301&gt;=4))</code></pre>
 <p>Hasilnya <strong>25</strong>. Tanda kali berarti "dan", tanda tambah berarti "atau".</p>
 <p><strong>Rata-rata tertimbang:</strong> nilai akhir dengan bobot tugas 30, UTS 30, dan UAS 40 persen.</p>
-<pre><code>=SUMPRODUCT(B2:D2, $B$1:$D$1)/SUM($B$1:$D$1)</code></pre>
-<p>Batasi rentangnya (<code>K2:K301</code>, bukan <code>K:K</code>). <code>SUMPRODUCT</code> menghitung setiap sel yang kamu sebutkan, dan satu kolom penuh berisi lebih dari satu juta sel.</p>
+<pre class="lunak"><code>=SUMPRODUCT(<wbr>B2:D2, $B$1:$D$1)/SUM(<wbr>$B$1:$D$1)</code></pre>
+<p>Batasi rentangnya (<code class="utuh">K2:K301</code>, bukan <code class="utuh">K:K</code>). <code class="utuh">SUMPRODUCT</code> menghitung setiap sel yang kamu sebutkan, dan satu kolom penuh berisi lebih dari satu juta sel.</p>
 <h2 id="membongkar-rumus-yang-panjang">Membongkar rumus yang panjang<a class="heading-anchor" href="#membongkar-rumus-yang-panjang" aria-label="Tautan ke bagian Membongkar rumus yang panjang">#</a></h2>
 <p>Rumus yang salah jarang ketahuan dengan dipandangi. Tiga alat ini menunjukkan isinya:</p>
 <ul>
@@ -504,7 +505,7 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <li><strong>Formulas &gt; Trace Precedents.</strong> Menggambar panah dari sel yang dipakai.</li>
 </ul>
 <p>Menulisnya pun sebaiknya bertahap. Buat potongan paling dalam dulu di sel sendiri, pastikan benar, baru dibungkus fungsi berikutnya.</p><h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap tumpuk"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -513,44 +514,44 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 </tr>
 </thead>
 <tbody><tr>
-<td>COUNTIFS hasilnya 0 padahal datanya ada</td>
-<td>Ejaan kriteria beda (&quot;sales&quot;, &quot;Sales &quot;), atau ada spasi tersembunyi di data</td>
-<td>Cek <code>=LEN(F2)</code>. Bersihkan dengan TRIM (<span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>)</td>
+<td><span class="sel">COUNTIFS hasilnya 0 padahal datanya ada</span></td>
+<td data-k="Penyebab"><span class="sel">Ejaan kriteria beda (&quot;sales&quot;, &quot;Sales &quot;), atau ada spasi tersembunyi di data</span></td>
+<td data-k="Perbaikan"><span class="sel">Cek <code class="utuh">=LEN(F2)</code>. Bersihkan dengan TRIM (<span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>)</span></td>
 </tr>
 <tr>
-<td><code>#VALUE!</code> di COUNTIFS/SUMIFS</td>
-<td>Range tidak sama panjang (<code>F2:F301</code> dengan <code>K2:K300</code>)</td>
-<td>Samakan semua range, atau pakai kolom penuh <code>F:F</code></td>
+<td><span class="sel"><code class="utuh">#VALUE!</code> di COUNTIFS/SUMIFS</span></td>
+<td data-k="Penyebab"><span class="sel">Range tidak sama panjang (<code class="utuh">F2:F301</code> dengan <code class="utuh">K2:K300</code>)</span></td>
+<td data-k="Perbaikan"><span class="sel">Samakan semua range, atau pakai kolom penuh <code class="utuh">F:F</code></span></td>
 </tr>
 <tr>
-<td><code>#DIV/0!</code> di AVERAGEIFS</td>
-<td>Tidak ada baris yang memenuhi syarat</td>
-<td>Cek ejaan kriteria. Kalau memang kosong, pakai IFERROR</td>
+<td><span class="sel"><code class="utuh">#DIV/0!</code> di AVERAGEIFS</span></td>
+<td data-k="Penyebab"><span class="sel">Tidak ada baris yang memenuhi syarat</span></td>
+<td data-k="Perbaikan"><span class="sel">Cek ejaan kriteria. Kalau memang kosong, pakai IFERROR</span></td>
 </tr>
 <tr>
-<td><code>#NAME?</code></td>
-<td>Salah ketik nama fungsi, atau teks tanpa kutip (<code>=COUNTIFS(F:F,Sales)</code>)</td>
-<td>Perbaiki ejaan, beri kutip pada teks</td>
+<td><span class="sel"><code class="utuh">#NAME?</code></span></td>
+<td data-k="Penyebab"><span class="sel">Salah ketik nama fungsi, atau teks tanpa kutip (<code class="utuh">=COUNTIFS(F:F,Sales)</code>)</span></td>
+<td data-k="Perbaikan"><span class="sel">Perbaiki ejaan, beri kutip pada teks</span></td>
 </tr>
 <tr>
-<td>Rumus ditolak saat diketik</td>
-<td>Pemisah <code>;</code> vs <code>,</code> tidak sesuai setting, atau kutip miring <code>“ ”</code> hasil salin dari Word/WhatsApp</td>
-<td>Ketik ulang kutipnya langsung di Excel</td>
+<td><span class="sel">Rumus ditolak saat diketik</span></td>
+<td data-k="Penyebab"><span class="sel">Pemisah <code class="utuh">;</code> vs <code class="utuh">,</code> tidak sesuai setting, atau kutip miring <code class="utuh">“ ”</code> hasil salin dari Word/WhatsApp</span></td>
+<td data-k="Perbaikan"><span class="sel">Ketik ulang kutipnya langsung di Excel</span></td>
 </tr>
 <tr>
-<td>SUM terlalu kecil tanpa error</td>
-<td>Ada angka yang tersimpan sebagai teks</td>
-<td>Cek <code>=ISNUMBER(M2)</code>, perbaiki di <span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span></td>
+<td><span class="sel">SUM terlalu kecil tanpa error</span></td>
+<td data-k="Penyebab"><span class="sel">Ada angka yang tersimpan sebagai teks</span></td>
+<td data-k="Perbaikan"><span class="sel">Cek <code class="utuh">=ISNUMBER(M2)</code>, perbaiki di <span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span></span></td>
 </tr>
 <tr>
-<td>Hasil berubah setelah rumus disalin</td>
-<td>Lupa <code>$</code> pada range data</td>
-<td>Kunci range dengan F4</td>
+<td><span class="sel">Hasil berubah setelah rumus disalin</span></td>
+<td data-k="Penyebab"><span class="sel">Lupa <code class="utuh">$</code> pada range data</span></td>
+<td data-k="Perbaikan"><span class="sel">Kunci range dengan F4</span></td>
 </tr>
 <tr>
-<td>Kategori IF salah untuk angka besar</td>
-<td>Urutan syarat terbalik</td>
-<td>Urutkan dari batas tertinggi</td>
+<td><span class="sel">Kategori IF salah untuk angka besar</span></td>
+<td data-k="Penyebab"><span class="sel">Urutan syarat terbalik</span></td>
+<td data-k="Perbaikan"><span class="sel">Urutkan dari batas tertinggi</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="cek-pemahaman">Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian Cek pemahaman">#</a></h2>
@@ -562,13 +563,13 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 </details>
 
 <details>
-<summary><strong>2. Apa bedanya <code>"&gt;=T1"</code> dan <code>"&gt;="&amp;T1</code>?</strong></summary>
+<summary><strong>2. Apa bedanya <code class="utuh">"&gt;=T1"</code> dan <code class="utuh">"&gt;="&amp;T1</code>?</strong></summary>
 
-<p><code>&quot;&gt;=T1&quot;</code> adalah teks utuh, jadi Excel mencari nilai yang lebih besar atau sama dengan teks &quot;T1&quot;. Hasilnya hampir pasti salah. <code>&quot;&gt;=&quot;&amp;T1</code> menyambung operator <code>&gt;=</code> dengan <strong>isi</strong> sel T1, misalnya menjadi <code>&quot;&gt;=4&quot;</code>.</p>
+<p><code class="utuh">&quot;&gt;=T1&quot;</code> adalah teks utuh, jadi Excel mencari nilai yang lebih besar atau sama dengan teks &quot;T1&quot;. Hasilnya hampir pasti salah. <code>&quot;&gt;=&quot;&amp;T1</code> menyambung operator <code class="utuh">&gt;=</code> dengan <strong>isi</strong> sel T1, misalnya menjadi <code class="utuh">&quot;&gt;=4&quot;</code>.</p>
 </details>
 
 <details>
-<summary><strong>3. Rumus <code>=IF(M2&gt;=8000000,"Menengah",IF(M2&gt;=15000000,"Tinggi","Standar"))</code> salah di mana?</strong></summary>
+<summary><strong>3. Rumus <code>=IF(<wbr>M2&gt;=8000000,<wbr>"Menengah",<wbr>IF(<wbr>M2&gt;=15000000,<wbr>"Tinggi",<wbr>"Standar"))</code> salah di mana?</strong></summary>
 
 <p>Urutannya terbalik. Gaji 20 juta lolos syarat pertama (≥8 juta) sehingga langsung jadi &quot;Menengah&quot;, dan syarat ≥15 juta tidak pernah dicek. Akibatnya tidak akan pernah ada yang masuk &quot;Tinggi&quot;.</p>
 </details>
@@ -589,19 +590,19 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 </thead>
 <tbody><tr>
 <td>Hitung baris dengan syarat</td>
-<td><code>=COUNTIFS(range, kriteria, ...)</code></td>
+<td><code>=COUNTIFS(<wbr>range, kriteria, ...)</code></td>
 </tr>
 <tr>
 <td>Jumlahkan dengan syarat</td>
-<td><code>=SUMIFS(yang_dijumlah, range, kriteria, ...)</code></td>
+<td><code>=SUMIFS(<wbr>yang_dijumlah, range, kriteria, ...)</code></td>
 </tr>
 <tr>
 <td>Rata-rata dengan syarat</td>
-<td><code>=AVERAGEIFS(yang_dirata, range, kriteria, ...)</code></td>
+<td><code>=AVERAGEIFS(<wbr>yang_dirata, range, kriteria, ...)</code></td>
 </tr>
 <tr>
 <td>Terbesar/terkecil dengan syarat</td>
-<td><code>=MAXIFS(...)</code> / <code>=MINIFS(...)</code></td>
+<td><code class="utuh">=MAXIFS(...)</code> / <code class="utuh">=MINIFS(...)</code></td>
 </tr>
 <tr>
 <td>Kriteria dari sel</td>
@@ -609,19 +610,19 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 </tr>
 <tr>
 <td>Dua kategori</td>
-<td><code>=IF(syarat, &quot;A&quot;, &quot;B&quot;)</code></td>
+<td><code>=IF(<wbr>syarat, &quot;A&quot;, &quot;B&quot;)</code></td>
 </tr>
 <tr>
 <td>Banyak kategori</td>
-<td><code>=IFS(s1,&quot;A&quot;,s2,&quot;B&quot;,TRUE,&quot;C&quot;)</code></td>
+<td><code>=IFS(<wbr>s1,<wbr>&quot;A&quot;,<wbr>s2,<wbr>&quot;B&quot;,<wbr>TRUE,<wbr>&quot;C&quot;)</code></td>
 </tr>
 <tr>
 <td>Semua syarat / salah satu</td>
-<td><code>AND(...)</code> / <code>OR(...)</code></td>
+<td><code class="utuh">AND(...)</code> / <code class="utuh">OR(...)</code></td>
 </tr>
 <tr>
 <td>Ganti error</td>
-<td><code>=IFERROR(rumus, pengganti)</code></td>
+<td><code>=IFERROR(<wbr>rumus, pengganti)</code></td>
 </tr>
 </tbody></table></div>
 <p>Tiga kebiasaan yang membedakan analis yang teliti:</p>
@@ -638,12 +639,12 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 <p><strong>3.1</strong> Ada berapa baris data karyawan?</p>
 <p><strong>3.2</strong> Berapa karyawan yang masih aktif?</p>
 <p><strong>3.3</strong> Berapa karyawan yang sudah keluar (sepanjang data)?</p>
-<p><strong>3.4</strong> Berapa rata-rata gaji pokok karyawan aktif? Bandingkan dengan <strong>mediannya</strong> (petunjuk: median dengan syarat bisa memakai <code>=MEDIAN(FILTER(...))</code>, coba setelah <span class="terkunci">Lookup, tanggal, teks<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>). Apa artinya kalau rata-rata lebih besar dari median?</p>
+<p><strong>3.4</strong> Berapa rata-rata gaji pokok karyawan aktif? Bandingkan dengan <strong>mediannya</strong> (petunjuk: median dengan syarat bisa memakai <code class="utuh">=MEDIAN(FILTER(...))</code>, coba setelah <span class="terkunci">Lookup, tanggal, teks<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>). Apa artinya kalau rata-rata lebih besar dari median?</p>
 <p><strong>3.5</strong> Berapa karyawan aktif di departemen Sales?</p>
 <p><strong>3.6</strong> Berapa total gaji pokok per bulan untuk karyawan aktif IT? Berapa kira-kira biaya setahunnya (×12)?</p>
 <p><strong>3.7</strong> Berapa gaji pokok tertinggi di antara karyawan aktif level Staff?</p>
 <p><strong>3.8</strong> Berapa karyawan aktif dengan rating kinerja 4 atau 5?</p>
-<p><strong>3.9</strong> Buat kolom bantu <code>Kategori_Gaji</code> (≥15 juta &quot;Tinggi&quot;, ≥8 juta &quot;Menengah&quot;, sisanya &quot;Standar&quot;). Berapa karyawan aktif yang masuk kategori &quot;Menengah&quot;?</p>
+<p><strong>3.9</strong> Buat kolom bantu <code class="utuh">Kategori_Gaji</code> (≥15 juta &quot;Tinggi&quot;, ≥8 juta &quot;Menengah&quot;, sisanya &quot;Standar&quot;). Berapa karyawan aktif yang masuk kategori &quot;Menengah&quot;?</p>
 <p><strong>3.10</strong> Berapa rata-rata skor engagement karyawan aktif di Sales?</p>
 <p><strong>3.11</strong> Berapa rata-rata skor engagement karyawan aktif di IT?</p>
 <p><strong>3.12 (tabel)</strong> Buat tabel ringkasan: daftar 6 departemen di kolom A, lalu kolom headcount aktif, rata-rata gaji aktif, dan rata-rata engagement aktif. Pakai satu rumus per kolom yang disalin ke bawah (lihat langkah di bagian <a href="#membuat-tabel-ringkasan-dengan-referensi-campuran">Membuat tabel ringkasan dengan referensi campuran</a>). Bandingkan hasilnya dengan tabel 6.A di kunci.</p>
@@ -653,6 +654,6 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
     </main>
     <footer class="app-footer"><div class="wadah"><div class="kaki"><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a><nav aria-label="Kaki halaman"><a href="00-mulai-di-sini.html">Cara main</a><a href="kunci-jawaban.html">Kunci jawaban</a><a href="unduhan.html">Unduhan</a><a href="progres.html">Progres</a><a href="index.html#lengkap">Versi lengkap</a></nav></div><p>Materi belajar mandiri dari Santosa Academy. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
   </div>
-  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+  <script>try{var t=JSON.parse(localStorage.getItem('coba-bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
 </body>
 </html>

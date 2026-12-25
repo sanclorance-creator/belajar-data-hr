@@ -263,4 +263,4 @@ WHERE tanggal_keluar >= '2026-01-01'
 
 Untuk latihan di komputer sendiri, unduh [kantor.db](latihan/kantor.db) dan buka dengan **DB Browser for SQLite** (gratis). Untuk soal tambahan, coba SQLBolt, lalu HackerRank SQL dan LeetCode Database mulai dari tingkat Easy.
 
-Di pekerjaan, pembagiannya sering begini: SQL mengambil dan meringkas data, lalu hasilnya diolah lebih lanjut di Excel, Power BI, atau Python. Jalur berikutnya membahas yang terakhir: **[PY-01 Dasar Python](py-01-dasar-python.html)**.
+Di pekerjaan, pembagiannya sering begini: SQL mengambil dan meringkas data, lalu hasilnya diolah lebih lanjut di Excel, Power BI, atau Python. Petak Python membahas yang terakhir: **[PY-01 Dasar Python](py-01-dasar-python.html)**.

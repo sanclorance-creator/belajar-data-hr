@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rumus inti | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=a35ae0ff","./assets/catalog.js":"./assets/catalog.js?v=47052ddc","./assets/lab.js":"./assets/lab.js?v=8d73ac31","./assets/latihan.js":"./assets/latihan.js?v=ff4e30f8","./assets/level.js":"./assets/level.js?v=bfae738c","./assets/naik.js":"./assets/naik.js?v=1ddb21a2","./assets/page.js":"./assets/page.js?v=cf37d39d","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=aa9a2665","./assets/progress-core.js":"./assets/progress-core.js?v=b2114be9","./assets/proyek.js":"./assets/proyek.js?v=d5f81507","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=0e349c20","./assets/store.js":"./assets/store.js?v=0d415590","./assets/tamat.js":"./assets/tamat.js?v=4e9d77cd","./assets/ui.js":"./assets/ui.js?v=31277167"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=b853ea56","./assets/catalog.js":"./assets/catalog.js?v=47052ddc","./assets/lab.js":"./assets/lab.js?v=8d73ac31","./assets/latihan.js":"./assets/latihan.js?v=ff4e30f8","./assets/level.js":"./assets/level.js?v=bfae738c","./assets/naik.js":"./assets/naik.js?v=8de22e8a","./assets/page.js":"./assets/page.js?v=e1d24a5a","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=aa9a2665","./assets/progress-core.js":"./assets/progress-core.js?v=b2114be9","./assets/proyek.js":"./assets/proyek.js?v=d5f81507","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=0e349c20","./assets/store.js":"./assets/store.js?v=0d415590","./assets/tamat.js":"./assets/tamat.js?v=4db91ea2","./assets/ui.js":"./assets/ui.js?v=31277167"}}</script>
   <meta name="description" content="Tujuan modul: menguasai rumus yang dipakai di hampir setiap analisis: menghitung, menjumlah, merata-rata dengan syarat, dan membuat logika IF. Kalau kamu hanya sempat menguasai satu modul Excel, pilih modul ini.">
   <meta name="theme-color" content="#070808">
   <meta name="color-scheme" content="dark">
@@ -12,11 +12,11 @@
   <script src="assets/pindah.js?v=fc21dd3a"></script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=c16e37d0">
-  <link rel="stylesheet" href="assets/batu.css?v=75ee0f65">
+  <link rel="stylesheet" href="assets/batu.css?v=73595cd3">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
-  <link rel="modulepreload" href="assets/progress-core.js?v=b2114be9"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=47052ddc"><link rel="modulepreload" href="assets/level.js?v=bfae738c"><link rel="modulepreload" href="assets/batu.js?v=a35ae0ff">
+  <link rel="modulepreload" href="assets/progress-core.js?v=b2114be9"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=47052ddc"><link rel="modulepreload" href="assets/level.js?v=bfae738c"><link rel="modulepreload" href="assets/batu.js?v=b853ea56">
   <script type="module" src="assets/ui.js?v=31277167" blocking="render"></script>
-  <script type="module" src="assets/page.js?v=cf37d39d" blocking="render"></script>
+  <script type="module" src="assets/page.js?v=e1d24a5a" blocking="render"></script>
   <link rel="modulepreload" href="assets/quiz-core.js?v=24987825"><script type="module" src="assets/quiz.js?v=0e349c20" blocking="render"></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -288,7 +288,7 @@
 </tr>
 <tr>
 <td><span class="sel">Dibandingkan dengan tanggal</span></td>
-<td data-k="Kriteria"><span class="sel"><code>&quot;&gt;=&quot;&amp;DATE(<wbr>2026,<wbr>1,<wbr>1)</code></span></td>
+<td data-k="Kriteria"><span class="sel"><code>&quot;&gt;=&quot;&amp;DATE(<wbr>2026,1,1)</code></span></td>
 <td data-k="Contoh"><span class="sel">Keluar sejak awal 2026</span></td>
 </tr>
 </tbody></table></div>
@@ -471,10 +471,10 @@ Perlu dicek: absen tinggi ATAU engagement sangat rendah
 </blockquote>
 <h2 id="menghitung-menurut-rentang-tanggal">Menghitung menurut rentang tanggal<a class="heading-anchor" href="#menghitung-menurut-rentang-tanggal" aria-label="Tautan ke bagian Menghitung menurut rentang tanggal">#</a></h2>
 <p>Laporan bulanan hampir selalu butuh "berapa yang terjadi di bulan Juli". Pakai dua syarat pada kolom yang sama: mulai dari tanggal 1, dan sebelum tanggal 1 bulan berikutnya.</p>
-<pre class="lunak"><code>=COUNTIFS(<wbr>J:J,<wbr>&quot;&gt;=&quot;&amp;DATE(<wbr>2026,<wbr>7,<wbr>1), J:J,<wbr>&quot;&lt;&quot;&amp;DATE(<wbr>2026,<wbr>8,<wbr>1))</code></pre>
+<pre class="lunak"><code>=COUNTIFS(<wbr>J:J,<wbr>&quot;&gt;=&quot;&amp;DATE(<wbr>2026,7,1), J:J,<wbr>&quot;&lt;&quot;&amp;DATE(<wbr>2026,8,1))</code></pre>
 <p>Kolom J adalah Tanggal_Keluar, dan hasilnya <strong>5 orang</strong>. Dengan tanda <code class="utuh">&lt;</code> pada bulan berikutnya, kamu tidak perlu mengingat bulan mana yang 30 atau 31 hari.</p>
 <p>Untuk satu tabel berisi dua belas bulan, taruh tanggal 1 tiap bulan di kolom A, lalu geser batasnya dengan <code class="utuh">EDATE</code>:</p>
-<pre class="lunak"><code>B2  =COUNTIFS(<wbr>Karyawan!$J:$J,<wbr>&quot;&gt;=&quot;&amp;$A2, Karyawan!$J:$J,<wbr>&quot;&lt;&quot;&amp;EDATE(<wbr>$A2,<wbr>1))</code></pre>
+<pre class="lunak"><code>B2  =COUNTIFS(<wbr>Karyawan!$J:$J,<wbr>&quot;&gt;=&quot;&amp;$A2, Karyawan!$J:$J,<wbr>&quot;&lt;&quot;&amp;EDATE(<wbr>$A2,1))</code></pre>
 <p>Salin ke bawah. Kalau A3 diisi <code class="utuh">=EDATE(A2,1)</code>, seluruh tabel ikut bergeser saat kamu mengganti tanggal pertamanya.</p>
 <h2 id="sumproduct-saat-keluarga-ifs-tidak-cukup">SUMPRODUCT: saat keluarga IFS tidak cukup<a class="heading-anchor" href="#sumproduct-saat-keluarga-ifs-tidak-cukup" aria-label="Tautan ke bagian SUMPRODUCT: saat keluarga IFS tidak cukup">#</a></h2>
 <p><code class="utuh">COUNTIFS</code> hanya bisa "dan", tidak bisa "atau". <code class="utuh">SUMPRODUCT</code> mengalikan baris demi baris, lalu menjumlahkan. Syarat yang benar bernilai 1, yang salah bernilai 0.</p>

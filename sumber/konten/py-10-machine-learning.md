@@ -193,7 +193,7 @@ pi = permutation_importance(
 pd.Series(pi.importances_mean, X.columns).sort_values(ascending=False).round(3)
 ```
 
-Caranya sederhana: acak isi satu kolom, lalu lihat seberapa turun nilainya. Kolom yang diacak tapi nilainya tidak turun berarti tidak dipakai. Departemen dan engagement yang paling berpengaruh, cocok dengan temuan di jalur Excel dan SQL. Model yang alasannya masuk akal lebih mudah dipercaya, dan lebih mudah ditemukan salahnya.
+Caranya sederhana: acak isi satu kolom, lalu lihat seberapa turun nilainya. Kolom yang diacak tapi nilainya tidak turun berarti tidak dipakai. Departemen dan engagement yang paling berpengaruh, cocok dengan temuan di petak Excel dan SQL. Model yang alasannya masuk akal lebih mudah dipercaya, dan lebih mudah ditemukan salahnya.
 
 ## Memeriksa keadilan
 

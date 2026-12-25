@@ -21,7 +21,7 @@ Database adalah kumpulan **tabel**. Satu tabel mirip satu sheet: tiap baris satu
 | `rekrutmen` | Pelamar sepanjang 2026 | 240 |
 | `survei` | Jawaban survei engagement anonim | 250 |
 
-Nama kolomnya sama dengan di Excel, hanya ditulis huruf kecil: `nama`, `departemen`, `gaji_pokok`, `status`, dan seterusnya. Tabel `departemen` baru ada di jalur ini, dan akan dipakai di SQL-03.
+Nama kolomnya sama dengan di Excel, hanya ditulis huruf kecil: `nama`, `departemen`, `gaji_pokok`, `status`, dan seterusnya. Tabel `departemen` baru ada di petak ini, dan akan dipakai di SQL-03.
 
 ## 2. Query pertama
 

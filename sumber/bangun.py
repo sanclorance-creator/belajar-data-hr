@@ -42,7 +42,8 @@ NL = {j: len(v['level']) for j, v in K.JALUR.items()}
 BARU = ('pb', 'st', 'ed', 'mk', 'sl', 'ku')           # materinya memakai hitungan langsung dari data toko
 def lv_nama(j, lv): return K.JALUR[j]['level'][lv-1]
 def buka(h): return not DEMO or not h['jalur'] or h['level'] <= BUKA(h['jalur']) or (h['level'], h['nomor']) == (1, 1)
-KATA = {1: 'satu', 2: 'dua', 3: 'tiga', 4: 'empat', 5: 'lima', 6: 'enam'}
+KATA = dict(enumerate('nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas'.split()))
+KATA_BESAR = {n: f'{KATA[n-10]} belas'.capitalize() for n in range(12, 20)}
 
 def pilah(t):
     """Menyisakan bagian milik situs yang sedang dibangun, dan mengisi {{alamat:NAMA}} dari alamat.py."""
@@ -308,6 +309,15 @@ def peta_belajar():
 def tes_ulang():
     return ''.join(f'<li data-jalur="{j}"><b>{v["nama"]}</b><span>'+''.join(f'<a href="ujian.html?level={j}-l{i+1}">{l}</a>' if i < BUKA(j) else f'<span class="terkunci">{l}{GEMBOK}</span>' for i, l in enumerate(v['level']))+'</span></li>' for j, v in K.JALUR.items())
 
+def tabel_petak():
+    """Dipasang di halaman Cara main: sepuluh petak menurut kelompoknya, dengan level dan lamanya."""
+    s = '<div class="table-wrap"><table class="tabel-petak"><thead><tr><th>Petak</th><th>Kekuatannya</th><th class="num">Level</th><th class="num">Lama belajar</th></tr></thead><tbody>'
+    for k, nama, ket in K.KELOMPOK:
+        s += f'<tr class="tabel-petak__kelompok"><th colspan="4" scope="colgroup">{nama}</th></tr>'
+        for j, v in K.JALUR.items():
+            if v['kelompok'] == k: s += f'<tr data-jalur="{j}"><td><a href="{v["rumah"]}.html">{v["nama"]}</a></td><td>{v["kekuatan"]}</td><td class="num">{NL[j]}</td><td class="num">{round(sum(m["menit"] for m in MOD if m["jalur"]==j)/60)} jam</td></tr>'
+    return s+'</tbody></table></div>'
+
 def navigasi(slug):
     def link(h, no):
         c = ' is-current" aria-current="page' if h['slug']==slug else ''
@@ -393,7 +403,7 @@ def halaman_materi(h, G):
     if '\n===KUIS===\n' in isi: isi, soal = isi.split('\n===KUIS===\n')
     if h['slug'][:2] in BARU: isi, G = hitung_bonus(isi, G)
     if md: isi = dari_md(isi, h, G)
-    if h is KJ: isi += kunci_baru()
+    if h is KJ: isi = kunci_semua(isi)
     else: isi = sisipkan(isi, h, G)
     isi = re.sub(r'<h1>.*?</h1>\s*', '', isi, count=1, flags=re.S); judul = E(h['judul'])
     lead = re.search(r'<p><strong>Tujuan modul:</strong>\s*(.*?)</p>\s*', isi, re.S)
@@ -469,11 +479,21 @@ def daftar_proyek(L):
         s += f'<section aria-labelledby="pr-{t.lower()}"><h2 id="pr-{t.lower()}">{t}</h2><ul class="kisi-kartu kisi-kartu--dua">'+''.join(f'<li class="wb-card" data-proyek-kartu="{p["id"]}"><h3 class="wb-card__title"><a href="{p["slug"]}.html">{E(p["judul"])}</a></h3><p class="wb-card__summary">{E(p["ringkas"])}</p><p class="wb-card__meta">{p["jam"]}. {E(p["alat"])}.</p><p class="wb-card__status" data-status>Belum dimulai</p></li>' for p in L if p['tingkat']==t)+'</ul></section>'
     return s
 
-def kunci_baru():
-    s=''
-    for k in K.JALUR:
-        for kode,judul,L,m in sorted(KUNCI.get(k,[]), key=lambda x: x[0]):
-            s += f'<h2>{kode} {E(judul)}</h2>' + ''.join(f'<div class="jwb" data-soal="{m} {no}"><p><strong>Soal {no.split(".")[-1]}</strong></p>{q}<details><summary>Lihat jawaban</summary>{a}</details></div>' for no,q,a in L)
+KUNCI_LAMA = {'da-03-rumus-inti-sheet-karyawan': 'da-03', 'da-04-lookup-tanggal-teks': 'da-04', 'da-05-data-cleaning-sheet-data-kotor': 'da-05', 'da-06-pivottable-sheet-karyawan': 'da-06',
+ 'hr-02-hr-07-rekrutmen-sheet-rekrutmen': 'hr-02', 'hr-06-hr-07-survei-engagement-sheet-survei': 'hr-06', 'da-08-statistik': 'da-08'}
+def kunci_semua(isi):
+    """Satu bagian per petak. Jawaban modul Excel yang lama ditulis di konten/kunci-jawaban.html, sisanya dikumpulkan dari modulnya."""
+    kepala, *P = re.split(r'(?=<h2 id=")', isi); lama = {}
+    for p in P: i = re.match(r'<h2 id="([^"]+)">', p)[1]; lama[KUNCI_LAMA[i]] = (i, p.split('</h2>', 1)[1])
+    s = kepala
+    for j in K.JALUR:
+        baru = {m: (kode, judul, L) for kode, judul, L, m in KUNCI.get(j, [])}; t = ''
+        for h in MOD:
+            m = h['slug'][:5]
+            if h['jalur'] != j or m not in lama and m not in baru: continue
+            i, badan = lama.get(m, (f'kunci-{m}', '')); L = baru[m][2] if m in baru else []
+            t += f'<h3 id="{i}">{E(h["judul"])}</h3>'+badan+''.join(f'<div class="jwb" data-soal="{m} {no}"><p><strong>Soal {no.split(".")[-1]}</strong></p>{q}<details><summary>Lihat jawaban</summary>{a}</details></div>' for no, q, a in L)
+        if t: s += f'<h2 id="kunci-{j}">{NAMA[j]}</h2>'+t
     return s
 
 JUDUL = {'index':('Belajar Data &amp; HR: sepuluh petak, sepuluh batu','Excel, SQL, Python, Power BI, Statistik, EDA, HR, Marketing, Sales, dan Keuangan. Tiap petak berdiri sendiri, dari dasar sampai bisa dipakai kerja.'),
@@ -534,11 +554,11 @@ def peta():
     s = ''
     def judul(m): return f'<a href="{m["slug"]}.html">{E(m["judul"])}</a>' if buka(m) else E(m['judul'])
     for k, nama, ket in K.KELOMPOK:
-        s += f'<section class="isi-petak" aria-labelledby="ip-{k}"><h3 id="ip-{k}">{nama}</h3><ul>'
-        for j, v in K.JALUR.items():
-            if v['kelompok'] != k: continue
+        P = [(j, v) for j, v in K.JALUR.items() if v['kelompok'] == k]
+        s += f'<section class="isi-petak" style="--n:{len(P)}" aria-labelledby="ip-{k}"><div class="isi-petak__nama"><h3 id="ip-{k}">{nama}</h3><p>{ket}</p></div><ul class="isi-petak__baris">'
+        for j, v in P:
             L = [m for m in MOD if m['jalur']==j]; n = sum(map(buka, L))
-            s += f'<li data-jalur="{j}">{kecil(j, 4)}<div><h4>{v["nama"]}</h4><p>{len(L)} modul, {jam(L)} jam. <b>{KATA[n].capitalize()} modul gratis.</b></p><ul>{"".join(f"<li>{judul(m)}</li>" for m in L)}</ul></div></li>'
+            s += f'<li data-jalur="{j}"><div class="isi-petak__kepala">{kecil(j, 4)}<div><h4><a href="{RUMAH[j]}.html">{v["nama"]}</a></h4><p>{len(L)} modul, {jam(L)} jam</p><p class="isi-petak__gratis">{KATA[n].capitalize()} gratis</p></div></div><ul>{"".join(f"<li>{judul(m)}</li>" for m in L)}</ul></li>'
         s += '</ul></section>'
     return s
 def banding(isi):
@@ -552,7 +572,7 @@ def banding(isi):
 def beli(isi):
     """Kotak pembelian. Tanpa nomor WhatsApp, versi lengkapnya ditulis belum dibuka. Tanpa harga, tombolnya jadi Tanya."""
     besar = lambda t: f'<p class="tawar__harga">{t}</p>'
-    if not isi['wa']: return besar('Belum dibuka')+f'<p class="tawar__tunggu">Sambil menunggu, level Beginner bisa kamu kerjakan sampai selesai.</p><p class="tawar__aksi"><a class="btn btn--primary btn--lg" href="{MOD[0]["slug"]}.html">Mulai dari Excel</a></p>'
+    if not isi['wa']: return besar('Belum dibuka')+f'<p class="tawar__tunggu">Sambil menunggu, empat level Beginner bisa kamu kerjakan sampai selesai.</p><p class="tawar__aksi"><a class="btn btn--primary btn--lg" href="excel.html">Mulai dari Excel</a></p>'
     harga = besar(E(isi['harga'])+(f'<small>{E(isi["harga_ket"])}</small>' if isi['harga_ket'] else '')) if isi['harga'] else ''
     langkah = ('Kirim pesan lewat tombol di bawah.', 'Setelah pembayaran diterima, kamu mendapat tautan dan kode akses atas namamu.', 'Buka tautannya sekali, dan semua level langsung terbuka.')
     return harga+'<ol>'+''.join(f'<li>{x}</li>' for x in langkah)+f'</ol><p class="tawar__aksi"><a class="btn btn--primary btn--lg" href="https://wa.me/{isi["wa"]}?text={urllib.parse.quote(isi["pesan"])}" target="_blank" rel="noopener">{"Beli" if isi["harga"] else "Tanya"} lewat WhatsApp</a></p>'
@@ -560,7 +580,7 @@ def halaman_penawaran():
     isi = tomllib.loads((S/'penawaran/isi.toml').read_text('utf8')); kosong = [k for k in ('harga','wa') if not isi[k]]
     if kosong: print('masih kosong di sumber/penawaran/isi.toml:', ', '.join(kosong))
     proyeknya = ''.join(f'<li><b>{E(p["judul"])}</b><span>{p["tingkat"]}, {p["jam"]}</span></li>' for t in ('Junior','Intermediate','Senior') for p in PROYEK if p['tingkat']==t)
-    d = dict(slot=beranda(), coba=coba(), peta=peta(), n_modul=str(len(MOD)), n_gratis=str(sum(map(buka, MOD))), dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, banding=banding(isi), beli=beli(isi))
+    d = dict(slot=beranda(), coba=coba(), peta=peta(), n_modul=str(len(MOD)), n_gratis_kata=KATA_BESAR[sum(map(buka, MOD))], dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, banding=banding(isi), beli=beli(isi))
     u = pilah((S/'penawaran/index.html').read_text('utf8')); u = re.sub(r'\{\{(\w+)\}\}', lambda m: d[m[1]], u)
     rakit('index', 'Belajar Data &amp; HR: sepuluh petak dari Excel sampai Keuangan', 'Materi belajar mandiri berbahasa Indonesia dengan latihan yang langsung diperiksa. Tiap petak bisa dicoba gratis, tanpa daftar.', '', u, skrip='<script type="module" src="assets/lab.js"></script><script type="module" src="assets/jual.js"></script>')
 
@@ -579,7 +599,7 @@ def bangun(hanya=None):
     global DB, TOKO
     if DEMO: siapkan_demo()
     else: buat_db.buat(); buat_data.api(); buat_data.bulanan(); buat_data.proyek(); buat_bisnis.buat()
-    DB = sqlite3.connect(AKAR/'latihan/kantor.db'); TOKO = sqlite3.connect(f'file:{AKAR}/latihan/toko-online.db?mode=ro', uri=True); G = gambar.semua()
+    DB = sqlite3.connect(AKAR/'latihan/kantor.db'); TOKO = sqlite3.connect(f'file:{AKAR}/latihan/toko-online.db?mode=ro', uri=True); G = gambar.semua() | dict(tabel_petak=tabel_petak(), jam_total=str(round(sum(m['menit'] for m in MOD)/60)), bulan_total=KATA[round(sum(m['menit'] for m in MOD)/60/5/4.35)])
     kurang = [h['slug'] for h in MOD if not any((S/f'konten/{h["slug"]}{x}').exists() for x in ('.md','.html'))]
     for j in K.JALUR:
         for lv in range(1,BUKA(j)+1):
@@ -715,7 +735,7 @@ def untuk_hp():
         b = re.sub('\x00(\\d+)\x00', lambda m: simpan[int(m[1])], b)
         b = re.sub(r'(?<!>)<code>([^<\n]{1,22})</code>|(?<=[^e]>)<code>([^<\n]{1,22})</code>', lambda m: f'<code class="utuh">{m[1] or m[2]}</code>', b)
         # rumus panjang: utamakan turun baris setelah koma atau kurung buka, bukan di tengah kata
-        b = re.sub(r'(?<!>)<code>([^<\n]{23,})</code>|(?<=[^e]>)<code>([^<\n]{23,})</code>', lambda m: '<code>'+re.sub(r'([,(|])(?=\S)', r'\1<wbr>', m[1] or m[2])+'</code>', b)
+        b = re.sub(r'(?<!>)<code>([^<\n]{23,})</code>|(?<=[^e]>)<code>([^<\n]{23,})</code>', lambda m: '<code>'+re.sub(r'([,(|])(?=\S)(?<!\d,(?=\d))', r'\1<wbr>', m[1] or m[2])+'</code>', b)
         n += b.count('table-wrap tumpuk'); f.write_text(t.replace(a[0], b), 'utf8')
     print('tabel yang jadi kartu di HP:', n)
 

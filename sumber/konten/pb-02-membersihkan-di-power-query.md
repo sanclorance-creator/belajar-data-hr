@@ -12,7 +12,7 @@ ringkas: Memeriksa mutu kolom, membaca tanggal Indonesia, dan membuat langkah pe
 
 Setiap memuat file ada dua tombol. **Load** memasukkan data apa adanya. **Transform Data** membuka Power Query dulu. Kalau kamu belum pernah melihat isi filenya, selalu pilih yang kedua.
 
-Power Query di Power BI sama dengan yang ada di Excel. Kalau modul [Power Query](da-10-power-query.html) di jalur Excel sudah kamu selesaikan, bagian awal ini tinggal pengulangan.
+Power Query di Power BI sama dengan yang ada di Excel. Kalau modul [Power Query](da-10-power-query.html) di petak Excel sudah kamu selesaikan, bagian awal ini tinggal pengulangan.
 
 1. **Get data > Text/CSV**, pilih `pesanan.csv`. Pemisahnya titik koma, dan biasanya terbaca otomatis.
 2. Pilih **Transform Data**.

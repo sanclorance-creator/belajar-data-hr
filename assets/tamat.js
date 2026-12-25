@@ -1,7 +1,7 @@
-// Animasi empat batu lengkap: cincin datang dari empat penjuru, berputar makin rapat, meledak jadi cahaya, lalu berjajar.
+// Animasi saat batu keempat jadi cincin, dan sekali lagi saat kesepuluhnya jadi: cincin datang dari segala penjuru, berputar makin rapat, meledak jadi cahaya, lalu berjajar.
 import { JALUR } from './catalog.js'
 
-let URUT = [] // empat petak pertama yang batunya jadi cincin
+let URUT = [], N = 4 // petak yang cincinnya tampil: empat yang pertama jadi, atau semuanya
 const WARNA = { da: [25, 201, 139], sq: [74, 130, 255], py: [255, 156, 26], pb: [232, 190, 40], st: [160, 104, 255], ed: [40, 200, 224], hr: [255, 82, 56], mk: [255, 84, 150], sl: [168, 214, 40], ku: [168, 192, 232] }
 const DIAM = 2 // dari 13 bingkai ayunan (kisi 4 x 4, tiap 5 derajat), nomor yang posisinya sama dengan gambar diam
 const rgba = (w, a) => 'rgba(' + w[0] + ',' + w[1] + ',' + w[2] + ',' + a + ')'
@@ -20,25 +20,27 @@ let aktif = false
 export async function tamat(h) {
   if (aktif || h.cincin < 4) return
   aktif = true
-  URUT = Object.values(h.jalur).filter(j => j.tamat).slice(0, 4).map(j => j.jalur)
+  const semua = h.cincin === Object.keys(JALUR).length
+  URUT = Object.values(h.jalur).filter(j => j.tamat).slice(0, semua ? 10 : 4).map(j => j.jalur)
+  N = URUT.length
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const d = el('dialog', 'tamat')
+  const d = el('dialog', semua ? 'tamat tamat--semua' : 'tamat')
   d.setAttribute('aria-labelledby', 'tamat-judul')
   const kanvas = el('canvas')
   kanvas.setAttribute('aria-hidden', 'true')
   const tutup = el('button', 'btn btn--ghost btn--sm tamat__tutup', 'Tutup')
   tutup.type = 'button'
   const teks = el('div', 'tamat__teks')
-  const judul = el('h2', '', 'Empat batu, lengkap.')
+  const judul = el('h2', '', semua ? 'Sepuluh batu, lengkap.' : 'Empat batu, empat cincin.')
   judul.id = 'tamat-judul'
   const jam = Math.round(h.menit / 60)
-  const ket = el('p', '', URUT.map(j => JALUR[j].nama).join(', ').replace(/, ([^,]*)$/, ', dan $1') + ' sudah di tanganmu. ' + h.kuasai + ' modul, sekitar ' + jam + ' jam belajar, selesai ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.')
+  const ket = el('p', '', (semua ? 'Semua petak' : URUT.map(j => JALUR[j].nama).join(', ').replace(/, ([^,]*)$/, ', dan $1')) + ' sudah di tanganmu. ' + h.kuasai + ' modul, sekitar ' + jam + ' jam belajar, selesai ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.')
   const aksi = el('div', 'baris-aksi')
   const ulang = el('button', 'btn btn--ghost', 'Putar lagi')
   ulang.type = 'button'
   const simpan = el('button', 'btn btn--primary', 'Simpan gambar')
   simpan.type = 'button'
-  simpan.onclick = () => kanvas.toBlob(b => { const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'empat-batu.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) })
+  simpan.onclick = () => kanvas.toBlob(b => { const a = el('a'); a.href = URL.createObjectURL(b); a.download = semua ? 'sepuluh-batu.png' : 'empat-batu.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) })
   aksi.append(simpan, ulang)
   teks.append(judul, ket, aksi)
   d.append(kanvas, tutup, teks)
@@ -90,12 +92,12 @@ export async function tamat(h) {
   function posisi(i, t) {
     const pusatX = L / 2, pusatY = T * 0.44
     const besar = Math.min(L, T) * 0.31
-    const sudut = -Math.PI * 0.75 + i * Math.PI / 2
+    const sudut = -Math.PI * 0.75 + i * 2 * Math.PI / N
     const a = sudut + (t < DATANG ? 0.35 * t : 0.35 * DATANG + 0.35 * (t - DATANG) + 1.55 * Math.max(0, t - DATANG) ** 2)
     const masuk = mulus(jepit(t / DATANG))
     const rapat = mulus(jepit((t - 2.6) / (PUTAR - 2.6)))
     const rad = besar * (1 + 2.6 * (1 - masuk)) * (1 - 0.93 * rapat)
-    return { x: pusatX + Math.cos(a) * rad * 1.18, y: pusatY + Math.sin(a) * rad, s: Math.min(L, T) * (0.27 - 0.1 * rapat) }
+    return { x: pusatX + Math.cos(a) * rad * 1.18, y: pusatY + Math.sin(a) * rad, s: Math.min(L, T) * (0.27 - 0.1 * rapat) * (N > 4 ? 0.68 : 1) }
   }
   function awal() {
     jejak = Object.fromEntries(URUT.map(j => [j, []]))
@@ -105,7 +107,7 @@ export async function tamat(h) {
   }
   function debu(t) {
     for (let i = 0; i < 46; i++) {
-      const w = WARNA[URUT[i % 4]]
+      const w = WARNA[URUT[i % N]]
       const x = ((Math.sin(i * 91.7) * 0.5 + 0.5) * L + t * (5 + i % 7)) % L
       const y = ((Math.cos(i * 57.3) * 0.5 + 0.5) * T - t * (7 + i % 5) + T * 9) % T
       c.fillStyle = rgba(w, 0.24 + 0.24 * Math.sin(t * 1.4 + i))
@@ -113,18 +115,19 @@ export async function tamat(h) {
     }
   }
   function gambarJajar(t) {
-    const n = L < 700 ? 2 : 4
-    const s = n === 4 ? Math.min(L / 4.3, T * 0.5) : Math.min(L / 2.1, T * 0.29)
-    const y0 = n === 4 ? T * 0.36 : T * 0.2
+    const sempit = L < 700, n = N > 4 ? (sempit ? 3 : 5) : sempit ? 2 : 4, baris = Math.ceil(N / n) // kolom dan baris saat berjajar
+    const s = Math.min(L / (n + (sempit ? 0.1 : 0.3)), T * (N > 4 ? (sempit ? 0.17 : 0.31) : sempit ? 0.29 : 0.5))
+    const y0 = N > 4 ? T * (sempit ? 0.1 : 0.2) : T * (sempit ? 0.2 : 0.36)
     URUT.forEach((j, i) => {
-      const k = pantul(jepit((t - LEDAK - 0.25 - i * 0.11) / 1.15))
-      const x1 = n === 4 ? L / 2 + (i - 1.5) * s * 1.03 : L / 2 + (i % 2 - 0.5) * s
-      const y1 = n === 4 ? y0 : y0 + Math.floor(i / 2) * s * 0.95
+      const tunda = i * (N > 4 ? 0.06 : 0.11), b = Math.floor(i / n), isi = b < baris - 1 ? n : N - b * n // banyak cincin di baris ini
+      const k = pantul(jepit((t - LEDAK - 0.25 - tunda) / 1.15))
+      const x1 = L / 2 + (i % n - (isi - 1) / 2) * s * (sempit ? 1 : 1.03)
+      const y1 = y0 + b * s * 0.95
       const x = L / 2 + (x1 - L / 2) * k, y = T * 0.44 + (y1 - T * 0.44) * k + Math.sin(t * 1.1 + i) * 5
       c.globalCompositeOperation = 'lighter'
       cahaya(x, y, s * 0.82, WARNA[j], 0.42 * jepit(k) + 0.06 * Math.sin(t * 1.7 + i * 1.3))
       c.globalCompositeOperation = 'source-over'
-      const u = t - LEDAK - 0.1 - i * 0.11
+      const u = t - LEDAK - 0.1 - tunda
       cincin(j, x, y, s * jepit(k, 0, 1.15), DIAM + 9 * (1 - mulus(jepit(u / 1.55))), -6.283 * (1 - jepit(u / 1.5)) ** 3, 1, ayun ? jepit((u - 1.5) / 0.3) : 1)
     })
   }
@@ -160,10 +163,10 @@ export async function tamat(h) {
         cincin(j, p.x, p.y, p.s, 6 + 5.8 * Math.sin(t * 2.6 + i * 1.57), guling, jepit(t / 0.6) * pudar)
       })
     } else {
-      serpih ??= Array.from({ length: L < 700 ? 130 : 260 }, (_, i) => { const a = Math.random() * 6.283, v = 180 + Math.random() ** 2 * 1250; return { a, v, w: WARNA[URUT[i % 4]], b: 2 + Math.random() * 5, p: Math.random() * 6, m: 1.2 + Math.random() * 1.9 } })
+      serpih ??= Array.from({ length: L < 700 ? 130 : 260 }, (_, i) => { const a = Math.random() * 6.283, v = 180 + Math.random() ** 2 * 1250; return { a, v, w: WARNA[URUT[i % N]], b: 2 + Math.random() * 5, p: Math.random() * 6, m: 1.2 + Math.random() * 1.9 } })
       const u = t - LEDAK
       URUT.forEach((j, i) => {
-        const p = jepit((u - i * 0.09) / 1.5)
+        const p = jepit((u - i * 0.36 / N) / 1.5)
         if (p <= 0 || p >= 1) return
         c.strokeStyle = rgba(WARNA[j], (1 - p) ** 1.6 * 0.95)
         c.lineWidth = 3 + 26 * (1 - p) ** 2

@@ -123,7 +123,7 @@ export function pasangSenter() {
 
 // Gambar batu yang belum sampai muncul perlahan begitu selesai diunduh. Yang sudah ada di simpanan browser langsung tampil.
 export function pasangMenyusul() {
-  for (const g of document.querySelectorAll('.batu__siang, .peta__sel img')) {
+  for (const g of document.querySelectorAll('.batu__siang, .isi-petak__kepala img')) {
     if (g.complete) continue
     g.classList.add('is-menyusul')
     const tampil = () => g.classList.remove('is-menyusul')

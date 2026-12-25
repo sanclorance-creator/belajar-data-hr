@@ -39,7 +39,7 @@ function gantiBatu(h) {
     }
     b.style.setProperty('--tembus', j.maju)
   }
-  try { localStorage.setItem('bdh:tahap', JSON.stringify(Object.fromEntries(Object.values(h.jalur).map(j => [j.jalur, j.tahap])))) } catch { /* mode privat */ }
+  try { localStorage.setItem('coba-bdh:tahap', JSON.stringify(Object.fromEntries(Object.values(h.jalur).map(j => [j.jalur, j.tahap])))) } catch { /* mode privat */ }
 }
 
 const ketTahap = j => {
@@ -71,6 +71,7 @@ function beranda(state, h) {
   const lengkap = byId('empat-lengkap')
   if (lengkap) {
     lengkap.hidden = h.cincin < 4
+    byId('jml-cincin').textContent = ['empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'][h.cincin - 4] ?? 'empat'
     byId('cincinmu').replaceChildren(...Object.values(h.jalur).filter(j => j.tamat).map(j => {
       const li = el('li', 'is-punya')
       const img = el('img')
@@ -185,7 +186,7 @@ function materi(state, h) {
 // ---------- proyek ----------
 function kartuProyek(state) {
   let kerja = {}
-  try { kerja = JSON.parse(localStorage.getItem('bdh:proyek')) ?? {} } catch { /* mode privat */ }
+  try { kerja = JSON.parse(localStorage.getItem('coba-bdh:proyek')) ?? {} } catch { /* mode privat */ }
   for (const p of PROYEK) {
     const k = document.querySelector('[data-proyek-kartu="' + p.id + '"]')
     const c = kerja[p.id]
@@ -303,14 +304,14 @@ function perbarui(state) {
   return h
 }
 
-// Bandingkan sebelum dan sesudah: kabar kecil untuk satu langkah, dialog untuk naik level, animasi penuh saat batu keempat jadi cincin.
+// Bandingkan sebelum dan sesudah: kabar kecil untuk satu langkah, dialog untuk naik level, animasi penuh saat batu keempat dan kesepuluh jadi cincin.
 let lalu = perbarui(store.getState())
 store.subscribe(state => {
   const kini = perbarui(state)
   if (document.prerendering) { lalu = kini; return }
   const naik = Object.values(kini.jalur).find(j => j.tahap > lalu.jalur[j.jalur].tahap)
   const maju = Object.values(kini.jalur).find(j => j.langkah > lalu.jalur[j.jalur].langkah)
-  const lengkap = kini.cincin >= 4 && lalu.cincin < 4
+  const lengkap = [4, Object.keys(JALUR).length].some(n => kini.cincin >= n && lalu.cincin < n)
   const dari = naik && lalu.jalur[naik.jalur]
   lalu = kini
   if (slug === 'progres') return
@@ -391,7 +392,7 @@ if (slug === 'progres') {
   byId('progress-reset').onclick = () => {
     if (!confirm('Hapus semua progres di perangkat ini?')) return
     store.reset()
-    try { Object.keys(localStorage).filter(k => /^bdh:(kuis|jalan|praktik|proyek|latihan:|lab:)/.test(k)).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
+    try { Object.keys(localStorage).filter(k => /^coba-bdh:(kuis|jalan|praktik|proyek|latihan:|lab:)/.test(k)).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
     pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
 }

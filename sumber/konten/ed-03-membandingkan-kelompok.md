@@ -50,7 +50,7 @@ Ada tiga kemungkinan setelah memecah data:
 
 Tiap bulan, ambil tiga tenaga penjual dengan pencapaian terendah. Tidak ada pelatihan, tidak ada teguran. Lihat saja bulan berikutnya:
 
-[[batang Pencapaian target tiga terendah dan tiga tertinggi, lalu bulan berikutnya (%) | REGR | 0 | Tiga terendah;Bulan berikutnya  | Rata-rata sepuluh pasang bulan di sheet Tim_Sales.]]
+[[batang Pencapaian target tiga terendah dan tiga tertinggi, lalu bulan berikutnya (%) | REGR | 0 | Tiga terendah;Terendah, bulan berikutnya | Rata-rata sepuluh pasang bulan di sheet Tim_Sales.]]
 
 Yang terendah naik dari {{=REGR.iloc[0]|0}}% ke {{=REGR.iloc[1]|0}}%. Yang tertinggi turun dari {{=REGR.iloc[2]|0}}% ke {{=REGR.iloc[3]|0}}%. Tanpa sebab apa pun. Bulan yang sangat buruk biasanya sebagian memang karena sial, dan kesialan jarang datang dua kali berturut-turut.
 

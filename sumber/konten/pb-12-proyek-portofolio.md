@@ -75,7 +75,7 @@ Tanya angka mana dan dibanding sumber apa. Samakan definisi dan periodenya, lalu
 
 ## Sertifikasi
 
-Ujian resminya bernama **PL-300: Microsoft Power BI Data Analyst**. Isinya empat bagian: menyiapkan data, membuat model, dan membuat visual masing-masing 25 sampai 30 persen, lalu mengelola dan mengamankan 15 sampai 20 persen. Nilai lulusnya 700. Jalur ini sudah menyentuh sebagian besar materinya, kecuali Copilot, DirectLake, dan sebagian pengelolaan service yang butuh akun kerja.
+Ujian resminya bernama **PL-300: Microsoft Power BI Data Analyst**. Isinya empat bagian: menyiapkan data, membuat model, dan membuat visual masing-masing 25 sampai 30 persen, lalu mengelola dan mengamankan 15 sampai 20 persen. Nilai lulusnya 700. Petak ini sudah menyentuh sebagian besar materinya, kecuali Copilot, DirectLake, dan sebagian pengelolaan service yang butuh akun kerja.
 
 Sertifikat menolong lolos penyaringan awal, terutama kalau belum punya pengalaman kerja. Tapi kalau harus memilih satu, dashboard yang bisa kamu jelaskan lebih kuat. Baca [panduan resminya](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300) sebelum mendaftar, karena isinya diperbarui berkala.
 

@@ -16,7 +16,7 @@ Untuk menghitung penjualan per kategori per kota, cara lamanya menambah kolom VL
 
 {{gambar:da_bintang}}
 
-Dalam model, tiap tabel tetap di tempatnya dan dihubungkan dengan garis. Bentuknya sama dengan *star schema* di jalur SQL: satu tabel fakta di tengah, dan tabel keterangan di sekelilingnya.
+Dalam model, tiap tabel tetap di tempatnya dan dihubungkan dengan garis. Bentuknya sama dengan *star schema* di petak SQL: satu tabel fakta di tengah, dan tabel keterangan di sekelilingnya.
 
 ## Membangun modelnya
 

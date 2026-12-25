@@ -6,7 +6,7 @@ ringkas: Membedah masalah jadi pohon pertanyaan, menguji ide dengan uji A/B, dan
 
 **Tujuan modul:** menutup jarak antara analisis yang benar dan analisis yang mengubah sesuatu. Ini keahlian yang membedakan analis senior: mengurai masalah yang kabur, menguji ide sebelum uangnya habis, dan menulis rekomendasi yang disetujui.
 
-Kasusnya diambil dari modul Model data dan DAX: penjualan cabang Purwakarta turun 17,5 persen, sementara cabang lain tumbuh. Datanya di [latihan-penjualan.xlsx](latihan/latihan-penjualan.xlsx).
+Kasusnya satu jaringan grosir. Penjualan cabang Purwakarta turun 17,5 persen, sementara cabang lain tumbuh. Datanya di [latihan-penjualan.xlsx](latihan/latihan-penjualan.xlsx).
 
 ## Mulai dari keputusannya
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lookup, tanggal, teks | Excel</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=a35ae0ff","./assets/catalog.js":"./assets/catalog.js?v=47052ddc","./assets/lab.js":"./assets/lab.js?v=8d73ac31","./assets/latihan.js":"./assets/latihan.js?v=ff4e30f8","./assets/level.js":"./assets/level.js?v=bfae738c","./assets/naik.js":"./assets/naik.js?v=1ddb21a2","./assets/page.js":"./assets/page.js?v=cf37d39d","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=aa9a2665","./assets/progress-core.js":"./assets/progress-core.js?v=b2114be9","./assets/proyek.js":"./assets/proyek.js?v=d5f81507","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=0e349c20","./assets/store.js":"./assets/store.js?v=0d415590","./assets/tamat.js":"./assets/tamat.js?v=4e9d77cd","./assets/ui.js":"./assets/ui.js?v=31277167"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=b853ea56","./assets/catalog.js":"./assets/catalog.js?v=47052ddc","./assets/lab.js":"./assets/lab.js?v=8d73ac31","./assets/latihan.js":"./assets/latihan.js?v=ff4e30f8","./assets/level.js":"./assets/level.js?v=bfae738c","./assets/naik.js":"./assets/naik.js?v=8de22e8a","./assets/page.js":"./assets/page.js?v=e1d24a5a","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=aa9a2665","./assets/progress-core.js":"./assets/progress-core.js?v=b2114be9","./assets/proyek.js":"./assets/proyek.js?v=d5f81507","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=0e349c20","./assets/store.js":"./assets/store.js?v=0d415590","./assets/tamat.js":"./assets/tamat.js?v=4db91ea2","./assets/ui.js":"./assets/ui.js?v=31277167"}}</script>
   <meta name="description" content="Tujuan modul: mengambil data dari tabel lain (lookup), menghitung usia dan masa kerja, mengolah teks, dan memakai rumus dinamis modern (UNIQUE, FILTER, SORT).">
   <meta name="theme-color" content="#070808">
   <meta name="color-scheme" content="dark">
@@ -12,11 +12,11 @@
   <script src="assets/pindah.js?v=fc21dd3a"></script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=c16e37d0">
-  <link rel="stylesheet" href="assets/batu.css?v=75ee0f65">
+  <link rel="stylesheet" href="assets/batu.css?v=73595cd3">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
-  <link rel="modulepreload" href="assets/progress-core.js?v=b2114be9"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=47052ddc"><link rel="modulepreload" href="assets/level.js?v=bfae738c"><link rel="modulepreload" href="assets/batu.js?v=a35ae0ff">
+  <link rel="modulepreload" href="assets/progress-core.js?v=b2114be9"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=47052ddc"><link rel="modulepreload" href="assets/level.js?v=bfae738c"><link rel="modulepreload" href="assets/batu.js?v=b853ea56">
   <script type="module" src="assets/ui.js?v=31277167" blocking="render"></script>
-  <script type="module" src="assets/page.js?v=cf37d39d" blocking="render"></script>
+  <script type="module" src="assets/page.js?v=e1d24a5a" blocking="render"></script>
   <link rel="modulepreload" href="assets/quiz-core.js?v=24987825"><script type="module" src="assets/quiz.js?v=0e349c20" blocking="render"></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -274,29 +274,29 @@
 <tr>
 <td><span class="sel"><code class="utuh">EOMONTH(tgl,0)</code></span></td>
 <td data-k="Hasil"><span class="sel">Akhir bulan</span></td>
-<td data-k="Contoh"><span class="sel"><code>=EOMONTH(<wbr>DATE(<wbr>2020,<wbr>3,<wbr>1),<wbr>0)</code></span></td>
+<td data-k="Contoh"><span class="sel"><code>=EOMONTH(<wbr>DATE(<wbr>2020,3,1),<wbr>0)</code></span></td>
 <td data-k="Hasil contoh"><span class="sel">31 Mar 2020</span></td>
 </tr>
 <tr>
 <td><span class="sel"><code>NETWORKDAYS(<wbr>awal,<wbr>akhir,<wbr>[libur])</code></span></td>
 <td data-k="Hasil"><span class="sel">Jumlah hari kerja (Senin–Jumat), bisa dikurangi daftar libur</span></td>
-<td data-k="Contoh"><span class="sel"><code>=NETWORKDAYS(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>DATE(<wbr>2026,<wbr>12,<wbr>31))</code></span></td>
+<td data-k="Contoh"><span class="sel"><code>=NETWORKDAYS(<wbr>DATE(<wbr>2026,12,1),<wbr>DATE(<wbr>2026,12,31))</code></span></td>
 <td data-k="Hasil contoh"><span class="sel">23</span></td>
 </tr>
 <tr>
 <td><span class="sel"><code>TEXT(<wbr>tgl,<wbr>&quot;mmmm yyyy&quot;)</code></span></td>
 <td data-k="Hasil"><span class="sel">Tanggal jadi teks</span></td>
-<td data-k="Contoh"><span class="sel"><code>=TEXT(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;mmmm yyyy&quot;)</code></span></td>
+<td data-k="Contoh"><span class="sel"><code>=TEXT(<wbr>DATE(<wbr>2026,12,1),<wbr>&quot;mmmm yyyy&quot;)</code></span></td>
 <td data-k="Hasil contoh"><span class="sel">December 2026</span></td>
 </tr>
 <tr>
 <td><span class="sel"><code class="utuh">WEEKDAY(tgl,2)</code></span></td>
 <td data-k="Hasil"><span class="sel">Hari ke berapa (1 = Senin)</span></td>
-<td data-k="Contoh"><span class="sel"><code>=WEEKDAY(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>2)</code></span></td>
+<td data-k="Contoh"><span class="sel"><code>=WEEKDAY(<wbr>DATE(<wbr>2026,12,1),<wbr>2)</code></span></td>
 <td data-k="Hasil contoh"><span class="sel">2 (Selasa)</span></td>
 </tr>
 </tbody></table></div>
-<p>Contoh NETWORKDAYS dengan libur: kalau sel <code class="utuh">X1</code> berisi tanggal 25 Desember 2026 (Jumat), <code>=NETWORKDAYS(<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>DATE(<wbr>2026,<wbr>12,<wbr>31),<wbr>X1)</code> menghasilkan 22.</p>
+<p>Contoh NETWORKDAYS dengan libur: kalau sel <code class="utuh">X1</code> berisi tanggal 25 Desember 2026 (Jumat), <code>=NETWORKDAYS(<wbr>DATE(<wbr>2026,12,1),<wbr>DATE(<wbr>2026,12,31),<wbr>X1)</code> menghasilkan 22.</p>
 <h3 id="datedif-fungsi-tersembunyi">DATEDIF: fungsi tersembunyi<a class="heading-anchor" href="#datedif-fungsi-tersembunyi" aria-label="Tautan ke bagian DATEDIF: fungsi tersembunyi">#</a></h3>
 <p><code class="utuh">DATEDIF</code> tidak muncul di daftar saran saat diketik, tapi berfungsi. Ini peninggalan versi lama yang tetap dipertahankan. Kamu harus mengetik seluruh argumennya sendiri.</p>
 <pre class="lunak"><code>Usia per 1 Desember 2026
@@ -316,17 +316,17 @@ Masa kerja dalam tahun (dengan desimal), untuk karyawan aktif
 </thead>
 <tbody><tr>
 <td>Usia</td>
-<td><code>=DATEDIF(<wbr>D8,<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;y&quot;)</code></td>
+<td><code>=DATEDIF(<wbr>D8,<wbr>DATE(<wbr>2026,12,1),<wbr>&quot;y&quot;)</code></td>
 <td class="num">36</td>
 </tr>
 <tr>
 <td>Masa kerja (bulan)</td>
-<td><code>=DATEDIF(<wbr>I8,<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;m&quot;)</code></td>
+<td><code>=DATEDIF(<wbr>I8,<wbr>DATE(<wbr>2026,12,1),<wbr>&quot;m&quot;)</code></td>
 <td class="num">81</td>
 </tr>
 <tr>
 <td>Masa kerja (tahun)</td>
-<td><code>=DATEDIF(<wbr>I8,<wbr>DATE(<wbr>2026,<wbr>12,<wbr>1),<wbr>&quot;m&quot;)/12</code></td>
+<td><code>=DATEDIF(<wbr>I8,<wbr>DATE(<wbr>2026,12,1),<wbr>&quot;m&quot;)/12</code></td>
 <td class="num">6.75</td>
 </tr>
 </tbody></table></div>
@@ -347,7 +347,7 @@ Masa kerja dalam tahun (dengan desimal), untuk karyawan aktif
 Cara 2 (kolom bantu Tahun_Masuk = YEAR(I2), lalu COUNTIFS)
 =COUNTIFS(Karyawan!S:S,2024)
 </code></pre>
-<p>Perhatikan batas atas memakai <code>&quot;&lt;&quot;&amp;DATE(<wbr>2025,<wbr>1,<wbr>1)</code>, bukan <code>&quot;&lt;=&quot;&amp;DATE(<wbr>2024,<wbr>12,<wbr>31)</code>. Keduanya sama untuk tanggal tanpa jam, tapi pola &quot;kurang dari awal periode berikutnya&quot; lebih aman kalau suatu saat datanya punya jam.</p>
+<p>Perhatikan batas atas memakai <code>&quot;&lt;&quot;&amp;DATE(<wbr>2025,1,1)</code>, bukan <code>&quot;&lt;=&quot;&amp;DATE(<wbr>2024,12,31)</code>. Keduanya sama untuk tanggal tanpa jam, tapi pola &quot;kurang dari awal periode berikutnya&quot; lebih aman kalau suatu saat datanya punya jam.</p>
 <p>Dengan pola yang sama, jumlah karyawan yang <strong>keluar</strong> sepanjang 2025 adalah 19 (kolom J).</p>
 <h2 id="teks">Teks<a class="heading-anchor" href="#teks" aria-label="Tautan ke bagian Teks">#</a></h2>
 <div class="table-wrap tumpuk"><table>
@@ -624,7 +624,7 @@ Median gaji karyawan aktif:
 </tr>
 <tr>
 <td>Hitung per tahun</td>
-<td><code>COUNTIFS(<wbr>kolom,<wbr>&quot;&gt;=&quot;&amp;DATE(<wbr>th,<wbr>1,<wbr>1),<wbr>kolom,<wbr>&quot;&lt;&quot;&amp;DATE(<wbr>th+1,<wbr>1,<wbr>1))</code></td>
+<td><code>COUNTIFS(<wbr>kolom,<wbr>&quot;&gt;=&quot;&amp;DATE(<wbr>th,<wbr>1,1),<wbr>kolom,<wbr>&quot;&lt;&quot;&amp;DATE(<wbr>th+1,1,1))</code></td>
 </tr>
 <tr>
 <td>Rapikan teks</td>

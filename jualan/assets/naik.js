@@ -40,7 +40,7 @@ export function naikLevel(j, dari, lulus, setelah) {
     a.href = j.berikut.url
     aksi.append(a)
   }
-  const tutup = el('button', 'btn btn--ghost', setelah ? 'Lihat keempat cincinmu' : 'Tutup')
+  const tutup = el('button', 'btn btn--ghost', setelah ? 'Lihat cincin-cincinmu' : 'Tutup')
   tutup.type = 'button'
   const pamit = () => {
     if (tenang || d.classList.contains('is-tutup')) return d.close()

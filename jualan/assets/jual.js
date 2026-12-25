@@ -30,4 +30,4 @@ function batang() {
 new MutationObserver(batang).observe(hasil, { childList: true })
 batang()
 
-document.addEventListener('bdh:cek', e => { if (e.detail.benar) benar.hidden = false })
+document.addEventListener('coba-bdh:cek', e => { if (e.detail.benar) benar.hidden = false })
