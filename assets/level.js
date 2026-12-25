@@ -47,6 +47,17 @@ export function hitungBonus(state, jalur) {
   return { jalur, modul, kuasai: modul.filter(m => m.kuasai), kini, berikut: kini ? { teks: (kini.baca ? 'Kerjakan kuis ' : 'Baca ') + kini.title + '.', url: kini.slug + '.html' + (kini.baca ? '#kuis' : '') } : null }
 }
 
+// Kalimat penutup setelah satu ujian lulus: apa lagi yang dibutuhkan supaya levelnya lulus. id = 'da-l1' dan seterusnya.
+export function yangKurang(state, id) {
+  const [kode, l] = id.split('-l')
+  const j = hitungJalur(state, kode)
+  const level = j.levels[l - 1]
+  const modul = level.modul.filter(m => !m.kuasai).length
+  const kurang = [!level.ujianLulus && 'ujian teori', !level.praktikLulus && 'ujian praktik', modul && modul + ' modul yang belum kamu kuasai'].filter(Boolean)
+  if (kurang.length) return 'Supaya level ' + level.nama + ' lulus, tinggal ' + kurang.join(', ').replace(/, ([^,]*)$/, kurang.length > 2 ? ', dan $1' : ' dan $1') + '.'
+  return 'Level ' + level.nama + ' lulus.' + (j.tahap < l ? ' Batunya naik setelah level sebelumnya juga lulus.' : '')
+}
+
 function langkahBerikut(level) {
   for (const m of level.modul) {
     if (!m.baca) return { teks: 'Baca ' + m.title + '.', tombol: 'Buka modulnya', url: m.slug + '.html' }

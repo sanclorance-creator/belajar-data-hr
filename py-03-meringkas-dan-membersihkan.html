@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meringkas &amp; membersihkan | Python</title>
-  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=35dd9ed5","./assets/catalog.js":"./assets/catalog.js?v=25c44f0d","./assets/lab.js":"./assets/lab.js?v=37f9f2b9","./assets/latihan.js":"./assets/latihan.js?v=0d47288c","./assets/level.js":"./assets/level.js?v=9edd7637","./assets/naik.js":"./assets/naik.js?v=bcab4a87","./assets/page.js":"./assets/page.js?v=5dba0e23","./assets/periksa.js":"./assets/periksa.js?v=bded4893","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=d2d2954a","./assets/progress-core.js":"./assets/progress-core.js?v=7d00fd6b","./assets/proyek.js":"./assets/proyek.js?v=67e8e4dc","./assets/quiz-core.js":"./assets/quiz-core.js?v=12b72346","./assets/quiz.js":"./assets/quiz.js?v=e1cff753","./assets/store.js":"./assets/store.js?v=0d415590","./assets/tamat.js":"./assets/tamat.js?v=59caa299","./assets/ui.js":"./assets/ui.js?v=7caf0b72"}}</script>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=35dd9ed5","./assets/catalog.js":"./assets/catalog.js?v=5b64cfcf","./assets/lab.js":"./assets/lab.js?v=fc484c00","./assets/latihan.js":"./assets/latihan.js?v=9a719ca8","./assets/level.js":"./assets/level.js?v=5bbee33c","./assets/naik.js":"./assets/naik.js?v=bcab4a87","./assets/page.js":"./assets/page.js?v=376f2998","./assets/periksa.js":"./assets/periksa.js?v=966223ef","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=ad72890f","./assets/progress-core.js":"./assets/progress-core.js?v=7d00fd6b","./assets/proyek.js":"./assets/proyek.js?v=27982e31","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=65427e1b","./assets/store.js":"./assets/store.js?v=0d415590","./assets/tamat.js":"./assets/tamat.js?v=59caa299","./assets/ui.js":"./assets/ui.js?v=89f36dc1"}}</script>
   <meta name="description" content="groupby, pivot_table, merge, dan pembersihan data kotor dengan pandas.">
   <meta name="theme-color" content="#070808">
   <meta name="color-scheme" content="dark">
@@ -12,12 +12,12 @@
   <script src="assets/pindah.js?v=fc21dd3a"></script>
   <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/diagrams.css?v=f97a91d0">
-  <link rel="stylesheet" href="assets/batu.css?v=5a199b78">
+  <link rel="stylesheet" href="assets/batu.css?v=39f3d5ef">
   <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
-  <link rel="modulepreload" href="assets/progress-core.js?v=7d00fd6b"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=25c44f0d"><link rel="modulepreload" href="assets/level.js?v=9edd7637"><link rel="modulepreload" href="assets/batu.js?v=35dd9ed5">
-  <script type="module" src="assets/ui.js?v=7caf0b72" blocking="render"></script>
-  <script type="module" src="assets/page.js?v=5dba0e23" blocking="render"></script>
-  <script type="module" src="assets/quiz.js?v=e1cff753" blocking="render"></script>
+  <link rel="modulepreload" href="assets/progress-core.js?v=7d00fd6b"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=5b64cfcf"><link rel="modulepreload" href="assets/level.js?v=5bbee33c"><link rel="modulepreload" href="assets/batu.js?v=35dd9ed5">
+  <script type="module" src="assets/ui.js?v=89f36dc1" blocking="render"></script>
+  <script type="module" src="assets/page.js?v=376f2998" blocking="render"></script>
+  <script type="module" src="assets/quiz.js?v=65427e1b" blocking="render"></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="py-03-meringkas-dan-membersihkan" data-jalur="py" data-minutes="95">
@@ -73,16 +73,16 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
 <span class="k-n">ringkas</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"headcount"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>headcount</th>
       <th>engagement</th>
       <th>median_gaji</th>
     </tr>
     <tr>
       <th>Departemen</th>
-      <th></th>
-      <th></th>
-      <th></th>
+      <td></td>
+      <td></td>
+      <td></td>
     </tr>
   </thead>
   <tbody>
@@ -137,9 +137,9 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
     </tr>
     <tr>
       <th>Departemen</th>
-      <th></th>
-      <th></th>
-      <th></th>
+      <td></td>
+      <td></td>
+      <td></td>
     </tr>
   </thead>
   <tbody>
@@ -204,7 +204,7 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
 <span class="k-n">gabung</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"turnover"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>hc_awal</th>
       <th>hc_akhir</th>
       <th>keluar</th>
@@ -213,11 +213,11 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
     </tr>
     <tr>
       <th>Departemen</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
     </tr>
   </thead>
   <tbody>
@@ -300,7 +300,7 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
 <span class="k-n">cek</span><span class="k-p">[[</span><span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"_merge"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>Departemen</th>
       <th>_merge</th>
     </tr>
@@ -353,7 +353,7 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
     <span class="k-o">.</span><span class="k-n">nlargest</span><span class="k-p">(</span><span class="k-mi">4</span><span class="k-p">,</span> <span class="k-s2">"rasio"</span><span class="k-p">)[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"Gaji_Pokok"</span><span class="k-p">,</span> <span class="k-s2">"rasio"</span><span class="k-p">]])</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>Nama</th>
       <th>Departemen</th>
       <th>Gaji_Pokok</th>
@@ -404,9 +404,9 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
     </tr>
     <tr>
       <th>Departemen</th>
-      <th></th>
-      <th></th>
-      <th></th>
+      <td></td>
+      <td></td>
+      <td></td>
     </tr>
   </thead>
   <tbody>
@@ -456,7 +456,7 @@ Name: Skor_Engagement, dtype: float64</pre></div></div>
 <span class="k-n">kotor</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">5</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">(45, 7)</pre><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>ID</th>
       <th>Nama</th>
       <th>Gender</th>
@@ -580,7 +580,7 @@ Name: count, dtype: int64</pre></div></div>
 <span class="k-n">bersih</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">5</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">gagal dibaca: 0</pre><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>ID</th>
       <th>Nama</th>
       <th>Gender</th>
@@ -665,14 +665,14 @@ tanggal cocok   : 40</pre></div></div>
       <span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"jumlah"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">))</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>jumlah</th>
       <th>engagement</th>
     </tr>
     <tr>
       <th>Kota</th>
-      <th></th>
-      <th></th>
+      <td></td>
+      <td></td>
     </tr>
   </thead>
   <tbody>
@@ -723,16 +723,16 @@ Name: count, dtype: int64</pre></div></details></div></div>
 <span class="k-n">sumber</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"persen"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>pelamar</th>
       <th>diterima</th>
       <th>persen</th>
     </tr>
     <tr>
       <th>Sumber</th>
-      <th></th>
-      <th></th>
-      <th></th>
+      <td></td>
+      <td></td>
+      <td></td>
     </tr>
   </thead>
   <tbody>
@@ -773,7 +773,7 @@ Name: count, dtype: int64</pre></div></details></div></div>
          <span class="k-p">[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"Skor_Engagement"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
   <thead>
     <tr style="text-align: left;">
-      <th></th>
+      <td></td>
       <th>Nama</th>
       <th>Departemen</th>
       <th>Skor_Engagement</th>

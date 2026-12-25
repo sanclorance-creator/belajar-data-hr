@@ -606,8 +606,12 @@ function initPembesar() {
 
 /** Beri bayangan di tepi hanya pada tabel dan kode yang memang masih bisa digeser ke samping. */
 function initGeser() {
-  const cek = () => document.querySelectorAll('.table-wrap:not(.tumpuk), .lab__tabel, .prose pre:not(.lunak)').forEach((e) => {
-    e.classList.toggle('geser', e.scrollWidth - e.clientWidth > 3 && getComputedStyle(e).overflowX !== 'hidden');
+  const cek = () => document.querySelectorAll('.table-wrap, .lab__tabel, .prose pre').forEach((e) => {
+    const bisa = e.scrollWidth - e.clientWidth > 3 && !/hidden|visible/.test(getComputedStyle(e).overflowX);
+    e.classList.toggle('geser', bisa && !e.matches('.tumpuk, .lunak'));
+    // Yang bisa digeser juga harus bisa digeser dengan papan ketik.
+    if (bisa) e.tabIndex = 0;
+    else e.removeAttribute('tabindex');
   });
   let nanti = 0;
   const jadwal = () => { cancelAnimationFrame(nanti); nanti = requestAnimationFrame(cek); };

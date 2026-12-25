@@ -3,17 +3,21 @@ import { nilai } from './periksa.js'
 
 const simpanan = 'bdh:latihan:' + document.body.dataset.page
 let isi = {}
-try { isi = JSON.parse(localStorage.getItem(simpanan)) ?? {} } catch { /* mode privat */ }
+const muat = () => { try { isi = JSON.parse(localStorage.getItem(simpanan)) ?? {} } catch { /* mode privat */ } }
+muat()
 
 for (const form of document.querySelectorAll('.prose .isian')) {
   const no = form.closest('.soal').id
   const kunci = JSON.parse(form.querySelector('.isian__kunci').textContent)
   const kotak = [...form.querySelectorAll('[data-i]')]
   const pesan = form.querySelector('.isian__pesan')
-  kotak.forEach((k, i) => {
-    k.value = isi[no]?.[i] ?? ''
+  const tulis = () => kotak.forEach((k, i) => { if (k !== document.activeElement) k.value = isi[no]?.[i] ?? '' })
+  tulis()
+  addEventListener('storage', e => { if (e.key === simpanan) { muat(); tulis() } })
+  kotak.forEach(k => {
     k.addEventListener('input', () => {
       k.classList.remove('is-benar', 'is-belum')
+      muat() // mungkin sudah diisi di tab lain
       isi[no] = kotak.map(x => x.value)
       try { localStorage.setItem(simpanan, JSON.stringify(isi)) } catch { /* mode privat */ }
     })

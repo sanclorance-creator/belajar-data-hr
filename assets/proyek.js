@@ -11,7 +11,14 @@ const cari = q => lembar.querySelector(q)
 function muat() { try { return JSON.parse(localStorage.getItem(KUNCI)) ?? {} } catch { return {} } }
 // j = isian, ok = nomor yang sudah benar, r = butir rubrik yang dicentang, p = petunjuk yang dibuka, c = contoh dibuka lebih awal
 let c = { j: [], ok: [], r: [], p: 0, c: false, ...muat()[id] }
-function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify({ ...muat(), [id]: c })) } catch { /* mode privat */ } }
+// Simpanan dibaca ulang tiap kali sebelum diubah, jadi dua tab yang terbuka bersamaan tidak saling menimpa.
+function ubah(atur) {
+  const semua = muat()
+  c = { ...c, ...semua[id] }
+  atur(c)
+  try { localStorage.setItem(KUNCI, JSON.stringify({ ...semua, [id]: c })) } catch { /* mode privat */ }
+  segarkan()
+}
 
 const form = cari('.isian')
 const kunci = JSON.parse(form.querySelector('.isian__kunci').textContent)
@@ -39,18 +46,25 @@ function segarkan() {
   if (angka && rubrik) store.setProyek(id)
 }
 
-kotak.forEach((k, i) => {
-  k.value = c.j[i] ?? ''
-  if (c.ok.includes(i)) k.classList.add('is-benar')
-  k.addEventListener('input', () => {
-    k.classList.remove('is-benar', 'is-belum')
-    k.removeAttribute('aria-invalid')
-    c.j = kotak.map(x => x.value)
-    c.ok = c.ok.filter(x => x !== i)
-    simpan()
-    segarkan()
+// Yang tersimpan ditulis ke halaman. Kotak yang sedang diketik dibiarkan.
+function isiKotak() {
+  kotak.forEach((k, i) => {
+    if (k === document.activeElement) return
+    const isi = c.j[i] ?? ''
+    if (k.value !== isi) k.classList.remove('is-belum')
+    k.value = isi
+    k.classList.toggle('is-benar', c.ok.includes(i))
   })
-})
+  centang.forEach(x => { x.checked = c.r.includes(Number(x.dataset.r)) })
+}
+kotak.forEach((k, i) => k.addEventListener('input', () => {
+  k.classList.remove('is-benar', 'is-belum')
+  k.removeAttribute('aria-invalid')
+  ubah(c => {
+    c.j = kotak.map((x, n) => n === i ? x.value : c.j[n] ?? x.value)
+    c.ok = c.ok.filter(x => x !== i)
+  })
+}))
 form.addEventListener('submit', e => {
   e.preventDefault()
   const hasil = kotak.map((k, i) => nilai(kunci[i], k.value))
@@ -61,32 +75,31 @@ form.addEventListener('submit', e => {
     if (!h.ok && !h.kosong) kotak[i].setAttribute('aria-invalid', 'true')
     else kotak[i].removeAttribute('aria-invalid')
   })
-  c.ok = hasil.flatMap((h, i) => h.ok ? [i] : [])
-  simpan()
+  ubah(c => { c.ok = hasil.flatMap((h, i) => h.ok ? [i] : []) })
   const semua = c.ok.length === kunci.length
   pesan.className = 'isian__pesan ' + (semua ? 'is-benar' : hasil.some(h => !h.ok && !h.kosong) ? 'is-belum' : '')
   pesan.textContent = semua ? 'Semua benar. Sekarang tulis laporannya, lalu nilai dengan rubrik di bawah.'
     : c.ok.length + ' dari ' + kunci.length + ' sudah benar. ' + (hasil.find(h => h.pesan)?.pesan ?? '')
-  segarkan()
 })
 centang.forEach(x => {
   const i = Number(x.dataset.r)
-  x.checked = c.r.includes(i)
-  x.addEventListener('change', () => {
-    c.r = x.checked ? [...new Set([...c.r, i])] : c.r.filter(y => y !== i)
-    simpan()
-    segarkan()
-  })
+  x.addEventListener('change', () => ubah(c => { c.r = x.checked ? [...new Set([...c.r, i])] : c.r.filter(y => y !== i) }))
 })
-document.getElementById('buka-petunjuk').onclick = () => { c.p++; simpan(); segarkan() }
+document.getElementById('buka-petunjuk').onclick = () => ubah(c => { c.p++ })
 document.getElementById('buka-contoh').onclick = () => {
   if (!confirm('Contoh jawabannya berisi semua angka kunci. Tetap buka?')) return
-  c.c = true
-  simpan()
-  segarkan()
+  ubah(c => { c.c = true })
 }
 // Kotak query di dalam lipatan baru tahu tingginya setelah dibuka.
 lembar.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => dispatchEvent(new Event('resize'))))
-addEventListener('pageshow', e => { if (e.persisted) { store.segarkan(); segarkan() } })
+// Dibuka lagi lewat tombol kembali, atau baru dikerjakan di tab lain
+function sinkron() {
+  c = { ...c, ...muat()[id] }
+  isiKotak()
+  segarkan()
+}
+addEventListener('pageshow', e => { if (e.persisted) { store.segarkan(); sinkron() } })
+addEventListener('storage', e => { if (e.key === KUNCI) sinkron() })
 document.title = proyek.judul + ' | Belajar Data & HR'
+isiKotak()
 segarkan()

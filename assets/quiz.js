@@ -1,6 +1,7 @@
 import { store } from './store.js'
 import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS, PRAKTIK } from './catalog.js'
-import { prepareQuestion, sampleExam, pilihKuis, ringkasKuis, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
+import { yangKurang } from './level.js'
+import { prepareQuestion, pulihkanSoal, sampleExam, pilihKuis, ringkasKuis, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
 // Rumus panjang turun baris setelah koma atau kurung buka, bukan di tengah kata.
 function kode(teks) {
@@ -59,6 +60,30 @@ function catatKeluar(id, answers) {
   try { localStorage.setItem(KELUAR, JSON.stringify(semua)) } catch { /* mode privat: kuis berikutnya tetap acak */ }
 }
 
+// Kuis yang sedang dikerjakan, supaya tidak hilang kalau halamannya dimuat ulang atau tertutup.
+// { idKuis: { s: soal dan urutan pilihannya, j: jawaban, n: banyak soal yang sudah dilewati, w: 1 kalau latihan ulang yang salah } }
+const JALAN = 'bdh:jalan'
+const bacaJalan = () => { try { return JSON.parse(localStorage.getItem(JALAN)) ?? {} } catch { return {} } }
+function catatJalan(id, isi) {
+  const semua = bacaJalan()
+  if (isi) semua[id] = isi
+  else delete semua[id]
+  try { localStorage.setItem(JALAN, JSON.stringify(semua)) } catch { /* mode privat: kuisnya hanya ada di halaman ini */ }
+}
+function sahJalan(c) {
+  return Array.isArray(c?.s) && Array.isArray(c.j) && c.s.every(x => Array.isArray(x) && Array.isArray(x[1])) && c.j.length > 0 && c.j.length <= c.s.length && c.j.every(x => x >= 0 && x < 4) && c.n >= 0 && c.n <= c.j.length && c.n < c.s.length
+}
+
+// Setelah soalnya berganti, letak tombol ikut bergeser. Klik kedua dari klik ganda diabaikan,
+// supaya tidak menjawab soal berikutnya atau menekan tautan yang kebetulan ada di bawah kursor. Klik dari papan ketik (detail 0) tetap jalan.
+let jeda = 0
+document.addEventListener('click', event => {
+  if (event.detail && performance.now() < jeda) {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  }
+}, true)
+
 let active
 function init(section) {
   const mount = section.querySelector('.quiz__mount')
@@ -83,31 +108,47 @@ function init(section) {
     const { keluar, salah } = ringkasKuis(questions, bacaKeluar()[id])
     if (keluar) intro.append(node('p', 'quiz__keluar', keluar + ' dari ' + questions.length + ' soal sudah pernah keluar' + (salah ? ', ' + salah + ' terakhir dijawab salah.' : '.')))
   }
-  const mulai = button('start', exam ? 'Mulai ujian' : 'Mulai kuis', async () => {
+  let lama = bacaJalan()[id]
+  if (!sahJalan(lama) || (questions && !pulihkanSoal(questions, lama.s))) lama = null
+  if (lama) intro.append(node('p', 'quiz__keluar', 'Masih ada yang belum selesai: ' + lama.j.length + ' dari ' + lama.s.length + ' soal sudah kamu jawab.'))
+  // Soal ujian diunduh dulu, soal kuis modul sudah ada di halamannya.
+  const siapkan = lanjut => async event => {
+    const tombol = event.currentTarget
     if (!questions) {
-      mulai.disabled = true
-      mulai.textContent = 'Menyiapkan soal'
+      const label = tombol.textContent
+      tombol.disabled = true
+      tombol.textContent = 'Menyiapkan soal'
       try {
         const bank = await muatBank()
         const [jalur, l] = id.split('-l')
         const pakai = QUIZZES.filter(q => level ? modulLevel(jalur, Number(l)).includes(q.id) : JALUR[q.id.slice(0, 2)])
         questions = pakai.flatMap(q => (bank[q.id] ?? []).map(x => ({ ...x, quiz: q.id })))
       } catch {
-        mulai.disabled = false
-        mulai.textContent = 'Coba lagi'
+        tombol.disabled = false
+        tombol.textContent = label
         best.textContent = 'Soalnya gagal dimuat. Cek koneksi, lalu coba lagi.'
         return
       }
     }
     unsubscribe()
-    start()
-  })
-  mount.replaceChildren(intro, mulai)
+    start(null, lanjut && lama)
+  }
+  const mulai = button('start', lama ? 'Lanjutkan' : exam ? 'Mulai ujian' : 'Mulai kuis', siapkan(true))
+  const aksi = node('div', 'quiz__mulai')
+  aksi.append(mulai)
+  if (lama) aksi.append(button('baru', 'Mulai dari awal', siapkan(false), 'ghost'))
+  mount.replaceChildren(intro, aksi)
 
-  function start(wrong) {
-    const bank = level ? sampleExam(questions, 10, 4) : exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? pilihKuis(questions, bacaKeluar()[id])
-    const round = bank.map(q => prepareQuestion(q))
-    const answers = []
+  // wrong = soal yang tadi salah, untuk latihan ulang. lama = catatan kuis yang belum selesai.
+  function start(wrong, lama) {
+    const pulih = lama && pulihkanSoal(questions, lama.s)
+    if (pulih) wrong = lama.w ? pulih : null
+    const round = pulih || (level ? sampleExam(questions, 10, 4) : exam ? sampleExam(questions, Number(section.dataset.count) || 30, 2) : wrong ?? pilihKuis(questions, bacaKeluar()[id]))
+      .map(q => prepareQuestion(q))
+    const jawaban = pulih ? lama.j.slice() : [] // termasuk soal yang sudah dipilih tapi belum dilewati
+    const answers = pulih ? jawaban.slice(0, lama.n).map((choice, i) => ({ q: round[i], choice, correct: choice === round[i].answer })) : []
+    const catat = () => catatJalan(id, { s: round.map(q => [q.id, q.urutan]), j: jawaban, n: answers.length, ...(wrong && { w: 1 }) })
+    if (!pulih) catatJalan(id)
     const note = node('p', 'quiz__note', 'Latihan ulang: skor tidak disimpan.')
     const head = node('div', 'quiz__head')
     const count = node('span', 'quiz__count')
@@ -119,6 +160,7 @@ function init(section) {
     if (wrong) mount.prepend(note)
     function show() {
       active = section
+      jeda = performance.now() + 500
       const index = answers.length
       const q = round[index]
       count.textContent = 'Soal ' + (index + 1) + ' dari ' + round.length
@@ -132,8 +174,9 @@ function init(section) {
       const last = index + 1 === round.length
       const next = button('next', last ? 'Lihat hasil' : 'Soal berikutnya', () => {
         answers.push({ q, choice, correct: choice === q.answer })
-        if (last) result()
-        else show()
+        if (last) return result()
+        catat()
+        show()
       })
       next.disabled = true
       const options = q.options.map((text, i) => {
@@ -149,6 +192,8 @@ function init(section) {
       })
       function choose(i) {
         choice = i
+        jawaban[index] = i
+        catat()
         next.disabled = false
         options.forEach((option, j) => {
           option.setAttribute('aria-pressed', String(i === j))
@@ -168,12 +213,15 @@ function init(section) {
       }
       while (head.nextSibling) head.nextSibling.remove()
       mount.append(title, list, feedback, next)
+      if (jawaban[index] != null) choose(jawaban[index])
       focus(title)
       reveal(section, head)
     }
 
     function result() {
       active = null
+      jeda = performance.now() + 500
+      catatJalan(id)
       const { correct, total } = scorePractice(answers)
       const pct = percent(correct, total)
       if (!exam) catatKeluar(id, answers)
@@ -184,6 +232,7 @@ function init(section) {
       if (mode === 'exam') box.append(node('p', 'quiz__score-detail', correct + ' dari ' + total + ' soal benar'))
       box.append(node('p', 'quiz__message', messageFor(correct, total, mode)))
       if (record?.isNewBest) box.append(node('p', 'quiz__new-best', 'Rekor baru!'))
+      if (level && correct >= AMBANG.ujian) box.append(node('p', 'quiz__kurang', yangKurang(store.getState(), id)))
       if (wrong) box.append(note)
       else if (!exam) {
         const { keluar } = ringkasKuis(questions, bacaKeluar()[id])

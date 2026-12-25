@@ -232,7 +232,7 @@ def isi_level(j, lv):
     for m in L:
         s += f'<article class="modul" data-modul="{m["slug"]}"><h3><a href="{m["slug"]}.html">{E(m["judul"])}</a></h3><p class="modul__menit">{lama(m)}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in m["bisa"])}</ul><p class="modul__status"><span class="cek" data-cek="baca">Dibaca</span><span class="cek" data-cek="kuis">Kuis minimal {K.AMBANG_KUIS}</span></p></article>'
     naik = f'naik ke {K.LEVEL[lv]}' if lv<4 else 'menjadikan batunya cincin'
-    s += f'<article class="modul modul--ujian" data-ujian="{j}-l{lv}"><h3>Ujian {n}</h3><p>Teori sepuluh soal, benar minimal {K.AMBANG_UJIAN}. Praktik delapan soal dengan data seukuran kerja, benar minimal {K.AMBANG_PRAKTIK}. Keduanya untuk {naik}.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="ujian.html?level={j}-l{lv}">Teori</a><a class="btn btn--primary btn--sm" href="{slug_praktik(j,lv)}.html">Praktik</a></p><p class="modul__status"><span class="cek" data-cek="ujian">Teori</span><span class="cek" data-cek="praktik">Praktik</span></p></article>'
+    s += f'<article class="modul modul--ujian" data-ujian="{j}-l{lv}"><h3>Ujian {n}</h3><p>Teori sepuluh soal, benar minimal {K.AMBANG_UJIAN}. Praktik delapan soal dengan data seukuran kerja, benar minimal {K.AMBANG_PRAKTIK}. Lulus keduanya dan kuasai tiga modulnya untuk {naik}.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="ujian.html?level={j}-l{lv}">Teori</a><a class="btn btn--primary btn--sm" href="{slug_praktik(j,lv)}.html">Praktik</a></p><p class="modul__status"><span class="cek" data-cek="ujian">Teori</span><span class="cek" data-cek="praktik">Praktik</span></p></article>'
     return s
 
 def lama(h):
@@ -249,7 +249,7 @@ def kotak(j):
     lain = ''.join(f'<a data-jalur="{k}" href="{RUMAH[k]}.html">{batu(k)}<span><b>{w["nama"]}</b>{w["kekuatan"]}</span></a>' for k,w in K.JALUR.items() if k!=j)
     return f"""<section class="kotak" data-jalur="{j}" aria-labelledby="jdl-{j}">
 <div class="kotak__atas"><div class="kotak__judul"><nav class="jejak" aria-label="Posisi"><a href="index.html">Beranda</a><span>{v['nama']}</span></nav><h1 id="jdl-{j}">{v['nama']}</h1><p>{v['kekuatan']} {v['desk']}</p>{batu(j, malas=False)}<p class="kotak__asal"><b>{v['nama_batu']}</b>, {v['asal']}</p></div>{kurva(j)}</div>
-<div class="posisi" data-posisi="{j}"><div><h3>Posisimu</h3><p class="posisi__besar" data-isi="level">Beginner</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div class="posisi__bisa kosong"><h3 data-isi="judul-bisa">Yang sudah kamu bisa</h3><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h3 data-isi="judul-lanjut">Supaya naik ke Junior</h3><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
+<div class="posisi" data-posisi="{j}"><div><h2>Posisimu</h2><p class="posisi__besar" data-isi="level">Beginner</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div class="posisi__bisa kosong"><h2 data-isi="judul-bisa">Yang sudah kamu bisa</h2><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h2 data-isi="judul-lanjut">Supaya naik ke Junior</h2><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
 <div class="tab" role="tablist" aria-label="Level {v['nama']}">{tab}</div><div class="lembar">{panel}</div></section>
 <nav class="saudara wadah" aria-label="Batu lain">{lain}</nav>"""
 
@@ -355,7 +355,7 @@ def halaman_materi(h, G):
     rakit(h['slug'], f'{judul} | {NAMA[j] if j else "Belajar Data &amp; HR"}', E(html.unescape(re.sub('<[^>]+>','',meta['ringkas']))), j, utama, h['menit'] or '', skrip)
 
 def isian(L):
-    k = json.dumps([{a:b for a,b in x.items() if a in ('t','k','tol')} | ({'persen':1} if x['ket']=='%' else {}) for x in L], ensure_ascii=False).replace('<','\\u003c'); s = ''
+    k = json.dumps([{a:b for a,b in x.items() if a in ('t','k','tol')} | ({'persen':1} if x['ket'] in ('%','poin persen') else {}) | ({'u':x['ket']} if re.fullmatch(r'((ribu|juta|miliar) )?rupiah', x['ket'] or '') else {}) for x in L], ensure_ascii=False).replace('<','\\u003c'); s = ''
     for i, x in enumerate(L):
         if x['t']=='pilih': kotak_ = f'<select data-i="{i}"><option value="">Pilih jawaban</option>'+''.join(f'<option>{E(o)}</option>' for o in x['o'])+'</select>'
         else: kotak_ = f'<input data-i="{i}" type="text" autocomplete="off" spellcheck="false"{" inputmode=decimal" if x["t"]=="angka" else ""}>'
@@ -435,7 +435,7 @@ def bangun(hanya=None):
     if hanya: return print('sebagian:', hanya)
     for h in (MULAI, KJ): halaman_materi(h, G)
     PROYEK[:] = proyek.semua(); slot, empat = beranda(); n = sum(len(x) for k,x in BANK.items() if k[:2] in K.JALUR)
-    pilih = ''.join(f'<div data-jalur="{j}"><h3>{NAMA[j]}</h3><ul>'+''.join(f'<li data-pilih="{j}-l{i+1}"><b>{l}</b><a href="ujian.html?level={j}-l{i+1}">Teori<small data-nilai="teori">Belum</small></a><a href="{slug_praktik(j,i+1)}.html">Praktik<small data-nilai="praktik">Belum</small></a></li>' for i,l in enumerate(K.LEVEL))+'</ul></div>' for j in K.JALUR)
+    pilih = ''.join(f'<div data-jalur="{j}"><h3>{NAMA[j]}</h3><ul>'+''.join(f'<li data-pilih="{j}-l{i+1}"><b>{l}</b><a class="pilih-ujian__modul" href="{RUMAH[j]}.html"><small data-nilai="modul">0/3 modul</small></a><a href="ujian.html?level={j}-l{i+1}">Teori<small data-nilai="teori">Belum</small></a><a href="{slug_praktik(j,i+1)}.html">Praktik<small data-nilai="praktik">Belum</small></a></li>' for i,l in enumerate(K.LEVEL))+'</ul></div>' for j in K.JALUR)
     for s,(ju,r) in JUDUL.items():
         u = (S/f'halaman/{s}.html').read_text('utf8')
         for a,b in dict(slot=slot, empat=empat, pilih=pilih, proyek=daftar_proyek(PROYEK), kamus_toko=kamus_toko(), jml_soal=f"{n:,}".replace(",","."), jam=str(sum(m['menit'] for m in MOD)//60)).items(): u = u.replace('{{'+a+'}}', b)
@@ -473,7 +473,7 @@ def notebook():
         nb={'cells':sel,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'}},'nbformat':4,'nbformat_minor':5}
         (A/NB[lv]).write_text(json.dumps(nb,ensure_ascii=False,indent=1),'utf8')
 
-DATA_BERCAP = ('assets/bank.json','latihan/kantor.db','latihan/toko-online.db')
+DATA_BERCAP = ('assets/bank.json','assets/sql/pekerja.js','latihan/kantor.db','latihan/toko-online.db')
 def katalog():
     J=lambda x: json.dumps(x, ensure_ascii=False)
     p=',\n'.join('  '+J({'slug':h['slug'],'jalur':h['jalur'],'level':h['level'],'nomor':h['nomor'],'code':h['kode'],'title':h['judul'],'minutes':h['menit'],'bisa':h['bisa']}) for h in H)
@@ -513,7 +513,7 @@ def tabel_hp(m):
     """Tabel yang terlalu lebar untuk HP diberi label per sel, lalu di layar kecil tampil sebagai kartu (kelas .tumpuk)."""
     t = m[1]
     if 'colspan' in t or 'rowspan' in t or '<thead' not in t: return m[0]
-    judul = [polos(x) for x in re.findall(r'<th[^>]*>(.*?)</th>', re.search(r'<thead.*?</thead>', t, re.S)[0], re.S)]
+    judul = [polos(x) for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', re.search(r'<thead.*?</thead>', t, re.S)[0], re.S)]
     badan = re.search(r'<tbody.*?</tbody>', t, re.S)
     if not badan or len(judul) < 3: return m[0]
     baris = [re.findall(r'<(t[dh])([^>]*)>(.*?)</\1>', r, re.S) for r in re.findall(r'<tr[^>]*>(.*?)</tr>', badan[0], re.S)]
@@ -534,8 +534,8 @@ def tabel_hp(m):
 def untuk_hp():
     n = 0
     for f in A.glob('*.html'):
-        t = f.read_text('utf8'); a = re.search(r'<article class="prose">.*?</article>', t, re.S)
-        if not a: continue
+        t = re.sub(r'<th([^>]*)>\s*</th>', r'<td\1></td>', f.read_text('utf8')); a = re.search(r'<article class="prose">.*?</article>', t, re.S) # pojok tabel yang kosong bukan judul kolom
+        if not a: f.write_text(t, 'utf8'); continue
         b = re.sub(r'<div class="table-wrap">\s*(<table.*?</table>)\s*</div>', tabel_hp, a[0], flags=re.S)
         # rumus dan teks biasa boleh turun baris, kecuali yang disusun berkolom dengan spasi
         def pre(m):

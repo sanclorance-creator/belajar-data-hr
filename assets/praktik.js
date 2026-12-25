@@ -1,6 +1,7 @@
 // Ujian praktik: memeriksa isian angka, teks, dan pilihan, menerima hasil cek dari lab SQL, lalu menyimpan nilainya.
 import { store } from './store.js'
 import { AMBANG, SOAL_PRAKTIK } from './catalog.js'
+import { yangKurang } from './level.js'
 import { nilai } from './periksa.js'
 
 const KUNCI = 'bdh:praktik'
@@ -11,11 +12,17 @@ const COBA = 3 // setelah sekian kali salah, pembahasan boleh dibuka
 function muat() { try { return JSON.parse(localStorage.getItem(KUNCI)) ?? {} } catch { return {} } }
 // Tiap soal: s = 'benar' | 'dibantu', n = berapa kali salah, j = isian terakhir
 let catatan = muat()[id] ?? {}
-function simpan() {
-  try { localStorage.setItem(KUNCI, JSON.stringify({ ...muat(), [id]: catatan })) } catch { /* mode privat */ }
+// Hanya soal nomor ini yang ditulis, sisanya diambil dari simpanan. Jadi dua tab yang terbuka bersamaan tidak saling menimpa.
+function simpan(no) {
+  try {
+    const semua = muat()
+    const baru = { ...semua[id], [no]: catatan[no] } // yang kosong hilang sendiri waktu disimpan
+    localStorage.setItem(KUNCI, JSON.stringify({ ...semua, [id]: baru }))
+    catatan = baru
+  } catch { /* mode privat: catatannya hanya ada di halaman ini */ }
 }
 
-const jumlahBenar = () => Object.values(catatan).filter(c => c.s === 'benar').length
+const jumlahBenar = () => Object.values(catatan).filter(c => c?.s === 'benar').length
 
 function segarkan() {
   const n = jumlahBenar()
@@ -34,19 +41,36 @@ function segarkan() {
   const lulus = terbaik >= AMBANG.praktik
   lembar.querySelector('[data-nilai-judul]').textContent = lulus ? 'Lulus praktik, ' + terbaik + ' dari ' + SOAL_PRAKTIK : n ? n + ' dari ' + SOAL_PRAKTIK + ' benar' : 'Belum ada yang benar'
   lembar.querySelector('[data-nilai-ket]').textContent = lulus
-    ? (terbaik < SOAL_PRAKTIK ? 'Sudah cukup untuk naik level. Sisanya boleh dikerjakan kapan saja.' : 'Semua soal selesai. Kerja bagus.')
+    ? yangKurang(store.getState(), id) + (terbaik < SOAL_PRAKTIK ? ' Soal praktik sisanya boleh dikerjakan kapan saja.' : '')
     : 'Benar minimal ' + AMBANG.praktik + ' dari ' + SOAL_PRAKTIK + ' untuk lulus praktik. Tinggal ' + (AMBANG.praktik - n) + ' lagi.'
 }
 
+const terakhir = {} // jawaban salah yang sama, diperiksa dua kali, dihitung sekali
 function catat(t, benar) {
   const no = t.dataset.tugas
   const c = catatan[no] ??= {}
   if (c.s) return segarkan()
+  const isi = [...t.querySelectorAll('[data-i], .lab__ketik')].map(k => k.value).join('\n')
   if (benar) c.s = 'benar'
-  else c.n = (c.n ?? 0) + 1
-  simpan()
+  else if (terakhir[no] !== isi) c.n = (c.n ?? 0) + 1
+  terakhir[no] = isi
+  simpan(no)
   segarkan()
   if (benar) store.setPraktikBest(id, jumlahBenar())
+}
+
+// Isian yang tersimpan ditulis ke kotaknya. Kotak yang sedang diketik dibiarkan.
+function isiKotak() {
+  for (const t of lembar.querySelectorAll('.tugas')) {
+    const c = catatan[t.dataset.tugas]
+    t.querySelectorAll('[data-i]').forEach((k, i) => {
+      const isi = c?.j?.[i] ?? ''
+      if (k === document.activeElement || (k.value === isi && c?.s !== 'benar')) return
+      k.value = isi
+      k.classList.remove('is-belum')
+      k.classList.toggle('is-benar', c?.s === 'benar')
+    })
+  }
 }
 
 for (const t of lembar.querySelectorAll('.tugas')) {
@@ -56,15 +80,11 @@ for (const t of lembar.querySelectorAll('.tugas')) {
     const kunci = JSON.parse(form.querySelector('.isian__kunci').textContent)
     const kotak = [...form.querySelectorAll('[data-i]')]
     const pesan = form.querySelector('.isian__pesan')
-    kotak.forEach((k, i) => {
-      k.value = catatan[no]?.j?.[i] ?? ''
-      k.addEventListener('input', () => {
-        k.classList.remove('is-benar', 'is-belum')
-        ;(catatan[no] ??= {}).j = kotak.map(x => x.value)
-        simpan()
-      })
-      if (catatan[no]?.s === 'benar') k.classList.add('is-benar')
-    })
+    kotak.forEach(k => k.addEventListener('input', () => {
+      k.classList.remove('is-benar', 'is-belum')
+      ;(catatan[no] ??= {}).j = kotak.map(x => x.value)
+      simpan(no)
+    }))
     form.addEventListener('submit', e => {
       e.preventDefault()
       const hasil = kotak.map((k, i) => nilai(kunci[i], k.value))
@@ -98,9 +118,10 @@ for (const t of lembar.querySelectorAll('.tugas')) {
       delete catatan[no]
       form?.reset()
       form?.querySelectorAll('[data-i]').forEach(k => k.classList.remove('is-benar', 'is-belum'))
+      delete terakhir[no]
       t.querySelector('.lab__ulang')?.click()
     }
-    simpan()
+    simpan(no)
     segarkan()
   })
 }
@@ -108,7 +129,8 @@ for (const t of lembar.querySelectorAll('.tugas')) {
 document.getElementById('praktik-ulang').onclick = () => {
   if (!confirm('Kosongkan semua jawaban di halaman ini? Nilai terbaikmu tetap tersimpan.')) return
   catatan = {}
-  simpan()
+  for (const no in terakhir) delete terakhir[no]
+  try { localStorage.setItem(KUNCI, JSON.stringify({ ...muat(), [id]: {} })) } catch { /* mode privat */ }
   for (const f of lembar.querySelectorAll('.isian')) {
     f.reset()
     f.querySelectorAll('[data-i]').forEach(k => k.classList.remove('is-benar', 'is-belum'))
@@ -119,5 +141,14 @@ document.getElementById('praktik-ulang').onclick = () => {
   segarkan()
 }
 store.subscribe(segarkan)
-addEventListener('pageshow', e => { if (e.persisted) { catatan = muat()[id] ?? {}; store.segarkan(); segarkan() } })
+// Dibuka lagi lewat tombol kembali, atau baru dikerjakan di tab lain
+function sinkron() {
+  try { localStorage.getItem(KUNCI) } catch { return segarkan() }
+  catatan = muat()[id] ?? {}
+  isiKotak()
+  segarkan()
+}
+addEventListener('pageshow', e => { if (e.persisted) { store.segarkan(); sinkron() } })
+addEventListener('storage', e => { if (e.key === KUNCI || e.key === null) sinkron() })
+isiKotak()
 segarkan()

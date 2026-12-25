@@ -256,6 +256,11 @@ function perbarui(state) {
   for (const li of semua('[data-pilih]')) {
     const [j, l] = li.dataset.pilih.split('-l')
     const lv = h.jalur[j].levels[l - 1]
+    const kuasai = lv.modul.filter(m => m.kuasai).length
+    const modul = li.querySelector('[data-nilai="modul"]')
+    modul.textContent = kuasai + '/3 modul'
+    modul.setAttribute('aria-label', kuasai + ' dari 3 modul dikuasai')
+    li.classList.toggle('is-lengkap', kuasai === 3)
     for (const [jenis, skor, lulus, dari] of [['teori', lv.ujian, lv.ujianLulus, 10], ['praktik', lv.praktik, lv.praktikLulus, SOAL_PRAKTIK]]) {
       const s = li.querySelector('[data-nilai="' + jenis + '"]')
       s.closest('a').classList.toggle('is-lulus', lulus)
@@ -353,7 +358,7 @@ if (slug === 'progres') {
   byId('progress-reset').onclick = () => {
     if (!confirm('Hapus semua progres di perangkat ini?')) return
     store.reset()
-    try { localStorage.removeItem('bdh:kuis'); localStorage.removeItem('bdh:praktik'); localStorage.removeItem('bdh:proyek'); Object.keys(localStorage).filter(k => k.startsWith('bdh:latihan:')).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
+    try { Object.keys(localStorage).filter(k => /^bdh:(kuis|jalan|praktik|proyek|latihan:|lab:)/.test(k)).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
     pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
 }

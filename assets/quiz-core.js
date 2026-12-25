@@ -7,9 +7,17 @@ export function shuffle(array, rng = Math.random) {
   return copy
 }
 
-export function prepareQuestion(q, rng) {
-  const order = shuffle(q.options.map((_, i) => i), rng)
-  return { ...q, options: order.map(i => q.options[i]), answer: order.indexOf(q.answer) }
+const susun = (q, urutan) => ({ ...q, urutan, options: urutan.map(i => q.options[i]), answer: urutan.indexOf(q.answer) })
+export const prepareQuestion = (q, rng) => susun(q, shuffle(q.options.map((_, i) => i), rng))
+
+// Susun ulang kuis yang belum selesai: soal dan urutan pilihannya sama seperti waktu ditinggal.
+// soal = [[idSoal, [urutan pilihan]], ...]. Hasilnya null kalau ada soal yang sudah tidak ada atau sudah berubah.
+export function pulihkanSoal(questions, soal) {
+  const round = soal.map(([id, urutan]) => {
+    const q = questions.find(q => q.id === id)
+    return q && urutan.length === q.options.length && q.options.every((_, i) => urutan.includes(i)) ? susun(q, urutan) : null
+  })
+  return round.length && round.every(Boolean) ? round : null
 }
 
 export function sampleExam(allQuestions, count = 30, perQuizMax = 2, rng = Math.random) {
@@ -53,6 +61,7 @@ export function percent(correct, total) {
 export function messageFor(correct, total, mode = 'practice') {
   const pct = percent(correct, total)
   if (mode === 'level') {
+    if (pct === 100) return 'Lulus, semuanya benar.'
     if (pct >= 70) return 'Lulus. Buka lagi modul dari soal yang masih salah supaya makin kuat.'
     return 'Belum lulus. Lihat soal yang salah, baca lagi modulnya, lalu coba lagi.'
   }
