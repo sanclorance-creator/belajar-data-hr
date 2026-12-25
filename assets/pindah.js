@@ -4,7 +4,10 @@
 (() => {
   const akar = document.documentElement
   const berkas = url => new URL(url).pathname.split('/').pop() || 'index.html'
-  const jalur = f => ({ 'excel.html': 'da', 'sql.html': 'sq', 'python.html': 'py', 'hr.html': 'hr' })[f] || (/^(da|sq|py|hr)-\d/.exec(f) || [])[1]
+  const RUMAH = { excel: 'da', sql: 'sq', python: 'py', 'power-bi': 'pb', statistik: 'st', eda: 'ed', hr: 'hr', marketing: 'mk', sales: 'sl', keuangan: 'ku' }
+  // Modul yang pindah petak tetap memakai alamat lamanya. sumber/bangun.py memastikan daftar ini cocok dengan kurikulum.
+  const PINDAHAN = { 'da-01': 'ed', 'da-08': 'st', 'da-09': 'ed', 'py-07': 'st' }
+  const jalur = f => RUMAH[f.replace('.html', '')] || PINDAHAN[f.slice(0, 5)] || (/^(da|sq|py|pb|st|ed|hr|mk|sl|ku)-\d/.exec(f) || [])[1]
   const tanpaPagar = url => url.split('#')[0].replace(/\/index\.html$/, '/')
   const bersihkan = () => { for (const b of document.querySelectorAll('.batu[style*="view-transition-name"]')) b.style.removeProperty('view-transition-name') }
 
@@ -13,7 +16,7 @@
     const a = jalur(berkas(dari))
     const b = jalur(berkas(ke))
     // Hanya di antara beranda, halaman batu, dan materinya. Halaman lain cukup padam lalu muncul.
-    // Dari materi ke beranda juga begitu, karena batunya harus melintasi tiga batu lain.
+    // Dari materi ke beranda juga begitu, karena batunya harus melintasi batu-batu lain.
     const rumah = f => f === 'index.html'
     if (!(a || rumah(berkas(dari))) || !(b || rumah(berkas(ke)))) return
     if (rumah(berkas(ke)) && /-\d/.test(berkas(dari))) return

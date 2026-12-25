@@ -69,6 +69,11 @@ export function createStore(storage, { now = () => new Date() } = {}) {
       return { ok: true, diff }
     },
     reset: () => save(null),
+    // false kalau browser menolak menyimpan, misalnya karena data situs diblokir. Progresnya lalu hanya ada di memori halaman ini.
+    bisaSimpan() {
+      try { storage.setItem(STORAGE_KEY + ':uji', '1'); storage.removeItem(STORAGE_KEY + ':uji'); return true }
+      catch { return false }
+    },
     subscribe(fn) {
       listeners.add(fn)
       return () => listeners.delete(fn)

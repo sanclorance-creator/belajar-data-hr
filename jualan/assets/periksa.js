@@ -1,7 +1,9 @@
 // Pemeriksa isian angka, teks, dan pilihan. Dipakai ujian praktik dan proyek.
-// Menerima "1.234.567,89", "1234567.89", dan "Rp 1.200". "1.234" bisa berarti dua hal, jadi dua-duanya dicoba.
+// Menerima "1.234.567,89", "1234567.89", "Rp 1.200", "+12", dan gaya akuntansi "(11,02)" untuk minus. Titik di akhir diabaikan.
+// "1.234" bisa berarti dua hal, jadi dua-duanya dicoba.
 export function bacaAngka(teks) {
-  const t = teks.toLowerCase().replace(/rp\.?/g, '').replace(/[−–]/g, '-').replace(/[\s%]/g, '').replace(/[a-z]+$/, '')
+  const t = teks.toLowerCase().replace(/rp\.?/g, '').replace(/[−–]/g, '-').replace(/[\s%]/g, '').replace(/[.,;]+$/, '')
+    .replace(/^\(-?(.+)\)([a-z]*)$/, '-$1').replace(/^\+/, '').replace(/[a-z]+$/, '')
   if (!/^-?[\d.,]*\d[\d.,]*$/.test(t)) return []
   const titik = t.split('.').length - 1
   const koma = t.split(',').length - 1
@@ -26,7 +28,7 @@ export function nilai(kunci, isi) {
   if (!calon.length) return { ok: false, pesan: 'Tulis angkanya saja, misalnya 1.234,5.' }
   const cocok = f => calon.some(x => Math.abs(f(x) - kunci.k) <= kunci.tol + 1e-9)
   const satuan = UANG[kunci.u]
-  const kata = satuan && /([a-z]+)\s*(?:rupiah)?$/.exec(isi.toLowerCase().trim())?.[1]
+  const kata = satuan && /([a-z]+)\s*(?:rupiah)?$/.exec(isi.toLowerCase().replace(/[\s.,;)]+$/, ''))?.[1]
   const tertulis = AKHIRAN[kata]
   if (tertulis && cocok(x => x * tertulis / satuan)) return { ok: true }
   // "M" bisa berarti miliar atau million, jadi tidak dipersoalkan.

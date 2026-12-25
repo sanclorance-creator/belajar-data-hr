@@ -370,6 +370,8 @@ code { font-family: var(--font-mono); font-size: 0.93em; }
 .lab__kode pre, .lab__ketik { margin: 0; padding: 1.05rem 1.2rem; font: 400 0.92rem/1.65 var(--font-mono); white-space: pre-wrap; overflow-wrap: break-word; tab-size: 2; }
 .prose .lab__kode pre, .prose .py > pre { border-radius: 0; background: var(--surface); } .prose .lab__kode pre { overflow: hidden; }
 .lab__ketik { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); } .lab__ketik:focus-visible { outline: 2px solid var(--aksen); outline-offset: -2px; border-radius: 0; }
+/* Tingginya diukur ulang tiap ketikan. Aturan "gerakan dikurangi" di bawah memberi semua elemen transisi, dan itu membuat ukurannya macet. */
+.lab__ketik { transition: none !important; }
 .lab__ketik::placeholder { color: var(--muted); } .lab__kode.is-hidup pre { pointer-events: none; min-height: 3.6rem; }
 .lab__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.65rem 1.2rem; border-top: 1px solid var(--line); }
 .lab__info { color: var(--muted); font-size: 0.92rem; } .lab__info.is-panjang { order: 1; flex-basis: 100%; } .lab__hasil.is-usang { opacity: 0.4; } .lab__ulang { margin-left: auto; padding: 0.3rem 0; border: 0; background: none; color: var(--muted); font-size: 0.95rem; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -500,6 +502,7 @@ dialog[open]::backdrop { animation: nyala 0.3s ease both; } .naik[open] { animat
 .tamat--semua h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); } .tamat--semua p { margin-top: 0.6rem; } .tamat--semua .baris-aksi { margin-top: 1rem; }
 .tamat__tutup { position: absolute; right: 1.25rem; top: 1.25rem; z-index: 2; }
 .kabar { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 70; display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.4rem 1rem; align-items: center; width: min(27rem, calc(100vw - 2.5rem)); padding: 0.9rem 1.2rem 0.9rem 0.9rem; border: 1px solid rgb(var(--c-rgb) / 0.4); border-radius: 14px; background: radial-gradient(60% 120% at 0 50%, rgb(var(--c-rgb) / 0.42), transparent), var(--c-malam); color: var(--putih); box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 0.45); transition: opacity 0.35s, translate 0.35s var(--halus); }
+.kabar--polos { grid-template-columns: 1fr; padding-left: 1.2rem; }
 .kabar { animation: kabar-masuk 0.45s var(--halus) both; } .kabar.is-pergi { opacity: 0; translate: 0 1rem; } .kabar b { display: block; font: 420 1.2rem/1.2 var(--font-judul); } .kabar span { display: block; margin-top: 0.15rem; color: #bcc6c1; font-size: 0.98rem; line-height: 1.4; } .kabar a { color: var(--c-terang); }
 
 /* isi yang datang setelah diklik: soal berikutnya, pembahasan, hasil query, lipatan */

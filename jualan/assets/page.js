@@ -307,6 +307,8 @@ function perbarui(state) {
 
 // Bandingkan sebelum dan sesudah: kabar kecil untuk satu langkah, dialog untuk naik level, animasi penuh saat batu keempat dan kesepuluh jadi cincin.
 let lalu = perbarui(store.getState())
+const capaian = s => JSON.stringify([s.done, s.quiz, s.level, s.praktik, s.proyek])
+let tercatat = capaian(store.getState())
 store.subscribe(state => {
   const kini = perbarui(state)
   if (document.prerendering) { lalu = kini; return }
@@ -316,16 +318,37 @@ store.subscribe(state => {
   const dari = naik && lalu.jalur[naik.jalur]
   lalu = kini
   if (slug === 'progres') return
+  const bertambah = capaian(state) !== tercatat
+  tercatat = capaian(state)
+  if (bertambah && !store.bisaSimpan()) return ingatkan()
   if (naik) import('./naik.js').then(m => m.naikLevel(naik, dari.tahap, naik.lulus > dari.lulus ? naik.levels[naik.lulus - 1] : null, lengkap ? () => import('./tamat.js').then(t => t.tamat(kini)) : null))
   else if (maju) kabar(maju)
 })
 
 let jeda
-function kabar(j) {
+function pasangKabar(k, lama) {
   document.querySelector('.kabar')?.remove()
+  k.setAttribute('role', 'status')
+  document.body.append(k)
+  clearTimeout(jeda)
+  jeda = setTimeout(() => { k.classList.add('is-pergi'); setTimeout(() => k.remove(), 400) }, lama)
+}
+const TANPA_SIMPAN = 'Browser ini memblokir penyimpanan situs, jadi progresnya hilang begitu kamu pindah halaman. Izinkan cookie dan data situs di setelan browser, lalu muat ulang.'
+let diingatkan = false
+function ingatkan() {
+  if (diingatkan) return
+  diingatkan = true
+  const k = el('div', 'kabar kabar--polos')
+  k.dataset.jalur = 'pb'
+  const isi = el('div')
+  isi.append(el('b', '', 'Progresmu tidak tersimpan'), el('span', '', TANPA_SIMPAN))
+  k.append(isi)
+  pasangKabar(k, 14000)
+}
+if (slug === 'progres' && !store.bisaSimpan()) document.querySelector('.kepala p').textContent = 'Progresmu tidak tersimpan. ' + TANPA_SIMPAN
+function kabar(j) {
   const k = el('div', 'kabar')
   k.dataset.jalur = j.jalur
-  k.setAttribute('role', 'status')
   const img = el('img')
   img.src = gambarBatu(j.jalur, j.tahap, '-k')
   img.alt = ''
@@ -334,9 +357,7 @@ function kabar(j) {
   if (j.berikut && !j.berikut.url.startsWith(slug + '.html')) s.append(tautan(j.berikut.tombol, j.berikut.url))
   isi.append(el('b', '', JALUR[j.jalur].nama_batu + ' makin jernih, ' + j.langkah + ' dari ' + j.total), s)
   k.append(img, isi)
-  document.body.append(k)
-  clearTimeout(jeda)
-  jeda = setTimeout(() => { k.classList.add('is-pergi'); setTimeout(() => k.remove(), 400) }, 7000)
+  pasangKabar(k, 7000)
 }
 
 // Halaman yang disiapkan sebelum diklik, atau dibuka lagi lewat tombol kembali, memakai progres terbaru.
@@ -345,7 +366,13 @@ if (document.prerendering) document.addEventListener('prerenderingchange', () =>
 else if (halaman) store.setLast(slug)
 addEventListener('pageshow', e => { if (e.persisted) { sekarang(); if (halaman) store.setLast(slug) } })
 if (halaman) {
-  if (mark) mark.onclick = () => store.setDone(slug, !store.getState().done[slug])
+  // Klik kedua dari klik dua kali tidak membatalkan tandanya.
+  let klik = -1e4
+  if (mark) mark.onclick = e => {
+    if (e.timeStamp - klik < 500) return
+    klik = e.timeStamp
+    store.setDone(slug, !store.getState().done[slug])
+  }
 }
 // Animasi empat batu hanya bisa dibuka kalau sudah ada empat cincin.
 const bukaTamat = () => { if (lalu.cincin >= 4) import('./tamat.js').then(t => t.tamat(lalu)) }

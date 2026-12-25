@@ -768,4 +768,7 @@ def sw():
     t=re.sub(r"const nameCache = '.*?'",f"const nameCache = '{'coba-' if DEMO else ''}bdh-{x}'",t,count=1); t=re.sub(r'const paths = \[.*?\]\n','const paths = '+json.dumps(['./']+[cap(i) if BERCAP.fullmatch(i) or i in DATA_BERCAP else i for i in f],separators=(',',':'))+'\n',t,count=1,flags=re.S)
     (A/'sw.js').write_text(t,'utf8')
 
+_p = dict(re.findall(r"'([a-z]{2}-\d\d)': '([a-z]{2})'", (AKAR/'assets/pindah.js').read_text('utf8')))
+assert _p == {m['slug'][:5]: m['jalur'] for m in K.semua() if m['jalur'] != m['slug'][:2]}, ('PINDAHAN di assets/pindah.js tidak cocok dengan kurikulum', _p)
+
 if __name__=='__main__': bangun({x for x in sys.argv[1:] if not x.startswith('--')} or None)
