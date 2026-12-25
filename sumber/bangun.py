@@ -500,7 +500,8 @@ def kunci_semua(isi):
             if h['jalur'] != j or m not in lama and m not in baru: continue
             i, badan = lama.get(m, (f'kunci-{m}', '')); L = baru[m][2] if m in baru else []
             t += f'<h3 id="{i}">{E(h["judul"])}</h3>'+badan+''.join(f'<div class="jwb" data-soal="{m} {no}"><p><strong>Soal {no.split(".")[-1]}</strong></p>{q}<details><summary>Lihat jawaban</summary>{a}</details></div>' for no, q, a in L)
-        if t: s += f'<h2 id="kunci-{j}">{NAMA[j]}</h2>'+t
+        # penandanya dibaca gerbang, supaya pembeli hanya menerima jawaban dari batu miliknya
+        if t: s += ('' if DEMO else f'<!--batu:{j}-->')+f'<h2 id="kunci-{j}">{NAMA[j]}</h2>'+t+('' if DEMO else '<!--/batu-->')
     return s
 
 JUDUL = {'index':('Belajar Data &amp; HR: sepuluh petak, sepuluh batu','Excel, SQL, Python, Power BI, Statistik, EDA, HR, Marketing, Sales, dan Keuangan. Tiap petak berdiri sendiri, dari dasar sampai bisa dipakai kerja.'),
@@ -650,7 +651,9 @@ def bangun(hanya=None):
     if DEMO: halaman_penawaran()
     for p in [] if DEMO else PROYEK: halaman_proyek(p, G)
     for j,s in RUMAH.items(): rakit(s, f'{NAMA[j]} | Belajar Data &amp; HR', E(K.JALUR[j]['kekuatan']+' '+K.JALUR[j]['desk']), j, kotak(j))
-    (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
+    # satu bank per petak: ujian satu petak lebih ringan, dan pembeli satu batu tidak ikut memuat soal batu lain
+    (A/'assets/bank.json').unlink(missing_ok=True)
+    for j in K.JALUR: (A/f'assets/bank-{j}.json').write_text(json.dumps({m['slug'][:5]: BANK[m['slug'][:5]] for m in MOD if m['jalur']==j and m['slug'][:5] in BANK}, ensure_ascii=False, separators=(',',':')), 'utf8')
     notebook()
     if DEMO: salin_rujukan()
     katalog(); untuk_hp()
@@ -687,7 +690,7 @@ def notebook():
         nb={'cells':sel,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'}},'nbformat':4,'nbformat_minor':5}
         (A/NB[lv]).write_text(json.dumps(nb,ensure_ascii=False,indent=1),'utf8')
 
-DATA_BERCAP = ('assets/bank.json','assets/sql/pekerja.js','latihan/kantor.db','latihan/toko-online.db')
+DATA_BERCAP = (*(f'assets/bank-{j}.json' for j in K.JALUR),'assets/sql/pekerja.js','latihan/kantor.db','latihan/toko-online.db')
 def katalog():
     J=lambda x: json.dumps(x, ensure_ascii=False)
     p=',\n'.join('  '+J({'slug':h['slug'],'jalur':h['jalur'],'level':h['level'],'nomor':h['nomor'],'code':h['kode'],'title':h['judul'],'minutes':h['menit'],'bisa':h['bisa']}) for h in H)
@@ -703,6 +706,8 @@ export const V2 = {J(K.V2)};
 export const V3 = {J(K.V3)};
 export const BERKAS = {J({f: cap(f) for f in DATA_BERCAP})};
 export const DEMO = {J(DEMO)};
+// alamat situs jualan, untuk batu yang belum dibeli
+export const JUALAN = {J('' if DEMO else alamat.JUALAN)};
 // Banyak level yang terbuka penuh di tiap petak. Di situs jualan 1 atau 0.
 export const BUKA = {J({j: BUKA(j) for j in K.JALUR})};
 // Halaman yang tidak ada di situs ini.
@@ -788,9 +793,11 @@ def sw():
     x=hashlib.sha256(b''.join((A/i).read_bytes() for i in f)+logika).hexdigest()[:10]
     t=(A/'sw.js').read_text('utf8')
     t=re.sub(r"const nameCache = '.*?'",f"const nameCache = '{'coba-' if DEMO else ''}bdh-{x}'",t,count=1); t=re.sub(r'const paths = \[.*?\]\n','const paths = '+json.dumps(['./']+[cap(i) if BERCAP.fullmatch(i) or i in DATA_BERCAP else i for i in f],separators=(',',':'))+'\n',t,count=1,flags=re.S)
+    if DEMO: assert t.count('const adaGerbang = true')==1; t=t.replace('const adaGerbang = true','const adaGerbang = false')
     (A/'sw.js').write_text(t,'utf8')
 
 _p = dict(re.findall(r"'([a-z]{2}-\d\d)': '([a-z]{2})'", (AKAR/'assets/pindah.js').read_text('utf8')))
+_g = (AKAR/'functions/_middleware.js').read_text('utf8'); assert json.dumps(list(K.JALUR)).replace('"',"'") in _g and all(f"{j}: '{v['nama']}'" in _g and re.search(rf"'?{v['rumah']}'?: '{j}'", _g) for j, v in K.JALUR.items()) and all(f"'{a}': '{b}'" in _g for a, b in _p.items()), 'daftar petak di functions/_middleware.js tidak cocok dengan kurikulum'
 assert _p == {m['slug'][:5]: m['jalur'] for m in K.semua() if m['jalur'] != m['slug'][:2]}, ('PINDAHAN di assets/pindah.js tidak cocok dengan kurikulum', _p)
 
 if __name__=='__main__': bangun({x for x in sys.argv[1:] if not x.startswith('--')} or None)

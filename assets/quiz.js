@@ -1,5 +1,6 @@
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, UJIAN, AMBANG, BERKAS, PRAKTIK, BUKA, DEMO } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, UJIAN, AMBANG, BERKAS, PRAKTIK, DEMO } from './catalog.js'
+import { BUKA, SEMUA } from './akses.js'
 import { yangKurang } from './level.js'
 import { prepareQuestion, pulihkanSoal, sampleExam, pilihKuis, ringkasKuis, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
@@ -46,8 +47,10 @@ function reveal(section, el) {
 }
 
 // Bank soal ujian dimuat terpisah supaya halamannya ringan.
-let bankSoal
-const muatBank = () => bankSoal ??= fetch(BERKAS['assets/bank.json']).then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
+const petakDari = new Map(QUIZZES.map(q => [q.id, PAGES.find(p => p.slug === q.slug).jalur]))
+const bankPetak = {}
+const muatPetak = j => bankPetak[j] ??= fetch(BERKAS['assets/bank-' + j + '.json']).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).catch(e => { delete bankPetak[j]; throw e })
+const muatBank = async kuis => Object.assign({}, ...await Promise.all([...new Set(kuis.map(q => petakDari.get(q.id)))].map(muatPetak)))
 
 // Catatan soal yang pernah keluar, supaya kuis berikutnya memilih soal lain dan mengulang yang salah.
 const KELUAR = 'bdh:kuis'
@@ -121,9 +124,9 @@ function init(section) {
       tombol.disabled = true
       tombol.textContent = 'Menyiapkan soal'
       try {
-        const bank = await muatBank()
         const [jalur, l] = id.split('-l')
         const pakai = QUIZZES.filter(q => level ? modulLevel(jalur, Number(l)).includes(q.id) : JALUR[q.id.slice(0, 2)])
+        const bank = await muatBank(pakai)
         questions = pakai.flatMap(q => (bank[q.id] ?? []).map(x => ({ ...x, quiz: q.id })))
       } catch {
         tombol.disabled = false
@@ -274,12 +277,13 @@ function init(section) {
 const modulLevel = (jalur, level) => PAGES.filter(p => p.jalur === jalur && p.level === Number(level)).map(p => QUIZZES.find(q => q.slug === p.slug).id)
 
 // ujian.html?level=sq-l2 membuka ujian naik level, tanpa parameter membuka ujian akhir.
-// Di situs jualan hanya ujian level yang terbuka. Ujian akhir dan level lainnya ada di versi lengkap.
+// Yang terbuka hanya ujian level dari batu yang dimiliki. Ujian akhir memakai semua petak, jadi butuh sepuluh batu.
 const cocok = /^([a-z]{2})-l([1-4])$/.exec(new URLSearchParams(location.search).get('level') ?? '')
 const pilihan = UJIAN.includes(cocok?.[0]) ? cocok : null
-if (document.body.dataset.page === 'ujian' && DEMO && !(pilihan?.[2] <= BUKA[pilihan?.[1]])) {
+if (document.body.dataset.page === 'ujian' && (pilihan ? pilihan[2] > BUKA[pilihan[1]] : DEMO || !SEMUA)) {
   document.querySelector('section.quiz').parentElement.remove()
-  if (pilihan) document.getElementById('uj-ket').textContent = 'Ujian ' + JALUR[pilihan[1]].nama + ' ' + JALUR[pilihan[1]].level[pilihan[2] - 1] + ' ada di versi lengkap. Yang bisa dikerjakan di sini ada di bawah.'
+  if (pilihan) document.getElementById('uj-ket').textContent = 'Ujian ' + JALUR[pilihan[1]].nama + ' ' + JALUR[pilihan[1]].level[pilihan[2] - 1] + ' terbuka dengan batu ' + JALUR[pilihan[1]].nama + '. Yang bisa dikerjakan sekarang ada di bawah.'
+  else if (!DEMO) document.getElementById('uj-ket').textContent = 'Ujian akhir mengambil soal dari semua petak, jadi baru terbuka setelah sepuluh batunya lengkap. Ujian level dari batumu ada di bawah.'
 } else if (document.body.dataset.page === 'ujian' && pilihan) {
   const [id, jalur, l] = pilihan
   const { level } = JALUR[jalur]

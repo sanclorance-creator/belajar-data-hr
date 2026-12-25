@@ -1,6 +1,7 @@
 import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
-import { PAGES, JALUR, AMBANG, SOAL_PRAKTIK, PROYEK, BUKA, DEMO, TERKUNCI, PETA } from './catalog.js'
+import { PAGES, JALUR, AMBANG, SOAL_PRAKTIK, PROYEK, DEMO, PETA, JUALAN } from './catalog.js'
+import { BUKA, TERKUNCI, BATUKU, SEMUA, punya, batuUntuk, tertutup } from './akses.js'
 import { hitung, titikKurva } from './level.js'
 import { pasangSenter, pasangKurva, pasangMenyusul } from './batu.js'
 
@@ -57,7 +58,7 @@ function beranda(state, h) {
   const sisa = Object.values(h.jalur).filter(bisa)
   const lain = sisa.find(j => j.langkah) ?? sisa[0]
   const tuju = akhir && bisa(h.jalur[akhir.jalur]) ? { ...h.jalur[akhir.jalur].berikut, jalur: akhir.jalur, nama: JALUR[akhir.jalur].nama }
-      : akhir && lain ? { ...lain.berikut, jalur: lain.jalur, nama: JALUR[lain.jalur].nama } : null
+      : (akhir || !SEMUA) && lain ? { ...lain.berikut, jalur: lain.jalur, nama: JALUR[lain.jalur].nama } : null
   const lanjut = byId('continue-link')
   if (tuju) {
     lanjut.href = tuju.url
@@ -65,8 +66,8 @@ function beranda(state, h) {
     lanjut.title = tuju.teks
     byId('continue-label').textContent = 'Lanjut ' + tuju.nama
   } else if (!lain) {
-    lanjut.href = DEMO ? '#lengkap' : 'proyek.html'
-    byId('continue-label').textContent = DEMO ? 'Lihat harga' : 'Kerjakan proyek'
+    lanjut.href = DEMO ? '#lengkap' : SEMUA ? 'proyek.html' : 'progres.html'
+    byId('continue-label').textContent = DEMO ? 'Lihat harga' : SEMUA ? 'Kerjakan proyek' : 'Lihat rapor'
   }
   const lengkap = byId('empat-lengkap')
   if (lengkap) {
@@ -84,6 +85,7 @@ function beranda(state, h) {
   }
 }
 
+const bawaProgres = DEMO ? ' Progres di sini bisa kamu bawa ke sana.' : ''
 function kotak(k, j) {
   const isi = n => k.querySelector('[data-isi="' + n + '"]')
   isi('level').textContent = j.tamat ? 'Lulus ' + j.namaLevel : j.namaLevel
@@ -99,7 +101,7 @@ function kotak(k, j) {
   isi('judul-lanjut').textContent = j.tamat ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'
   if (j.berikut) {
     const sisa = j.kini.dari - j.kini.langkah
-    isi('lanjut').textContent = j.berikut.teks + (j.berikut.dikunci ? ' Progres di sini bisa kamu bawa ke sana.' : ' Setelah itu ' + (sisa > 1 ? 'tinggal ' + (sisa - 1) + ' langkah lagi di level ini.' : 'level ini lulus.'))
+    isi('lanjut').textContent = j.berikut.teks + (j.berikut.dikunci ? bawaProgres : ' Setelah itu ' + (sisa > 1 ? 'tinggal ' + (sisa - 1) + ' langkah lagi di level ini.' : 'level ini lulus.'))
     t.textContent = j.berikut.tombol
     t.href = j.berikut.url
   } else { isi('lanjut').textContent = 'Tidak ada lagi yang harus dikerjakan di sini. Ulangi kuisnya kapan saja supaya tidak lupa.'; t.textContent = 'Lihat rapor'; t.href = 'progres.html#rapor-' + j.jalur }
@@ -114,7 +116,7 @@ function kotak(k, j) {
     if (i >= Math.max(BUKA[j.jalur], 1)) break
     const n = l.modul.filter(m => m.kuasai).length
     const hitungan = k.querySelector('[data-hitung="' + l.id.replace('-l', '-') + '"]')
-    hitungan.textContent = l.lulus ? '✓ lulus' : n + '/' + l.modul.length
+    if (hitungan) hitungan.textContent = l.lulus ? '✓ lulus' : n + '/' + l.modul.length
     for (const m of l.modul) {
       if (m.tutup) continue
       const a = k.querySelector('[data-modul="' + m.slug + '"]')
@@ -202,7 +204,7 @@ function rapor(state, h) {
   const skor = Object.values(state.quiz)
   const jumlah = PAGES.filter(p => p.jalur).length - TERKUNCI.length
   const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + jumlah, 'Jam belajar': angka(h.menit / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–' }
-  if (!DEMO) Object.assign(ringkas, { 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%', 'Proyek selesai': Object.keys(state.proyek).length + ' / ' + PROYEK.length, 'Batu jadi cincin': h.cincin + ' / ' + Object.keys(h.jalur).length })
+  if (!DEMO) Object.assign(ringkas, { 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%', 'Proyek selesai': Object.keys(state.proyek).length + ' / ' + PROYEK.length, 'Batu jadi cincin': h.cincin + ' / ' + BATUKU.length })
   byId('progress-summary').replaceChildren(...Object.entries(ringkas).map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d }))
   // Petak yang sudah dimulai tampil lengkap, sisanya cukup sebaris.
   const mulai = Object.values(h.jalur).filter(j => j.langkah)
@@ -215,7 +217,7 @@ function rapor(state, h) {
     const img = el('img')
     img.src = gambarBatu(j.jalur, 0, '-k')
     img.alt = ''
-    li.append(img, tautan(JALUR[j.jalur].nama, JALUR[j.jalur].rumah + '.html'), el('span', '', j.total + ' langkah'))
+    li.append(img, tautan(JALUR[j.jalur].nama, JALUR[j.jalur].rumah + '.html'), el('span', '', punya(j.jalur) ? j.total + ' langkah' : 'Belum kamu punya'))
     sisa_.append(li)
   }
   byId('rapor-belum').hidden = !belum.length
@@ -241,7 +243,7 @@ function rapor(state, h) {
     kiri.append(el('h4', '', 'Yang sudah kamu bisa'), j.bisa.length ? daftar(j.bisa, 'bisa') : el('p', 'kosongan', 'Belum ada. Selesaikan satu modul dan kuisnya dulu.'))
     const kanan = el('div')
     kanan.append(el('h4', '', j.tamat ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'))
-    if (j.berikut?.dikunci) kanan.append(el('p', 'kosongan', j.berikut.teks + ' Progres di sini bisa kamu bawa ke sana.'), tautan(j.berikut.tombol, j.berikut.url, 'btn btn--primary btn--sm'))
+    if (j.berikut?.dikunci) kanan.append(el('p', 'kosongan', j.berikut.teks + bawaProgres), tautan(j.berikut.tombol, j.berikut.url, 'btn btn--primary btn--sm'))
     else if (j.berikut) {
       const sisa = j.kini.modul.flatMap(m => [!m.baca && 'Baca ' + m.title, !m.kuis && 'Kuis ' + m.title + (m.skor == null ? '' : ', nilaimu ' + m.skor)]).filter(Boolean)
       if (!j.kini.ujianLulus) sisa.push('Ujian teori ' + j.kini.nama)
@@ -428,8 +430,54 @@ if (slug === 'progres') {
 const atasNama = /(?:^|; )bdh_nama=([A-Z0-9-]+|\*)/.exec(document.cookie)?.[1]
 if (atasNama && byId('akses')) {
   if (atasNama === '*') byId('akses').append(' Kamu masuk sebagai pemilik. ', tautan('Buat kode pembeli', '/kelola'))
-  else byId('akses').textContent = ' Akses atas nama ' + atasNama.replace(/-/g, ' ') + '.'
+  else byId('akses').textContent = ' Akses atas nama ' + atasNama.replace(/-/g, ' ') + ', ' + (SEMUA ? 'semua batu.' : 'batu ' + BATUKU.map(j => JALUR[j].nama).join(', ') + '.')
   byId('akses').hidden = false
+}
+// Situs lengkap untuk pembeli sebagian batu: yang belum dimiliki ditandai di mana pun ia muncul, supaya tidak perlu diklik dulu untuk tahu.
+if (!DEMO && !SEMUA) {
+  const gembok = () => { const g = el('span', 'gembok'); g.setAttribute('aria-hidden', 'true'); return [g, el('span', 'sr-only', ', belum kamu punya')] }
+  const belum = (q, akar) => semua(q, akar).filter(x => !punya(x.dataset.jalur))
+  for (const s of belum('.slot[data-jalur]')) {
+    s.classList.add('is-terkunci')
+    s.querySelector('.slot__nama').append(el('small', '', 'Belum kamu punya'))
+  }
+  for (const d of belum('.side-nav__petak[data-jalur]')) d.remove()
+  for (const p of semua('.side-nav__kelompok')) if (!p.nextElementSibling?.matches('.side-nav__petak')) p.remove()
+  for (const li of belum('.pilih-ujian > [data-jalur]').flatMap(k => semua('li', k))) {
+    li.className = 'is-kunci'
+    li.removeAttribute('data-pilih')
+    li.replaceChildren(li.querySelector('b'), ...gembok())
+  }
+  for (const k of belum('.kotak')) {
+    const { nama, level } = JALUR[k.dataset.jalur]
+    for (const t of semua('.tab__hitung', k)) t.replaceWith(...gembok())
+    for (const m of semua('.modul[data-modul]', k)) {
+      m.classList.add('modul--kunci')
+      m.querySelector('h3').textContent = m.querySelector('h3').textContent
+      m.querySelector('.modul__status').remove()
+    }
+    for (const [i, u] of semua('.modul--ujian', k).entries()) {
+      const aksi = el('p', 'ujian__aksi')
+      aksi.append(tautan('Lihat harganya', JUALAN + 'index.html?batu=' + k.dataset.jalur + '#lengkap', 'btn btn--primary btn--sm'))
+      u.replaceChildren(el('h3', '', level[i] + ' terbuka dengan batu ' + nama), el('p', '', 'Modulnya, kuisnya, ujian teori, dan ujian praktiknya. Satu batu membuka semua level ' + nama + '.'), aksi)
+    }
+  }
+  for (const a of semua('main a[href]').filter(a => tertutup(a.getAttribute('href')))) {
+    const kartu = a.closest('.wb-card__actions')
+    if (kartu) {
+      const s = el('span', 'terkunci', 'Terbuka dengan batu ' + JALUR[batuUntuk(a.getAttribute('href'))].nama)
+      s.append(...gembok())
+      kartu.replaceChildren(s)
+    }
+    else if (a.matches('.pager__link')) a.remove()
+    else {
+      const s = el('span', a.className.replace('btn--primary', 'btn--ghost'))
+      s.classList.add('terkunci')
+      s.append(...a.childNodes, ...gembok())
+      a.replaceWith(s)
+    }
+  }
+  if (slug === 'proyek') document.querySelector('.kepala p').append(' ', el('b', '', 'Proyek terbuka setelah sepuluh batunya lengkap.'))
 }
 pasangMenyusul()
 pasangSenter()
