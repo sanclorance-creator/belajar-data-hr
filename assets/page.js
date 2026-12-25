@@ -72,6 +72,7 @@ function beranda(state, h) {
   if (lengkap) {
     lengkap.hidden = h.cincin < 4
     byId('jml-cincin').textContent = ['empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'][h.cincin - 4] ?? 'empat'
+    byId('cincinmu').style.setProperty('--n', [4, 5, 3, 4, 4, 5, 5][h.cincin - 4] ?? 4)
     byId('cincinmu').replaceChildren(...Object.values(h.jalur).filter(j => j.tamat).map(j => {
       const li = el('li', 'is-punya')
       const img = el('img')

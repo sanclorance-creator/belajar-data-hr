@@ -7,7 +7,7 @@ import { prepareQuestion, pulihkanSoal, sampleExam, pilihKuis, ringkasKuis, scor
 function kode(teks) {
   const el = document.createElement('code')
   if (teks.length < 23) { el.className = 'utuh'; el.textContent = teks; return el }
-  teks.split(/(?<=[,(|])(?=\S)/).forEach((b, i) => el.append(...(i ? [document.createElement('wbr'), b] : [b])))
+  teks.split(/(?<=[,(|])(?=\S)(?<!\d,(?=\d))/).forEach((b, i) => el.append(...(i ? [document.createElement('wbr'), b] : [b])))
   return el
 }
 
@@ -103,8 +103,8 @@ function init(section) {
   }
   update(store.getState())
   const unsubscribe = store.subscribe(update)
-  intro.append(node('p', '', mode === 'exam' ? 'Tiga puluh soal acak dari semua batu, paling banyak dua dari tiap modul. Pembahasannya muncul di akhir.'
-    : level ? 'Sepuluh soal acak dari 90 soal di level ini. Pembahasannya muncul di akhir. Benar minimal ' + AMBANG.ujian + ' untuk lulus.'
+  intro.append(node('p', '', mode === 'exam' ? 'Tiga puluh soal acak dari semua petak, paling banyak dua dari tiap modul. Pembahasannya muncul di akhir.'
+    : level ? 'Sepuluh soal acak dari ' + modulLevel(...id.split('-l')).reduce((n, m) => n + QUIZZES.find(q => q.id === m).soal, 0) + ' soal di level ini. Pembahasannya muncul di akhir. Benar minimal ' + AMBANG.ujian + ' untuk lulus.'
       : 'Sepuluh soal dari ' + questions.length + '. Tiap diulang soalnya berganti, dan yang pernah salah muncul lagi. Benar minimal ' + AMBANG.kuis + ' supaya modul ini dihitung kamu kuasai.'), best)
   if (!exam) {
     const { keluar, salah } = ringkasKuis(questions, bacaKeluar()[id])
@@ -271,7 +271,7 @@ function init(section) {
   }
 }
 
-const modulLevel = (jalur, level) => PAGES.filter(p => p.jalur === jalur && p.level === level).map(p => QUIZZES.find(q => q.slug === p.slug).id)
+const modulLevel = (jalur, level) => PAGES.filter(p => p.jalur === jalur && p.level === Number(level)).map(p => QUIZZES.find(q => q.slug === p.slug).id)
 
 // ujian.html?level=sq-l2 membuka ujian naik level, tanpa parameter membuka ujian akhir.
 // Di situs jualan hanya ujian level yang terbuka. Ujian akhir dan level lainnya ada di versi lengkap.

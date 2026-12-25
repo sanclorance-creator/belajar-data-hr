@@ -16,7 +16,7 @@ Tiga aturan yang paling sering dipakai:
 
 - **Kebalikannya.** Peluang tidak batal = 1 − 5,6% = 94,4%.
 - **Dan**, untuk kejadian yang tidak saling memengaruhi: **kalikan**. Peluang dua pesanan orang yang berbeda sama-sama batal: 5,6% × 5,6% = 0,3%.
-- **Setidaknya satu:** 1 − peluang tidak ada sama sekali. Peluang ada minimal satu yang batal dari 20 pesanan: 1 − 0,944²⁰ = {{=100*(1-.944**20)|0}}%.
+- **Setidaknya satu:** 1 − peluang tidak ada sama sekali. Peluang ada minimal satu yang batal dari 20 pesanan: 1 − 0,944<sup>20</sup> = {{=100*(1-.944**20)|0}}%.
 
 Aturan ketiga sering mengejutkan orang. Kejadian yang jarang hampir pasti muncul kalau kesempatannya banyak.
 
@@ -88,7 +88,7 @@ Sebelum memakai patokan 68 dan 95, gambar dulu histogramnya. Untuk data miring, 
 
 ## Aneh di antara banyak
 
-Toko ini punya 48 barang. Misalkan tiap minggu kamu memeriksa semuanya dan menandai barang yang pengembaliannya "hanya mungkin terjadi 1 dari 100 kali". Peluang ada **setidaknya satu** barang yang tertandai hanya karena kebetulan: 1 − 0,99⁴⁸ = {{=100*(1-.99**48)|0}}%.
+Toko ini punya 48 barang. Misalkan tiap minggu kamu memeriksa semuanya dan menandai barang yang pengembaliannya "hanya mungkin terjadi 1 dari 100 kali". Peluang ada **setidaknya satu** barang yang tertandai hanya karena kebetulan: 1 − 0,99<sup>48</sup> = {{=100*(1-.99**48)|0}}%.
 
 Makin banyak yang diperiksa, makin pasti ada yang terlihat aneh. Karena itu, saat memeriksa banyak hal sekaligus, naikkan batas curiganya. Untuk 48 barang, tandai yang peluangnya di bawah 1 dari 1.000. Blender tadi tetap lolos.
 

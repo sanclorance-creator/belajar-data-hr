@@ -219,7 +219,20 @@ function initModuleFilter() {
       list.hidden = groupVisible === 0;
       if (group) group.hidden = groupVisible === 0;
       totalVisible += groupVisible;
+      // Petak yang cocok dibuka selama mencari, lalu dikembalikan seperti semula.
+      const petak = list.closest('details');
+      if (petak) {
+        petak.hidden = groupVisible === 0;
+        if (q) {
+          petak.dataset.semula ??= petak.open ? 'buka' : 'tutup';
+          petak.open = groupVisible > 0;
+        } else if (petak.dataset.semula) {
+          petak.open = petak.dataset.semula === 'buka';
+          delete petak.dataset.semula;
+        }
+      }
     });
+    sideNav.querySelectorAll('.side-nav__kelompok').forEach((p) => { p.hidden = q.length > 0; });
 
     if (emptyEl) {
       emptyEl.hidden = totalVisible > 0 || q === '';

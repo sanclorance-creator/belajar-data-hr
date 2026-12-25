@@ -7,7 +7,7 @@ ringkas: Sepuluh petak yang berdiri sendiri, cara batunya naik, dan cara paling 
 **Tujuan modul:** tahu aturannya dalam lima menit, lalu mulai. Ada sepuluh petak, dan tiap petak berdiri sendiri. Kamu boleh membuka satu saja, atau semuanya.
 
 <!--demo-->
-> **Kamu sedang di versi gratis.** Level Beginner di Excel, SQL, Python, dan HR terbuka penuh, lengkap dengan ujian teori dan praktiknya. Di enam petak lain, modul pertamanya yang terbuka. Sisanya, proyek, dan dataset ada di [versi lengkap](index.html#lengkap). Progresmu di sini bisa dibawa ke sana.
+> **Kamu sedang di versi gratis.** Level Beginner di Excel, SQL, Python, dan HR terbuka penuh, lengkap dengan ujian teori dan praktiknya. Di enam petak lain, modul pertamanya yang terbuka. Sisanya, dan sepuluh proyek, ada di [versi lengkap](index.html#lengkap). Progresmu di sini bisa dibawa ke sana.
 
 <!--/demo-->
 ## Sepuluh petak, tiga kelompok
@@ -20,12 +20,12 @@ Kalau sebuah modul butuh bekal dari petak lain, itu ditulis di awal modulnya.
 
 ## Bagaimana batunya naik
 
-Tiap petak punya satu batu akik yang masih berupa bongkahan. Lulus satu level, batunya diasah satu tahap: dipotong, dibentuk, digosok, lalu jadi cincin.
+Tiap petak punya satu batu akik yang masih berupa bongkahan. Batunya diasah empat tahap: dipotong, dibentuk, digosok, lalu jadi cincin.
 
-| Petak | Levelnya | Sekali lulus |
+| Petak | Levelnya | Batunya naik |
 |---|---|---|
-| Excel, SQL, Python, Power BI, HR | Beginner, Junior, Intermediate, Senior | batunya naik satu tahap |
-| Statistik, EDA, Marketing, Sales, Keuangan | Dasar, Lanjut | batunya naik dua tahap |
+| Excel, SQL, Python, Power BI, HR | Beginner, Junior, Intermediate, Senior | tiap kali satu level lulus |
+| Statistik, EDA, Marketing, Sales, Keuangan | Dasar, Lanjut | saat semua modul di satu level dikuasai, dan sekali lagi saat levelnya lulus |
 
 Tiap level berisi dua atau tiga modul, ditutup dua ujian: teori dan praktik. Aturannya hanya dua:
 

@@ -6,7 +6,7 @@ ringkas: Memilih uji yang tepat, melaporkan selang kepercayaan dan effect size, 
 
 **Tujuan modul:** menjawab "apakah bedanya nyata, seberapa besar, dan apakah masih ada setelah faktor lain diperhitungkan". Kamu sudah mengenal uji-t dan korelasi. Di sini kita lengkapi dengan uji lain yang sering dipakai, desain eksperimen, dan regresi.
 
-> **Belum bisa Python?** Kerjakan dulu [Python Beginner](python.html), atau baca saja penjelasannya: semua kode di sini sudah ada hasilnya. Kuis modul ini menanyakan cara membaca hasil, dan ujian praktiknya bisa dikerjakan di Excel atau JASP.
+> **Belum bisa Python?** Kerjakan dulu [Python Beginner](python.html), atau baca saja penjelasannya: semua kode di sini sudah ada hasilnya. Kuis modul ini menanyakan cara membaca hasil, dan ujian praktiknya bisa dikerjakan di Excel atau JASP. Yang ingin menjalankan kodenya bisa membuka [notebook Statistik](latihan/python-statistik.ipynb) di Google Colab.
 
 ```python run
 import pandas as pd

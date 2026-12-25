@@ -41,6 +41,7 @@ RUMAH = {j: v['rumah'] for j, v in K.JALUR.items()}   # halaman tiap petak
 NL = {j: len(v['level']) for j, v in K.JALUR.items()}
 BARU = ('pb', 'st', 'ed', 'mk', 'sl', 'ku')           # materinya memakai hitungan langsung dari data toko
 def lv_nama(j, lv): return K.JALUR[j]['level'][lv-1]
+def n_soal(h): return K.SOAL_KUIS_BARU if h['slug'][:2] in BARU and h['jalur'] != 'pb' else K.SOAL_KUIS   # banyak soal di bank kuisnya
 def buka(h): return not DEMO or not h['jalur'] or h['level'] <= BUKA(h['jalur']) or (h['level'], h['nomor']) == (1, 1)
 KATA = dict(enumerate('nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas'.split()))
 KATA_BESAR = {n: f'{KATA[n-10]} belas'.capitalize() for n in range(12, 20)}
@@ -65,13 +66,13 @@ def blok_dax(kode):
     return f'<pre><code class="language-dax">{out+E(kode[i:])}</code></pre>'
 
 def hitung_bonus(isi, G):
-    """Materi Power BI: {{=ekspresi|desimal}}, [[batang ..]], [[garis ..]], dan [[tabel ekspresi DataFrame | desimal]] dihitung dari toko-online.db."""
+    """Materi petak BARU: {{=ekspresi|desimal}}, [[batang ..]], [[garis ..]], [[histo ..]], dan [[tabel ekspresi DataFrame | desimal]] dihitung dari data latihan."""
     G = dict(G)
     def g(m):
         x = [y.strip() for y in m[2].split(' | ')]; n = f'hb{len(G)}'
         if m[1]=='tabel':
             d = eval(x[0], ujian_praktik.ns()); des = [int(y) for y in x[1].split(',')] if len(x)>1 else [0]; des += [des[-1]]*(len(d.columns)-len(des))
-            G[n] = '<div class="table-wrap hasil-pb"><table><thead><tr>'+f'<th>{E(d.index.name or "")}</th>'+''.join(f'<th class="num">{E(c)}</th>' for c in d.columns)+'</tr></thead><tbody>'+''.join(f'<tr><td>{E(i)}</td>'+''.join(f'<td class="num">{E(v) if isinstance(v, str) else ujian_praktik.jawab_angka(float(v), 0 if float(v).is_integer() and abs(v) >= 100 else e) if v==v and v is not None else ""}</td>' for v, e in zip(r, des))+'</tr>' for i, r in zip(d.index, d.to_numpy()))+'</tbody></table></div>'
+            G[n] = f'<div class="table-wrap hasil-pb{" hasil-pb--rapat" if max(len(str(i)) for i in d.index) < 11 else ""}">'+'<table><thead><tr>'+f'<th>{E(d.index.name or "")}</th>'+''.join(f'<th class="num">{E(c)}</th>' for c in d.columns)+'</tr></thead><tbody>'+''.join(f'<tr><td>{E(i)}</td>'+''.join(f'<td class="num">{E(v) if isinstance(v, str) else ujian_praktik.jawab_angka(float(v), 0 if float(v).is_integer() and abs(v) >= 100 else e) if v==v and v is not None else ""}</td>' for v, e in zip(r, des))+'</tr>' for i, r in zip(d.index, d.to_numpy()))+'</tbody></table></div>'
         else: G[n] = {'batang':proyek.batang, 'garis':proyek.garis, 'histo':proyek.histo}[m[1]](*x)
         return f'{{{{gambar:{n}}}}}'
     isi = re.sub(r'\[\[(batang|garis|tabel|histo) (.+)\]\]', g, isi)
@@ -278,7 +279,7 @@ def kotak(j):
     return f"""<section class="kotak" data-jalur="{j}" aria-labelledby="jdl-{j}">
 <div class="kotak__atas"><div class="kotak__judul"><nav class="jejak" aria-label="Posisi"><a href="index.html">Beranda</a><span>{v['nama']}</span></nav><h1 id="jdl-{j}">{v['nama']}</h1><p>{v['kekuatan']} {v['desk']}</p>{batu(j, malas=False)}<p class="kotak__asal"><b>{v['nama_batu']}</b>, {v['asal']}</p></div>{kurva(j)}</div>
 <div class="posisi" data-posisi="{j}"><div><h2>Posisimu</h2><p class="posisi__besar" data-isi="level">{lv_nama(j,1)}</p><p class="posisi__ket" data-isi="ket">Batunya masih bongkahan. Belum ada langkah yang selesai.</p></div><div class="posisi__bisa kosong"><h2 data-isi="judul-bisa">Yang sudah kamu bisa</h2><div data-isi="bisa"><p class="posisi__ket">Belum ada. Kemampuan pertamamu muncul di sini setelah satu modul selesai dibaca dan kuisnya lulus.</p></div></div><div><h2 data-isi="judul-lanjut">Supaya naik ke {lv_nama(j,2)}</h2><p class="posisi__ket" data-isi="lanjut">Mulai dari {E(M[0]['judul'])}.</p><a class="btn btn--primary" data-isi="tombol" href="{M[0]['slug']}.html">Buka modul pertama</a></div></div>
-{buka_}<div class="tab" role="tablist" aria-label="Level {v['nama']}" style="--n:{NL[j]}">{tab}</div><div class="lembar">{panel}</div></section>
+{buka_}<div class="jangkar" aria-hidden="true">{"".join(f'<i id="lv-{i+1}"></i>' for i in range(NL[j]))}</div><div class="tab" role="tablist" aria-label="Level {v['nama']}" style="--n:{NL[j]}">{tab}</div><div class="lembar">{panel}</div></section>
 <nav class="saudara wadah" aria-label="Petak lain">{lain}</nav>"""
 
 def beranda():
@@ -372,7 +373,7 @@ BANK = {}
 TAMBAHAN = {m.split('\n',1)[0].strip(): m.split('\n',1)[1] for f in sorted((S/'bank').glob('*.txt')) for m in re.split(r'^## ', f.read_text('utf8'), flags=re.M)[1:]}
 def muat_kuis(h, teks=None):
     if h['slug'][:2] in BARU:   # semua soalnya di sumber/bank
-        q = kuis_ringkas(TAMBAHAN[h['slug'][:5]], h); assert len(q['questions'])==(K.SOAL_KUIS if h['jalur']=='pb' else K.SOAL_KUIS_BARU), (h['slug'], len(q['questions'])); BANK[h['slug'][:5]] = q['questions']; return q
+        q = kuis_ringkas(TAMBAHAN[h['slug'][:5]], h); assert len(q['questions'])==n_soal(h), (h['slug'], len(q['questions'])); BANK[h['slug'][:5]] = q['questions']; return q
     f = S/f'kuis/{h["slug"][:5]}.json'
     q = kuis_ringkas(teks, h) if teks else json.loads(f.read_text('utf8'))
     assert len(q['questions'])==10, (h['slug'], len(q['questions']))
@@ -563,7 +564,7 @@ def peta():
     return s
 def banding(isi):
     P = [m for m in MOD if buka(m)]; lk = [f.name for f in (AKAR/'lembar-kerja').glob('lk-*.xlsx')]; nu = sum(BUKA(j) for j in K.JALUR); U = sum(NL.values())
-    soal = lambda L: sum(30 if m['slug'][:2] not in BARU or m['slug'][:2]=='pb' else K.SOAL_KUIS_BARU for m in L)
+    soal = lambda L: sum(map(n_soal, L))
     R = [('Petak', 'Sepuluh, sebagian isinya', 'Sepuluh, seluruhnya'), ('Modul', len(P), len(MOD)), ('Lama belajar', f'{jam(P)} jam', f'{jam(MOD)} jam'), ('Soal kuis', ribu(soal(P)), ribu(soal(MOD))),
          ('Ujian naik level', 2*nu, 2*U), ('Soal ujian praktik', nu*K.SOAL_PRAKTIK, U*K.SOAL_PRAKTIK),
          ('Lembar kerja Excel', sum(any(x.startswith('lk-'+m['slug'][:5]) for m in P) for x in lk), len(lk)), ('Proyek tanpa panduan', 'Tidak ada', len(PROYEK))]
@@ -631,21 +632,21 @@ def bangun(hanya=None):
     if not DEMO and not kurang: subprocess.run([sys.executable, __file__, '--demo'], check=True)
 
 DATA_PY = ('latihan-people-analytics.xlsx','kantor.db','pelamar-per-bulan.zip','eksperimen-pelatihan.csv')   # yang dipakai jalur Python
-NB = ['latihan/python-1-beginner.ipynb','latihan/python-2-junior.ipynb','latihan/python-3-intermediate.ipynb','latihan/python-4-senior.ipynb','latihan/python-statistik-eda.ipynb']
+NB = ['latihan/python-1-beginner.ipynb','latihan/python-2-junior.ipynb','latihan/python-3-intermediate.ipynb','latihan/python-4-senior.ipynb','latihan/python-statistik.ipynb']
 def notebook():
     """Kode jalur Python jadi satu notebook per level. Soal jadi sel kosong untuk diisi."""
     situs=alamat.JUALAN if DEMO else alamat.LENGKAP
     pola=re.compile(r'^(## .*?|### .*?)$|^:::soal (\S+) python\n(.*?)\n---\n.*?^:::$|^```python run( galat)?\n(.*?)^```$',re.S|re.M)
     for lv, berkas_nb in enumerate(NB[:1] if DEMO else NB):
-        # empat notebook jalur Python, lalu satu untuk kode di petak Statistik dan EDA
-        M_ = [h for h in MOD if (h['jalur']=='py' and h['level']==lv+1 if lv<4 else h['jalur'] in ('st','ed')) and (S/f'konten/{h["slug"]}.md').exists() and pola.search(pilah((S/f'konten/{h["slug"]}.md').read_text('utf8')))]
+        # empat notebook petak Python, lalu satu untuk kode di petak Statistik
+        M_ = [h for h in MOD if (h['jalur']=='py' and h['level']==lv+1 if lv<4 else h['jalur']=='st') and (S/f'konten/{h["slug"]}.md').exists() and pola.search(pilah((S/f'konten/{h["slug"]}.md').read_text('utf8')))]
         sel=[]; isinya=''.join((S/f'konten/{h["slug"]}.md').read_text('utf8') for h in M_)
         berkas=json.dumps([x for x in DATA_PY if x in isinya])
         def tambah(jenis,isi):
             c={'cell_type':jenis,'id':f'sel-{len(sel):03d}','metadata':{},'source':isi.strip('\n').splitlines(True)}
             if jenis=='code': c.update(execution_count=None,outputs=[])
             sel.append(c)
-        tambah('markdown',f'# Python {K.LEVEL[lv] if lv<4 else "untuk Statistik dan EDA"}\nNotebook pendamping [{situs}]({situs}). Jalankan sel dari atas ke bawah dengan `Shift + Enter`. Penjelasan tiap kode ada di halaman materinya.')
+        tambah('markdown',f'# Python {K.LEVEL[lv] if lv<4 else "untuk Statistik"}\nNotebook pendamping [{situs}]({situs}). Jalankan sel dari atas ke bawah dengan `Shift + Enter`. Penjelasan tiap kode ada di halaman materinya.')
         tambah('code','# Jalankan sel ini dulu: mengunduh file latihan kalau belum ada.\nimport os, urllib.request\n\nSUMBER = "'+alamat.DATA+'"\nfor nama in '+berkas+':\n    if not os.path.exists(nama):\n        minta = urllib.request.Request(SUMBER + nama, headers={"User-Agent": "notebook-latihan"})\n        isi = urllib.request.urlopen(minta, timeout=60).read()\n        with open(nama, "wb") as berkas:\n            berkas.write(isi)\nprint("siap")')
         for h in M_:
             f=S/f'konten/{h["slug"]}.md'
@@ -662,7 +663,7 @@ DATA_BERCAP = ('assets/bank.json','assets/sql/pekerja.js','latihan/kantor.db','l
 def katalog():
     J=lambda x: json.dumps(x, ensure_ascii=False)
     p=',\n'.join('  '+J({'slug':h['slug'],'jalur':h['jalur'],'level':h['level'],'nomor':h['nomor'],'code':h['kode'],'title':h['judul'],'minutes':h['menit'],'bisa':h['bisa']}) for h in H)
-    q=',\n'.join('  '+J({'id':h['slug'][:5],'slug':h['slug'],'code':h['kode'],'title':h['judul']}) for h in KUIS)
+    q=',\n'.join('  '+J({'id':h['slug'][:5],'slug':h['slug'],'code':h['kode'],'title':h['judul'],'soal':n_soal(h)}) for h in KUIS)
     (A/'assets/catalog.js').write_text(f"""// Dibuat otomatis oleh sumber/bangun.py dari sumber/kurikulum.py. Jangan diedit langsung.
 // Urutan PAGES, QUIZZES, dan UJIAN dipakai Kunci Progres: isi baru hanya boleh ditambah di akhir.
 export const PAGES = [\n{p}\n];

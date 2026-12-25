@@ -116,8 +116,8 @@ export async function tamat(h) {
   }
   function gambarJajar(t) {
     const sempit = L < 700, n = N > 4 ? (sempit ? 3 : 5) : sempit ? 2 : 4, baris = Math.ceil(N / n) // kolom dan baris saat berjajar
-    const s = Math.min(L / (n + (sempit ? 0.1 : 0.3)), T * (N > 4 ? (sempit ? 0.17 : 0.31) : sempit ? 0.29 : 0.5))
-    const y0 = N > 4 ? T * (sempit ? 0.1 : 0.2) : T * (sempit ? 0.2 : 0.36)
+    const s = Math.min(L / (n + (sempit ? 0.1 : 0.3)), T * (N > 4 ? (sempit ? 0.165 : 0.31) : sempit ? 0.29 : 0.5))
+    const y0 = N > 4 ? T * (sempit ? 0.15 : 0.2) : T * (sempit ? 0.2 : 0.36)
     URUT.forEach((j, i) => {
       const tunda = i * (N > 4 ? 0.06 : 0.11), b = Math.floor(i / n), isi = b < baris - 1 ? n : N - b * n // banyak cincin di baris ini
       const k = pantul(jepit((t - LEDAK - 0.25 - tunda) / 1.15))

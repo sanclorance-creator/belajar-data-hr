@@ -1,19 +1,25 @@
 # Belajar Data & HR
 
-Situs belajar pribadi: Excel, SQL, Python, dan HR, dari Beginner sampai Senior. Isinya 48 modul (sekitar 82 jam), 16 ujian teori, 16 ujian praktik berisi 128 soal, dan 10 proyek tanpa panduan. Ada juga jalur tambahan Power BI, 12 modul sekitar 28 jam. Kuisnya 1.800 soal, 30 untuk tiap modul. Semua contoh memakai data fiktif: PT Kantor Maju Bersama dan Toko Maju Online.
+Situs belajar pribadi: sepuluh petak yang berdiri sendiri, 86 modul, sekitar 146 jam. Isinya 2.320 soal kuis, 30 ujian teori, 30 ujian praktik berisi 240 soal, dan 10 proyek tanpa panduan. Semua contoh memakai data fiktif: PT Kantor Maju Bersama dan Toko Maju Online.
 
 **Situs:** https://kelas.santosaacademy.online, dan versi gratisnya di https://belajar.santosaacademy.online
 
-Setiap jalur adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tiap kali satu level lulus, sampai jadi cincin. Kalau keempatnya jadi, ada animasi penutup yang tidak bisa dibuka sebelum itu.
+Tiap petak adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tiap kali satu level lulus, sampai jadi cincin. Ada animasi penutup yang tidak disebut dan tidak bisa dibuka sebelum empat batu jadi, dan sekali lagi saat kesepuluhnya jadi.
 
-| Batu | Jalur | Kekuatan |
-|---|---|---|
-| Bacan | Excel | Membuat angka berantakan jadi jawaban |
-| Spiritus | SQL | Bertanya langsung ke database |
-| Fire Opal | Python | Kerja sekali, jalan berkali-kali |
-| Raflesia | HR | Paham orang di balik datanya |
+| Kelompok | Petak | Batu | Level | Modul |
+|---|---|---|---|---:|
+| Alat | Excel | Bacan | Beginner sampai Senior | 9 |
+| | SQL | Spiritus | Beginner sampai Senior | 12 |
+| | Python | Fire Opal | Beginner sampai Senior | 11 |
+| | Power BI | Belimbing | Beginner sampai Senior | 12 |
+| Dasar analisis | Statistik | Kecubung | Dasar, Lanjut | 6 |
+| | EDA | Kalimaya | Dasar, Lanjut | 6 |
+| Bidang bisnis | HR | Raflesia | Beginner sampai Senior | 12 |
+| | Marketing | Pancawarna | Dasar, Lanjut | 6 |
+| | Sales | Bio Solar | Dasar, Lanjut | 6 |
+| | Keuangan | Kecubung Es | Dasar, Lanjut | 6 |
 
-Power BI sengaja tidak punya batu dan tidak ikut syarat animasi penutup.
+Urutan belajarnya tidak ditentukan petaknya, tapi `peta-belajar.html`: data analyst dari nol, HR analyst, dan analis bisnis. Data cleaning dan visualisasi tetap di petak alatnya masing-masing. Semuanya digabung di proyek.
 
 ## Dua situs dari satu sumber
 
@@ -21,12 +27,12 @@ Power BI sengaja tidak punya batu dan tidak ikut syarat animasi penutup.
 
 | | Situs lengkap | Situs jualan |
 |---|---|---|
-| Isinya | semuanya | level Beginner dan halaman penawaran |
+| Isinya | semuanya | level Beginner di Excel, SQL, Python, dan HR, modul pertama di enam petak lain, dan halaman penawaran |
 | Hasil bangun | folder utama | folder `jualan/` |
 | Alamat | https://kelas.santosaacademy.online | https://belajar.santosaacademy.online |
 | Yang bisa membuka | pemilik dan pembeli, dengan kode | semua orang |
 
-Halaman di atas level Beginner tidak pernah dibuat di `jualan/`, jadi tidak ada materi berbayar yang bisa ditemukan di sana. Yang tampil hanya judul dan kemampuannya, sebagai daftar isi.
+Halaman lain tidak pernah dibuat di `jualan/`, jadi tidak ada materi berbayar yang bisa ditemukan di sana. Yang tampil hanya judul dan kemampuannya, sebagai daftar isi. Petak yang levelnya terbuka penuh diatur `GRATIS` di `sumber/kurikulum.py`.
 
 File dan API latihan untuk Python juga tinggal di situs jualan, di `latihan/`. Notebook dan modul API mengambilnya dari sana tanpa login, jadi situs jualan harus tetap hidup walaupun yang dipakai hanya situs lengkapnya.
 
@@ -66,17 +72,18 @@ Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil
 
 | Yang ingin diubah | File |
 |---|---|
-| Urutan modul, level, nama, kemampuan | `sumber/kurikulum.py` |
+| Petak, urutan modul, level, nama, kemampuan, peta belajar | `sumber/kurikulum.py` |
 | Materi | `sumber/konten/*.md`, dan `*.html` untuk modul lama Excel dan HR |
 | Tambahan untuk modul berformat HTML | `sumber/tambahan/<kode>.md` |
-| Soal kuis 1-10 | bagian `===KUIS===` di akhir file `.md`, atau `sumber/kuis/*.json` untuk modul HTML |
-| Soal kuis 11-30 | `sumber/bank/*.txt`, satu bagian `## da-01` per modul |
-| Ujian praktik | `sumber/praktik/<jalur>-l<level>.md`, formatnya dijelaskan di `sumber/ujian_praktik.py` |
+| Soal kuis 1-10 modul lama | bagian `===KUIS===` di akhir file `.md`, atau `sumber/kuis/*.json` untuk modul HTML |
+| Soal kuis 11-30, dan semua soal petak baru | `sumber/bank/*.txt`, satu bagian `## da-01` per modul |
+| Ujian praktik | `sumber/praktik/<petak>-l<level>.md`, formatnya dijelaskan di `sumber/ujian_praktik.py` |
+| Hitungan yang dipakai materi dan ujian | `sumber/praktik/bantu.py` |
 | Proyek tanpa panduan | `sumber/proyek/*.md`, formatnya dijelaskan di `sumber/proyek.py` |
-| Jalur Power BI | `sumber/konten/pb-*.md`, kuisnya `sumber/bank/pb-*.txt`, daftar modulnya `BONUS` dan `MODUL_BONUS` di `sumber/kurikulum.py` |
+| Arti tiap kolom di halaman Dataset | `sumber/kamus.py` |
 | Diagram | `sumber/gambar.py` |
-| Beranda, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
-| Halaman tiap batu: `excel`, `sql`, `python`, `hr` | fungsi `kotak()` di `sumber/bangun.py` |
+| Beranda, peta belajar, dataset, ujian, progres, lembar kerja, unduhan | `sumber/halaman/*.html` |
+| Halaman tiap petak: `excel`, `statistik`, `marketing`, dan seterusnya | fungsi `kotak()` di `sumber/bangun.py` |
 | Warna, huruf, tata letak | `assets/batu.css`, dijelaskan di `DESIGN.md` |
 | Pindah halaman | `assets/pindah.js`, dan bagian 2b di `assets/batu.css` |
 | Animasi penutup | `assets/tamat.js` |
@@ -96,8 +103,8 @@ python -m http.server 8001 --directory jualan   # situs jualan di http://localho
 
 - ` ```sql run ` menjalankan query dan menampilkan kotak yang bisa diubah pembaca. ` ```sql ` hanya menampilkan.
 - ` ```python run ` menjalankan kode dan menampilkan hasilnya. Tambahkan `galat` kalau kodenya memang sengaja error.
-- `:::soal S1.1 sql` ... `---` ... `:::` membuat soal. Bagian setelah `---` adalah jawabannya, dan otomatis masuk ke Kunci jawaban. Jenisnya `sql`, `python`, `teks`, atau `angka` (khusus Power BI, isian yang diperiksa di tempat).
-- `{{=ekspresi|desimal}}` dan `[[batang ...]]`, `[[garis ...]]`, `[[tabel ...]]` di materi Power BI dihitung dari data toko online saat dibangun.
+- `:::soal S1.1 sql` ... `---` ... `:::` membuat soal. Bagian setelah `---` adalah jawabannya, dan otomatis masuk ke Kunci jawaban. Jenisnya `sql` (kantor.db), `toko` (toko-online.db), `python`, `teks`, atau `angka` (isian yang diperiksa di tempat).
+- `{{=ekspresi|desimal}}` dan `[[batang ...]]`, `[[garis ...]]`, `[[histo ...]]`, `[[tabel ...]]` dihitung dari data latihan saat dibangun. Berlaku untuk petak Power BI, Statistik, EDA, Marketing, Sales, dan Keuangan.
 - `{{gambar:nama}}` memasukkan diagram dari `gambar.py`.
 - Di `sumber/tambahan/`, `@@ sesudah: Judul`, `@@ sebelum: Judul`, dan `@@ ganti: Judul` menentukan letak potongannya.
 
@@ -105,7 +112,7 @@ python -m http.server 8001 --directory jualan   # situs jualan di http://localho
 
 `bangun.py` membuat `kantor.db`, file JSON, dan file bulanan. Dua file Excel lanjutan dibuat terpisah karena butuh LibreOffice untuk menghitung rumusnya: `sumber/buat_penjualan.py` dan `sumber/buat_hr_lanjutan.py`.
 
-`sumber/buat_toko.py` membuat data toko online: `toko-online.db` yang rapi dan `toko-online-mentah.zip` yang berantakan. `python sumber/buat_toko.py powerbi` membuat `toko-powerbi.zip`, tujuh CSV rapi untuk jalur Power BI. Pola yang ditanam di dalamnya dijelaskan di awal file itu, jadi jangan dibaca sebelum mengerjakan soalnya.
+`sumber/buat_toko.py` membuat data toko online: `toko-online.db` yang rapi dan `toko-online-mentah.zip` yang berantakan. `python sumber/buat_toko.py powerbi` membuat `toko-powerbi.zip`, tujuh CSV rapi untuk petak Power BI. `sumber/buat_bisnis.py` membuat `latihan-bisnis.xlsx`, tiga belas sheet untuk Marketing, Sales, dan Keuangan yang angkanya cocok dengan toko yang sama. Pola yang ditanam di dalamnya dijelaskan di awal file itu, jadi jangan dibaca sebelum mengerjakan soalnya.
 
 Kunci ujian praktik tidak ditulis tangan. `python sumber/ujian_praktik.py` menghitung dan menampilkan semuanya dari file latihan.
 

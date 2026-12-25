@@ -36,7 +36,7 @@ Sebelum memanggil Hendra, pecah dulu hasil kerjanya. Penjualan baru seorang tena
 
 **Hendra** menang {{=TIMT.loc['Hendra Wijaya'].iloc[2]|0}}% dari peluangnya, hampir sama dengan rata-rata tim {{=100*74/396|0}}%, dan nilai per peluangnya di atas rata-rata. Yang sedikit adalah peluangnya, {{=TIMT.loc['Hendra Wijaya'].iloc[1]|0}} sepanjang tahun, paling sedikit di tim. Klien di wilayahnya juga memesan lebih kecil, rata-rata Rp{{=FK[(FK.Tanggal>='2026-01-01')&(FK.Sales=='Hendra Wijaya')].Nilai.mean()/1e6|0}} juta per faktur, sedangkan di Sumatera Utara Rp{{=FK[(FK.Tanggal>='2026-01-01')&(FK.Sales=='Fajar Nugroho')].Nilai.mean()/1e6|0}} juta. Target kedua wilayah itu sama persis. Jadi yang perlu diperiksa lebih dulu adalah targetnya, bukan orangnya.
 
-**Dimas** sebaliknya. Pencapaiannya 90%, aman dari sorotan. Tapi dari 32 peluang baru, **tidak satu pun menang**. Penjualannya datang dari klien lama yang memesan ulang. Apakah hanya sial? Kalau peluang menangnya sama dengan rata-rata tim, kemungkinan kalah 32 kali berturut-turut adalah 0,813³², sekitar 1 dari 750. Itu bukan sial. Ada yang salah dengan cara ia mendapat atau menangani calon klien, dan ia butuh bantuan sekarang, sebelum klien lamanya berkurang.
+**Dimas** sebaliknya. Pencapaiannya 90%, aman dari sorotan. Tapi dari 32 peluang baru, **tidak satu pun menang**. Penjualannya datang dari klien lama yang memesan ulang. Apakah hanya sial? Kalau peluang menangnya sama dengan rata-rata tim, kemungkinan kalah 32 kali berturut-turut adalah 0,813<sup>32</sup>, sekitar 1 dari 750. Itu bukan sial. Ada yang salah dengan cara ia mendapat atau menangani calon klien, dan ia butuh bantuan sekarang, sebelum klien lamanya berkurang.
 
 ## Orang baru dan bulan yang bergelombang
 

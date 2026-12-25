@@ -1,1 +1,1 @@
-**Sebelum mulai.** Cukup Excel atau LibreOffice. Dua modul memakai Python yang bisa dijalankan di Google Colab, dan satu latihan boleh dikerjakan di JASP. Matematika SMA sudah cukup.
+**Sebelum mulai.** Cukup Excel atau LibreOffice, dan matematika SMA. Satu modul di level Lanjut memakai Python, yang bisa dijalankan di Google Colab atau dibaca hasilnya saja.
