@@ -4,8 +4,8 @@
     <div class="sambut">
       <h1 id="jdl-beranda">Belajar data, diasah sampai jadi.</h1>
       <div class="sambut__isi">
-        <p>Sepuluh petak dalam bahasa Indonesia, dari Excel sampai Keuangan. Tiap petak berdiri sendiri: ambil yang kamu butuhkan, atau semuanya. {{n_gratis_kata}} modul gratis, tanpa daftar.</p>
-        <div class="sambut__aksi"><a class="btn btn--primary btn--lg" id="continue-link" data-jalur="da" href="da-02-excel-fondasi.html"><span id="continue-label">Coba gratis</span></a><a class="btn btn--ghost btn--lg" href="#lengkap">Versi lengkap</a></div>
+        <p>Sepuluh petak dalam bahasa Indonesia, dari Excel sampai Keuangan. Tiap petak berdiri sendiri, jadi cukup ambil yang kamu butuhkan. {{n_gratis_kata}} modul gratis tanpa daftar, satu petak penuh {{harga_satu}}.</p>
+        <div class="sambut__aksi"><a class="btn btn--primary btn--lg" id="continue-link" data-jalur="da" href="da-02-excel-fondasi.html"><span id="continue-label">Coba gratis</span></a><a class="btn btn--ghost btn--lg" href="#lengkap">Lihat harga</a></div>
       </div>
     </div>
     {{slot}}
@@ -36,7 +36,7 @@
   <div class="wadah minta">
     <div>
       <h2 id="jdl-minta">Sepuluh proyek tanpa panduan.</h2>
-      <p class="jual__lead">Di sini petak-petaknya dipakai sekaligus. Kamu menerima pesan seperti ini, datanya seratus ribu baris, permintaannya kabur, dan langkahnya kamu yang menentukan.</p>
+      <p class="jual__lead">Di sini petak-petaknya dipakai sekaligus. Kamu menerima pesan seperti ini, datanya seratus ribu baris, permintaannya kabur, dan langkahnya kamu yang menentukan. Proyeknya ikut kalau kamu mengambil semua batu.</p>
     </div>
     <figure class="surat"><figcaption>{{dari}}</figcaption>{{pesan}}</figure>
     <ul class="minta__daftar">{{proyek}}</ul>
@@ -45,13 +45,37 @@
 
 <section class="jual jual--lengkap" id="lengkap" aria-labelledby="jdl-lengkap">
   <div class="wadah">
-    <h2 id="jdl-lengkap">Coba dulu, baru lengkapi.</h2>
+    <h2 id="jdl-lengkap">Beli per batu.</h2>
+    <p class="jual__lead">Satu batu membuka satu petak sampai level terakhir. Ambil yang kamu butuhkan sekarang, sisanya bisa menyusul.</p>
+    {{harga}}
+    {{pilih}}
+  </div>
+</section>
+
+<section class="jual jual--dapat" id="manfaat" aria-labelledby="jdl-dapat">
+  <div class="wadah">
+    <h2 id="jdl-dapat">Yang kamu dapat.</h2>
+    <p class="jual__lead">Isi tiap batu sama lengkapnya. Yang berbeda hanya bidangnya.</p>
+    <dl class="dapat">
+      <div><dt>Semua modul di petaknya</dt><dd>Versi gratis berhenti di bagian awal. Satu batu membuka seluruh levelnya, dari yang paling dasar sampai kasus kantor yang datanya berantakan.</dd></div>
+      <div><dt>Kuis yang menjelaskan jawabannya</dt><dd>Tiap modul punya 20 sampai 30 soal. Soalnya berganti tiap diulang, yang pernah salah muncul lagi, dan semua jawabannya dibahas.</dd></div>
+      <div><dt>Latihan yang langsung diperiksa</dt><dd>Query dan hitunganmu dicek saat itu juga. Kalau belum tepat, kamu diberi petunjuk, bukan langsung jawabannya.</dd></div>
+      <div><dt>Dua ujian di tiap level</dt><dd>Satu teori, satu praktik dengan data seukuran kerja. Tiap level yang lulus mengubah batunya, sampai akhirnya jadi cincin.</dd></div>
+      <div><dt>Data latihan</dt><dd>File Excel, CSV, dan database-nya bisa diunduh, jadi latihannya bisa diulang di alat yang biasa kamu pakai.</dd></div>
+      <div><dt>Kode akses atas namamu</dt><dd>Satu kode untuk laptop dan HP-mu. Progres dari versi gratis bisa dibawa lewat halaman <a href="progres.html">Progres</a>.</dd></div>
+    </dl>
+    <h3 class="jual__anak" id="jdl-isi">Isi tiap batu</h3>
+    <div class="isi-batu">{{isi_batu}}</div>
     <div class="tawar">
-      <div class="table-wrap"><table class="banding"><thead><tr><th scope="col"><span class="sr-only">Yang dibandingkan</span></th><th scope="col">Gratis</th><th scope="col">Lengkap</th></tr></thead><tbody>{{banding}}</tbody></table></div>
-      <div class="tawar__beli">
-        <h3>Versi lengkap</h3>
-        {{beli}}
-        <p class="tawar__catat">Progres dari versi gratis bisa dibawa. Salin kodenya di halaman <a href="progres.html">Progres</a>, lalu tempel di versi lengkap.</p>
+      <div>
+        <h3 class="jual__anak">Gratis, satu batu, atau semuanya</h3>
+        <div class="table-wrap"><table class="banding"><thead><tr><th scope="col"><span class="sr-only">Yang dibandingkan</span></th><th scope="col">Gratis</th><th scope="col">Satu batu</th><th scope="col">Semua batu</th></tr></thead><tbody>{{banding}}</tbody></table></div>
+        <p class="tawar__catat">Proyek dan ujian akhir hanya ada di paket semua batu, karena keduanya memakai beberapa petak sekaligus.</p>
+      </div>
+      <div class="cara">
+        <h3 class="jual__anak">Cara belinya</h3>
+        <ol><li>Pilih batunya di atas, lalu tekan tombol pesan. Isi pesannya sudah tertulis.</li><li>Kamu dibalas lewat WhatsApp, lengkap dengan cara bayarnya.</li><li>Setelah pembayaran diterima, kamu mendapat tautan dan kode akses atas namamu.</li><li>Buka tautannya sekali di laptop dan di HP. Batunya langsung terbuka.</li></ol>
+        <p><a class="btn btn--ghost" href="#lengkap">Kembali ke pilihan batu</a></p>
       </div>
     </div>
   </div>
@@ -61,7 +85,8 @@
   <div class="wadah tanya">
     <h2 id="jdl-tanya">Sebelum mulai.</h2>
     <div class="tanya__daftar">
-      <details><summary>Aku belum pernah belajar data. Bisa ikut?</summary><p>Bisa. Mulai dari Excel Beginner di sini, gratis. Kalau cara belajarnya cocok, baru pertimbangkan versi lengkapnya.</p></details>
+      <details><summary>Aku belum pernah belajar data. Bisa ikut?</summary><p>Bisa. Mulai dari Excel Beginner di sini, gratis. Kalau cara belajarnya cocok, baru beli batunya.</p></details>
+      <details><summary>Bisa beli satu dulu, sisanya nanti?</summary><p>Bisa. Kirim pesan lagi kapan saja. Kamu mendapat kode baru yang membuka semua batu milikmu, dan progresmu tetap ada.</p></details>
       <details><summary>Harus mengerjakan semua petak?</summary><p>Tidak. Pemilik usaha yang ingin tahu iklannya untung atau rugi cukup membuka Marketing. Yang ingin jadi data analyst punya urutan sendiri di peta belajar, dan tidak semua petak ada di dalamnya.</p></details>
       <details><summary>Apa saja yang perlu dipasang?</summary><p>Untuk mulai, tidak ada. SQL jalan di halamannya dan Python jalan di Google Colab. Excel 2016 cukup untuk hampir semua materinya, dan Excel di web bisa dipakai gratis. Power BI butuh laptop Windows.</p></details>
       <details><summary>Bisa dikerjakan di HP?</summary><p>Membaca materi dan mengerjakan kuis bisa. Latihan Excel, SQL, dan Python lebih nyaman di laptop.</p></details>

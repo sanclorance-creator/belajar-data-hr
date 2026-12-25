@@ -1,7 +1,11 @@
-# Isi halaman penawaran yang hanya Santos yang tahu.
-# Selama wa kosong, versi lengkapnya ditulis "Belum dibuka" dan tidak ada tombol beli. Kalau hanya harga yang kosong, tombolnya jadi "Tanya lewat WhatsApp".
+# Isi halaman penawaran. Cukup diganti di sini, lalu bangun ulang.
+# Satu batu = satu petak. Jumlah yang tidak tertulis dihitung dari gabungan paket termurah, misalnya 4 batu = 2 + 2.
 
-harga = ""        # contoh: "Rp149.000"
-harga_ket = ""    # boleh kosong. contoh: "sekali bayar, tanpa langganan"
-wa = ""           # nomor WhatsApp berawalan 62, tanpa tanda plus dan spasi. contoh: "6281234567890"
-pesan = "Halo, aku mau beli Belajar Data & HR versi lengkap."   # sudah tertulis saat pembeli menekan tombolnya
+wa = "628551792322"   # nomor WhatsApp berawalan 62, tanpa tanda plus dan spasi. Kalau dikosongkan, tombol pesannya diganti "Belum dibuka".
+
+[harga]
+1 = 25000
+2 = 40000
+3 = 70000
+5 = 100000
+10 = 200000           # semua batu, ditambah proyek dan ujian akhir

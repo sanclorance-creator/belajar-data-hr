@@ -66,7 +66,7 @@ function beranda(state, h) {
     byId('continue-label').textContent = 'Lanjut ' + tuju.nama
   } else if (!lain) {
     lanjut.href = DEMO ? '#lengkap' : 'proyek.html'
-    byId('continue-label').textContent = DEMO ? 'Lihat versi lengkap' : 'Kerjakan proyek'
+    byId('continue-label').textContent = DEMO ? 'Lihat harga' : 'Kerjakan proyek'
   }
   const lengkap = byId('empat-lengkap')
   if (lengkap) {

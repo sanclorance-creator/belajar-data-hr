@@ -278,6 +278,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .bekal a:hover { background: rgb(255 255 255 / 0.06); }
 .bekal b { display: block; font: 400 1.35rem/1.2 var(--font-judul); }
 .bekal span { display: block; margin-top: 0.4rem; color: var(--kabut); line-height: 1.45; }
+.app-footer .hak { margin-top: 0.7rem; }
 .app-footer { padding: 1.75rem 0 2.75rem; border-top: 1px solid var(--garis); color: var(--kabut); font-size: 0.95rem; }
 
 /* ---------- 8 materi ---------- */

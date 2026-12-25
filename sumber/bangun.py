@@ -256,7 +256,7 @@ def isi_level(j, lv):
         s += f'<article class="modul" data-modul="{m["slug"]}"><h3><a href="{m["slug"]}.html">{E(m["judul"])}</a></h3><p class="modul__menit">{lama(m)}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in m["bisa"])}</ul><p class="modul__status"><span class="cek" data-cek="baca">Dibaca</span><span class="cek" data-cek="kuis">Kuis minimal {K.AMBANG_KUIS}</span></p></article>'
     if lv > BUKA(j):
         sisa = sum(not buka(m) for m in L)
-        return s + f'<article class="modul modul--ujian"><h3>{"Sisanya" if sisa < len(L) else n} ada di versi lengkap</h3><p>{KATA[sisa].capitalize()} modul ini, kuisnya, ujian teori, dan ujian praktiknya. Progresmu di sini bisa dibawa ke sana.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="{LENGKAP}">Lihat versi lengkap</a></p></article>'
+        return s + f'<article class="modul modul--ujian"><h3>{"Sisanya" if sisa < len(L) else n} terbuka dengan batu {NAMA[j]}</h3><p>{KATA[sisa].capitalize()} modul ini, kuisnya, ujian teori, dan ujian praktiknya. Satu batu membuka semua level {NAMA[j]}, dan progresmu di sini bisa dibawa.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="index.html?batu={j}#lengkap">Beli batu {NAMA[j]}, {rp(isi_penawaran()[2][1])}</a></p></article>'
     naik = f'naik ke {lv_nama(j, lv+1)}' if lv < NL[j] else 'menjadikan batunya cincin'
     s += f'<article class="modul modul--ujian" data-ujian="{j}-l{lv}"><h3>Ujian {n}</h3><p>Teori sepuluh soal, benar minimal {K.AMBANG_UJIAN}. Praktik delapan soal dengan data seukuran kerja, benar minimal {K.AMBANG_PRAKTIK}. Lulus keduanya dan kuasai {KATA[len(L)]} modulnya untuk {naik}.</p><p class="ujian__aksi"><a class="btn btn--primary btn--sm" href="ujian.html?level={j}-l{lv}">Teori</a><a class="btn btn--primary btn--sm" href="{slug_praktik(j,lv)}.html">Praktik</a></p><p class="modul__status"><span class="cek" data-cek="ujian">Teori</span><span class="cek" data-cek="praktik">Praktik</span></p></article>'
     return s
@@ -330,7 +330,7 @@ def navigasi(slug):
             if v['kelompok'] != k: continue
             L = [m for m in MOD if m['jalur']==j and buka(m)]; terbuka = ' open' if any(m['slug']==slug for m in L) or slug==RUMAH[j] or slug.startswith(f'praktik-{RUMAH[j]}-') else ''
             s += f'<details class="side-nav__petak" data-jalur="{j}"{terbuka}><summary class="side-nav__group"><span class="side-nav__group-name">{NAMA[j]}</span><span class="side-nav__count" data-count-for="{j}">0/{len(L)}</span></summary><ul class="side-nav__list"><li><a class="side-nav__link side-nav__link--rumah" href="{RUMAH[j]}.html"><span class="side-nav__code"></span><span class="side-nav__label">Buka petak {NAMA[j]}</span></a></li>'+''.join(link(m, f'{m["level"]}.{m["nomor"]}') for m in L)+'</ul></details>'
-    if DEMO: s += f'<p class="side-nav__lagi">{sum(not buka(m) for m in MOD)} modul lagi ada di <a href="{LENGKAP}">versi lengkap</a>.</p>'
+    if DEMO: s += f'<p class="side-nav__lagi">{sum(not buka(m) for m in MOD)} modul lagi terbuka dengan <a href="{LENGKAP}">membeli batunya</a>, mulai {rp(isi_penawaran()[2][1])}.</p>'
     return s+'</nav>'
 
 MENU = [('home','index.html','Beranda'),('peta-belajar','peta-belajar.html','Peta belajar'),('proyek','proyek.html','Proyek'),('ujian','ujian.html','Ujian'),('dataset','dataset.html','Dataset'),('progres','progres.html','Progres'),('unduhan','unduhan.html','Unduhan')]
@@ -398,7 +398,7 @@ def pager(h):
         if 0<=j<len(L):
             x=L[j]; s+=f'<a class="pager__link pager__link--{k}" href="{x["slug"]}.html"><span class="pager__hint">{t}{", "+lv_nama(x["jalur"], x["level"]) if x["level"] else ""}</span><span class="pager__title">{E(x["judul"])}</span></a>'
     if DEMO and h['jalur'] and h is L[-1]:
-        u = (f'ujian.html?level={h["jalur"]}-l{h["level"]}', f'Ujian teori {lv_nama(h["jalur"], h["level"])}') if BUKA(h['jalur']) else (LENGKAP, 'Lanjutannya ada di versi lengkap')
+        u = (f'ujian.html?level={h["jalur"]}-l{h["level"]}', f'Ujian teori {lv_nama(h["jalur"], h["level"])}') if BUKA(h['jalur']) else (f'index.html?batu={h["jalur"]}#lengkap', f'Buka semua level {NAMA[h["jalur"]]}')
         s += f'<a class="pager__link pager__link--next" href="{u[0]}"><span class="pager__hint">Berikutnya</span><span class="pager__title">{u[1]}</span></a>'
     return s+'</nav>'
 
@@ -568,26 +568,48 @@ def peta():
             s += f'<li data-jalur="{j}"><div class="isi-petak__kepala">{kecil(j, 4)}<div><h4><a href="{RUMAH[j]}.html">{v["nama"]}</a></h4><p>{len(L)} modul, {jam(L)} jam</p><p class="isi-petak__gratis">{KATA[n].capitalize()} gratis</p></div></div><ul>{"".join(f"<li>{judul(m)}</li>" for m in L)}</ul></li>'
         s += '</ul></div>'
     return s
-def banding(isi):
-    P = [m for m in MOD if buka(m)]; lk = [f.name for f in (AKAR/'lembar-kerja').glob('lk-*.xlsx')]; nu = sum(BUKA(j) for j in K.JALUR); U = sum(NL.values())
-    soal = lambda L: sum(map(n_soal, L))
-    R = [('Petak', 'Sepuluh, sebagian isinya', 'Sepuluh, seluruhnya'), ('Modul', len(P), len(MOD)), ('Lama belajar', f'{jam(P)} jam', f'{jam(MOD)} jam'), ('Soal kuis', ribu(soal(P)), ribu(soal(MOD))),
-         ('Ujian naik level', 2*nu, 2*U), ('Soal ujian praktik', nu*K.SOAL_PRAKTIK, U*K.SOAL_PRAKTIK),
-         ('Lembar kerja Excel', sum(any(x.startswith('lk-'+m['slug'][:5]) for m in P) for x in lk), len(lk)), ('Proyek tanpa panduan', 'Tidak ada', len(PROYEK))]
-    if isi['harga']: R.append(('Harga', 'Gratis', E(isi['harga'])))
-    return ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a,b,c in R)
-def beli(isi):
-    """Kotak pembelian. Tanpa nomor WhatsApp, versi lengkapnya ditulis belum dibuka. Tanpa harga, tombolnya jadi Tanya."""
-    besar = lambda t: f'<p class="tawar__harga">{t}</p>'
-    if not isi['wa']: return besar('Belum dibuka')+f'<p class="tawar__tunggu">Sambil menunggu, empat level Beginner bisa kamu kerjakan sampai selesai.</p><p class="tawar__aksi"><a class="btn btn--primary btn--lg" href="excel.html">Mulai dari Excel</a></p>'
-    harga = besar(E(isi['harga'])+(f'<small>{E(isi["harga_ket"])}</small>' if isi['harga_ket'] else '')) if isi['harga'] else ''
-    langkah = ('Kirim pesan lewat tombol di bawah.', 'Setelah pembayaran diterima, kamu mendapat tautan dan kode akses atas namamu.', 'Buka tautannya sekali, dan semua level langsung terbuka.')
-    return harga+'<ol>'+''.join(f'<li>{x}</li>' for x in langkah)+f'</ol><p class="tawar__aksi"><a class="btn btn--primary btn--lg" href="https://wa.me/{isi["wa"]}?text={urllib.parse.quote(isi["pesan"])}" target="_blank" rel="noopener">{"Beli" if isi["harga"] else "Tanya"} lewat WhatsApp</a></p>'
+def rp(n): return 'Rp'+ribu(n)
+def isi_penawaran():
+    """Harga untuk 1 sampai 10 batu. Yang tertulis di isi.toml dipakai apa adanya, sisanya gabungan paket termurah."""
+    isi = tomllib.loads((S/'penawaran/isi.toml').read_text('utf8')); T = {int(k): v for k, v in isi['harga'].items()}; n = len(K.JALUR)
+    assert re.fullmatch(r'(62\d{8,13})?', isi['wa']), 'nomor wa harus berawalan 62'; assert {1, n} <= T.keys(), f'harga 1 dan {n} batu wajib diisi'
+    H = [0]
+    for i in range(1, n+1): H.append(T.get(i) or min(H[i-k]+p for k, p in T.items() if k < i))
+    return isi['wa'], T, H
+def per_petak():
+    """Ukuran tiap petak: modul, jam, soal kuis, soal praktik, lembar kerja, notebook."""
+    lk = {f.name[3:8] for f in (AKAR/'lembar-kerja').glob('lk-*.xlsx')}; nb = {'py': 4, 'st': 1}; d = {}
+    for j in K.JALUR:
+        L = [m for m in MOD if m['jalur']==j]; d[j] = dict(modul=len(L), jam=jam(L), kuis=sum(map(n_soal, L)), praktik=NL[j]*K.SOAL_PRAKTIK, lk=sum(m['slug'][:5] in lk for m in L), nb=nb.get(j, 0))
+    assert sum(x['lk'] for x in d.values()) == len(lk) and sum(nb.values()) == len(list((AKAR/'latihan').glob('*.ipynb')))
+    return d
+def rentang(L, satuan=''):
+    L = sorted(set(L)); return (f'{ribu(L[0])} {"atau" if len(L)==2 else "sampai"} {ribu(L[-1])}' if len(L) > 1 else ribu(L[0]))+satuan
+def daftar_harga(T):
+    n = len(K.JALUR); return '<dl class="harga">'+''.join(f'<div><dt>{"Semua, "+str(k) if k==n else k} batu</dt><dd>{rp(p)}</dd></div>' for k, p in sorted(T.items()))+'</dl>'
+def pilih_batu(wa, H, D):
+    """Pembeli memilih batunya sendiri. Total dan isi pesannya dihitung jual.js, tanpa JavaScript tombolnya tetap membuka WhatsApp."""
+    ubin = ''.join(f'<li><label class="pilih__batu" data-jalur="{j}"><input type="checkbox" name="batu" value="{j}">{kecil(j,4)}<b>{v["nama"]}</b><span>{D[j]["modul"]} modul, {D[j]["jam"]} jam</span></label></li>' for j, v in K.JALUR.items())
+    teks = 'Halo, aku mau tanya soal Belajar Data & HR.'
+    aksi = f'<a class="btn btn--primary btn--lg" data-kirim href="https://wa.me/{wa}?text={urllib.parse.quote(teks)}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>' if wa else '<span class="tawar__tunggu">Pemesanan belum dibuka.</span>'
+    return f'<form class="pilih" id="pilih-batu" data-harga="{json.dumps(H)}" data-wa="{wa}"><fieldset><legend>Pilih batunya</legend><ul class="pilih__kisi">{ubin}</ul></fieldset><div class="tawar__beli pilih__total"><div role="status"><p class="pilih__judul" data-judul>Mulai dari satu batu</p><p class="tawar__harga" data-total>{rp(H[1])}</p><p class="pilih__lagi" data-lagi>Pilih batu yang kamu butuhkan, totalnya dihitung di sini.</p></div><p class="tawar__aksi">{aksi}<button type="button" class="btn btn--ghost btn--lg" data-semua hidden>Pilih semua</button></p></div></form>'
+def isi_batu(D):
+    """Rincian tiap batu: ukurannya, dan yang bisa dikerjakan setelah tiap level."""
+    S2 = []
+    for j, v in K.JALUR.items():
+        d = D[j]; ikut = [f'{d["kuis"]} soal kuis dengan pembahasan', f'{d["praktik"]} soal ujian praktik']+([f'{d["lk"]} lembar kerja Excel yang memeriksa jawabanmu sendiri'] if d['lk'] else [])+([f'{d["nb"]} notebook Google Colab'] if d['nb'] else [])
+        S2.append(f'<details data-jalur="{j}"><summary>{kecil(j,4)}<span><b>{v["nama"]}</b><small>{d["modul"]} modul, {d["jam"]} jam</small></span></summary><div class="isi-batu__isi"><p>{v["desk"]}</p><h4>Setelah selesai, kamu bisa</h4><dl>'+''.join(f'<div><dt>{n}</dt><dd>{E(p)}</dd></div>' for n, p in zip(v['level'], v['posisi']))+f'</dl><h4>Yang ikut di dalamnya</h4><p>{", ".join(ikut)}.</p></div></details>')
+    t = (len(S2)+1)//2; return f'<div>{"".join(S2[:t])}</div><div>{"".join(S2[t:])}</div>'   # dua kolom terpisah, jadi membuka satu batu tidak menggeser kolom sebelahnya
+def banding(H, D):
+    P = [m for m in MOD if buka(m)]; nu = sum(BUKA(j) for j in K.JALUR); U = sum(NL.values()); soal = lambda L: sum(map(n_soal, L)); V = D.values()
+    R = [('Modul', len(P), rentang(x['modul'] for x in V), len(MOD)), ('Lama belajar', f'{jam(P)} jam', rentang((x['jam'] for x in V), ' jam'), f'{jam(MOD)} jam'), ('Soal kuis', ribu(soal(P)), rentang(x['kuis'] for x in V), ribu(soal(MOD))),
+         ('Ujian naik level', 2*nu, rentang(2*n for n in NL.values()), 2*U), ('Soal ujian praktik', nu*K.SOAL_PRAKTIK, rentang(x['praktik'] for x in V), U*K.SOAL_PRAKTIK),
+         ('Proyek tanpa panduan', 'Tidak ada', 'Tidak ada', len(PROYEK)), ('Ujian akhir gabungan', 'Tidak ada', 'Tidak ada', 'Ada'), ('Harga', 'Gratis', rp(H[1]), rp(H[-1]))]
+    return ''.join(f'<tr><th scope="row">{a}</th>'+''.join(f'<td>{x}</td>' for x in r)+'</tr>' for a, *r in R)
 def halaman_penawaran():
-    isi = tomllib.loads((S/'penawaran/isi.toml').read_text('utf8')); kosong = [k for k in ('harga','wa') if not isi[k]]
-    if kosong: print('masih kosong di sumber/penawaran/isi.toml:', ', '.join(kosong))
+    wa, T, H = isi_penawaran(); D = per_petak()
     proyeknya = ''.join(f'<li><b>{E(p["judul"])}</b><span>{p["tingkat"]}, {p["jam"]}</span></li>' for t in ('Junior','Intermediate','Senior') for p in PROYEK if p['tingkat']==t)
-    d = dict(slot=beranda(), coba=coba(), peta=peta(), n_modul=str(len(MOD)), n_gratis_kata=KATA_BESAR[sum(map(buka, MOD))], dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, banding=banding(isi), beli=beli(isi))
+    d = dict(slot=beranda(), coba=coba(), peta=peta(), n_modul=str(len(MOD)), n_gratis_kata=KATA_BESAR[sum(map(buka, MOD))], dari=E(PROYEK[0]['dari']), pesan=MD(PROYEK[0]['pesan']), proyek=proyeknya, harga=daftar_harga(T), pilih=pilih_batu(wa, H, D), isi_batu=isi_batu(D), banding=banding(H, D), harga_satu=rp(H[1]))
     u = pilah((S/'penawaran/index.html').read_text('utf8')); u = re.sub(r'\{\{(\w+)\}\}', lambda m: d[m[1]], u)
     rakit('index', 'Belajar Data &amp; HR: sepuluh petak dari Excel sampai Keuangan', 'Materi belajar mandiri berbahasa Indonesia dengan latihan yang langsung diperiksa. Tiap petak bisa dicoba gratis, tanpa daftar.', '', u, skrip='<script type="module" src="assets/lab.js"></script><script type="module" src="assets/jual.js"></script>')
 

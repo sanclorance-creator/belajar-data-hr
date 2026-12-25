@@ -4,7 +4,7 @@ import { PAGES, QUIZZES, JALUR, TAHAP, AMBANG, PRAKTIK, SOAL_PRAKTIK, BUKA, TERK
 const kuisDari = new Map(QUIZZES.map(q => [q.slug, q.id]))
 const tutup = new Set(TERKUNCI)
 // Di situs jualan sebagian halaman tidak dibuat. Setelah yang terbuka habis, langkah berikutnya menuju penawarannya.
-const dikunci = teks => ({ dikunci: true, teks: teks + ' ada di versi lengkap.', tombol: 'Lihat versi lengkap', url: 'index.html#lengkap' })
+const dikunci = teks => ({ dikunci: true, teks: teks + ' ada di versi lengkap.', tombol: 'Lihat harganya', url: 'index.html#lengkap' })
 
 export function hitungJalur(state, jalur) {
   const levels = JALUR[jalur].level.map((nama, i) => {

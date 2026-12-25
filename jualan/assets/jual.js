@@ -31,3 +31,40 @@ new MutationObserver(batang).observe(hasil, { childList: true })
 batang()
 
 document.addEventListener('coba-bdh:cek', e => { if (e.detail.benar) benar.hidden = false })
+
+// Pemilih batu: totalnya mengikuti daftar harga, dan pesan WhatsApp-nya sudah tertulis.
+const pilih = document.getElementById('pilih-batu')
+const harga = JSON.parse(pilih.dataset.harga)
+const kotak = [...pilih.querySelectorAll('[name=batu]')]
+const bagian = n => pilih.querySelector('[data-' + n + ']')
+const semua = bagian('semua')
+const kirim = bagian('kirim')
+const awal = { judul: bagian('judul').textContent, lagi: bagian('lagi').textContent, href: kirim?.href, tombol: kirim?.textContent }
+const rp = n => 'Rp' + n.toLocaleString('id-ID')
+const urai = L => L.length < 3 ? L.join(' dan ') : L.slice(0, -1).join(', ') + ', dan ' + L.at(-1)
+
+function hitung() {
+  const nama = kotak.filter(k => k.checked).map(k => k.closest('label').querySelector('b').textContent)
+  const n = nama.length
+  const penuh = n === kotak.length
+  bagian('total').textContent = rp(harga[n || 1])
+  bagian('judul').textContent = !n ? awal.judul : penuh ? 'Semua batu, ditambah proyek dan ujian akhir' : n + ' batu: ' + urai(nama)
+  bagian('lagi').textContent = !n ? awal.lagi : penuh ? 'Sepuluh petak terbuka sampai level terakhir.' : 'Tambah satu batu lagi, totalnya jadi ' + rp(harga[n + 1]) + '.'
+  semua.textContent = penuh ? 'Kosongkan' : 'Pilih semua'
+  if (!kirim) return
+  const pesan = 'Halo, aku mau beli ' + (penuh ? 'semua batu (' + n + ')' : n + ' batu') + ' di Belajar Data & HR' + (penuh ? '' : ': ' + urai(nama)) + '. Totalnya ' + rp(harga[n]) + '.'
+  kirim.href = n ? 'https://wa.me/' + pilih.dataset.wa + '?text=' + encodeURIComponent(pesan) : awal.href
+  kirim.textContent = n ? 'Pesan lewat WhatsApp' : awal.tombol
+}
+semua.hidden = false
+semua.onclick = () => {
+  const isi = !kotak.every(k => k.checked)
+  for (const k of kotak) k.checked = isi
+  hitung()
+}
+pilih.addEventListener('change', hitung)
+pilih.addEventListener('submit', e => e.preventDefault())
+// Tautan dari halaman petak: index.html?batu=sq#lengkap
+const diminta = new URLSearchParams(location.search).getAll('batu')
+for (const k of kotak) if (diminta.includes(k.value)) k.checked = true
+hitung()
