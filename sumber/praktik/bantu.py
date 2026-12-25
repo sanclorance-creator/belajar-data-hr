@@ -135,3 +135,60 @@ def _tab(kolom, a='2026-01-01', b='2026-11-30', d=None):
 def laba(a, b, d=None): x = rentang(OK_ if d is None else d, a, b); return (x.nilai-x.jumlah*x.harga_modal).sum()
 def npes(a, b): return rentang(OK_, a, b).pesanan_id.nunique()
 B2 = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des']
+
+# ---------- petak Marketing, Sales, Keuangan, Statistik, EDA ----------
+def ikl(a='2025-01', b='2026-11', **s):  # baris iklan bulanan dalam rentang bulan, disaring kolomnya
+    x = IKB[(IKB.Bulan >= a) & (IKB.Bulan <= b)]
+    for k, v in s.items(): x = x[x[k] == v]
+    return x
+def iks(x, *k):  # angka iklan yang sudah dijumlahkan, plus rasionya
+    g = x.groupby(list(k))[['Biaya','Tayang','Klik','Pesanan','Pendapatan']].sum() if k else x[['Biaya','Tayang','Klik','Pesanan','Pendapatan']].sum().to_frame().T
+    return g.assign(CTR=100*g.Klik/g.Tayang, CPC=g.Biaya/g.Klik, KONV=100*g.Pesanan/g.Klik, CPA=g.Biaya/g.Pesanan, ROAS=g.Pendapatan/g.Biaya)
+def rp(akun, a, b=None, d=None): d = LR if d is None else d; return float(d.loc[akun, a:(b or a)].sum())  # jumlah satu akun, bulan a sampai b
+def nr(akun, b, d=None): return float((NRC if d is None else d).loc[akun, b])
+MARG = 100*(1 - OK_.eval('jumlah*harga_modal').sum()/OK_.nilai.sum())
+def marg(a, b): x = rentang(OK_, a, b); return 100*(1 - (x.jumlah*x.harga_modal).sum()/x.nilai.sum())
+_beli = PS[PS.status == 'Selesai'].sort_values(['pelanggan_id','waktu','pesanan_id']).copy(); _beli['ke_ok'] = _beli.groupby('pelanggan_id').cumcount() + 1
+PERTAMA = _beli[_beli.ke_ok == 1].set_index('pelanggan_id'); _beli['awal'] = _beli.pelanggan_id.map(PERTAMA.waktu); BELI = _beli
+def clv(kohort_a, kohort_b, hari, sumber=None):  # laba kotor rata-rata per pembeli dalam 'hari' hari sejak pembelian pertama
+    p = PERTAMA[(PERTAMA.waktu >= kohort_a) & (PERTAMA.waktu < T(kohort_b)+pd.Timedelta(days=1))]
+    if sumber: p = p[p.sumber_daftar == sumber]
+    x = BELI[BELI.pelanggan_id.isin(p.index) & ((BELI.waktu - BELI.awal).dt.days < hari)]; return x.laba.sum()/len(p)
+def ulang(a, b, hari, sumber=None):  # % pembeli yang membeli lagi dalam 'hari' hari
+    p = PERTAMA[(PERTAMA.waktu >= a) & (PERTAMA.waktu < T(b)+pd.Timedelta(days=1))]
+    if sumber: p = p[p.sumber_daftar == sumber]
+    x = BELI[BELI.pelanggan_id.isin(p.index) & (BELI.ke_ok == 2) & ((BELI.waktu - BELI.awal).dt.days < hari)]; return 100*x.pelanggan_id.nunique()/len(p)
+def baru(a, b, sumber=None):
+    p = PERTAMA[(PERTAMA.waktu >= a) & (PERTAMA.waktu < T(b)+pd.Timedelta(days=1))]; return len(p if sumber is None else p[p.sumber_daftar == sumber])
+def _seg(r, f): return np.select([(f >= 5) & (r <= 60), f >= 5, (f >= 2) & (r <= 180), (f == 1) & (r <= 60)], ['Setia','Hampir hilang','Berkembang','Baru'], 'Sudah pergi')
+SEG = RFM.assign(seg=_seg(RFM.R, RFM.F))
+def segp(): return pd.Series(_seg((HARI_INI-pd.to_datetime(PGB.Beli_Terakhir)).dt.days, PGB.Pesanan), index=PGB.index)
+def _seguji():
+    a = BELI[BELI.waktu < '2026-09-01'].groupby('pelanggan_id'); d = pd.DataFrame(dict(R=(T('2026-09-01')-a.waktu.max().dt.normalize()).dt.days, F=a.size())); d['lagi'] = d.index.isin(BELI[BELI.waktu >= '2026-09-01'].pelanggan_id)
+    return (100*d.groupby(_seg(d.R, d.F)).lagi.mean()).sort_values(ascending=False)
+SEGUJI = _seguji()
+def _akhir(m): return str(pd.Period(m).end_time.date())
+def U90(m): return ulang(m+'-01', _akhir(m), 90)
+_BI = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des']
+BLN90 = [str(p) for p in pd.period_range('2025-09','2026-08',freq='M')]; NM90 = [_BI[int(m[5:])-1]+' '+m[:4] for m in BLN90]
+def _kohbul():
+    k = BELI.awal.dt.to_period('M'); m = (BELI.waktu.dt.year-BELI.awal.dt.year)*12+BELI.waktu.dt.month-BELI.awal.dt.month; g = BELI.assign(k=k, m=m).groupby(['k','m']).pelanggan_id.nunique().unstack(); o = pd.DataFrame({'Pembeli baru':g[0]}); 
+    for i in (1,2,3): o[f'Bulan ke-{i}'] = 100*g[i]/g[0]
+    o.index = [_BI[p.month-1]+f' {p.year}' for p in o.index]; return o
+KOHORT = _kohbul()
+def _promo90():
+    p = PERTAMA.assign(promo=PERTAMA.kode_promo.notna()); dua = set(BELI[(BELI.ke_ok == 2) & ((BELI.waktu-BELI.awal).dt.days < 90)].pelanggan_id); p['u'] = p.index.isin(dua); o = {}
+    for nm, a, b in (('Sep 2025 sampai Feb 2026','2025-09-01','2026-03-01'), ('Mar sampai Agt 2026','2026-03-01','2026-09-01')):
+        x = p[(p.waktu >= a) & (p.waktu < b)]; o[nm] = [100*x[~x.promo].u.mean(), 100*x[x.promo].u.mean(), 100*x.promo.mean(), 100*x.u.mean()]
+    return pd.DataFrame(o, index=['Kembali, tanpa promo (%)','Kembali, dengan promo (%)','Porsi pembeli berpromo (%)','Kembali, semua pembeli (%)'])
+PROMO90 = _promo90()
+def _atrib():
+    a = ikl('2026-10','2026-11').groupby('Kanal').Pesanan.sum(); b = SESI[SESI.bayar == 1].sumber.value_counts(); c = rentang(PS,'2026-10-01','2026-11-30').groupby('sumber_daftar').size()
+    return pd.DataFrame({'Laporan platform':100*a/a.sum(),'Klik terakhir':100*b/b.sum(),'Asal pelanggan':100*c/c.sum()}).reindex(['Google','Meta','TikTok','Influencer','Email','Langsung'])
+ATRIB = _atrib()
+def _tambah():
+    o = {}
+    for k in ('Pencarian merek','Siaran langsung','Video diskon','Katalog dinamis','Pencarian produk','Video pendek'):
+        a, b = (ikl(f'{y}-07', f'{y}-11', Kampanye=k) for y in (2025, 2026)); d = (b.Biaya.sum()-a.Biaya.sum())/1e6; e = (b.Pendapatan.sum()-a.Pendapatan.sum())/1e6; o[k] = [d, e, b.Pendapatan.sum()/b.Biaya.sum(), e/d]
+    return pd.DataFrame(o, index=['Tambahan biaya (juta)','Tambahan penjualan (juta)','ROAS rata-rata 2026','ROAS tambahannya']).T
+TAMBAH = _tambah()

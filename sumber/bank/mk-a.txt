@@ -1,0 +1,365 @@
+## mk-01
+?? Iklan tayang 200.000 kali dan diklik 3.000 kali. CTR-nya?
+= 1,5%
+- 15%
+- 0,67%
+- 66,7%
+> 3.000 ÷ 200.000 = 0,015, atau 1,5%.
+?? Biaya iklan Rp6 juta menghasilkan 4.000 klik. CPC-nya?
+= Rp1.500
+- Rp667
+- Rp15.000
+- Rp2.400
+> CPC = biaya ÷ klik.
+?? CPC Rp1.200 dan conversion rate 3%. Berapa CPA-nya?
+= Rp40.000
+- Rp36
+- Rp3.600
+- Rp400.000
+> CPA = CPC ÷ conversion rate = 1.200 ÷ 0,03.
+?? CPA naik, sedangkan CPC tetap. Apa yang pasti terjadi?
+= Dari yang datang, lebih sedikit yang membeli
+- Iklannya lebih jarang tayang
+- Harga tiap klik makin mahal
+- Anggarannya dinaikkan tanpa mengubah iklannya
+> CPA hanya dibentuk oleh CPC dan conversion rate. Kalau CPC tetap, berarti konversinya turun.
+?? Kenapa CTR gabungan dihitung dari jumlah klik dibagi jumlah tayang, bukan dari rata-rata CTR harian?
+= Supaya hari yang tayang banyak ikut berbobot besar
+- Karena rata-rata harian selalu lebih besar
+- Supaya angkanya tidak punya desimal
+- Karena Excel tidak bisa merata-ratakan persen
+> Rata-rata harian menyamakan hari yang tayang 500 kali dan 50.000 kali.
+?? CTR iklan TikTok 2%, CTR iklan pencarian Google 4%. Kesimpulan yang aman?
+= Belum bisa dibandingkan, cara menghitung tayangannya beda
+- Google dua kali lebih baik, jadi pindahkan seluruh anggaran ke sana
+- Iklan TikTok harus dihentikan
+- Orang TikTok lebih malas mengklik
+> Bandingkan CTR hanya di dalam satu platform.
+?? Orang yang mengetik "beli wajan anti lengket" di mesin pencari menunjukkan apa?
+= Niat membeli yang sudah ada
+- Kesetiaan pada satu merek
+- Bahwa iklan videonya berhasil
+- Bahwa ia pelanggan lama
+> Iklan pencarian menangkap niat. Iklan video lebih sering menciptakannya.
+?? Di corong toko, "lalu checkout" sebaiknya dibagi apa supaya kelihatan langkah mana yang bocor?
+= Jumlah yang memasukkan ke keranjang
+- Jumlah seluruh kunjungan
+- Jumlah yang membayar
+- Jumlah tayangan iklan yang membawa mereka
+> Tiap langkah dibagi langkah tepat sebelumnya.
+?? Keranjang ke checkout sama di HP dan laptop. Checkout ke bayar jauh lebih rendah di HP. Yang diperiksa lebih dulu?
+= Halaman pembayaran di HP
+- Foto produknya
+- Harga produknya
+- Iklan yang membawa pengunjungnya
+> Masalahnya muncul setelah checkout, dan hanya di HP.
+?? Klik murah tapi pesanannya sedikit. Ukuran apa yang memperlihatkan masalah ini?
+= CPA
+- CTR
+- Jumlah tayangan
+- Jumlah klik
+> CPA menghubungkan biaya langsung ke pesanan.
+?? Dari 5.000 kunjungan, 1.000 memasukkan ke keranjang, 400 checkout, 260 membayar. Langkah mana yang persentasenya paling kecil?
+= Kunjungan ke keranjang
+- Keranjang ke checkout
+- Checkout ke bayar
+- Ketiganya sama
+> Masing-masing 20%, 40%, dan 65%.
+?? Persentase terkecil di sebuah corong selalu langkah yang paling perlu diperbaiki?
+= Tidak, bandingkan dulu dengan perangkat atau bulan lain
+- Ya, karena paling banyak orang hilang di situ
+- Ya, kalau di bawah 25%
+- Tidak, yang diperbaiki selalu langkah terakhir sebelum membayar
+> Orang yang hanya melihat-lihat memang banyak. Yang dicari adalah langkah yang lebih buruk daripada seharusnya.
+?? Kampanye baru berjalan dua hari dan belum ada pesanan. Sikap yang paling tepat?
+= Tunggu sampai jumlah klik dan harinya cukup
+- Hentikan sekarang juga sebelum uangnya habis
+- Naikkan anggarannya dua kali
+- Ganti kanalnya
+> Sebagian orang baru membeli beberapa hari setelah melihat iklan.
+?? Conversion rate naik dari 2% ke 2,5%. Kenaikan relatifnya?
+= 25%
+- 0,5%
+- 2,5%
+- 50%
+> 0,5 poin dibagi 2. Sebutkan "0,5 poin persen" atau "naik 25%", jangan dicampur.
+?? Conversion rate toko naik padahal jumlah pesanan turun. Mungkin karena?
+= Pengunjungnya turun lebih banyak daripada pesanannya
+- Datanya pasti salah, karena keduanya selalu bergerak ke arah yang sama
+- Harga produknya naik
+- Iklannya makin sering diklik
+> Rasio bisa membaik karena penyebutnya mengecil. Selalu lihat jumlahnya juga.
+?? Di PivotTable, cara yang benar menghitung CPA per kanal?
+= Calculated Field dengan rumus Biaya/Pesanan
+- Kolom CPA per baris lalu dirata-ratakan
+- Kolom CPA per baris lalu dijumlahkan
+- Show Values As, % of Grand Total
+> Calculated Field menjumlahkan dulu, baru membagi.
+?? Batas CPA sebuah toko Rp50.000 dan konversinya 2%. CPC paling mahal yang masih boleh?
+= Rp1.000
+- Rp2.500
+- Rp100
+- Rp25.000
+> 50.000 × 0,02.
+?? Tayangan naik tiga kali lipat dalam seminggu, klik ikut naik, pesanan tetap. Dugaan pertama yang masuk akal?
+= Iklannya tampil ke orang atau tempat yang salah
+- Stok produknya habis di semua gudang
+- Pembelinya pindah ke toko lain
+- Laporan penjualannya terlambat beberapa hari dari biasanya
+> Lalu lintas bertambah tanpa niat membeli. Periksa penempatan dan kemungkinan klik tidak sah.
+?? Apa arti "corong" dalam pemasaran?
+= Urutan langkah yang orangnya makin sedikit di tiap langkah
+- Grafik penjualan yang makin naik
+- Daftar kanal iklan yang dipakai, diurutkan dari yang paling mahal
+- Pembagian anggaran menurut kota
+> Namanya datang dari bentuknya: lebar di atas, sempit di bawah.
+?? Laporan mana yang paling berguna untuk pemilik toko?
+= "Yang checkout di HP lebih jarang membayar, potensinya sekian pesanan sebulan"
+- "Tayangan bulan ini mencapai dua juta"
+- "CTR kita 2,04%, CPC Rp1.366, dan CPM Rp27.900"
+- "Iklan kita ramai dan banyak yang suka"
+> Temuan yang menyebut tempat masalahnya dan besarnya bisa langsung dikerjakan.
+
+## mk-02
+?? ROAS 4 artinya?
+= Tiap Rp1 iklan menghasilkan Rp4 penjualan
+- Tiap Rp1 iklan menghasilkan Rp4 laba
+- Iklannya ditayangkan empat kali
+- Labanya empat kali modal barang
+> ROAS memakai penjualan, belum dikurangi modal barang.
+?? Margin 25%. ROAS impasnya?
+= 4
+- 2,5
+- 1,25
+- 25
+> 1 ÷ 0,25.
+?? ROAS 1,8 di toko dengan margin 40%. Hasilnya?
+= Rugi, karena impasnya 2,5
+- Untung 80%
+- Untung tipis, karena ROAS-nya di atas 1
+- Impas
+> 1 ÷ 0,4 = 2,5. Di bawah itu laba kotornya belum menutup biaya iklan.
+?? Biaya iklan Rp10 juta, penjualannya Rp30 juta, margin 40%. Laba setelah iklan?
+= Rp2 juta
+- Rp20 juta
+- Rp12 juta
+- Rp8 juta
+> 30 × 0,4 = 12, dikurangi 10.
+?? Beda CPA dan CAC?
+= CPA per pesanan, CAC per pelanggan baru
+- CPA per klik, CAC per pesanan
+- Sama saja, hanya beda nama
+- CPA untuk video, CAC untuk pencarian
+> Satu pelanggan baru bisa membuat beberapa pesanan, dan sebagian pesanan datang dari pelanggan lama.
+?? Biaya iklan Rp50 juta. Pembeli baru 500 orang, 100 di antaranya datang sendiri. Blended CAC?
+= Rp100.000
+- Rp125.000
+- Rp500.000
+- Rp83.333
+> Blended memakai semua pembeli baru, termasuk yang datang sendiri.
+?? Dengan angka yang sama, CAC untuk pembeli yang datang lewat iklan saja?
+= Rp125.000
+- Rp100.000
+- Rp500.000
+- Rp80.000
+> 50 juta ÷ 400.
+?? Kenapa jumlah pesanan dari laporan semua platform bisa melebihi pesanan yang sebenarnya?
+= Satu pesanan diakui oleh lebih dari satu platform
+- Platform menghitung pesanan bulan depan
+- Pesanan yang dibatalkan ikut dihitung dua kali oleh platform
+- Platform menambahkan ongkir
+> Tiap platform hanya melihat iklannya sendiri.
+?? Email punya ROAS 13. Kenapa anggarannya tidak otomatis dikali sepuluh?
+= Penerimanya terbatas pada orang yang sudah terdaftar
+- ROAS di atas 10 pasti salah hitung
+- Email tidak bisa dikirim lebih dari sekali ke orang yang sama
+- Platform email melarang anggaran besar
+> Yang penting hasil dari rupiah berikutnya, bukan rata-rata rupiah pertama.
+?? Kampanye dengan nama merek sendiri biasanya punya ROAS tinggi karena?
+= Orangnya memang sudah mencari toko itu
+- Iklannya paling mahal
+- Platform memberi potongan harga
+- Marginnya lebih besar
+> Sebagian dari mereka mungkin tetap membeli tanpa iklan.
+?? Dua toko sama-sama punya ROAS 3. Toko A bermargin 50%, toko B 25%. Mana yang untung?
+= Hanya toko A
+- Hanya toko B
+- Keduanya
+- Tidak ada
+> Impas A di 2, impas B di 4.
+?? Mana yang seharusnya masuk ke CAC lengkap?
+= Biaya iklan, gaji tim marketing, dan biaya desain
+- Biaya iklan dan modal barang
+- Biaya iklan dan sewa gudang
+- Hanya biaya iklan, karena yang lain tidak ada hubungannya dengan pelanggan
+> Semua biaya untuk mendapatkan pelanggan. Sebutkan apa saja yang sudah masuk.
+?? Kampanye X: ROAS 6 dari biaya Rp1 juta. Kampanye Y: ROAS 3 dari biaya Rp40 juta. Margin 50%. Laba siapa yang lebih besar?
+= Y, sekitar Rp20 juta
+- X, karena ROAS-nya dua kali lipat
+- Sama besar
+- X, sekitar Rp20 juta
+> X: 6 × 0,5 − 1 = 2 juta. Y: 120 × 0,5 − 40 = 20 juta. Rasio tidak menunjukkan besarnya.
+?? Diskon 10% membuat margin turun dari 40% ke 33%. ROAS impasnya jadi?
+= Naik, dari 2,5 ke sekitar 3
+- Turun, dari 2,5 ke sekitar 2
+- Tetap 2,5
+- Naik, dari 2,5 ke 25
+> 1 ÷ 0,333 = 3. Saat diskon, iklan harus bekerja lebih keras.
+?? Biaya iklan maksimal per pesanan supaya impas, kalau nilai pesanan Rp200.000 dan margin 30%?
+= Rp60.000
+- Rp140.000
+- Rp6.667
+- Rp200.000
+> Laba kotor satu pesanan: 200.000 × 0,3.
+?? Sebuah kampanye ROAS-nya di bawah impas, tapi hampir semua pembelinya orang baru yang sering kembali. Langkah yang masuk akal?
+= Hitung nilainya setelah 90 atau 180 hari dulu
+- Hentikan hari ini juga
+- Gandakan anggarannya
+- Laporkan sebagai untung karena pembelinya bertambah
+> Pesanan pertama belum menunjukkan nilai seluruhnya. Dibahas di MK-03.
+?? ROAS kampanye turun dari 3 ke 2 dalam dua minggu, tayangan melonjak, pesanan tetap. Yang diperiksa lebih dulu?
+= Penempatan iklan dan klik tidak sah
+- Harga produk pesaing selama dua minggu itu
+- Margin produk
+- Warna tombol beli
+> Biaya bertambah tanpa pesanan biasanya masalah lalu lintas.
+?? "Tiap Rp1 kembali Rp1,9, untung hampir dua kali lipat." Apa yang dilupakan?
+= Modal barangnya
+- Jumlah tayangannya
+- Pajak iklannya
+- Jumlah pengikutnya
+> Rp1,9 itu penjualan. Dengan margin 40%, laba kotornya hanya Rp0,76.
+?? Kapan margin rata-rata toko tidak boleh dipakai untuk menilai kampanye?
+= Saat kampanyenya hanya menjual barang bermargin tipis
+- Saat kampanyenya berjalan di dua kanal
+- Saat biayanya di bawah Rp10 juta
+- Saat datanya sudah lebih dari setahun dan belum diperbarui
+> Pakai margin barang yang benar-benar terjual lewat kampanye itu.
+?? Kalimat mana yang paling lengkap untuk laporan?
+= "CAC Rp79.000, biaya iklan dibagi semua pembeli baru, Januari sampai November 2026"
+- "CAC kita bagus bulan ini"
+- "CAC Rp79.000"
+- "CAC turun ke Rp79.000, jadi strategi iklan yang baru terbukti berhasil"
+> Definisi dan periodenya disebut, jadi bisa dibandingkan bulan depan.
+
+## mk-03
+?? CLV menghitung apa?
+= Laba kotor dari seorang pelanggan selama ia berbelanja
+- Omzet dari semua pesanan yang pernah ia buat, termasuk yang batal
+- Biaya untuk mendapatkannya
+- Jumlah pelanggan yang masih aktif
+> Pakai laba kotor, karena CAC dibayar dengan laba.
+?? Laba kotor per pesanan Rp80.000, 3 pesanan per tahun, bertahan 2 tahun. CLV-nya?
+= Rp480.000
+- Rp240.000
+- Rp160.000
+- Rp83.000
+> 80.000 × 3 × 2.
+?? Langganan Rp100.000 per bulan, margin 50%, 5% berhenti tiap bulan. CLV-nya?
+= Rp1.000.000
+- Rp2.000.000
+- Rp500.000
+- Rp50.000
+> 50.000 ÷ 0,05. Rata-rata bertahan 20 bulan.
+?? Tiap bulan 4% pelanggan berhenti. Rata-rata lama berlangganan?
+= 25 bulan
+- 4 bulan
+- 96 bulan
+- 12 bulan
+> 1 ÷ 0,04.
+?? CLV Rp900.000 dan CAC Rp300.000. Rasionya berarti?
+= Tiap Rp1 biaya mendatangkan pelanggan kembali Rp3 laba kotor
+- Pelanggan membeli tiga kali
+- Uangnya kembali dalam tiga bulan, lalu setelah itu semuanya jadi laba
+- Marginnya 30%
+> Rasio 3 sering dipakai sebagai patokan, bukan hukum.
+?? CLV ÷ CAC sebuah usaha 0,8. Artinya?
+= Tiap pelanggan baru menambah rugi
+- Usahanya tumbuh 80%
+- Pelanggannya setia dan sering kembali
+- Iklannya terlalu sedikit
+> Laba kotor sepanjang hidupnya pun tidak menutup biaya mendapatkannya.
+?? Rasio CLV ÷ CAC sebuah usaha 9. Kemungkinan yang perlu dipertimbangkan?
+= Belanja iklannya terlalu hemat
+- Datanya pasti salah
+- Harganya harus diturunkan
+- Pelanggannya terlalu banyak
+> Rasio yang sangat tinggi bisa berarti ada pertumbuhan yang dilewatkan.
+?? CAC Rp360.000 dan laba kotor per bulan Rp60.000. Balik modal dalam?
+= 6 bulan
+- 60 bulan
+- 3 bulan
+- 12 bulan
+> 360.000 ÷ 60.000.
+?? Dua usaha punya CLV ÷ CAC sama-sama 3. A balik modal 2 bulan, B 14 bulan. Bedanya?
+= B butuh kas jauh lebih banyak untuk tumbuh
+- A lebih menguntungkan tujuh kali lipat daripada B
+- Tidak ada, rasionya sama
+- B pelanggannya lebih setia
+> Rasio tidak menunjukkan kapan uangnya kembali.
+?? Kenapa pembeli yang baru mendaftar bulan lalu tidak ikut dihitung di CLV 365 hari?
+= Mereka belum punya waktu setahun untuk berbelanja
+- Mereka belum membayar
+- Datanya belum dibersihkan dari pesanan yang dibatalkan
+- Mereka bukan pelanggan
+> Mencampur umur yang berbeda membuat CLV terlihat turun.
+?? CLV dihitung dari omzet, bukan laba kotor. Akibatnya?
+= Batas biaya iklan jadi terlalu longgar
+- Batas biaya iklan jadi terlalu ketat
+- Tidak ada akibatnya
+- Jumlah pelanggannya berubah
+> Dengan margin 40%, angkanya 2,5 kali terlalu besar.
+?? Mana cara menghitung CLV yang tidak memakai tebakan?
+= Menjumlahkan laba kotor sekelompok pembeli selama jangka waktu yang sama
+- Mengalikan nilai satu pesanan dengan harapan berapa lama orangnya bertahan jadi pelanggan
+- Memakai rata-rata industri
+- Menanyai pelanggan berapa lama akan bertahan
+> Cara dari data yang sudah terjadi, lemahnya butuh waktu.
+?? Menurunkan tingkat berhenti dari 10% ke 5% per bulan membuat CLV jadi?
+= Dua kali lipat
+- Naik 5%
+- Naik setengahnya
+- Tetap
+> Lama bertahan naik dari 10 ke 20 bulan.
+?? Sebuah kanal punya ROAS terendah, tapi CLV pembelinya setara kanal lain dan CAC-nya lebih murah. Kesimpulannya?
+= Laporan ROAS-nya kurang mengakui jasa kanal itu
+- Kanalnya harus dihentikan
+- CLV-nya pasti salah
+- Pembelinya lebih sedikit membeli, jadi datanya perlu dikumpulkan ulang
+> ROAS memakai pesanan yang diakui platform, CAC memakai asal pelanggannya.
+?? Total belanja rata-rata per pelanggan naik terus dari bulan ke bulan. Apakah CLV membaik?
+= Belum tentu, umurnya juga bertambah
+- Ya, pasti
+- Tidak, pasti memburuk
+- Ya, kalau pelanggannya juga bertambah
+> Bandingkan kelompok pada umur yang sama.
+?? Kenapa satu CLV untuk semua pelanggan sering menyesatkan?
+= Nilai pelanggan berbeda menurut asalnya
+- Angkanya terlalu besar untuk Excel
+- CLV hanya boleh dihitung untuk satu orang
+- CLV berubah tiap hari
+> Pisahkan minimal menurut kanal dan pakai atau tidaknya promo.
+?? Usaha dengan kas tipis sebaiknya paling memperhatikan?
+= Waktu balik modal
+- Jumlah pengikut
+- CLV lima tahun
+- CTR iklan
+> CLV besar yang datangnya tiga tahun lagi tidak bisa membayar gaji bulan ini.
+?? CLV lima tahun diramal dari data enam bulan. Risikonya?
+= Membelanjakan laba yang belum tentu datang
+- Hitungannya terlalu lama dan filenya jadi berat dibuka
+- Pelanggannya marah
+- CAC-nya ikut naik
+> Makin jauh ramalannya, makin lebar kemungkinan salahnya.
+?? Laba kotor hari pertama Rp110.000, CAC Rp80.000. Apakah berarti toko sudah untung?
+= Belum tentu, masih ada gaji, sewa, dan ongkir
+- Ya, untung Rp30.000 untuk tiap orang yang membeli
+- Tidak, pasti rugi
+- Ya, karena CLV-nya positif
+> Laba kotor belum dikurangi biaya operasional.
+?? CLV pembeli dengan promo Rp130.000, tanpa promo Rp220.000. Yang perlu dibandingkan dengan selisihnya?
+= Penghematan CAC karena promo
+- Harga barang yang mereka beli
+- Jumlah kunjungan
+- Ongkir rata-rata
+> Promo boleh menghasilkan pembeli yang nilainya lebih kecil, asalkan mendatangkannya cukup lebih murah.

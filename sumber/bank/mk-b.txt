@@ -1,0 +1,365 @@
+## mk-04
+?? R di RFM mengukur apa?
+= Berapa lama sejak pembelian terakhir
+- Berapa kali pelanggan itu mengembalikan barang
+- Rata-rata nilai belanja per bulan
+- Berapa lama sejak pertama kali mendaftar
+> R singkatan recency. Makin kecil makin baik.
+?? Dari ketiga huruf, mana yang biasanya paling kuat meramal pembelian berikutnya?
+= R
+- F
+- M
+- Ketiganya selalu sama kuat
+> Orang yang baru saja membeli lebih mungkin membeli lagi.
+?? Kenapa pembagian lima kelompok sama besar sulit dipakai untuk F di toko ini?
+= Hampir separuh pembeli F-nya sama, yaitu 1
+- Karena F tidak bisa diurutkan dari besar ke kecil
+- Karena jumlah pelanggannya bukan kelipatan lima
+- Karena F selalu lebih besar daripada R
+> Orang dengan angka yang sama akan mendapat skor yang berbeda.
+?? Segmen mana yang paling pantas dihubungi secara pribadi lebih dulu?
+= Sering membeli, tapi sudah lama tidak kembali
+- Baru sekali membeli kemarin sore
+- Sering membeli dan baru saja membeli lagi
+- Sekali membeli, lebih dari setahun yang lalu
+> Nilainya besar, sudah percaya, dan sedang menjauh.
+?? Memberi diskon ke segmen Setia sering jadi ide buruk karena?
+= Mereka akan membeli walaupun tanpa diskon
+- Mereka tidak pernah membaca pesan dari toko
+- Mereka lebih suka barang yang mahal
+- Diskon hanya berlaku untuk pembeli baru
+> Diskonnya memotong laba dari pembelian yang tetap terjadi.
+?? F seharusnya dihitung dari pesanan yang mana?
+= Yang selesai
+- Semua, termasuk yang dibatalkan
+- Yang nilainya di atas rata-rata
+- Yang dibayar dengan kartu
+> Pesanan yang batal bukan pembelian.
+?? Seseorang membeli 7 kali, terakhir 40 hari lalu. Batasnya: Setia F ≥ 5 dan R ≤ 60. Segmennya?
+= Setia
+- Hampir hilang
+- Berkembang
+- Baru
+> Kedua syaratnya terpenuhi.
+?? Seseorang membeli 7 kali, terakhir 95 hari lalu. Segmennya?
+= Hampir hilang
+- Setia
+- Berkembang
+- Sudah pergi
+> F-nya memenuhi, R-nya tidak.
+?? Di rumus IFS, kenapa syarat "Setia" ditulis sebelum "Hampir hilang" yang hanya memeriksa F ≥ 5?
+= IFS berhenti di syarat pertama yang benar
+- IFS mengurutkan syarat menurut abjad
+- Excel hanya membaca tiga syarat pertama
+- Supaya rumusnya lebih pendek dibaca
+> Kalau dibalik, semua orang dengan F ≥ 5 langsung jadi Hampir hilang.
+?? Kenapa M tidak diberi skor di modul ini?
+= M hampir selalu mengikuti F, jadi tidak menambah keputusan
+- M tidak bisa dihitung dari data pesanan yang tersedia di toko ini
+- M dianggap rahasia pelanggan
+- M hanya berlaku untuk toko besar
+> M tetap dihitung untuk mengetahui nilai tiap segmen.
+?? Cara menguji apakah segmen berguna?
+= Lihat apakah pembelian berikutnya berbeda antarsegmen
+- Lihat apakah jumlah orang di tiap segmen sama besar
+- Lihat apakah nama segmennya mudah diingat tim
+- Lihat apakah semua orang masuk ke satu segmen
+> Bentuk segmennya dari data lama, lalu periksa dengan data sesudahnya.
+?? Sebuah segmen berisi 12 orang dari 14.000. Sikap yang tepat?
+= Gabungkan dengan segmen lain
+- Buatkan kampanye khusus dengan anggaran sendiri
+- Hapus kedua belas orang itu dari data
+- Beri diskon paling besar
+> Terlalu kecil untuk dikerjakan sendiri.
+?? Batas 60 hari cocok untuk toko ini. Untuk toko mebel?
+= Perlu lebih panjang, karena orang jarang membeli lemari
+- Sama saja, karena RFM berlaku untuk semua jenis usaha
+- Perlu lebih pendek, karena harganya mahal
+- Tidak bisa memakai RFM sama sekali
+> Lihat dulu jarak antarpembelian yang biasa di usahanya.
+?? 6% pelanggan menyumbang 21% belanja. Artinya rata-rata belanja mereka dibanding rata-rata semua pelanggan?
+= Sekitar 3,5 kali
+- Sekitar 21 kali
+- Sekitar 1,2 kali
+- Sekitar 15 kali
+> 21 ÷ 6.
+?? Kampanye ke 1.500 orang biayanya Rp20.000 per orang. Laba kotor per orang yang kembali Rp100.000. Impas kalau berapa orang kembali karenanya?
+= 300
+- 150
+- 1.500
+- 75
+> 1.500 × 20.000 ÷ 100.000.
+?? 30% orang di segmen yang dikirimi pesan membeli lagi. Apakah pesannya berhasil?
+= Belum tahu, sebagian tetap membeli tanpa pesan
+- Ya, 30% termasuk tinggi untuk ukuran pesan promosi
+- Tidak, seharusnya lebih dari separuh
+- Ya, kalau pesannya gratis
+> Butuh kelompok pembanding yang tidak dikirimi.
+?? Segmen sebaiknya dihitung ulang seberapa sering?
+= Berkala, karena orang terus berpindah segmen
+- Sekali saja, supaya angkanya tidak berubah-ubah
+- Setiap kali ada karyawan baru
+- Hanya saat ganti tahun buku
+> Yang kemarin Setia bisa jadi Hampir hilang bulan depan.
+?? Apa kelemahan segmentasi menurut umur untuk memutuskan siapa yang dihubungi?
+= Perilaku belanja sendiri lebih kuat meramal
+- Umur tidak pernah diisi dengan benar oleh pembeli
+- Umur tidak boleh disimpan di database
+- Orang seumur selalu membeli barang yang sama
+> Umur lebih berguna untuk memilih gambar atau tempat iklan.
+?? RFM 27 segmen dengan tim yang hanya tiga orang. Masalahnya?
+= Tidak ada yang sanggup menjalankan 27 tindakan berbeda
+- Excel tidak sanggup menghitung lebih dari 20 segmen
+- Segmennya pasti saling tumpang tindih
+- Datanya jadi lebih lambat dimuat
+> Segmen ada supaya bisa dikerjakan.
+?? Dua segmen sama-sama punya peluang kembali 30%. Belanja per orang di A Rp2,2 juta, di B Rp260 ribu. Mana yang didahulukan?
+= A, karena nilainya lebih besar pada peluang yang sama
+- B, karena belanjanya masih bisa naik lebih banyak daripada A
+- Keduanya sama, karena peluangnya sama
+- Tidak keduanya, tunggu sampai peluangnya 50%
+> Nilai yang diharapkan = peluang × nilai.
+
+## mk-05
+?? Apa itu kohort?
+= Sekelompok orang yang mulai pada waktu yang sama
+- Kelompok pelanggan dengan belanja paling besar
+- Orang yang tinggal di kota yang sama
+- Pelanggan yang sudah berhenti membeli
+> Yang diikuti kelompok itu saja, dari bulan ke bulan.
+?? Penjualan naik tiap bulan, tapi retensi turun. Bagaimana bisa?
+= Pembeli baru menutupi pembeli lama yang tidak kembali
+- Tidak mungkin, salah satu datanya pasti keliru dihitung
+- Harga barangnya turun terus
+- Retensi dan penjualan tidak ada hubungannya
+> Air masuk makin deras, lubangnya juga makin besar.
+?? Di tabel kohort, membaca satu kolom dari atas ke bawah berarti?
+= Membandingkan kohort lama dan baru pada umur yang sama
+- Mengikuti satu kohort dari bulan ke bulan sampai habis
+- Membandingkan bulan kalender yang sama
+- Menjumlahkan semua pembeli
+> Kolom = umur. Baris = kohort.
+?? Satu diagonal di tabel kohort turun semua. Dugaan pertama?
+= Ada kejadian di bulan kalender itu
+- Satu kohort tertentu memang buruk sejak awal
+- Rumus persennya salah kolom
+- Pembeli barunya terlalu banyak
+> Sel di diagonal yang sama terjadi di bulan yang sama.
+?? Kohort Oktober tampak punya retensi 90 hari yang anjlok, padahal hari ini 1 Desember. Kenapa?
+= Umurnya belum genap 90 hari
+- Barang yang dijual bulan Oktober memang jelek
+- Promonya terlalu besar bulan itu
+- Pembeli Oktober lebih sedikit
+> Jangan menggambar kohort yang belum cukup umur.
+?? Pembelian ulang gabungan turun, tapi di dalam kelompok berpromo dan tanpa promo hampir tetap. Artinya?
+= Campuran orangnya yang berubah
+- Kedua kelompok sama-sama memburuk sedikit demi sedikit
+- Hitungan gabungannya salah
+- Promo tidak ada pengaruhnya
+> Porsi kelompok yang jarang kembali membesar.
+?? Kelompok A kembali 50% (900 orang), kelompok B 20% (100 orang). Gabungannya?
+= 47%
+- 35%
+- 50%
+- 70%
+> (450 + 20) ÷ 1.000.
+?? Kalau jumlahnya berubah jadi A 500 orang dan B 500 orang, dengan tingkat kembali yang sama, gabungannya jadi?
+= 35%
+- 47%
+- 20%
+- 50%
+> Turun 12 poin tanpa ada yang berubah perilakunya.
+?? 2.000 pelanggan di awal bulan, 100 berhenti, 300 mendaftar baru. Tingkat berhentinya?
+= 5%
+- 10%
+- 4,5%
+- 33%
+> 100 ÷ 2.000. Pendaftar baru tidak ikut.
+?? Tingkat berhenti 5% per bulan. Sekitar berapa persen yang tersisa setelah 12 bulan?
+= 54%
+- 40%
+- 95%
+- 60%
+> 0,95 dipangkatkan 12. Bukan 100 dikurangi 12 × 5.
+?? Kenapa "pembeli bulan ini dibagi pembeli bulan lalu" bukan retensi?
+= Pembeli baru ikut terhitung di atas
+- Bulan yang berbeda tidak boleh dibandingkan
+- Hasilnya selalu di bawah 100%
+- Penyebutnya harus dihitung per tahun
+> Angkanya bahkan bisa di atas 100%.
+?? Orang yang memakai promo lebih jarang kembali. Bolehkah disimpulkan promonya penyebab?
+= Belum, mungkin mereka pemburu diskon sejak awal
+- Boleh, karena selisihnya lebih dari dua kali lipat
+- Boleh, kalau datanya lebih dari seribu orang
+- Tidak, karena promo tidak pernah berpengaruh
+> Untuk bicara sebab, butuh pembagian promo secara acak.
+?? Kohort 600 orang, ulang 43%. Kohort berikutnya 41%. Kesimpulan yang tepat?
+= Selisihnya masih wajar karena kebetulan
+- Retensinya jelas mulai menurun bulan ini
+- Kohort kedua lebih jelek kualitasnya
+- Kohort pertama salah hitung
+> Dengan 600 orang, angkanya bisa bergeser sekitar 4 poin.
+?? Lebih dari separuh pembelian kedua terjadi dalam 30 hari pertama. Tindakan yang cocok?
+= Hubungi pembeli baru di bulan pertamanya
+- Tunggu 90 hari sebelum menghubungi siapa pun
+- Kirim pesan yang sama ke semua orang tiap hari
+- Hentikan iklan di bulan pertama
+> Lewat dari itu, peluangnya makin kecil.
+?? Beda utama retensi langganan dan retensi toko?
+= Di toko, kamu sendiri yang menentukan batas "tidak kembali"
+- Di toko retensinya selalu lebih tinggi daripada langganan mana pun
+- Langganan tidak bisa dihitung per kohort
+- Toko tidak perlu menghitung retensi
+> Pembeli toko tidak pernah berpamitan.
+?? Grafik mana yang paling cocok untuk rapat direksi tentang retensi?
+= Satu garis pembelian ulang 90 hari per kohort
+- Tabel kohort lengkap 23 baris dan 13 kolom
+- Diagram lingkaran pembeli lama dan baru
+- Daftar semua pelanggan yang tidak kembali
+> Tabel lengkapnya tetap disiapkan untuk yang bertanya.
+?? Retensi kohort naik 3 poin setelah program poin diberikan ke semua orang. Kalimat paling jujur?
+= "Naik setelah program diluncurkan"
+- "Naik karena program poin yang kita luncurkan"
+- "Program terbukti berhasil"
+- "Program menambah 3% penjualan"
+> Tanpa kelompok pembanding, sebabnya belum diketahui.
+?? Fungsi ROW_NUMBER() OVER (PARTITION BY pelanggan_id ORDER BY waktu) dipakai untuk apa di sini?
+= Menandai pembelian pertama dan kedua tiap orang
+- Menghitung jumlah seluruh pelanggan yang aktif
+- Mengurutkan pelanggan menurut abjad
+- Menghapus pesanan yang kembar
+> Setelah itu tinggal menghitung jarak antara nomor 1 dan 2.
+?? Retensi 30 hari membaik, retensi 90 hari tetap. Artinya?
+= Orang kembali lebih cepat, bukan lebih banyak
+- Jumlah pembeli yang kembali bertambah dua kali lipat
+- Datanya bertentangan, salah satunya salah
+- Pembeli baru makin banyak
+> Pembeliannya hanya maju lebih awal.
+?? Langkah pertama saat retensi gabungan turun?
+= Pecah menurut ciri yang diketahui sejak hari pertama
+- Beri diskon besar ke semua pelanggan lama secepatnya
+- Ganti definisi retensinya
+- Tambah anggaran iklan
+> Kanal asal, promo, atau perangkat. Cari apakah perilakunya atau campurannya yang berubah.
+
+## mk-06
+?? Atribusi adalah?
+= Aturan membagi pujian untuk sebuah pembelian
+- Bukti bahwa sebuah iklan menyebabkan pembelian
+- Biaya yang dibayar ke platform iklan
+- Daftar kanal yang dipakai toko
+> Aturan, bukan bukti sebab-akibat.
+?? Klik terakhir cenderung terlalu memuji kanal apa?
+= Pencarian dan email
+- Video dan influencer
+- Papan iklan di jalan
+- Semua kanal dengan porsi yang sama
+> Keduanya biasa dipakai tepat sebelum membeli.
+?? Klik pertama cenderung terlalu memuji kanal apa?
+= Yang mengenalkan toko, seperti video
+- Yang dipakai tepat sebelum orangnya membayar
+- Email ke pelanggan lama
+- Kunjungan langsung tanpa iklan
+> Kanal penutup jadi terlihat tidak berjasa.
+?? Pertanyaan yang tidak bisa dijawab oleh aturan atribusi mana pun?
+= Berapa pesanan yang hilang kalau iklannya dimatikan
+- Kanal mana yang diklik terakhir sebelum pembelian
+- Kanal mana yang pertama dikunjungi
+- Berapa pesanan yang diakui platform
+> Itu butuh percobaan.
+?? Kota percobaan turun dari 1.000 ke 950. Kota pembanding naik dari 1.000 ke 1.020. Pesanan yang hilang karena iklan mati?
+= 70
+- 50
+- 20
+- 30
+> Seharusnya 1.020, yang terjadi 950.
+?? Dengan angka tadi, platform mengaku membawa 200 pesanan. Yang benar-benar tambahan?
+= 35%
+- 100%
+- 25%
+- 65%
+> 70 ÷ 200.
+?? Kenapa kota percobaan dipilih secara acak?
+= Supaya kedua kelompok mirip sebelum dimulai
+- Supaya hasilnya keluar lebih cepat
+- Supaya tim di kota itu tidak tahu
+- Supaya biaya iklannya terbagi rata
+> Kalau kota yang dipilih memang sedang turun, hasilnya menyesatkan.
+?? eBay mematikan iklan pencarian memakai namanya sendiri, dan pengunjungnya hampir tidak berkurang. Pelajaran yang tepat untuk toko kecil?
+= Coba sendiri, hasilnya bisa berbeda
+- Matikan iklan nama merek hari ini juga
+- Iklan pencarian tidak pernah berguna
+- Toko kecil tidak perlu melakukan percobaan
+> Di Edmunds.com, percobaan serupa justru menghilangkan lebih dari separuh pengunjung dari iklannya.
+?? ROAS rata-rata sebuah kampanye 5. Biayanya dinaikkan Rp10 juta dan penjualannya bertambah Rp8 juta. ROAS tambahannya?
+= 0,8
+- 5
+- 1,25
+- 5,8
+> 8 ÷ 10. Rata-ratanya masih bagus, tambahannya rugi.
+?? Untuk memutuskan menambah anggaran, angka mana yang dipakai?
+= ROAS dari tambahannya
+- ROAS rata-rata sejak awal tahun
+- Jumlah tayangan per rupiah
+- ROAS tertinggi yang pernah dicapai
+> Uang yang sudah dibelanjakan tidak perlu diputuskan lagi.
+?? Biaya Video pendek naik, penjualannya turun, dan videonya tidak pernah diganti. Dugaan yang masuk akal?
+= Orang yang sama sudah bosan melihatnya
+- Platformnya sedang tidak bisa dibuka orang
+- Harga barangnya terlalu murah
+- Pembelinya pindah kota
+> Kejenuhan iklan. Ganti materinya sebelum mengganti anggarannya.
+?? Usulan anggaran yang baik memuat syarat pembatalan. Gunanya?
+= Membuat usulannya aman untuk dicoba
+- Melindungi pengusul kalau ternyata usulannya ditolak
+- Memperpanjang dokumennya
+- Menunjukkan bahwa pengusulnya ragu
+> Semua orang tahu kapan harus berhenti.
+?? Menjumlahkan pesanan dari laporan Google, Meta, dan TikTok menghasilkan 1.900, padahal toko hanya mencatat 1.600. Penjelasannya?
+= Pesanan yang sama diakui lebih dari satu platform
+- Toko lupa mencatat sekitar 300 pesanan bulan itu
+- Platformnya memakai mata uang berbeda
+- Ada 300 pesanan palsu
+> Jangan pernah menjumlahkan pengakuan.
+?? Tahun lalu dan tahun ini dibandingkan untuk menghitung hasil tambahan anggaran. Kelemahannya?
+= Hal lain juga berubah selama setahun itu
+- Angkanya terlalu besar untuk dibandingkan
+- Tahun lalu tidak punya data biaya
+- Perbandingannya hanya boleh per hari
+> Pakai sebagai petunjuk ke mana harus mencoba.
+?? Seorang rekan mengganti aturan atribusi dari klik terakhir ke klik pertama pada bulan Juli. Grafik kanal melonjak. Yang harus dilakukan?
+= Hitung ulang bulan sebelumnya dengan aturan yang sama
+- Rayakan, karena kanal itu akhirnya mulai bekerja
+- Hapus data sebelum Juli
+- Tambah anggaran kanal yang melonjak
+> Yang berubah aturannya, bukan pembelinya.
+?? Influencer hanya diakui 3% oleh platform, tapi 9% pelanggan mengenal toko dari sana. Risiko kalau dihentikan memakai angka platform?
+= Kanal lain ikut turun beberapa bulan kemudian
+- Tidak ada, karena sumbangannya hanya 3%
+- Biaya iklan Google otomatis berkurang
+- Laporannya jadi tidak bisa dibuka
+> Orang yang dikenalkan influencer sering menutup pembelian lewat pencarian.
+?? Percobaan mematikan iklan berjalan tiga hari dan hasilnya "tidak ada beda". Kesimpulan yang tepat?
+= Terlalu singkat untuk disimpulkan
+- Iklannya terbukti tidak berguna sama sekali
+- Percobaannya gagal dan harus dihapus
+- Iklannya terbukti sangat berguna
+> Orang butuh waktu untuk membeli, dan jumlah pesanannya masih kecil.
+?? Biaya iklan Rp6 juta menghasilkan 40 pesanan tambahan. Laba kotor per pesanan Rp110.000. Hasilnya?
+= Rugi, Rp150.000 per pesanan tambahan
+- Untung, Rp110.000 per pesanan tambahan
+- Impas
+- Untung Rp4,4 juta
+> 6 juta ÷ 40 = 150.000, lebih besar daripada 110.000.
+?? Berapa banyak anggaran yang sebaiknya dipindah pertama kali?
+= Sebagian kecil, lalu diukur
+- Separuhnya, supaya dampaknya cepat terlihat
+- Semuanya, supaya tidak tanggung
+- Tidak dipindah sampai tahun depan
+> Salah kecil murah harganya.
+?? Aturan atribusi mana yang benar?
+= Tidak ada, tergantung pertanyaannya
+- Klik terakhir, karena paling banyak dipakai orang
+- Merata, karena paling adil
+- Laporan platform, karena datanya langsung dari sumber
+> Tulis aturan yang dipakai, dan jangan menggantinya di tengah jalan.
