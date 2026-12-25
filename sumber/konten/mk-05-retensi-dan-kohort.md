@@ -26,7 +26,7 @@ Cara membacanya ada tiga:
 - **Ke bawah:** apakah kohort yang lebih baru lebih baik daripada yang lama, pada umur yang sama.
 - **Miring:** sel pada diagonal yang sama terjadi di bulan kalender yang sama. Kalau satu diagonal turun semua, penyebabnya kejadian di bulan itu, misalnya barang kosong.
 
-Bacalah kolom Bulan ke-1 dari atas ke bawah. Januari dan Februari ada di atas {{=int(KOHORT.loc['Jan 2026':'Feb 2026','Bulan ke-1'].min())|0}}%. Sejak Maret, hampir semuanya di bawah 20%.
+Bacalah kolom Bulan ke-1 dari atas ke bawah. Januari {{=KOHORT.loc['Jan 2026','Bulan ke-1']|0}}%, Februari {{=KOHORT.loc['Feb 2026','Bulan ke-1']|0}}%. Sejak Maret, hampir semuanya di bawah 20%.
 
 ## Satu angka yang lebih mudah dibicarakan
 
@@ -58,7 +58,7 @@ GROUP BY bulan ORDER BY bulan;
 
 ## Mencari penyebabnya
 
-Pembelian ulang turun dari sekitar 44% ke 36%. Ada dua kemungkinan yang harus dipisahkan lebih dulu:
+Pembelian ulang turun dari sekitar 43% ke 36%. Ada dua kemungkinan yang harus dipisahkan lebih dulu:
 
 1. Orangnya sama, tapi **perilakunya** berubah. Misalnya barangnya makin jelek.
 2. Perilakunya sama, tapi **campuran orangnya** berubah.
@@ -83,7 +83,7 @@ Promonya hampir seluruhnya dipakai pembeli dari Meta dan TikTok. Jadi pertanyaan
 
 Kohort bulan September 2025 ulangnya {{=U90('2025-09')|1}}%, Oktober {{=U90('2025-10')|1}}%. Apakah itu penurunan? Tiap kohort berisi sekitar 590 orang. Dengan ukuran segitu, angka 43% bisa bergeser sekitar 4 poin ke atas atau ke bawah hanya karena kebetulan. Jadi selisih dua poin belum berarti apa-apa.
 
-Dari 44% ke 36% dengan ribuan orang di tiap sisi jelas bukan kebetulan. Cara menghitungnya ada di ST-03.
+Dari 43% ke 36% dengan ribuan orang di tiap sisi jelas bukan kebetulan. Cara menghitungnya ada di ST-03.
 
 ## Kesalahan yang paling sering
 

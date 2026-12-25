@@ -14,7 +14,7 @@ Laporan **laba rugi** adalah penjualan yang dikurangi satu per satu:
 
 | Baris | Oktober 2026 (juta) | Isinya |
 |---|---|---|
-| Penjualan | {{=rp('Penjualan','2026-10')/1e6|1}} | yang benar-benar jadi, setelah diskon dan pengembalian |
+| Penjualan | {{=rp('Penjualan','2026-10')/1e6|1}} | toko online dan grosir, setelah diskon dan pengembalian |
 | − Modal barang | {{=rp('Modal barang','2026-10')/1e6|1}} | harga beli barang yang terjual |
 | **= Laba kotor** | {{=rp('Laba kotor','2026-10')/1e6|1}} | |
 | − Biaya operasional | {{=rp('Biaya operasional','2026-10')/1e6|1}} | gaji, sewa, iklan, ongkir, dan lainnya |
@@ -30,7 +30,9 @@ Membandingkan rupiah dua bulan yang penjualannya berbeda itu melelahkan. Bagi se
 
 [[tabel PERSENLR | 1,1,1]]
 
-Baca kolom terakhir. Laba kotornya **tidak** memburuk, malah naik sedikit. Jadi masalahnya bukan harga jual atau harga beli. Semua masalahnya ada di bawah: gaji, sewa, dan ongkir yang ditanggung toko.
+Baca kolom terakhir. Selisihnya dihitung sebelum dibulatkan, jadi kadang berbeda 0,1 dari yang kamu hitung sendiri.
+
+Laba kotornya **tidak** memburuk, malah naik sedikit. Jadi masalahnya bukan harga jual atau harga beli. Semua masalahnya ada di bawah: gaji, sewa, dan ongkir yang ditanggung toko.
 
 Di Excel, sheet **Laba_Rugi**: Oktober 2026 ada di kolom W, jadi persen iklannya `=W9/W$4`. Kunci baris penjualannya, lalu salin ke bawah.
 

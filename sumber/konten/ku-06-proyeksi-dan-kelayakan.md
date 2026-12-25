@@ -6,7 +6,7 @@ ringkas: Memperkirakan kas beberapa bulan ke depan, dan menilai apakah sebuah pe
 
 **Tujuan modul:** membuat model kecil di Excel yang menjawab "cukupkah uangnya?" dan "sepadankah?".
 
-Dua pertanyaan ini hampir selalu datang bersamaan. "Kita mau beli mesin kemas Rp240 juta, bagus kan?" Jawabannya bisa ya untuk yang kedua dan tidak untuk yang pertama. Investasi yang sangat menguntungkan pun percuma kalau tokonya kehabisan uang dua bulan sebelum hasilnya terasa.
+"Kita mau beli mesin kemas Rp240 juta, bagus kan?" Kalimat seperti ini berisi dua pertanyaan: cukupkah uangnya, dan sepadankah hasilnya. Jawabannya bisa ya untuk yang kedua dan tidak untuk yang pertama. Investasi yang sangat menguntungkan pun percuma kalau tokonya kehabisan uang dua bulan sebelum hasilnya terasa.
 
 ## Proyeksi kas
 

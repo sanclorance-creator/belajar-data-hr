@@ -22,9 +22,9 @@ Di Excel, tanda untuk biaya dibalik supaya semuanya berarti sama: `=IF(jenis="bi
 
 ## Jangan menjelaskan semuanya
 
-Ada 20 baris di laporan ini. Menjelaskan semuanya membuat orang berhenti membaca di baris kelima. Tetapkan **batas materialitas**, misalnya: jelaskan kalau selisihnya di atas 5% **dan** di atas Rp10 juta.
+Laporan lengkapnya di sheet **Anggaran** berisi 17 baris. Menjelaskan semuanya membuat orang berhenti membaca di baris kelima. Tetapkan **batas materialitas**, misalnya: jelaskan kalau selisihnya di atas 5% **dan** di atas Rp10 juta.
 
-Kedua syarat itu perlu. Perangkat lunak meleset 12%, tapi hanya Rp1,8 juta. Penjualan grosir selisihnya Rp27 juta, tapi hanya 4%. Dengan dua syarat, yang perlu dijelaskan tinggal penjualan online beserta biaya yang mengikutinya, gaji, sewa, ongkir, dan penyusutan.
+Kedua syarat itu perlu. Perangkat lunak meleset 12%, tapi hanya Rp1,8 juta. Penjualan grosir selisihnya Rp27 juta, tapi hanya 4%. Dengan dua syarat, yang perlu dijelaskan tinggal penjualan online beserta biaya yang mengikutinya, modal barang grosir, gaji, sewa, ongkir, dan penyusutan.
 
 ## Harga atau jumlah
 
@@ -37,7 +37,7 @@ Dari sheet **Anggaran_Kategori**:
 
 [[tabel SELKAT | 1,1,1]]
 
-Hampir seluruhnya volume. Harga hanya menyumbang Rp{{=abs(SELKAT.loc['Jumlah'].iloc[1])|0}} juta. Dan volume yang hilang terpusat di dua kategori: **Dapur** dan **Elektronik**. Untuk Dapur, ceritanya sudah diketahui dari petak Sales: panci, wajan, dan blender kosong sejak Agustus.
+Hampir seluruhnya volume. Harga hanya menyumbang Rp{{=abs(SELKAT.loc['Jumlah'].iloc[1])|0}} juta. Dan volume yang hilang terpusat di dua kategori: **Dapur** dan **Elektronik**. Untuk Dapur, penyebabnya panci, wajan, dan blender yang kosong sejak pertengahan Agustus. Cara menemukannya ada di SL-01.
 
 Elektronik lebih menarik. Volume **dan** harganya sama-sama turun. Harga diturunkan, tapi pembelinya tidak bertambah. Itu tanda bahwa masalahnya bukan harga, dan diskon hanya memperburuk keadaan.
 

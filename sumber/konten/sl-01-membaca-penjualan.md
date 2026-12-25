@@ -90,7 +90,7 @@ Pakai sheet **Bulanan**. Bandingkan **September 2026** dengan **Agustus 2026**.
 ? Perubahan nilai per pesanan | angka:1 | 100*((bln('2026-09')/npes('2026-09-01','2026-09-30'))/(bln('2026-08')/npes('2026-08-01','2026-08-31'))-1) | %
 ? Perubahan penjualan bersih | angka:1 | 100*(bln('2026-09')/bln('2026-08')-1) | %
 ---
-Pesanan naik {{0}}%, nilai per pesanan turun {{1}}%, penjualan turun {{2}}%. Yang perlu dicari sebabnya nilai per pesanannya, bukan jumlah pembelinya.
+Pesanan +{{0}}%, nilai per pesanan {{1}}%, penjualan {{2}}%. Yang perlu dicari sebabnya nilai per pesanannya, bukan jumlah pembelinya.
 :::
 
 :::soal 1.2 angka

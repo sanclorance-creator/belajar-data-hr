@@ -64,7 +64,7 @@ Sebagian besar keanehan punya penjelasan yang membosankan. Tugasmu menyingkirkan
 
 ## Menelusuri 30 November
 
-Hari itu ada 162 pesanan, biasanya sekitar 82. Pecah satu per satu, dan cari kolom yang **komposisinya berubah**:
+Hari itu ada 162 pesanan. Hari biasa di bulan November berisi sekitar 82. Pecah satu per satu, dan cari kolom yang **komposisinya berubah**:
 
 [[tabel TELUSUR | 0,0]]
 

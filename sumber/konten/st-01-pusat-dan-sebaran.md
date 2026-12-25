@@ -66,11 +66,11 @@ Dari 179 karyawan aktif di data HR, rata-rata gajinya Rp{{=AK.Gaji_Pokok.mean()/
 
 [[tabel GAJID | 0,1,1,1]]
 
-Median Keuangan setara departemen lain, tapi rata-ratanya jauh lebih tinggi, dan SD-nya hampir sebesar rata-ratanya. Itu tanda pasti bahwa ada satu atau dua gaji yang sangat besar. Kalau kamu melapor "gaji rata-rata Keuangan Rp11,9 juta", staf Keuangan yang gajinya Rp8 juta akan bertanya-tanya siapa yang mendapat sisanya.
+Median Keuangan setara departemen lain, tapi SD-nya paling besar, hampir menyamai rata-ratanya sendiri. Itu tanda kuat bahwa ada satu atau dua gaji yang sangat besar. Kalau kamu melapor "gaji rata-rata Keuangan Rp11,9 juta", staf Keuangan yang gajinya Rp8 juta akan bertanya-tanya siapa yang mendapat sisanya.
 
 ## Membandingkan sebaran yang satuannya beda
 
-SD gaji Rp5 juta, SD hari absen 1,9 hari. Mana yang lebih beragam? Bagi SD dengan rata-ratanya. Hasilnya disebut **koefisien variasi**:
+SD gaji Rp5,9 juta, SD hari absen 1,9 hari. Mana yang lebih beragam? Bagi SD dengan rata-ratanya. Hasilnya disebut **koefisien variasi**:
 
 - Gaji: 5,9 ÷ 10,6 = {{=100*AK.Gaji_Pokok.std()/AK.Gaji_Pokok.mean()|0}}%
 - Hari absen: 1,9 ÷ 2,6 = {{=100*AK.Hari_Absen_2026.std()/AK.Hari_Absen_2026.mean()|0}}%

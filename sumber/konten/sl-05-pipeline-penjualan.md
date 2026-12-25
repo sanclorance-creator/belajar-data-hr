@@ -30,7 +30,7 @@ Hitung berapa persen yang lolos dari tiap tahap ke tahap berikutnya:
 
 Tidak ada satu tahap yang bocornya luar biasa. Tiap tahap kehilangan sekitar sepertiga. Dikalikan bersama, hanya satu dari lima yang sampai akhir.
 
-Itu juga berarti perbaikan kecil di tiap tahap berlipat hasilnya. Kalau keempat tahap naik 5 poin saja, win rate naik dari {{=100*74/396|0}}% jadi {{=100*np.prod([x/100+.05 for x in TAHAPAN.iloc[:,2]])|0}}%.
+Itu juga berarti perbaikan kecil di tiap tahap berlipat hasilnya. Kalau keempat tahap naik 5 poin saja, peluang menang dari kontak awal naik dari {{=100*np.prod([x/100 for x in TAHAPAN.iloc[:,2]])|0}}% jadi {{=100*np.prod([x/100+.05 for x in TAHAPAN.iloc[:,2]])|0}}%.
 
 ## Menimbang pipeline
 

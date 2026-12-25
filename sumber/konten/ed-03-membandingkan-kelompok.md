@@ -52,7 +52,7 @@ Tiap bulan, ambil tiga tenaga penjual dengan pencapaian terendah. Tidak ada pela
 
 [[batang Pencapaian target tiga terendah dan tiga tertinggi, lalu bulan berikutnya (%) | REGR | 0 | Tiga terendah;Terendah, bulan berikutnya | Rata-rata sepuluh pasang bulan di sheet Tim_Sales.]]
 
-Yang terendah naik dari {{=REGR.iloc[0]|0}}% ke {{=REGR.iloc[1]|0}}%. Yang tertinggi turun dari {{=REGR.iloc[2]|0}}% ke {{=REGR.iloc[3]|0}}%. Tanpa sebab apa pun. Bulan yang sangat buruk biasanya sebagian memang karena sial, dan kesialan jarang datang dua kali berturut-turut.
+Yang terendah naik dari {{=REGR.iloc[0]|0}}% ke {{=REGR.iloc[1]|0}}%. Yang tertinggi turun dari {{=REGR.iloc[2]|0}}% ke {{=REGR.iloc[3]|0}}%. Tanpa sebab apa pun. Bulan yang sangat buruk biasanya sebagian memang karena sial, dan kesialan itu tidak ikut terbawa ke bulan berikutnya.
 
 Namanya **regresi ke rata-rata**. Akibatnya di kantor serius: orang yang ditegur setelah bulan terburuknya hampir pasti membaik, dan manajernya yakin tegurannya manjur. Orang yang dipuji setelah bulan terbaiknya hampir pasti menurun, dan manajernya menyimpulkan pujian itu merusak. Dua-duanya salah.
 

@@ -51,7 +51,7 @@ Gabungannya disebut **siklus kas**:
 
 [[tabel SIKLUS | 0]]
 
-Bacalah baris terakhir. Setahun lalu, tiap rupiah yang dibelanjakan untuk barang kembali jadi uang dalam {{=SIKLUS.iloc[3,0]|0}} hari. Sekarang {{=SIKLUS.iloc[3,-1]|0}} hari. Untuk toko dengan modal barang sekitar Rp17 juta per hari, tambahan {{=SIKLUS.iloc[3,-1]-SIKLUS.iloc[3,0]|0}} hari itu berarti ratusan juta rupiah yang harus disediakan dari kantong sendiri.
+Bacalah baris terakhir. (Dihitung sebelum dibulatkan, jadi kadang berbeda satu hari.) Setahun lalu, tiap rupiah yang dibelanjakan untuk barang kembali jadi uang dalam {{=SIKLUS.iloc[3,0]|0}} hari. Sekarang {{=SIKLUS.iloc[3,-1]|0}} hari. Untuk toko dengan modal barang sekitar Rp17 juta per hari, tambahan lebih dari 40 hari itu berarti ratusan juta rupiah yang harus disediakan dari kantong sendiri.
 
 Tempo yang diberikan ke klien 30 hari, tapi DSO-nya {{=SIKLUS.iloc[0,-1]|0}}. Selisihnya menunjukkan seberapa longgar penagihannya.
 
@@ -69,11 +69,11 @@ Contoh: blender terjual 4 buah per hari, pengiriman dari pemasok 14 hari, cadang
 
 Kalau DSO turun ke 40 hari:
 
-`penjualan grosir per hari Rp{{=LR.loc['Penjualan grosir','2026-09':'2026-11'].sum()/91/1e6|2}} juta × (57 − 40) hari = Rp{{=LR.loc['Penjualan grosir','2026-09':'2026-11'].sum()/91/1e6*(SIKLUS.iloc[0,-1]-40)|0}} juta`
+`penjualan grosir per hari Rp{{=LR.loc['Penjualan grosir','2026-09':'2026-11'].sum()/91/1e6|2}} juta × ({{=SIKLUS.iloc[0,-1]|1}} − 40) hari = Rp{{=LR.loc['Penjualan grosir','2026-09':'2026-11'].sum()/91/1e6*(SIKLUS.iloc[0,-1]-40)|0}} juta`
 
 Kalau DIO kembali ke 45 hari:
 
-`modal barang per hari Rp{{=LR.loc['Modal barang','2026-09':'2026-11'].sum()/91/1e6|1}} juta × (63 − 45) hari = Rp{{=LR.loc['Modal barang','2026-09':'2026-11'].sum()/91/1e6*(SIKLUS.iloc[1,-1]-45)|0}} juta`
+`modal barang per hari Rp{{=LR.loc['Modal barang','2026-09':'2026-11'].sum()/91/1e6|1}} juta × ({{=SIKLUS.iloc[1,-1]|1}} − 45) hari = Rp{{=LR.loc['Modal barang','2026-09':'2026-11'].sum()/91/1e6*(SIKLUS.iloc[1,-1]-45)|0}} juta`
 
 Bersama-sama lebih dari Rp400 juta. Itu lebih besar daripada pinjaman banknya, dan tidak berbunga.
 
