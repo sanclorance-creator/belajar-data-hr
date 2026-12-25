@@ -33,6 +33,8 @@ Batu adalah satu-satunya tempat efek berlebih. Bagian lain sengaja polos: garis 
 
 Beranda hanya empat menu, satu untuk tiap batu. Kurva, posisi, level, dan modul ada di dalam halaman batunya.
 
+Di situs jualan, beranda memakai panggung yang sama, lalu di bawahnya: satu soal SQL yang bisa langsung dikerjakan, peta 48 modul dengan batu yang makin jadi tiap level, contoh pesan proyek, tabel gratis dan lengkap, lalu tanya jawab. Bagian yang hanya ada di versi lengkap ditandai gembok kecil, tanpa warna mencolok.
+
 ## Gerak
 
 - Pindah halaman: halaman lama padam 0,1 detik, baru yang baru muncul. Tidak dilebur bersamaan, supaya dua judul tidak terbaca bertumpuk.

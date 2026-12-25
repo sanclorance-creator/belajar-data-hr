@@ -1,5 +1,5 @@
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS, PRAKTIK } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, AMBANG, BERKAS, PRAKTIK, BUKA } from './catalog.js'
 import { yangKurang } from './level.js'
 import { prepareQuestion, pulihkanSoal, sampleExam, pilihKuis, ringkasKuis, scorePractice, percent, messageFor, parseInline } from './quiz-core.js'
 
@@ -274,8 +274,12 @@ function init(section) {
 const modulLevel = (jalur, level) => PAGES.filter(p => p.jalur === jalur && p.level === level).map(p => QUIZZES.find(q => q.slug === p.slug).id)
 
 // ujian.html?level=sq-l2 membuka ujian naik level, tanpa parameter membuka ujian akhir.
+// Di situs jualan hanya ujian level yang terbuka. Ujian akhir dan level lainnya ada di versi lengkap.
 const pilihan = /^(da|sq|py|hr)-l([1-4])$/.exec(new URLSearchParams(location.search).get('level') ?? '')
-if (document.body.dataset.page === 'ujian' && pilihan) {
+if (document.body.dataset.page === 'ujian' && BUKA < 4 && !(pilihan?.[2] <= BUKA)) {
+  document.querySelector('section.quiz').parentElement.remove()
+  if (pilihan) document.getElementById('uj-ket').textContent = 'Ujian ' + JALUR[pilihan[1]].nama + ' ' + LEVEL[pilihan[2] - 1] + ' ada di versi lengkap. Yang bisa dikerjakan di sini ada di bawah.'
+} else if (document.body.dataset.page === 'ujian' && pilihan) {
   const [id, jalur, l] = pilihan
   const nama = JALUR[jalur].nama + ' ' + LEVEL[l - 1]
   const section = document.querySelector('section.quiz')

@@ -34,7 +34,8 @@ export function naikLevel(j, setelah) {
   kanan.append(el('p', '', 'Yang baru saja kamu kuasai:'), ul)
   const aksi = el('div', 'baris-aksi')
   if (j.berikut) {
-    const a = el('a', 'btn btn--primary', 'Mulai ' + LEVEL[j.tahap])
+    if (j.berikut.dikunci) kanan.append(el('p', '', j.berikut.teks + ' Progres di sini bisa kamu bawa ke sana.'))
+    const a = el('a', 'btn btn--primary', j.berikut.dikunci ? j.berikut.tombol : 'Mulai ' + LEVEL[j.tahap])
     a.href = j.berikut.url
     aksi.append(a)
   }

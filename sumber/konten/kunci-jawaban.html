@@ -65,6 +65,7 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <li>Jawaban: <strong>3.74</strong></li>
 <li>Contoh rumus: <code>=AVERAGEIFS(Karyawan!O:O,Karyawan!F:F,&quot;IT&quot;,Karyawan!K:K,&quot;Aktif&quot;)</code></li>
 </ul>
+<!--lengkap-->
 <h2 id="da-04-lookup-tanggal-teks">Lookup, tanggal, teks</h2>
 <p><strong>4.1</strong> Berapa gaji pokok KRY-0150?</p>
 <ul>
@@ -118,6 +119,8 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <li>Jawaban: <strong>Andi</strong></li>
 <li>Contoh rumus: <code>=LEFT(XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B),FIND(&quot; &quot;,XLOOKUP(&quot;KRY-0007&quot;,Karyawan!A:A,Karyawan!B:B))-1)</code></li>
 </ul>
+<!--/lengkap-->
+<!--lengkap-->
 <h2 id="da-05-data-cleaning-sheet-data-kotor">Data cleaning, sheet Data_Kotor</h2>
 <p><strong>5.1</strong> Ada berapa baris di Data_Kotor (tanpa header)?</p>
 <ul>
@@ -149,6 +152,8 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <li>Tanggal teks: ada 3 format (2025-02-21, 27/06/2025, 17 Mei 2023). Di Excel dengan setting Amerika, teks hari/bulan/tahun seperti 05/03/2021 dibaca <strong>3 Mei</strong>, bukan 5 Maret, dan 27/06/2025 malah gagal. Format ini harus dipecah manual: <code>=DATE(RIGHT(F2,4),MID(F2,4,2),LEFT(F2,2))</code>.</li>
 <li>Gaji teks: <code>=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2,&quot;Rp&quot;,&quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;))</code>. Gaji yang sudah berupa angka tinggal dipakai langsung (cek dengan <code>ISNUMBER</code>).</li>
 </ul>
+<!--/lengkap-->
+<!--lengkap-->
 <h2 id="da-06-pivottable-sheet-karyawan">PivotTable, sheet Karyawan</h2>
 <p><strong>6.A</strong> Karyawan aktif per departemen (Rows: Departemen; Values: Count of ID, Average of Skor_Engagement, Average of Gaji_Pokok; Filter: Status = Aktif)</p>
 <div class="table-wrap"><table>
@@ -326,6 +331,7 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <td class="num">15.4%</td>
 </tr>
 </tbody></table></div>
+<!--/lengkap-->
 <h2 id="hr-02-hr-07-rekrutmen-sheet-rekrutmen">Rekrutmen, sheet Rekrutmen</h2>
 <p><strong>R.1</strong> Ada berapa pelamar di 2026?</p>
 <ul>
@@ -434,6 +440,7 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <td class="num">22.9</td>
 </tr>
 </tbody></table></div>
+<!--lengkap-->
 <h2 id="hr-06-hr-07-survei-engagement-sheet-survei">Survei engagement, sheet Survei</h2>
 <p><strong>S.1</strong> Ada berapa responden?</p>
 <ul>
@@ -523,6 +530,8 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <td class="num">-2.6</td>
 </tr>
 </tbody></table></div>
+<!--/lengkap-->
+<!--lengkap-->
 <h2 id="da-08-statistik">Statistik untuk analis</h2>
 <p><strong>T.1</strong> Korelasi (Pearson r) Skor_Engagement dengan Rating_Kinerja, semua 300 baris?</p>
 <ul>
@@ -550,3 +559,4 @@ ringkas: Semua jawaban soal latihan, dengan contoh rumus atau kodenya.
 <li>Engagement dan hari absen (karyawan aktif): r(177) = -.31, p &lt; .001.</li>
 <li>Engagement karyawan aktif (M = 3.66) lebih tinggi daripada yang keluar (M = 3.23), Welch t(249.3) = 5.97, p &lt; .001, d = 0.71.</li>
 </ul>
+<!--/lengkap-->

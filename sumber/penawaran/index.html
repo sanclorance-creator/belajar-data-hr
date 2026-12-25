@@ -1,0 +1,79 @@
+<section class="panggung" data-panggung aria-labelledby="jdl-beranda">
+  <i class="panggung__cahaya" aria-hidden="true"></i>
+  <div class="wadah">
+    <div class="sambut">
+      <h1 id="jdl-beranda">Belajar data, diasah sampai jadi.</h1>
+      <div class="sambut__isi">
+        <p>Excel, SQL, Python, dan HR dalam bahasa Indonesia, dari nol sampai Senior. Tiap level yang lulus mengasah satu batu akik. Level Beginner keempatnya gratis, tanpa daftar.</p>
+        <div class="sambut__aksi"><a class="btn btn--primary btn--lg" id="continue-link" data-jalur="da" href="da-01-apa-itu-data-analyst.html"><span id="continue-label">Coba gratis</span></a><a class="btn btn--ghost btn--lg" href="#lengkap">Versi lengkap</a></div>
+      </div>
+    </div>
+    <div class="nampan">{{slot}}</div>
+  </div>
+</section>
+
+<section class="jual jual--coba" data-jalur="sq" aria-labelledby="jdl-coba">
+  <div class="wadah coba">
+    <div class="coba__teks">
+      <h2 id="jdl-coba">Coba satu soal sekarang.</h2>
+      <p>Query ini menghitung karyawan yang masih <b>aktif</b> di tiap departemen. Ganti satu kata supaya yang dihitung adalah yang sudah <b>keluar</b>, lalu tekan Jalankan dan cek.</p>
+      <details><summary>Petunjuk</summary><p>Kolom <code>status</code> hanya punya dua isi, <code>'Aktif'</code> dan <code>'Keluar'</code>.</p></details>
+      <div class="coba__benar" id="coba-benar" hidden><p>Operasional paling banyak orangnya, tapi yang paling banyak pergi Sales. Dari sini biasanya muncul pertanyaan berikutnya: kenapa?</p><a class="btn btn--primary" href="sq-01-mengambil-data.html">Lanjut ke modul SQL pertama</a></div>
+    </div>
+    <div class="coba__lab"><div class="lembar prose">{{coba}}</div><p>Database latihannya berjalan di browser ini. Tidak ada yang perlu dipasang.</p></div>
+  </div>
+</section>
+
+<section class="jual" aria-labelledby="jdl-peta">
+  <div class="wadah">
+    <h2 id="jdl-peta">48 modul, urut dari nol.</h2>
+    <p class="jual__lead">Tiap level berisi tiga modul untuk setiap batu, lalu ujian teori dan ujian praktik. Batunya baru naik tahap kalau semuanya lulus.</p>
+    <div class="peta">{{peta}}</div>
+    <section class="peta-pb" data-jalur="pb" aria-labelledby="jdl-pb"><div><h3 id="jdl-pb">Tambahan: Power BI</h3><p>Dua belas modul, {{jam_pb}} jam, diakhiri satu dashboard untuk portofolio.</p></div><ol>{{pb}}</ol></section>
+  </div>
+</section>
+
+<section class="jual jual--minta" aria-labelledby="jdl-minta">
+  <div class="wadah minta">
+    <div>
+      <h2 id="jdl-minta">Sepuluh proyek tanpa panduan.</h2>
+      <p class="jual__lead">Setelah modulnya, kamu menerima pesan seperti ini. Datanya seratus ribu baris, permintaannya kabur, dan langkahnya kamu yang menentukan.</p>
+    </div>
+    <figure class="surat"><figcaption>{{dari}}</figcaption>{{pesan}}</figure>
+    <ul class="minta__daftar">{{proyek}}</ul>
+  </div>
+</section>
+
+<section class="jual jual--lengkap" id="lengkap" aria-labelledby="jdl-lengkap">
+  <div class="wadah">
+    <h2 id="jdl-lengkap">Beginner gratis, sisanya di versi lengkap.</h2>
+    <div class="tawar">
+      <div class="table-wrap">{{banding}}</div>
+      <div class="tawar__beli">
+        <h3>Versi lengkap</h3>
+        <p class="tawar__harga">{{harga}}</p>
+        <ol>
+          <li>Kirim pesan lewat tombol di bawah.</li>
+          <li>Setelah pembayaran diterima, kamu mendapat tautan dan kode akses atas namamu.</li>
+          <li>Buka tautannya sekali, dan semua level langsung terbuka.</li>
+        </ol>
+        <p class="tawar__aksi">{{beli}}</p>
+        <p class="tawar__catat">Progres dari versi gratis bisa dibawa. Salin kodenya di halaman <a href="progres.html">Progres</a>, lalu tempel di versi lengkap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jual" aria-labelledby="jdl-tanya">
+  <div class="wadah tanya">
+    <h2 id="jdl-tanya">Sebelum membeli</h2>
+    <div class="tanya__daftar">
+      <details><summary>Aku belum pernah belajar data. Bisa ikut?</summary><p>Bisa. Mulai dari Excel Beginner di sini, gratis. Kalau cara belajarnya cocok, baru pertimbangkan versi lengkapnya.</p></details>
+      <details><summary>Apa saja yang perlu dipasang?</summary><p>Untuk mulai, tidak ada. SQL jalan di halamannya dan Python jalan di Google Colab. Excel 2016 cukup untuk hampir semua materinya, dan Excel di web bisa dipakai gratis. Power BI butuh laptop Windows.</p></details>
+      <details><summary>Bisa dikerjakan di HP?</summary><p>Membaca materi dan mengerjakan kuis bisa. Latihan Excel, SQL, dan Python lebih nyaman di laptop.</p></details>
+      <details><summary>Apakah ada sertifikat?</summary><p>Tidak ada. Yang kamu punya di akhir adalah proyek dan dashboard yang bisa dimasukkan ke portofolio.</p></details>
+      <details><summary>Datanya data sungguhan?</summary><p>Tidak. Semua nama, gaji, dan penjualannya fiktif, dibuat komputer supaya aman dipakai latihan.</p></details>
+      <details><summary>Siapa yang menyusun materinya?</summary><p>Santosa Academy, dengan bantuan AI. Hasil query dan kode yang tampil di materinya berasal dari menjalankannya di data latihan, jadi bisa kamu cocokkan sendiri.</p></details>
+    </div>
+  </div>
+</section>

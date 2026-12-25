@@ -6,6 +6,10 @@ ringkas: Empat batu, empat level, dan cara paling cepat menaikkannya.
 
 **Tujuan modul:** tahu aturan mainnya dalam lima menit, lalu mulai. Kamu memegang empat batu akik yang masih berupa bongkahan. Setiap materi mengasahnya sedikit demi sedikit sampai jadi cincin.
 
+<!--demo-->
+> **Kamu sedang di versi gratis.** Level Beginner keempat batu terbuka penuh: dua belas modul dengan kuisnya, empat ujian teori, dan empat ujian praktik. Junior sampai Senior, proyek, dan Power BI ada di [versi lengkap](index.html#lengkap). Progresmu di sini bisa dibawa ke sana.
+
+<!--/demo-->
 ## Empat batu, empat kekuatan
 
 | Batu | Jalur | Kekuatannya |
@@ -56,6 +60,7 @@ Sesudahnya, naikkan keempat batu bersama-sama, satu level demi satu level:
 
 Sekitar empat bulan sampai semuanya jadi cincin. Kalau ada minggu yang sibuk, geser saja. Tidak ada hitungan hari berturut-turut yang hilang di sini.
 
+<!--lengkap-->
 ## Di luar batu
 
 Dua menu ini tidak mengasah batu, tapi yang paling mirip dengan pekerjaan sungguhan.
@@ -63,6 +68,7 @@ Dua menu ini tidak mengasah batu, tapi yang paling mirip dengan pekerjaan sunggu
 - **[Proyek](proyek.html)**, sepuluh permintaan tanpa panduan. Tiap proyek tiga sampai dua belas jam. Mulai yang pertama setelah lulus Junior di Excel atau SQL.
 - **[Power BI](power-bi.html)**, dua belas modul, sekitar 28 jam. Paling pas dibuka setelah modul PivotTable di Excel, dan diakhiri satu dashboard untuk portofolio.
 
+<!--/lengkap-->
 ## Supaya nempel
 
 - **Ketik sendiri.** Jangan menyalin rumus atau kode. Jari yang mengetik mengingat lebih lama daripada mata yang membaca.
@@ -81,7 +87,7 @@ Minta dijelaskan, minta soal tambahan, minta diperiksa logikanya. Jangan minta d
 
 ## Menyimpan progres
 
-Progres tersimpan di browser ini, tanpa akun. Untuk pindah ke HP atau laptop lain, buka halaman [Progres](progres.html), salin kodenya, lalu tempel di perangkat yang baru. Kode dari versi lama situs ini masih bisa dipakai.
+Progres tersimpan di browser ini, tanpa akun. Untuk pindah ke HP atau laptop lain, buka halaman [Progres](progres.html), salin kodenya, lalu tempel di perangkat yang baru.<!--lengkap--> Kode dari versi lama situs ini masih bisa dipakai.<!--/lengkap--><!--demo--> Kode yang sama dipakai untuk membawa progres ke versi lengkap.<!--/demo-->
 
 Kalau data browser dibersihkan, progres ikut hilang. Simpan kodenya di catatan sesekali.
 

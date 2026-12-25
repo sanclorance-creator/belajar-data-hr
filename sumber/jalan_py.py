@@ -4,6 +4,7 @@ import pandas as pd
 import requests
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import alamat
 E = html.escape
 plt.rcParams.update({'figure.dpi':150,'savefig.bbox':'tight','font.size':11})
 
@@ -33,12 +34,11 @@ def gelapkan(fig):
         elif isinstance(o, patches.Patch):
             o.set_edgecolor(_warna(o.get_edgecolor())); o.set_facecolor(_warna(o.get_facecolor()))
 
-SITUS = 'https://sanclorance-creator.github.io/belajar-data-hr/'
 def ambil_palsu(akar):
-    """Pengganti requests.get saat membangun: alamat situs ini dibaca dari folder, alamat lain dianggap tidak ada."""
+    """Pengganti requests.get saat membangun: API latihan dibaca dari folder latihan/api, alamat lain dianggap tidak ada."""
     def get(url, params=None, timeout=None, headers=None):
-        r = requests.Response(); r.url = url; r.encoding = 'utf-8'; f = akar/url.removeprefix(SITUS)
-        ada = url.startswith(SITUS) and f.is_file()
+        r = requests.Response(); r.url = url; r.encoding = 'utf-8'; f = akar/'latihan/api'/url.removeprefix(alamat.API)
+        ada = url.startswith(alamat.API) and f.is_file()
         r.status_code, r.reason = (200, 'OK') if ada else (404, 'Not Found')
         r._content = f.read_bytes() if ada else b'Not Found'
         r.headers['Content-Type'] = 'application/json' if url.endswith('.json') else 'text/html'
@@ -47,8 +47,9 @@ def ambil_palsu(akar):
 
 class Sesi:
     nomor = 0
-    def __init__(s, akar):
-        s.ns = {'__name__':'__main__'}; s.akar = akar; s.catatan = []
+    def __init__(s, akar, keluar=None):
+        """akar: tempat file latihan. keluar: tempat grafiknya disimpan."""
+        s.ns = {'__name__':'__main__'}; s.keluar = keluar or akar; s.catatan = []
         s.kerja = tempfile.mkdtemp(); requests.get = ambil_palsu(akar)
         for f in ('latihan-people-analytics.xlsx', 'kantor.db', 'pelamar-per-bulan.zip', 'eksperimen-pelatihan.csv'): shutil.copy(akar/'latihan'/f, s.kerja)
     def html(s, kode, galat=False):
@@ -71,7 +72,7 @@ class Sesi:
         out = f'<pre class="py__teks">{E(buf.getvalue().rstrip())}</pre>' if buf.getvalue().strip() else ''
         if err: out += f'<pre class="py__teks py__galat">{E(err)}</pre>'
         for n in plt.get_fignums():
-            Sesi.nomor += 1; d = s.akar/'assets/gambar'; d.mkdir(exist_ok=True); f = d/f'grafik-{Sesi.nomor}.png'
+            Sesi.nomor += 1; d = s.keluar/'assets/gambar'; d.mkdir(exist_ok=True); f = d/f'grafik-{Sesi.nomor}.png'
             fig = plt.figure(n); w,h = fig.get_size_inches(); alt = fig.axes[0].get_title(loc='left') or fig.axes[0].get_title() or 'Grafik'
             fig.canvas.draw(); gelapkan(fig); fig.savefig(f, facecolor=LATAR, metadata={'Software':None}); plt.close(fig)
             out += f'<img class="py__grafik" src="assets/gambar/{f.name}" width="{int(w*100)}" height="{int(h*100)}" alt="{E(alt)}" loading="lazy">'

@@ -15,6 +15,45 @@ Setiap jalur adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tia
 
 Power BI sengaja tidak punya batu dan tidak ikut syarat animasi penutup.
 
+## Dua situs dari satu sumber
+
+`python sumber/bangun.py` membuat keduanya sekaligus, jadi perbaikan di materi selalu masuk ke dua-duanya.
+
+| | Situs lengkap | Situs jualan |
+|---|---|---|
+| Isinya | semuanya | level Beginner dan halaman penawaran |
+| Hasil bangun | folder utama | folder `jualan/` |
+| Yang bisa membuka | pemilik dan pembeli, dengan kode | semua orang |
+
+Halaman di atas level Beginner tidak pernah dibuat di `jualan/`, jadi tidak ada materi berbayar yang bisa ditemukan di sana. Yang tampil hanya judul dan kemampuannya, sebagai daftar isi.
+
+| Yang ingin diubah | File |
+|---|---|
+| Harga dan nomor WhatsApp | `sumber/penawaran/isi.toml` |
+| Tulisan halaman penawaran | `sumber/penawaran/index.html` |
+| Tampilan khusus situs jualan | `sumber/penawaran/jual.css` |
+| Gambar pratinjau tautan di WhatsApp | `sumber/penawaran/og.html`, hasilnya `og.jpg` |
+| Alamat situs dan file latihan | `sumber/alamat.py` |
+| Bagian yang hanya untuk salah satu situs | diapit `<!--lengkap-->`..`<!--/lengkap-->` atau `<!--demo-->`..`<!--/demo-->` di file sumbernya |
+
+### Memasang di Cloudflare Pages
+
+Dua proyek dari repo yang sama:
+
+| Pengaturan | Situs lengkap | Situs jualan |
+|---|---|---|
+| Root directory | kosong | `jualan` |
+| Build command | kosong | kosong |
+| Build output directory | `/` | `/` |
+| Variables and Secrets | `RAHASIA` (jenis Secret, minimal 20 huruf), `DICABUT` kalau perlu | tidak ada |
+| Runtime, Fail open / closed | Fail closed | biarkan |
+
+Kalau `RAHASIA` belum diisi, atau Root directory situs jualan lupa diisi, yang terjadi adalah situsnya terkunci, bukan bocor.
+
+### Kode pembeli
+
+Gerbangnya `functions/_middleware.js`. Pemilik masuk dengan isi `RAHASIA`, lalu membuka `/kelola` untuk membuat kode. Satu nama selalu menghasilkan kode yang sama, jadi tidak ada daftar yang disimpan di server. Untuk mencabut akses seseorang, tulis nama di kodenya ke `DICABUT`, lalu jalankan ulang pemasangannya. Mengganti `RAHASIA` mematikan semua kode lama sekaligus. `/keluar` untuk keluar dari satu perangkat.
+
 ## Mengubah isi
 
 Semua sumber ada di folder `sumber/`. File `*.html` di folder utama adalah hasil, jadi jangan diedit langsung karena akan tertimpa.
@@ -41,7 +80,8 @@ Setelah mengubah, bangun ulang:
 ```bash
 pip install pandas openpyxl xlsxwriter scipy statsmodels scikit-learn matplotlib requests markdown pygments
 python sumber/bangun.py
-python -m http.server 8000   # lalu buka http://localhost:8000
+python -m http.server 8000                      # situs lengkap di http://localhost:8000
+python -m http.server 8001 --directory jualan   # situs jualan di http://localhost:8001
 ```
 
 `bangun.py` menjalankan setiap query dan kode Python di materi, jadi hasil yang tampil di halaman selalu berasal dari data. Kalau ada kode yang salah, proses berhenti dan menunjukkan letaknya. `python sumber/bangun.py sq-05` hanya membangun satu modul untuk melihat hasilnya cepat. Jalankan yang lengkap sebelum menyimpan ke GitHub.

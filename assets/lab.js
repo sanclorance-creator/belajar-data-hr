@@ -203,7 +203,7 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
   if (soal) kotak.placeholder = 'SELECT ...'
   kotak.value = awal
   if (bebas) try { kotak.value = localStorage.getItem(simpanan) || awal } catch { /* mode privat */ }
-  if (soal) try { kotak.value = localStorage.getItem(simpanan) || '' } catch { /* mode privat */ }
+  if (soal) try { kotak.value = localStorage.getItem(simpanan) ?? awal } catch { /* mode privat */ }
   const segarkan = () => { warnai(kotak.value, cermin); kotak.style.height = 'auto'; kotak.style.height = kotak.scrollHeight + 'px' }
   wadah.append(kotak)
   wadah.classList.add('is-hidup')
@@ -214,7 +214,7 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
   const bar = buat('div', 'lab__bar')
   const tombol = buat('button', 'btn btn--primary btn--sm', soal ? 'Jalankan dan cek' : 'Jalankan')
   tombol.type = 'button'
-  const ulang = buat('button', 'lab__ulang', soal ? 'Kosongkan' : 'Kembalikan contoh')
+  const ulang = buat('button', 'lab__ulang', soal && !awal ? 'Kosongkan' : 'Kembalikan contoh')
   ulang.type = 'button'
   const info = buat('span', 'lab__info', matchMedia('(pointer: fine)').matches ? 'atau Ctrl + Enter' : '')
   info.setAttribute('role', 'status')

@@ -1,0 +1,6 @@
+# Isi halaman penawaran yang hanya Santos yang tahu. Yang masih kosong tampil bertanda "belum diisi" di halamannya.
+
+harga = ""        # contoh: "Rp149.000"
+harga_ket = ""    # boleh kosong. contoh: "sekali bayar, tanpa langganan"
+wa = ""           # nomor WhatsApp berawalan 62, tanpa tanda plus dan spasi. contoh: "6281234567890"
+pesan = "Halo, aku mau beli Belajar Data & HR versi lengkap."   # sudah tertulis saat pembeli menekan tombolnya

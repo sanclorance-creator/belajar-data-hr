@@ -1,6 +1,6 @@
 import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
-import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK, PROYEK, BONUS } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK, PROYEK, BONUS, BUKA } from './catalog.js'
 import { hitung, hitungBonus, titikKurva, LANGKAH } from './level.js'
 import { pasangSenter, pasangKurva } from './batu.js'
 
@@ -54,9 +54,10 @@ function beranda(state, h) {
   const akhir = PAGES.find(p => p.slug === state.last && p.jalur)
   const bonus = akhir && BONUS[akhir.jalur]
   // jalur terakhir dulu; kalau sudah tamat, jalur lain yang belum; kalau semuanya sudah, ke Proyek
-  const lain = Object.values(h.jalur).find(j => j.berikut)
+  const bisa = j => j?.berikut && !j.berikut.dikunci
+  const lain = Object.values(h.jalur).find(bisa)
   const tuju = bonus && hitungBonus(state, akhir.jalur).berikut ? { ...hitungBonus(state, akhir.jalur).berikut, jalur: akhir.jalur, nama: bonus.nama }
-    : akhir && h.jalur[akhir.jalur]?.berikut ? { ...h.jalur[akhir.jalur].berikut, jalur: akhir.jalur, nama: JALUR[akhir.jalur].nama }
+    : akhir && bisa(h.jalur[akhir.jalur]) ? { ...h.jalur[akhir.jalur].berikut, jalur: akhir.jalur, nama: JALUR[akhir.jalur].nama }
       : akhir && lain ? { ...lain.berikut, jalur: lain.jalur, nama: JALUR[lain.jalur].nama } : null
   const lanjut = byId('continue-link')
   if (tuju) {
@@ -65,11 +66,12 @@ function beranda(state, h) {
     lanjut.title = tuju.teks
     byId('continue-label').textContent = 'Lanjut ' + tuju.nama
   } else if (!lain) {
-    lanjut.href = 'proyek.html'
-    byId('continue-label').textContent = 'Kerjakan proyek'
+    lanjut.href = BUKA < 4 ? '#lengkap' : 'proyek.html'
+    byId('continue-label').textContent = BUKA < 4 ? 'Lihat versi lengkap' : 'Kerjakan proyek'
   }
   for (const li of semua('[data-empat]')) li.classList.toggle('is-punya', h.jalur[li.dataset.empat].tahap === 4)
-  byId('empat-lengkap').hidden = h.cincin < 4
+  const lengkap = byId('empat-lengkap')
+  if (lengkap) lengkap.hidden = h.cincin < 4
 }
 
 function kotak(k, j) {
@@ -87,7 +89,7 @@ function kotak(k, j) {
   isi('judul-lanjut').textContent = j.tahap === 4 ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'
   if (j.berikut) {
     const sisa = LANGKAH / 4 - j.kini.langkah
-    isi('lanjut').textContent = j.berikut.teks + ' Setelah itu ' + (sisa > 1 ? 'tinggal ' + (sisa - 1) + ' langkah lagi di level ini.' : 'level ini lulus.')
+    isi('lanjut').textContent = j.berikut.teks + (j.berikut.dikunci ? ' Progres di sini bisa kamu bawa ke sana.' : ' Setelah itu ' + (sisa > 1 ? 'tinggal ' + (sisa - 1) + ' langkah lagi di level ini.' : 'level ini lulus.'))
     t.textContent = j.berikut.tombol
     t.href = j.berikut.url
   } else { isi('lanjut').textContent = 'Tidak ada lagi yang harus dikerjakan di sini. Ulangi kuisnya kapan saja supaya tidak lupa.'; t.textContent = 'Lihat rapor'; t.href = 'progres.html#rapor-' + j.jalur }
@@ -98,7 +100,7 @@ function kotak(k, j) {
   kurva.style.setProperty('--y', p.y + '%')
   for (const b of semua('.kurva__batu', kurva)) b.classList.toggle('is-punya', Number(b.dataset.tahap) <= j.tahap)
   for (const s of semua('[data-sumbu]', kurva)) s.classList.toggle('is-kini', Number(s.dataset.sumbu) === Math.min(j.tahap + 1, 4))
-  for (const l of j.levels) {
+  for (const l of j.levels.slice(0, BUKA)) {
     const n = l.modul.filter(m => m.kuasai).length
     const hitungan = k.querySelector('[data-hitung="' + l.id.replace('-l', '-') + '"]')
     hitungan.textContent = l.lulus ? '✓ lulus' : n + '/3'
@@ -186,7 +188,8 @@ function kartuProyek(state) {
 function rapor(state, h) {
   const skor = Object.values(state.quiz)
   const pb = hitungBonus(state, 'pb').kuasai
-  const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + Object.values(h.jalur).reduce((n, j) => n + j.levels.length * 3, 0), 'Jam belajar': angka((h.menit + pb.reduce((n, m) => n + m.minutes, 0)) / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–', 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%', 'Proyek selesai': Object.keys(state.proyek).length + ' / ' + PROYEK.length, 'Modul Power BI': pb.length + ' / 12' }
+  const ringkas = { 'Modul dikuasai': h.kuasai + ' / ' + Object.keys(h.jalur).length * BUKA * 3, 'Jam belajar': angka((h.menit + pb.reduce((n, m) => n + m.minutes, 0)) / 60), 'Rata-rata kuis': skor.length ? angka(skor.reduce((a, b) => a + b, 0) / skor.length) : '–' }
+  if (BUKA === 4) Object.assign(ringkas, { 'Ujian akhir terbaik': state.exam == null ? '–' : state.exam + '%', 'Proyek selesai': Object.keys(state.proyek).length + ' / ' + PROYEK.length, 'Modul Power BI': pb.length + ' / 12' })
   byId('progress-summary').replaceChildren(...Object.entries(ringkas).map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d }))
   byId('rapor').replaceChildren(...Object.values(h.jalur).map(j => {
     const r = el('article', 'rapor__batu')
@@ -209,7 +212,8 @@ function rapor(state, h) {
     kiri.append(el('h4', '', 'Yang sudah kamu bisa'), j.bisa.length ? daftar(j.bisa, 'bisa') : el('p', 'kosongan', 'Belum ada. Selesaikan satu modul dan kuisnya dulu.'))
     const kanan = el('div')
     kanan.append(el('h4', '', j.tahap === 4 ? 'Selesai' : j.target ? 'Supaya naik ke ' + j.target : 'Supaya jadi cincin'))
-    if (j.berikut) {
+    if (j.berikut?.dikunci) kanan.append(el('p', 'kosongan', j.berikut.teks + ' Progres di sini bisa kamu bawa ke sana.'), tautan(j.berikut.tombol, j.berikut.url, 'btn btn--primary btn--sm'))
+    else if (j.berikut) {
       const sisa = j.kini.modul.flatMap(m => [!m.baca && 'Baca ' + m.title, !m.kuis && 'Kuis ' + m.title + (m.skor == null ? '' : ', nilaimu ' + m.skor)]).filter(Boolean)
       if (!j.kini.ujianLulus) sisa.push('Ujian teori ' + j.kini.nama)
       if (!j.kini.praktikLulus) sisa.push('Ujian praktik ' + j.kini.nama + (j.kini.praktik ? ', sudah benar ' + j.kini.praktik : ''))
@@ -231,7 +235,7 @@ function perbarui(state) {
   gantiBatu(h)
   byId('nav-progress').textContent = h.kuasai + ' modul dikuasai, ' + h.cincin + ' dari 4 batu jadi cincin'
   const b = Object.fromEntries(Object.keys(BONUS).map(j => [j, hitungBonus(state, j)]))
-  for (const x of semua('[data-count-for]')) x.textContent = (h.jalur[x.dataset.countFor] ?? b[x.dataset.countFor]).kuasai.length + '/12'
+  for (const x of semua('[data-count-for]')) x.textContent = (h.jalur[x.dataset.countFor] ?? b[x.dataset.countFor]).kuasai.length + '/' + BUKA * 3
   for (const x of semua('[data-hitung-bonus]')) x.textContent = b[x.dataset.hitungBonus].kuasai.length + ' dari 12 modul dikuasai'
   for (const x of semua('[data-lanjut-bonus]')) {
     const { berikut, kuasai } = b[x.dataset.lanjutBonus]
@@ -315,7 +319,7 @@ if (halaman) {
 // Animasi empat batu hanya bisa dibuka kalau keempatnya sudah jadi cincin.
 const bukaTamat = () => { if (lalu.cincin === 4) import('./tamat.js').then(t => t.tamat(lalu)) }
 byId('lihat-tamat')?.addEventListener('click', bukaTamat)
-if (slug === 'home' && new URLSearchParams(location.search).has('tamat') && !document.prerendering) bukaTamat()
+if (BUKA === 4 && slug === 'home' && new URLSearchParams(location.search).has('tamat') && !document.prerendering) bukaTamat()
 // Tautan lama ke kotak di beranda
 const lama = slug === 'home' && { '#kotak-da': 'excel', '#kotak-sq': 'sql', '#kotak-py': 'python', '#kotak-hr': 'hr' }[location.hash]
 if (lama && !document.prerendering) location.replace(lama + '.html')
@@ -361,6 +365,13 @@ if (slug === 'progres') {
     try { Object.keys(localStorage).filter(k => /^bdh:(kuis|jalan|praktik|proyek|latihan:|lab:)/.test(k)).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
     pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
+}
+// Situs lengkap di Cloudflare: gerbangnya (functions/_middleware.js) menulis nama di kode akses sebagai cookie, atau * untuk pemilik.
+const atasNama = /(?:^|; )bdh_nama=([A-Z0-9-]+|\*)/.exec(document.cookie)?.[1]
+if (atasNama && byId('akses')) {
+  if (atasNama === '*') byId('akses').append(' Kamu masuk sebagai pemilik. ', tautan('Buat kode pembeli', '/kelola'))
+  else byId('akses').textContent = ' Akses atas nama ' + atasNama.replace(/-/g, ' ') + '.'
+  byId('akses').hidden = false
 }
 pasangSenter()
 pasangKurva()

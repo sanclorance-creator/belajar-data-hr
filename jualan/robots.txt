@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://belajar.santosaacademy.online/sitemap.xml

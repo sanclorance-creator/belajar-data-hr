@@ -82,7 +82,7 @@ Situs ini menyediakan API kecil untuk latihan:
 ```python run
 import requests
 
-ALAMAT = "https://sanclorance-creator.github.io/belajar-data-hr/latihan/api/"
+ALAMAT = "{{alamat:API}}"
 
 r = requests.get(ALAMAT + "karyawan-1.json", timeout=20)
 print(r.status_code)

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fondasi Excel | Excel</title>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=35dd9ed5","./assets/catalog.js":"./assets/catalog.js?v=aa72be03","./assets/jual.js":"./assets/jual.js?v=0179dc73","./assets/lab.js":"./assets/lab.js?v=7e45de99","./assets/latihan.js":"./assets/latihan.js?v=ff4e30f8","./assets/level.js":"./assets/level.js?v=dc5a2625","./assets/naik.js":"./assets/naik.js?v=39bd1712","./assets/page.js":"./assets/page.js?v=1a39e51d","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=aa9a2665","./assets/progress-core.js":"./assets/progress-core.js?v=7d00fd6b","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=0e6e9353","./assets/store.js":"./assets/store.js?v=0d415590","./assets/ui.js":"./assets/ui.js?v=89f36dc1"}}</script>
+  <meta name="description" content="Tujuan modul: memahami cara Excel &quot;berpikir&quot; (sel, tipe data, referensi), menyusun data dengan rapi, dan bergerak cepat dengan keyboard. Bagian ini sering diremehkan, padahal sebagian besar error di modul-modul berikutnya berasal dari fondasi yang belum kuat.">
+  <meta name="theme-color" content="#070808">
+  <meta name="color-scheme" content="dark">
+  <script>try{if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
+  <script src="assets/pindah.js?v=fc21dd3a"></script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css?v=c16e37d0">
+  <link rel="stylesheet" href="assets/batu.css?v=16b54f1d">
+  <link rel="stylesheet" href="assets/jual.css?v=24083744">
+  <link rel="canonical" href="https://belajar.santosaacademy.online/da-02-excel-fondasi.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Belajar Data &amp; HR">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Fondasi Excel | Excel">
+  <meta property="og:description" content="Tujuan modul: memahami cara Excel &quot;berpikir&quot; (sel, tipe data, referensi), menyusun data dengan rapi, dan bergerak cepat dengan keyboard. Bagian ini sering diremehkan, padahal sebagian besar error di modul-modul berikutnya berasal dari fondasi yang belum kuat.">
+  <meta property="og:url" content="https://belajar.santosaacademy.online/da-02-excel-fondasi.html">
+  <meta property="og:image" content="https://belajar.santosaacademy.online/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
+  <link rel="modulepreload" href="assets/progress-core.js?v=7d00fd6b"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=aa72be03"><link rel="modulepreload" href="assets/level.js?v=dc5a2625"><link rel="modulepreload" href="assets/batu.js?v=35dd9ed5">
+  <script type="module" src="assets/ui.js?v=89f36dc1" blocking="render"></script>
+  <script type="module" src="assets/page.js?v=1a39e51d" blocking="render"></script>
+  <link rel="modulepreload" href="assets/quiz-core.js?v=24987825"><script type="module" src="assets/quiz.js?v=0e6e9353" blocking="render"></script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-page="da-02-excel-fondasi" data-jalur="da" data-minutes="120">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop"></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/3</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/3</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/3</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/3</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li></ul></nav><p class="side-nav__lagi">36 modul lagi dan 12 modul Power BI ada di <a href="index.html#lengkap">versi lengkap</a>.</p><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <a class="topbar__ajakan" href="index.html#lengkap">Versi lengkap</a>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <aside class="info-hp" id="info-hp" aria-label="Catatan untuk layar kecil"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></aside>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="excel.html">Excel</a><span>Beginner</span><span>Modul 2 dari 3</span></nav><h1>Fondasi Excel</h1><p class="bab__lead">Memahami cara Excel &quot;berpikir&quot; (sel, tipe data, referensi), menyusun data dengan rapi, dan bergerak cepat dengan keyboard. Bagian ini sering diremehkan, padahal sebagian besar error di modul-modul berikutnya berasal dari fondasi yang belum kuat.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Menyusun data jadi Excel Table yang rapi</li><li>Mengunci sel dengan tanda dolar secara tepat</li><li>Membaca arti pesan error Excel</li></ul></div><p class="bab__info">Sekitar 2 jam, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="da"><img class="batu__siang" src="assets/batu/bacan-0.webp" width="720" height="720" alt="" decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/bacan-0-senter.webp" width="720" height="720" alt="" decoding="async"></span></span><p><b data-tahap-untuk="da">Bongkahan</b><br><span data-langkah-untuk="da">0 dari 32 langkah Excel</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#anatomi-excel">Anatomi Excel</a></li><li><a class="toc__link" href="#empat-tipe-data">Empat tipe data</a></li><li><a class="toc__link" href="#data-yang-rapi-tidy-data">Data yang rapi (tidy data)</a></li><li><a class="toc__link" href="#excel-table-ctrl-t-kebiasaan-terbaik-yang-jarang-diajarkan">Excel Table (Ctrl+T): kebiasaan terbaik yang jarang diajarkan</a></li><li><a class="toc__link" href="#referensi-relatif-absolut-dan-campuran">Referensi relatif, absolut, dan campuran</a></li><li><a class="toc__link" href="#urutan-operasi-operator">Urutan operasi &amp; operator</a></li><li><a class="toc__link" href="#shortcut-yang-benar-benar-dipakai-sehari-hari">Shortcut yang benar-benar dipakai sehari-hari</a></li><li><a class="toc__link" href="#membaca-pesan-error">Membaca pesan error</a></li><li><a class="toc__link" href="#sort-filter">Sort &amp; Filter</a></li><li><a class="toc__link" href="#format-tidak-mengubah-isi">Format tidak mengubah isi</a></li><li><a class="toc__link" href="#mengunci-lembar-supaya-tidak-rusak">Mengunci lembar supaya tidak rusak</a></li><li><a class="toc__link" href="#kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya</a></li><li><a class="toc__link" href="#cek-pemahaman">Cek pemahaman</a></li><li><a class="toc__link" href="#ringkasan">Ringkasan</a></li><li><a class="toc__link" href="#latihan-da-02">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><aside class="wb-callout" aria-label="Lembar kerja Excel">
+  <div class="wb-callout__body">
+    <p class="wb-callout__title">Lembar kerja Excel modul ini</p>
+    <p class="wb-callout__desc">20 contoh rumus siap pakai + 15 soal dengan cek otomatis. Kerjakan sambil membaca.</p>
+  </div>
+  <div class="wb-callout__actions">
+    <a class="btn btn--primary btn--sm" href="lembar-kerja/lk-da-02-fondasi-excel.xlsx" download aria-label="Unduh .xlsx, lembar kerja DA-02: Fondasi Excel">Unduh .xlsx</a>
+    <a class="wb-callout__more" href="lembar-kerja.html#wb-cara">Cara pakai</a>
+  </div>
+</aside>
+<p><strong>Siapkan:</strong> buka <a href="latihan/latihan-people-analytics.xlsx">latihan-people-analytics.xlsx</a>, baca sheet <strong>Baca_Dulu</strong> dan <strong>Kamus_Data</strong>, lalu langsung <strong>File &gt; Save As</strong> dengan nama <code class="utuh">latihan-kerja.xlsx</code>. Kerjakan semua latihan di file salinan itu, supaya file aslinya tetap bersih kalau kamu perlu mulai ulang.</p>
+<p><strong>Cek dulu setting Excel-mu.</strong> Ketik <code class="utuh">=1/2</code> di sel kosong. Kalau hasilnya <code class="utuh">0.5</code>, Excel-mu memakai setting Amerika, sama dengan semua contoh di jalur ini: ribuan ditulis <code class="utuh">7,800,000</code>, desimal <code class="utuh">14.5%</code>, dan isi rumus dipisah koma, <code class="utuh">=ROUND(A2,0)</code>. Kalau hasilnya <code class="utuh">0,5</code>, Excel-mu memakai setting Indonesia: tulis rumusnya dengan titik koma, <code class="utuh">=ROUND(A2;0)</code>, dan angkanya tampil <code class="utuh">7.800.000</code>. Hitungannya sama saja.</p>
+<h2 id="anatomi-excel">Anatomi Excel<a class="heading-anchor" href="#anatomi-excel" aria-label="Tautan ke bagian Anatomi Excel">#</a></h2>
+<figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 640 250" role="img" aria-label="Sketsa layar Excel: name box berisi M2, formula bar berisi 7800000, sel M2 terpilih dengan fill handle, dan tab sheet di bawah."><defs><marker id="pn18" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><rect class="g-sel" x="0" y="0" width="640" height="250" rx="4"/><rect class="g-pil" x="14" y="14" width="64" height="24" rx="2"/><text class="g-tm" x="24" y="30.5" text-anchor="start">M2</text><rect class="g-sel2" x="84" y="14" width="542" height="24" rx="2"/><text class="g-tm" x="94" y="30.5" text-anchor="start">7800000</text><rect class="g-kep" x="14" y="48" width="32" height="20" rx="2"/><text class="g-tk" x="30" y="62" text-anchor="middle"></text><rect class="g-kep" x="14" y="70" width="32" height="22" rx="2"/><text class="g-tk" x="30" y="85.5" text-anchor="middle">1</text><rect class="g-kep" x="14" y="94" width="32" height="22" rx="2"/><text class="g-tk" x="30" y="109.5" text-anchor="middle">2</text><rect class="g-kep" x="14" y="118" width="32" height="22" rx="2"/><text class="g-tk" x="30" y="133.5" text-anchor="middle">3</text><rect class="g-kep" x="14" y="142" width="32" height="22" rx="2"/><text class="g-tk" x="30" y="157.5" text-anchor="middle">4</text><rect class="g-kep" x="48" y="48" width="94" height="20" rx="2"/><text class="g-tk" x="95" y="62" text-anchor="middle">A</text><rect class="g-sel2" x="48" y="70" width="94" height="22" rx="2"/><text class="g-tb" x="56" y="85.5" text-anchor="start">ID</text><rect class="g-sel2" x="48" y="94" width="94" height="22" rx="2"/><text class="g-tm" x="56" y="109.5" text-anchor="start">KRY-0001</text><rect class="g-sel2" x="48" y="118" width="94" height="22" rx="2"/><text class="g-tm" x="56" y="133.5" text-anchor="start">KRY-0002</text><rect class="g-sel2" x="48" y="142" width="94" height="22" rx="2"/><text class="g-tm" x="56" y="157.5" text-anchor="start">KRY-0003</text><rect class="g-kep" x="144" y="48" width="126" height="20" rx="2"/><text class="g-tk" x="207" y="62" text-anchor="middle">B</text><rect class="g-sel2" x="144" y="70" width="126" height="22" rx="2"/><text class="g-tb" x="152" y="85.5" text-anchor="start">Nama</text><rect class="g-sel2" x="144" y="94" width="126" height="22" rx="2"/><text class="g-tm" x="152" y="109.5" text-anchor="start">Ayu Santoso</text><rect class="g-sel2" x="144" y="118" width="126" height="22" rx="2"/><text class="g-tm" x="152" y="133.5" text-anchor="start">Nadia Wijaya</text><rect class="g-sel2" x="144" y="142" width="126" height="22" rx="2"/><text class="g-tm" x="152" y="157.5" text-anchor="start">Agus Purnomo</text><rect class="g-kep" x="272" y="48" width="108" height="20" rx="2"/><text class="g-tk" x="326" y="62" text-anchor="middle">F</text><rect class="g-sel2" x="272" y="70" width="108" height="22" rx="2"/><text class="g-tb" x="280" y="85.5" text-anchor="start">Departemen</text><rect class="g-sel2" x="272" y="94" width="108" height="22" rx="2"/><text class="g-tm" x="280" y="109.5" text-anchor="start">HR</text><rect class="g-sel2" x="272" y="118" width="108" height="22" rx="2"/><text class="g-tm" x="280" y="133.5" text-anchor="start">Marketing</text><rect class="g-sel2" x="272" y="142" width="108" height="22" rx="2"/><text class="g-tm" x="280" y="157.5" text-anchor="start">Operasional</text><rect class="g-kep" x="382" y="48" width="108" height="20" rx="2"/><text class="g-tk" x="436" y="62" text-anchor="middle">M</text><rect class="g-sel2" x="382" y="70" width="108" height="22" rx="2"/><text class="g-tb" x="390" y="85.5" text-anchor="start">Gaji_Pokok</text><rect class="g-sel2" x="382" y="94" width="108" height="22" rx="2"/><text class="g-tm" x="482" y="109.5" text-anchor="end">7,800,000</text><rect class="g-sel2" x="382" y="118" width="108" height="22" rx="2"/><text class="g-tm" x="482" y="133.5" text-anchor="end">8,850,000</text><rect class="g-sel2" x="382" y="142" width="108" height="22" rx="2"/><text class="g-tm" x="482" y="157.5" text-anchor="end">6,400,000</text><rect class="g-bingkai" x="381" y="93" width="110" height="24"/><rect class="g-titik" x="486" y="112" width="8" height="8" rx="0"/><rect class="g-kep" x="492" y="48" width="78" height="20" rx="2"/><text class="g-tk" x="531" y="62" text-anchor="middle">N</text><rect class="g-sel2" x="492" y="70" width="78" height="22" rx="2"/><text class="g-tb" x="500" y="85.5" text-anchor="start">Rating</text><rect class="g-sel2" x="492" y="94" width="78" height="22" rx="2"/><text class="g-tm" x="562" y="109.5" text-anchor="end">4</text><rect class="g-sel2" x="492" y="118" width="78" height="22" rx="2"/><text class="g-tm" x="562" y="133.5" text-anchor="end">3</text><rect class="g-sel2" x="492" y="142" width="78" height="22" rx="2"/><text class="g-tm" x="562" y="157.5" text-anchor="end">3</text><rect class="g-pil" x="14" y="172" width="74" height="22" rx="2"/><text class="g-ts" x="24" y="187.5" text-anchor="start">Karyawan</text><rect class="g-sel2" x="92" y="172" width="78" height="22" rx="2"/><text class="g-ts" x="102" y="187.5" text-anchor="start">Rekrutmen</text><rect class="g-sel2" x="174" y="172" width="56" height="22" rx="2"/><text class="g-ts" x="184" y="187.5" text-anchor="start">Survei</text><text class="g-ts" x="24" y="236" text-anchor="start">Name box: alamat sel</text><path class="g-gar" d="M8 230H6V26H12" marker-end="url(#pn18)"/><text class="g-ts" x="200" y="236" text-anchor="start">Tab sheet</text><path class="g-gar" d="M222 222V198" marker-end="url(#pn18)"/><text class="g-ts" x="300" y="236" text-anchor="start">Sel aktif M2 dan fill handle di pojoknya</text><path class="g-gar" d="M500 222V126" marker-end="url(#pn18)"/></svg></div><figcaption>Sel M2 menampilkan 7,800,000, tapi formula bar memperlihatkan isi aslinya: 7800000. Format hanya "baju".</figcaption></figure>
+<div class="table-wrap tumpuk"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="sel"><strong>Workbook</strong></span></td>
+<td data-k="Arti"><span class="sel">Satu file Excel</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">latihan-kerja.xlsx</code></span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Worksheet (sheet)</strong></span></td>
+<td data-k="Arti"><span class="sel">Satu halaman/tab di dalam workbook</span></td>
+<td data-k="Contoh"><span class="sel">Karyawan, Rekrutmen, Survei</span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Cell (sel)</strong></span></td>
+<td data-k="Arti"><span class="sel">Satu kotak, alamatnya = kolom + baris</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">B2</code> = kolom B, baris 2</span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Range</strong></span></td>
+<td data-k="Arti"><span class="sel">Kumpulan sel</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">A2:A301</code> = sel A2 sampai A301</span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Formula bar</strong></span></td>
+<td data-k="Arti"><span class="sel">Kolom di atas lembar kerja yang menampilkan <em>isi asli</em> sel</span></td>
+<td data-k="Contoh"><span class="sel">Sel tampil <code class="utuh">7,800,000</code>, isi aslinya <code class="utuh">7800000</code></span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Name box</strong></span></td>
+<td data-k="Arti"><span class="sel">Kotak di kiri formula bar, menunjukkan alamat sel aktif</span></td>
+<td data-k="Contoh"><span class="sel">Ketik <code class="utuh">M150</code> lalu Enter untuk loncat ke sana</span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Fill handle</strong></span></td>
+<td data-k="Arti"><span class="sel">Kotak kecil di pojok kanan bawah sel aktif</span></td>
+<td data-k="Contoh"><span class="sel">Ditarik atau diklik dua kali untuk menyalin rumus ke bawah</span></td>
+</tr>
+</tbody></table></div>
+<p><strong>Prinsip penting:</strong> yang <em>tampil</em> di sel belum tentu sama dengan yang <em>tersimpan</em>. Format tampilan (jumlah desimal, pemisah ribuan, format tanggal) hanya &quot;baju&quot;. Selalu cek isi asli di formula bar.</p>
+<p><strong>Coba sekarang:</strong> di sheet Karyawan, klik sel <code class="utuh">M2</code>. Sel menampilkan gaji Ayu Santoso. Lihat formula bar: isinya angka polos <code class="utuh">7800000</code>. Lalu ketik <code class="utuh">M150</code> di Name box dan tekan Enter. Excel langsung loncat ke baris 150.</p>
+<h2 id="empat-tipe-data">Empat tipe data<a class="heading-anchor" href="#empat-tipe-data" aria-label="Tautan ke bagian Empat tipe data">#</a></h2>
+<p>Excel memperlakukan isi sel sebagai salah satu tipe berikut.</p>
+<div class="table-wrap tumpuk"><table>
+<thead>
+<tr>
+<th>Tipe</th>
+<th>Ciri di sel (default)</th>
+<th>Bisa dihitung?</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="sel"><strong>Angka (number)</strong></span></td>
+<td data-k="Ciri di sel (default)"><span class="sel">Rata kanan</span></td>
+<td data-k="Bisa dihitung?"><span class="sel">Ya</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">7800000</code>, <code class="utuh">3.5</code></span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Teks (text)</strong></span></td>
+<td data-k="Ciri di sel (default)"><span class="sel">Rata kiri</span></td>
+<td data-k="Bisa dihitung?"><span class="sel">Tidak</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">Sales</code>, <code class="utuh">KRY-0001</code></span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Tanggal (date)</strong></span></td>
+<td data-k="Ciri di sel (default)"><span class="sel">Rata kanan</span></td>
+<td data-k="Bisa dihitung?"><span class="sel">Ya, karena sebenarnya angka</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">2026-12-01</code></span></td>
+</tr>
+<tr>
+<td><span class="sel"><strong>Logika (boolean)</strong></span></td>
+<td data-k="Ciri di sel (default)"><span class="sel">Rata tengah</span></td>
+<td data-k="Bisa dihitung?"><span class="sel">Ya (TRUE = 1, FALSE = 0)</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">TRUE</code>, <code class="utuh">FALSE</code></span></td>
+</tr>
+</tbody></table></div>
+<p>Cara mengecek tipe dengan rumus:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rumus</th>
+<th>Hasil untuk baris 2</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="utuh">=ISNUMBER(M2)</code></td>
+<td>TRUE</td>
+<td>Gaji tersimpan sebagai angka</td>
+</tr>
+<tr>
+<td><code class="utuh">=ISTEXT(A2)</code></td>
+<td>TRUE</td>
+<td>ID tersimpan sebagai teks</td>
+</tr>
+<tr>
+<td><code class="utuh">=ISNUMBER(D2)</code></td>
+<td>TRUE</td>
+<td>Tanggal lahir adalah angka</td>
+</tr>
+<tr>
+<td><code class="utuh">=M2&gt;8000000</code></td>
+<td>FALSE</td>
+<td>Hasil perbandingan selalu TRUE/FALSE</td>
+</tr>
+</tbody></table></div>
+<h3 id="rahasia-tanggal-tanggal-itu-angka">Rahasia tanggal: tanggal itu angka<a class="heading-anchor" href="#rahasia-tanggal-tanggal-itu-angka" aria-label="Tautan ke bagian Rahasia tanggal: tanggal itu angka">#</a></h3>
+<p>Excel menyimpan tanggal sebagai <strong>nomor urut hari sejak 1 Januari 1900</strong>. Coba ketik <code class="utuh">2026-12-01</code> di sebuah sel, lalu ubah formatnya ke <em>General</em> (Home &gt; Number Format &gt; General). Hasilnya <code class="utuh">46357</code>. Artinya 1 Desember 2026 adalah hari ke-46.357.</p>
+<p>Karena tanggal adalah angka, kamu bisa:</p>
+<ul>
+<li>Mengurangkan dua tanggal untuk mendapat selisih hari: <code class="utuh">=J2-I2</code></li>
+<li>Menambah hari: <code class="utuh">=I2+90</code> (90 hari setelah tanggal masuk, misalnya akhir masa percobaan)</li>
+<li>Membandingkan: <code class="utuh">=I2&lt;DATE(2026,1,1)</code></li>
+</ul>
+<p><strong>Contoh nyata di baris 2.</strong> Ayu Santoso lahir 10 Mei 1983 dan masuk kerja 26 Oktober 2017. Rumus <code class="utuh">=I2-D2</code> menghasilkan <strong>12588</strong>, yaitu jumlah hari antara lahir dan hari pertama kerja (sekitar 34 setengah tahun). Di <span class="terkunci">Lookup, tanggal, teks<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span> kamu akan belajar mengubah selisih seperti ini menjadi tahun dengan DATEDIF.</p>
+<p><strong>Kenapa ini penting?</strong> Kalau tanggal tersimpan sebagai <strong>teks</strong> (misalnya hasil ekspor sistem: <code class="utuh">&quot;27/06/2025&quot;</code>), semua perhitungan di atas gagal. Tanda paling mudah: tanggal tampil rata kiri.</p>
+<h3 id="jebakan-angka-yang-disimpan-sebagai-teks">Jebakan: angka yang disimpan sebagai teks<a class="heading-anchor" href="#jebakan-angka-yang-disimpan-sebagai-teks" aria-label="Tautan ke bagian Jebakan: angka yang disimpan sebagai teks">#</a></h3>
+<p>Kalau angka tampil <strong>rata kiri</strong> dan ada <strong>segitiga hijau kecil</strong> di pojok sel, kemungkinan besar itu teks yang <em>terlihat</em> seperti angka. <code class="utuh">SUM</code> akan mengabaikannya tanpa peringatan, sehingga totalmu diam-diam salah. Ini sangat sering terjadi pada data hasil ekspor sistem. Cara memperbaikinya dibahas di <span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>.</p>
+<p><strong>Cek cepat:</strong> <code class="utuh">=ISNUMBER(M2)</code> → TRUE kalau angka, FALSE kalau teks.</p>
+<h2 id="data-yang-rapi-tidy-data">Data yang rapi (tidy data)<a class="heading-anchor" href="#data-yang-rapi-tidy-data" aria-label="Tautan ke bagian Data yang rapi (tidy data)">#</a></h2>
+<p>Excel, PivotTable, dan semua alat analisis bekerja paling baik kalau data disusun seperti <strong>tabel database</strong>. Aturannya:</p>
+<ol>
+<li><strong>Satu baris = satu pengamatan</strong> (satu karyawan, satu pelamar, satu responden).</li>
+<li><strong>Satu kolom = satu variabel</strong> (Departemen, Gaji, Tanggal_Masuk).</li>
+<li><strong>Satu sel = satu nilai.</strong> Jangan tulis <code class="utuh">Sales - Jakarta</code> di satu sel. Pisahkan jadi kolom Departemen dan Kota.</li>
+<li><strong>Header hanya satu baris</strong>, di baris paling atas, namanya unik dan jelas.</li>
+<li><strong>Tidak ada baris atau kolom kosong</strong> di tengah data.</li>
+<li><strong>Tidak ada merge cell</strong> di area data.</li>
+<li><strong>Tidak ada subtotal atau total</strong> di tengah data. Total dihitung terpisah (atau oleh PivotTable).</li>
+<li><strong>Satu sheet = satu jenis data.</strong></li>
+</ol>
+<p>Prinsipnya sama dengan database dan aplikasi statistik: satu baris satu orang, satu kolom satu keterangan. Bedanya, di dunia kerja kamu akan sering menerima data yang <strong>tidak</strong> rapi, misalnya laporan yang sudah diberi warna, merge, dan subtotal. Tugas pertamamu adalah mengubahnya kembali jadi rapi.</p>
+<p><strong>Contoh salah vs benar</strong></p>
+<p>Salah (format laporan, enak dilihat tapi susah dianalisis):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Departemen</th>
+<th class="num">Jan</th>
+<th class="num">Feb</th>
+<th class="num">Mar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SALES</strong> (merge)</td>
+<td class="num"></td>
+<td class="num"></td>
+<td class="num"></td>
+</tr>
+<tr>
+<td>Andi</td>
+<td class="num">2</td>
+<td class="num">0</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<td>Budi</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td><em>Subtotal</em></td>
+<td class="num"><em>3</em></td>
+<td class="num"><em>1</em></td>
+<td class="num"><em>1</em></td>
+</tr>
+</tbody></table></div>
+<p>Benar (format data):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Departemen</th>
+<th>Bulan</th>
+<th class="num">Hari_Absen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Andi</td>
+<td>Sales</td>
+<td>Jan</td>
+<td class="num">2</td>
+</tr>
+<tr>
+<td>Andi</td>
+<td>Sales</td>
+<td>Feb</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Andi</td>
+<td>Sales</td>
+<td>Mar</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<td>Budi</td>
+<td>Sales</td>
+<td>Jan</td>
+<td class="num">1</td>
+</tr>
+</tbody></table></div>
+<p>Format kedua terlihat lebih panjang, tapi bisa diolah apa saja: total per bulan, per departemen, per orang, rata-rata, grafik. Format pertama hanya bisa dibaca.</p>
+<p><strong>Kenapa merge cell dan baris subtotal merusak analisis?</strong></p>
+<ul>
+<li>Sel hasil merge hanya menyimpan nilai di sel pertamanya. Baris &quot;Budi&quot; sebenarnya tidak punya departemen, jadi filter Sales akan melewatkannya.</li>
+<li>Baris subtotal ikut terjumlah kalau kamu menjumlah seluruh kolom, sehingga totalnya dobel.</li>
+<li>Sort dan PivotTable sering menolak bekerja di area yang ada merge-nya.</li>
+</ul>
+<h2 id="excel-table-ctrl-t-kebiasaan-terbaik-yang-jarang-diajarkan">Excel Table (Ctrl+T): kebiasaan terbaik yang jarang diajarkan<a class="heading-anchor" href="#excel-table-ctrl-t-kebiasaan-terbaik-yang-jarang-diajarkan" aria-label="Tautan ke bagian Excel Table (Ctrl+T): kebiasaan terbaik yang jarang diajarkan">#</a></h2>
+<p><strong>Langkah demi langkah:</strong></p>
+<ol>
+<li>Klik sel mana saja di dalam data sheet Karyawan (misalnya <code class="utuh">B5</code>).</li>
+<li>Tekan <strong>Ctrl+T</strong>. Excel otomatis memblok seluruh data <code class="utuh">A1:Q301</code>.</li>
+<li>Pastikan <strong>My table has headers</strong> dicentang, lalu klik OK.</li>
+<li>Di ribbon muncul tab <strong>Table Design</strong>. Di kotak <strong>Table Name</strong> paling kiri, ganti <code class="utuh">Table1</code> dengan <code class="utuh">tblKaryawan</code>, lalu tekan Enter.</li>
+</ol>
+<p>Keuntungannya:</p>
+<ul>
+<li><strong>Otomatis meluas.</strong> Tambah baris baru di bawahnya, tabel ikut membesar. Rumus dan PivotTable yang memakai tabel ikut ter-update.</li>
+<li><strong>Rumus otomatis terisi ke bawah.</strong> Ketik rumus di satu sel kolom baru, seluruh kolom langsung terisi.</li>
+<li><strong>Referensi terstruktur yang mudah dibaca.</strong> Bandingkan <code>=AVERAGE(<wbr>Karyawan!M2:M301)</code> dengan <code>=AVERAGE(<wbr>tblKaryawan[Gaji_Pokok])</code>.</li>
+<li><strong>Filter dan tampilan baris berselang-seling</strong> otomatis.</li>
+</ul>
+<p>Biasakan memberi awalan <code class="utuh">tbl</code> supaya nama tabel mudah dikenali di daftar saran rumus.</p>
+<blockquote>
+<p>Catatan: kunci jawaban memakai referensi biasa (<code class="utuh">Karyawan!M:M</code>) supaya bisa dipakai siapa saja. Kalau kamu sudah membuat tabel, hasilnya akan sama.</p>
+</blockquote>
+<h2 id="referensi-relatif-absolut-dan-campuran">Referensi relatif, absolut, dan campuran<a class="heading-anchor" href="#referensi-relatif-absolut-dan-campuran" aria-label="Tautan ke bagian Referensi relatif, absolut, dan campuran">#</a></h2>
+<p>Ini konsep yang paling sering membuat pemula bingung, jadi pelan-pelan saja.</p>
+<p>Waktu kamu menyalin rumus ke sel lain, Excel <strong>menggeser</strong> alamat di dalamnya. Excel sebenarnya tidak mengingat &quot;sel M2&quot;, melainkan &quot;sel yang berada di posisi sekian dari sini&quot;.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Tulisan</th>
+<th>Saat disalin ke bawah</th>
+<th>Saat disalin ke kanan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relatif</td>
+<td><code class="utuh">A1</code></td>
+<td>jadi <code class="utuh">A2</code>, <code class="utuh">A3</code>, ...</td>
+<td>jadi <code class="utuh">B1</code>, <code class="utuh">C1</code>, ...</td>
+</tr>
+<tr>
+<td>Absolut</td>
+<td><code class="utuh">$A$1</code></td>
+<td>tetap <code class="utuh">$A$1</code></td>
+<td>tetap <code class="utuh">$A$1</code></td>
+</tr>
+<tr>
+<td>Kunci kolom</td>
+<td><code class="utuh">$A1</code></td>
+<td>jadi <code class="utuh">$A2</code></td>
+<td>tetap <code class="utuh">$A1</code></td>
+</tr>
+<tr>
+<td>Kunci baris</td>
+<td><code class="utuh">A$1</code></td>
+<td>tetap <code class="utuh">A$1</code></td>
+<td>jadi <code class="utuh">B$1</code></td>
+</tr>
+</tbody></table></div>
+<p>Cara mengingat: tanda <code class="utuh">$</code> <strong>mengunci</strong> bagian yang ada tepat di belakangnya. <code class="utuh">$A</code> mengunci kolom A, <code class="utuh">$1</code> mengunci baris 1.</p>
+<p>Tekan <strong>F4</strong> saat kursor ada di alamat sel untuk berganti-ganti jenisnya: <code class="utuh">A1</code> → <code class="utuh">$A$1</code> → <code class="utuh">A$1</code> → <code class="utuh">$A1</code> → kembali ke <code class="utuh">A1</code>.</p>
+<p><strong>Contoh nyata.</strong> Kamu ingin menghitung kenaikan gaji 5% untuk semua karyawan. Persentasenya ditulis di satu sel, misalnya <code class="utuh">T1</code> berisi <code class="utuh">5%</code>.</p>
+<ul>
+<li>Di <code class="utuh">S2</code> kamu tulis <code class="utuh">=M2*(1+T1)</code>, lalu salin ke bawah. Di S3 rumusnya jadi <code class="utuh">=M3*(1+T2)</code>. <strong>Salah</strong>, karena T2 kosong, sehingga gaji baris 3 dan seterusnya dikali 1 (tidak naik). Tidak ada error yang muncul; hasilnya diam-diam salah.</li>
+<li>Yang benar: <code class="utuh">=M2*(1+$T$1)</code>. M2 boleh bergeser (gaji tiap orang), <code class="utuh">$T$1</code> harus terkunci (persentasenya satu).</li>
+</ul>
+<p>Dengan rumus yang benar, gaji Ayu Santoso 7,800,000 menjadi <strong>8,190,000</strong> (naik 390,000).</p>
+<p><strong>Langkah praktik F4:</strong></p>
+<ol>
+<li>Klik <code class="utuh">S2</code>, ketik <code class="utuh">=M2*(1+T1</code>.</li>
+<li>Kursor masih menempel di <code class="utuh">T1</code>. Tekan <strong>F4</strong> sekali. <code class="utuh">T1</code> berubah jadi <code class="utuh">$T$1</code>.</li>
+<li>Ketik <code class="utuh">)</code> lalu Enter.</li>
+<li>Klik dua kali fill handle di <code class="utuh">S2</code>. Cek sel <code class="utuh">S3</code>: rumusnya harus <code class="utuh">=M3*(1+$T$1)</code>.</li>
+</ol>
+<p><strong>Kenapa angka asumsi ditaruh di sel tersendiri?</strong> Supaya kalau atasan bertanya &quot;kalau naiknya 7% bagaimana?&quot;, kamu cukup mengubah satu sel. Ini kebiasaan analis yang baik: <strong>jangan pernah menulis angka asumsi langsung di dalam rumus.</strong></p>
+<h2 id="urutan-operasi-operator">Urutan operasi &amp; operator<a class="heading-anchor" href="#urutan-operasi-operator" aria-label="Tautan ke bagian Urutan operasi &amp;amp; operator">#</a></h2>
+<p>Excel mengikuti urutan matematika: kurung → pangkat → kali/bagi → tambah/kurang.</p>
+<div class="table-wrap tumpuk"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Arti</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="sel"><code class="utuh">+ - * /</code></span></td>
+<td data-k="Arti"><span class="sel">tambah, kurang, kali, bagi</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=M2*12</code> → 93,600,000 (gaji setahun baris 2)</span></td>
+</tr>
+<tr>
+<td><span class="sel"><code class="utuh">^</code></span></td>
+<td data-k="Arti"><span class="sel">pangkat</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=2^3</code> → 8</span></td>
+</tr>
+<tr>
+<td><span class="sel"><code class="utuh">&amp;</code></span></td>
+<td data-k="Arti"><span class="sel">menyambung teks</span></td>
+<td data-k="Contoh"><span class="sel"><code>=B2&amp;&quot; (<wbr>&quot;&amp;F2&amp;&quot;)&quot;</code> → <code class="utuh">Ayu Santoso (HR)</code></span></td>
+</tr>
+<tr>
+<td><span class="sel"><code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code></span></td>
+<td data-k="Arti"><span class="sel">perbandingan, hasilnya TRUE/FALSE</span></td>
+<td data-k="Contoh"><span class="sel"><code class="utuh">=N2&gt;=4</code> → TRUE (rating Ayu 4)</span></td>
+</tr>
+</tbody></table></div>
+<p><strong>Kurung mengubah hasil.</strong> Gaji setahun kalau ditambah tunjangan tetap 500,000 per bulan:</p>
+<ul>
+<li><code class="utuh">=M2+500000*12</code> → 13,800,000. Salah, karena Excel mengalikan dulu 500,000×12, baru menambah gaji sebulan.</li>
+<li><code class="utuh">=(M2+500000)*12</code> → 99,600,000. Benar.</li>
+</ul>
+<h2 id="shortcut-yang-benar-benar-dipakai-sehari-hari">Shortcut yang benar-benar dipakai sehari-hari<a class="heading-anchor" href="#shortcut-yang-benar-benar-dipakai-sehari-hari" aria-label="Tautan ke bagian Shortcut yang benar-benar dipakai sehari-hari">#</a></h2>
+<p>Tidak perlu hafal semua. Kuasai ini dulu, dan kecepatanmu akan berlipat.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ctrl + Panah</strong></td>
+<td>Loncat ke ujung data (atas/bawah/kiri/kanan)</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + Panah</strong></td>
+<td>Memblok sampai ujung data</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Home / Ctrl + End</strong></td>
+<td>Ke A1 / ke sel terakhir yang terisi</td>
+</tr>
+<tr>
+<td><strong>Ctrl + T</strong></td>
+<td>Jadikan Excel Table</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + L</strong></td>
+<td>Pasang/lepas filter</td>
+</tr>
+<tr>
+<td><strong>F4</strong></td>
+<td>Ganti jenis referensi ($) saat mengetik rumus; di luar itu, mengulang aksi terakhir</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Edit sel (lihat rumus langsung di sel)</td>
+</tr>
+<tr>
+<td><strong>Ctrl + D</strong></td>
+<td>Salin isi sel di atas ke bawah (untuk range yang diblok)</td>
+</tr>
+<tr>
+<td><strong>Ctrl + ;</strong></td>
+<td>Isi tanggal hari ini (nilai tetap, tidak berubah besok)</td>
+</tr>
+<tr>
+<td><strong>Alt + =</strong></td>
+<td>AutoSum</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 1</strong></td>
+<td>Buka Format Cells</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Z / Ctrl + Y</strong></td>
+<td>Undo / Redo</td>
+</tr>
+<tr>
+<td><strong>Ctrl + `</strong> (tombol di bawah Esc)</td>
+<td>Tampilkan semua rumus di sheet (tekan lagi untuk kembali)</td>
+</tr>
+<tr>
+<td><strong>Klik dua kali pojok kanan bawah sel</strong></td>
+<td>Salin rumus ke bawah sampai ujung data</td>
+</tr>
+</tbody></table></div>
+<p><strong>Latihan otot jari (2 menit):</strong> di sheet Karyawan, klik <code class="utuh">A1</code>. Tekan Ctrl+Panah Bawah (ke baris 301), Ctrl+Panah Kanan (ke kolom Q), Ctrl+Home (kembali ke A1). Lalu Ctrl+Shift+Panah Bawah untuk memblok seluruh kolom ID. Lihat di pojok kanan bawah jendela Excel: <em>Count: 301</em>.</p>
+<h2 id="membaca-pesan-error">Membaca pesan error<a class="heading-anchor" href="#membaca-pesan-error" aria-label="Tautan ke bagian Membaca pesan error">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Artinya</th>
+<th>Penyebab umum</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="utuh">#N/A</code></td>
+<td>Tidak ditemukan</td>
+<td>Lookup mencari ID yang tidak ada, atau ada spasi tersembunyi</td>
+</tr>
+<tr>
+<td><code class="utuh">#VALUE!</code></td>
+<td>Tipe data salah</td>
+<td>Menjumlahkan teks, tanggal berupa teks</td>
+</tr>
+<tr>
+<td><code class="utuh">#DIV/0!</code></td>
+<td>Pembagian dengan nol</td>
+<td>Rata-rata dari kelompok yang kosong</td>
+</tr>
+<tr>
+<td><code class="utuh">#REF!</code></td>
+<td>Referensi hilang</td>
+<td>Kolom/baris yang dirujuk sudah dihapus</td>
+</tr>
+<tr>
+<td><code class="utuh">#NAME?</code></td>
+<td>Nama fungsi tidak dikenal</td>
+<td>Salah ketik nama fungsi, teks tanpa tanda kutip, atau fungsi baru di Excel lama</td>
+</tr>
+<tr>
+<td><code class="utuh">#SPILL!</code></td>
+<td>Hasil tidak muat</td>
+<td>Rumus dinamis (FILTER, UNIQUE) terhalang sel yang sudah berisi</td>
+</tr>
+<tr>
+<td><code class="utuh">####</code></td>
+<td>Kolom terlalu sempit</td>
+<td>Lebarkan kolom. Bukan error sungguhan</td>
+</tr>
+</tbody></table></div>
+<p><strong>Coba bikin error dengan sengaja</strong> supaya kamu kenal bentuknya:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ketik</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="utuh">=1/0</code></td>
+<td><code class="utuh">#DIV/0!</code></td>
+</tr>
+<tr>
+<td><code class="utuh">=&quot;abc&quot;+1</code></td>
+<td><code class="utuh">#VALUE!</code></td>
+</tr>
+<tr>
+<td><code class="utuh">=SUMM(M2:M10)</code></td>
+<td><code class="utuh">#NAME?</code></td>
+</tr>
+<tr>
+<td><code>=IFERROR(<wbr>1/0,<wbr>&quot;tidak bisa dibagi&quot;)</code></td>
+<td><code class="utuh">tidak bisa dibagi</code></td>
+</tr>
+</tbody></table></div>
+<p>Error itu bukan musuh. Error adalah Excel yang memberitahumu ada yang tidak beres. Jauh lebih berbahaya rumus yang <strong>tidak error tapi hasilnya salah</strong>, seperti contoh lupa <code class="utuh">$</code> di bagian <a href="#referensi-relatif-absolut-dan-campuran">Referensi relatif, absolut, dan campuran</a>.</p>
+<h2 id="sort-filter">Sort &amp; Filter<a class="heading-anchor" href="#sort-filter" aria-label="Tautan ke bagian Sort &amp;amp; Filter">#</a></h2>
+<ul>
+<li><strong>Filter:</strong> Ctrl+Shift+L, lalu klik panah di header. Bisa filter teks, angka (&gt; , &lt;, Top 10), dan tanggal (tahun, bulan).</li>
+<li><strong>Sort bertingkat:</strong> Data &gt; Sort &gt; Add Level. Misalnya urutkan Departemen A–Z, lalu Gaji dari besar ke kecil.</li>
+<li><strong>Hapus filter:</strong> Data &gt; Clear, atau klik panah header &gt; <em>Clear Filter From ...</em>. Biasakan mengecek apakah masih ada filter aktif sebelum menghitung; ikon corong kecil di header menandakannya.</li>
+</ul>
+<h3 id="subtotal-menghitung-yang-terlihat-saja">SUBTOTAL: menghitung yang terlihat saja<a class="heading-anchor" href="#subtotal-menghitung-yang-terlihat-saja" aria-label="Tautan ke bagian SUBTOTAL: menghitung yang terlihat saja">#</a></h3>
+<p>Saat filter aktif, baris yang tersembunyi tetap ikut dihitung oleh <code class="utuh">SUM</code> biasa. Kalau mau menghitung yang terlihat saja, pakai <code class="utuh">SUBTOTAL</code>.</p>
+<p><strong>Coba sekarang:</strong></p>
+<ol>
+<li>Di sheet Karyawan, filter kolom Level = <strong>Manager</strong> dan Status = <strong>Aktif</strong>. Tersisa 10 baris.</li>
+<li>Di sel kosong di bawah data (misalnya <code class="utuh">M303</code>), ketik <code class="utuh">=SUM(M2:M301)</code>. Hasilnya tetap <strong>3,100,500,000</strong>, yaitu total semua 300 orang.</li>
+<li>Di <code class="utuh">M304</code> ketik <code class="utuh">=SUBTOTAL(109,M2:M301)</code>. Hasilnya <strong>297,400,000</strong>, yaitu total 10 Manager aktif yang terlihat.</li>
+<li>Di <code class="utuh">M305</code> ketik <code class="utuh">=SUBTOTAL(103,A2:A301)</code>. Hasilnya <strong>10</strong>, jumlah baris yang terlihat.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="num">Kode SUBTOTAL</th>
+<th>Fungsi</th>
+<th>Mengabaikan baris tersembunyi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num">109</td>
+<td>SUM</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td class="num">101</td>
+<td>AVERAGE</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td class="num">103</td>
+<td>COUNTA</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td class="num">9</td>
+<td>SUM</td>
+<td>Hanya baris yang disembunyikan oleh filter</td>
+</tr>
+</tbody></table></div>
+<p>Untuk analisis yang hasilnya disimpan, rumus dengan syarat (COUNTIFS, SUMIFS di <a href="da-03-excel-rumus-inti.html">Rumus inti</a>) lebih aman. SUBTOTAL berguna untuk eksplorasi cepat sambil memainkan filter.</p>
+<h2 id="format-tidak-mengubah-isi">Format tidak mengubah isi<a class="heading-anchor" href="#format-tidak-mengubah-isi" aria-label="Tautan ke bagian Format tidak mengubah isi">#</a></h2>
+<p>Yang kamu lihat di sel belum tentu yang tersimpan. Ketik <code class="utuh">12.3456</code>, lalu kurangi desimalnya sampai tampil <code class="utuh">12</code>. Nilainya tetap 12,3456, dan itulah yang dipakai semua rumus.</p>
+<p>Akibatnya bisa memalukan di rapat. Tiga angka yang tersimpan 1,4 lalu 1,4 lalu 1,4 tampil sebagai 1, 1, dan 1, sedangkan totalnya 4,2 tampil sebagai 4. Pembaca menjumlahkan 1 + 1 + 1 dan bertanya kenapa hasilnya 4. Dua jalan keluarnya:</p>
+<ul>
+<li>Tulis "angka dibulatkan, jumlahnya bisa berbeda sedikit" di bawah tabel.</li>
+<li>Kalau memang harus cocok, bulatkan nilainya dengan <code class="utuh">=ROUND(A2,0)</code>, lalu jumlahkan hasil pembulatannya.</li>
+</ul>
+<p>Beberapa format buatan sendiri yang berguna. Tekan Ctrl+1, pilih <strong>Custom</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>1250000 tampil sebagai</th>
+<th>Dipakai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="utuh">#,##0</code></td>
+<td>1,250,000</td>
+<td>jumlah biasa</td>
+</tr>
+<tr>
+<td><code class="utuh">"Rp" #,##0</code></td>
+<td>Rp 1,250,000</td>
+<td>uang</td>
+</tr>
+<tr>
+<td><code class="utuh">#,##0.0,,</code></td>
+<td>1.3</td>
+<td>menampilkan dalam juta</td>
+</tr>
+<tr>
+<td><code class="utuh">0.0%</code></td>
+<td></td>
+<td>persentase satu desimal</td>
+</tr>
+<tr>
+<td><code class="utuh">#,##0;[Red]-#,##0</code></td>
+<td>1,250,000</td>
+<td>negatif berwarna merah</td>
+</tr>
+</tbody>
+</table></div>
+<p>Format dalam juta itu yang paling sering menolong. Dua koma di belakangnya membagi tampilan dengan satu juta, sementara nilainya tetap utuh. Tulis "dalam juta rupiah" di judul kolomnya.</p>
+<h2 id="mengunci-lembar-supaya-tidak-rusak">Mengunci lembar supaya tidak rusak<a class="heading-anchor" href="#mengunci-lembar-supaya-tidak-rusak" aria-label="Tautan ke bagian Mengunci lembar supaya tidak rusak">#</a></h2>
+<p>Begitu filemu dipakai orang lain, tiga hal ini mencegah sebagian besar kerusakan:</p>
+<ol>
+<li><strong>Freeze Panes.</strong> Klik sel A2, lalu View &gt; Freeze Panes. Judul kolom tetap terlihat saat digulir ke baris 300.</li>
+<li><strong>Data Validation.</strong> Blok kolomnya, Data &gt; Data Validation &gt; List, isi <code class="utuh">Aktif,Keluar</code>. Orang hanya bisa memilih, jadi tidak ada lagi "aktiv".</li>
+<li><strong>Protect Sheet.</strong> Blok sel yang boleh diisi, Ctrl+1 &gt; Protection, hilangkan centang Locked. Lalu Review &gt; Protect Sheet. Rumusnya aman, isiannya tetap bisa diketik.</li>
+</ol>
+<p>Beri nama pada sel yang penting lewat Name Box di kiri atas. <code class="utuh">=B2*tarif_ppn</code> jauh lebih mudah dibaca daripada <code class="utuh">=B2*$H$1</code>, dan tidak rusak saat barisnya digeser.</p><h2 id="kesalahan-umum-dan-cara-memperbaikinya">Kesalahan umum dan cara memperbaikinya<a class="heading-anchor" href="#kesalahan-umum-dan-cara-memperbaikinya" aria-label="Tautan ke bagian Kesalahan umum dan cara memperbaikinya">#</a></h2>
+<div class="table-wrap tumpuk"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="sel">Total lebih kecil dari seharusnya, tanpa error</span></td>
+<td data-k="Penyebab"><span class="sel">Ada angka tersimpan sebagai teks</span></td>
+<td data-k="Perbaikan"><span class="sel">Cek <code class="utuh">=ISNUMBER(sel)</code>, perbaiki di <span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span></span></td>
+</tr>
+<tr>
+<td><span class="sel">Hasil benar di baris pertama, salah di bawahnya</span></td>
+<td data-k="Penyebab"><span class="sel">Lupa <code class="utuh">$</code> pada sel asumsi</span></td>
+<td data-k="Perbaikan"><span class="sel">Pakai F4: <code class="utuh">$T$1</code></span></td>
+</tr>
+<tr>
+<td><span class="sel">Tanggal tidak bisa dikurangkan</span></td>
+<td data-k="Penyebab"><span class="sel">Tanggal tersimpan sebagai teks</span></td>
+<td data-k="Perbaikan"><span class="sel">Ubah ke tanggal asli (<span class="terkunci">Data cleaning<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span>)</span></td>
+</tr>
+<tr>
+<td><span class="sel">Hasil kalkulasi tidak masuk akal</span></td>
+<td data-k="Penyebab"><span class="sel">Urutan operasi, kurang kurung</span></td>
+<td data-k="Perbaikan"><span class="sel">Tambahkan kurung: <code class="utuh">=(M2+500000)*12</code></span></td>
+</tr>
+<tr>
+<td><span class="sel">Angka berubah jadi <code class="utuh">####</code></span></td>
+<td data-k="Penyebab"><span class="sel">Kolom terlalu sempit</span></td>
+<td data-k="Perbaikan"><span class="sel">Klik dua kali batas kanan header kolom</span></td>
+</tr>
+<tr>
+<td><span class="sel">Filter &quot;hilang&quot; sebagian data</span></td>
+<td data-k="Penyebab"><span class="sel">Ada baris kosong di tengah data</span></td>
+<td data-k="Perbaikan"><span class="sel">Hapus baris kosong, atau ubah jadi Excel Table</span></td>
+</tr>
+<tr>
+<td><span class="sel">Jawaban berbeda dengan kunci</span></td>
+<td data-k="Penyebab"><span class="sel">Lupa menghapus filter sebelum menghitung SUBTOTAL</span></td>
+<td data-k="Perbaikan"><span class="sel">Data &gt; Clear</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="cek-pemahaman">Cek pemahaman<a class="heading-anchor" href="#cek-pemahaman" aria-label="Tautan ke bagian Cek pemahaman">#</a></h2>
+<details>
+<summary><strong>1. Sel menampilkan <code class="utuh">7,800,000</code>. Apa yang sebenarnya tersimpan?</strong></summary>
+
+<p>Angka <code class="utuh">7800000</code>. Koma pemisah ribuan hanya format tampilan. Lihat di formula bar untuk memastikan.</p>
+</details>
+
+<details>
+<summary><strong>2. Rumus <code class="utuh">=M2*(1+T1)</code> disalin ke baris 3. Jadi apa, dan kenapa salah?</strong></summary>
+
+<p>Jadi <code class="utuh">=M3*(1+T2)</code>. T2 kosong, sehingga gaji baris 3 dikali 1 dan tidak naik. Seharusnya <code class="utuh">=M2*(1+$T$1)</code>.</p>
+</details>
+
+<details>
+<summary><strong>3. Kenapa tanggal bisa dikurangkan, sedangkan "27/06/2025" yang rata kiri tidak bisa?</strong></summary>
+
+<p>Tanggal asli adalah angka (nomor urut hari), jadi bisa dihitung. &quot;27/06/2025&quot; yang rata kiri adalah teks yang hanya terlihat seperti tanggal. Excel tidak bisa menghitungnya sampai diubah jadi tanggal asli.</p>
+</details>
+
+<details>
+<summary><strong>4. Filter aktif menampilkan 10 baris, tapi SUM memberi total 300 orang. Rumus apa yang benar?</strong></summary>
+
+<p><code class="utuh">=SUBTOTAL(109, range)</code>. SUM biasa tetap menghitung baris yang tersembunyi.</p>
+</details>
+
+<details>
+<summary><strong>5. Latihan 2.3: angka berapa yang muncul kalau Tanggal_Lahir di D2 diubah ke format General?</strong></summary>
+
+<p>30446, nomor urut hari untuk 10 Mei 1983.</p>
+</details>
+
+<h2 id="ringkasan">Ringkasan<a class="heading-anchor" href="#ringkasan" aria-label="Tautan ke bagian Ringkasan">#</a></h2>
+<ul>
+<li>Lihat <strong>formula bar</strong> untuk tahu isi asli sel.</li>
+<li>Angka rata kanan, teks rata kiri. Tanggal adalah angka.</li>
+<li>Data rapi: satu baris satu pengamatan, satu kolom satu variabel, tanpa merge dan subtotal.</li>
+<li><strong>Ctrl+T</strong> membuat Excel Table yang otomatis meluas.</li>
+<li><code class="utuh">$</code> mengunci alamat saat rumus disalin. Tekan <strong>F4</strong>.</li>
+<li>Taruh angka asumsi di sel sendiri, jangan di dalam rumus.</li>
+<li>Filter aktif? Pakai <strong>SUBTOTAL</strong>, bukan SUM.</li>
+</ul>
+<h2 id="latihan-da-02">Latihan<a class="heading-anchor" href="#latihan-da-02" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<p>Kerjakan di <code class="utuh">latihan-kerja.xlsx</code>. Kunci tidak berupa angka; cek dengan daftar di bawah setiap soal.</p>
+<blockquote>
+<p>Versi dengan cek otomatis ada di <strong>Lembar kerja Excel modul ini</strong> (kotak di atas halaman ini): tipe data, operator, referensi <code class="utuh">$</code>, filter + SUBTOTAL, dan tabel simulasi kenaikan gaji.</p>
+</blockquote>
+<p><strong>2.1</strong> Di sheet Karyawan, ubah data jadi Excel Table bernama <code class="utuh">tblKaryawan</code>. Lakukan juga untuk Rekrutmen (<code class="utuh">tblRekrutmen</code>) dan Survei (<code class="utuh">tblSurvei</code>).</p>
+<ul>
+<li>Cek: saat mengklik sel di data, muncul tab <em>Table Design</em> di ribbon.</li>
+</ul>
+<p><strong>2.2</strong> Tanpa scroll mouse, loncat ke baris terakhir data Karyawan, lalu kembali ke A1.</p>
+<ul>
+<li>Cek: kamu memakai Ctrl+Panah Bawah dan Ctrl+Home.</li>
+</ul>
+<p><strong>2.3</strong> Klik sel <code class="utuh">D2</code> (Tanggal_Lahir). Ubah formatnya ke <em>General</em>. Angka apa yang muncul? Kembalikan formatnya (Ctrl+Z).</p>
+<ul>
+<li>Cek: muncul angka 5 digit. Itulah nomor urut harinya.</li>
+</ul>
+<p><strong>2.4</strong> Filter karyawan <strong>Aktif</strong> di departemen <strong>IT</strong>, lalu urutkan Gaji_Pokok dari terbesar. Siapa yang gajinya paling tinggi?</p>
+<ul>
+<li>Cek: bandingkan dengan jawaban soal 3.x di modul berikutnya; kamu akan menghitung hal serupa pakai rumus.</li>
+</ul>
+<p><strong>2.5</strong> Buat sheet baru bernama <code class="utuh">Simulasi</code>. Di <code class="utuh">B1</code> tulis <code class="utuh">Kenaikan</code>, di <code class="utuh">C1</code> tulis <code class="utuh">5%</code>. Di sheet Karyawan, tambahkan kolom <code class="utuh">Gaji_Baru</code> berisi gaji pokok dinaikkan sesuai persentase di <code class="utuh">Simulasi!C1</code>. Ubah <code class="utuh">C1</code> jadi <code class="utuh">7%</code> dan pastikan seluruh kolom ikut berubah.</p>
+<ul>
+<li>Cek: rumusmu kira-kira <code class="utuh">=M2*(1+Simulasi!$C$1)</code>. Referensi ke sheet lain tetap ikut bergeser saat disalin, jadi <code class="utuh">$</code> tetap wajib. Dengan 5%, baris 2 harus 8,190,000.</li>
+</ul>
+<p><strong>2.6</strong> Tekan <strong>Ctrl + `</strong> di sheet Karyawan. Apa bedanya dengan tampilan biasa? Tekan lagi untuk kembali.</p>
+<p><strong>2.7 (refleksi)</strong> Data latihan ini sudah rapi. Bayangkan atasan mengirim laporan absensi dengan merge cell dan subtotal per departemen. Tulis 3 langkah pertama yang akan kamu lakukan sebelum menganalisisnya.</p>
+<p>Lanjut ke <strong><a href="da-03-excel-rumus-inti.html">Rumus inti</a></strong>.</p>
+</article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="da-02" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Fondasi Excel</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "da-02", "title": "Fondasi Excel", "questions": [{"id": "da-02-01", "q": "Kenapa di Excel dua tanggal bisa dikurangkan untuk mendapat selisih hari?", "options": ["Karena Excel menyimpan tanggal sebagai teks khusus", "Karena tanggal disimpan sebagai angka nomor urut hari", "Karena ada fungsi tersembunyi yang otomatis berjalan", "Karena format tanggal selalu yyyy-mm-dd"], "answer": 1, "explain": "Excel menyimpan tanggal sebagai nomor urut hari (1 Desember 2026 = 46357). Karena itu tanggal bisa dijumlah, dikurang, dan dibandingkan."}, {"id": "da-02-02", "q": "Angka gaji tampil rata kiri dan ada segitiga hijau kecil di pojok sel. Apa risikonya?", "options": ["Tidak ada risiko, hanya tampilan", "Angkanya otomatis dibulatkan", "Angka itu tersimpan sebagai teks, jadi `SUM` bisa mengabaikannya", "Sel itu terkunci oleh pemilik file dan tidak bisa diedit siapa pun"], "answer": 2, "explain": "Angka yang tersimpan sebagai teks diabaikan oleh fungsi seperti SUM. Totalmu bisa salah tanpa ada error. Cek dengan `ISNUMBER`."}, {"id": "da-02-03", "q": "Sebuah sel berisi \"Sales - Jakarta\". Prinsip data rapi (tidy data) mana yang dilanggar?", "options": ["Satu sel berisi satu nilai", "Header hanya satu baris", "Tidak ada baris kosong", "Satu sheet untuk satu jenis data"], "answer": 0, "explain": "Departemen dan kota adalah dua variabel berbeda. Pisahkan menjadi kolom Departemen dan kolom Kota."}, {"id": "da-02-04", "q": "Rumus `=M2*(1+T1)` disalin ke bawah dan hasil di baris berikutnya salah. Kenapa?", "options": ["M2 seharusnya dikunci jadi $M$2", "T1 ikut bergeser jadi T2, T3, dan seterusnya; tulis $T$1", "Rumus perkalian tidak boleh disalin", "Persentase harus ditulis 0.05 di dalam rumus, bukan 5% di sel"], "answer": 1, "explain": "Saat disalin, alamat relatif bergeser. Sel asumsi persentase harus dikunci dengan `$T$1`, sedangkan M2 memang harus bergeser per orang."}, {"id": "da-02-05", "q": "Referensi mana yang kolomnya terkunci, tetapi barisnya tetap ikut bergeser saat disalin ke bawah?", "options": ["`A1`", "`A$1`", "`$A$1`", "`$A1`"], "answer": 3, "explain": "Tanda $ di depan huruf mengunci kolom. Tanda $ di depan angka mengunci baris. `$A1` mengunci kolom A saja."}, {"id": "da-02-06", "q": "Apa keuntungan utama mengubah data menjadi Excel Table (Ctrl+T)?", "options": ["File menjadi lebih kecil", "Tabel otomatis meluas dan rumus kolomnya terisi saat ada baris baru", "Data tidak bisa diubah orang lain", "Semua angka otomatis diformat rupiah, lengkap dengan titik dan komanya"], "answer": 1, "explain": "Excel Table membuat data \"hidup\": baris baru otomatis masuk, rumus terisi ke bawah, dan referensinya mudah dibaca seperti `tblKaryawan[Gaji_Pokok]`."}, {"id": "da-02-07", "q": "Error `#N/A` paling sering berarti...", "options": ["Pembagian dengan nol", "Nama fungsinya salah ketik atau tidak ada", "Nilai yang dicari tidak ditemukan", "Kolom terlalu sempit"], "answer": 2, "explain": "`#N/A` biasanya muncul di lookup saat ID yang dicari tidak ada, atau ada spasi tersembunyi sehingga tidak cocok."}, {"id": "da-02-08", "q": "Setelah memfilter data, kamu ingin menjumlahkan gaji HANYA dari baris yang terlihat. Rumus yang tepat adalah...", "options": ["`=SUBTOTAL(109,M2:M301)`", "`=SUM(M2:M301)`", "`=SUMIF(M2:M301,\">0\")`", "`=AVERAGE(M2:M301)`"], "answer": 0, "explain": "`SUBTOTAL` dengan kode 109 menjumlahkan sambil mengabaikan baris yang tersembunyi. `SUM` biasa tetap menghitung baris yang disembunyikan filter."}, {"id": "da-02-09", "q": "Shortcut apa yang dipakai untuk melompat ke ujung data (misalnya ke baris terakhir) tanpa scroll?", "options": ["Ctrl + D", "Ctrl + Panah", "Alt + =", "F2"], "answer": 1, "explain": "Ctrl + Panah melompat ke ujung blok data. Ctrl + Shift + Panah sekaligus memblok sampai ujung."}, {"id": "da-02-10", "q": "Kenapa angka asumsi seperti \"kenaikan 5%\" sebaiknya ditulis di sel tersendiri, bukan langsung di dalam rumus?", "options": ["Supaya rumus terlihat lebih panjang", "Karena Excel tidak bisa menghitung persen yang ditulis di dalam rumus", "Supaya file bisa dibuka di Google Sheets", "Supaya cukup ubah satu sel dan semua hasil ikut berubah"], "answer": 3, "explain": "Kalau atasan bertanya \"kalau naiknya 7% bagaimana?\", kamu cukup mengubah satu sel. Asumsi yang tertanam di banyak rumus mudah terlewat saat diubah."}, {"id": "da-02-11", "q": "Sel A1 berisi 0,1 + 0,2 dan ditampilkan 0,3. Rumus `=A1=0.3` menghasilkan FALSE. Kenapa?", "options": ["Tanda sama dengannya harus ditulis dua kali untuk pecahan", "Format selnya masih General", "Komputer menyimpan pecahan dengan selisih sangat kecil", "Excel salah menjumlahkan bilangan pecahan"], "answer": 2, "explain": "Untuk membandingkan pecahan, bulatkan dulu dengan ROUND, atau cek apakah selisihnya sangat kecil."}, {"id": "da-02-12", "q": "Tabel karyawan punya kolom \"Jan\", \"Feb\", \"Mar\" berisi jumlah absen. Kenapa ini sulit dianalisis?", "options": ["Nama kolomnya terlalu pendek", "Excel membatasi jumlah kolom bulan", "Absen tidak boleh dicatat per bulan, harus per minggu", "Bulan adalah nilai, seharusnya jadi satu kolom sendiri"], "answer": 3, "explain": "Data rapi: satu kolom untuk bulan, satu kolom untuk jumlahnya. Dengan begitu PivotTable langsung bisa dipakai."}, {"id": "da-02-13", "q": "Kamu mengetik `1-2` di sel dan Excel mengubahnya jadi tanggal. Cara mencegahnya?", "options": ["Matikan perhitungan otomatis", "Tambahkan spasi setelah selesai mengetiknya", "Simpan filenya sebagai .xls", "Ubah format sel jadi Text sebelum mengetik"], "answer": 3, "explain": "Setelah berubah jadi tanggal, nilai aslinya hilang. Formatnya harus diatur sebelum datanya masuk."}, {"id": "da-02-14", "q": "Rumus di D2 adalah `=B2*$C$1`. Setelah disalin ke D5, isinya?", "options": ["`=B5*$C$4`", "`=B5*$C$1`", "`=E5*$C$1`", "`=B2*$C$1`"], "answer": 1, "explain": "B2 bergeser mengikuti baris, sedangkan C1 terkunci oleh dua tanda dolar."}, {"id": "da-02-15", "q": "Rumus `=B$1*$A2` ditarik dua kolom ke kanan dan satu baris ke bawah. Hasilnya?", "options": ["`=D$2*$A3`", "`=D$1*$A3`", "`=B$1*$C3`", "`=D$1*$C2`"], "answer": 1, "explain": "Kolom B bebas jadi D, baris 1 terkunci. Kolom A terkunci, baris 2 bebas jadi 3."}, {"id": "da-02-16", "q": "Kolom gaji tampil `#####`. Artinya?", "options": ["Angkanya terlalu besar untuk dihitung", "Datanya hilang dan harus diketik ulang satu per satu", "Kolomnya terlalu sempit untuk menampilkan angkanya", "Rumusnya membagi dengan nol"], "answer": 2, "explain": "Lebarkan kolomnya dengan klik dua kali di batas kolom. Datanya aman."}, {"id": "da-02-17", "q": "Error `#VALUE!` pada `=C2*1.1` paling mungkin karena...", "options": ["C2 berisi angka nol", "1.1 harus ditulis dengan kurung", "C2 ada di sheet lain", "C2 berisi teks, bukan angka"], "answer": 3, "explain": "Excel tidak bisa mengalikan teks. Cek apakah ada \"Rp\" atau spasi di dalamnya."}, {"id": "da-02-18", "q": "Hasil dari `=2+3*4^2`?", "options": ["80", "146", "400", "50"], "answer": 3, "explain": "Pangkat dulu (16), lalu kali (48), baru tambah (50)."}, {"id": "da-02-19", "q": "Di Excel Table bernama Karyawan, rumus `=[@Gaji]*13` artinya?", "options": ["Gaji di baris ke-13", "Gaji dari tabel lain yang bernama 13", "Gaji di baris yang sama dikali 13", "Total seluruh kolom Gaji dikali 13"], "answer": 2, "explain": "Tanda @ berarti \"baris ini\". Tanpa @, `[Gaji]` berarti seluruh kolom."}, {"id": "da-02-20", "q": "Setelah kolom Nama saja yang diurutkan, gaji tidak lagi cocok dengan orangnya. Apa yang terjadi?", "options": ["Hanya satu kolom yang ikut terurut, kolom lain tetap di tempat", "Rumus gaji menghitung ulang semua barisnya secara otomatis", "Excel mengacak data yang tidak punya judul", "Mengurutkan nama selalu mengubah angka"], "answer": 0, "explain": "Segera batalkan dengan Ctrl+Z. Memakai Excel Table mencegah hal ini karena seluruh baris selalu ikut."}, {"id": "da-02-21", "q": "Kenapa menandai baris penting dengan warna saja bukan ide bagus?", "options": ["Warna membuat file tidak bisa disimpan", "Warna berubah kalau file dikirim", "Excel hanya punya enam warna", "Warna tidak bisa dihitung atau disaring oleh rumus biasa"], "answer": 3, "explain": "Tambahkan kolom berisi keterangannya, misalnya \"Perlu dicek\". Warnanya boleh menyusul lewat Conditional Formatting."}, {"id": "da-02-22", "q": "Sel menampilkan 13%, tapi isinya sebenarnya 0,1267. Kalau dikali 1.000, hasilnya?", "options": ["13.000", "130", "12,67", "126,7"], "answer": 3, "explain": "Format hanya mengubah tampilan. Hitungan tetap memakai isi sel yang sebenarnya."}, {"id": "da-02-23", "q": "Cara tercepat memilih seluruh data yang berdekatan dalam satu tabel?", "options": ["Ctrl + End", "Ctrl + A", "Shift + F3", "Alt + Tab"], "answer": 1, "explain": "Dengan kursor di dalam data, Ctrl+A memilih seluruh daerah yang bersambung. Ctrl+Shift+panah juga bisa."}, {"id": "da-02-24", "q": "Kenapa menggabungkan sel (Merge) di dalam tabel data sebaiknya dihindari?", "options": ["Mengurutkan, menyaring, dan PivotTable jadi bermasalah", "Tabelnya hanya bisa dibuka lagi di Excel versi terbaru", "Tulisannya jadi tidak bisa ditebalkan", "Ukuran file berlipat ganda"], "answer": 0, "explain": "Kalau ingin judul di tengah beberapa kolom, pakai Center Across Selection."}, {"id": "da-02-25", "q": "Rumus `=SUM(B2:B10)` ada di B11. Kamu menyisipkan baris baru tepat di atas B11 dan mengisinya. Risikonya?", "options": ["Excel menampilkan `#REF!`", "Semua angka di atasnya berubah jadi nol", "Baris baru itu bisa tidak ikut terjumlah", "Rumusnya otomatis terhapus"], "answer": 2, "explain": "Periksa rentangnya. Excel Table dengan baris Total menghindari masalah ini."}, {"id": "da-02-26", "q": "Error `#REF!` muncul setelah kamu menghapus satu kolom. Penyebabnya?", "options": ["Kolom yang dihapus berisi teks", "Nama kolomnya sama dengan kolom di sheet lain", "Filenya belum disimpan", "Ada rumus yang merujuk ke kolom yang dihapus"], "answer": 3, "explain": "Batalkan penghapusannya, ubah rumusnya jadi nilai kalau perlu, baru hapus kolomnya."}, {"id": "da-02-27", "q": "Data berisi kolom \"Tanggal Masuk\" dan kamu ingin umur kerja selalu benar. Yang disimpan sebaiknya?", "options": ["Keduanya diketik tangan tiap bulan", "Tahun masuknya saja supaya singkat", "Umur kerjanya, supaya tidak perlu rumus sama sekali", "Tanggal masuknya, umur kerjanya dihitung dengan rumus"], "answer": 3, "explain": "Simpan fakta yang tidak berubah. Yang berubah tiap hari dihitung, bukan diketik."}, {"id": "da-02-28", "q": "Tekan tombol apa di tengah menulis rumus untuk menambah tanda dolar bergantian?", "options": ["F9", "F4", "Ctrl + $", "F2"], "answer": 1, "explain": "F4 berputar dari $A$1, A$1, $A1, lalu kembali ke A1."}, {"id": "da-02-29", "q": "File berisi 20 sheet bulanan dengan bentuk yang sama. Saran terbaik?", "options": ["Gabungkan jadi satu tabel dengan kolom Bulan", "Pisahkan jadi 20 file supaya ringan", "Sembunyikan sheet yang lama", "Tambah satu sheet lagi untuk ringkasan yang diketik tangan"], "answer": 0, "explain": "Satu tabel panjang bisa dijawab satu PivotTable. Dua puluh sheet butuh dua puluh rumus."}, {"id": "da-02-30", "q": "Kamu mengubah tampilan 1234567 jadi 1,2 juta dengan format angka khusus. Apa yang terjadi pada nilainya?", "options": ["Dibulatkan permanen jadi 1.200.000", "Berubah jadi teks", "Terbagi dengan satu juta", "Tidak berubah, hanya tampilannya"], "answer": 3, "explain": "Itu kelebihan format: grafik dan laporan lebih mudah dibaca, tapi hitungannya tetap teliti."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="da-01-apa-itu-data-analyst.html"><span class="pager__hint">Sebelumnya, Beginner</span><span class="pager__title">Apa itu data analyst</span></a><a class="pager__link pager__link--next" href="da-03-excel-rumus-inti.html"><span class="pager__hint">Berikutnya, Beginner</span><span class="pager__title">Rumus inti</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar mandiri. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+</body>
+</html>

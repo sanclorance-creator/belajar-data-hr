@@ -47,8 +47,8 @@ def hitung(e):
     v = eval(e, ns()); return v.item() if hasattr(v, 'item') else v
 def jawab_angka(v, d): return f'{v:,.{d}f}'.replace(',','_').replace('.',',').replace('_','.')
 
-def baca(f):
-    awal, *potong = re.split(r'^@@ (.+)$', f.read_text('utf8'), flags=re.M); soal = []
+def baca(f, saring=str):
+    awal, *potong = re.split(r'^@@ (.+)$', saring(f.read_text('utf8')), flags=re.M); soal = []
     for judul, isi in zip(potong[::2], potong[1::2]):
         s = dict(judul=judul.strip(), isian=[], sql=None, db=None, petunjuk='', bahas='')
         m = re.search(r'^```sql ?(\w*)\n(.*?)^```$', isi, re.S|re.M)

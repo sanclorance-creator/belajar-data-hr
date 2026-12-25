@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mengenal pandas | Python</title>
+  <script type="importmap">{"imports":{"./assets/batu.js":"./assets/batu.js?v=35dd9ed5","./assets/catalog.js":"./assets/catalog.js?v=aa72be03","./assets/jual.js":"./assets/jual.js?v=0179dc73","./assets/lab.js":"./assets/lab.js?v=7e45de99","./assets/latihan.js":"./assets/latihan.js?v=ff4e30f8","./assets/level.js":"./assets/level.js?v=dc5a2625","./assets/naik.js":"./assets/naik.js?v=39bd1712","./assets/page.js":"./assets/page.js?v=1a39e51d","./assets/periksa.js":"./assets/periksa.js?v=9b63fcb9","./assets/pindah.js":"./assets/pindah.js?v=fc21dd3a","./assets/praktik.js":"./assets/praktik.js?v=aa9a2665","./assets/progress-core.js":"./assets/progress-core.js?v=7d00fd6b","./assets/quiz-core.js":"./assets/quiz-core.js?v=24987825","./assets/quiz.js":"./assets/quiz.js?v=0e6e9353","./assets/store.js":"./assets/store.js?v=0d415590","./assets/ui.js":"./assets/ui.js?v=89f36dc1"}}</script>
+  <meta name="description" content="Membuka file Excel dengan pandas, memilih kolom, menyaring baris, dan membuat kolom baru.">
+  <meta name="theme-color" content="#070808">
+  <meta name="color-scheme" content="dark">
+  <script>try{if(localStorage.getItem('bdh:info-hp'))document.documentElement.classList.add('info-tutup');}catch(e){}</script>
+  <script src="assets/pindah.js?v=fc21dd3a"></script>
+  <link rel="preload" href="assets/fonts/gantari-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/diagrams.css?v=c16e37d0">
+  <link rel="stylesheet" href="assets/batu.css?v=16b54f1d">
+  <link rel="stylesheet" href="assets/jual.css?v=24083744">
+  <link rel="canonical" href="https://belajar.santosaacademy.online/py-02-pandas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Belajar Data &amp; HR">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Mengenal pandas | Python">
+  <meta property="og:description" content="Membuka file Excel dengan pandas, memilih kolom, menyaring baris, dan membuat kolom baru.">
+  <meta property="og:url" content="https://belajar.santosaacademy.online/py-02-pandas.html">
+  <meta property="og:image" content="https://belajar.santosaacademy.online/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg?v=5f2ca208" type="image/svg+xml">
+  <link rel="modulepreload" href="assets/progress-core.js?v=7d00fd6b"><link rel="modulepreload" href="assets/store.js?v=0d415590"><link rel="modulepreload" href="assets/catalog.js?v=aa72be03"><link rel="modulepreload" href="assets/level.js?v=dc5a2625"><link rel="modulepreload" href="assets/batu.js?v=35dd9ed5">
+  <script type="module" src="assets/ui.js?v=89f36dc1" blocking="render"></script>
+  <script type="module" src="assets/page.js?v=1a39e51d" blocking="render"></script>
+  <link rel="modulepreload" href="assets/quiz-core.js?v=24987825"><script type="module" src="assets/quiz.js?v=0e6e9353" blocking="render"></script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href*='.html']"},{"not":{"selector_matches":"a[href^='http'], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-page="py-02-pandas" data-jalur="py" data-minutes="80">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <div class="drawer-backdrop" id="nav-backdrop"></div>
+  <aside class="sidebar" id="course-drawer" aria-label="Daftar materi">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+      <button type="button" class="icon-btn" id="nav-close" aria-label="Tutup daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <nav class="app-nav" aria-label="Halaman utama"><a class="app-nav__link" data-nav="home" href="index.html">Beranda</a><a class="app-nav__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="app-nav__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="app-nav__link" data-nav="progres" href="progres.html">Progres</a><a class="app-nav__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+    <div class="sidebar__search"><label class="sr-only" for="module-filter">Cari modul</label><div class="search-field"><svg class="search-field__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.6"/><path d="M10.75 10.75L13.75 13.75" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="module-filter" class="search-field__input" placeholder="Cari modul" autocomplete="off" spellcheck="false"><kbd class="search-field__kbd" aria-hidden="true">/</kbd></div></div>
+    <div class="sidebar__scroll"><nav class="side-nav" aria-label="Daftar materi"><ul class="side-nav__list"><li><a class="side-nav__link" href="00-mulai-di-sini.html" data-slug="00-mulai-di-sini"><span class="side-nav__code"></span><span class="side-nav__label">Cara main</span></a></li><li><a class="side-nav__link" href="kunci-jawaban.html" data-slug="kunci-jawaban"><span class="side-nav__code"></span><span class="side-nav__label">Kunci jawaban</span></a></li></ul><p class="side-nav__group" data-jalur="da"><span class="side-nav__group-name">Excel</span><span class="side-nav__count" data-count-for="da">0/3</span></p><ul class="side-nav__list" data-jalur="da"><li><a class="side-nav__link" href="da-01-apa-itu-data-analyst.html" data-slug="da-01-apa-itu-data-analyst"><span class="side-nav__code">1.1</span><span class="side-nav__label">Apa itu data analyst</span></a></li><li><a class="side-nav__link" href="da-02-excel-fondasi.html" data-slug="da-02-excel-fondasi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Fondasi Excel</span></a></li><li><a class="side-nav__link" href="da-03-excel-rumus-inti.html" data-slug="da-03-excel-rumus-inti"><span class="side-nav__code">1.3</span><span class="side-nav__label">Rumus inti</span></a></li></ul><p class="side-nav__group" data-jalur="sq"><span class="side-nav__group-name">SQL</span><span class="side-nav__count" data-count-for="sq">0/3</span></p><ul class="side-nav__list" data-jalur="sq"><li><a class="side-nav__link" href="sq-01-mengambil-data.html" data-slug="sq-01-mengambil-data"><span class="side-nav__code">1.1</span><span class="side-nav__label">Mengambil data</span></a></li><li><a class="side-nav__link" href="sq-02-meringkas-data.html" data-slug="sq-02-meringkas-data"><span class="side-nav__code">1.2</span><span class="side-nav__label">Meringkas data</span></a></li><li><a class="side-nav__link" href="sq-05-teks-tanggal-kosong.html" data-slug="sq-05-teks-tanggal-kosong"><span class="side-nav__code">1.3</span><span class="side-nav__label">Teks, tanggal, nilai kosong</span></a></li></ul><p class="side-nav__group" data-jalur="py"><span class="side-nav__group-name">Python</span><span class="side-nav__count" data-count-for="py">0/3</span></p><ul class="side-nav__list" data-jalur="py"><li><a class="side-nav__link" href="py-01-dasar-python.html" data-slug="py-01-dasar-python"><span class="side-nav__code">1.1</span><span class="side-nav__label">Dasar Python</span></a></li><li><a class="side-nav__link" href="py-05-logika-fungsi-error.html" data-slug="py-05-logika-fungsi-error"><span class="side-nav__code">1.2</span><span class="side-nav__label">Logika, fungsi, dan error</span></a></li><li><a class="side-nav__link is-current" aria-current="page" href="py-02-pandas.html" data-slug="py-02-pandas"><span class="side-nav__code">1.3</span><span class="side-nav__label">Mengenal pandas</span></a></li></ul><p class="side-nav__group" data-jalur="hr"><span class="side-nav__group-name">HR</span><span class="side-nav__count" data-count-for="hr">0/3</span></p><ul class="side-nav__list" data-jalur="hr"><li><a class="side-nav__link" href="hr-01-peta-dunia-hr.html" data-slug="hr-01-peta-dunia-hr"><span class="side-nav__code">1.1</span><span class="side-nav__label">Peta dunia HR</span></a></li><li><a class="side-nav__link" href="hr-02-rekrutmen-dan-seleksi.html" data-slug="hr-02-rekrutmen-dan-seleksi"><span class="side-nav__code">1.2</span><span class="side-nav__label">Rekrutmen &amp; seleksi</span></a></li><li><a class="side-nav__link" href="hr-03-onboarding-dan-pengembangan.html" data-slug="hr-03-onboarding-dan-pengembangan"><span class="side-nav__code">1.3</span><span class="side-nav__label">Onboarding &amp; pengembangan</span></a></li></ul></nav><p class="side-nav__lagi">36 modul lagi dan 12 modul Power BI ada di <a href="index.html#lengkap">versi lengkap</a>.</p><p class="side-nav__empty" id="module-filter-empty" hidden>Tidak ada modul yang cocok</p></div>
+    <div class="sidebar__foot" id="nav-progress">Progres tersimpan di perangkat ini</div>
+  </aside>
+  <div class="app-workspace">
+    <header class="topbar">
+      <div class="topbar__isi">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Belajar Data &amp; HR</a>
+        <nav class="menu" aria-label="Halaman utama"><a class="menu__link" data-nav="home" href="index.html">Beranda</a><a class="menu__link" data-nav="lembar-kerja" href="lembar-kerja.html">Lembar kerja</a><a class="menu__link" data-nav="ujian" href="ujian.html">Ujian</a><a class="menu__link" data-nav="progres" href="progres.html">Progres</a><a class="menu__link" data-nav="unduhan" href="unduhan.html">Unduhan</a></nav>
+        <div class="topbar__kanan">
+          <span class="topbar__reading" id="reading-time" hidden></span>
+          <a class="topbar__ajakan" href="index.html#lengkap">Versi lengkap</a>
+          <button type="button" class="icon-btn tombol-laci" id="nav-toggle" aria-expanded="false" aria-controls="course-drawer" aria-label="Buka daftar materi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H10.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Materi</span></button>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
+    </header>
+    <aside class="info-hp" id="info-hp" aria-label="Catatan untuk layar kecil"><p><b>Paling nyaman dibuka di laptop.</b> Di HP kamu tetap bisa membaca materi dan mengerjakan kuis. Latihan Excel dan kodenya butuh layar lebar.</p><button type="button">Oke</button></aside>
+    <main id="main-content" tabindex="-1">
+<header class="bab"><div class="wadah bab__isi"><div><nav class="jejak" aria-label="Posisi"><a href="python.html">Python</a><span>Beginner</span><span>Modul 3 dari 3</span></nav><h1>Mengenal pandas</h1><p class="bab__lead">Membuka file Excel latihan dengan Python, memeriksanya, memilih kolom dan baris, mengurutkan, dan membuat kolom baru. Semuanya hal yang sudah bisa kamu lakukan di Excel, sekarang dalam bentuk kode yang bisa diulang.</p><div class="bab__bisa"><p>Setelah modul ini kamu bisa</p><ul><li>Membuka file Excel dan CSV</li><li>Memilih kolom dan menyaring baris</li><li>Membuat kolom baru dari kolom lama</li></ul></div><p class="bab__info">Sekitar 1 jam 20 menit, sudah termasuk latihan dan kuis.</p></div><div class="bab__batu"><span class="batu" data-batu-untuk="py"><img class="batu__siang" src="assets/batu/wonogiri-0.webp" width="720" height="720" alt="" decoding="async"><span class="batu__jendela"><img class="batu__senter" src="assets/batu/wonogiri-0-senter.webp" width="720" height="720" alt="" decoding="async"></span></span><p><b data-tahap-untuk="py">Bongkahan</b><br><span data-langkah-untuk="py">0 dari 32 langkah Python</span></p></div></div></header>
+<div class="lembar baca"><div class="baca__kisi"><aside aria-label="Daftar isi"><div class="toc-shell" id="toc-shell"><button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-body"><span>Di halaman ini</span><svg class="toc-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.6"/></svg></button><nav class="toc" id="toc-body" aria-label="Di halaman ini"><p class="toc__title">Di halaman ini</p><ol class="toc__list"><li><a class="toc__link" href="#kenapa-repot-repot-kalau-excel-sudah-bisa">Kenapa repot-repot, kalau Excel sudah bisa?</a></li><li><a class="toc__link" href="#membuka-file">Membuka file</a></li><li><a class="toc__link" href="#kenalan-dulu-dengan-datanya">Kenalan dulu dengan datanya</a></li><li><a class="toc__link" href="#memilih-kolom">Memilih kolom</a></li><li><a class="toc__link" href="#menyaring-baris">Menyaring baris</a></li><li><a class="toc__link" href="#mengurutkan">Mengurutkan</a></li><li><a class="toc__link" href="#membuat-kolom-baru">Membuat kolom baru</a></li><li><a class="toc__link" href="#loc-baris-dan-kolom-sekaligus">loc: baris dan kolom sekaligus</a></li><li><a class="toc__link" href="#membuka-csv-gaya-indonesia">Membuka CSV gaya Indonesia</a></li><li><a class="toc__link" href="#menyimpan-hasil">Menyimpan hasil</a></li><li><a class="toc__link" href="#kesalahan-yang-paling-sering">Kesalahan yang paling sering</a></li><li><a class="toc__link" href="#latihan">Latihan</a></li><li><a class="toc__link" href="#kuis">Kuis</a></li></ol></nav></div></aside><div><article class="prose"><h2 id="kenapa-repot-repot-kalau-excel-sudah-bisa">Kenapa repot-repot, kalau Excel sudah bisa?<a class="heading-anchor" href="#kenapa-repot-repot-kalau-excel-sudah-bisa" aria-label="Tautan ke bagian Kenapa repot-repot, kalau Excel sudah bisa?">#</a></h2>
+<p>Untuk pertanyaan sekali jawab, Excel sering lebih cepat. pandas mulai unggul ketika:</p>
+<ul>
+<li>laporan yang sama dibuat <strong>setiap bulan</strong> dengan data baru,</li>
+<li>datanya terlalu besar untuk Excel (batas satu sheet 1.048.576 baris),</li>
+<li>kamu perlu <strong>menunjukkan langkahnya</strong>. Kode adalah catatan lengkap dari data mentah sampai hasil.</li>
+</ul>
+<h2 id="membuka-file">Membuka file<a class="heading-anchor" href="#membuka-file" aria-label="Tautan ke bagian Membuka file">#</a></h2>
+<p>Sel pertama di notebook sudah mengunduh <code>latihan-people-analytics.xlsx</code> ke Colab, jadi kamu cukup menulis namanya. pandas biasa dipanggil dengan nama pendek <code class="utuh">pd</code>:</p>
+<div class="py"><pre><code class="language-python"><span class="k-kn">import</span><span class="k-w"> </span><span class="k-nn">pandas</span><span class="k-w"> </span><span class="k-k">as</span><span class="k-w"> </span><span class="k-nn">pd</span>
+
+<span class="k-n">df</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-s2">"latihan-people-analytics.xlsx"</span><span class="k-p">,</span> <span class="k-n">sheet_name</span><span class="k-o">=</span><span class="k-s2">"Karyawan"</span><span class="k-p">)</span>
+<span class="k-n">df</span><span class="k-p">[[</span><span class="k-s2">"ID"</span><span class="k-p">,</span> <span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"Level"</span><span class="k-p">,</span> <span class="k-s2">"Status"</span><span class="k-p">,</span> <span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">()</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>ID</th>
+      <th>Nama</th>
+      <th>Departemen</th>
+      <th>Level</th>
+      <th>Status</th>
+      <th>Gaji_Pokok</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>KRY-0001</td>
+      <td>Ayu Santoso</td>
+      <td>HR</td>
+      <td>Staff</td>
+      <td>Keluar</td>
+      <td>7800000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>KRY-0002</td>
+      <td>Nadia Wijaya</td>
+      <td>Marketing</td>
+      <td>Staff</td>
+      <td>Keluar</td>
+      <td>8850000</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>KRY-0003</td>
+      <td>Agus Purnomo</td>
+      <td>Operasional</td>
+      <td>Staff</td>
+      <td>Aktif</td>
+      <td>6400000</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>KRY-0004</td>
+      <td>Bayu Purnomo</td>
+      <td>Operasional</td>
+      <td>Staff</td>
+      <td>Keluar</td>
+      <td>4450000</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>KRY-0005</td>
+      <td>Lukman Sinaga</td>
+      <td>Keuangan</td>
+      <td>Staff</td>
+      <td>Aktif</td>
+      <td>7500000</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 650 196" role="img" aria-label="DataFrame berisi index 0 sampai 3 dan tiga kolom. Kolom Departemen disorot sebagai Series."><defs><marker id="pn12" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><text class="g-tb" x="150" y="16" text-anchor="start">df</text><rect class="g-w3" x="150" y="54" width="30" height="24" rx="2"/><text class="g-tm" x="165" y="70" text-anchor="middle">0</text><rect class="g-w3" x="150" y="80" width="30" height="24" rx="2"/><text class="g-tm" x="165" y="96" text-anchor="middle">1</text><rect class="g-w3" x="150" y="106" width="30" height="24" rx="2"/><text class="g-tm" x="165" y="122" text-anchor="middle">2</text><rect class="g-w3" x="150" y="132" width="30" height="24" rx="2"/><text class="g-tm" x="165" y="148" text-anchor="middle">3</text><rect class="g-kep" x="184" y="28" width="114" height="24" rx="2"/><text class="g-tk" x="192" y="44.5" text-anchor="start">Nama</text><rect class="g-kep" x="300" y="28" width="104" height="24" rx="2"/><text class="g-tk" x="308" y="44.5" text-anchor="start">Departemen</text><rect class="g-kep" x="406" y="28" width="94" height="24" rx="2"/><text class="g-tk" x="414" y="44.5" text-anchor="start">Gaji_Pokok</text><g class="g"><rect class="g-sel" x="184" y="54" width="114" height="24" rx="2"/><text class="g-tm" x="192" y="70.5" text-anchor="start">Ayu Santoso</text></g><g class="g"><rect class="g-pil" x="300" y="54" width="104" height="24" rx="2"/><text class="g-tm" x="308" y="70.5" text-anchor="start">HR</text></g><g class="g"><rect class="g-sel" x="406" y="54" width="94" height="24" rx="2"/><text class="g-tm" x="414" y="70.5" text-anchor="start">7800000</text></g><g class="g"><rect class="g-sel" x="184" y="80" width="114" height="24" rx="2"/><text class="g-tm" x="192" y="96.5" text-anchor="start">Nadia Wijaya</text></g><g class="g"><rect class="g-pil" x="300" y="80" width="104" height="24" rx="2"/><text class="g-tm" x="308" y="96.5" text-anchor="start">Marketing</text></g><g class="g"><rect class="g-sel" x="406" y="80" width="94" height="24" rx="2"/><text class="g-tm" x="414" y="96.5" text-anchor="start">8850000</text></g><g class="g"><rect class="g-sel" x="184" y="106" width="114" height="24" rx="2"/><text class="g-tm" x="192" y="122.5" text-anchor="start">Agus Purnomo</text></g><g class="g"><rect class="g-pil" x="300" y="106" width="104" height="24" rx="2"/><text class="g-tm" x="308" y="122.5" text-anchor="start">Operasional</text></g><g class="g"><rect class="g-sel" x="406" y="106" width="94" height="24" rx="2"/><text class="g-tm" x="414" y="122.5" text-anchor="start">6400000</text></g><g class="g"><rect class="g-sel" x="184" y="132" width="114" height="24" rx="2"/><text class="g-tm" x="192" y="148.5" text-anchor="start">Bayu Purnomo</text></g><g class="g"><rect class="g-pil" x="300" y="132" width="104" height="24" rx="2"/><text class="g-tm" x="308" y="148.5" text-anchor="start">Operasional</text></g><g class="g"><rect class="g-sel" x="406" y="132" width="94" height="24" rx="2"/><text class="g-tm" x="414" y="148.5" text-anchor="start">4450000</text></g><text class="g-tb" x="0" y="98" text-anchor="start">index</text><text class="g-ts" x="0" y="116" text-anchor="start">nomor baris,</text><text class="g-ts" x="0" y="132" text-anchor="start">mulai dari 0</text><path class="g-pan" d="M84 104H142" marker-end="url(#pn12)"/><text class="g-tb" x="526" y="42" text-anchor="start">nama kolom</text><path class="g-pan" d="M518 40H506" marker-end="url(#pn12)"/><text class="g-tm" x="526" y="98" text-anchor="start">df[&#x27;Departemen&#x27;]</text><text class="g-ts" x="526" y="116" text-anchor="start">satu kolom = Series</text><path class="g-gar" d="M353 184V164" marker-end="url(#pn12)"/><path class="g-gar" d="M353 184H560V126"/></svg></div><figcaption>DataFrame adalah tabel seperti satu sheet Excel. Bedanya, kolom dipanggil dengan namanya, bukan dengan huruf A, B, C.</figcaption></figure>
+<p><code class="utuh">df</code> adalah singkatan dari <em>DataFrame</em>, sebutan pandas untuk tabel. <code class="utuh">head()</code> menampilkan 5 baris pertama. Untuk file milikmu sendiri, unggah dulu lewat ikon folder di sisi kiri Colab.</p>
+<h2 id="kenalan-dulu-dengan-datanya">Kenalan dulu dengan datanya<a class="heading-anchor" href="#kenalan-dulu-dengan-datanya" aria-label="Tautan ke bagian Kenalan dulu dengan datanya">#</a></h2>
+<p>Jangan langsung menghitung. Tiga pertanyaan pertama untuk setiap data baru: seberapa besar, apa saja kolomnya, dan mana yang bolong?</p>
+<div class="py"><pre><code class="language-python"><span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-o">.</span><span class="k-n">shape</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Status"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">())</span></code></pre><div class="py__hasil"><pre class="py__teks">(300, 17)
+Status
+Aktif     179
+Keluar    121
+Name: count, dtype: int64</pre></div></div>
+<p><code class="utuh">shape</code> memberi jumlah baris dan kolom. <code class="utuh">value_counts()</code> menghitung tiap nilai: 179 aktif dan 121 keluar, sama dengan hasil Excel.</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">kosong</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-o">.</span><span class="k-n">isna</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">()</span>
+<span class="k-n">kosong</span><span class="k-p">[</span><span class="k-n">kosong</span> <span class="k-o">&gt;</span> <span class="k-mi">0</span><span class="k-p">]</span></code></pre><div class="py__hasil"><pre class="py__teks">Tanggal_Keluar        179
+Alasan_Keluar         179
+Hari_Absen_2026        96
+Jam_Pelatihan_2026     96
+dtype: int64</pre></div></div>
+<p>Tanggal dan alasan keluar kosong untuk 179 orang yang masih bekerja, jadi itu wajar. Di pandas, sel kosong tampil sebagai <code class="utuh">NaN</code> (angka atau teks) atau <code class="utuh">NaT</code> (tanggal).</p>
+<p>Untuk ringkasan angka sekaligus, pakai <code class="utuh">describe()</code>:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">df</span><span class="k-p">[[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">,</span> <span class="k-s2">"Rating_Kinerja"</span><span class="k-p">,</span> <span class="k-s2">"Skor_Engagement"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">describe</span><span class="k-p">()</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">(</span><span class="k-mi">2</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Gaji_Pokok</th>
+      <th>Rating_Kinerja</th>
+      <th>Skor_Engagement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>300.00</td>
+      <td>300.00</td>
+      <td>300.00</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>10335000.00</td>
+      <td>3.13</td>
+      <td>3.49</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>6060444.56</td>
+      <td>0.88</td>
+      <td>0.64</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>4450000.00</td>
+      <td>1.00</td>
+      <td>1.70</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>6837500.00</td>
+      <td>3.00</td>
+      <td>3.10</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>8525000.00</td>
+      <td>3.00</td>
+      <td>3.40</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>11125000.00</td>
+      <td>4.00</td>
+      <td>3.90</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>42750000.00</td>
+      <td>5.00</td>
+      <td>5.00</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<h2 id="memilih-kolom">Memilih kolom<a class="heading-anchor" href="#memilih-kolom" aria-label="Tautan ke bagian Memilih kolom">#</a></h2>
+<div class="py"><pre><code class="language-python"><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">0             HR
+1      Marketing
+2    Operasional
+Name: Departemen, dtype: str</pre></div></div>
+<div class="py"><pre><code class="language-python"><span class="k-n">df</span><span class="k-p">[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Kota"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Nama</th>
+      <th>Kota</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Ayu Santoso</td>
+      <td>Jakarta</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Nadia Wijaya</td>
+      <td>Surabaya</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Agus Purnomo</td>
+      <td>Bandung</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Satu kurung siku menghasilkan satu kolom (<em>Series</em>). Dua kurung siku menghasilkan tabel, karena yang kamu berikan adalah sebuah <strong>list</strong> nama kolom.</p>
+<h2 id="menyaring-baris">Menyaring baris<a class="heading-anchor" href="#menyaring-baris" aria-label="Tautan ke bagian Menyaring baris">#</a></h2>
+<figure class="gambar"><div class="gambar__gulir"><svg viewBox="0 0 650 166" role="img" aria-label="Kolom Status dibandingkan dengan Aktif menghasilkan True dan False, lalu hanya baris True yang diambil."><defs><marker id="pn13" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="g-ujung" d="M0 0L10 5L0 10z"/></marker></defs><text class="g-tb" x="0" y="16" text-anchor="start">df</text><rect class="g-kep" x="0" y="28" width="78" height="24" rx="2"/><text class="g-tk" x="8" y="44.5" text-anchor="start">Nama</text><rect class="g-kep" x="80" y="28" width="74" height="24" rx="2"/><text class="g-tk" x="88" y="44.5" text-anchor="start">Status</text><g class="g"><rect class="g-sel" x="0" y="54" width="78" height="24" rx="2"/><text class="g-tm" x="8" y="70.5" text-anchor="start">Ayu</text></g><g class="g"><rect class="g-sel" x="80" y="54" width="74" height="24" rx="2"/><text class="g-tm" x="88" y="70.5" text-anchor="start">Keluar</text></g><g class="g"><rect class="g-sel" x="0" y="80" width="78" height="24" rx="2"/><text class="g-tm" x="8" y="96.5" text-anchor="start">Agus</text></g><g class="g"><rect class="g-sel" x="80" y="80" width="74" height="24" rx="2"/><text class="g-tm" x="88" y="96.5" text-anchor="start">Aktif</text></g><g class="g"><rect class="g-sel" x="0" y="106" width="78" height="24" rx="2"/><text class="g-tm" x="8" y="122.5" text-anchor="start">Lukman</text></g><g class="g"><rect class="g-sel" x="80" y="106" width="74" height="24" rx="2"/><text class="g-tm" x="88" y="122.5" text-anchor="start">Aktif</text></g><g class="g"><rect class="g-sel" x="0" y="132" width="78" height="24" rx="2"/><text class="g-tm" x="8" y="148.5" text-anchor="start">Reza</text></g><g class="g"><rect class="g-sel" x="80" y="132" width="74" height="24" rx="2"/><text class="g-tm" x="88" y="148.5" text-anchor="start">Keluar</text></g><path class="g-pan" d="M164 92H222" marker-end="url(#pn13)"/><text class="g-tm" x="234" y="16" text-anchor="start">df[&#x27;Status&#x27;] == &#x27;Aktif&#x27;</text><rect class="g-sel" x="234" y="54" width="90" height="24" rx="2"/><text class="g-tm" x="279" y="70" text-anchor="middle">False</text><rect class="g-pil" x="234" y="80" width="90" height="24" rx="2"/><text class="g-tm" x="279" y="96" text-anchor="middle">True</text><rect class="g-pil" x="234" y="106" width="90" height="24" rx="2"/><text class="g-tm" x="279" y="122" text-anchor="middle">True</text><rect class="g-sel" x="234" y="132" width="90" height="24" rx="2"/><text class="g-tm" x="279" y="148" text-anchor="middle">False</text><path class="g-pan" d="M334 92H438" marker-end="url(#pn13)"/><text class="g-tm" x="450" y="16" text-anchor="start">df[df[&#x27;Status&#x27;] == &#x27;Aktif&#x27;]</text><rect class="g-kep" x="450" y="28" width="78" height="24" rx="2"/><text class="g-tk" x="458" y="44.5" text-anchor="start">Nama</text><rect class="g-kep" x="530" y="28" width="74" height="24" rx="2"/><text class="g-tk" x="538" y="44.5" text-anchor="start">Status</text><g class="g"><rect class="g-pil" x="450" y="54" width="78" height="24" rx="2"/><text class="g-tm" x="458" y="70.5" text-anchor="start">Agus</text></g><g class="g"><rect class="g-pil" x="530" y="54" width="74" height="24" rx="2"/><text class="g-tm" x="538" y="70.5" text-anchor="start">Aktif</text></g><g class="g"><rect class="g-pil" x="450" y="80" width="78" height="24" rx="2"/><text class="g-tm" x="458" y="96.5" text-anchor="start">Lukman</text></g><g class="g"><rect class="g-pil" x="530" y="80" width="74" height="24" rx="2"/><text class="g-tm" x="538" y="96.5" text-anchor="start">Aktif</text></g><text class="g-ts" x="450" y="130" text-anchor="start">Hanya baris True yang lolos.</text></svg></div><figcaption>Menyaring di pandas selalu dua langkah: buat deretan True/False, lalu pakai deretan itu sebagai saringan.</figcaption></figure>
+<div class="py"><pre><code class="language-python"><span class="k-n">aktif</span> <span class="k-o">=</span> <span class="k-n">df</span><span class="k-p">[</span><span class="k-n">df</span><span class="k-p">[</span><span class="k-s2">"Status"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Aktif"</span><span class="k-p">]</span>
+<span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">179</pre></div></div>
+<p>Perbandingan memakai <strong>dua</strong> tanda sama dengan. Satu tanda <code class="utuh">=</code> berarti menyimpan.</p>
+<p>Untuk beberapa syarat sekaligus, pakai <code class="utuh">&amp;</code> (dan) atau <code class="utuh">|</code> (atau). Setiap syarat <strong>wajib</strong> diapit kurung:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">pilih</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"IT"</span><span class="k-p">)</span>
+              <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]</span> <span class="k-o">&gt;=</span> <span class="k-mi">15_000_000</span><span class="k-p">)]</span>
+<span class="k-n">pilih</span><span class="k-p">[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Level"</span><span class="k-p">,</span> <span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Nama</th>
+      <th>Level</th>
+      <th>Gaji_Pokok</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>39</th>
+      <td>Maya Mahendra</td>
+      <td>Supervisor</td>
+      <td>15050000</td>
+    </tr>
+    <tr>
+      <th>191</th>
+      <td>Yuni Susanto</td>
+      <td>Supervisor</td>
+      <td>16950000</td>
+    </tr>
+    <tr>
+      <th>249</th>
+      <td>Bagas Harahap</td>
+      <td>Manager</td>
+      <td>25850000</td>
+    </tr>
+    <tr>
+      <th>267</th>
+      <td>Rara Mahendra</td>
+      <td>Supervisor</td>
+      <td>17400000</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<div class="table-wrap tumpuk"><table>
+<thead>
+<tr>
+<th>Keperluan</th>
+<th>pandas</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="sel">Salah satu dari daftar</span></td>
+<td data-k="pandas"><span class="sel"><code>df["Kota"].isin(<wbr>["Bandung", "Medan"])</code></span></td>
+<td data-k="SQL"><span class="sel"><code>kota IN (<wbr>'Bandung', 'Medan')</code></span></td>
+</tr>
+<tr>
+<td><span class="sel">Rentang</span></td>
+<td data-k="pandas"><span class="sel"><code>df["Rating_Kinerja"].between(<wbr>4, 5)</code></span></td>
+<td data-k="SQL"><span class="sel"><code class="utuh">BETWEEN 4 AND 5</code></span></td>
+</tr>
+<tr>
+<td><span class="sel">Mengandung teks</span></td>
+<td data-k="pandas"><span class="sel"><code>df["Nama"].str.startswith(<wbr>"Ayu")</code></span></td>
+<td data-k="SQL"><span class="sel"><code class="utuh">LIKE 'Ayu%'</code></span></td>
+</tr>
+<tr>
+<td><span class="sel">Kosong</span></td>
+<td data-k="pandas"><span class="sel"><code>df["Tanggal_Keluar"].isna(<wbr>)</code></span></td>
+<td data-k="SQL"><span class="sel"><code class="utuh">IS NULL</code></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mengurutkan">Mengurutkan<a class="heading-anchor" href="#mengurutkan" aria-label="Tautan ke bagian Mengurutkan">#</a></h2>
+<div class="py"><pre><code class="language-python"><span class="k-n">urut</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">(</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">,</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">urut</span><span class="k-p">[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">5</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Nama</th>
+      <th>Departemen</th>
+      <th>Gaji_Pokok</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>89</th>
+      <td>Hendra Sembiring</td>
+      <td>Keuangan</td>
+      <td>42750000</td>
+    </tr>
+    <tr>
+      <th>289</th>
+      <td>Putri Harahap</td>
+      <td>Marketing</td>
+      <td>39050000</td>
+    </tr>
+    <tr>
+      <th>150</th>
+      <td>Mega Wibowo</td>
+      <td>Keuangan</td>
+      <td>36300000</td>
+    </tr>
+    <tr>
+      <th>154</th>
+      <td>Bagas Ramadhan</td>
+      <td>Operasional</td>
+      <td>32900000</td>
+    </tr>
+    <tr>
+      <th>87</th>
+      <td>Rizky Saputra</td>
+      <td>Marketing</td>
+      <td>27800000</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p><code class="utuh">ascending=False</code> berarti dari besar ke kecil, sama dengan <code class="utuh">DESC</code> di SQL. Angka di paling kiri adalah index asli, jadi urutannya ikut teracak. Itu normal.</p>
+<h2 id="membuat-kolom-baru">Membuat kolom baru<a class="heading-anchor" href="#membuat-kolom-baru" aria-label="Tautan ke bagian Membuat kolom baru">#</a></h2>
+<p>Rumus berlaku untuk seluruh kolom sekaligus. Tidak ada yang perlu ditarik ke bawah.</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">aktif</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">copy</span><span class="k-p">()</span>
+<span class="k-n">hari_ini</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">Timestamp</span><span class="k-p">(</span><span class="k-s2">"2026-12-01"</span><span class="k-p">)</span>
+
+<span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Masa_Kerja"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">hari_ini</span> <span class="k-o">-</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">days</span> <span class="k-o">/</span> <span class="k-mf">365.25</span>
+<span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Gaji_Juta"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]</span> <span class="k-o">/</span> <span class="k-mi">1_000_000</span>
+
+<span class="k-n">lihat</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Tanggal_Masuk"</span><span class="k-p">,</span> <span class="k-s2">"Masa_Kerja"</span><span class="k-p">,</span> <span class="k-s2">"Gaji_Juta"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">4</span><span class="k-p">)</span>
+<span class="k-n">lihat</span><span class="k-o">.</span><span class="k-n">round</span><span class="k-p">({</span><span class="k-s2">"Masa_Kerja"</span><span class="k-p">:</span> <span class="k-mi">1</span><span class="k-p">,</span> <span class="k-s2">"Gaji_Juta"</span><span class="k-p">:</span> <span class="k-mi">1</span><span class="k-p">})</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Nama</th>
+      <th>Tanggal_Masuk</th>
+      <th>Masa_Kerja</th>
+      <th>Gaji_Juta</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2</th>
+      <td>Agus Purnomo</td>
+      <td>2019-02-19</td>
+      <td>7.8</td>
+      <td>6.4</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Lukman Sinaga</td>
+      <td>2023-04-09</td>
+      <td>3.6</td>
+      <td>7.5</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Andi Siregar</td>
+      <td>2020-03-01</td>
+      <td>6.8</td>
+      <td>15.4</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Hana Siregar</td>
+      <td>2026-10-23</td>
+      <td>0.1</td>
+      <td>8.6</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p><code class="utuh">.copy()</code> membuat salinan terpisah supaya data asli tidak ikut berubah. Tanpanya, pandas kadang memunculkan peringatan <code class="utuh">SettingWithCopyWarning</code>.</p>
+<p>Untuk kategori, <code class="utuh">pd.cut</code> membagi angka ke dalam kotak-kotak:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">batas</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-mi">0</span><span class="k-p">,</span> <span class="k-mi">8_000_000</span><span class="k-p">,</span> <span class="k-mi">15_000_000</span><span class="k-p">,</span> <span class="k-nb">float</span><span class="k-p">(</span><span class="k-s2">"inf"</span><span class="k-p">)]</span>
+<span class="k-n">nama</span> <span class="k-o">=</span> <span class="k-p">[</span><span class="k-s2">"Standar"</span><span class="k-p">,</span> <span class="k-s2">"Menengah"</span><span class="k-p">,</span> <span class="k-s2">"Tinggi"</span><span class="k-p">]</span>
+<span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Kategori_Gaji"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">cut</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">],</span> <span class="k-n">bins</span><span class="k-o">=</span><span class="k-n">batas</span><span class="k-p">,</span>
+                                <span class="k-n">labels</span><span class="k-o">=</span><span class="k-n">nama</span><span class="k-p">,</span> <span class="k-n">right</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+
+<span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Kategori_Gaji"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span></code></pre><div class="py__hasil"><pre class="py__teks">Kategori_Gaji
+Menengah    88
+Standar     66
+Tinggi      25
+Name: count, dtype: int64</pre></div></div>
+<p><code class="utuh">right=False</code> membuat gaji tepat 8 juta masuk ke "Menengah". Hasilnya 88 orang, sama dengan jawaban 3.9 di Excel dan query <code class="utuh">CASE WHEN</code> di <a href="sq-02-meringkas-data.html">Meringkas data</a>.</p>
+<h2 id="loc-baris-dan-kolom-sekaligus">loc: baris dan kolom sekaligus<a class="heading-anchor" href="#loc-baris-dan-kolom-sekaligus" aria-label="Tautan ke bagian loc: baris dan kolom sekaligus">#</a></h2>
+<p>Kurung siku biasa cukup untuk melihat. Untuk <strong>mengubah</strong>, pakai <code class="utuh">.loc[baris, kolom]</code>:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Makassar"</span><span class="k-p">,</span> <span class="k-p">[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">]]</span><span class="k-o">.</span><span class="k-n">head</span><span class="k-p">(</span><span class="k-mi">3</span><span class="k-p">)</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Nama</th>
+      <th>Departemen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>20</th>
+      <td>Ayu Wijaya</td>
+      <td>Operasional</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>Nanda Susanto</td>
+      <td>Marketing</td>
+    </tr>
+    <tr>
+      <th>67</th>
+      <td>Oki Sembiring</td>
+      <td>Operasional</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<div class="py"><pre><code class="language-python"><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Prioritas"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-s2">"biasa"</span>
+<span class="k-n">rawan</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span> <span class="k-o">&lt;</span> <span class="k-mi">3</span><span class="k-p">)</span> <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Rating_Kinerja"</span><span class="k-p">]</span> <span class="k-o">&gt;=</span> <span class="k-mi">4</span><span class="k-p">)</span>
+<span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">rawan</span><span class="k-p">,</span> <span class="k-s2">"Prioritas"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-s2">"ajak bicara"</span>
+
+<span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Prioritas"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span></code></pre><div class="py__hasil"><pre class="py__teks">Prioritas
+biasa          177
+ajak bicara      2
+Name: count, dtype: int64</pre></div></div>
+<p><code class="utuh">.iloc</code> memakai nomor urut, bukan nama: <code class="utuh">aktif.iloc[0]</code> baris pertama, <code class="utuh">aktif.iloc[:5, :3]</code> lima baris dan tiga kolom pertama.</p>
+<p>Kalau syaratnya panjang, <code class="utuh">query</code> lebih enak dibaca:</p>
+<div class="py"><pre><code class="language-python"><span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">query</span><span class="k-p">(</span><span class="k-s2">"Departemen == 'IT' and Gaji_Pokok &gt;= 15_000_000"</span><span class="k-p">)[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Level"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Nama</th>
+      <th>Level</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>39</th>
+      <td>Maya Mahendra</td>
+      <td>Supervisor</td>
+    </tr>
+    <tr>
+      <th>191</th>
+      <td>Yuni Susanto</td>
+      <td>Supervisor</td>
+    </tr>
+    <tr>
+      <th>249</th>
+      <td>Bagas Harahap</td>
+      <td>Manager</td>
+    </tr>
+    <tr>
+      <th>267</th>
+      <td>Rara Mahendra</td>
+      <td>Supervisor</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<h2 id="membuka-csv-gaya-indonesia">Membuka CSV gaya Indonesia<a class="heading-anchor" href="#membuka-csv-gaya-indonesia" aria-label="Tautan ke bagian Membuka CSV gaya Indonesia">#</a></h2>
+<p>File ekspor dari bank atau aplikasi lokal sering memakai titik koma sebagai pemisah, koma untuk desimal, dan titik untuk ribuan. Dibuka begitu saja, semuanya jadi teks:</p>
+<div class="py"><pre><code class="language-python"><span class="k-kn">from</span><span class="k-w"> </span><span class="k-nn">pathlib</span><span class="k-w"> </span><span class="k-kn">import</span> <span class="k-n">Path</span>
+
+<span class="k-n">Path</span><span class="k-p">(</span><span class="k-s2">"mutasi.csv"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">write_text</span><span class="k-p">(</span>
+    <span class="k-s2">"tanggal;keterangan;jumlah</span><span class="k-se">\n</span><span class="k-s2">"</span>
+    <span class="k-s2">"03/11/2026;Penjualan;1.250.000,50</span><span class="k-se">\n</span><span class="k-s2">"</span>
+    <span class="k-s2">"04/11/2026;Listrik;-350.000,00</span><span class="k-se">\n</span><span class="k-s2">"</span><span class="k-p">,</span> <span class="k-n">encoding</span><span class="k-o">=</span><span class="k-s2">"utf-8"</span><span class="k-p">)</span>
+
+<span class="k-n">mutasi</span> <span class="k-o">=</span> <span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_csv</span><span class="k-p">(</span><span class="k-s2">"mutasi.csv"</span><span class="k-p">,</span> <span class="k-n">sep</span><span class="k-o">=</span><span class="k-s2">";"</span><span class="k-p">,</span> <span class="k-n">decimal</span><span class="k-o">=</span><span class="k-s2">","</span><span class="k-p">,</span> <span class="k-n">thousands</span><span class="k-o">=</span><span class="k-s2">"."</span><span class="k-p">,</span>
+                     <span class="k-n">parse_dates</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-s2">"tanggal"</span><span class="k-p">],</span> <span class="k-n">date_format</span><span class="k-o">=</span><span class="k-s2">"</span><span class="k-si">%d</span><span class="k-s2">/%m/%Y"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">mutasi</span><span class="k-o">.</span><span class="k-n">dtypes</span><span class="k-p">)</span>
+<span class="k-n">mutasi</span></code></pre><div class="py__hasil"><pre class="py__teks">tanggal       datetime64[us]
+keterangan               str
+jumlah               float64
+dtype: object</pre><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>tanggal</th>
+      <th>keterangan</th>
+      <th>jumlah</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2026-11-03</td>
+      <td>Penjualan</td>
+      <td>1250000.5</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2026-11-04</td>
+      <td>Listrik</td>
+      <td>-350000.0</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<p>Empat pengaturan itu menyelesaikan sebagian besar masalah file lokal. Kalau hurufnya aneh, tambahkan <code class="utuh">encoding="latin-1"</code>. Kalau kolom kode kehilangan nol di depan, tambahkan <code class="utuh">dtype={"kode": str}</code>.</p>
+<h2 id="menyimpan-hasil">Menyimpan hasil<a class="heading-anchor" href="#menyimpan-hasil" aria-label="Tautan ke bagian Menyimpan hasil">#</a></h2>
+<div class="py"><pre><code class="language-python"><span class="k-n">hasil</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[[</span><span class="k-s2">"ID"</span><span class="k-p">,</span> <span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Departemen"</span><span class="k-p">,</span> <span class="k-s2">"Prioritas"</span><span class="k-p">]]</span>
+<span class="k-n">hasil</span><span class="k-o">.</span><span class="k-n">to_excel</span><span class="k-p">(</span><span class="k-s2">"prioritas.xlsx"</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">)</span>
+<span class="k-n">hasil</span><span class="k-o">.</span><span class="k-n">to_csv</span><span class="k-p">(</span><span class="k-s2">"prioritas.csv"</span><span class="k-p">,</span> <span class="k-n">index</span><span class="k-o">=</span><span class="k-kc">False</span><span class="k-p">,</span> <span class="k-n">encoding</span><span class="k-o">=</span><span class="k-s2">"utf-8-sig"</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">pd</span><span class="k-o">.</span><span class="k-n">read_excel</span><span class="k-p">(</span><span class="k-s2">"prioritas.xlsx"</span><span class="k-p">)</span><span class="k-o">.</span><span class="k-n">shape</span><span class="k-p">)</span></code></pre><div class="py__hasil"><pre class="py__teks">(179, 4)</pre></div></div>
+<p><code class="utuh">index=False</code> mencegah kolom nomor yang tidak berguna ikut tersimpan. <code class="utuh">utf-8-sig</code> membuat Excel di Windows membaca huruf beraksen dengan benar.</p>
+<h2 id="kesalahan-yang-paling-sering">Kesalahan yang paling sering<a class="heading-anchor" href="#kesalahan-yang-paling-sering" aria-label="Tautan ke bagian Kesalahan yang paling sering">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="utuh">KeyError: 'departemen'</code></td>
+<td>Huruf besar-kecil nama kolom tidak sama. Cek dengan <code class="utuh">df.columns</code></td>
+</tr>
+<tr>
+<td><code>ValueError: The truth value of a Series is ambiguous</code></td>
+<td>Memakai <code class="utuh">and</code> atau <code class="utuh">or</code>. Ganti dengan <code class="utuh">&amp;</code> atau <code class="utuh">\|</code>, dan beri kurung</td>
+</tr>
+<tr>
+<td>Kolom baru tidak muncul</td>
+<td>Hasil belum disimpan. <code class="utuh">df.sort_values(...)</code> tidak mengubah <code class="utuh">df</code> kecuali kamu tulis <code class="utuh">df = ...</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latihan">Latihan<a class="heading-anchor" href="#latihan" aria-label="Tautan ke bagian Latihan">#</a></h2>
+<div class="soal" id="soal-P2.1"><p class="soal__no">Soal 1</p><div class="soal__isi"><p>Berapa karyawan aktif di Sales, dan berapa rata-rata skor engagement mereka? Cocokkan dengan jawaban 3.5 dan 3.10.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">sales</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Sales"</span><span class="k-p">]</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">len</span><span class="k-p">(</span><span class="k-n">sales</span><span class="k-p">),</span> <span class="k-nb">round</span><span class="k-p">(</span><span class="k-n">sales</span><span class="k-p">[</span><span class="k-s2">"Skor_Engagement"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">(),</span> <span class="k-mi">2</span><span class="k-p">))</span></code></pre><div class="py__hasil"><pre class="py__teks">28 3.44</pre></div></details></div></div>
+<div class="soal" id="soal-P2.2"><p class="soal__no">Soal 2</p><div class="soal__isi"><p>Tampilkan <code class="utuh">Nama</code>, <code class="utuh">Kota</code>, dan <code class="utuh">Rating_Kinerja</code> karyawan aktif Marketing di Jakarta dengan rating minimal 4, urut dari rating tertinggi. Ini versi pandas dari soal 4 di <a href="sq-01-mengambil-data.html">Mengambil data</a>.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">hasil</span> <span class="k-o">=</span> <span class="k-n">aktif</span><span class="k-p">[(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Departemen"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Marketing"</span><span class="k-p">)</span>
+              <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Kota"</span><span class="k-p">]</span> <span class="k-o">==</span> <span class="k-s2">"Jakarta"</span><span class="k-p">)</span>
+              <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Rating_Kinerja"</span><span class="k-p">]</span> <span class="k-o">&gt;=</span> <span class="k-mi">4</span><span class="k-p">)]</span>
+<span class="k-n">hasil</span> <span class="k-o">=</span> <span class="k-n">hasil</span><span class="k-o">.</span><span class="k-n">sort_values</span><span class="k-p">([</span><span class="k-s2">"Rating_Kinerja"</span><span class="k-p">,</span> <span class="k-s2">"Nama"</span><span class="k-p">],</span> <span class="k-n">ascending</span><span class="k-o">=</span><span class="k-p">[</span><span class="k-kc">False</span><span class="k-p">,</span> <span class="k-kc">True</span><span class="k-p">])</span>
+<span class="k-n">hasil</span><span class="k-p">[[</span><span class="k-s2">"Nama"</span><span class="k-p">,</span> <span class="k-s2">"Kota"</span><span class="k-p">,</span> <span class="k-s2">"Rating_Kinerja"</span><span class="k-p">]]</span></code></pre><div class="py__hasil"><div class="lab__tabel"><table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <td></td>
+      <th>Nama</th>
+      <th>Kota</th>
+      <th>Rating_Kinerja</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>238</th>
+      <td>Rara Purnomo</td>
+      <td>Jakarta</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>59</th>
+      <td>Eko Saputra</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>283</th>
+      <td>Kevin Tanjung</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>262</th>
+      <td>Muhammad Ramadhan</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>289</th>
+      <td>Putri Harahap</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>103</th>
+      <td>Rina Sinaga</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>79</th>
+      <td>Tiara Lubis</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>215</th>
+      <td>Yoga Hakim</td>
+      <td>Jakarta</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table></div></div></details></div></div>
+<div class="soal" id="soal-P2.3"><p class="soal__no">Soal 3</p><div class="soal__isi"><p>Buat kolom <code class="utuh">Usia</code> (dalam tahun, per 1 Desember 2026) untuk karyawan aktif. Berapa rata-ratanya? Bandingkan dengan jawaban 4.5 dan jelaskan kenapa bisa sedikit berbeda.</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Usia"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">hari_ini</span> <span class="k-o">-</span> <span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tanggal_Lahir"</span><span class="k-p">])</span><span class="k-o">.</span><span class="k-n">dt</span><span class="k-o">.</span><span class="k-n">days</span> <span class="k-o">/</span> <span class="k-mf">365.25</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-nb">round</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Usia"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">mean</span><span class="k-p">(),</span> <span class="k-mi">1</span><span class="k-p">))</span>
+<span class="k-c1"># DATEDIF di Excel membuang bulan yang belum genap setahun,</span>
+<span class="k-c1"># sedangkan di sini usia dihitung dengan pecahan tahunnya.</span></code></pre><div class="py__hasil"><pre class="py__teks">33.2</pre></div></details></div></div>
+<div class="soal" id="soal-P2.4"><p class="soal__no">Soal 4</p><div class="soal__isi"><p>Tandai karyawan aktif yang masa kerjanya di atas 5 tahun dan gajinya di bawah 8 juta dengan kolom <code class="utuh">Tinjau_Gaji</code> bernilai <code class="utuh">True</code>. Berapa orang, dan di departemen mana paling banyak?</p><details><summary>Lihat jawaban</summary><pre class="lunak"><code class="language-python"><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tinjau_Gaji"</span><span class="k-p">]</span> <span class="k-o">=</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Masa_Kerja"</span><span class="k-p">]</span> <span class="k-o">&gt;</span> <span class="k-mi">5</span><span class="k-p">)</span> <span class="k-o">&amp;</span> <span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Gaji_Pokok"</span><span class="k-p">]</span> <span class="k-o">&lt;</span> <span class="k-mi">8_000_000</span><span class="k-p">)</span>
+<span class="k-nb">print</span><span class="k-p">(</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tinjau_Gaji"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">sum</span><span class="k-p">(),</span> <span class="k-s2">"orang"</span><span class="k-p">)</span>
+<span class="k-n">aktif</span><span class="k-o">.</span><span class="k-n">loc</span><span class="k-p">[</span><span class="k-n">aktif</span><span class="k-p">[</span><span class="k-s2">"Tinjau_Gaji"</span><span class="k-p">],</span> <span class="k-s2">"Departemen"</span><span class="k-p">]</span><span class="k-o">.</span><span class="k-n">value_counts</span><span class="k-p">()</span></code></pre><div class="py__hasil"><pre class="py__teks">17 orang</pre><pre class="py__teks">Departemen
+Operasional    8
+Sales          4
+Marketing      2
+HR             2
+IT             1
+Name: count, dtype: int64</pre></div></details></div></div>
+<p>Lanjut ke <strong><span class="terkunci">Meringkas &amp; membersihkan Meringkas dan membersihkan data<span class="gembok" aria-hidden="true"></span><span class="sr-only">, versi lengkap</span></span></strong>.</p></article><section class="selesai" data-selesai><h2>Sudah selesai membaca?</h2><p>Tandai dulu, lalu kerjakan kuisnya. Modul ini dihitung kamu kuasai kalau nilai kuisnya minimal 7 dari 10.</p><div class="selesai__aksi"><button type="button" id="mark-done" class="btn btn--primary" aria-pressed="false">Tandai selesai</button><a class="btn btn--ghost" href="#kuis">Kerjakan kuis</a></div></section><section class="quiz" id="kuis" data-quiz-id="py-02" data-mode="practice" aria-labelledby="kuis-title"><h2 id="kuis-title" class="quiz__title">Kuis Mengenal pandas</h2><div class="quiz__mount"><p>Kuis butuh JavaScript.</p></div><script type="application/json" class="quiz__data">{"id": "py-02", "title": "Mengenal pandas", "questions": [{"id": "py-02-01", "q": "DataFrame paling mirip dengan...", "options": ["satu file Excel dengan banyak sheet", "satu rumus di formula bar", "satu sheet Excel berisi tabel", "satu sel di Excel"], "answer": 2, "explain": "DataFrame punya baris dan kolom bernama. Kumpulan sheet dibaca pandas sebagai beberapa DataFrame."}, {"id": "py-02-02", "q": "Setelah membuka data baru, `df.shape` dipakai untuk...", "options": ["melihat tipe data tiap kolom", "melihat jumlah baris dan kolom", "melihat lima baris pertama", "menggambar bentuk sebaran data"], "answer": 1, "explain": "Hasilnya sepasang angka, misalnya (300, 17)."}, {"id": "py-02-03", "q": "Cara mengambil baris karyawan aktif yang benar adalah...", "options": ["`df[df[\"Status\"] == \"Aktif\"]`", "`df[df[\"Status\"] = \"Aktif\"]`", "`df[\"Status\" == \"Aktif\"]`", "`df.Status(\"Aktif\")`"], "answer": 0, "explain": "Bagian dalam menghasilkan deretan True/False, lalu `df[...]` mengambil baris yang True."}, {"id": "py-02-04", "q": "Kenapa `df[[\"Nama\", \"Kota\"]]` memakai dua kurung siku?", "options": ["Karena hasilnya harus diurutkan lebih dulu menurut nama", "Supaya data aslinya tidak ikut berubah", "Karena kolomnya berisi teks, bukan angka", "Yang diberikan adalah sebuah list berisi nama kolom"], "answer": 3, "explain": "Kurung luar untuk mengambil, kurung dalam untuk membuat list-nya."}, {"id": "py-02-05", "q": "Dua syarat digabung dengan \"dan\" di pandas ditulis...", "options": ["`syarat1 && syarat2`", "`syarat1, syarat2`", "`(syarat1) & (syarat2)`", "`syarat1 and syarat2`"], "answer": 2, "explain": "`and` memunculkan error \"truth value of a Series is ambiguous\". Pakai `&`, dan beri kurung di tiap syarat."}, {"id": "py-02-06", "q": "Apa yang dilakukan `df.isna().sum()`?", "options": ["Menjumlahkan semua angka di setiap kolom", "Menghapus baris yang punya sel kosong", "Mengisi sel kosong dengan angka nol", "Menghitung sel kosong di setiap kolom"], "answer": 3, "explain": "`isna()` memberi True untuk sel kosong, dan True dihitung sebagai 1 saat dijumlah."}, {"id": "py-02-07", "q": "Kamu menjalankan `df.sort_values(\"Gaji_Pokok\")`, tapi `df` tidak berubah. Kenapa?", "options": ["Harus memakai dua kurung siku", "`sort_values` hanya berlaku untuk satu kolom teks", "Kolom gaji harus diubah ke teks dulu", "Hasilnya belum disimpan kembali ke variabel"], "answer": 3, "explain": "Sebagian besar perintah pandas menghasilkan tabel baru. Tulis `df = df.sort_values(...)` kalau ingin menyimpannya."}, {"id": "py-02-08", "q": "Padanan `df[\"Kota\"].isin([\"Bandung\", \"Medan\"])` di SQL adalah...", "options": ["`kota BETWEEN 'Bandung' AND 'Medan'`", "`kota IN ('Bandung', 'Medan')`", "`kota IS 'Bandung', 'Medan'`", "`kota LIKE 'Bandung%Medan'`"], "answer": 1, "explain": "Keduanya mengecek apakah nilainya salah satu dari daftar."}, {"id": "py-02-09", "q": "Kapan pandas lebih unggul daripada Excel?", "options": ["Saat datanya hanya puluhan baris dan perlu dilihat langsung", "Saat hanya perlu menjumlahkan satu kolom sekali saja", "Saat laporan harus diedit bersama orang yang tidak bisa menulis kode", "Saat laporan yang sama dibuat ulang setiap bulan dengan data baru"], "answer": 3, "explain": "Kode bisa dijalankan ulang tanpa mengulang klik. Untuk hitungan cepat sekali pakai, Excel sering lebih praktis."}, {"id": "py-02-10", "q": "Apa gunanya `.copy()` setelah menyaring data?", "options": ["Membuat tabel terpisah supaya perubahan tidak membingungkan data asal", "Menggandakan semua baris yang lolos saringan", "Menyimpan tabel sebagai file baru di komputer", "Menyalin tabel ke clipboard supaya bisa langsung ditempel ke sheet Excel"], "answer": 0, "explain": "Tanpa `.copy()`, menambah kolom pada hasil saringan bisa memunculkan `SettingWithCopyWarning`."}, {"id": "py-02-11", "q": "`pd.read_csv(\"data.csv\")` menghasilkan satu kolom berisi semua data. Kenapa?", "options": ["pandas membatasi jumlah kolom saat pertama dibuka", "Barisnya terlalu banyak", "File CSV hanya boleh punya satu kolom", "Pemisahnya titik koma, bukan koma"], "answer": 3, "explain": "Tambahkan sep=\";\". Ini umum untuk CSV dari Excel berbahasa Indonesia."}, {"id": "py-02-12", "q": "`df[\"Gaji\"]` dan `df[[\"Gaji\"]]` berbeda karena yang kedua...", "options": ["Berupa tabel satu kolom", "Mengubah gaji jadi teks", "Berisi dua kali lipat data", "Mengambil baris yang bernama Gaji"], "answer": 0, "explain": "Yang pertama Series, yang kedua DataFrame."}, {"id": "py-02-13", "q": "`df[df[\"Status\"] = \"Aktif\"]` gagal. Kenapa?", "options": ["Membandingkan harus memakai `==`", "Status harus ditulis huruf kecil semua", "\"Aktif\" harus tanpa kutip", "Tanda kurung sikunya kurang satu pasang lagi"], "answer": 0, "explain": "Satu tanda sama dengan berarti mengisi, dua berarti membandingkan."}, {"id": "py-02-14", "q": "`df[\"Gaji\"].mean()` mengabaikan NaN. Kalau ada 5 dari 100 yang kosong, pembaginya?", "options": ["5", "100", "95", "Tidak bisa dihitung, hasilnya ikut NaN"], "answer": 2, "explain": "Laporkan bahwa lima orang belum ada datanya."}, {"id": "py-02-15", "q": "`df.head()` dipakai untuk...", "options": ["Menghapus baris judul", "Menghitung rata-rata tiap kolom sekaligus", "Melihat lima baris pertama", "Mengganti nama kolom"], "answer": 2, "explain": "`df.sample(5)` sering lebih jujur, karena masalah jarang ada di baris pertama."}, {"id": "py-02-16", "q": "`df.loc[df[\"Kota\"] == \"Medan\", \"Gaji\"]` mengambil...", "options": ["Semua kolom dari baris berkota Medan", "Kolom Gaji dari baris berkota Medan", "Baris ke-Medan dari kolom Gaji", "Kolom Kota yang berisi Medan beserta gajinya"], "answer": 1, "explain": "Sebelum koma untuk baris, setelah koma untuk kolom."}, {"id": "py-02-17", "q": "`df[\"Gaji\"] > 10_000_000` menghasilkan...", "options": ["Baris yang gajinya di atas 10 juta", "Satu nilai True, karena ada yang memenuhi", "Jumlah orang bergaji di atas 10 juta", "Deretan True dan False"], "answer": 3, "explain": "Masukkan ke df[...] untuk menyaring, atau .sum() untuk menghitung."}, {"id": "py-02-18", "q": "Kolom \"Tanggal_Masuk\" dari Excel sudah bertipe tanggal, dari CSV berupa teks. Cara mengubahnya saat membuka?", "options": ["`dtype=\"tanggal\"`", "`index_col=\"Tanggal_Masuk\"`", "`parse_dates=[\"Tanggal_Masuk\"]`", "`encoding=\"date\"` untuk seluruh isi file"], "answer": 2, "explain": "Kalau formatnya hari/bulan/tahun, sebutkan juga formatnya supaya tidak tertukar."}, {"id": "py-02-19", "q": "`df.describe()` pada kolom gaji menunjukkan min = 0. Yang dilakukan?", "options": ["Ganti semua nol dengan rata-rata supaya sebarannya wajar", "Abaikan, karena describe hanya perkiraan", "Lihat baris bergaji 0 itu", "Hapus kolom gajinya"], "answer": 2, "explain": "Nol bisa berarti belum diisi. Ringkasan cepat seperti ini memang untuk menemukan keanehan."}, {"id": "py-02-20", "q": "`df[\"Kota\"].value_counts(normalize=True)` memberi...", "options": ["Kota yang sudah diurutkan menurut abjad", "Proporsi tiap kota", "Jumlah orang tiap kota", "Nama kota dalam huruf yang seragam"], "answer": 1, "explain": "Kalikan 100 untuk persen. Tambahkan dropna=False untuk melihat yang kosong."}, {"id": "py-02-21", "q": "`df.to_excel(\"hasil.xlsx\")` menambah kolom 0, 1, 2. Cara menghilangkannya?", "options": ["`header=False`", "Hapus kolomnya di Excel setiap kali selesai menyimpan", "`columns=0`", "`index=False`"], "answer": 3, "explain": "Itu nomor indeks milik pandas."}, {"id": "py-02-22", "q": "`df.rename(columns={\"Gaji_Pokok\": \"gaji\"})` tidak mengubah df. Kenapa?", "options": ["Nama barunya terlalu pendek", "Harus memakai kurung siku", "Nama kolom tidak bisa diubah setelah file dibuka", "Hasilnya belum disimpan ke variabel"], "answer": 3, "explain": "Kebanyakan metode pandas mengembalikan tabel baru: `df = df.rename(...)`."}, {"id": "py-02-23", "q": "Kolom baru: `df[\"thr\"] = df[\"Gaji\"] * df[\"bulan\"] / 12`. Yang terjadi pada baris dengan bulan kosong?", "options": ["thr-nya ikut kosong", "thr-nya jadi 0", "Seluruh kolomnya gagal dihitung dan muncul error", "Barisnya terhapus"], "answer": 0, "explain": "NaN menular ke hasil hitungan. Itu lebih aman daripada nol palsu."}, {"id": "py-02-24", "q": "Mana cara yang salah menyaring dua syarat?", "options": ["`df.query(\"a > 1 and b \u003c 5\")`", "`df[df.a > 1 and df.b \u003c 5]`", "`df[(df.a > 1) & (df.b \u003c 5)]`", "`df.loc[(df.a > 1) & (df.b \u003c 5)]`"], "answer": 1, "explain": "`and` tidak bekerja pada deretan. Di dalam query() barulah boleh."}, {"id": "py-02-25", "q": "`df.dtypes` menunjukkan Gaji bertipe object. Artinya kemungkinan besar...", "options": ["Angkanya terlalu besar untuk disimpan sebagai int", "Kolomnya kosong", "Ada teks di kolom itu", "Datanya sudah dilindungi"], "answer": 2, "explain": "Cari nilai yang tidak bisa jadi angka dengan pd.to_numeric(..., errors=\"coerce\")."}, {"id": "py-02-26", "q": "`df.iloc[0:3]` mengambil baris...", "options": ["1, 2, dan 3", "0, 1, 2, dan 3", "Tiga baris terakhir dari tabelnya", "0, 1, dan 2"], "answer": 3, "explain": "iloc memakai posisi dan ujung akhirnya tidak ikut. loc memakai label dan ujungnya ikut."}, {"id": "py-02-27", "q": "Menampilkan semua kolom di layar, bukan \"...\", diatur dengan...", "options": ["`pd.set_option(\"display.max_columns\", None)`", "`df.columns = \"all\"`", "`print(df, semua=True)` di sel yang sama", "`df.show()`"], "answer": 0, "explain": "Hanya mengubah tampilan, datanya tetap."}, {"id": "py-02-28", "q": "`df[\"Nama\"].str.contains(\"sari\")` error karena ada NaN. Perbaikannya?", "options": ["Pakai `==` sebagai gantinya", "Hapus semua baris yang namanya tidak memuat sari", "Ganti \"sari\" jadi huruf besar", "Tambahkan `na=False`"], "answer": 3, "explain": "Yang kosong dianggap tidak mengandung kata itu. Tambahkan case=False untuk mengabaikan huruf besar."}, {"id": "py-02-29", "q": "Membuka file 2 GB membuat laptop macet. Langkah pertama yang masuk akal?", "options": ["Baca kolom yang dibutuhkan saja dengan usecols", "Menunggu sampai selesai walaupun memorinya penuh", "Membeli laptop baru", "Membukanya di Excel lalu disimpan ulang"], "answer": 0, "explain": "Tambahkan nrows=1000 untuk mengintip, atau baca bertahap dengan chunksize."}, {"id": "py-02-30", "q": "Setelah menyaring, nomor indeks melompat 0, 4, 7. Cara merapikannya?", "options": ["`sort_values(\"index\")`", "`reset_index(drop=True)`", "`df.index = 0`", "Tidak bisa, indeks selalu mengikuti file aslinya"], "answer": 1, "explain": "drop=True supaya indeks lama tidak jadi kolom baru."}]}</script></section><nav class="pager" aria-label="Modul sebelumnya dan berikutnya"><a class="pager__link pager__link--prev" href="py-05-logika-fungsi-error.html"><span class="pager__hint">Sebelumnya, Beginner</span><span class="pager__title">Logika, fungsi, dan error</span></a><a class="pager__link pager__link--next" href="ujian.html?level=py-l1"><span class="pager__hint">Berikutnya</span><span class="pager__title">Ujian teori Beginner</span></a></nav></div></div></div>
+    </main>
+    <footer class="app-footer"><div class="wadah"><p>Materi belajar mandiri. Semua data latihan fiktif. Aturan ketenagakerjaan dan pajak dicek terakhir 23 Desember 2026, jadi cek sumber resminya sebelum dipakai untuk keputusan nyata.</p></div></footer>
+  </div>
+  <script>try{var t=JSON.parse(localStorage.getItem('bdh:tahap')||'{}');document.querySelectorAll('[data-batu-untuk]').forEach(function(b){var n=t[b.dataset.batuUntuk];if(n)b.querySelectorAll('img').forEach(function(i){i.src=i.getAttribute('src').replace(/-0(?=[-.])/,'-'+n)})})}catch(e){}</script>
+</body>
+</html>

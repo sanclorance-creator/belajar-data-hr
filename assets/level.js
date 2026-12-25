@@ -1,8 +1,10 @@
 // Menghitung posisi belajar dari progres yang tersimpan. Tanpa DOM, jadi mudah diuji.
-import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, AMBANG, PRAKTIK, SOAL_PRAKTIK } from './catalog.js'
+import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, AMBANG, PRAKTIK, SOAL_PRAKTIK, BUKA } from './catalog.js'
 
 const kuisDari = new Map(QUIZZES.map(q => [q.slug, q.id]))
 export const LANGKAH = 32 // 4 level x (3 modul dibaca + 3 kuis lulus + ujian teori + ujian praktik)
+// Di situs jualan hanya level sampai BUKA yang ada halamannya. Setelah itu langkah berikutnya menuju penawarannya.
+const dikunci = level => ({ dikunci: true, teks: 'Level ' + level + ' ada di versi lengkap.', tombol: 'Lihat versi lengkap', url: 'index.html#lengkap' })
 
 export function hitungJalur(state, jalur) {
   const levels = LEVEL.map((nama, i) => {
@@ -25,7 +27,7 @@ export function hitungJalur(state, jalur) {
   while (tahap < 4 && levels[tahap].lulus) tahap++
   const langkah = levels.reduce((n, l) => n + l.langkah, 0)
   const kini = levels[Math.min(tahap, 3)]
-  const berikut = tahap === 4 ? null : langkahBerikut(kini)
+  const berikut = tahap === 4 ? null : tahap >= BUKA ? dikunci(LEVEL[tahap]) : langkahBerikut(kini)
   return {
     jalur, levels, tahap, langkah, maju: langkah / LANGKAH, kini, berikut,
     namaLevel: LEVEL[Math.min(tahap, 3)], namaTahap: TAHAP[tahap][0],

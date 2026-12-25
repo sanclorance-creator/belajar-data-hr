@@ -25,7 +25,7 @@ Apakah departemen dan status keluar saling berkaitan? Lakukan uji chi-square pad
 > Derajat bebasnya {{0}}, chi-square {{1}}, dan Cramér's V {{2}}. V memberi tahu seberapa kuat kaitannya, hal yang tidak dijawab oleh nilai p.
 
 @@ Semua halaman API
-Ambil semua halaman `karyawan-1.json` dan seterusnya dari API latihan, mengikuti isi `berikutnya` sampai habis. Alamatnya `https://sanclorance-creator.github.io/belajar-data-hr/latihan/api/`.
+Ambil semua halaman `karyawan-1.json` dan seterusnya dari API latihan, mengikuti isi `berikutnya` sampai habis. Alamatnya `{{alamat:API}}`.
 ? Jumlah orang yang terkumpul | angka:0 | len(API) | orang
 ? Orang di Operasional | angka:0 | (API.departemen=='Operasional').sum() | orang
 ? Tahun masuk paling awal | angka:0 | int(API.tanggal_masuk.min()[:4]) |
