@@ -200,8 +200,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .kurva__luas { fill: rgb(var(--c-rgb) / 0.13); }
 .kurva__potong { clip-path: inset(-20% calc(100% - var(--sampai, 0%)) -20% -5%); }
 .kurva__tegak { stroke: var(--garis); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.kurva__batu { position: absolute; width: 11%; translate: -50% -100%; text-align: center; font-size: 0.93rem; line-height: 1.25; color: var(--kabut); transition: opacity 0.4s ease, transform 0.55s var(--halus); transition-delay: calc(var(--i) * 0.11s + 0.08s); }
-.kurva__batu img { display: block; width: 100%; height: auto; margin-bottom: 0.45rem; aspect-ratio: 1; object-fit: contain; filter: saturate(0.55) brightness(0.62); }
+.kurva__batu { position: absolute; width: 16%; translate: -50% -100%; text-align: center; font-size: 0.93rem; line-height: 1.25; color: var(--kabut); transition: opacity 0.4s ease, transform 0.55s var(--halus); transition-delay: calc(var(--i) * 0.11s + 0.08s); }
+.kurva__batu img { display: block; width: 68.75%; height: auto; margin: 0 auto 0.45rem; aspect-ratio: 1; object-fit: contain; filter: saturate(0.55) brightness(0.62); }
 .kurva__batu.is-punya { color: var(--terang); }
 .kurva__batu.is-punya img { filter: none; }
 .kurva__kini { position: absolute; left: var(--x, 6%); top: var(--y, 90%); width: 1rem; height: 1rem; translate: -50% -50%; border-radius: 50%; background: var(--c-terang); box-shadow: 0 0 0 5px rgb(var(--c-rgb) / 0.4), 0 0 24px 5px rgb(var(--c-rgb) / 0.6); transition: opacity 0.35s 0.15s, transform 0.5s 0.15s var(--halus); }
@@ -527,7 +527,7 @@ dialog[open]::backdrop { animation: nyala 0.3s ease both; } .naik[open] { animat
   body { font-size: 1.03rem; } .topbar__isi { gap: 0.75rem; } .tombol-laci span { display: none; } .tombol-laci { padding: 0; width: 2.6rem; }
   .slot__kuat { font-size: 0.95rem; } .kelompok--dasar .slot { flex-direction: column; align-items: stretch; gap: 0; } .kelompok--dasar .slot .batu { width: min(100%, 11rem); margin: 0 auto 0.9rem; } .kelompok--dasar .slot__isi { justify-content: flex-start; } .kelompok--dasar .slot__isi .ukur { margin-top: auto; }
   .tab button { flex-direction: column; gap: 0.2rem; font-size: 0.93rem; padding: 0.5rem 0.1rem; } .isi-level { grid-template-columns: 1fr; } .modul + .modul { border-left: 0; border-top: 1px solid var(--line); } .modul--ujian { border-radius: 0 0 12px 12px; }
-  .posisi ul, .rapor .bisa { columns: 1; } .kurva { margin-top: 3.25rem; } .kurva__batu { width: 17%; font-size: 0; } .kurva__sumbu span { font-size: 0.82rem; padding-inline: 0; } .kurva__sumbu small { display: none; } .kurva__sumbu { margin: 0; }
+  .posisi ul, .rapor .bisa { columns: 1; } .kurva { margin-top: 3.25rem; } .kurva__batu { width: 17%; font-size: 0; } .kurva__batu img { width: 100%; } .kurva__sumbu span { font-size: 0.82rem; padding-inline: 0; } .kurva__sumbu small { display: none; } .kurva__sumbu { margin: 0; }
   .bekal, .pilih-ujian { grid-template-columns: 1fr; } .pilih-ujian > div + div { border-left: 0; border-top: 1px solid var(--garis); } .pilih-ujian > div + div { border-color: var(--line); } .angka dd { font-size: 1.8rem; } .angka div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .wb-callout, .isian__baris { grid-template-columns: 1fr; } .soal { grid-template-columns: 1fr; } .pager { grid-template-columns: 1fr; } .pager__link--next { grid-column: 1; } .pager__link + .pager__link { border-left: 0; border-top: 1px solid var(--line); } .prose { font-size: 1.07rem; } .prose h2 { margin-top: 2.6rem; } .prose pre, .lab__kode pre, .lab__ketik { font-size: 0.92rem; padding-inline: 0.95rem; } .selesai { padding: 1.35rem 1.25rem; } .naik__isi { padding: 1.35rem; } .naik__batu { width: 13rem; margin-inline: auto; } .empat li { font-size: 0.88rem; }
 }
