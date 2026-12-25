@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/assets/fonts/*", "/assets/batu/*", "/assets/batu.css", "/assets/diagrams.css", "/assets/favicon.svg"]
+  "exclude": []
 }

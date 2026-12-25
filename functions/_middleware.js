@@ -58,7 +58,10 @@ function butuh(jalan) {
   if ((x = /^assets\/bank-([a-z]{2})\.json$/.exec(f))) return PETAK.includes(x[1]) ? x[1] : '*'
   if ((x = /^latihan\/python-([a-z]+|\d)/.exec(f))) return x[1] === 'statistik' ? 'st' : 'py'
   if (f === 'latihan/proyek-sdm.zip') return 'py'
-  if (f === '' || f === 'sw.js' || /^[\w-]+(?:\.html)?$/.test(f) || /^(?:assets|latihan)\/[\w./-]+$/.test(f)) return ''
+  // Bagian alamat yang kosong atau diawali titik ditolak: /assets//bank-sq.json membuka file yang sama dengan satu garis miring.
+  // Yang mirip file berbayar tapi tidak dikenali di atas juga ditolak.
+  if (/^(?:assets\/bank|latihan\/(?:python|proyek))/i.test(f)) return '*'
+  if (f === '' || f === 'sw.js' || /^[\w-]+(?:\.html)?$/.test(f) || /^(?:assets|latihan)(?:\/[\w-][\w.-]*)+$/.test(f)) return ''
   return '*'
 }
 const boleh = (orang, b) => orang.nama === PEMILIK || b === '' || (b === 'semua' ? orang.batu.length === PETAK.length : orang.batu.includes(b))
@@ -140,6 +143,9 @@ export async function onRequest({ request, env, next }) {
   const url = new URL(request.url)
   const rahasia = env.RAHASIA ?? ''
   if (rahasia.length < MIN) return halaman('Situs ini belum dibuka', `<p>${rahasia ? `RAHASIA di pengaturan Cloudflare terlalu pendek. Minimal ${MIN} huruf.` : 'RAHASIA di pengaturan Cloudflare belum diisi.'} Setelah diisi, jalankan ulang pemasangannya.</p>`, 503)
+  // Yang dipakai halaman masuk boleh dibuka siapa saja. Dicocokkan di sini, bukan lewat "exclude" di _routes.json: alamat yang
+  // dikecualikan di sana tidak lewat gerbang sama sekali, padahal /assets/fonts/..%2f..%2f<file> bisa berujung di file lain.
+  if (/^\/assets\/(?:(?:fonts|batu)\/[\w-][\w.-]*|batu\.css|diagrams\.css|favicon\.svg)$/.test(url.pathname)) return next()
   const kunci = await kunciDari(rahasia)
   const orang = await siapa(request, env, kunci)
   const post = request.method === 'POST'
