@@ -2,7 +2,7 @@ import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
 import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK, PROYEK, BONUS, BUKA } from './catalog.js'
 import { hitung, hitungBonus, titikKurva, LANGKAH } from './level.js'
-import { pasangSenter, pasangKurva } from './batu.js'
+import { pasangSenter, pasangKurva, pasangMenyusul } from './batu.js'
 
 const byId = id => document.getElementById(id)
 const semua = (q, akar = document) => [...akar.querySelectorAll(q)]
@@ -39,7 +39,7 @@ function gantiBatu(h) {
     }
     b.style.setProperty('--tembus', j.maju)
   }
-  try { localStorage.setItem('bdh:tahap', JSON.stringify(Object.fromEntries(Object.values(h.jalur).map(j => [j.jalur, j.tahap])))) } catch { /* mode privat */ }
+  try { localStorage.setItem('coba-bdh:tahap', JSON.stringify(Object.fromEntries(Object.values(h.jalur).map(j => [j.jalur, j.tahap])))) } catch { /* mode privat */ }
 }
 
 const ketTahap = j => {
@@ -174,7 +174,7 @@ function materi(state, h) {
 // ---------- proyek ----------
 function kartuProyek(state) {
   let kerja = {}
-  try { kerja = JSON.parse(localStorage.getItem('bdh:proyek')) ?? {} } catch { /* mode privat */ }
+  try { kerja = JSON.parse(localStorage.getItem('coba-bdh:proyek')) ?? {} } catch { /* mode privat */ }
   for (const p of PROYEK) {
     const k = document.querySelector('[data-proyek-kartu="' + p.id + '"]')
     const c = kerja[p.id]
@@ -233,7 +233,7 @@ function rapor(state, h) {
 function perbarui(state) {
   const h = hitung(state)
   gantiBatu(h)
-  byId('nav-progress').textContent = h.kuasai + ' modul dikuasai, ' + h.cincin + ' dari 4 batu jadi cincin'
+  byId('nav-progress').textContent = BUKA < 4 ? h.kuasai + ' dari ' + Object.keys(h.jalur).length * BUKA * 3 + ' modul dikuasai' : h.kuasai + ' modul dikuasai, ' + h.cincin + ' dari 4 batu jadi cincin'
   const b = Object.fromEntries(Object.keys(BONUS).map(j => [j, hitungBonus(state, j)]))
   for (const x of semua('[data-count-for]')) x.textContent = (h.jalur[x.dataset.countFor] ?? b[x.dataset.countFor]).kuasai.length + '/' + BUKA * 3
   for (const x of semua('[data-hitung-bonus]')) x.textContent = b[x.dataset.hitungBonus].kuasai.length + ' dari 12 modul dikuasai'
@@ -362,7 +362,7 @@ if (slug === 'progres') {
   byId('progress-reset').onclick = () => {
     if (!confirm('Hapus semua progres di perangkat ini?')) return
     store.reset()
-    try { Object.keys(localStorage).filter(k => /^bdh:(kuis|jalan|praktik|proyek|latihan:|lab:)/.test(k)).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
+    try { Object.keys(localStorage).filter(k => /^coba-bdh:(kuis|jalan|praktik|proyek|latihan:|lab:)/.test(k)).forEach(k => localStorage.removeItem(k)) } catch { /* mode privat */ }
     pesan('Progres di perangkat ini sudah dihapus.', true, byId('reset-msg'))
   }
 }
@@ -373,6 +373,7 @@ if (atasNama && byId('akses')) {
   else byId('akses').textContent = ' Akses atas nama ' + atasNama.replace(/-/g, ' ') + '.'
   byId('akses').hidden = false
 }
+pasangMenyusul()
 pasangSenter()
 pasangKurva()
 if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)

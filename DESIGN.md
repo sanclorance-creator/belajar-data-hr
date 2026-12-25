@@ -15,7 +15,7 @@ Power BI tidak punya batu, jadi warnanya diambil dari sitrin: `--c: #dcb62e`, di
 
 Panggung `#070808`, lembar baca sekitar `#0d1312`, teks `#d6ddda` sampai `#eef2f0`. Tidak ada teks putih penuh. Pasang `data-jalur="da|sq|py|hr"` di elemen mana pun, dan semua yang di dalamnya ikut berwarna batu itu. Kontras teks minimal 4,5:1.
 
-Di dalam `.lembar`, pakai token isi: `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--line`, `--aksen`. Jangan menulis warna langsung. Grafik matplotlib digelapkan saat membangun oleh `gelapkan()` di `sumber/jalan_py.py`; kode yang dibaca pembelajar tidak diubah. Versi terang hanya dipakai saat dicetak.
+Di dalam `.lembar`, pakai token isi: `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--line`, `--aksen`. Jangan menulis warna langsung. Permukaannya membawa 5 sampai 8 persen warna batunya, jadi kotak kode di halaman SQL sedikit biru dan di halaman Python sedikit cokelat. Grafik matplotlib digelapkan saat membangun oleh `gelapkan()` di `sumber/jalan_py.py`; kode yang dibaca pembelajar tidak diubah. Versi terang hanya dipakai saat dicetak.
 
 ## Huruf
 
@@ -33,7 +33,7 @@ Batu adalah satu-satunya tempat efek berlebih. Bagian lain sengaja polos: garis 
 
 Beranda hanya empat menu, satu untuk tiap batu. Kurva, posisi, level, dan modul ada di dalam halaman batunya.
 
-Di situs jualan, beranda memakai panggung yang sama, lalu di bawahnya: satu soal SQL yang bisa langsung dikerjakan, peta 48 modul dengan batu yang makin jadi tiap level, contoh pesan proyek, tabel gratis dan lengkap, lalu tanya jawab. Bagian yang hanya ada di versi lengkap ditandai gembok kecil, tanpa warna mencolok.
+Di situs jualan, beranda memakai panggung yang sama, lalu di bawahnya: satu soal SQL yang bisa langsung dikerjakan, peta 48 modul dengan batu yang makin jadi tiap level, contoh pesan proyek, tabel gratis dan lengkap, lalu tanya jawab. Bagian yang hanya ada di versi lengkap ditandai gembok kecil, tanpa warna mencolok. Halamannya satu kanvas gelap: antarbagian tidak ada garis atau kotak, hanya jarak dan cahaya lembut (`--cahaya`) yang memudar di atas dan bawah.
 
 ## Gerak
 
@@ -51,7 +51,7 @@ Di situs jualan, beranda memakai panggung yang sama, lalu di bawahnya: satu soal
 
 ## Di HP
 
-Belajar utamanya di laptop, dan itu ditulis di pita kecil yang bisa ditutup. Di layar sampai 720px, tabel berisi teks tampil sebagai kartu, diagram dipaskan ke lebar layar dan bisa diperbesar, dan yang masih bisa digeser diberi bayangan di tepinya. Pembangun yang menentukan tabel mana jadi kartu, lewat `tabel_hp()`.
+Belajar utamanya di laptop, dan itu ditulis di pita kecil yang bisa ditutup. Di layar sampai 720px, tabel berisi teks tampil sebagai kartu, diagram dipaskan ke lebar layar dan bisa diperbesar, dan yang masih bisa digeser memudar di tepinya. Tabel yang lebihnya di bawah 16 persen dikecilkan supaya muat, karena angka yang terpotong satu digit terbaca sebagai angka lain (`initGeser()` di `assets/ui.js`). Pembangun yang menentukan tabel mana jadi kartu, lewat `tabel_hp()`.
 
 ## Dihindari
 

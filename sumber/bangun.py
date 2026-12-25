@@ -534,7 +534,7 @@ def bangun(hanya=None):
     if hanya: return print('sebagian:', hanya)
     for h in (MULAI, KJ): halaman_materi(h, G)
     PROYEK[:] = proyek.semua(); slot, empat = beranda(); n = sum(len(x) for k,x in BANK.items() if k[:2] in K.JALUR)
-    pilih = ''.join(f'<div data-jalur="{j}"><h3>{NAMA[j]}</h3><ul>'+''.join(f'<li data-pilih="{j}-l{i+1}"><b>{l}</b><a class="pilih-ujian__modul" href="{RUMAH[j]}.html"><small data-nilai="modul">0/3 modul</small></a><a href="ujian.html?level={j}-l{i+1}">Teori<small data-nilai="teori">Belum</small></a><a href="{slug_praktik(j,i+1)}.html">Praktik<small data-nilai="praktik">Belum</small></a></li>' if i<BUKA else f'<li class="is-kunci"><b>{l}</b><span>Versi lengkap{GEMBOK}</span></li>' for i,l in enumerate(K.LEVEL))+'</ul></div>' for j in K.JALUR)
+    pilih = ''.join(f'<div data-jalur="{j}"><h3>{NAMA[j]}</h3><ul>'+''.join(f'<li data-pilih="{j}-l{i+1}"><b>{l}</b><a class="pilih-ujian__modul" href="{RUMAH[j]}.html"><small data-nilai="modul">0/3 modul</small></a><a href="ujian.html?level={j}-l{i+1}">Teori<small data-nilai="teori">Belum</small></a><a href="{slug_praktik(j,i+1)}.html">Praktik<small data-nilai="praktik">Belum</small></a></li>' if i<BUKA else f'<li class="is-kunci"><b>{l}</b>{GEMBOK}</li>' for i,l in enumerate(K.LEVEL))+'</ul></div>' for j in K.JALUR)
     for s,(ju,r) in JUDUL.items():
         if DEMO and s in ('index','proyek'): continue
         u = pilah((S/f'halaman/{s}.html').read_text('utf8'))
@@ -550,7 +550,9 @@ def bangun(hanya=None):
     (A/'assets/bank.json').write_text(json.dumps(BANK, ensure_ascii=False, separators=(',',':')), 'utf8')
     notebook()
     if DEMO: salin_rujukan()
-    katalog(); untuk_hp(); versi(); awan(); sw(); print('selesai', 'situs jualan:' if DEMO else 'situs lengkap:', len(BANK), 'modul,', sum(map(len,BANK.values())), 'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
+    katalog(); untuk_hp()
+    if DEMO: nama_simpanan()
+    versi(); awan(); sw(); print('selesai', 'situs jualan:' if DEMO else 'situs lengkap:', len(BANK), 'modul,', sum(map(len,BANK.values())), 'soal', 'BELUM ADA: '+' '.join(x[:5] for x in kurang) if kurang else '')
     if not DEMO: subprocess.run([sys.executable, __file__, '--demo'], check=True)
 
 DATA_PY = ('latihan-people-analytics.xlsx','kantor.db','pelamar-per-bulan.zip','eksperimen-pelatihan.csv')   # yang dipakai jalur Python
@@ -659,6 +661,13 @@ def untuk_hp():
         n += b.count('table-wrap tumpuk'); f.write_text(t.replace(a[0], b), 'utf8')
     print('tabel yang jadi kartu di HP:', n)
 
+def nama_simpanan():
+    """Nama simpanan browser di situs jualan dibuat beda. Demo hanya mengenal 12 modul, jadi kalau kedua situs sempat dibuka
+    di satu alamat (misalnya GitHub Pages), progres situs lengkap akan tertimpa kalau namanya sama."""
+    for f in [*A.glob('*.html'), *(A/'assets').glob('*.js'), A/'sw.js']:
+        t = f.read_text('utf8'); b = re.sub(r'(?<![\w-])bdh:', 'coba-bdh:', t).replace("startsWith('bdh-')", "startsWith('coba-bdh-')")
+        if b != t: f.write_text(b, 'utf8')
+
 def versi():
     """Tiap CSS, JS, dan gambar materi diberi cap isi (?v=...). Pembaca lama yang masih memegang simpanan offline tidak pernah mendapat halaman baru dengan skrip lama."""
     peta = json.dumps({'imports': {f'./assets/{x.name}': './'+cap(f'assets/{x.name}') for x in sorted((A/'assets').glob('*.js'))}}, separators=(',',':'))
@@ -671,7 +680,7 @@ def sw():
     logika=re.sub(r"const nameCache = '.*?'",'',(A/'sw.js').read_text(encoding='utf-8'),count=1).encode()
     x=hashlib.sha256(b''.join((A/i).read_bytes() for i in f)+logika).hexdigest()[:10]
     t=(A/'sw.js').read_text('utf8')
-    t=re.sub(r"const nameCache = '.*?'",f"const nameCache = 'bdh-{x}'",t,count=1); t=re.sub(r'const paths = \[.*?\]\n','const paths = '+json.dumps(['./']+[cap(i) if BERCAP.fullmatch(i) or i in DATA_BERCAP else i for i in f],separators=(',',':'))+'\n',t,count=1,flags=re.S)
+    t=re.sub(r"const nameCache = '.*?'",f"const nameCache = '{'coba-' if DEMO else ''}bdh-{x}'",t,count=1); t=re.sub(r'const paths = \[.*?\]\n','const paths = '+json.dumps(['./']+[cap(i) if BERCAP.fullmatch(i) or i in DATA_BERCAP else i for i in f],separators=(',',':'))+'\n',t,count=1,flags=re.S)
     (A/'sw.js').write_text(t,'utf8')
 
 if __name__=='__main__': bangun({x for x in sys.argv[1:] if not x.startswith('--')} or None)

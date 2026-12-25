@@ -194,7 +194,7 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
   const cermin = wadah.querySelector('code')
   const hasil = lab.querySelector('.lab__hasil')
   const awal = cermin.textContent.replace(/\n$/, '')
-  const simpanan = 'bdh:lab:' + document.body.dataset.page + ':' + (soal || bebas || no)
+  const simpanan = 'coba-bdh:lab:' + document.body.dataset.page + ':' + (soal || bebas || no)
   const kotak = buat('textarea', 'lab__ketik')
   kotak.spellcheck = false
   kotak.autocapitalize = 'off'
@@ -257,7 +257,7 @@ document.querySelectorAll('.lab').forEach((lab, no) => {
       if (kunci) {
         const salah = periksa(h, ringkas(kunci))
         isi.unshift(buat('p', 'lab__pesan ' + (salah ? 'is-belum' : 'is-benar'), salah ? salah + ' ' + tanpaSyarat(sql, db) : 'Benar. Hasilnya sama dengan kunci.'))
-        lab.dispatchEvent(new CustomEvent('bdh:cek', { bubbles: true, detail: { benar: !salah } }))
+        lab.dispatchEvent(new CustomEvent('coba-bdh:cek', { bubbles: true, detail: { benar: !salah } }))
       }
       hasil.replaceChildren(...isi)
     } catch (e) { hasil.replaceChildren(buat('p', 'lab__pesan is-galat', e.sqlite ? petunjuk(e.message, db, sql) : e.message)) }

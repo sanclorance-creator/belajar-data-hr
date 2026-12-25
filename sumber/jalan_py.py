@@ -9,7 +9,7 @@ E = html.escape
 plt.rcParams.update({'figure.dpi':150,'savefig.bbox':'tight','font.size':11})
 
 # Situsnya gelap, jadi grafiknya digelapkan setelah kodenya jalan. Kode yang dibaca pembelajar tidak ikut diubah.
-LATAR = '#26251d'   # sama dengan --raised di halaman Python
+LATAR = '#26241e'   # sama dengan --raised di halaman Python
 def _warna(c, garis=False):
     from matplotlib.colors import to_rgba
     r, g, b, a = to_rgba(c)

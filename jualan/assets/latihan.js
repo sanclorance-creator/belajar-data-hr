@@ -1,7 +1,7 @@
 // Isian angka di dalam materi: diperiksa di tempat, isinya diingat, tidak dinilai.
 import { nilai, saran } from './periksa.js'
 
-const simpanan = 'bdh:latihan:' + document.body.dataset.page
+const simpanan = 'coba-bdh:latihan:' + document.body.dataset.page
 let isi = {}
 const muat = () => { try { isi = JSON.parse(localStorage.getItem(simpanan)) ?? {} } catch { /* mode privat */ } }
 muat()

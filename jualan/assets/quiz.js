@@ -50,7 +50,7 @@ let bankSoal
 const muatBank = () => bankSoal ??= fetch(BERKAS['assets/bank.json']).then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
 
 // Catatan soal yang pernah keluar, supaya kuis berikutnya memilih soal lain dan mengulang yang salah.
-const KELUAR = 'bdh:kuis'
+const KELUAR = 'coba-bdh:kuis'
 const bacaKeluar = () => { try { return JSON.parse(localStorage.getItem(KELUAR)) ?? {} } catch { return {} } }
 function catatKeluar(id, answers) {
   const semua = bacaKeluar()
@@ -62,7 +62,7 @@ function catatKeluar(id, answers) {
 
 // Kuis yang sedang dikerjakan, supaya tidak hilang kalau halamannya dimuat ulang atau tertutup.
 // { idKuis: { s: soal dan urutan pilihannya, j: jawaban, n: banyak soal yang sudah dilewati, w: 1 kalau latihan ulang yang salah } }
-const JALAN = 'bdh:jalan'
+const JALAN = 'coba-bdh:jalan'
 const bacaJalan = () => { try { return JSON.parse(localStorage.getItem(JALAN)) ?? {} } catch { return {} } }
 function catatJalan(id, isi) {
   const semua = bacaJalan()

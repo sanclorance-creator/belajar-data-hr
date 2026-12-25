@@ -197,4 +197,4 @@ export const PROYEK = [{"id": "01", "slug": "proyek-pesanan-ramai-uangnya-turun"
 export const AMBANG = {"kuis": 7, "ujian": 7, "praktik": 6};
 export const SOAL_PRAKTIK = 8;
 export const EXAM_QUESTION_COUNT = 30;
-export const STORAGE_KEY = 'bdh:progress:v1';
+export const STORAGE_KEY = 'coba-bdh:progress:v1';

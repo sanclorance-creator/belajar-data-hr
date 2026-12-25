@@ -30,6 +30,8 @@ Halaman di atas level Beginner tidak pernah dibuat di `jualan/`, jadi tidak ada 
 
 File dan API latihan untuk Python juga tinggal di situs jualan, di `latihan/`. Notebook dan modul API mengambilnya dari sana tanpa login, jadi situs jualan harus tetap hidup walaupun yang dipakai hanya situs lengkapnya.
 
+Progres di browser disimpan dengan nama berbeda, `coba-bdh:` di situs jualan dan `bdh:` di situs lengkap. Pindah dari gratis ke lengkap selalu lewat kode di halaman Progres.
+
 | Yang ingin diubah | File |
 |---|---|
 | Harga dan nomor WhatsApp | `sumber/penawaran/isi.toml`. Selama nomornya kosong, versi lengkapnya ditulis "Belum dibuka" |

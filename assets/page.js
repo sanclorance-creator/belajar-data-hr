@@ -2,7 +2,7 @@ import { decodeProgress } from './progress-core.js'
 import { store } from './store.js'
 import { PAGES, QUIZZES, JALUR, LEVEL, TAHAP, UJIAN, AMBANG, SOAL_PRAKTIK, PROYEK, BONUS, BUKA } from './catalog.js'
 import { hitung, hitungBonus, titikKurva, LANGKAH } from './level.js'
-import { pasangSenter, pasangKurva } from './batu.js'
+import { pasangSenter, pasangKurva, pasangMenyusul } from './batu.js'
 
 const byId = id => document.getElementById(id)
 const semua = (q, akar = document) => [...akar.querySelectorAll(q)]
@@ -233,7 +233,7 @@ function rapor(state, h) {
 function perbarui(state) {
   const h = hitung(state)
   gantiBatu(h)
-  byId('nav-progress').textContent = h.kuasai + ' modul dikuasai, ' + h.cincin + ' dari 4 batu jadi cincin'
+  byId('nav-progress').textContent = BUKA < 4 ? h.kuasai + ' dari ' + Object.keys(h.jalur).length * BUKA * 3 + ' modul dikuasai' : h.kuasai + ' modul dikuasai, ' + h.cincin + ' dari 4 batu jadi cincin'
   const b = Object.fromEntries(Object.keys(BONUS).map(j => [j, hitungBonus(state, j)]))
   for (const x of semua('[data-count-for]')) x.textContent = (h.jalur[x.dataset.countFor] ?? b[x.dataset.countFor]).kuasai.length + '/' + BUKA * 3
   for (const x of semua('[data-hitung-bonus]')) x.textContent = b[x.dataset.hitungBonus].kuasai.length + ' dari 12 modul dikuasai'
@@ -373,6 +373,7 @@ if (atasNama && byId('akses')) {
   else byId('akses').textContent = ' Akses atas nama ' + atasNama.replace(/-/g, ' ') + '.'
   byId('akses').hidden = false
 }
+pasangMenyusul()
 pasangSenter()
 pasangKurva()
 if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)

@@ -121,6 +121,17 @@ export function pasangSenter() {
   }
 }
 
+// Gambar batu yang belum sampai muncul perlahan begitu selesai diunduh. Yang sudah ada di simpanan browser langsung tampil.
+export function pasangMenyusul() {
+  for (const g of document.querySelectorAll('.batu__siang, .peta__sel img')) {
+    if (g.complete) continue
+    g.classList.add('is-menyusul')
+    const tampil = () => g.classList.remove('is-menyusul')
+    g.addEventListener('load', () => g.decode().then(tampil, tampil), { once: true })
+    g.addEventListener('error', tampil, { once: true })
+  }
+}
+
 // Kurva menggambar dirinya sendiri saat batunya pertama kali dibuka, setelah perpindahan halamannya selesai.
 export function pasangKurva() {
   const kotak = document.querySelectorAll('.kotak')
