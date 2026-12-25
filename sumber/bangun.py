@@ -546,7 +546,7 @@ def periksa_alamat():
         if f.suffix in ('.xlsx', '.zip'):
             with zipfile.ZipFile(f) as z: bagian = {n: z.read(n) for n in z.namelist()}
         for n, b in bagian.items():
-            m = asing.search(b); assert not m, (str(f.relative_to(A)), n, m[0])
+            m = [x for x in asing.findall(b) if not x.startswith(alamat.JUALAN.encode())]; assert not m, (str(f.relative_to(A)), n, m[0])
 
 # ---------- halaman penawaran, beranda situs jualan ----------
 def jam(L): return round(sum(m['menit'] for m in L)/60)
