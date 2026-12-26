@@ -622,6 +622,9 @@ def awan():
     if not DEMO: return
     (A/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {alamat.JUALAN}sitemap.xml\n', 'utf8')
     (A/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{alamat.JUALAN}{x}</loc></url>\n' for x in ['']+[f'{x}.html' for x in L if x not in ('404','progres')])+'</urlset>\n', 'utf8')
+    # GitHub Pages menampilkan 404.html untuk alamat sedalam apa pun, jadi semua tautannya harus dihitung dari akar situs.
+    f = A/'404.html'; akar = '/'+alamat.JUALAN.split('/', 3)[3]; t = f.read_text('utf8')
+    f.write_text(re.sub(r'\b(href|src)="(?!https?:|[#/]|data:|mailto:)', rf'\1="{akar}', t), 'utf8')
     ada = {f.stem for f in A.glob('*.html')}; assert ada == ADA, ada ^ ADA   # tidak boleh ada halaman lain di situs jualan
 
 PROYEK = []

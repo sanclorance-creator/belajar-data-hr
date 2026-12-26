@@ -6,7 +6,7 @@
 //             Kalau diganti, semua kode lama ikut mati.
 //   DICABUT   boleh kosong. Nama di kode yang tidak boleh masuk lagi, dipisah koma. Contoh: BUDI, ANI-2
 //
-//   JUALAN    boleh kosong. Alamat situs jualan, kalau bukan https://belajar.santosaacademy.online/
+//   JUALAN    boleh kosong. Alamat situs jualan, kalau bukan https://santosaacademy.online/
 //
 // Kode pembeli adalah NAMA-BB-XXXX-XXXX-XXXX-XXXX. BB menyimpan batu mana saja yang dibeli, dan enam belas huruf terakhir adalah tanda tangan
 // dari nama dan batunya. Jadi tidak perlu daftar pembeli di server, dan BB yang diubah sendiri langsung ditolak.
@@ -119,7 +119,7 @@ const halamanMasuk = (ke, salah = '', sudah = false) => halaman('Masukkan kode a
 
 // Halaman milik batu yang belum dibeli. Statusnya 403, jadi tidak pernah tersimpan sebagai materi.
 function halamanKunci(env, b, ke, orang) {
-  const jualan = env.JUALAN || 'https://belajar.santosaacademy.online/'
+  const jualan = env.JUALAN || 'https://santosaacademy.online/'
   const isi = b === 'semua' ? 'Proyek memakai beberapa petak sekaligus, jadi baru terbuka setelah sepuluh batunya lengkap.' : `Halaman ini bagian dari petak ${NAMA[b]}.`
   return halaman(b === 'semua' ? 'Terbuka kalau batunya lengkap' : `Batu ${NAMA[b]} belum kamu punya`, `<p>${isi} Batumu sekarang: ${urai(orang.batu.map(j => NAMA[j]))}.</p>
 <p><a href="${E(jualan)}index.html?batu=${b === 'semua' ? PETAK.join('&amp;batu=') : b}#lengkap">Lihat harganya</a></p>

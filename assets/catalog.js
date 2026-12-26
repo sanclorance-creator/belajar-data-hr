@@ -186,7 +186,7 @@ export const V3 = {"pages": 50, "quizzes": 48, "levels": 16};
 export const BERKAS = {"assets/bank-da.json": "assets/bank-da.json?v=4468c72a", "assets/bank-sq.json": "assets/bank-sq.json?v=28a268c1", "assets/bank-py.json": "assets/bank-py.json?v=295f9094", "assets/bank-pb.json": "assets/bank-pb.json?v=74140b0c", "assets/bank-st.json": "assets/bank-st.json?v=164162ce", "assets/bank-ed.json": "assets/bank-ed.json?v=2f14dda9", "assets/bank-hr.json": "assets/bank-hr.json?v=f065673b", "assets/bank-mk.json": "assets/bank-mk.json?v=bc4fedf5", "assets/bank-sl.json": "assets/bank-sl.json?v=1c24ff52", "assets/bank-ku.json": "assets/bank-ku.json?v=7007cc32", "assets/sql/pekerja.js": "assets/sql/pekerja.js?v=3a3c329d", "latihan/kantor.db": "latihan/kantor.db?v=f9c4bb62", "latihan/toko-online.db": "latihan/toko-online.db?v=78212071"};
 export const DEMO = false;
 // alamat situs jualan, untuk batu yang belum dibeli
-export const JUALAN = "https://belajar.santosaacademy.online/";
+export const JUALAN = "https://santosaacademy.online/";
 // Banyak level yang terbuka penuh di tiap petak. Di situs jualan 1 atau 0.
 export const BUKA = {"da": 4, "sq": 4, "py": 4, "pb": 4, "st": 2, "ed": 2, "hr": 4, "mk": 2, "sl": 2, "ku": 2};
 // Halaman yang tidak ada di situs ini.

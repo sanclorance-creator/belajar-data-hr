@@ -2,7 +2,7 @@
 
 Situs belajar pribadi: sepuluh petak yang berdiri sendiri, 86 modul, sekitar 146 jam. Isinya 2.320 soal kuis, 30 ujian teori, 30 ujian praktik berisi 240 soal, dan 10 proyek tanpa panduan. Semua contoh memakai data fiktif: PT Kantor Maju Bersama dan Toko Maju Online.
 
-**Situs:** https://kelas.santosaacademy.online, dan versi gratisnya di https://belajar.santosaacademy.online
+**Situs:** https://kelas.santosaacademy.online, dan versi gratisnya di https://santosaacademy.online
 
 Tiap petak adalah satu batu akik. Batunya mulai dari bongkahan dan terasah tiap kali satu level lulus, sampai jadi cincin. Ada animasi penutup yang tidak disebut dan tidak bisa dibuka sebelum empat batu jadi, dan sekali lagi saat kesepuluhnya jadi.
 
@@ -29,7 +29,8 @@ Urutan belajarnya tidak ditentukan petaknya, tapi `peta-belajar.html`: data anal
 |---|---|---|
 | Isinya | semuanya | level Beginner di Excel, SQL, Python, dan HR, modul pertama di enam petak lain, dan halaman penawaran |
 | Hasil bangun | folder utama | folder `jualan/` |
-| Alamat | https://kelas.santosaacademy.online | https://belajar.santosaacademy.online |
+| Alamat | https://kelas.santosaacademy.online | https://santosaacademy.online |
+| Dipasang di | Cloudflare Pages, dengan gerbang kode akses | GitHub Pages, halaman depan repo `SantosaAcademy` |
 | Yang bisa membuka | pemilik dan pembeli, dengan kode | semua orang |
 
 Halaman lain tidak pernah dibuat di `jualan/`, jadi tidak ada materi berbayar yang bisa ditemukan di sana. Yang tampil hanya judul dan kemampuannya, sebagai daftar isi. Petak yang levelnya terbuka penuh diatur `GRATIS` di `sumber/kurikulum.py`.
@@ -47,20 +48,27 @@ Progres di browser disimpan dengan nama berbeda, `coba-bdh:` di situs jualan dan
 | Alamat situs dan file latihan | `sumber/alamat.py` |
 | Bagian yang hanya untuk salah satu situs | diapit `<!--lengkap-->`..`<!--/lengkap-->` atau `<!--demo-->`..`<!--/demo-->` di file sumbernya |
 
-### Memasang di Cloudflare Pages
+### Memasang situs jualan
 
-Dua proyek dari repo yang sama:
+```
+python sumber/bangun.py
+python sumber/pasang_jualan.py ../SantosaAcademy
+```
 
-| Pengaturan | Situs lengkap | Situs jualan |
-|---|---|---|
-| Root directory | kosong | `jualan` |
-| Build command | kosong | kosong |
-| Build output directory | `/` | `/` |
-| Variables and Secrets | `RAHASIA` (jenis Secret, minimal 20 huruf), `DICABUT` kalau perlu, `JUALAN` kalau alamat situs jualannya bukan belajar.santosaacademy.online | tidak ada |
-| Runtime, Fail open / closed | Fail closed | biarkan |
-| Custom domain | `kelas.santosaacademy.online` | `belajar.santosaacademy.online` |
+Lalu commit dan push repo `SantosaAcademy`. Skripnya hanya menyentuh file yang pernah ia pasang sendiri (daftarnya di `.situs-jualan.txt`), jadi porto di `/clorance/` dan folder lain di sana tidak ikut berubah.
 
-Kalau `RAHASIA` belum diisi, atau Root directory situs jualan lupa diisi, yang terjadi adalah situsnya terkunci, bukan bocor.
+### Memasang situs lengkap di Cloudflare Pages
+
+| Pengaturan | Isi |
+|---|---|
+| Root directory | kosong |
+| Build command | kosong |
+| Build output directory | `/` |
+| Variables and Secrets | `RAHASIA` (jenis Secret, minimal 20 huruf), `DICABUT` kalau perlu, `JUALAN` kalau alamat situs jualannya bukan santosaacademy.online |
+| Runtime, Fail open / closed | Fail closed |
+| Custom domain | `kelas.santosaacademy.online` |
+
+Kalau `RAHASIA` belum diisi, situsnya terkunci, bukan bocor.
 
 ### Kode pembeli
 
